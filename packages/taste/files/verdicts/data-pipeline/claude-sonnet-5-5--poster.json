@@ -1,7 +1,7 @@
 {
   "block": "data-pipeline",
   "variant": "poster",
-  "definition": "sha256:2d40ebf7f9701a6e6fdf16670b449b88341e84d9bb250ce0441b4136396c2b30",
+  "definition": "sha256:17620361960bb6112a78d3e57cf21e8b69cbbd8d7bcd74058eac0137b6813abc",
   "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
   "judge": {
     "vendor": "anthropic",
@@ -9,409 +9,822 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:d230c0ec6362a032625b3e02d0e437a2744f76509bb10cd67e9c7fd6fe0860e0",
-    "consulting": "sha256:dc713411e2e8f9ebe622081ec175ca7ba4bcbf9f5f44a27587d9479760e7dc6c",
-    "editorial": "sha256:1ce084247d6b5089a1803a78cfda167f13cab5fc7b9181430cc08e34c2758796",
-    "midnight": "sha256:9d826233e1dcd31f356df67c2160ed9a26c5c9632f3e5be183377aeced3a3d30",
-    "neutral": "sha256:69c83b12be8d558c303a254f21059242115303c18715bb893148591803e533a1",
-    "technical": "sha256:041951c40e242e3c9059ee26f63d623c8e9cb163ec26758f702cf2b6090fe8a3"
+    "clinical": "sha256:0cc003af81650fd6f3e20e061d0034a7a02b191422c1a4512d0c06613b0f4174",
+    "consulting": "sha256:b8a7b41b08ba50a3481be5921bff05f94ce73c92ef19f77dc89f34c6c2ade502",
+    "editorial": "sha256:2dab059ad6792292c6cccadddec9b0fe8e74524e6d474388cdd1366309643a41",
+    "midnight": "sha256:0fddb5c64ac620f3b7a2f52a7a51e667fe2057bcec59b4563bb8b45065da31bb",
+    "neutral": "sha256:1b00985cf2d534f13ce1d41ec8afdffe0274a7267644c288e3a190d01402b588",
+    "technical": "sha256:77ad6a40130db0650cea35d3c677df611275003db8ff220e80e25d7b59ec6030"
   },
   "answers": {
     "clinical": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the datasets and the lineage outcome."
+        "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the datasets and outcome."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Five columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage alternate stores and jobs in story order."
+        "evidence": "Columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage run left to right in data-story order."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Blue dataset cards (clicks_raw to funnel_daily) are distinct from grey Glue job cards (Click filter, Sales join, Stock balance), connected by numbered arrows."
+        "evidence": "Blue DATASET cards (clicks_raw, orders_clean, stock_daily) are separate from grey JOB cards (Click filter, Sales join, Stock balance) linked by numbered arrows."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Three parts in most columns; orders_clean fans out to Sales join (8) and Stock balance (9) and Sales join fans to funnel_daily and sales_daily."
+        "evidence": "Three parts per column; Sales join takes clicks_unique and orders_clean, and orders_clean also feeds Stock balance, which writes stock_daily."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Jobs read Drops repeat clicks, Checks columns, Drops unknown IDs and Drops stock below 0."
+        "evidence": "Jobs say 'Drops repeat clicks', 'Checks columns', 'Drops unknown IDs', 'Drops stock below 0'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "All 15 cards are datasets or Glue jobs; no field or code-level nodes."
+        "evidence": "Every card is a dataset on Amazon S3 or a Glue job; no row-level or system-level boxes."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key at right explains the dashed Stage and the numbered lineage step, and the Steps list defines badges 1 to 13."
+        "evidence": "Key covers dashed Stage and the numbered Lineage step arrow; blue vs grey cards are labelled DATASET and JOB in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbered black badges sit on each arrow and the Steps list below names each one, e.g. 11 Writes daily funnel."
+        "evidence": "Numbered circles on 13 arrows pair with Steps like '8 Reads clean orders'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step text 'Reads clean orders' matches the 'Clean orders' description on orders_clean."
+        "evidence": "Steps reuse card names: 'Writes daily funnel' matches funnel_daily 'Daily funnel'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the poster has five stage columns and a numbered Steps list."
+        "evidence": "No horizontal bars: five dashed columns of blue dataset cards and grey job cards joined by numbered arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "S3 appears as AMAZON S3 on cards and 'IDs' is plain usage; no invented short forms."
+        "evidence": "S3 and Glue are service names; no coined short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on black circles and dark slate step text on white are very high contrast."
+        "evidence": "Dark text on pale grey and mid-blue dataset cards; white numerals on black discs."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack exists: the key has Stage and Lineage step entries and a 13-line numbered list."
+        "evidence": "No stack with a separate key; legend is a dashed box and arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and Steps list sit on the white slide with no enclosing box."
+        "evidence": "Legend glyphs float to the right of the Steps heading with no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Digits in the circles match digits on arrows, giving a direct-text cue beyond colour."
+        "evidence": "Stage is a dashed outline glyph, step an arrow glyph, distinct by shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Slate 'Stage' and 'Lineage step, numbered as in Steps' text plus the 13 list rows on white are far above 4.5:1."
+        "evidence": "Slate 'Stage' and 'Lineage step' words on white above the 13 step rows, near 10:1."
       }
     },
     "consulting": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Serif title 'Daily sales and daily stock both trace back to clean orders' identifies the outputs and their shared source."
+        "evidence": "Serif headline says daily sales and daily stock trace back to clean orders, naming the workload outcome."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Grey-dashed columns run Bronze intake, Quality checks, Silver storage, Business rules, Gold storage in a sensible data story."
+        "evidence": "Five named columns from Bronze intake to Gold storage group the S3 stores and Glue jobs by role."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Periwinkle dataset cards with royal-blue borders contrast with grey job cards; arrows trace clicks_raw through Click filter to clicks_unique."
+        "evidence": "Periwinkle dataset cards like orders_raw and orders_clean sit apart from grey Order schema and Sales join job cards, joined by steps 1-13."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "orders_clean sends arrows 8 and 9 to two business jobs and Sales join writes two Gold datasets, showing branches and tiers."
+        "evidence": "Sales join receives two inputs (7 and 8) and emits two (11, 12); the Stock balance job takes 9 and 10."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Job cards state Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+        "evidence": "Glue jobs state their operation: 'Drops repeat clicks', 'Checks columns', 'Drops unknown IDs', 'Drops stock below 0'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "Only S3 datasets and Glue jobs are shown across all five stages."
+        "evidence": "All parts are datasets or Glue jobs on S3; nothing finer or coarser."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines the dashed Stage and numbered lineage step in grey, with the Steps list explaining each number."
+        "evidence": "Key explains dashed Stage and numbered Lineage step; dataset/job fill is spelled out on each card."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black numbered discs such as 10 and 13 sit on their elbow arrows and the list below says Reads clean stock and Writes daily stock."
+        "evidence": "Black discs on arrows carry numbers that the Steps list resolves, e.g. 10 'Reads clean stock'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step 'Writes unique clicks' matches 'Unique clicks' on the clicks_unique card."
+        "evidence": "'Reads raw stock' step matches the stock_raw 'Raw stock' card caption."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars: serif-titled poster shows periwinkle cards in five stage frames with numbered arrows."
+        "evidence": "No horizontal bars: periwinkle dataset cards and grey job cards fill five stage columns."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations; S3 is spelled AMAZON S3 and IDs is standard."
+        "evidence": "Only S3 and Glue; both are official service names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White digits on black badges and black list text on white are maximum-contrast."
+        "evidence": "Black text on periwinkle and light grey is far above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: key items are Stage swatch, Lineage step arrow and numbered Steps list."
+        "evidence": "No stacked bars: the key has a dashed Stage glyph and a Lineage step arrow only."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key at lower right is plain text and glyphs without a frame."
+        "evidence": "Stage and arrow legend sit bare at the right of the page."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Numbers in badges on the arrows repeat in the Steps list, so entries match by digit rather than hue."
+        "evidence": "Dashed rectangle and arrow glyph differ by shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Black key text on white has very high contrast."
+        "evidence": "Near-black key labels on a white page with periwinkle cards nearby, about 16:1."
       }
     },
     "editorial": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Cream poster's serif title 'Daily sales and daily stock both trace back to clean orders' names the outcome datasets."
+        "evidence": "Serif title on cream names daily sales, daily stock and clean orders."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Five brown-dashed stages from Bronze intake through Gold storage alternate stores, checks and business rules in story order."
+        "evidence": "Bronze intake, Quality checks, Silver storage, Business rules, Gold storage read as ingest, check, store, transform, serve."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Terracotta dataset cards are separate from beige job cards; brown arrows link clicks_raw to funnel_daily through named jobs."
+        "evidence": "Terracotta DATASET cards (clicks_unique, sales_daily) differ from beige JOB cards (Sales join, Stock balance), with steps tracing reads and writes."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Stock balance reads from stock_clean (10) and orders_clean (9), and Sales join writes both funnel_daily and sales_daily."
+        "evidence": "Business rules column has two jobs; clean orders fans out to Sales join and Stock balance via steps 8 and 9."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Beige jobs read Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+        "evidence": "Each job caption names an operation such as 'Drops unknown IDs' or 'Checks columns'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "Cards are all datasets or Glue jobs; no mixed granularity."
+        "evidence": "Visible items stay at S3 dataset and Glue job scale."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Brown key explains dashed Stage and numbered lineage step; Steps 1 to 13 define every badge."
+        "evidence": "Key shows dashed Stage and Lineage step arrow; terracotta versus beige is labelled DATASET/JOB in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Badge 12 sits on the elbow from Sales join to sales_daily and the list reads Writes daily sales."
+        "evidence": "Step discs 1-13 on arrows have matching lines like '12 Writes daily sales'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step 'Reads raw orders' mirrors the 'Raw orders' line on orders_raw."
+        "evidence": "Card caption 'Daily funnel' and step 'Writes daily funnel' share wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: the cream poster is composed of stage frames, cards and numbered arrows."
+        "evidence": "No horizontal bars: terracotta dataset cards and beige job cards fill five dashed columns on cream."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "IDs and S3 are standard or already spelled in cards; nothing coined to fit."
+        "evidence": "S3 and Glue only, no made-up abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White digits in black circles and dark list text on cream are high contrast."
+        "evidence": "Dark brown text on terracotta and beige cards is above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack present; key holds Stage and Lineage step plus the numbered Steps list on cream."
+        "evidence": "No stack; only two shape glyphs in the key."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "No frame surrounds the key or the Steps list on the cream background."
+        "evidence": "Key items stand free on the cream page."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Digit badges link arrows to Steps entries, a text cue beyond the brown tint."
+        "evidence": "Shape glyphs, a dashed box and an arrow, identify the marks."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black text on cream is far above 4.5:1."
+        "evidence": "Dark brown key words on cream under the beige job cards, about 14:1."
       }
     },
     "midnight": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "White title on navy, 'Daily sales and daily stock both trace back to clean orders', identifies the outputs and source."
+        "evidence": "White title on navy says daily sales and daily stock trace to clean orders."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Dashed columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage appear left to right in data story order."
+        "evidence": "Five dashed columns from Bronze intake to Gold storage hold parts by role, in left-to-right story order."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Mid-blue dataset cards with bright borders differ from dark navy job cards; arrows connect clicks_raw to funnel_daily via jobs."
+        "evidence": "Blue-outlined dataset cards (stock_raw, stock_clean) are distinct from dark Glue job cards, linked by numbered arrows 1-13."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Sales join takes inputs 7 and 8 and outputs 11 and 12, while orders_clean branches to two jobs."
+        "evidence": "Sales join merges clicks_unique and orders_clean; orders_clean branches to both jobs; gold column has three outputs."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Job lines Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+        "evidence": "Jobs read 'Drops repeat clicks', 'Checks columns', 'Drops unknown IDs', 'Drops stock below 0'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "Only datasets and Glue jobs in all five stage columns."
+        "evidence": "Only datasets and jobs on S3 and Glue are drawn."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Light key explains the dashed Stage frame and numbered lineage arrow; the Steps list defines white-on-dark badges 1 to 13."
+        "evidence": "Key gives the dashed Stage frame and numbered Lineage step arrow; card types are labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White discs with black digits sit on each arrow, and list entries such as '5 Writes clean orders' name them."
+        "evidence": "White numbered circles on connectors map to Steps lines such as '6 Writes clean stock'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Reads clean stock' matches 'Clean stock' on stock_clean."
+        "evidence": "'Reads clean orders' step and 'Clean orders' card use the same words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars: the navy poster shows blue cards in five dashed stage frames joined by numbered arrows."
+        "evidence": "No horizontal bars: navy dataset and job cards sit in five dashed columns."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "S3 spelled in cards; no new abbreviation introduced."
+        "evidence": "No coined abbreviations; S3 and Glue are product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black digits on white discs and white list text on navy are high contrast."
+        "evidence": "White text on dark navy cards and on blue dataset cards has strong contrast; stage titles are lighter grey-blue."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: key has a dashed Stage swatch, lineage step arrow and numbered list on navy."
+        "evidence": "No stack; legend is a dashed square and an arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key and Steps list sit directly on the navy ground with no box."
+        "evidence": "Legend floats on the dark background without a box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Matching digits on arrow badges and list rows act as a direct-text cue."
+        "evidence": "Dashed frame glyph versus arrow glyph provide shape cues."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "White key text on dark navy is high contrast."
+        "evidence": "Off-white 'Stage' and 'Lineage step' text on near-black navy, about 15:1."
       }
     },
     "neutral": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Bold grotesque title 'Daily sales and daily stock both trace back to clean orders' names the datasets traced."
+        "evidence": "Black sans title names daily sales, daily stock and clean orders."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Five grey-dashed stages from Bronze intake to Gold storage order stores, checks and rules sensibly."
+        "evidence": "Stage columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage give a clear data-story order."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Pale periwinkle dataset cards with blue borders differ from light grey job cards; steps 1 to 13 trace clicks, orders and stock to Gold outputs."
+        "evidence": "Lavender-blue DATASET cards such as funnel_daily are apart from white-grey JOB cards like Click filter, connected by steps 1-13."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "stock_clean and orders_clean both feed Stock balance, orders_clean also feeds Sales join, which writes two Gold stores."
+        "evidence": "Three parts in most columns; steps 7 and 8 join into Sales join, 8 and 9 branch from orders_clean."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Jobs show Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+        "evidence": "Transform captions 'Drops repeat clicks', 'Checks columns', 'Drops stock below 0' name the operations."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "All nodes are S3 datasets or Glue jobs."
+        "evidence": "Granularity stays at dataset, job and cloud service."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key explains Stage and numbered lineage step; the Steps list covers every badge number."
+        "evidence": "Key explains dashed Stage and the numbered Lineage arrow; fills are named DATASET/JOB on cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Badge 9 on the straight arrow into Stock balance pairs with 'Reads clean orders' in the list."
+        "evidence": "Step numbers on arrows resolve to Steps rows like '4 Writes unique clicks'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Writes daily stock' reuses 'Daily stock' from the stock_daily card."
+        "evidence": "Steps 'Reads raw orders' and 'Writes clean orders' repeat card names orders_raw and orders_clean in plain words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars: this grotesque-titled poster has pale periwinkle cards in five stage frames with numbered arrows."
+        "evidence": "No horizontal bars: lavender dataset cards and white job cards are joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No coined abbreviations; AMAZON S3 is written out and IDs is common."
+        "evidence": "Only S3 and Glue, both real service names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on black circles and black list text on white pass AA."
+        "evidence": "Black text on lavender-blue and light grey cards, white on black discs."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack drawn: the key has a dashed Stage box, a Lineage step arrow and the Steps list."
+        "evidence": "No stacked bars: the key is two glyphs, a dashed frame and an arrow, beside Steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key items stand free on the white slide."
+        "evidence": "Legend glyphs sit loose at the top right of the Steps area."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Numbers in circles appear on both arrows and list, so digits carry the match."
+        "evidence": "Dashed outline and arrow differ in form, not just colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Black text on white is maximum contrast."
+        "evidence": "Black legend words on white, lavender dataset cards beside them, over 15:1."
       }
     },
     "technical": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Navy title 'Daily sales and daily stock both trace back to clean orders' names the outputs and the shared source dataset."
+        "evidence": "Title on the tinted page says daily sales and daily stock both trace back to clean orders."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Slate-dashed stages Bronze intake, Quality checks, Silver storage, Business rules, Gold storage follow data movement and refinement order."
+        "evidence": "Five labelled stage frames order the route from raw intake through checks, silver, rules and gold."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Slate-blue dataset cards with navy borders are distinct from pale job cards; arrows 1 to 13 trace each dataset through named jobs."
+        "evidence": "Slate-blue DATASET cards (clicks_raw to stock_daily) differ from pale JOB cards (Order schema, Stock balance) and steps 1-13 trace reads and writes."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Business rules column has two jobs, with inputs 7, 8, 9, 10 and outputs 11, 12, 13, showing joins and branches."
+        "evidence": "Sales join takes two dataset inputs and writes two outputs; Stock balance takes two inputs from clean orders and clean stock."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Job cards read Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+        "evidence": "Each Glue job gives its operation: 'Drops repeat clicks', 'Checks columns', 'Drops unknown IDs', 'Drops stock below 0'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "Visible parts are datasets and Glue jobs only, in every column."
+        "evidence": "All visible parts are S3 datasets or Glue jobs."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows dashed Stage and numbered lineage step; Steps 1 to 13 define the badges, with nothing duplicated."
+        "evidence": "Key explains dashed Stage and numbered Lineage step; card kinds are labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Badge 13 sits on the elbow from Stock balance to stock_daily and the list says Writes daily stock."
+        "evidence": "Numbered black discs on the lines map to Steps entries like '11 Writes daily funnel'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Reads unique clicks' echoes 'Unique clicks' on clicks_unique."
+        "evidence": "'Reads clean stock' step and the 'Clean stock' card share the term."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; this technical poster shows dashed columns of cards and numbered arrows."
+        "evidence": "No horizontal bars: slate-blue dataset cards and pale job cards run across five stages."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Nothing invented; S3 is expanded on cards and IDs is ordinary."
+        "evidence": "No invented abbreviations beyond S3 and Glue product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White digits on black discs and black list text on near-white are high contrast."
+        "evidence": "Dark navy text on muted slate-blue dataset cards and on pale grey job cards is above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: key is a dashed Stage swatch and a Lineage step arrow, then a numbered list."
+        "evidence": "No stacked bars: the key shows only a dashed Stage frame and an arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and list sit on the pale background without any box."
+        "evidence": "Key is free-standing, no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Digit badges in the diagram and the same digits in the list give a text-based match."
+        "evidence": "Dashed frame glyph and arrow glyph are told apart by shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the pale slide is well above 4.5:1."
+        "evidence": "Dark navy key words on the off-white page over slate-blue cards, about 14:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d40ebf7f9701a6e6fdf16670b449b88341e84d9bb250ce0441b4136396c2b30",
+      "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
+      "images": {
+        "clinical": "sha256:d230c0ec6362a032625b3e02d0e437a2744f76509bb10cd67e9c7fd6fe0860e0",
+        "consulting": "sha256:dc713411e2e8f9ebe622081ec175ca7ba4bcbf9f5f44a27587d9479760e7dc6c",
+        "editorial": "sha256:1ce084247d6b5089a1803a78cfda167f13cab5fc7b9181430cc08e34c2758796",
+        "midnight": "sha256:9d826233e1dcd31f356df67c2160ed9a26c5c9632f3e5be183377aeced3a3d30",
+        "neutral": "sha256:69c83b12be8d558c303a254f21059242115303c18715bb893148591803e533a1",
+        "technical": "sha256:041951c40e242e3c9059ee26f63d623c8e9cb163ec26758f702cf2b6090fe8a3"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the datasets and the lineage outcome."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Five columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage alternate stores and jobs in story order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Blue dataset cards (clicks_raw to funnel_daily) are distinct from grey Glue job cards (Click filter, Sales join, Stock balance), connected by numbered arrows."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Three parts in most columns; orders_clean fans out to Sales join (8) and Stock balance (9) and Sales join fans to funnel_daily and sales_daily."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Jobs read Drops repeat clicks, Checks columns, Drops unknown IDs and Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "All 15 cards are datasets or Glue jobs; no field or code-level nodes."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key at right explains the dashed Stage and the numbered lineage step, and the Steps list defines badges 1 to 13."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered black badges sit on each arrow and the Steps list below names each one, e.g. 11 Writes daily funnel."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text 'Reads clean orders' matches the 'Clean orders' description on orders_clean."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the poster has five stage columns and a numbered Steps list."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "S3 appears as AMAZON S3 on cards and 'IDs' is plain usage; no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on black circles and dark slate step text on white are very high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack exists: the key has Stage and Lineage step entries and a 13-line numbered list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and Steps list sit on the white slide with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Digits in the circles match digits on arrows, giving a direct-text cue beyond colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Slate 'Stage' and 'Lineage step, numbered as in Steps' text plus the 13 list rows on white are far above 4.5:1."
+          }
+        },
+        "consulting": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Serif title 'Daily sales and daily stock both trace back to clean orders' identifies the outputs and their shared source."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Grey-dashed columns run Bronze intake, Quality checks, Silver storage, Business rules, Gold storage in a sensible data story."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Periwinkle dataset cards with royal-blue borders contrast with grey job cards; arrows trace clicks_raw through Click filter to clicks_unique."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "orders_clean sends arrows 8 and 9 to two business jobs and Sales join writes two Gold datasets, showing branches and tiers."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Job cards state Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "Only S3 datasets and Glue jobs are shown across all five stages."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines the dashed Stage and numbered lineage step in grey, with the Steps list explaining each number."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black numbered discs such as 10 and 13 sit on their elbow arrows and the list below says Reads clean stock and Writes daily stock."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step 'Writes unique clicks' matches 'Unique clicks' on the clicks_unique card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars: serif-titled poster shows periwinkle cards in five stage frames with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; S3 is spelled AMAZON S3 and IDs is standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White digits on black badges and black list text on white are maximum-contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key items are Stage swatch, Lineage step arrow and numbered Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key at lower right is plain text and glyphs without a frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numbers in badges on the arrows repeat in the Steps list, so entries match by digit rather than hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Black key text on white has very high contrast."
+          }
+        },
+        "editorial": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Cream poster's serif title 'Daily sales and daily stock both trace back to clean orders' names the outcome datasets."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Five brown-dashed stages from Bronze intake through Gold storage alternate stores, checks and business rules in story order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Terracotta dataset cards are separate from beige job cards; brown arrows link clicks_raw to funnel_daily through named jobs."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Stock balance reads from stock_clean (10) and orders_clean (9), and Sales join writes both funnel_daily and sales_daily."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Beige jobs read Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "Cards are all datasets or Glue jobs; no mixed granularity."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Brown key explains dashed Stage and numbered lineage step; Steps 1 to 13 define every badge."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Badge 12 sits on the elbow from Sales join to sales_daily and the list reads Writes daily sales."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step 'Reads raw orders' mirrors the 'Raw orders' line on orders_raw."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: the cream poster is composed of stage frames, cards and numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "IDs and S3 are standard or already spelled in cards; nothing coined to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White digits in black circles and dark list text on cream are high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack present; key holds Stage and Lineage step plus the numbered Steps list on cream."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No frame surrounds the key or the Steps list on the cream background."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Digit badges link arrows to Steps entries, a text cue beyond the brown tint."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on cream is far above 4.5:1."
+          }
+        },
+        "midnight": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "White title on navy, 'Daily sales and daily stock both trace back to clean orders', identifies the outputs and source."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Dashed columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage appear left to right in data story order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Mid-blue dataset cards with bright borders differ from dark navy job cards; arrows connect clicks_raw to funnel_daily via jobs."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Sales join takes inputs 7 and 8 and outputs 11 and 12, while orders_clean branches to two jobs."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Job lines Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "Only datasets and Glue jobs in all five stage columns."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Light key explains the dashed Stage frame and numbered lineage arrow; the Steps list defines white-on-dark badges 1 to 13."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White discs with black digits sit on each arrow, and list entries such as '5 Writes clean orders' name them."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Reads clean stock' matches 'Clean stock' on stock_clean."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars: the navy poster shows blue cards in five dashed stage frames joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "S3 spelled in cards; no new abbreviation introduced."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black digits on white discs and white list text on navy are high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key has a dashed Stage swatch, lineage step arrow and numbered list on navy."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key and Steps list sit directly on the navy ground with no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Matching digits on arrow badges and list rows act as a direct-text cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White key text on dark navy is high contrast."
+          }
+        },
+        "neutral": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Bold grotesque title 'Daily sales and daily stock both trace back to clean orders' names the datasets traced."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Five grey-dashed stages from Bronze intake to Gold storage order stores, checks and rules sensibly."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Pale periwinkle dataset cards with blue borders differ from light grey job cards; steps 1 to 13 trace clicks, orders and stock to Gold outputs."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "stock_clean and orders_clean both feed Stock balance, orders_clean also feeds Sales join, which writes two Gold stores."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Jobs show Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "All nodes are S3 datasets or Glue jobs."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains Stage and numbered lineage step; the Steps list covers every badge number."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Badge 9 on the straight arrow into Stock balance pairs with 'Reads clean orders' in the list."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Writes daily stock' reuses 'Daily stock' from the stock_daily card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars: this grotesque-titled poster has pale periwinkle cards in five stage frames with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined abbreviations; AMAZON S3 is written out and IDs is common."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on black circles and black list text on white pass AA."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack drawn: the key has a dashed Stage box, a Lineage step arrow and the Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key items stand free on the white slide."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numbers in circles appear on both arrows and list, so digits carry the match."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white is maximum contrast."
+          }
+        },
+        "technical": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Navy title 'Daily sales and daily stock both trace back to clean orders' names the outputs and the shared source dataset."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Slate-dashed stages Bronze intake, Quality checks, Silver storage, Business rules, Gold storage follow data movement and refinement order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Slate-blue dataset cards with navy borders are distinct from pale job cards; arrows 1 to 13 trace each dataset through named jobs."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Business rules column has two jobs, with inputs 7, 8, 9, 10 and outputs 11, 12, 13, showing joins and branches."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Job cards read Drops repeat clicks, Checks columns, Drops unknown IDs, Drops stock below 0."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "Visible parts are datasets and Glue jobs only, in every column."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows dashed Stage and numbered lineage step; Steps 1 to 13 define the badges, with nothing duplicated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Badge 13 sits on the elbow from Stock balance to stock_daily and the list says Writes daily stock."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Reads unique clicks' echoes 'Unique clicks' on clicks_unique."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; this technical poster shows dashed columns of cards and numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Nothing invented; S3 is expanded on cards and IDs is ordinary."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White digits on black discs and black list text on near-white are high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key is a dashed Stage swatch and a Lineage step arrow, then a numbered list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and list sit on the pale background without any box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Digit badges in the diagram and the same digits in the list give a text-based match."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the pale slide is well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

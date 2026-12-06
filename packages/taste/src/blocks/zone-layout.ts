@@ -325,6 +325,7 @@ export function zoneLayout(
     cards = "labelled",
     spread = false,
     shaded = [],
+    frame,
     refuse,
   }: {
     readonly parts: readonly ZonePart[]
@@ -333,6 +334,7 @@ export function zoneLayout(
     readonly path?: readonly string[]
     readonly limits: LayerLimits
     readonly growth: number
+    readonly frame?: string
     readonly neighboursOnly?: boolean
     readonly routing?: "automatic" | "lanes"
     readonly form?: "slide" | "poster"
@@ -381,10 +383,19 @@ export function zoneLayout(
         `${name} sits within ${within}, which must hold all its columns: choose a column zone that covers them, or leave within empty`,
       )
   }
-  const keyFor = keysFor(parts, layers, zones)
+  const framed =
+    frame !== undefined &&
+    frame.trim() !== "" &&
+    ![...layers, ...parts.map(({ name }) => name.trim()), ...zones.map(({ name }) => name.trim())].includes(
+      frame.trim(),
+    )
+      ? frame.trim()
+      : undefined
+  const keyFor = keysFor(parts, layers, framed === undefined ? zones : [...zones, { name: framed, icon: "" }])
   if (form === "poster") {
     return posterLayout(
       {
+        ...(framed === undefined ? {} : { frame: framed }),
         members: membersOf(zoned, columnZones, layers),
         parts,
         bands,

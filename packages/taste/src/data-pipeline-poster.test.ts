@@ -97,7 +97,7 @@ describe("data-pipeline poster", () => {
       expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24)
     })
 
-  it("numbers every link with a badge in a gutter between stage columns, beside its own line", () => {
+  it("numbers every link with a badge in a gutter between stage columns, centred on its own line", () => {
     const drawn = laid(poster)
     const columns = boxesOf(drawn, (name) => poster.elements.some(({ layer }) => layer === name))
     const cards = boxesOf(drawn, (name) => poster.elements.some((part) => part.name === name))
@@ -115,14 +115,15 @@ describe("data-pipeline poster", () => {
       const { points } = boxesOf(drawn, (each) => each === name.replace(/ step \d+$/, ""))[0]!
       expect(points.length, name).toBeGreaterThan(1)
       const segments = points.slice(1).map((end, index) => [points[index]!, end] as const)
-      const hidden = segments.filter(
+      const centre = { x: box.x + box.w / 2, y: box.y + box.h / 2 }
+      const carried = segments.filter(
         ([a, b]) =>
-          Math.min(a.x, b.x) < box.x + box.w &&
-          Math.max(a.x, b.x) > box.x &&
-          Math.min(a.y, b.y) < box.y + box.h &&
-          Math.max(a.y, b.y) > box.y,
+          Math.min(a.x, b.x) - 1 <= centre.x &&
+          centre.x <= Math.max(a.x, b.x) + 1 &&
+          Math.min(a.y, b.y) - 1 <= centre.y &&
+          centre.y <= Math.max(a.y, b.y) + 1,
       )
-      expect(hidden, `${name} sits on its own line`).toEqual([])
+      expect(carried.length, `${name} sits on its own line`).toBeGreaterThan(0)
     }
     const page = boxesOf(drawn, (name) => name === "Data pipeline")[0]!.box
     for (const { box } of badges) expect(inside(box, page)).toBe(true)

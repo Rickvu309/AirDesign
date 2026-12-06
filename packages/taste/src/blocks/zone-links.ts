@@ -68,11 +68,26 @@ export function linkRoom(cables: readonly Cable[], step: number, kit: Kit) {
   return { labels, top: long === 0 ? 0 : step * (long + 1) }
 }
 
+function nested(
+  users: readonly number[],
+  ranks: readonly (readonly [number, number])[],
+  spanOf: (index: number) => readonly [number, number],
+) {
+  const key = (index: number) => {
+    const [start, end] = spanOf(index)
+    const [from, to] = ranks[index]!
+    const turn = Math.sign(end - start) * Math.sign(to - from)
+    return turn === 0 ? 0 : -turn * start
+  }
+  return users.toSorted((one, two) => key(one) - key(two))
+}
+
 function gutterLanes(
   ranks: readonly (readonly [number, number])[],
   gutters: ReadonlyMap<number, Gutter>,
   step: number,
   padding: number,
+  spanOf?: (index: number) => readonly [number, number],
 ) {
   const taken = new Map<number, number[]>()
   const each = ranks.map(([from, to], index) => {
@@ -90,7 +105,7 @@ function gutterLanes(
   return each.map((ends, index): readonly Channel[] => {
     const lane = (rank: number): Channel => {
       const { left, right } = gutters.get(rank)!
-      const users = taken.get(rank)!
+      const users = spanOf === undefined ? taken.get(rank)! : nested(taken.get(rank)!, ranks, spanOf)
       const width = right - left
       const slots = users.length + 1
       const inset = Math.min(padding, Math.max(0, (width - slots * step) * fixedFacts.half))
@@ -269,7 +284,11 @@ export function zoneArrows(
   return { lines, lanes, short }
 }
 
-export type LaneAnchor = Gutter & { readonly y: number; readonly lower: boolean }
+export type LaneAnchor = Gutter & {
+  readonly y: number
+  readonly lower: boolean
+  readonly path: readonly { readonly x: number; readonly y: number }[]
+}
 export type LinkLook = { readonly active: boolean; readonly label: string }
 
 export function zoneLinks(
@@ -299,8 +318,6 @@ export function zoneLinks(
 } {
   const ranks = links.map(({ from, to }) => [rankOf.get(from)!, rankOf.get(to)!] as const)
   const step = kit.number("{space.100}")
-  const routed = fixed ? gutterLanes(ranks, gutters, step, 0) : undefined
-  const long = ranks.filter(([from, to]) => Math.abs(from - to) > 1).length
   const lanes = new Map<string, readonly Channel[]>()
   const anchors = new Map<string, LaneAnchor>()
   const port = (part: string, other: string, index: number) => {
@@ -316,6 +333,13 @@ export function zoneLinks(
     const slot = sharing.indexOf(index)
     return parallel ? (slot + 1 / 2) / sharing.length : (slot + 1) / (sharing.length + 1)
   }
+  const spanOf = (index: number): readonly [number, number] => {
+    const { from, to } = links[index]!
+    const [start, end] = ranks[index]!
+    return [portY(from, start, port(from, to, index)), portY(to, end, port(to, from, index))]
+  }
+  const routed = fixed ? gutterLanes(ranks, gutters, step, 0, lookFor === undefined ? undefined : spanOf) : undefined
+  const long = ranks.filter(([from, to]) => Math.abs(from - to) > 1).length
   const top = fixed && long > 0 ? step * (long + 1) : 0
   const lines = links.map((link, index) => {
     const { from, to, over } = link
@@ -360,6 +384,12 @@ export function zoneLinks(
         right: level ? gutter.right : Math.max(edge, channel),
         y: atEnd ? endY : y,
         lower: level || (branches && along !== 1 / 2) ? along > 1 / 2 : lower,
+        path: [
+          { x: first, y },
+          { x: channel, y },
+          { x: channel, y: endY },
+          { x: last, y: endY },
+        ],
       })
       const strokes = arrow.props?.strokes
       const labelShare = kit.number("{sizing.stepRoute.labelAt}")

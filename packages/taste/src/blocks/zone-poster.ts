@@ -30,7 +30,11 @@ function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, ico
   const width = cardWidth - inset - icon
   const shown = shownName(part).trim()
   const kind = cards === "labelled" ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
-  const name = kind === "" ? `**${shown}**` : `${kind}\n**${shown}**`
+  const joined = joinLastWords(shown)
+  const pair = joined.slice(joined.lastIndexOf(" ") + 1)
+  const tall = (words: string) => kit.labelSize(`**${words}**`, "caption", width).h
+  const held = kit.labelSize(`**${pair}**`, "caption").w <= width && tall(joined) <= tall(shown) ? joined : shown
+  const name = kind === "" ? `**${held}**` : `${kind}\n**${held}**`
   const job = part.does.trim()
   const words = `${name}\n${job}`
   const needed = kit.labelSize(words, "caption", width).h
@@ -95,7 +99,7 @@ function layOut(
 }
 
 function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, shaded: readonly string[]) {
-  const { inset, heading, iconSide, clearance, labelInset } = sizes
+  const { inset, heading, iconSide, clearance, labelInset, text } = sizes
   const cards = new Map<string, Boxed>()
   const boundaries: Boxed[] = []
   const headings: Rect[] = []
@@ -145,12 +149,12 @@ function compose(layout: Layout, kit: Kit, keyFor: KeyFor, sizes: PosterSizes, s
                   h: iconSide,
                 }),
               ]),
-          posterText(`${key} heading`, `**${node.name}**`, {
-            x: inset + iconSpace,
-            y: inset / 2,
-            w: at.w - 2 * inset - iconSpace,
-            h: heading,
-          }),
+          posterText(
+            `${key} heading`,
+            `**${node.name}**`,
+            { x: inset + iconSpace, y: inset / 2, w: at.w - 2 * inset - iconSpace, h: heading },
+            { size: text },
+          ),
           ...walk(node.inner, area.x + inset, area.y + heading + inset, descendants).map((child) => {
             const rect = child.props?.box
             if (typeof rect !== "object" || typeof rect.x !== "number" || typeof rect.y !== "number") return child
@@ -188,10 +192,12 @@ export function posterLayout(
     keyFor,
     cards: cardText = "labelled",
     shaded = [],
+    frame,
     refuse,
   }: {
     readonly cards?: CardText
     readonly shaded?: readonly string[]
+    readonly frame?: string
     readonly members: readonly Member[]
     readonly bands?: readonly Band[]
     readonly within?: ReadonlyMap<string, string>
@@ -210,22 +216,49 @@ export function posterLayout(
   const steps = emphasise ? [] : pathSteps(path, links, refuse)
   const width = steps.length === 0 ? page.w : page.w - stepsWidth - gap
   const room = { x: 0, y: 0, w: width, h: page.h }
+  const offset = frame === undefined ? { x: 0, y: 0 } : { x: sizes.inset, y: sizes.heading + sizes.inset }
+  const inner = { w: room.w - 2 * offset.x, h: room.h - offset.y - offset.x }
   const banded =
     bands.length === 0 && !spread
       ? undefined
       : bandedLayout(
-          { members, parts, bands, within, room, shaped: (part) => cardWords(part, kit, sizes, cardText), refuse },
+          {
+            members,
+            parts,
+            bands,
+            within,
+            room: inner,
+            shaped: (part) => cardWords(part, kit, sizes, cardText),
+            refuse,
+          },
           kit,
           sizes,
         )
-  const layout = banded?.layout ?? layOut(members, parts, width, kit, sizes, cardText)
+  const drawn = banded?.layout ?? layOut(members, parts, inner.w, kit, sizes, cardText)
+  const layout: Layout =
+    frame === undefined
+      ? drawn
+      : {
+          w: drawn.w + 2 * offset.x,
+          h: drawn.h + offset.y + offset.x,
+          nodes: [
+            {
+              at: { x: 0, y: 0, w: drawn.w + 2 * offset.x, h: drawn.h + offset.y + offset.x },
+              node: { kind: "zone", name: frame, icon: "", inner: drawn },
+            },
+          ],
+        }
   if (layout.h > page.h)
     refuse("elements", `these zones need ${String(layout.h)} px of height and the poster has ${String(page.h)}`)
   const composed = compose(layout, kit, keyFor, sizes, shaded)
   const labelRoom =
     cardText === "labelled" ? { ...sizes, labelInset: sizes.labelInset + kit.number("{space.200}") } : sizes
+  const shifted = banded && {
+    placed: banded.placed.map((band) => ({ ...band, x: band.x + offset.x, y: band.y + offset.y })),
+    sides: (band: Band) => banded.sides(band).map((edge) => edge + offset.x),
+  }
   const marked =
-    banded && bands.length > 0 ? bandMarks(banded.placed, banded.sides, keyFor, kit, sizes, refuse) : undefined
+    shifted && bands.length > 0 ? bandMarks(shifted.placed, shifted.sides, keyFor, kit, sizes, refuse) : undefined
   const cards = new Map(
     [...composed.cards].map(([name, { at, inside }]) => {
       const band = parts.find((part) => part.name === name)?.zone?.trim() ?? ""

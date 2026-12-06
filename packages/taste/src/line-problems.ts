@@ -32,7 +32,13 @@ type Connector = {
   readonly gapped: boolean
   readonly elbow: boolean
 }
-type Box = { readonly id: NodeId; readonly w: number; readonly h: number; readonly local: Matrix }
+type Box = {
+  readonly id: NodeId
+  readonly w: number
+  readonly h: number
+  readonly local: Matrix
+  readonly disc?: { readonly centre: Point; readonly slack: number }
+}
 
 const allowedCrossings = counts({ slide: 0, poster: 9 })
 const tolerance = fixedFacts.connectorTolerance
@@ -72,7 +78,21 @@ function geometryOf(doom: Doom, layers: readonly Resolved[]) {
           })
         }
       } else if ((geometry === null || geometry.kind === "rect") && box.w > 0 && box.h > 0 && !layer.mask) {
-        const rect = { id, w: box.w, h: box.h, local: invertMatrix(frame) }
+        const round = near(box.w, box.h) && layer.radius.every((corner) => corner >= box.w / 2 - tolerance)
+        const rect = {
+          id,
+          w: box.w,
+          h: box.h,
+          local: invertMatrix(frame),
+          ...(round
+            ? {
+                disc: {
+                  centre: applyMatrix(frame, { x: box.w / 2, y: box.h / 2 }),
+                  slack: box.w * fixedFacts.half * fixedFacts.half,
+                },
+              }
+            : {}),
+        }
         boxes.set(id, rect)
         if (visibleStroke || layer.fills.some(({ opacity }) => opacity > 0)) obstacles.push(rect)
       }
@@ -108,6 +128,19 @@ function throughBox([from, to]: Segment, { local, w, h }: Box): boolean {
     if (enter >= leave) return false
   }
   return (leave - enter) * Math.hypot(b.x - a.x, b.y - a.y) > tolerance
+}
+
+function centredOn(segments: readonly Segment[], disc: Box["disc"]): boolean {
+  if (disc === undefined) return false
+  const { centre, slack } = disc
+  return segments.some(([from, to]) => {
+    const span = vector(from, to)
+    const length = Math.hypot(span.x, span.y)
+    if (near(length, 0)) return false
+    const offset = vector(from, centre)
+    const along = (offset.x * span.x + offset.y * span.y) / (length * length)
+    return along >= 0 && along <= 1 && Math.abs(cross(span, offset)) / length <= slack
+  })
 }
 
 function attached(doom: Doom, ends: readonly End[]): ReadonlySet<NodeId> {
@@ -204,7 +237,7 @@ export function lineProblems(
     if (segments.length === 0) continue
     const exempt = attached(doom, ends)
     for (const box of obstacles)
-      if (!exempt.has(box.id) && segments.some((segment) => throughBox(segment, box)))
+      if (!exempt.has(box.id) && !centredOn(segments, box.disc) && segments.some((segment) => throughBox(segment, box)))
         problems.push({ code: "line-behind-box", node, with: box.id })
     if (line.elbow) {
       const count = bendsOf(segments)

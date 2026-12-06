@@ -142,6 +142,8 @@ const spec: StageBlock = {
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
+    { part: "swatch", props: { mark: "part" }, words: "Service" },
+    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: fans each event out to every subscription" },
     { part: "arrow", words: "Event hand-off, numbered as in Steps" },
   ],
   minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },

@@ -1,6 +1,7 @@
 import { BlockPropertyError, counts, filled, items } from "../block-props.js"
 import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
+import { posterFills } from "./poster-fill.js"
 import { buildStageBlock, stageFormOf, stageSize, type StageBlock, type StageInput } from "./stage-block.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
@@ -180,6 +181,7 @@ export const ciCdPipeline = defineBlock({
   layout: "graph",
   fitWidth: true,
   formOf,
+  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: { w: "{sizing.ciCdPipeline.minimum.w}", h: "{sizing.ciCdPipeline.minimum.h}" },
   props: {
     size: stageSize,

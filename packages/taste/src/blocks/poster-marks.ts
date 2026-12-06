@@ -16,6 +16,7 @@ export function posterSizes(kit: Kit) {
     stepsWidth: kit.number("{sizing.zonePoster.steps.w}"),
     iconSide: kit.number("{sizing.zonePoster.icon}"),
     badgeSide: kit.number("{sizing.zonePoster.badge}"),
+    text: kit.number("{sizing.zonePoster.text}"),
     gap: kit.number("{layout.zonePoster.gap}"),
     inset: kit.number("{layout.zonePoster.inset}"),
     heading: kit.number("{layout.zonePoster.heading}"),
@@ -43,7 +44,7 @@ export function posterText(
   name: string,
   words: string,
   at: Rect,
-  look: { readonly center?: boolean; readonly color?: Ink; readonly top?: boolean } = {},
+  look: { readonly center?: boolean; readonly color?: Ink; readonly top?: boolean; readonly size?: number } = {},
 ): Child {
   const value = textFromMarkdown(words, "caption")
   const color: Ink = look.color ?? { var: "text" }
@@ -59,15 +60,29 @@ export function posterText(
         padding: noPadding,
         resize: "fixed",
         alignV: look.top ? "top" : "center",
-        spans: spans.map((span) => ({ ...span, size: "{size.24}", color })),
+        spans: spans.map((span) => ({
+          ...span,
+          size: look.size === undefined ? "{size.24}" : `{size.${String(look.size)}}`,
+          color,
+        })),
         paras: value.paras.map((para) => ({ ...para, align: look.center ? "center" : "left" })),
       },
     },
   })
 }
 
-export function badge(name: string, number: number, at: Rect, { disc, ink }: BadgeColors = zoneBadge): Child {
-  const label = posterText(name, `**${String(number)}**`, at, { color: ink, center: true })
+export function badge(
+  name: string,
+  number: number,
+  at: Rect,
+  { disc, ink }: BadgeColors = zoneBadge,
+  size?: number,
+): Child {
+  const label = posterText(name, `**${String(number)}**`, at, {
+    color: ink,
+    center: true,
+    ...(size === undefined ? {} : { size }),
+  })
   return drawBlock({
     type: "shape",
     name,
@@ -119,7 +134,7 @@ export function posterCard(
     look = plainCard,
     pad,
   }: { readonly icon: string; readonly words: string; readonly look?: CardLook; readonly pad?: number },
-  { inset, iconSide }: PosterSizes,
+  { inset, iconSide, text }: PosterSizes,
 ): Child {
   const side = pad ?? inset / 2
   const iconSpace = icon === "" ? 0 : iconSide + inset / 2
@@ -131,7 +146,12 @@ export function posterCard(
       ...(icon === ""
         ? []
         : [posterIcon(`${key} icon`, icon, { x: side, y: (at.h - iconSide) / 2, w: iconSide, h: iconSide })]),
-      posterText(`${key} label`, words, { x: side + iconSpace, y: 0, w: at.w - 2 * side - iconSpace, h: at.h }),
+      posterText(
+        `${key} label`,
+        words,
+        { x: side + iconSpace, y: 0, w: at.w - 2 * side - iconSpace, h: at.h },
+        { size: text },
+      ),
     ],
   })
 }
@@ -151,7 +171,7 @@ export function stepsPanel(
   refuse: Refuse,
   sizes: PosterSizes,
 ): { readonly frame: LayoutFrame; readonly height: number } {
-  const { gap, badgeSide, stepGutter, stepGap, badgeColors } = sizes
+  const { gap, badgeSide, stepGutter, stepGap, badgeColors, text } = sizes
   const columnWidth = (width - (columns - 1) * gap) / columns
   const perColumn = Math.ceil(steps.length / columns)
   const ends: number[] = []
@@ -170,15 +190,20 @@ export function stepsPanel(
     const at = y
     y += Math.max(badgeSide, h) + stepGap
     return [
-      badge(`Step ${String(index + 1)}`, index + 1, { x: left, y: at, w: badgeSide, h: badgeSide }, badgeColors),
-      firstLine
+      badge(`Step ${String(index + 1)}`, index + 1, { x: left, y: at, w: badgeSide, h: badgeSide }, badgeColors, text),
+      firstLine || h > badgeSide
         ? posterText(
             `Step ${String(index + 1)} description`,
             words,
             { x: left + stepGutter, y: at + lift, w, h },
-            { top: true },
+            { top: true, size: text },
           )
-        : posterText(`Step ${String(index + 1)} description`, words, { x: left + stepGutter, y: at, w, h }),
+        : posterText(
+            `Step ${String(index + 1)} description`,
+            words,
+            { x: left + stepGutter, y: at, w, h: badgeSide },
+            { size: text },
+          ),
     ]
   })
   const height = Math.max(y, ...ends)
@@ -189,7 +214,10 @@ export function stepsPanel(
       type: "frame",
       name: "Steps",
       props: { ...place({ x, y: top, w: width, h: height }), layout: { mode: "none" } },
-      children: [posterText("Steps heading", "**Steps**", { x: 0, y: 0, w: heading, h: badgeSide }), ...rows],
+      children: [
+        posterText("Steps heading", "**Steps**", { x: 0, y: 0, w: heading, h: badgeSide }, { size: text }),
+        ...rows,
+      ],
     },
     height,
   }

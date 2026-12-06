@@ -51,6 +51,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly forms?: readonly [F, ...F[]]
   readonly formOf?: (props: Values<S>) => string | undefined
   readonly fitWidth?: true
+  readonly fill?: (props: Values<S>, kit: Kit) => readonly Kit[]
   readonly build: (props: Values<S>, kit: Kit, form: F, width?: number) => LayoutFrame | PartNode
   readonly advice?: string
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
@@ -89,6 +90,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     forms,
     get variantProps() {
       return variantProps()
+    },
+    fillsOf(raw: unknown, kit: Kit): readonly Kit[] {
+      return definition.fill === undefined ? [] : definition.fill(read(raw), kit)
     },
     minimumOf(form: string, kit: Kit, raw?: unknown): Minimum {
       const props = raw === undefined ? (defaults ??= read({})) : read(raw)

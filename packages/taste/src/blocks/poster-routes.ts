@@ -1,5 +1,6 @@
 import type { Point } from "@airdesign/doom"
 import { counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import { drawBlock, type Child, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { badge, posterText, type PosterSizes } from "./poster-marks.js"
@@ -38,6 +39,15 @@ function routingOf(kit: Kit) {
     bendScale: kit.number("{layout.zonePoster.route.bendScale}"),
     labelScale: kit.number("{layout.zonePoster.route.labelScale}"),
     labelGap: kit.number("{space.050}"),
+    endLeast: kit.number("{layout.zonePoster.route.endLeast}"),
+    badgeShares: [
+      fixedFacts.half,
+      ...["third", "twoThirds", "quarter", "threeQuarters"].map((name) =>
+        kit.number(`{layout.zonePoster.badge.${name}}`),
+      ),
+      0,
+      1,
+    ],
   }
 }
 
@@ -125,13 +135,48 @@ function lanesOf(
   }
 }
 
+function facing(from: Rect, to: Rect, keep: (route: Route) => void, { clearance }: Routing) {
+  for (const axis of ["x", "y"] as const) {
+    const cross = axis === "x" ? "y" : "x"
+    const length = axis === "x" ? "w" : "h"
+    const breadth = axis === "x" ? "h" : "w"
+    const low = Math.max(from[cross], to[cross]) + clearance
+    const high = Math.min(from[cross] + from[breadth], to[cross] + to[breadth]) - clearance
+    if (low > high) continue
+    const forward = to[axis] - (from[axis] + from[length]) >= clearance
+    const backward = from[axis] - (to[axis] + to[length]) >= clearance
+    if (!forward && !backward) continue
+    const at = Math.round((low + high) / 2)
+    const [out, back]: readonly [Side, Side] =
+      axis === "x" ? (forward ? ["r", "l"] : ["l", "r"]) : forward ? ["b", "t"] : ["t", "b"]
+    const port = (box: Rect, site: Side): Port => ({
+      site,
+      along: (at - box[cross]) / box[breadth],
+      at: {
+        [axis]: site === "r" || site === "b" ? box[axis] + box[length] : box[axis],
+        [cross]: at,
+      } as Point,
+    })
+    const start = port(from, out)
+    const end = port(to, back)
+    keep({
+      start,
+      end,
+      channels: [{ axis, at: (start.at[axis] + end.at[axis]) / 2 }],
+      segments: [[start.at, end.at]],
+    })
+  }
+}
+
 function candidates(
   from: Rect,
   to: Rect,
   lanes: ReturnType<typeof lanesOf>,
   keep: (route: Route) => void,
-  { clearance, shares }: Routing,
+  routing: Routing,
 ) {
+  const { clearance, shares } = routing
+  facing(from, to, keep, routing)
   for (const start of portsOf(from, shares)) {
     const axis = axisOf(start.site)
     const cross = axis === "x" ? "y" : "x"
@@ -181,6 +226,14 @@ function candidates(
   }
 }
 
+function crossed([a, b]: Segment, [c, d]: Segment) {
+  if ((a.x === b.x) === (c.x === d.x)) return false
+  const [h, v] = a.y === b.y ? [[a, b] as const, [c, d] as const] : [[c, d] as const, [a, b] as const]
+  const [left, right] = span(h[0].x, h[1].x)
+  const [top, bottom] = span(v[0].y, v[1].y)
+  return v[0].x > left && v[0].x < right && h[0].y > top && h[0].y < bottom
+}
+
 function overlap(a: Rect, b: Rect) {
   return meets(a.x, a.x + a.w, b.x, b.x + b.w) && meets(a.y, a.y + a.h, b.y, b.y + b.h)
 }
@@ -201,7 +254,19 @@ export function posterRouter(
   const lanes = lanesOf(cards, room, routing, frames, apart)
   const used: Segment[] = []
   const markers: Rect[] = []
-  return (from: Rect, to: Rect, obstacles: readonly Rect[], label: { readonly w: number; readonly h: number }) => {
+  const outside = (marker: Rect) =>
+    marker.x < room.x ||
+    marker.x + marker.w > room.x + room.w ||
+    marker.y < room.y ||
+    marker.y + marker.h > room.y + room.h
+  return (
+    from: Rect,
+    to: Rect,
+    obstacles: readonly Rect[],
+    label: { readonly w: number; readonly h: number },
+    onLine = false,
+    strict = true,
+  ) => {
     let best: { readonly route: Route; readonly cost: number; readonly marker: Rect } | undefined
     const blocked = [...obstacles, ...markers, from, to]
     const crowded = [...ink, ...markers]
@@ -211,6 +276,8 @@ export function posterRouter(
       lanes,
       (route) => {
         if (route.segments.some((segment) => blocked.some((box) => hits(segment, box)))) return
+        const ends = [route.segments[0]!, route.segments.at(-1)!]
+        if (strict && route.segments.length > 1 && ends.some((end) => distance(end) < routing.endLeast)) return
         const total = route.segments.reduce((sum, segment) => sum + distance(segment), 0)
         const crossings = route.segments.reduce(
           (sum, segment) => sum + used.reduce((more, other) => more + costOf(segment, other, routing), 0),
@@ -218,6 +285,37 @@ export function posterRouter(
         )
         const base = total / lengthScale + route.segments.length / bendScale + crossings
         if (best !== undefined && base >= best.cost) return
+        if (onLine) {
+          const longest = Math.max(...route.segments.map(distance))
+          for (const segment of route.segments) {
+            const [a, b] = segment
+            const length = distance(segment)
+            const along = a.x === b.x ? label.h : label.w
+            const room = length - along - 2 * routing.endLeast
+            if (room < 0) continue
+            for (const share of routing.badgeShares) {
+              const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+              const shift = (share - 1 / 2) * room
+              const unit = { x: Math.sign(b.x - a.x), y: Math.sign(b.y - a.y) }
+              const marker = {
+                x: middle.x + unit.x * shift - label.w / 2,
+                y: middle.y + unit.y * shift - label.h / 2,
+                ...label,
+              }
+              if (
+                crowded.some((box) => overlap(marker, box)) ||
+                [...used, ...route.segments.filter((other) => other !== segment)].some((other) =>
+                  hits(other, marker),
+                ) ||
+                outside(marker)
+              )
+                continue
+              const cost = base + (longest - length) / lengthScale + Math.abs(share - 1 / 2) / labelScale
+              if (best === undefined || cost < best.cost) best = { route, cost, marker }
+            }
+          }
+          return
+        }
         let walked = 0
         for (const segment of route.segments) {
           const [a, b] = segment
@@ -234,10 +332,7 @@ export function posterRouter(
               if (
                 crowded.some((box) => overlap(marker, box)) ||
                 [...used, ...route.segments].some((segment) => hits(segment, marker)) ||
-                marker.x < room.x ||
-                marker.x + marker.w > room.x + room.w ||
-                marker.y < room.y ||
-                marker.y + marker.h > room.y + room.h
+                outside(marker)
               )
                 continue
               const cost = base + Math.abs((walked + share * length) / total - 1 / 2) / labelScale
@@ -290,7 +385,7 @@ export function routeLinks<L extends PosterLink>(
     readonly refuse: (field: string, note: string) => never
   },
   kit: Kit,
-  { badgeSide, rim, labelInset, badgeColors }: PosterSizes,
+  { badgeSide, rim, labelInset, badgeColors, text }: PosterSizes,
 ): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const cardBoxes = [...cards.values()].map(({ at }) => at)
   const zoneBoxes = boundaries.map(({ at }) => at)
@@ -306,7 +401,7 @@ export function routeLinks<L extends PosterLink>(
     const end = cards.get(to)?.at
     return start === undefined || end === undefined ? 0 : Math.abs(start.x - end.x) + Math.abs(start.y - end.y)
   }
-  const plan = (order: readonly L[]) => {
+  const plan = (order: readonly L[], onLine = true) => {
     const route = posterRouter(
       [...cardBoxes, ...zoneBoxes],
       [...cardBoxes, ...headings, ...rims, ...keepClear],
@@ -331,20 +426,42 @@ export function routeLinks<L extends PosterLink>(
       ].map(({ at }) => at)
       const labelSize =
         number > 0 ? { w: badgeSide, h: badgeSide } : { w: Math.ceil(w) + labelInset, h: Math.ceil(h) + rim }
-      const routed = route(start.at, end.at, [...obstacles, ...headings], labelSize)
+      const around = [...obstacles, ...headings]
+      const routed =
+        (number > 0 && onLine ? route(start.at, end.at, around, labelSize, true) : undefined) ??
+        route(start.at, end.at, around, labelSize) ??
+        route(start.at, end.at, around, labelSize, false, false)
       return { link, label, number, routed }
     })
     return planned
   }
   const byLength = links.toSorted((a, b) => (routeApart ? length(a) - length(b) : length(b) - length(a)))
-  let order = byLength
-  let planned = plan(order)
-  for (let attempt = 0; attempt < routeLimit.attempts; attempt += 1) {
-    const failed = planned.find(({ routed }) => routed === undefined)
-    if (failed === undefined) break
-    order = [failed.link, ...order.filter((link) => link !== failed.link)]
-    planned = plan(order)
+  const settled = (onLine: boolean) => {
+    let order = byLength
+    let planned = plan(order, onLine)
+    for (let attempt = 0; attempt < routeLimit.attempts; attempt += 1) {
+      const failed = planned.find(({ routed }) => routed === undefined)
+      if (failed === undefined) break
+      order = [failed.link, ...order.filter((link) => link !== failed.link)]
+      planned = plan(order, onLine)
+    }
+    return planned
   }
+  const crossingsOf = (planned: ReturnType<typeof settled>) => {
+    const routes = planned.map(({ routed }) => routed?.segments ?? [])
+    return routes.reduce(
+      (sum, segments, at) =>
+        sum +
+        routes
+          .slice(at + 1)
+          .flat()
+          .reduce((more, other) => more + segments.filter((segment) => crossed(segment, other)).length, 0),
+      routes.some((segments) => segments.length === 0) ? Infinity : 0,
+    )
+  }
+  const onLine = settled(true)
+  const beside = crossingsOf(onLine) === 0 ? onLine : settled(false)
+  const planned = crossingsOf(beside) < crossingsOf(onLine) ? beside : onLine
   const arrows = planned.flatMap(({ link: { from, to }, label, number, routed }) => {
     if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
     const name = `${keyFor(from)} to ${keyFor(to)}`
@@ -381,8 +498,8 @@ export function routeLinks<L extends PosterLink>(
     }
     const mark =
       number > 0
-        ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors)
-        : posterText(`${name} protocol`, label, routed.marker, { center: true })
+        ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors, text)
+        : posterText(`${name} protocol`, label, routed.marker, { center: true, size: text })
     return [drawBlock(node), mark]
   })
   return { arrows, lanes }

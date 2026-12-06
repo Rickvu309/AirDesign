@@ -5,6 +5,7 @@ import type { LegendEntry } from "../parts/legend.js"
 import { linkKey } from "./card-labels.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { posterFills } from "./poster-fill.js"
 import { failoverPoster } from "./failover-poster.js"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
@@ -133,6 +134,7 @@ export const highAvailability = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   formOf,
+  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
     formOf(props) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -178,7 +180,9 @@ export const highAvailability = defineBlock({
         {
           name: "High availability poster",
           title,
-          note: `${region.trim()} · normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          note: "",
+          region: `${region.trim()} · normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          group: elements.find((part) => zoneOf(part) !== "")!.layer.trim(),
           parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
           bands: zones.map(drawn),
           links,

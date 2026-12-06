@@ -190,7 +190,7 @@ export function bandMarks(
   sizes: PosterSizes,
   refuse: Refuse,
 ): { readonly marks: readonly Child[]; readonly boundaries: readonly Boxed[]; readonly headings: readonly Rect[] } {
-  const { inset, heading, iconSide, clearance, labelInset } = sizes
+  const { inset, heading, iconSide, clearance, labelInset, text } = sizes
   const overhang = kit.number("{space.200}")
   const strokes = [{ kind: "solid", color: { var: "text2" } }] as const
   const stroke = { weight: "{stroke.hairline}", dash: "dash", align: "center" } as const
@@ -230,12 +230,12 @@ export function bandMarks(
           ...(icon === ""
             ? []
             : [posterIcon(`${key} icon`, icon, { x: start - x, y: inset, w: iconSide, h: iconSide })]),
-          posterText(`${key} heading`, `**${name}**`, {
-            x: start - x + iconSpace,
-            y: inset / 2,
-            w: Math.max(ink, room) - iconSpace,
-            h: heading,
-          }),
+          posterText(
+            `${key} heading`,
+            `**${name}**`,
+            { x: start - x + iconSpace, y: inset / 2, w: Math.max(ink, room) - iconSpace, h: heading },
+            { size: text },
+          ),
         ],
       }),
     ]

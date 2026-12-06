@@ -54,8 +54,11 @@ const bodyOf = (part: ZonePart, room: KindRoom) =>
 
 type CardRows = { readonly name: number; readonly body: number }
 
-function cardRowsOf(parts: readonly ZonePart[], width: number, kit: Kit, { iconSide }: PosterSizes): CardRows {
-  const name = Math.ceil(Math.max(iconSide, ...parts.map((part) => kit.labelSize(nameOf(part), "caption").h)))
+function cardRowsOf(parts: readonly ZonePart[], width: number, kit: Kit, { iconSide, inset }: PosterSizes): CardRows {
+  const nameWidth = (part: ZonePart) => width - (part.icon?.trim() ? iconSide + inset / 2 : 0)
+  const name = Math.ceil(
+    Math.max(iconSide, ...parts.map((part) => kit.labelSize(nameOf(part), "caption", nameWidth(part)).h)),
+  )
   const body = Math.ceil(
     Math.max(...parts.map((part) => kit.labelSize(bodyOf(part, { kit, width }), "caption", width).h)),
   )
@@ -78,7 +81,7 @@ function stageCard(
     readonly rows: CardRows
     readonly kit: Kit
   },
-  { inset, iconSide }: PosterSizes,
+  { inset, iconSide, text }: PosterSizes,
 ): Child {
   const icon = part.icon?.trim() ?? ""
   const top = (at.h - rows.name - rows.body) / 2
@@ -91,12 +94,17 @@ function stageCard(
       ...(icon === ""
         ? []
         : [posterIcon(`${key} icon`, icon, { x: pad, y: top + (rows.name - iconSide) / 2, w: iconSide, h: iconSide })]),
-      posterText(`${key} name`, nameOf(part), { x: nameX, y: top, w: at.w - nameX - pad, h: rows.name }),
+      posterText(
+        `${key} name`,
+        nameOf(part),
+        { x: nameX, y: top, w: at.w - nameX - pad, h: rows.name },
+        { size: text },
+      ),
       posterText(
         `${key} label`,
         bodyOf(part, { kit, width: at.w - 2 * pad }),
         { x: pad, y: top + rows.name, w: at.w - 2 * pad, h: rows.body },
-        { top: true },
+        { top: true, size: text },
       ),
     ],
   })
@@ -196,7 +204,7 @@ function bandChildren(
             to: (x - end.x) / end.w,
             labelAt: undefined,
           }),
-          badge(`${name} step ${String(number)}`, number, mark, sizes.badgeColors),
+          badge(`${name} step ${String(number)}`, number, mark, sizes.badgeColors, sizes.text),
         ]
       })
     })

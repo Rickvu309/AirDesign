@@ -1,7 +1,7 @@
 {
   "block": "observability-pipeline",
   "variant": "poster",
-  "definition": "sha256:2d048b91265409ec801f6e4baefb57e2d54f859ce66eedcd30768e04a8b02026",
+  "definition": "sha256:80b212b33151116b58bbf9994a6411296def84f02c576fb5ccacfaa277085f2d",
   "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
   "judge": {
     "vendor": "anthropic",
@@ -9,409 +9,822 @@
   },
   "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:055950364476e385c73e3541a61ef780c05eedfd3562afb22338c7ac40b23451",
-    "consulting": "sha256:2ea243d41ea2c95dc17832403c759b7af5a8536403882419ffbd39b2d4ddbd79",
-    "editorial": "sha256:59fc43a8bd61f69322aa89184e64efd319b1c4d47f44918808f45d9e66031ff1",
-    "midnight": "sha256:4aa3af6bfdb05cd58c61ff4173b26b3fce6c5e5f1fbfb307bff2470dbcabb409",
-    "neutral": "sha256:4d5f0097d4add0ea9a3411e504e9d9259f447bda14ef6ab441734fdc429019b9",
-    "technical": "sha256:ef282914a92645287b02e54f1d39eccfebf412d2883c0850a1d3bbd6a36aac9f"
+    "clinical": "sha256:a7e94d93400a1f2de940d97a60eacb18af89f71a09a7148ac6ae2d8d3c2b7316",
+    "consulting": "sha256:5fe9b384a1058a9731c4673a9d5c82550c889de4d11cd21899fc7ed173239381",
+    "editorial": "sha256:0343cd65d47dff43a2c18e46d999fc488873789cca3dbf8bb02f768fb0520016",
+    "midnight": "sha256:1609ffebcd1a787ce1b931a6a3cb7f228e3889e10a0b363e618b310edd9a8ab7",
+    "neutral": "sha256:0c03e12dd11ef17eb58708655c8ef05c8966d7413214246ef4eb71d2a3fd1a2c",
+    "technical": "sha256:d5de9581ad3ca0eb254a548f86287323951f48818c2a95602eda94cb1f33e550"
   },
   "answers": {
     "clinical": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Checkout latency pages on-call while logs and traces show where it starts' names checkout and the paging question."
+        "evidence": "Sans title 'Checkout latency pages on-call while logs and traces show where it starts' names the Checkout workload and the latency question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Logs, Metrics, Traces rows run Web pods, Checkout and Payments via steps 1, 2, 3 into Log agent, Scraper and Trace agent."
+        "evidence": "Bold row labels Logs, Metrics, Traces at the left each lead one source card (Web pods, Checkout, Payments) via steps 1-3 into its own collector."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Three OpenTelemetry collectors (Parses log lines, 15-second pulls, Samples 10%) each write via steps 4-6 to CloudWatch, Prometheus and X-Ray."
+        "evidence": "Logs go Log agent to CloudWatch, metrics Scraper to Prometheus, traces Trace agent to X-Ray, each by its own numbered arrow 4-6."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Trace view DASHBOARD GRAFANA takes step 10 from X-Ray and step 9 from Prometheus; Errors Logs Insights reads CloudWatch via step 7."
+        "evidence": "Trace view, kind 'DASHBOARD GRAFANA', is fed by step 10 from X-Ray and step 9 from Prometheus, so its backends are identifiable."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Step 8 from Prometheus reaches Grafana ALERT RULE 'Over 0.8 seconds', then step 11 sends to oncall-pages EventBridge in Respond."
+        "evidence": "Prometheus step 8 'Checks tail latency' feeds the Grafana ALERT RULE 'Over 0.8 seconds', which sends step 11 to oncall-pages in the Respond column."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Five stages Source to Respond hold service cards like Order API and Card service, following checkout to the on-call page."
+        "evidence": "Cards are services (Kubernetes pods, OpenTelemetry agents, backends, Grafana, oncall-pages) and run from Checkout sources through to the Respond page."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines dashed Stage and 'Signal hand-off, numbered as in Steps'; the Steps list explains each numbered disc 1-11."
+        "evidence": "All cards share one border; the key covers the dashed Stage box and the numbered hand-off arrow, and product icons are named by their cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black numbered discs sit on each arrow, e.g. disc 11 on the arrow from Grafana to oncall-pages."
+        "evidence": "Each name heads its own card (e.g. 'Errors' with LOGS INSIGHTS); badge 9 sits on the elbow from Prometheus down to Trace view."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps wording matches cards: 'Checks tail latency' for the alert, 'Shows slow traces' for Trace view, 'Writes logs' for CloudWatch."
+        "evidence": "Title's 'pages on-call' matches oncall-pages' 'Pages on-call'; title's 'latency' recurs in steps 2 'Exposes latency' and 8 'Checks tail latency'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a five-stage grid of bordered service cards with numbered arrows."
+        "evidence": "No horizontal bars: the clinical sheet is a three-lane card grid across five dashed stages."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the common 'API' in Order API appears; no new short form like 'OTel' is invented, OPENTELEMETRY is spelled out."
+        "evidence": "Only the established 'API' in 'Order API' appears; other labels are full words or product names like X-Ray and CloudWatch."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals in black discs and dark step text on white are high contrast."
+        "evidence": "Near-black text on pale gray cards and white page; slate stage headings like 'Store' and 'Respond' are clearly above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked segments: the key is a numbered Steps list plus Stage and hand-off swatches."
+        "evidence": "No stack: the key is a Stage swatch, a signal hand-off arrow and eleven numbered steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Steps list and swatch row sit directly on the white page with no enclosing box."
+        "evidence": "The Steps list in three rows sits on the white page with no frame around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Steps entries match arrows by printed number 1-11 in identical discs, not by colour."
+        "evidence": "Numbers 1-11 in black circles match the badges on the arrows; Stage vs hand-off differ by dashed outline vs arrow shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Steps text like 'Sends firing alert' is dark on white, above 4.5:1."
+        "evidence": "Key text such as 'Sends firing alert' is dark on white; digits including two-digit 10 and 11 are white on black circles."
       }
     },
     "consulting": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Serif title names checkout latency paging on-call and logs and traces locating the start."
+        "evidence": "Serif headline 'Checkout latency pages on-call while logs and traces show where it starts' names the Checkout workload and latency question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Bold Logs, Metrics, Traces lane labels; numbered arrows 1, 2, 3 carry each signal from its Kubernetes source to its OpenTelemetry agent."
+        "evidence": "Left-edge labels Logs, Metrics, Traces align with three gray rows; each source card connects by its own arrow to a separate OpenTelemetry collector."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Log agent, Scraper and Trace agent each forward (4, 5, 6) to a distinct BACKEND card: CloudWatch 30 days, Prometheus 15 days, X-Ray."
+        "evidence": "Scraper '15-second pulls' writes series to Prometheus (step 5); Log agent and Trace agent write to CloudWatch and X-Ray by steps 4 and 6."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Grafana Trace view reads X-Ray by arrow 10, with an elbow arrow 9 overlaying Prometheus latency."
+        "evidence": "The gray Trace view card labelled DASHBOARD GRAFANA receives arrow 10 from X-Ray, naming the backend it reads."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Alert rule card 'Over 0.8 seconds' checks Prometheus (8) and sends a firing alert (11) to EventBridge oncall-pages."
+        "evidence": "The Grafana card reads ALERT RULE 'Over 0.8 seconds', is fed from Prometheus by 8, and hands off by 11 to the oncall-pages DESTINATION card."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Grey bordered cards stay at service level, Checkout front end through Respond's oncall-pages, all for checkout."
+        "evidence": "Boxes stay at service level (Order API, Card service, CloudWatch, Grafana) and the path ends at oncall-pages under Respond."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Swatch row explains dashed Stage and numbered hand-off arrow; the Steps legend names each disc."
+        "evidence": "Gray cards share one outline; the key explains dashed Stage and the numbered gray arrow, nothing else needs decoding."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Disc 9 sits on the elbow from Prometheus down to Trace view, so it names that link only."
+        "evidence": "Card titles such as 'Prometheus' and 'Trace agent' sit in their own boxes; badges 1-11 sit on the gray connectors."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Finds failures' pairs with the Errors card and 'Writes series' with Prometheus, same plain terms."
+        "evidence": "Step 10 'Shows slow traces' matches the Traces lane and Trace view; 'Writes logs' matches the Logs row label."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars appear: grey service cards in dashed stage columns."
+        "evidence": "No horizontal bars in the consulting sheet; it is a grid of gray cards and arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No coined abbreviation; OPENTELEMETRY and LOGS INSIGHTS are spelled in full, 'API' is standard."
+        "evidence": "No coined short forms; 'API' is standard and the rest read 'Samples 10%', 'Keeps 15 days'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Numbered black discs with white digits and black step text on white pass AA easily."
+        "evidence": "Black text on light gray cards; gray stage headings on white still read clearly at AA."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: legend shows numbered steps 1-11 and two notation swatches."
+        "evidence": "No stacked chart: the key shows Stage and Signal hand-off samples plus eleven steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The Steps legend spans the bottom in four columns with no frame around it."
+        "evidence": "Steps and notation entries sit directly on white under the diagram, unframed."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Each step is matched to its arrow by the same digit in a disc."
+        "evidence": "Matching numerals connect key lines to arrows, and the Stage sample is a dashed outline rather than a colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Legend entries like 'Overlays latency' are black on white, high contrast."
+        "evidence": "Key entries like 'Overlays latency' are black sans on white."
       }
     },
     "editorial": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Serif title on cream names the checkout latency page and where logs and traces show it starts."
+        "evidence": "Cream page, serif title 'Checkout latency pages on-call while logs and traces show where it starts' names Checkout and its latency question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Logs, Metrics, Traces rows each send a brown arrow numbered 1, 2 or 3 from the beige source card to its agent."
+        "evidence": "Logs, Metrics, Traces labels at left head three beige rows; brown arrows 1-3 take each source into its own collector card."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Beige OpenTelemetry collector cards forward via 4, 5, 6 to their own backends CloudWatch, Prometheus and X-Ray."
+        "evidence": "Each lane has its own collector and backend: Log agent to CloudWatch 'Keeps 30 days', Scraper to Prometheus, Trace agent to X-Ray 'Indexes traces'."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Trace view dashboard reads X-Ray via arrow 10; arrow 9 drops from Prometheus to its top edge."
+        "evidence": "Trace view (DASHBOARD GRAFANA) receives step 10 from X-Ray and step 9, whose badge sits right before its arrowhead, from Prometheus."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Grafana ALERT RULE 'Over 0.8 seconds' fed by step 8 from Prometheus forwards step 11 to oncall-pages EventBridge."
+        "evidence": "Brown arrow 8 from Prometheus reaches Grafana ALERT RULE 'Over 0.8 seconds', and arrow 11 carries it to oncall-pages."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Beige service cards follow checkout from pods through stores and Grafana to Respond, without process-level detail."
+        "evidence": "Beige cards name services and surfaces only, running from Checkout front end to the Respond column's paging destination."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows dashed Stage and a brown arrow 'Signal hand-off, numbered as in Steps', with Steps defining 1-11."
+        "evidence": "All beige cards share one brown border; the key explains the dashed Stage outline and numbered brown arrow."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Disc 7 sits on the CloudWatch-to-Errors arrow, unambiguously naming that hand-off."
+        "evidence": "Labels head their beige cards, e.g. 'oncall-pages' with DESTINATION EVENTBRIDGE; step 9 badge sits beside the arrow into Trace view."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Emits spans' fits the Payments trace source and 'Writes traces' the X-Ray backend, matching card terms."
+        "evidence": "'Pages on-call' in the destination card matches the title's 'pages on-call'; 'Writes traces' matches the Traces lane label."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: beige cards and numbered arrows in five stages."
+        "evidence": "No horizontal bars: the editorial sheet is beige cards in three lanes across five dashed stages."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No new abbreviations on the cream poster; KUBERNETES, OPENTELEMETRY are written out and API is common."
+        "evidence": "Only the established 'API' appears; other text is full words and product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black discs with white digits and dark legend text on cream meet AA."
+        "evidence": "Dark brown-black text on beige cards and cream page; taupe stage headings like 'Collect' remain legible at AA."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the legend lists eleven numbered steps and two swatches."
+        "evidence": "No stack: the key on cream is a Stage swatch, a hand-off arrow and eleven steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Steps columns and swatches rest on the cream page with no surrounding border."
+        "evidence": "The Steps key sits on cream with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Matching uses printed step numbers in discs shared by arrows and legend."
+        "evidence": "Black numbered circles in the key match those on the brown arrows; Stage uses a dashed outline shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Checks tail latency' and other entries are dark on cream, above 4.5:1."
+        "evidence": "Key text such as 'Checks tail latency' is near-black on cream; numerals white on black."
       }
     },
     "midnight": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "White title on navy names checkout latency paging and logs and traces showing where it starts."
+        "evidence": "White title on navy, 'Checkout latency pages on-call while logs and traces show where it starts', names the workload and question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "White Logs, Metrics, Traces lanes; light arrows with white discs 1, 2, 3 go from source cards to separate agents."
+        "evidence": "White Logs, Metrics, Traces labels sit beside three navy rows; white badges 1-3 lead each source to its own collector."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Dark collector cards each forward (4, 5, 6) to a single backend: CloudWatch, Prometheus, X-Ray, none shared."
+        "evidence": "Gray arrows 4-6 carry logs to CloudWatch, series to Prometheus and traces to X-Ray, one backend per lane."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Trace view (DASHBOARD GRAFANA) reads X-Ray via disc 10 and Prometheus via disc 9's elbow."
+        "evidence": "Trace view DASHBOARD GRAFANA is reached by white badge 10 from X-Ray and badge 9 from Prometheus."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Disc 8 carries Prometheus into ALERT RULE 'Over 0.8 seconds'; disc 11 sends to oncall-pages in the Respond frame."
+        "evidence": "Badge 8 leads from Prometheus to Grafana ALERT RULE 'Over 0.8 seconds'; badge 11 continues to oncall-pages in Respond."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Navy service cards from Checkout front end to EventBridge destination keep to service and surface level."
+        "evidence": "Navy cards are services and surfaces; the Web pods card wraps 'Checkout / front end' and the path ends at paging."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Swatch row explains dashed Stage and numbered hand-off arrows; Steps list covers each white disc."
+        "evidence": "On navy, every card has the same thin gray outline, so the only marks to decode are the dashed column frames and gray numbered arrows, both listed in the key at bottom right."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White disc 5 sits on the Scraper-to-Prometheus arrow, naming that one link."
+        "evidence": "White labels sit inside their navy cards; 'Checkout front end' wraps to two lines but stays within Web pods."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Exposes latency' for Checkout Order API and 'Sends firing alert' for the destination use the cards' plain terms."
+        "evidence": "'Pages on-call' in oncall-pages matches the title; step 7 'Finds failures' fits the Errors card's 'Error log search'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; instead the navy poster shows thirteen dark slate cards with white discs 1-11 on the hand-off arrows."
+        "evidence": "No horizontal bars: the midnight sheet is navy cards in three lanes linked by gray arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented short forms on the dark poster; 'Checkout front end' wraps rather than abbreviating."
+        "evidence": "Only 'API' appears as an abbreviation, an established one; the rest are words and product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On the midnight background, step captions such as 'Overlays latency' are bright white, and the dark numerals inside white circles stay crisp, comfortably past 4.5:1."
+        "evidence": "White text on dark navy cards is high contrast; gray stage headings on near-black still exceed 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bars: legend is a numbered Steps list with Stage and hand-off swatches."
+        "evidence": "No stack: the key on navy has a dashed Stage sample, an arrow sample and eleven numbered lines."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Steps legend floats on navy with no box around it."
+        "evidence": "Steps key sits on navy with no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "White numbered discs in the legend match the same numbers on the arrows."
+        "evidence": "White numbered circles in the key match the white badges on arrows; Stage is a dashed outline."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Legend text in white on navy is high contrast."
+        "evidence": "Key text like 'Shows slow traces' is white on navy; dark numerals on white circles."
       }
     },
     "neutral": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Black sans title names checkout latency paging on-call and where logs and traces show it starts."
+        "evidence": "Wide Inter-style title 'Checkout latency pages on-call while logs and traces show where it starts' names Checkout and the latency question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Logs, Metrics, Traces lanes each send a grey arrow (steps 1-3) from Web pods, Checkout, Payments into a separate agent."
+        "evidence": "Logs, Metrics, Traces row labels lead to Web pods, Checkout and Payments; each enters its own OpenTelemetry collector via steps 1-3."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "OpenTelemetry Log agent, Scraper and Trace agent feed CloudWatch, Prometheus and X-Ray respectively via steps 4-6."
+        "evidence": "Trace agent 'Samples 10%' writes to X-Ray by step 6, while Log agent and Scraper feed CloudWatch and Prometheus separately."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Errors LOGS INSIGHTS reads CloudWatch through step 7; Trace view reads X-Ray through step 10."
+        "evidence": "Trace view labelled DASHBOARD GRAFANA is joined by step 10 from X-Ray and an elbow step 9 from Prometheus."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Grafana alert rule 'Over 0.8 seconds' evaluates Prometheus (step 8) and step 11 sends to EventBridge oncall-pages, Pages on-call."
+        "evidence": "Step 8 from Prometheus reaches Grafana ALERT RULE 'Over 0.8 seconds', and step 11 hands off to oncall-pages."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Light grey service cards span Source to Respond for checkout, with no code-level boxes."
+        "evidence": "Pale cards stay at service level and follow Checkout from Kubernetes sources to the Respond destination."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Stage and numbered hand-off swatches plus the Steps list explain frames, arrows and discs."
+        "evidence": "Cards share one gray-blue outline; the key covers the dashed Stage and numbered arrow; icons sit in named cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Disc 4 on the Log agent-to-CloudWatch arrow clearly identifies that hand-off."
+        "evidence": "'Checkout front end' fits on one line inside Web pods; each badge sits on its own arrow, 9 on the down elbow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Writes log lines' matches Log agent's 'Parses log lines'; 'Shows slow traces' matches Trace view."
+        "evidence": "Step 5 'Writes series' matches the Metrics lane; title's 'latency' recurs in 'Exposes latency' and 'Overlays latency'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; this neutral poster is five dashed stage columns of light grey service cards, e.g. Errors LOGS INSIGHTS and oncall-pages."
+        "evidence": "No horizontal bars: the neutral sheet is a lane-and-stage card grid."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use full terms such as EVENTBRIDGE and Samples 10%; only standard API appears."
+        "evidence": "Only the established 'API'; other text such as 'Indexes traces' is spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Plain black wording like 'Emits spans' and 'Writes logs' sits on a pure white page, roughly 18:1, so the neutral step legend is easily legible."
+        "evidence": "Black text on pale gray-blue cards; gray stage headings on white pass AA."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack exists: legend is eleven numbered steps in four columns."
+        "evidence": "No stacked bars on this sheet: instead it shows pale cards in Logs, Metrics and Traces rows with a Steps key of eleven numbered lines."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Legend sits on plain white below the stages without a frame."
+        "evidence": "The key sits unframed on white below the grid."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Digits in discs link legend entries to arrows, independent of colour."
+        "evidence": "Numbered black circles match arrow badges; Stage is a dashed outline shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Writes series' and other entries are black on white, high contrast."
+        "evidence": "Key text such as 'Writes series' is black on white."
       }
     },
     "technical": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Navy title on pale blue page names checkout latency paging on-call and logs and traces locating the start."
+        "evidence": "Pale blue-white page, title 'Checkout latency pages on-call while logs and traces show where it starts' names Checkout and the latency question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Logs, Metrics, Traces lanes carry slate arrows numbered 1-3 from pale blue source cards into their own agents."
+        "evidence": "Logs, Metrics, Traces labels sit left of three rows; navy badges 1-3 lead each source to its own collector card."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Each OpenTelemetry agent (Parses log lines, 15-second pulls, Samples 10%) writes to its own backend: CloudWatch, Prometheus, X-Ray."
+        "evidence": "Navy arrows 4-6 send logs to CloudWatch, series to Prometheus and traces to X-Ray, each lane with its own backend."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Trace view GRAFANA dashboard reads X-Ray via step 10; the step 9 elbow brings Prometheus latency to it."
+        "evidence": "Trace view, DASHBOARD GRAFANA, is fed by badge 10 from X-Ray and badge 9 on the elbow from Prometheus."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Step 8 from Prometheus into ALERT RULE 'Over 0.8 seconds', step 11 to Respond's oncall-pages EventBridge destination."
+        "evidence": "Navy badge 8 links Prometheus to Grafana ALERT RULE 'Over 0.8 seconds'; badge 11 carries it to oncall-pages."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Blue-grey service cards trace checkout from Order API and Card service to the paging destination, at service level."
+        "evidence": "Navy-outlined cards stay at service level; Web pods wraps 'Checkout / front end', and the chain ends at Respond."
       },
       "observability-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines dashed Stage and numbered slate hand-off arrows; the Steps list explains all eleven discs."
+        "evidence": "The key at bottom right shows a dashed 'Stage' swatch and a navy arrow 'Signal hand-off, numbered as in Steps'; cards use one uniform navy outline and the orange, pink and Grafana icons sit beside card names."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Disc 3 rests on the Payments-to-Trace agent arrow, identifying that hand-off."
+        "evidence": "Labels sit inside their navy-outlined cards; 'Checkout front end' wraps inside Web pods; badges sit on their arrows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Exposes latency' and 'Checks tail latency' reuse the title's latency term; 'Writes traces' matches X-Ray."
+        "evidence": "'Pages on-call' matches the title; 'Emits spans' and 'Writes traces' fit the Traces lane label."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: blue-grey cards in five dashed stages with numbered arrows."
+        "evidence": "No horizontal bars: the technical sheet is navy-outlined cards in three lanes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviation; 'Checkout front end' wraps to two lines instead of being shortened."
+        "evidence": "Only 'API' appears, an established abbreviation; other labels are words or product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy discs with white digits and navy legend text on near-white pass AA."
+        "evidence": "Dark navy text on pale cards and near-white page; slate stage headings pass AA."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key; the technical poster's legend is instead a four-column list of navy step discs 1-11 beside a dashed Stage swatch."
+        "evidence": "No stack: the technical key has Stage and hand-off samples plus eleven steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Steps legend sits on the pale page with no enclosing rectangle."
+        "evidence": "The Steps key sits on the pale page with no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Step numbers in navy discs match the arrows' discs, a cue beyond colour."
+        "evidence": "Navy numbered circles in the key match those on the arrows; Stage is a dashed rectangle shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Legend text in navy on near-white passes 4.5:1."
+        "evidence": "Key text like 'Finds failures' is dark navy on near-white; white numerals on navy circles."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d048b91265409ec801f6e4baefb57e2d54f859ce66eedcd30768e04a8b02026",
+      "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
+      "images": {
+        "clinical": "sha256:055950364476e385c73e3541a61ef780c05eedfd3562afb22338c7ac40b23451",
+        "consulting": "sha256:2ea243d41ea2c95dc17832403c759b7af5a8536403882419ffbd39b2d4ddbd79",
+        "editorial": "sha256:59fc43a8bd61f69322aa89184e64efd319b1c4d47f44918808f45d9e66031ff1",
+        "midnight": "sha256:4aa3af6bfdb05cd58c61ff4173b26b3fce6c5e5f1fbfb307bff2470dbcabb409",
+        "neutral": "sha256:4d5f0097d4add0ea9a3411e504e9d9259f447bda14ef6ab441734fdc429019b9",
+        "technical": "sha256:ef282914a92645287b02e54f1d39eccfebf412d2883c0850a1d3bbd6a36aac9f"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Checkout latency pages on-call while logs and traces show where it starts' names checkout and the paging question."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Logs, Metrics, Traces rows run Web pods, Checkout and Payments via steps 1, 2, 3 into Log agent, Scraper and Trace agent."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Three OpenTelemetry collectors (Parses log lines, 15-second pulls, Samples 10%) each write via steps 4-6 to CloudWatch, Prometheus and X-Ray."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view DASHBOARD GRAFANA takes step 10 from X-Ray and step 9 from Prometheus; Errors Logs Insights reads CloudWatch via step 7."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Step 8 from Prometheus reaches Grafana ALERT RULE 'Over 0.8 seconds', then step 11 sends to oncall-pages EventBridge in Respond."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Five stages Source to Respond hold service cards like Order API and Card service, following checkout to the on-call page."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines dashed Stage and 'Signal hand-off, numbered as in Steps'; the Steps list explains each numbered disc 1-11."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black numbered discs sit on each arrow, e.g. disc 11 on the arrow from Grafana to oncall-pages."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps wording matches cards: 'Checks tail latency' for the alert, 'Shows slow traces' for Trace view, 'Writes logs' for CloudWatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a five-stage grid of bordered service cards with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the common 'API' in Order API appears; no new short form like 'OTel' is invented, OPENTELEMETRY is spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals in black discs and dark step text on white are high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments: the key is a numbered Steps list plus Stage and hand-off swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Steps list and swatch row sit directly on the white page with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps entries match arrows by printed number 1-11 in identical discs, not by colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Steps text like 'Sends firing alert' is dark on white, above 4.5:1."
+          }
+        },
+        "consulting": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Serif title names checkout latency paging on-call and logs and traces locating the start."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Bold Logs, Metrics, Traces lane labels; numbered arrows 1, 2, 3 carry each signal from its Kubernetes source to its OpenTelemetry agent."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Log agent, Scraper and Trace agent each forward (4, 5, 6) to a distinct BACKEND card: CloudWatch 30 days, Prometheus 15 days, X-Ray."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Grafana Trace view reads X-Ray by arrow 10, with an elbow arrow 9 overlaying Prometheus latency."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Alert rule card 'Over 0.8 seconds' checks Prometheus (8) and sends a firing alert (11) to EventBridge oncall-pages."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Grey bordered cards stay at service level, Checkout front end through Respond's oncall-pages, all for checkout."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Swatch row explains dashed Stage and numbered hand-off arrow; the Steps legend names each disc."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Disc 9 sits on the elbow from Prometheus down to Trace view, so it names that link only."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Finds failures' pairs with the Errors card and 'Writes series' with Prometheus, same plain terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear: grey service cards in dashed stage columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined abbreviation; OPENTELEMETRY and LOGS INSIGHTS are spelled in full, 'API' is standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Numbered black discs with white digits and black step text on white pass AA easily."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: legend shows numbered steps 1-11 and two notation swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps legend spans the bottom in four columns with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each step is matched to its arrow by the same digit in a disc."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend entries like 'Overlays latency' are black on white, high contrast."
+          }
+        },
+        "editorial": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Serif title on cream names the checkout latency page and where logs and traces show it starts."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Logs, Metrics, Traces rows each send a brown arrow numbered 1, 2 or 3 from the beige source card to its agent."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Beige OpenTelemetry collector cards forward via 4, 5, 6 to their own backends CloudWatch, Prometheus and X-Ray."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view dashboard reads X-Ray via arrow 10; arrow 9 drops from Prometheus to its top edge."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Grafana ALERT RULE 'Over 0.8 seconds' fed by step 8 from Prometheus forwards step 11 to oncall-pages EventBridge."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Beige service cards follow checkout from pods through stores and Grafana to Respond, without process-level detail."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows dashed Stage and a brown arrow 'Signal hand-off, numbered as in Steps', with Steps defining 1-11."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Disc 7 sits on the CloudWatch-to-Errors arrow, unambiguously naming that hand-off."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Emits spans' fits the Payments trace source and 'Writes traces' the X-Ray backend, matching card terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: beige cards and numbered arrows in five stages."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations on the cream poster; KUBERNETES, OPENTELEMETRY are written out and API is common."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black discs with white digits and dark legend text on cream meet AA."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the legend lists eleven numbered steps and two swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Steps columns and swatches rest on the cream page with no surrounding border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Matching uses printed step numbers in discs shared by arrows and legend."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Checks tail latency' and other entries are dark on cream, above 4.5:1."
+          }
+        },
+        "midnight": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "White title on navy names checkout latency paging and logs and traces showing where it starts."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "White Logs, Metrics, Traces lanes; light arrows with white discs 1, 2, 3 go from source cards to separate agents."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Dark collector cards each forward (4, 5, 6) to a single backend: CloudWatch, Prometheus, X-Ray, none shared."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view (DASHBOARD GRAFANA) reads X-Ray via disc 10 and Prometheus via disc 9's elbow."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Disc 8 carries Prometheus into ALERT RULE 'Over 0.8 seconds'; disc 11 sends to oncall-pages in the Respond frame."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Navy service cards from Checkout front end to EventBridge destination keep to service and surface level."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Swatch row explains dashed Stage and numbered hand-off arrows; Steps list covers each white disc."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White disc 5 sits on the Scraper-to-Prometheus arrow, naming that one link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Exposes latency' for Checkout Order API and 'Sends firing alert' for the destination use the cards' plain terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; instead the navy poster shows thirteen dark slate cards with white discs 1-11 on the hand-off arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented short forms on the dark poster; 'Checkout front end' wraps rather than abbreviating."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "On the midnight background, step captions such as 'Overlays latency' are bright white, and the dark numerals inside white circles stay crisp, comfortably past 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: legend is a numbered Steps list with Stage and hand-off swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Steps legend floats on navy with no box around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "White numbered discs in the legend match the same numbers on the arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend text in white on navy is high contrast."
+          }
+        },
+        "neutral": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Black sans title names checkout latency paging on-call and where logs and traces show it starts."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Logs, Metrics, Traces lanes each send a grey arrow (steps 1-3) from Web pods, Checkout, Payments into a separate agent."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "OpenTelemetry Log agent, Scraper and Trace agent feed CloudWatch, Prometheus and X-Ray respectively via steps 4-6."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Errors LOGS INSIGHTS reads CloudWatch through step 7; Trace view reads X-Ray through step 10."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Grafana alert rule 'Over 0.8 seconds' evaluates Prometheus (step 8) and step 11 sends to EventBridge oncall-pages, Pages on-call."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Light grey service cards span Source to Respond for checkout, with no code-level boxes."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Stage and numbered hand-off swatches plus the Steps list explain frames, arrows and discs."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Disc 4 on the Log agent-to-CloudWatch arrow clearly identifies that hand-off."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Writes log lines' matches Log agent's 'Parses log lines'; 'Shows slow traces' matches Trace view."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; this neutral poster is five dashed stage columns of light grey service cards, e.g. Errors LOGS INSIGHTS and oncall-pages."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full terms such as EVENTBRIDGE and Samples 10%; only standard API appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Plain black wording like 'Emits spans' and 'Writes logs' sits on a pure white page, roughly 18:1, so the neutral step legend is easily legible."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack exists: legend is eleven numbered steps in four columns."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Legend sits on plain white below the stages without a frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Digits in discs link legend entries to arrows, independent of colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Writes series' and other entries are black on white, high contrast."
+          }
+        },
+        "technical": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Navy title on pale blue page names checkout latency paging on-call and logs and traces locating the start."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Logs, Metrics, Traces lanes carry slate arrows numbered 1-3 from pale blue source cards into their own agents."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Each OpenTelemetry agent (Parses log lines, 15-second pulls, Samples 10%) writes to its own backend: CloudWatch, Prometheus, X-Ray."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view GRAFANA dashboard reads X-Ray via step 10; the step 9 elbow brings Prometheus latency to it."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Step 8 from Prometheus into ALERT RULE 'Over 0.8 seconds', step 11 to Respond's oncall-pages EventBridge destination."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Blue-grey service cards trace checkout from Order API and Card service to the paging destination, at service level."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines dashed Stage and numbered slate hand-off arrows; the Steps list explains all eleven discs."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Disc 3 rests on the Payments-to-Trace agent arrow, identifying that hand-off."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Exposes latency' and 'Checks tail latency' reuse the title's latency term; 'Writes traces' matches X-Ray."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: blue-grey cards in five dashed stages with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviation; 'Checkout front end' wraps to two lines instead of being shortened."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy discs with white digits and navy legend text on near-white pass AA."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key; the technical poster's legend is instead a four-column list of navy step discs 1-11 beside a dashed Stage swatch."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Steps legend sits on the pale page with no enclosing rectangle."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Step numbers in navy discs match the arrows' discs, a cue beyond colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend text in navy on near-white passes 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

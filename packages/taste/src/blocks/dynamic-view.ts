@@ -5,7 +5,7 @@ import { checkStepInput, checkSteps, refusal, stepRoute } from "./step-route.js"
 const refuse = refusal("dynamic-view")
 const alternatives =
   "For message order between lifelines with no topology, use sequence-diagram. For per-hop latency, use request-path."
-const limits = counts({ most: 3, across: 2, parts: 6, links: 8, steps: 8, zones: 4 })
+const limits = counts({ most: 5, across: 3, parts: 9, links: 10, steps: 8, zones: 4 })
 const c4Types = ["Person", "Software system", "Container", "Component"]
 
 function latencyField(value: unknown): string | undefined {

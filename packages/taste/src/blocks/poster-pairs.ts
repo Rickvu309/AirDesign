@@ -26,7 +26,7 @@ export function pairedRoutes(
     readonly keyFor: (name: string) => string
   },
   kit: Kit,
-  { badgeSide, clearance, badgeColors }: PosterSizes & { readonly badgeColors: BadgeColors },
+  { badgeSide, clearance, badgeColors, text }: PosterSizes & { readonly badgeColors: BadgeColors },
 ): PairedRoutes {
   const drawn: Child[] = []
   const routed = new Set<PosterLink>()
@@ -69,7 +69,7 @@ export function pairedRoutes(
     const mark = (link: PosterLink, name: string, x: number, y: number) => {
       const at = { x, y, w: badgeSide, h: badgeSide }
       segments.push(at)
-      drawn.push(badge(`${name} step ${String(numberOf(link))}`, numberOf(link), at, badgeColors))
+      drawn.push(badge(`${name} step ${String(numberOf(link))}`, numberOf(link), at, badgeColors, text))
     }
     const there = draw(forward, lanesAt[0], ports.leave, ports.enter, "right")
     const home = draw(back, lanesAt[1], ports.out, ports.home, "left")
