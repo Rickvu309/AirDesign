@@ -149,6 +149,7 @@ const layouts = new Map([
   ["delta", { ...byColumn, ...wideRegular }],
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
   ["flow-arrow", flowArrow],
+  ["gridline", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Horizontal", "Vertical", "Gap"] }],
   ["heat-cell", { ...byColumn, ...equalColumns }],
   ["header-row", { ...byColumn, explicitHardCases: true, emptyHeight: 120 }],
   [

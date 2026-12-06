@@ -9,6 +9,7 @@ import { ruleSpecimens } from "./judge-rule-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { pointSpecimens } from "./judge-point-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
+import { gridlineSpecimens } from "./judge-gridline-specimens.mjs"
 
 import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
 import { calloutSpecimens } from "./judge-callout-specimens.mjs"
@@ -72,6 +73,7 @@ import {
 } from "./judge-basic-specimens.mjs"
 
 export const specimenRegistry = {
+  gridline: gridlineSpecimens,
   area: areaSpecimens,
   "time-axis": timeAxisSpecimens,
   "source-line": sourceLineSpecimens,
