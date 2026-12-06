@@ -42,6 +42,8 @@ const layouts = new Map([
       explicitHardCases: true,
       emptyTitle: "No label",
       emptyHeight: 112,
+      headingAlign: "left",
+      headingInset: 148,
       ink: { left: 148 },
     },
   ],
