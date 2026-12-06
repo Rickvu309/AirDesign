@@ -21,15 +21,21 @@ function nameSaysProduct(name: string, technology: string) {
     .some((word) => own.has(word.toLowerCase()))
 }
 
-export function labelledWords(part: Kind) {
+export type KindRoom = { readonly kit: Kit; readonly width: number }
+
+export function labelledWords(part: Kind, room?: KindRoom) {
   const technology = part.technology.trim()
   const told = technology === "" || nameSaysProduct(part.name, technology)
-  const context = [part.type.trim(), told ? "" : technology].filter(Boolean).join(" · ").toUpperCase()
-  return { context, type: "", technology: "", does: part.does.trim() }
+  const kind = part.type.trim().toUpperCase()
+  const product = told ? "" : technology.toUpperCase()
+  const together = [kind, product].filter(Boolean).join(" · ")
+  const apart =
+    kind !== "" && product !== "" && room !== undefined && room.kit.labelSize(together, "caption").w > room.width
+  return { context: apart ? `${kind}\n${product}` : together, type: "", technology: "", does: part.does.trim() }
 }
 
-export function labelledCaption(part: Kind) {
-  const { context, does } = labelledWords(part)
+export function labelledCaption(part: Kind, room?: KindRoom) {
+  const { context, does } = labelledWords(part, room)
   return [context, `**${part.name.trim()}**`, does].filter(Boolean).join("\n")
 }
 
@@ -44,6 +50,11 @@ export function linkKey(what: string, how: string, cards: CardText) {
 export const labelled = (cards: CardText | undefined) => cards === "labelled"
 
 export const marked = (icon = "") => icon.trim() !== ""
+
+export const cardRoom = (kit: Kit, width: number, side: number, inset: number): KindRoom => ({
+  kit,
+  width: width - 2 * inset - side,
+})
 
 export function iconBeside<T extends Child>(node: T): T {
   if (!("props" in node) || node.type !== "frame") return node

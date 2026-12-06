@@ -16,11 +16,11 @@ const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 
 function cardWords(part: ZonePart, kit: Kit, { cardWidth, cardHeight, inset, iconSide }: PosterSizes, cards: CardText) {
-  const kind = cards === "labelled" ? labelledWords(part).context : ""
-  const name = kind === "" ? `**${part.name.trim()}**` : `${kind}\n**${part.name.trim()}**`
-  const job = part.does.trim()
   const icon = part.icon?.trim() ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
+  const kind = cards === "labelled" ? labelledWords(part, { kit, width }).context : ""
+  const name = kind === "" ? `**${part.name.trim()}**` : `${kind}\n**${part.name.trim()}**`
+  const job = part.does.trim()
   const words = `${name}\n${job}`
   const needed = kit.labelSize(words, "caption", width).h
   if (needed <= cardHeight) return { words, height: cardHeight }

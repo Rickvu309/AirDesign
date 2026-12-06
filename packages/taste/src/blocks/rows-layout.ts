@@ -5,6 +5,7 @@ import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, rowsLanes } from "./rows-lanes.js"
 import {
   besideHeight,
+  cardRoom,
   type CardText,
   iconBeside,
   labelled,
@@ -86,7 +87,15 @@ function cardHeight(part: ZonePart, width: number, kit: Kit, cards: CardText) {
   if (labelled(cards) && !person(part))
     return Math.ceil(
       besideHeight(
-        labelledCaption(part),
+        labelledCaption(
+          part,
+          cardRoom(
+            kit,
+            width,
+            marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+            inset,
+          ),
+        ),
         width,
         {
           inset: inset,
@@ -170,7 +179,17 @@ export function rowsLayout(
       {
         name: layer,
         text: name.trim(),
-        ...(beside ? labelledWords(part) : { type: type.trim(), technology: technology.trim(), does: does.trim() }),
+        ...(beside
+          ? labelledWords(
+              part,
+              cardRoom(
+                kit,
+                local.w,
+                marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+                cardInset,
+              ),
+            )
+          : { type: type.trim(), technology: technology.trim(), does: does.trim() }),
         icon: icon.trim(),
         tone: inside ? "soft" : "quiet",
         size: "detail",
@@ -203,7 +222,7 @@ export function rowsLayout(
           name: `${layer} words`,
           text:
             cardText === "labelled"
-              ? labelledCaption(part)
+              ? labelledCaption(part, { kit, width: words - cardInset })
               : `**${part.name.trim()}**\n[${part.type.trim()}]\n${part.does.trim()}`,
           size: "caption",
           align: cardText === "labelled" ? "left" : "center",

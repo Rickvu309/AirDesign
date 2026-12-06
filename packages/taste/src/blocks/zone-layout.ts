@@ -443,6 +443,7 @@ export function zoneLayout(
           }),
       kit,
       cards,
+      card,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,

@@ -1,7 +1,7 @@
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { labelIn, stageLayout, type StageLayout, type StageLayoutInput } from "./stage-layout.js"
-import { besideHeight, iconBeside, labelled, labelledCaption, labelledWords, marked } from "./card-labels.js"
+import { besideHeight, cardRoom, iconBeside, labelled, labelledCaption, labelledWords, marked } from "./card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { laneArrow, type ZoneLink } from "./zone-links.js"
 
@@ -77,7 +77,15 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
     if (labelled(cardText))
       return Math.ceil(
         besideHeight(
-          labelledCaption(part),
+          labelledCaption(
+            part,
+            cardRoom(
+              kit,
+              width,
+              marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+              inset,
+            ),
+          ),
           width,
           {
             inset: inset,
@@ -132,7 +140,17 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
       {
         name: keyFor(part.name),
         text: part.name,
-        ...(beside ? labelledWords(part) : { type: part.type, technology: part.technology, does: part.does }),
+        ...(beside
+          ? labelledWords(
+              part,
+              cardRoom(
+                kit,
+                at.w,
+                marked(part.icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
+                inset,
+              ),
+            )
+          : { type: part.type, technology: part.technology, does: part.does }),
         icon: part.icon ?? "",
         size: "detail",
         inset: "compact",
