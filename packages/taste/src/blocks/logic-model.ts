@@ -24,6 +24,7 @@ export const logicModel = defineBlock({
     "State the expected change in the heading. Write up to four short entries per stage. Inputs are resources. Activities are the work. Outputs are the direct products or services delivered. Outcomes are the intended changes for people. Add impact only for a distinct longer-term change and put conditions the programme relies on in assumptions. For a single cause and effect, use cause and effect.",
   layout: "sequence",
   minimum: { w: "{sizing.logicModel.minimum.w}", h: "{sizing.logicModel.minimum.h}" },
+  fitWidth: true,
   advice,
   props: {
     heading: filled("Retrofit grants aim to cut fuel poverty"),
@@ -36,11 +37,12 @@ export const logicModel = defineBlock({
     marker: itemOrder(),
   },
   variants: [],
-  build: (props, kit) => {
+  build: (props, kit, _form, width) => {
     const { marker } = props
     const active = roles.filter(([key]) => key !== "impact" || props.impact.length > 0)
     const assumptions = props.assumptions.trim()
     const planned = 2
+    const compact = (width ?? kit.number("{layout.region.body.w}")) < kit.number("{sizing.logicModel.compactBelow}")
     return gridFrame(
       "Logic model",
       {
@@ -75,7 +77,7 @@ export const logicModel = defineBlock({
               name: `Stage: ${title}`,
               title,
               size: "small",
-              spacing: "list",
+              spacing: compact ? "list" : "compact",
               emphasis: col < planned ? "default" : "emphasised",
             },
             {

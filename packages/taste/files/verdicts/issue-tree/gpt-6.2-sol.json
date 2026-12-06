@@ -1,340 +1,320 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+  "definition": "sha256:7b0e0bd59493fe64dd456ef5c72680833a6810fe8b5d13e88154523f9749c457",
   "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:aff9a8fdb2a9efe599d5014e3cee2e6d487659587218aa461b72cd720c44477c",
+    "consulting": "sha256:39e0f14525da180153cdbe7c8b1c79fab5132c9a4f7d2aac883b356d33c2add1",
+    "editorial": "sha256:39a31787f2b22f0100b0cbdafbf521a648b96dbf4395f14e05739a6ba7fbecde",
+    "midnight": "sha256:cdd9b171fc55654d3a17157730aa99bff03029d2558eca73bc2317d29e3cfafa",
+    "neutral": "sha256:6dcf9ba5cc1e2befa73fbf6784786ba2c957647178c11b6116b17f40ec9a75c1",
+    "technical": "sha256:9daa73ed851eff2fb73689c38e564b994fc5a1cf7ee4d2df23ac339b3cdf5922"
+  },
   "answers": {
     "clinical": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The leftmost outlined box asks why operating profit fell 12% in Q3."
+        "evidence": "The lone box at the left asks why operating profit fell 12% in Q3 and sends its right edge into the first fork."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "The first split separates revenue from costs, and the revenue split separates price, volume and mix."
+        "evidence": "The two leaves immediately right of Volume fell isolate the number of active customers and the amount each customer ordered."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The tree covers revenue and costs, breaking them down into price, volume and mix and into cost of goods and operating costs."
+        "evidence": "The first fork covers revenue and costs for operating profit. The bottom fork divides costs into cost of goods and operating costs."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The revenue path narrows from revenue to volume to a measurable 9% drop in active accounts."
+        "evidence": "The outlined revenue path narrows to volume and then an active-account count that can be checked against the stated 9% drop."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Each leaf has one attachment, and every attachment leads through one parent back to the root."
+        "evidence": "The cheap-product mix line returns to Revenue fell, while the basket-size line reaches Revenue fell through Volume fell first."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share a column immediately to the right of the separate root column."
+        "evidence": "Revenue fell and Costs rose occupy the same second column. The three-line question sits alone in the first column."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The revenue and cost fork lines stay in separate gaps without crossing nodes or unrelated branches."
+        "evidence": "The gray fork from Costs rose opens in the narrow gutter before the cost-of-goods and operating-cost lines, below the revenue fork."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark root text contrasts with pale fill and slate leaf text remains distinct on near-white."
+        "evidence": "Revenue fell is nearly black on a pale gray-blue rectangle. The smaller list-price and discount evidence is dark slate on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each hypothesis follows its connector, and its status aligns on the same row."
+        "evidence": "Open sits directly across from the supplier-invoice line, and the Disproven below it lines up with the $41M operating-cost line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The leaves retain business terms such as prices, costs and customers used in their visible explanations."
+        "evidence": "Costs rose is unpacked using cost of goods and operating costs, preserving the same plain cost terminology through the branch."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars are present. The rightmost column contains verdicts for tree leaves, including Open for the invoice evidence."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate Disproven and blue Proven are both clearly differentiated from the near-white background."
+        "evidence": "The Proven verdict beside the 9% account drop is dark blue on white, and the other verdict on that fork is dark slate on white."
       }
     },
     "consulting": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "One blue-outlined box at far left asks about the 12% Q3 drop in operating profit."
+        "evidence": "One blue-framed question precedes Revenue fell and Costs rose and specifies the metric, quarter and size of the drop."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue and costs are separate peers, and the volume subtree distinguishes fewer customers from less per customer."
+        "evidence": "The revenue split separately investigates list pricing and discounts, sales volume, and the share of cheaper versus premium products."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The visible forks cover revenue versus costs, price versus volume versus mix, and cost of goods versus operating costs."
+        "evidence": "The diagrams for the two sides of Q3 operating profit ask about both revenue and costs, and revenue is broken down by price, volume and mix."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Costs rose narrows into cost of goods and operating costs, with a specific invoice or expense observation for each."
+        "evidence": "Starting at the Q3 profit question, the lower route goes from rising costs to the specific hypothesis that cost of goods rose, with October supplier invoices named for follow-up."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The two volume leaves join only Volume fell, and the other leaves attach solely to their own revenue or cost branch."
+        "evidence": "The bottom $41M leaf terminates on the lower prong from Costs rose and then has a single route back through the first fork."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "The two first-level boxes align on one vertical rank one column to the right of the root."
+        "evidence": "The shaded revenue and cost boxes share left and right edges in the middle-left column. Volume fell begins a box-width farther right."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The blue and gray forks travel through the whitespace between nodes and meet only at their own branch junctions."
+        "evidence": "The connector to Prices fell turns upward in the gap after the blue-framed revenue card. Its last segment stops short of the list-price wording."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale gray and medium gray leaf labels on white remain distinct."
+        "evidence": "The nearly black root and Volume fell text sit on light gray, and the gray cheaper-product leaf has a clear dark-on-white treatment."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Proven aligns with the two-line Fewer customers ordered leaf, and the other statuses align with their own leaves."
+        "evidence": "The top Disproven label is on the baseline of the price evidence. One row down, Proven matches the single-line customer-count finding."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Branch and leaf text use ordinary terms such as Costs rose, Cost of goods and Operating costs."
+        "evidence": "Volume fell leads to the ordinary expressions Fewer customers and Each customer ordered less, explaining volume in terms of people and purchases."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. Short horizontal strokes are branches ending next to text such as Prices fell."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Gray findings and vivid blue Proven contrast with the white background."
+        "evidence": "Open beside the invoices is nearly black on white, and the saturated blue Proven lettering also stands out on the white slide."
       }
     },
     "editorial": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The single left box asks why operating profit fell 12% in Q3."
+        "evidence": "The rust-outlined cream box at the far left contains the entire three-line question about a 12% Q3 operating-profit decline."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue and costs are separate drivers, with prices, volume and mix occupying distinct revenue branches."
+        "evidence": "The lower prongs test two distinguishable cost accounts, using supplier invoices for cost of goods and the $41M figure for operating costs."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Price, volume and mix account for the revenue split, while cost of goods and operating costs account for the cost split."
+        "evidence": "The operating-profit question has one income-side branch and one cost-side branch. The volume fork accounts for how many customers bought and how much each ordered."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The rust-highlighted revenue branch leads to volume, then to fewer customers and the 9% account figure."
+        "evidence": "On the upper route, the broad revenue hypothesis gives way to a price hypothesis and finally the testable claim that list prices and discounts held."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The root fork leads to two separate trunks and each terminal label attaches to just one."
+        "evidence": "The two-line Fewer customers finding enters the upper prong from Volume fell. That box has one incoming link from Revenue fell before the root."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose have aligned left edges in the next column, with only the root in the first column."
+        "evidence": "The two cream first-split cards align vertically in a single peer column, with the rust-framed question offset into the column to their left."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The taupe and rust lines turn in the column gaps and stop next to their own child labels."
+        "evidence": "The stepped rust connection into Volume fell stays in the space between the two boxed columns. The lower customer connector stops before the basket-size text."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Deep brown boxed text and dark taupe leaf text stand out on beige and cream."
+        "evidence": "The boxed headings use near-black on beige. Even the muted operating-cost evidence uses a dark brown-gray against the much lighter page."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each far-right status is horizontally aligned to one hypothesis, such as Open beside the invoice line."
+        "evidence": "Proven is vertically centered beside the wrapped active-accounts finding. The verdict for basket size is lower, level with its own line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The text expands Volume fell into familiar phrases about customer counts and basket size."
+        "evidence": "The leaf beginning Prices fell uses list prices and discounts to describe the same ordinary pricing concepts that the branch is checking."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labeled horizontal bars appear. The rectangular panels contain questions or causal factors, such as the cream Volume fell panel."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The rust Proven and dark taupe Disproven labels contrast with the surrounding cream."
+        "evidence": "The rust Proven text has a strong dark value on warm white. The Disproven below it uses dark brown-gray on the same pale surface."
       }
     },
     "midnight": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The solitary far-left bright-bordered box states the Q3 operating-profit question."
+        "evidence": "The first and only box in the left rank asks the Q3 operating-profit question in white, with a single line exiting toward both first-level causes."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue and costs form distinct top branches, and the volume split separates number of customers from amount per customer."
+        "evidence": "The first junction separates revenue loss from rising costs. Within the volume junction, customer count and spend or quantity per customer are shown as different tests."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The visible scope breaks operating profit into revenue and cost drivers, and the next branches cover their main components."
+        "evidence": "For the stated operating-profit scope, the two primary paths cover income and expense. Along the income path, the list-price check, volume check and premium-share check cover price, volume and mix."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Revenue fell narrows to Volume fell and then to specifically testable account count and basket-size explanations."
+        "evidence": "The unsolved cost path reaches an investigable invoice timing detail after narrowing rising costs to goods costs."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The bright route and the gray routes attach each child to one parent through distinct vertical forks."
+        "evidence": "The premium-share line joins the spine immediately after Revenue fell. It has a direct path to that card and from there to the question."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell sits above Costs rose in the same column, while the question stays alone in the column to their left."
+        "evidence": "Revenue fell and Costs rose begin at the same horizontal offset, with the root in an earlier column and the Volume fell box in a later one."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "Each light or blue connector goes around nearby boxes and touches only its attached branch."
+        "evidence": "The pale gray line from Costs rose stays below the premium-share branch and forks only in the gutter before its two leaves."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-white boxed text and muted light-blue leaf text stand out on dark navy."
+        "evidence": "The box text is near-white on deep slate. The lower-emphasis basket-size and mix leaves use light blue-gray on even darker navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The line next to each leaf identifies its parent and its far-right status shares the same row."
+        "evidence": "The two verdicts on the lower right align separately to the October invoice hypothesis and the flat operating-cost figure."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels use direct business language such as Costs rose and Fewer customers ordered."
+        "evidence": "Open plainly signals that the invoice question remains unresolved, while Disproven matches the adjacent finding that premium share held."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories sit beside horizontal bars. The light marks on the dark field are elbow connectors that lead to causes and evidence in the tree."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The pale blue-gray Disproven, blue Proven and white Open are visibly distinct from the navy canvas."
+        "evidence": "Open is near-white, Disproven is light gray-blue, and Proven is a light blue. All three are set directly against the deep navy slide."
       }
     },
     "neutral": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The blue-bordered box at left states the single question about the 12% operating-profit fall in Q3."
+        "evidence": "The leftmost pale box has one question mark at the end of the three-line question, whose 12% Q3 figure defines the problem for both branches."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Price, volume and mix are separate siblings under revenue, and cost of goods and operating costs are separate under costs."
+        "evidence": "The fork after Revenue fell identifies pricing, volume and product mix separately. Its mix branch specifically tests movement toward cheaper products."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Revenue and cost branches cover the operating-profit drivers, with the visible splits taking each into its main components."
+        "evidence": "The question is about operating profit, so the visible revenue and cost paths cover the accounting split. The cost path includes both goods and operating expenses."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The diagram progresses from operating profit to revenue to volume and then to customer count and order amount."
+        "evidence": "The cost route moves from Costs rose down to operating costs and then offers the specific $41M figure the investigator can compare across periods."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Each leaf connects to one right-facing fork, and those forks lead back along a single chain to the question."
+        "evidence": "Each customer ordered less joins one prong at Volume fell. The highlighted line then crosses only the preceding parent chain through Revenue fell to the question."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "The Revenue fell and Costs rose boxes occupy a shared column to the right of the question box."
+        "evidence": "The revenue card and its unoutlined cost peer have the same width and start on the same vertical line. The question is the only node to their left."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The forks sit in open gutters between the boxes and do not cross unrelated lines or text."
+        "evidence": "The elbow out of Volume fell turns before the two-line finding and the single-line basket-size finding, with both tips stopping before the text."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark node text on pale gray and medium-dark leaf text on white are readily legible."
+        "evidence": "Costs rose is dark on its light gray panel. The open cost-of-goods statement and the muted $41M statement remain dark against white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Open is on the same line as the supplier-invoice leaf, and the other statuses follow the same alignment."
+        "evidence": "The displaced right-hand verdict column retains row alignment, with the Proven label centered on the wrapped active-account text and a lower Disproven level with basket size."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The branch and evidence wording uses familiar terms like customer, basket size and operating costs."
+        "evidence": "The operating-cost hypothesis and its Disproven tag convey the same finding in ordinary language, since the nearby evidence says costs were flat."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no labels alongside horizontal data bars. The blue-bordered Volume fell box is an intermediate tree node whose right edge splits toward two findings."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray Disproven and medium-blue Proven contrast with the near-white status column."
+        "evidence": "The mid-column verdict for cheaper products is dark gray on white, while the Proven above it uses a similarly strong dark blue against white."
       }
     },
     "technical": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The tree starts with one outlined question about the 12% Q3 operating-profit decline."
+        "evidence": "The isolated tall rectangle at left sets the operating-profit question across four lines, ending with the quarter on the last line."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "The leaves separate prices and product mix from volume and distinguish cost of goods from operating costs."
+        "evidence": "Two wrapped leaves under Volume fell keep the 9% active-account decline separate from the flat basket-size check."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The root breakdown has revenue and costs, the revenue fork has prices, volume and mix, and the cost fork shows goods and operating costs."
+        "evidence": "Answers about prices, mix and volume address the revenue side. Answers about goods costs and operating costs address the other side of the Q3 profit drop."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The emphasized route reaches the specific active-accounts measure beneath the broader Volume fell node."
+        "evidence": "A reader can go from the four-line problem to Revenue fell to Volume fell to the concrete flat-basket-size test for orders per customer."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The volume pair attaches to Volume fell alone, and the lower cost pair attaches to Costs rose alone."
+        "evidence": "The two-line basket-size leaf enters only the small Volume fell fork, while the one-line price leaf joins at the preceding Revenue fell fork."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share the next vertical column to the right of the lone question box."
+        "evidence": "The first split puts both same-width cause boxes in the x-position immediately to the right of the taller question, even with the extra line in the question."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The connectors leave the boxes into clear gutters and the wrapped leaves begin just beyond their branch tips."
+        "evidence": "The short rightward spur for the mixed-product hypothesis is below both volume leaves and ends before the premium-share text. Its spine stays out of the Volume fell card."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy branch text and slate leaf text are visible on very light blue-gray."
+        "evidence": "Nearly black bold type stands out against the light blue-gray fill in the root. The wrapped basket-size evidence uses a darker slate than the pale slide behind it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two multiline volume findings each have a separate connector and their own aligned status."
+        "evidence": "The Disproven tag for the wrapped basket-size claim is centered on those two lines, well above the separate Disproven next to premium share."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The text expresses costs, customer counts and order size in ordinary financial language."
+        "evidence": "The phrase cheaper products in the mix hypothesis is explained by premium share held, using specific product and share wording with no code or abbreviation for the finding."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit lacks category labels beside horizontal bars. It uses box and leaf text to state hypotheses, including two wrapped leaves in the Volume fell branch."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark blue Proven and slate Disproven labels have strong contrast against the light blue-gray canvas."
+        "evidence": "The dark blue Proven label and the slate label beside flat basket size both sit on the very pale blue-gray canvas."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
-      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
-      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -709,6 +689,297 @@
           "settledBy": ["claude-sonnet-5-5", "gemini-4-hydrogen-high"]
         }
       ]
+    },
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+      "images": {
+        "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+        "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+        "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+        "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+        "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+        "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+      },
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The leftmost outlined box asks why operating profit fell 12% in Q3."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "The first split separates revenue from costs, and the revenue split separates price, volume and mix."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "The tree covers revenue and costs, breaking them down into price, volume and mix and into cost of goods and operating costs."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "The revenue path narrows from revenue to volume to a measurable 9% drop in active accounts."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Each leaf has one attachment, and every attachment leads through one parent back to the root."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose share a column immediately to the right of the separate root column."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "The revenue and cost fork lines stay in separate gaps without crossing nodes or unrelated branches."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark root text contrasts with pale fill and slate leaf text remains distinct on near-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each hypothesis follows its connector, and its status aligns on the same row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The leaves retain business terms such as prices, costs and customers used in their visible explanations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate Disproven and blue Proven are both clearly differentiated from the near-white background."
+          }
+        },
+        "consulting": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "One blue-outlined box at far left asks about the 12% Q3 drop in operating profit."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue and costs are separate peers, and the volume subtree distinguishes fewer customers from less per customer."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "The visible forks cover revenue versus costs, price versus volume versus mix, and cost of goods versus operating costs."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Costs rose narrows into cost of goods and operating costs, with a specific invoice or expense observation for each."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "The two volume leaves join only Volume fell, and the other leaves attach solely to their own revenue or cost branch."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "The two first-level boxes align on one vertical rank one column to the right of the root."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "The blue and gray forks travel through the whitespace between nodes and meet only at their own branch junctions."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale gray and medium gray leaf labels on white remain distinct."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Proven aligns with the two-line Fewer customers ordered leaf, and the other statuses align with their own leaves."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Branch and leaf text use ordinary terms such as Costs rose, Cost of goods and Operating costs."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Gray findings and vivid blue Proven contrast with the white background."
+          }
+        },
+        "editorial": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The single left box asks why operating profit fell 12% in Q3."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue and costs are separate drivers, with prices, volume and mix occupying distinct revenue branches."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Price, volume and mix account for the revenue split, while cost of goods and operating costs account for the cost split."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "The rust-highlighted revenue branch leads to volume, then to fewer customers and the 9% account figure."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "The root fork leads to two separate trunks and each terminal label attaches to just one."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose have aligned left edges in the next column, with only the root in the first column."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "The taupe and rust lines turn in the column gaps and stop next to their own child labels."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Deep brown boxed text and dark taupe leaf text stand out on beige and cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each far-right status is horizontally aligned to one hypothesis, such as Open beside the invoice line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The text expands Volume fell into familiar phrases about customer counts and basket size."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The rust Proven and dark taupe Disproven labels contrast with the surrounding cream."
+          }
+        },
+        "midnight": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The solitary far-left bright-bordered box states the Q3 operating-profit question."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue and costs form distinct top branches, and the volume split separates number of customers from amount per customer."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "The visible scope breaks operating profit into revenue and cost drivers, and the next branches cover their main components."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Revenue fell narrows to Volume fell and then to specifically testable account count and basket-size explanations."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "The bright route and the gray routes attach each child to one parent through distinct vertical forks."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell sits above Costs rose in the same column, while the question stays alone in the column to their left."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Each light or blue connector goes around nearby boxes and touches only its attached branch."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white boxed text and muted light-blue leaf text stand out on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The line next to each leaf identifies its parent and its far-right status shares the same row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use direct business language such as Costs rose and Fewer customers ordered."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The pale blue-gray Disproven, blue Proven and white Open are visibly distinct from the navy canvas."
+          }
+        },
+        "neutral": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The blue-bordered box at left states the single question about the 12% operating-profit fall in Q3."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Price, volume and mix are separate siblings under revenue, and cost of goods and operating costs are separate under costs."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Revenue and cost branches cover the operating-profit drivers, with the visible splits taking each into its main components."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "The diagram progresses from operating profit to revenue to volume and then to customer count and order amount."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Each leaf connects to one right-facing fork, and those forks lead back along a single chain to the question."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "The Revenue fell and Costs rose boxes occupy a shared column to the right of the question box."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "The forks sit in open gutters between the boxes and do not cross unrelated lines or text."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark node text on pale gray and medium-dark leaf text on white are readily legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Open is on the same line as the supplier-invoice leaf, and the other statuses follow the same alignment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The branch and evidence wording uses familiar terms like customer, basket size and operating costs."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray Disproven and medium-blue Proven contrast with the near-white status column."
+          }
+        },
+        "technical": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The tree starts with one outlined question about the 12% Q3 operating-profit decline."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "The leaves separate prices and product mix from volume and distinguish cost of goods from operating costs."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "The root breakdown has revenue and costs, the revenue fork has prices, volume and mix, and the cost fork shows goods and operating costs."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "The emphasized route reaches the specific active-accounts measure beneath the broader Volume fell node."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "The volume pair attaches to Volume fell alone, and the lower cost pair attaches to Costs rose alone."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose share the next vertical column to the right of the lone question box."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "The connectors leave the boxes into clear gutters and the wrapped leaves begin just beyond their branch tips."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy branch text and slate leaf text are visible on very light blue-gray."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two multiline volume findings each have a separate connector and their own aligned status."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The text expresses costs, customer counts and order size in ordinary financial language."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark blue Proven and slate Disproven labels have strong contrast against the light blue-gray canvas."
+          }
+        }
+      }
     }
   ]
 }

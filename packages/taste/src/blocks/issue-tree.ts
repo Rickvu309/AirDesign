@@ -39,14 +39,21 @@ const isLeaf = ({ branch }: Placed) => (branch.children ?? []).length === 0
 const lit = (branch: Branch): boolean =>
   (branch.children ?? []).length === 0 ? branch.status === "proven" : (branch.children ?? []).some(lit)
 
-function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: number, small: boolean): Child {
+function leafRow(
+  kit: Kit,
+  { branch, depth }: Placed,
+  key: string,
+  levels: number,
+  small: boolean,
+  compact: boolean,
+): Child {
   const status = branch.status ?? "open"
   return rowFrame(
     `${key} row`,
     {
       sizing: { w: "fill", h: "hug" },
       graph: { rank: depth, span: levels - depth + 1 },
-      gap: "{gap.group}",
+      gap: "{gap.related}",
       padding: { t: "{space.050}", r: 0, b: "{space.050}", l: "{gap.related}" },
       align: "center-left",
     },
@@ -62,7 +69,9 @@ function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: numbe
       kit.part(
         "label",
         { name: `${key} status`, text: statusWords[status], size: "small", emphasis: tones[status] },
-        { sizing: { w: "hug", h: "hug", minW: "{sizing.status}" } },
+        {
+          sizing: { w: "hug", h: "hug", minW: compact ? "{sizing.issueTree.status}" : "{sizing.issueTree.wideStatus}" },
+        },
       ),
     ],
   )
@@ -76,6 +85,7 @@ export const issueTree = defineBlock({
     "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
   layout: "graph",
   minimum: { w: "{sizing.issueTree.minimum.w}" },
+  fitWidth: true,
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
     branches: branches(
@@ -87,7 +97,7 @@ export const issueTree = defineBlock({
             {
               text: "Volume fell",
               children: [
-                { text: "Fewer customers ordered: active accounts down 9%", status: "proven" },
+                { text: "Fewer customers: active accounts down 9%", status: "proven" },
                 { text: "Each customer ordered less: basket size flat", status: "disproven" },
               ],
             },
@@ -106,7 +116,7 @@ export const issueTree = defineBlock({
     ),
   },
   variants: [],
-  build: ({ question, branches: tree }, kit) => {
+  build: ({ question, branches: tree }, kit, _form, width) => {
     if (question.trim() === "")
       throw new BlockPropertyError("question", "issue-tree: ask the question the tree answers")
     if (tree.length < 2 || tree.length > rules.split)
@@ -122,12 +132,14 @@ export const issueTree = defineBlock({
       )
     const small =
       leaves.length > rules.fullSizeLeaves || leaves.some(({ branch }) => branch.text.length > rules.fullSizeChars)
+    const compact =
+      (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.issueTree.compactBelow}")
     const keyed = keysOf(all.map(({ branch }) => branch.text))
     const keys = new Map(all.map(({ branch }, at) => [branch.text, keyed[at]!]))
     const keyOf = (said: string) => keys.get(said)!
     const nodes = all.map((each) =>
       isLeaf(each)
-        ? leafRow(kit, each, keyOf(each.branch.text), levels, small)
+        ? leafRow(kit, each, keyOf(each.branch.text), levels, small, compact)
         : kit.part(
             "node",
             {
@@ -162,7 +174,11 @@ export const issueTree = defineBlock({
           arrange: "tree",
           ranks: [
             ...Array.from({ length: levels }, () => ({ fr: kit.number("{layout.region.issueTree.branchShare}") })),
-            { fr: kit.number("{layout.region.issueTree.leafShare}") },
+            {
+              fr: kit.number(
+                compact ? "{layout.region.issueTree.leafShare}" : "{layout.region.issueTree.wideLeafShare}",
+              ),
+            },
           ],
           rankGap: levels === 2 ? "{space.700}" : "{space.600}",
           gap: "{space.100}",

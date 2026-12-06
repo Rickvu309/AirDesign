@@ -1,322 +1,14 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+  "definition": "sha256:7b0e0bd59493fe64dd456ef5c72680833a6810fe8b5d13e88154523f9749c457",
   "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
-  },
-  "answers": {
-    "clinical": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "Left-most boxed root reads Why did operating profit fall 12% in Q3?"
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Revenue fell vs Costs rose, and prices vs volume vs mix, and fewer customers vs smaller baskets are distinct parts."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Revenue and costs together explain a profit fall, and each sub-split (price, volume, mix; cost of goods, operating costs) covers its parent."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Branches narrow from profit fall to Revenue fell, Volume fell, then Fewer customers ordered: active accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Each node hangs off one bracket line that leads back to a single parent and then to the root."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose stand in one column to the right of the root, which is alone in its column."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Connectors run in the gaps and no line crosses a node or another branch; the Revenue fell stub sits slightly above Volume fell but does not cross anything."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale fills and slate grey leaf text on white both clear 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Proven, Open and Disproven sit in the same row as the leaf they judge."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain words Proven, Open, Disproven and match the node wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate status labels and the blue Proven are readable on white above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Left-to-right issue tree with outlined branch boxes and a right-hand column of Proven/Disproven/Open verdict words; the verdicts are plain text, not bars with category labels."
-      }
-    },
-    "consulting": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "Boxed root states Why did operating profit fall 12% in Q3?"
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose are distinct and so are price, volume and mix, and customer count and basket size."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Each split covers its parent: revenue and costs for profit, price volume mix for revenue."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "The tree moves from the question to Volume fell to active accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Every node connects by one bracket to one parent."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share the second column, with the root alone in the first."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Lines run in the gaps and none crosses a node or another branch."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey boxes and mid-grey leaf text on white all exceed 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Status words align on the same line as the leaf each one describes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Proven, Open and Disproven are plain terms used consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey Disproven and blue Proven labels read clearly on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Issue tree about operating profit with elbow connectors and a verdict column; no horizontal bars."
-      }
-    },
-    "editorial": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "Rust-outlined root box on the left asks why operating profit fell 12% in Q3."
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Revenue fell versus Costs rose, price versus volume versus mix, and customers versus basket size are distinct."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Each set of siblings accounts for its parent within the stated question."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Branches get more specific down to Fewer customers ordered: active accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Every node traces through one bracket to a single parent up to the root."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share the same column, root alone to the left."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Connector lines stay within the gaps and do not cross boxes or each other."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and muted brown-grey leaf text on cream stay above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each status word sits level with its own leaf."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Proven, Open and Disproven are plain and consistent."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Rust Proven and grey Disproven read clearly on cream, above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream issue tree with rust-outlined boxes; verdict words at the right are text only, no bars."
-      }
-    },
-    "midnight": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "The blue-outlined root box states the profit question."
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Siblings at every level (revenue and costs; price, volume, mix; customers and basket) are distinct."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Each sibling set covers its parent question."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Branches narrow from Revenue fell to Volume fell to active accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Each node has one bracket back to one parent."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose are stacked in one column beside the lone root."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Lines pass only between nodes with no crossings."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy and muted grey text on navy are well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Status labels share a row with the leaf they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Proven, Open and Disproven are plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light blue Proven and grey Disproven read clearly on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark issue tree whose leaves are text lines with status words at the far right; nothing is drawn as a bar."
-      }
-    },
-    "neutral": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "Root box carries the question Why did operating profit fall 12% in Q3?"
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Sibling questions at each level address separate parts."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Revenue and costs, and price/volume/mix, cover their parents."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Branches reach specific findings like active accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Every node connects through one bracket to one parent."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose align in a single column with the root by itself."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "No connector crosses a node or another branch."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on pale fill and grey leaf text on white are above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each status label sits on the same line as its leaf."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent words Proven, Open, Disproven."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey Disproven and blue Proven are readable on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Tree of hypotheses ending in a column reading Disproven, Proven or Open; there are no horizontal bars."
-      }
-    },
-    "technical": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "Boxed root states the question about the 12% operating profit fall in Q3."
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Siblings (revenue/costs, price/volume/mix, customers/basket, COGS/operating costs) are distinct."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Each sibling set covers its parent."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Branches narrow to testable items like accounts down 9%."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Each node has one parent line back to the root."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose form one column beside the lone root."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Connectors run in the gaps, with the Revenue fell line passing straight into Volume fell and no crossings."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale fills and slate leaf text on off-white are above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Status labels sit level with their leaves, including the two-line Each customer ordered less entry."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Proven, Open and Disproven are plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Blue Proven and slate Disproven are legible on the off-white ground."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Tree with wrapped leaf 'Each customer ordered less: basket size flat' and status text; no bar chart."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
@@ -651,50 +343,799 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+      "images": {
+        "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+        "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+        "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+        "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+        "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+        "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+          "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+          "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+          "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
+          "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 4
+        },
+        "neutral": {
+          "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
+          "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "technical": {
+          "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+          "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "Left-most boxed root reads Why did operating profit fall 12% in Q3?"
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue fell vs Costs rose, and prices vs volume vs mix, and fewer customers vs smaller baskets are distinct parts."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Revenue and costs together explain a profit fall, and each sub-split (price, volume, mix; cost of goods, operating costs) covers its parent."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Branches narrow from profit fall to Revenue fell, Volume fell, then Fewer customers ordered: active accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Each node hangs off one bracket line that leads back to a single parent and then to the root."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose stand in one column to the right of the root, which is alone in its column."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Connectors run in the gaps and no line crosses a node or another branch; the Revenue fell stub sits slightly above Volume fell but does not cross anything."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale fills and slate grey leaf text on white both clear 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Proven, Open and Disproven sit in the same row as the leaf they judge."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words Proven, Open, Disproven and match the node wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate status labels and the blue Proven are readable on white above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Left-to-right issue tree with outlined branch boxes and a right-hand column of Proven/Disproven/Open verdict words; the verdicts are plain text, not bars with category labels."
+          }
+        },
+        "consulting": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "Boxed root states Why did operating profit fall 12% in Q3?"
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose are distinct and so are price, volume and mix, and customer count and basket size."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Each split covers its parent: revenue and costs for profit, price volume mix for revenue."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "The tree moves from the question to Volume fell to active accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Every node connects by one bracket to one parent."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose share the second column, with the root alone in the first."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Lines run in the gaps and none crosses a node or another branch."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey boxes and mid-grey leaf text on white all exceed 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Status words align on the same line as the leaf each one describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Proven, Open and Disproven are plain terms used consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey Disproven and blue Proven labels read clearly on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Issue tree about operating profit with elbow connectors and a verdict column; no horizontal bars."
+          }
+        },
+        "editorial": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "Rust-outlined root box on the left asks why operating profit fell 12% in Q3."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Revenue fell versus Costs rose, price versus volume versus mix, and customers versus basket size are distinct."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Each set of siblings accounts for its parent within the stated question."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Branches get more specific down to Fewer customers ordered: active accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Every node traces through one bracket to a single parent up to the root."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose share the same column, root alone to the left."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Connector lines stay within the gaps and do not cross boxes or each other."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige and muted brown-grey leaf text on cream stay above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each status word sits level with its own leaf."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Proven, Open and Disproven are plain and consistent."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Rust Proven and grey Disproven read clearly on cream, above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream issue tree with rust-outlined boxes; verdict words at the right are text only, no bars."
+          }
+        },
+        "midnight": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "The blue-outlined root box states the profit question."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Siblings at every level (revenue and costs; price, volume, mix; customers and basket) are distinct."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Each sibling set covers its parent question."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Branches narrow from Revenue fell to Volume fell to active accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Each node has one bracket back to one parent."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose are stacked in one column beside the lone root."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Lines pass only between nodes with no crossings."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy and muted grey text on navy are well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Status labels share a row with the leaf they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Proven, Open and Disproven are plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light blue Proven and grey Disproven read clearly on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark issue tree whose leaves are text lines with status words at the far right; nothing is drawn as a bar."
+          }
+        },
+        "neutral": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "Root box carries the question Why did operating profit fall 12% in Q3?"
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Sibling questions at each level address separate parts."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Revenue and costs, and price/volume/mix, cover their parents."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Branches reach specific findings like active accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Every node connects through one bracket to one parent."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose align in a single column with the root by itself."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "No connector crosses a node or another branch."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale fill and grey leaf text on white are above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each status label sits on the same line as its leaf."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent words Proven, Open, Disproven."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey Disproven and blue Proven are readable on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Tree of hypotheses ending in a column reading Disproven, Proven or Open; there are no horizontal bars."
+          }
+        },
+        "technical": {
+          "issue-root": {
+            "answer": "yes",
+            "evidence": "Boxed root states the question about the 12% operating profit fall in Q3."
+          },
+          "issue-sibling-separation": {
+            "answer": "yes",
+            "evidence": "Siblings (revenue/costs, price/volume/mix, customers/basket, COGS/operating costs) are distinct."
+          },
+          "issue-sibling-coverage": {
+            "answer": "yes",
+            "evidence": "Each sibling set covers its parent."
+          },
+          "issue-decomposition": {
+            "answer": "yes",
+            "evidence": "Branches narrow to testable items like accounts down 9%."
+          },
+          "issue-single-parent": {
+            "answer": "yes",
+            "evidence": "Each node has one parent line back to the root."
+          },
+          "issue-rank": {
+            "answer": "yes",
+            "evidence": "Revenue fell and Costs rose form one column beside the lone root."
+          },
+          "issue-routing": {
+            "answer": "yes",
+            "evidence": "Connectors run in the gaps, with the Revenue fell line passing straight into Volume fell and no crossings."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale fills and slate leaf text on off-white are above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Status labels sit level with their leaves, including the two-line Each customer ordered less entry."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Proven, Open and Disproven are plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue Proven and slate Disproven are legible on the off-white ground."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Tree with wrapped leaf 'Each customer ordered less: basket size flat' and status text; no bar chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-root",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-sibling-separation",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-sibling-coverage",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-decomposition",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-single-parent",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-rank",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "issue-routing",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude Opus 5.5 and Codex rejudged the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
-      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
-      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
