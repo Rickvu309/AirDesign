@@ -1,3 +1,4 @@
+import { imageUploadPath } from "@airdesign/catalog"
 import { fontRevision, fontRoutes } from "@airdesign/fonts"
 
 const sha256 = "a".repeat(64)
@@ -8,6 +9,9 @@ function storage(fields: Record<string, unknown>) {
 
 export function storageFuzzGood(deck: string) {
   return {
+    [`POST ${imageUploadPath}`]: [
+      { shape: "query" as const, answers: 404, says: '"refusal":"link"', fields: { token: "unknown" } },
+    ],
     [`GET ${fontRoutes.family.path}`]: [{ shape: "query" as const, answers: 404, fields: { family: "UnknownFont" } }],
     [`GET ${fontRoutes.file.path}`]: [
       {

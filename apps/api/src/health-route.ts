@@ -1,0 +1,18 @@
+import type { ServerResponse } from "node:http"
+
+import { sendJson } from "./http-response.js"
+
+type HealthVisit = { readonly options: { readonly commit?: string | undefined }; readonly res: ServerResponse }
+
+export const healthRoutes = [
+  {
+    method: "GET" as const,
+    path: "/health",
+    serve: async ({ res }: HealthVisit) => sendJson(res, 200, { ok: true }),
+  },
+  {
+    method: "GET" as const,
+    path: "/version",
+    serve: async ({ options, res }: HealthVisit) => sendJson(res, 200, { commit: options.commit ?? "unknown" }),
+  },
+]

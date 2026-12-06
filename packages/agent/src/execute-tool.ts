@@ -15,6 +15,7 @@ import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
 import { isShareVerb, runShareOp } from "./share-ops.js"
+import { runUploadLink, uploadVerb } from "./upload-link.js"
 import {
   isTemplateVerb,
   runTemplateOp,
@@ -24,7 +25,7 @@ import {
   templateVerbs,
 } from "./template-ops.js"
 
-const scripts = scriptPool([...verbs, ...templateVerbs, ...shareVerbs, "createDeck"])
+const scripts = scriptPool([...verbs, ...templateVerbs, ...shareVerbs, uploadVerb, "createDeck"])
 const sharingChanged = "Sharing changed as each call ran."
 
 function opSaid(op: number, verb: string, answer: Answer): { said: string; fields: Readonly<Record<string, unknown>> } {
@@ -46,6 +47,12 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
       if (!done.ok) throw new OpRefused(opSaid(plan.ops, verb, done.answer))
       if (verb !== "people") plan.shared = true
       return done
+    }
+    if (verb === uploadVerb) {
+      plan.ops += 1
+      const link = await runUploadLink(plan.host, plan.opened.deck, fields)
+      if (!link.ok) throw new OpRefused(opSaid(plan.ops, verb, link.answer))
+      return link
     }
     if (verb === "createDeck") {
       plan.ops += 1

@@ -109,8 +109,11 @@ export async function fetchImage(
   bounds: { readonly wait?: number; readonly cap?: number } = {},
 ): Promise<FetchedImage> {
   const got = await fetchBytes(raw, net, { wait: bounds.wait ?? imageWait, cap: bounds.cap ?? limits.media })
-  if (!got.ok) return got
-  const taken = acceptedMedia(got.bytes)
+  return got.ok ? readImage(got.bytes) : got
+}
+
+export async function readImage(raw: Uint8Array): Promise<FetchedImage> {
+  const taken = acceptedMedia(raw)
   if (typeof taken === "string") return refused(taken)
   const cut = await cutToInk(taken).catch(() => null)
   if (cut === null) return refused("type")
