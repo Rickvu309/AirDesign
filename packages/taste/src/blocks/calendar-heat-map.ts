@@ -27,9 +27,9 @@ const looks = {
     gridHeight: "{sizing.calendarHeatMap.grid.h}",
     gutter: "{sizing.calendarHeatMap.gutter}",
     weekdays: [
-      "{layout.region.calendarHeatMap.mon.y}",
+      "{layout.region.calendarHeatMap.sun.y}",
       "{layout.region.calendarHeatMap.wed.y}",
-      "{layout.region.calendarHeatMap.fri.y}",
+      "{layout.region.calendarHeatMap.sat.y}",
     ],
   },
   regular: {
@@ -37,9 +37,9 @@ const looks = {
     gridHeight: "{sizing.calendarHeatMap.regular.grid.h}",
     gutter: "{sizing.calendarHeatMap.regular.gutter}",
     weekdays: [
-      "{layout.region.calendarHeatMap.regular.mon.y}",
+      "{layout.region.calendarHeatMap.regular.sun.y}",
       "{layout.region.calendarHeatMap.regular.wed.y}",
-      "{layout.region.calendarHeatMap.regular.fri.y}",
+      "{layout.region.calendarHeatMap.regular.sat.y}",
     ],
   },
 } as const
@@ -50,7 +50,7 @@ const extrema = [
 ] as const
 const columns = [{ fr: 1 }]
 const dayRows = Array.from({ length: rules.days }, () => ({ fr: 1 }))
-const weekdays = ["Mon", "Wed", "Fri"]
+const weekdays = ["Sun", "Wed", "Sat"]
 
 const box = { x: 0, y: 0, rotation: 0, flipH: false, flipV: false } as const
 

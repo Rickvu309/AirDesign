@@ -1,6 +1,6 @@
 {
   "block": "cohort-table",
-  "definition": "sha256:1111567b1894548d9978117a95e8ace2c8158603ee26736a2bdec4f2ea5015b6",
+  "definition": "sha256:1f909248406734898de253bc9fbbc62b140709c2e6b30f2e1e6d23597a9bab84",
   "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
   "judge": {
     "vendor": "anthropic",

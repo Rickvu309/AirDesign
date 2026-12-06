@@ -68,6 +68,22 @@ describe("tables for patterns and exact figures", () => {
     )
   })
 
+  it.each(formats)("aligns both weekend labels with their calendar rows in $name", (format) => {
+    const layers = layersOf("calendar-heat-map", theme, format)
+    const find = (name: string) => layers.find((layer) => layer.name === name)!
+    for (const year of ["2024", "2025"]) {
+      const sunday = find(`Day: ${year}-01-${year === "2024" ? "07" : "05"}`)
+      const saturday = find(`Day: ${year}-01-${year === "2024" ? "06" : "04"}`)
+      for (const [day, { box }] of [
+        ["Sun", sunday],
+        ["Sat", saturday],
+      ] as const) {
+        const label = find(`Weekday: ${year} ${day}`).box
+        expect(Math.abs(label.y + label.h / 2 - box.y - box.h / 2)).toBeLessThan(box.h / 2)
+      }
+    }
+  })
+
   it("keeps elapsed missing data and measured zero distinct from unelapsed cohort periods", () => {
     const drawn = block(
       "cohort-table",
@@ -86,7 +102,7 @@ describe("tables for patterns and exact figures", () => {
     expect(nodes).toContain('"chars":"0%"')
     expect(nodes).toContain('"chars":"80%"')
     expect(layersOf("cohort-table", theme, format).find(({ name }) => name === "Subtitle")?.chars).toBe(
-      "Share of paying subscribers still active, by first-paid month, January to September 2025",
+      "Share of paying subscribers still active, by first-paid month, January to June 2025",
     )
     const whole = layersOf("cohort-table", theme, format).find(({ name }) => name === "Rate: 2025-01 · 1")
     expect(whole?.chars).toBe("79%")
@@ -98,7 +114,7 @@ describe("tables for patterns and exact figures", () => {
     expect(JSON.stringify(fractional)).toContain('"chars":"80.0%"')
     expect(JSON.stringify(fractional)).toContain('"chars":"70.5%"')
     expect(nodes).toContain("Missing: 2025-02 · 2")
-    expect(nodes).toContain("—")
+    expect(nodes).toContain("— = no reading")
     expect(nodes).not.toContain("Rate: 2025-04 · 2")
     expect(() => block("cohort-table", { through: "2025-01" }, deck)).toThrow(/elapsed/i)
   })
@@ -109,8 +125,20 @@ describe("tables for patterns and exact figures", () => {
     expect(words("Title")).toBe("Subscribers still active at month 3 rose from 62% to 77%")
     expect(words("Retention measure")).toBe("Subscribers still active")
     expect(words("Cohort timing")).toContain("M1 = first month after first payment")
+    expect(words("Cohort timing")).not.toContain("—")
     expect(words("Column: 1")).toBe("Count")
   })
+
+  it("sets the retention key beside the wide table and below the standard table", () => {
+    const wide = layersOf("cohort-table", theme, format)
+    const standard = layersOf("cohort-table", theme, formats[1]!)
+    const box = (layers: typeof wide, name: string) => layers.find((layer) => layer.name === name)!.box
+    const table = box(wide, "Cohorts")
+    const narrowTable = box(standard, "Cohorts")
+    expect(box(wide, "Retention key").x).toBeGreaterThan(table.x + table.w)
+    expect(box(standard, "Retention key").y).toBeGreaterThan(narrowTable.y + narrowTable.h)
+  })
+
   it("uses brackets for financial deductions and retains supplied subtotals", () => {
     const layers = layersOf("financial-table", theme, format)
     const value = (name: string) => layers.find((layer) => layer.name === name)

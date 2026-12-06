@@ -1,535 +1,535 @@
 {
   "block": "calendar-heat-map",
-  "definition": "sha256:f72c79f28bd58d85a263395869b68f45f99eea8136140371a7dbe8bac5022fa7",
+  "definition": "sha256:b5d1f9f2c6592e0361b8e4d77de5ce37d59e43a512e9124d147f7acfe7dc13bc",
   "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:14999a6abf6a90b83a245f202ee242b4a471210dd738bc4aeef91d4f5f0c957e",
-    "consulting": "sha256:3ca67a8700679acbfc60fb789b86a297aa28fe6f0520af495fa990e6f65e21aa",
-    "editorial": "sha256:60d965d37c52fa4e2c20446ddff9a7974728bbb5e2df445a1b9c02d712c96d77",
-    "midnight": "sha256:afdc7d14db4be54fe68d030a2fae169d302599b40a76fc2b1dda936924e59295",
-    "neutral": "sha256:d163a76ce6a6ae5e0bc6ad329e99c773b1013673360052c46cf306c77d2757c8",
-    "technical": "sha256:4690ef95a21bb3b12caab979ef07a8c9a09422dd647fd33d169e2744af379d86"
+    "clinical": "sha256:b17a5af8d0bb34e8c2817939bba7a366bbee97e917383cd54f692885ba6d3ab1",
+    "consulting": "sha256:b71532a43a1531d5c402c658aac23ec64d614c03bcefcdf975f40829c981cf12",
+    "editorial": "sha256:063ba544896edb46d92aecaa1df234fb1c0462da6fb6e877cd4b0788f6dad047",
+    "midnight": "sha256:ce20de74611f9cf76e6f141ae125c9ffccc3bd157551808b25b3b9d73ebed7df",
+    "neutral": "sha256:67193758e94228e655a0dd49087471b7e87ad8082047cf7a5cf848192f380f0b",
+    "technical": "sha256:aa493d0818198adcd37e08086a38b643b2b68d03679f8ec486a802918ed507b6"
   },
   "answers": {
     "clinical": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "The Jan 1, 2024 down arrow occupies the first Monday square. The top slot in that column is empty and the next column begins a full seven-day week."
+        "evidence": "Seven weekday rows form each week column. The down arrow on Monday of the opening 2024 column is identified as Jan 1, 2024."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "Bold 2024 and 2025 sit left of their own ribbons of month names, so the upper and lower Jul captions can be read as July of different years."
+        "evidence": "A bold 2024 or 2025 heads each separate strip, with Jan through Dec individually placed above its weeks."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "Five white-centered squares with gray borders just before May 2024 match the No record symbol. The zero flagged on Jan 1 has a solid pale blue fill."
+        "evidence": "A five-square outlined run near the end of April 2024 matches the No record key, while the Jan 1 zero has a solid light-blue fill."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "One five-step 0–100 key serves both years. The deepest navy shown on Saturdays around July 2024 also fills the July 26 peak square in 2025."
+        "evidence": "One five-step blue scale covers both years. The darkest bins on the 2024 summer weekend rows match the bin containing the marked 98 in 2025."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "Wide stretches of stronger blue run along the top and bottom rows near midsummer, so the two-by-year view invites a seasonal and weekday comparison. The footnote calls out only the two extremes."
+        "evidence": "Dark cells recur along the summer portions of the Sun and Sat rows in both years, which makes the seasonal weekend pattern visible at a glance."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Mon, Wed and Fri sit flush left at the height of their day rows, and the little down arrow at the start of the upper strip links the first Monday to the dated Low entry."
+        "evidence": "The Wed label aligns with the fourth row in each strip, and the Aug label sits above the column where August begins."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The scale names its quantity 'rentals a day,' the same daily bike rentals introduced by the Riverside station subtitle."
+        "evidence": "The scale says 'rentals a day' for the same measure the subtitle calls daily bike rentals at Riverside station."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The three weekday abbreviations at the left and the month abbreviations above each grid read left to right on level baselines."
+        "evidence": "Jan and Dec run left to right over the weeks, and the Sun, Wed, and Sat glyphs are upright at the left margin."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no very long chart category. Jul and Aug name the center of the year and the row guides are short forms such as Wed."
+        "evidence": "No very long category name appears. The headers use short calendar labels, such as Jan and Wed."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The left-hand Fri label guides the reader across a row of separate daily tiles."
+        "evidence": "There are no category labels beside horizontal bars. Sun, Wed, and Sat label rows of individual date squares."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The smaller weekday and month text is dark blue-gray against the bare white canvas. The year numerals use darker bold ink."
+        "evidence": "The slate month and weekday text measures about 6.37:1 against the white margin, and the bold year text is darker."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "At the lower left, the source credits AirDesign's simulation and identifies the Riverside bike rental counts for 2024–2025."
+        "evidence": "The footer credits an AirDesign simulation and specifies its Riverside bike rental counts covering 2024–2025."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray source below the extrema line sits on uninterrupted white, with the station, dataset and date range all legible in the same ink."
+        "evidence": "The text in the Riverside simulation citation is slate blue on white at about 6.37:1."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The two year names already sit directly at their strips. The separate key explains the blue intensity of individual daily squares plus the outlined missing-date mark."
+        "evidence": "The five blue fills encode quantity across hundreds of unnumbered daily cells, so the 0–100 legend provides a scale the year and weekday labels cannot supply."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stack with a separate key. The five adjacent swatches decode fills on independent day squares and the outlined swatch marks a missing day."
+        "evidence": "There is no stack with a separate category key. The key gives five blue intensity swatches for a grid of independent day squares."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The 0 and 100 sit underneath the color ramp and the unit sits to its right. These items share open white space with the lone outlined No record sample."
+        "evidence": "The five adjacent color chips and the small No record symbol sit freely at bottom right, with open white around the whole key."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Both endpoint numbers are dark on white beneath the chips, and the No record words sit on the same white ground beside the sample outline."
+        "evidence": "Both scale endpoints use dark type on white, while the slate 'No record' label measures about 6.37:1 on the same ground."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold opening line 'Bike rentals peak on summer weekends' anchors the heat map above the smaller Riverside station line."
+        "evidence": "The bold line 'Bike rentals peak on summer weekends' sits above the lighter Riverside station subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names summer weekends as the peak, matching the navy upper and lower rows in the middle of each year and the July 26 high marker."
+        "evidence": "The heading names the summer-weekend peak, visible as deep blues along both weekend rows, including the marked 2025 Saturday maximum."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Below the finding, the subtitle spells out the daily rental count measure, the Riverside station location, and the two calendar years 2024 and 2025."
+        "evidence": "The line directly below the heading gives daily bike rentals as the measure, Riverside station as the location, and 2024 and 2025 as coverage."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white header area carries a near-black title and a strong slate subtitle, including the station name and years in the smaller line."
+        "evidence": "The headline has about 14.42:1 against white and the smaller station-and-year line has about 6.37:1."
       }
     },
     "consulting": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "The lower strip opens on the Wednesday row in January 2025 and fills through the end of that first week before starting a complete seven-square column."
+        "evidence": "The 2025 sequence begins partway down the first weekly column at Wed, then fills consecutive seven-day columns with one square per date."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "The upper month guide starts to the right of 2024, and a separate 2025 marker appears alongside the lower Jan. Both guides extend through their own Dec."
+        "evidence": "The left edge marks the rows of weeks as 2024 and 2025. Labels such as Mar and Sep appear above the corresponding part of each strip."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "The translucent-looking lavender of December weekdays reads as a filled low band. The missing run between Apr and May 2024 is white with a slate outline and appears again as a keyed sample at right."
+        "evidence": "The white boxes outlined in gray near the Apr–May boundary of 2024 match 'No record', whereas the recorded minimum at the left has a lavender-blue fill."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "The light lavender at the 0 end of the only key applies to the arrow-marked January 2024 low and recurs on low winter days in 2025, with no strip-specific range printed."
+        "evidence": "The same dark navy level appears at summer peaks in the top and bottom strips, with a single shared 0–100 ramp explaining the bright-blue-to-navy range."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "The cobalt weekend bands thicken around June and July in the upper strip and carry into late summer in the lower one. Most days are represented by shade alone."
+        "evidence": "The dense navy Saturday runs around June and July stand out from the paler winter weeks. Most dates are represented by shade alone."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two Sep captions each start at the corresponding cluster of September week columns, and the year labels anchor those captions to separate grids."
+        "evidence": "Sat lines up with the bottom day row of each year, including the lower strip's July high, and both bold year labels are adjacent to their own strips."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The small 'rentals a day' wording tells the same quantity as 'Daily bike rentals' over the grid, and the Low and High notes express it as counts of 0 and 98."
+        "evidence": "The 0 and 100 endpoints are captioned 'rentals a day', matching the daily rental count named for Riverside station above the calendar."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Even the unit beside the swatches, the 2025 year marker and the Oct caption above the lower band are set upright on horizontal lines."
+        "evidence": "The month headers, including Feb and Nov, are unrotated, as are the three weekday names marking the row positions."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no very long category name among the dates. The furthest right columns are headed Nov and Dec, and their rows are located by weekday initials such as Fri."
+        "evidence": "The day and month labels are short calendar names, for example Sat and Nov, so there is no very long category to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars carry category labels. The Mon text lines up beside a sequence of individually separated Monday squares."
+        "evidence": "This exhibit has no horizontal bars. The weekday labels at the left navigate two heat-map matrices."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The neutral-gray month and weekday type is clearly darker than the white gutters around the vivid blue grid. Both year labels are bolder and darker again."
+        "evidence": "The Wed label and other gray calendar text are about 5.83:1 on white, and the bold year labels are in deeper ink."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer names both the AirDesign simulation and the specific output it used, 'Riverside bike rental counts, 2024–2025.'"
+        "evidence": "The bottom line identifies the data as simulated and names the Riverside bike-rental count series and 2024–2025 period."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The narrower type at the bottom remains dark gray on white from the Source prefix through the 2024–2025 ending."
+        "evidence": "The gray source sentence under the low and high callout has an approximately 5.83:1 ratio on white."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The dates already have their own labels, while the saturated blue swatches need the 0-to-100 rental key to convey magnitude without printing a number on each day."
+        "evidence": "The key shows readers what the varying periwinkle and navy fills mean numerically. The two labeled extrema alone do not decode the rest of the cells."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked segments have a key here. The blue chips set thresholds for the daily calendar matrix, where every occupied square has one fill."
+        "evidence": "The colored marks are separate days, with no stacked segments. The only key runs from 0 through 100 and adds an outlined missing-day symbol."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The five violet-blue chips and the separate No record square sit directly under the bottom grid in open space. The visible square outline is confined to the missing-data sample."
+        "evidence": "The lower-right row of blue swatches, rental unit and missing-data symbol sits directly on white, with no enclosing frame."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The word 'rentals' and the number 100 use near-black ink on white outside the ramp, and the smaller gray No record label also has a white background."
+        "evidence": "The 0 and 100 under the blue ramp use nearly black ink on white, and the gray text by the empty square is about 5.83:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A heavy, large 'Bike rentals peak on summer weekends' line spans the upper left, clearly above the title's lighter subtitle."
+        "evidence": "The largest text at the top of the graphic identifies the bike-rental finding before the subtitle and two grids."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The finding points to weekend seasonality. Deep blue collects at the outer day rows in the middle months and the upward peak arrow is on the lower strip's July Saturday row."
+        "evidence": "The headline reports a summer-weekend peak. The strongest blues recur on Sun and Sat in the warmer months in both strips."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The smaller line immediately under the title gives the observation interval as daily, the measure as bike rentals, the site as Riverside station and the period as 2024 and 2025."
+        "evidence": "The subtitle immediately identifies the station-level daily count and specifies the two calendar years shown below it."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large headline uses very dark navy and the Riverside subtitle appears in dark gray, both against the same white field above the chart."
+        "evidence": "The dark blue-black title measures about 17.37:1 on white, and the gray subtitle beneath it measures about 5.83:1."
       }
     },
     "editorial": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "At the right edge of the 2024 strip, the last week ends partway down the weekday rows, while the last full week beside it has seven daily squares. The arrow at the other edge dates Jan 1."
+        "evidence": "Pale and rust squares advance through seven day positions per week. The up-arrow square on the 2025 Sat row is called out as Jul 26."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "Each strip opens with a bold year at left followed by its own month labels. The lower tan strip has 2025 and a new Jan–Dec sequence."
+        "evidence": "The upper band begins under a bold 2024 and the lower band under 2025, each with its own Jan-to-Dec headings above the rust grid."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "The document-colored interiors of the five outlined spring squares differ from even the lightest peach-tinted observations. The empty outlined chip in the key carries the No record label."
+        "evidence": "The late-April group of empty cream squares has a gray outline, in contrast to the peach fill behind the Jan 1 down arrow."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "The common warm ramp puts the darkest brown at the 100 end. That brown appears on the summer perimeter in both strips, including the flagged high day in the bottom one."
+        "evidence": "The brown at the upper strip's darkest weekend tiles is the same as at the 2025 July high marker, as keyed by one peach-to-brown legend."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "The warmer browns bunch on the outside rows from late spring into summer and fade toward the winter ends. The body of the chart shows those clusters as colored squares."
+        "evidence": "The reader sees dark bands on Saturdays and Sundays near midyear, with lighter peach cells more common at the January and December ends."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Aug header falls above the August weeks on each grid, and Mon, Wed and Fri indicate row positions beside the peach and brown tiles."
+        "evidence": "The left-hand Sun identifies the top row in both strips, and the Jul heading positions the July week columns above the peak area."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The ramp caption 'rentals a day' carries the bike rental quantity from the subtitle into the key in everyday words. The dated low and high below the grid use the same count terms."
+        "evidence": "The lower-right key uses 'rentals a day' for the daily bike rentals named above, and the year headings match the subtitle's 2024 and 2025."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The month names are printed across the width with level baselines, and Jan, the 2024 marker and the row cue Mon are all unrotated."
+        "evidence": "The calendar labels sit on horizontal baselines on cream. Aug above the grid and Sat at the left read in the same direction."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No category name is very long. The time grid uses month stubs such as Apr above the columns and weekday stubs such as Wed along the left."
+        "evidence": "No very long calendar name is used. The exhibit displays compact month labels such as May and Dec."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with adjacent category names. Fri is positioned beside a tiled weekday track inside each of two year grids."
+        "evidence": "No horizontal bars are plotted. The words Sun, Wed, and Sat sit to the left of rows of peach-to-rust tiles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Month captions and the weekday cues use dark warm gray on the light cream page. The 2024 and 2025 anchors are close to black."
+        "evidence": "Brown-gray month and weekday labels have about 5.98:1 contrast on cream, and the year numerals use dark charcoal."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "After the source prefix the credit identifies the AirDesign simulation of Riverside bike rental counts and closes with the exact 2024–2025 range."
+        "evidence": "The line under the extrema identifies AirDesign's simulation, defines the series as Riverside bike rental counts, and gives the two-year span."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source sentence is set in dark warm gray on the cream area below the chart. The en dash and both years at its end remain distinct."
+        "evidence": "The source text at the lower left is dark taupe against cream at about 5.98:1, down to the date range."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key explains what peach, rust and brown mean for daily rental totals and how an empty outline differs. The year strips already carry the years directly."
+        "evidence": "The brown ramp explains the quantitative fill levels on unnumbered squares. The separate outlined symbol also explains the outlined days in the grid."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stack of data segments with a legend. The peach-to-brown strip is a key for one value per calendar tile, followed by an empty-square symbol."
+        "evidence": "No stack appears. The rust and peach legend chips represent one continuous count scale for separate daily squares."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The warm ramp, endpoints and missing-day sample rest along the cream bottom margin without a shared frame around them."
+        "evidence": "The peach-to-brown strip, its endpoint text and the No record item sit directly on cream. Only the missing-day symbol has an outline."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The 0 and 100 under the swatches and the rental unit to the right are in near-black on cream. The adjacent No record label also uses dark ink on the cream page."
+        "evidence": "The 100 and 'rentals a day' are dark charcoal on cream, and the smaller warm-gray No record text is about 5.98:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "At the top of the content a large bold bike rental headline is set apart by weight from the one-line geographic and period description underneath."
+        "evidence": "A bold charcoal heading above the subtitle says 'Bike rentals peak on summer weekends'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The words 'peak on summer weekends' match the bands of darkest umber on Sunday and Saturday around midsummer, including the up arrow on July 26."
+        "evidence": "The rust grid supports the headline because the darkest brown repeatedly appears on weekend rows in summer, including at the 98 marker."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies Riverside station as the site, defines the quantity as daily bike rentals and prints both years covered by the brown calendars."
+        "evidence": "The subtitle specifies a count per day, names Riverside station, and states the observations are from 2024 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline lettering and the smaller brown-gray station and date subtitle both sit on clean cream, above the tinted data marks."
+        "evidence": "The large near-black heading is about 15.44:1 on cream and the brown-gray subtitle is about 5.98:1 on cream."
       }
     },
     "midnight": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "The dated July 26, 2025 peak sits in one square at the bottom of a seven-row week column. Each neighboring column follows the same day sequence."
+        "evidence": "The daily cells step down seven weekday positions per week. The partly filled January opening columns start on different weekdays for 2024 and 2025."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "White 2024 heads the upper set of slate month labels, while white 2025 heads the lower set. The center Jul labels stand over the relevant columns on each strip."
+        "evidence": "White year labels identify the upper and lower strips while lighter blue-gray month labels place Jun, Jul, and the other months at their weeks."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "The no-record slots near the end of April 2024 have gray square outlines on the midnight ground. The zero-rental day at the left has a solid dark blue center and a down arrow."
+        "evidence": "The gap in late April has gray outlines with navy canvas interiors. The 0-rental date uses a solid slate-blue square with a white down arrow."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "Light blue is the high end in the common key and in both grids. The 2025 high arrow sits on the same light end treatment visible across upper-strip summer weekends."
+        "evidence": "The palest blues appear among the summer weekends in both years and both strips refer to the single ramp with the palest swatch at 100."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "The near-black winter days give way to bright runs across the summer weekends. The eye can follow those bright edges year to year without needing a value inside each tile."
+        "evidence": "The brightest tiles repeatedly gather on summer Sunday and Saturday rows against the dimmer weekdays, allowing comparison of the timing of peaks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The up arrow in the palest late-July square of the lower strip matches the up arrow next to High 98 in the footer, which identifies the day and quantity."
+        "evidence": "The Sun and Sat labels bracket each seven-row strip, and 2025 is immediately above the strip containing the pale up-arrow tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The white text by the chips says 'rentals a day' and the subtitle calls the blocks 'Daily bike rentals,' keeping the rental quantity explicit in both places."
+        "evidence": "The legend's 'rentals a day' gives the same unit as the subtitle's 'Daily bike rentals'. The four-digit strip labels use the years named there."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Light blue-gray Aug and Sep read left to right above both strips, and the weekday abbreviations at the left are level as well."
+        "evidence": "The pale Jul and Aug headers and the matching Wed labels at left all read across the navy background with level baselines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The chart has no very long category label. Its navigation uses short date markers, including Jan at the start of each strip and Mon beside the first labeled day row."
+        "evidence": "The plot has no lengthy calendar category. Sun and Aug illustrate the brief labels on the dark margins."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no labels beside horizontal bars. At the left, Wed sits against the dark canvas at the midpoint of a row of square days."
+        "evidence": "No row is a horizontal bar. The 2024 and 2025 weekday labels name lines of individually colored day cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate month and weekday lettering contrasts 7.35:1 with the midnight canvas. The bold year numerals are brighter still, and the crest arrow flips to dark ink on its pale square."
+        "evidence": "The muted blue-gray calendar lettering is about 7.35:1 against the navy background, with the white year labels even stronger."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The muted source below the white low and high note credits AirDesign simulation and names the Riverside bike rental counts with their two-year span."
+        "evidence": "The blue-gray footer below the extrema identifies the AirDesign simulation by the Riverside count series and its 2024–2025 dates."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source's blue-gray is 7.35:1 against the navy slide background, including the word 'simulation' and the final year range."
+        "evidence": "The subdued light source line at bottom left still has about 7.35:1 contrast with the deep navy canvas."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key pins down the light-is-high convention by placing 100 under the pale end. The separately labeled years and months identify the date positions themselves."
+        "evidence": "This palette uses paler cells for high values. The 0–100 key makes that direction visible across both strips without putting numbers inside each cell."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked marks are keyed. A dark-to-light ramp maps one fill per day and a standalone outline decodes the gap in the upper strip."
+        "evidence": "There is no stack with a category key. The swatches run dark to light for numeric rental counts on day tiles."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The ramp is exposed against the same dark field as the footer. Neither the two endpoints nor the adjacent No record caption is surrounded by a frame."
+        "evidence": "The dark-to-light scale and the small outline for missing data are open on the dark slide, without a decorative border around them."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The 0, 100 and unit are almost white on navy. The muted No record label remains 7.35:1 on that same background beside the little border."
+        "evidence": "White endpoint numerals contrast strongly on navy, and the muted light No record words to the right are about 7.35:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large white sentence above the top grid functions as the title, with a smaller blue-gray line beneath giving the station and years."
+        "evidence": "A prominent white heading names the finding above the blue-gray line describing Riverside station."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title predicts summer weekends as the peak. The palest squares recur along the weekend edges in midsummer and the labeled high falls on a July Saturday."
+        "evidence": "The headline's summer-weekend finding matches the lighter Saturday cells from May through August and the high marker at the late-July Saturday in 2025."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle under the white headline reads 'Daily bike rentals, Riverside station, 2024 and 2025,' giving the unit, place and observed years."
+        "evidence": "The blue-gray subtitle names the daily bike rental count, the Riverside station coverage, and both calendar years."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The pale headline reaches 16.71:1 against the navy background and the smaller blue-gray subtitle reaches 7.35:1."
+        "evidence": "The white finding has about 16.71:1 contrast against navy. The lower-emphasis subtitle still has about 7.35:1."
       }
     },
     "neutral": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "The first occupied tile in 2024 is the Monday slot, while the 2025 strip starts two rows lower at Wednesday. Consecutive full weeks repeat the same seven slots."
+        "evidence": "Each blue tile takes one weekday position in a weekly column. At the right of 2025 the last week ends on Wed, leaving the later day rows empty."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "Month tags are printed on both grids. The two Aug headings can be associated immediately with the black 2024 and 2025 at the far left of their respective lines."
+        "evidence": "Bold year numerals divide the two calendars, with a fresh Jan on each and a printed Dec over each final group of weeks."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "The outline identified as No record repeats in the narrow five-day gap above the lower 2025 heading. A low observation, such as the first 2024 Monday, is filled light periwinkle."
+        "evidence": "The empty white outlined squares in the 2024 strip stand apart from even the light periwinkle of the actual zero on Jan 1."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "There is a single periwinkle-to-navy 0–100 ramp beneath the two years. Mid-blue and navy shades repeat in the June and July portions of both strips without any separate series key."
+        "evidence": "Pale periwinkle low bins are visible near the starts of both grids, and the sole bottom-right key applies its same 0–100 endpoints to both."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "The pronounced dark band on the lowest row spans the warm part of each calendar. The weekday rows are paler on either side of the year, so color carries the calendar pattern."
+        "evidence": "Darker blues build up around midyear on the weekend edges of the grids, with individual numbers reserved for the two annotated extremes."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The down arrow belongs to the first Monday tile next to Mon. Its matching down arrow in the note identifies that square as the Jan 1, 2024 low."
+        "evidence": "Each year sits above its own set of tiles. The Sat word aligns with the same bottom row that contains the 2025 maximum."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The annotation gives 0 and 98 as daily rental counts, consistent with 'rentals a day' by the swatches and 'Daily bike rentals' in the subtitle."
+        "evidence": "The legend spells out 'rentals a day', directly restating the daily count measure in the Riverside subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The year numbers and row cues such as Fri read without tilting, as do the 0 and 100 aligned below the ramp."
+        "evidence": "Dec is written left to right above the far end of both strips, and the Sun and Sat markers read horizontally along the left."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no very long calendar label. The upper time guide uses short month names such as May and the only named weekday positions are Mon, Wed and Fri."
+        "evidence": "No category is very long. The chart uses ordinary short dates and weekday forms, including Jan, Dec, and Sat."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars are present to take category labels. The left margin identifies positions in two year matrices of blue day cells."
+        "evidence": "There are no labeled horizontal bars. Sun, Wed, and Sat are guides to the rows of the blue date grids."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray Jul and Fri labels have 5.96:1 contrast on white, and the year text above the first column of each grid is darker."
+        "evidence": "The dark gray month and day labels are about 5.96:1 on white. The nearly black 2024 and 2025 headings have stronger contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Below the two dates, the source gives a named producer and data series: AirDesign simulation, Riverside bike rental counts, 2024–2025."
+        "evidence": "The credit names the AirDesign simulation and the Riverside bike-rental count data for 2024–2025."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The medium-dark gray source text has 5.96:1 contrast against the same white field extending beneath the chart."
+        "evidence": "The gray data credit underneath the callout is clear on white at about 5.96:1 contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The separate line below the grid keys color to number of rentals and uses an outline for no observation. It adds no key for the directly labeled 2024 and 2025."
+        "evidence": "The blue shades report ranges of rental counts, so a 0–100 color key supplies information beyond the year and day labels."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "The display has no stack of category segments with its own legend. Its single five-chip key applies to separately positioned squares of daily counts."
+        "evidence": "There are no segments in stacks. Five swatches label the ordered count bins used for individual dates."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Under the lower December weeks the missing square has a border of its own. The ramp, unit, endpoints and missing label are laid directly on the slide."
+        "evidence": "The disconnected No record marker and five adjoining blue swatches are both placed on bare white with no outer key frame."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The small No record text measures 5.96:1 against white, while the rental unit and the numbers under the two end chips use near-black."
+        "evidence": "The endpoints are near-black on white. Even the quieter No record text next to the outline is about 5.96:1 against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The heading is the prominent bold line at the upper left, directly above 'Daily bike rentals, Riverside station, 2024 and 2025.'"
+        "evidence": "The upper-left bold line plainly names bike rentals and their peak, with a subordinate station line below it."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Dark royal and navy squares fill the summer weekend rows in both years. The headline summarizes those visible concentrations and July contains the flagged high."
+        "evidence": "The title identifies summer weekends as the peak. The dark patches gather around the Sat and Sun rows toward the middle of both grids."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The text above the year grids specifies two complete years, gives the station as Riverside and describes each observation as a day's bike rentals."
+        "evidence": "The subtitle supplies all three pieces of context through 'Daily bike rentals', 'Riverside station', and '2024 and 2025'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title and gray subtitle have 17.63:1 and 5.96:1 contrast respectively on the unshaded white header."
+        "evidence": "On the white slide the heavy title is about 17.63:1, and the regular gray line underneath is about 5.96:1."
       }
     },
     "technical": {
       "calendar-heat-map-dates": {
         "answer": "yes",
-        "evidence": "Both December ends retain partially filled final columns, ending on Tuesday in 2024 and Wednesday in 2025. The seven day positions are fixed across columns."
+        "evidence": "The cool-blue calendar columns advance week by week, from the partial first 2024 column to the partial December endings. Each weekday position is one date."
       },
       "calendar-heat-map-year": {
         "answer": "yes",
-        "evidence": "2024 and 2025 are printed at the left of their separate time guides, and each Jun or Nov label starts over its own stretch of week columns."
+        "evidence": "2024 is printed at the start of the upper strip and 2025 at the lower. Twelve labels from Jan to Dec identify position within both."
       },
       "calendar-heat-map-missing": {
         "answer": "yes",
-        "evidence": "The spring gap uses squares with the blue-white page showing through and an individual gray border. The pale slate first chip represents low counts, as on the solid Jan 1 low square."
+        "evidence": "A column fragment before the May heading uses outlined blank squares, and the recorded 0 near the top-left uses the lightest filled blue-gray."
       },
       "calendar-heat-map-consistent": {
         "answer": "yes",
-        "evidence": "The navy swatch at 100 is the same fill seen on the lower strip's 98-rental day and on several upper strip weekend days, and the two strips share the one slate-to-navy scale."
+        "evidence": "The 0–100 ramp below the lower grid serves both strips. Its navy end is visible on the upper grid's summer Saturdays as well as the lower up-arrow tile."
       },
       "calendar-heat-map-purpose": {
         "answer": "yes",
-        "evidence": "The blank spring gap interrupts the upper grid, and the dark patches on the weekend edges around June and July remain visible as recurring date clusters. The cells are free of printed totals."
+        "evidence": "The June-to-August columns show navy weekend cells across both years, while the central weekday rows more often use midtones."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 0 sits beneath the first muted chip and the 100 beneath the last navy chip. The adjacent No record text is immediately to the right of the outline it describes."
+        "evidence": "The Wed captions meet the middle weekday rows and the month headings sit just above their first week positions, as with Jul on both strips."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Below the bottom strip, 'rentals a day' uses the rental wording from the subtitle and restates its daily interval in plain language."
+        "evidence": "The daily bike rentals named in the subtitle are labeled 'rentals a day' by the ramp, and No record plainly names the outlined tiles."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Technical-style sans lettering for Dec above the columns and Mon beside the weekly rows stays on horizontal baselines, as does the Low and High callout."
+        "evidence": "The headings Sep and Oct read level above the columns, like Wed and Sat at the left of the grid."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name appears. The 2024 and 2025 sections are identified with year numbers and compact month labels such as Jun and Jul."
+        "evidence": "There are no unusually long date categories. Examples are the three-letter month tags Jun and Jul."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no bar categories to align. The row labels are attached to daily tiles in the two weekly matrices, and the five horizontal color chips are a scale."
+        "evidence": "The only adjacent category labels are weekdays on tiled calendar rows. No horizontal data bars appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray month and day text has 7.22:1 contrast with the cool off-white backdrop. The bold year numerals use the darker headline ink."
+        "evidence": "Slate month and weekday lettering is about 7.22:1 on the cool pale field, while the year digits are near-black."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source sits just below the extrema note and names an AirDesign simulation of Riverside bike rental counts for the dates covered in the two strips."
+        "evidence": "The footer specifies the Riverside bike rental counts simulated by AirDesign and expressly dates them to 2024–2025."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The footer credit uses dark slate on a pale blue-white field, measured at 7.22:1 from the text color and background."
+        "evidence": "The small source lettering has about 7.22:1 contrast with the blue-white background below the plot."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Direct year and day labels locate the tiles. The key supplies the shared numeric interpretation of their slate-to-navy fills and explains the isolated outlined tile."
+        "evidence": "The five slate-to-navy color levels need the labeled scale to be interpreted as rentals per day. Printing a number on each tile would hide the recurring pattern."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No separate key describes a stack. The lower-right key describes five intensity levels, one of which fills each recorded date cell."
+        "evidence": "No stacked data marks are present. The lower right shows an ordered color ramp and a missing-day symbol for single-day tiles."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The swatches begin under September and the unit and missing-data sample continue to their right on the open page without a surrounding panel."
+        "evidence": "The rental scale and the No record item float on the pale area beneath 2025. The square outline belongs to the symbol itself."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The values under the chips and the unit are dark navy on the near-white surface. The less prominent No record text still measures 7.22:1."
+        "evidence": "The dark scale unit and endpoints sit on pale blue-white, and the slate No record caption is about 7.22:1 on the same surface."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The wide, bold headline over the chart names bike rentals and summer weekends, with the location and observation period set on a smaller second line."
+        "evidence": "The strongest line above the calendar reads 'Bike rentals peak on summer weekends' in bold navy."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The finding in the title matches the navy along top and bottom weekend rows around midsummer and the up marker on the July 2025 high."
+        "evidence": "The headline draws attention to the repeat of navy summer cells on Saturday and Sunday, including the dated 98 observation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Immediately below the headline the subtitle identifies the measure as bike rentals per day, the place as Riverside station and the scope as 2024 and 2025."
+        "evidence": "The line under the title states that the observations are daily bike rentals at Riverside station and cover 2024 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy title has 15.91:1 contrast and the smaller slate description has 7.22:1 against the off-white background."
+        "evidence": "The title is about 15.91:1 against the pale blue-white surface, while the slate subtitle is about 7.22:1."
       }
     }
   },
@@ -1662,6 +1662,537 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The navy title and smaller blue-grey subtitle are strongly visible against the pale backdrop."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f72c79f28bd58d85a263395869b68f45f99eea8136140371a7dbe8bac5022fa7",
+      "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
+      "images": {
+        "clinical": "sha256:14999a6abf6a90b83a245f202ee242b4a471210dd738bc4aeef91d4f5f0c957e",
+        "consulting": "sha256:3ca67a8700679acbfc60fb789b86a297aa28fe6f0520af495fa990e6f65e21aa",
+        "editorial": "sha256:60d965d37c52fa4e2c20446ddff9a7974728bbb5e2df445a1b9c02d712c96d77",
+        "midnight": "sha256:afdc7d14db4be54fe68d030a2fae169d302599b40a76fc2b1dda936924e59295",
+        "neutral": "sha256:d163a76ce6a6ae5e0bc6ad329e99c773b1013673360052c46cf306c77d2757c8",
+        "technical": "sha256:4690ef95a21bb3b12caab979ef07a8c9a09422dd647fd33d169e2744af379d86"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "The Jan 1, 2024 down arrow occupies the first Monday square. The top slot in that column is empty and the next column begins a full seven-day week."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Bold 2024 and 2025 sit left of their own ribbons of month names, so the upper and lower Jul captions can be read as July of different years."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "Five white-centered squares with gray borders just before May 2024 match the No record symbol. The zero flagged on Jan 1 has a solid pale blue fill."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "One five-step 0–100 key serves both years. The deepest navy shown on Saturdays around July 2024 also fills the July 26 peak square in 2025."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "Wide stretches of stronger blue run along the top and bottom rows near midsummer, so the two-by-year view invites a seasonal and weekday comparison. The footnote calls out only the two extremes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Mon, Wed and Fri sit flush left at the height of their day rows, and the little down arrow at the start of the upper strip links the first Monday to the dated Low entry."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The scale names its quantity 'rentals a day,' the same daily bike rentals introduced by the Riverside station subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The three weekday abbreviations at the left and the month abbreviations above each grid read left to right on level baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long chart category. Jul and Aug name the center of the year and the row guides are short forms such as Wed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The left-hand Fri label guides the reader across a row of separate daily tiles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The smaller weekday and month text is dark blue-gray against the bare white canvas. The year numerals use darker bold ink."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "At the lower left, the source credits AirDesign's simulation and identifies the Riverside bike rental counts for 2024–2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray source below the extrema line sits on uninterrupted white, with the station, dataset and date range all legible in the same ink."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The two year names already sit directly at their strips. The separate key explains the blue intensity of individual daily squares plus the outlined missing-date mark."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack with a separate key. The five adjacent swatches decode fills on independent day squares and the outlined swatch marks a missing day."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The 0 and 100 sit underneath the color ramp and the unit sits to its right. These items share open white space with the lone outlined No record sample."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Both endpoint numbers are dark on white beneath the chips, and the No record words sit on the same white ground beside the sample outline."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold opening line 'Bike rentals peak on summer weekends' anchors the heat map above the smaller Riverside station line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline names summer weekends as the peak, matching the navy upper and lower rows in the middle of each year and the July 26 high marker."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Below the finding, the subtitle spells out the daily rental count measure, the Riverside station location, and the two calendar years 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white header area carries a near-black title and a strong slate subtitle, including the station name and years in the smaller line."
+          }
+        },
+        "consulting": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "The lower strip opens on the Wednesday row in January 2025 and fills through the end of that first week before starting a complete seven-square column."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "The upper month guide starts to the right of 2024, and a separate 2025 marker appears alongside the lower Jan. Both guides extend through their own Dec."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "The translucent-looking lavender of December weekdays reads as a filled low band. The missing run between Apr and May 2024 is white with a slate outline and appears again as a keyed sample at right."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "The light lavender at the 0 end of the only key applies to the arrow-marked January 2024 low and recurs on low winter days in 2025, with no strip-specific range printed."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The cobalt weekend bands thicken around June and July in the upper strip and carry into late summer in the lower one. Most days are represented by shade alone."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two Sep captions each start at the corresponding cluster of September week columns, and the year labels anchor those captions to separate grids."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The small 'rentals a day' wording tells the same quantity as 'Daily bike rentals' over the grid, and the Low and High notes express it as counts of 0 and 98."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even the unit beside the swatches, the 2025 year marker and the Oct caption above the lower band are set upright on horizontal lines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long category name among the dates. The furthest right columns are headed Nov and Dec, and their rows are located by weekday initials such as Fri."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry category labels. The Mon text lines up beside a sequence of individually separated Monday squares."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The neutral-gray month and weekday type is clearly darker than the white gutters around the vivid blue grid. Both year labels are bolder and darker again."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names both the AirDesign simulation and the specific output it used, 'Riverside bike rental counts, 2024–2025.'"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The narrower type at the bottom remains dark gray on white from the Source prefix through the 2024–2025 ending."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The dates already have their own labels, while the saturated blue swatches need the 0-to-100 rental key to convey magnitude without printing a number on each day."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments have a key here. The blue chips set thresholds for the daily calendar matrix, where every occupied square has one fill."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The five violet-blue chips and the separate No record square sit directly under the bottom grid in open space. The visible square outline is confined to the missing-data sample."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The word 'rentals' and the number 100 use near-black ink on white outside the ramp, and the smaller gray No record label also has a white background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A heavy, large 'Bike rentals peak on summer weekends' line spans the upper left, clearly above the title's lighter subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding points to weekend seasonality. Deep blue collects at the outer day rows in the middle months and the upward peak arrow is on the lower strip's July Saturday row."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The smaller line immediately under the title gives the observation interval as daily, the measure as bike rentals, the site as Riverside station and the period as 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large headline uses very dark navy and the Riverside subtitle appears in dark gray, both against the same white field above the chart."
+          }
+        },
+        "editorial": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "At the right edge of the 2024 strip, the last week ends partway down the weekday rows, while the last full week beside it has seven daily squares. The arrow at the other edge dates Jan 1."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Each strip opens with a bold year at left followed by its own month labels. The lower tan strip has 2025 and a new Jan–Dec sequence."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "The document-colored interiors of the five outlined spring squares differ from even the lightest peach-tinted observations. The empty outlined chip in the key carries the No record label."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "The common warm ramp puts the darkest brown at the 100 end. That brown appears on the summer perimeter in both strips, including the flagged high day in the bottom one."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The warmer browns bunch on the outside rows from late spring into summer and fade toward the winter ends. The body of the chart shows those clusters as colored squares."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Aug header falls above the August weeks on each grid, and Mon, Wed and Fri indicate row positions beside the peach and brown tiles."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The ramp caption 'rentals a day' carries the bike rental quantity from the subtitle into the key in everyday words. The dated low and high below the grid use the same count terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The month names are printed across the width with level baselines, and Jan, the 2024 marker and the row cue Mon are all unrotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is very long. The time grid uses month stubs such as Apr above the columns and weekday stubs such as Wed along the left."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with adjacent category names. Fri is positioned beside a tiled weekday track inside each of two year grids."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Month captions and the weekday cues use dark warm gray on the light cream page. The 2024 and 2025 anchors are close to black."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "After the source prefix the credit identifies the AirDesign simulation of Riverside bike rental counts and closes with the exact 2024–2025 range."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source sentence is set in dark warm gray on the cream area below the chart. The en dash and both years at its end remain distinct."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key explains what peach, rust and brown mean for daily rental totals and how an empty outline differs. The year strips already carry the years directly."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack of data segments with a legend. The peach-to-brown strip is a key for one value per calendar tile, followed by an empty-square symbol."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The warm ramp, endpoints and missing-day sample rest along the cream bottom margin without a shared frame around them."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The 0 and 100 under the swatches and the rental unit to the right are in near-black on cream. The adjacent No record label also uses dark ink on the cream page."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "At the top of the content a large bold bike rental headline is set apart by weight from the one-line geographic and period description underneath."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The words 'peak on summer weekends' match the bands of darkest umber on Sunday and Saturday around midsummer, including the up arrow on July 26."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies Riverside station as the site, defines the quantity as daily bike rentals and prints both years covered by the brown calendars."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline lettering and the smaller brown-gray station and date subtitle both sit on clean cream, above the tinted data marks."
+          }
+        },
+        "midnight": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "The dated July 26, 2025 peak sits in one square at the bottom of a seven-row week column. Each neighboring column follows the same day sequence."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "White 2024 heads the upper set of slate month labels, while white 2025 heads the lower set. The center Jul labels stand over the relevant columns on each strip."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "The no-record slots near the end of April 2024 have gray square outlines on the midnight ground. The zero-rental day at the left has a solid dark blue center and a down arrow."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Light blue is the high end in the common key and in both grids. The 2025 high arrow sits on the same light end treatment visible across upper-strip summer weekends."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The near-black winter days give way to bright runs across the summer weekends. The eye can follow those bright edges year to year without needing a value inside each tile."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The up arrow in the palest late-July square of the lower strip matches the up arrow next to High 98 in the footer, which identifies the day and quantity."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white text by the chips says 'rentals a day' and the subtitle calls the blocks 'Daily bike rentals,' keeping the rental quantity explicit in both places."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Light blue-gray Aug and Sep read left to right above both strips, and the weekday abbreviations at the left are level as well."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart has no very long category label. Its navigation uses short date markers, including Jan at the start of each strip and Mon beside the first labeled day row."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labels beside horizontal bars. At the left, Wed sits against the dark canvas at the midpoint of a row of square days."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate month and weekday lettering contrasts 7.35:1 with the midnight canvas. The bold year numerals are brighter still, and the crest arrow flips to dark ink on its pale square."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The muted source below the white low and high note credits AirDesign simulation and names the Riverside bike rental counts with their two-year span."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source's blue-gray is 7.35:1 against the navy slide background, including the word 'simulation' and the final year range."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key pins down the light-is-high convention by placing 100 under the pale end. The separately labeled years and months identify the date positions themselves."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked marks are keyed. A dark-to-light ramp maps one fill per day and a standalone outline decodes the gap in the upper strip."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The ramp is exposed against the same dark field as the footer. Neither the two endpoints nor the adjacent No record caption is surrounded by a frame."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The 0, 100 and unit are almost white on navy. The muted No record label remains 7.35:1 on that same background beside the little border."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large white sentence above the top grid functions as the title, with a smaller blue-gray line beneath giving the station and years."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title predicts summer weekends as the peak. The palest squares recur along the weekend edges in midsummer and the labeled high falls on a July Saturday."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle under the white headline reads 'Daily bike rentals, Riverside station, 2024 and 2025,' giving the unit, place and observed years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The pale headline reaches 16.71:1 against the navy background and the smaller blue-gray subtitle reaches 7.35:1."
+          }
+        },
+        "neutral": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "The first occupied tile in 2024 is the Monday slot, while the 2025 strip starts two rows lower at Wednesday. Consecutive full weeks repeat the same seven slots."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Month tags are printed on both grids. The two Aug headings can be associated immediately with the black 2024 and 2025 at the far left of their respective lines."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "The outline identified as No record repeats in the narrow five-day gap above the lower 2025 heading. A low observation, such as the first 2024 Monday, is filled light periwinkle."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "There is a single periwinkle-to-navy 0–100 ramp beneath the two years. Mid-blue and navy shades repeat in the June and July portions of both strips without any separate series key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The pronounced dark band on the lowest row spans the warm part of each calendar. The weekday rows are paler on either side of the year, so color carries the calendar pattern."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The down arrow belongs to the first Monday tile next to Mon. Its matching down arrow in the note identifies that square as the Jan 1, 2024 low."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The annotation gives 0 and 98 as daily rental counts, consistent with 'rentals a day' by the swatches and 'Daily bike rentals' in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The year numbers and row cues such as Fri read without tilting, as do the 0 and 100 aligned below the ramp."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long calendar label. The upper time guide uses short month names such as May and the only named weekday positions are Mon, Wed and Fri."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are present to take category labels. The left margin identifies positions in two year matrices of blue day cells."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray Jul and Fri labels have 5.96:1 contrast on white, and the year text above the first column of each grid is darker."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Below the two dates, the source gives a named producer and data series: AirDesign simulation, Riverside bike rental counts, 2024–2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The medium-dark gray source text has 5.96:1 contrast against the same white field extending beneath the chart."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The separate line below the grid keys color to number of rentals and uses an outline for no observation. It adds no key for the directly labeled 2024 and 2025."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The display has no stack of category segments with its own legend. Its single five-chip key applies to separately positioned squares of daily counts."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Under the lower December weeks the missing square has a border of its own. The ramp, unit, endpoints and missing label are laid directly on the slide."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The small No record text measures 5.96:1 against white, while the rental unit and the numbers under the two end chips use near-black."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The heading is the prominent bold line at the upper left, directly above 'Daily bike rentals, Riverside station, 2024 and 2025.'"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Dark royal and navy squares fill the summer weekend rows in both years. The headline summarizes those visible concentrations and July contains the flagged high."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The text above the year grids specifies two complete years, gives the station as Riverside and describes each observation as a day's bike rentals."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and gray subtitle have 17.63:1 and 5.96:1 contrast respectively on the unshaded white header."
+          }
+        },
+        "technical": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "Both December ends retain partially filled final columns, ending on Tuesday in 2024 and Wednesday in 2025. The seven day positions are fixed across columns."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "2024 and 2025 are printed at the left of their separate time guides, and each Jun or Nov label starts over its own stretch of week columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "The spring gap uses squares with the blue-white page showing through and an individual gray border. The pale slate first chip represents low counts, as on the solid Jan 1 low square."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "The navy swatch at 100 is the same fill seen on the lower strip's 98-rental day and on several upper strip weekend days, and the two strips share the one slate-to-navy scale."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The blank spring gap interrupts the upper grid, and the dark patches on the weekend edges around June and July remain visible as recurring date clusters. The cells are free of printed totals."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 0 sits beneath the first muted chip and the 100 beneath the last navy chip. The adjacent No record text is immediately to the right of the outline it describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Below the bottom strip, 'rentals a day' uses the rental wording from the subtitle and restates its daily interval in plain language."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Technical-style sans lettering for Dec above the columns and Mon beside the weekly rows stays on horizontal baselines, as does the Low and High callout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name appears. The 2024 and 2025 sections are identified with year numbers and compact month labels such as Jun and Jul."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar categories to align. The row labels are attached to daily tiles in the two weekly matrices, and the five horizontal color chips are a scale."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray month and day text has 7.22:1 contrast with the cool off-white backdrop. The bold year numerals use the darker headline ink."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source sits just below the extrema note and names an AirDesign simulation of Riverside bike rental counts for the dates covered in the two strips."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The footer credit uses dark slate on a pale blue-white field, measured at 7.22:1 from the text color and background."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Direct year and day labels locate the tiles. The key supplies the shared numeric interpretation of their slate-to-navy fills and explains the isolated outlined tile."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No separate key describes a stack. The lower-right key describes five intensity levels, one of which fills each recorded date cell."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatches begin under September and the unit and missing-data sample continue to their right on the open page without a surrounding panel."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The values under the chips and the unit are dark navy on the near-white surface. The less prominent No record text still measures 7.22:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The wide, bold headline over the chart names bike rentals and summer weekends, with the location and observation period set on a smaller second line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding in the title matches the navy along top and bottom weekend rows around midsummer and the up marker on the July 2025 high."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Immediately below the headline the subtitle identifies the measure as bike rentals per day, the place as Riverside station and the scope as 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy title has 15.91:1 contrast and the smaller slate description has 7.22:1 against the off-white background."
           }
         }
       }

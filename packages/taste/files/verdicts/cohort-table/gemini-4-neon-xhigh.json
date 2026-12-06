@@ -1,14 +1,23 @@
 {
   "block": "cohort-table",
-  "definition": "sha256:1111567b1894548d9978117a95e8ace2c8158603ee26736a2bdec4f2ea5015b6",
+  "definition": "sha256:1f909248406734898de253bc9fbbc62b140709c2e6b30f2e1e6d23597a9bab84",
   "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-05",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-06",
+  "images": {
+    "technical": "sha256:45a478648028ccab70bb47c85e5c84264b332981df733fe6c2e31cdfdec62adb"
+  },
+  "answers": {
+    "technical": {
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark ink counts (428–584) and ramp endpoints (0%, 100%) sit sharply on the cool off-white canvas, white percentages read cleanly on the deep navy (80%–89%) and cobalt (62%–79%) cells, and dark numerals on the medium slate-blue cells (43%–59%) maintain clear AA legibility."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:55d6632ed4b4372f0810ea960164b92182b42dfadc41e83d050ee280b293e3fd",
@@ -34,5 +43,12 @@
         }
       ]
     }
-  ]
+  ],
+  "decisions": {
+    "value-label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon-xhigh"],
+      "reason": "Claude and Codex split; Neon decides yes"
+    }
+  }
 }
