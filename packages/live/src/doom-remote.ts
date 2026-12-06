@@ -97,8 +97,14 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
   function shipped(fold: doom.Doom, held: readonly string[] | undefined): doom.Doom {
     if (held === undefined) return fold
     const named = new Set(held)
-    const nodes = [...fold.nodes].filter(([node, value]) => doom.isLive(value) || named.has(node))
-    const revs = [...fold.revs].filter(([node]) => doom.isLive(fold.nodes.get(node)) || named.has(node))
+    const kept = (node: string): boolean => {
+      const value = fold.nodes.get(node as doom.NodeId)
+      const parent = value === undefined ? undefined : doom.parentOf(value)
+      if (parent === null) return named.has(node)
+      return parent === undefined || kept(parent.id)
+    }
+    const nodes = [...fold.nodes].filter(([node]) => kept(node))
+    const revs = [...fold.revs].filter(([node]) => kept(node))
     return { ...fold, nodes: new Map(nodes), revs: new Map(revs) }
   }
 
