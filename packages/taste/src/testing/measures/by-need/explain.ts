@@ -7,6 +7,7 @@ import { cachePattern } from "../cache-pattern.js"
 import { capabilityMap } from "../capability-map.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
+import { cellArchitecture } from "../cell-architecture.js"
 import { ciCdPipeline } from "../ci-cd-pipeline.js"
 import { classDiagram } from "../class-diagram.js"
 import { componentView } from "../component-view.js"
@@ -38,6 +39,7 @@ import { goalTree } from "../goal-tree.js"
 import { highAvailability } from "../high-availability.js"
 import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
+import { hpcCluster } from "../hpc-cluster.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
 import { hubAndSpokeNetwork } from "../hub-and-spoke-network.js"
 import { hybridConnectivity } from "../hybrid-connectivity.js"
@@ -94,6 +96,7 @@ export const explain = {
   "capability-map": capabilityMap,
   "causal-loop": causalLoop,
   "cause-and-effect": causeAndEffect,
+  "cell-architecture": cellArchitecture,
   "ci-cd-pipeline": ciCdPipeline,
   "class-diagram": classDiagram,
   "component-view": componentView,
@@ -125,6 +128,7 @@ export const explain = {
   "high-availability": highAvailability,
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
+  "hpc-cluster": hpcCluster,
   "hub-and-spoke": hubAndSpoke,
   "hub-and-spoke-network": hubAndSpokeNetwork,
   "hybrid-connectivity": hybridConnectivity,

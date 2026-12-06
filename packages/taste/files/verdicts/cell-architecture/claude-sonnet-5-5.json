@@ -1,0 +1,344 @@
+{
+  "block": "cell-architecture",
+  "definition": "sha256:c5d0631cd98bfe0dbd76a7c0a2366ee39f1792948a1df7a3e6e8ade3146adee2",
+  "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:2c29551aa74ed0069ae095c601ea3e09a49e2740381c056c15b9c6284e7ab0c2",
+    "consulting": "sha256:0d9203aeabd352a4e6ed7a397409b45ca3f45e5b7279ea64774a6945c1a1fc23",
+    "editorial": "sha256:9d19d15293a886f6bf4cdf1fc6dcc7d3a1e325496728eb7310c0dc5b5837744c",
+    "midnight": "sha256:5e7911abcee89d914eba5c253e7673e7926288bf6fb6e8e977468edda973785c",
+    "neutral": "sha256:64536bacebec4e45d58dca7e1d20891fedde0c7336a828a28a40b0e80a719565",
+    "technical": "sha256:4534eb9a0960737429e468e7f5568f6e8934f9c84a8cd93bd2e4c69490f0c7b8"
+  },
+  "answers": {
+    "clinical": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "Cell Router card on white reads 'Key: customer name'; slate elbow lines are labelled 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS' to Cell 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Dashed boxes 'Cell 1' and 'Cell 2' each hold the same AWS Fargate Orders API card and Amazon Aurora Orders table card joined by an SQL arrow."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "The pale grey Route 53 router sits at left outside both dashed cell boxes; each Aurora Orders table is drawn inside its own cell."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 title reads 'failed: database down: 50% of orders' and both its cards are filled light blue with a blue outline, while Cell 1 stays grey."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "The 'Names A–M HTTPS' line runs from the router to the grey, unshaded Cell 1 Orders API, a different cell from the failed Cell 2."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "Only one key entry, a light blue swatch 'Shaded: part of the failed cell'; dashed cell borders and arrows are labelled in place by Cell titles and SQL/HTTPS text."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey 'Routing layer', 'Service', 'Database' headers and the dark charcoal title sit on plain white, well above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card names its service: Route 53, Orders API, Orders table, with kind labels CELL ROUTER, AWS FARGATE, AMAZON AURORA."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal text on light grey cards and on the light blue failed fill is high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this image: two cell rows of Fargate then Aurora cards joined by arrows, and a single swatch key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The 'Shaded: part of the failed cell' key sits bare below Cell 2 with just a swatch and text, no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The blue swatch is matched by the blue-outlined cards plus the in-place text 'Cell 2 · failed: database down' in the cell title."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal key text on white background, high contrast."
+      }
+    },
+    "consulting": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "Neutral grey router card says 'Key: customer name'; grey arrows carry 'Names A–M HTTPS' up to Cell 1 and 'Names N–Z HTTPS' down to Cell 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Both named dashed cells repeat a Fargate Orders API card, an SQL arrow and an Aurora Orders table card with identical text."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "Route 53 router is a lone grey box left of the dashed cell borders; the Orders table database sits inside each cell."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 label states 'failed: database down: 50% of orders' and its two cards are periwinkle blue with a bright blue border."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "'Names A–M HTTPS' arrow ends at the grey Cell 1 Orders API, a separate unshaded cell in the same scenario."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "One periwinkle swatch 'Shaded: part of the failed cell' explains the only special fill; dashed cells and SQL/HTTPS arrows are labelled directly."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey column headers on white and the bold near-black navy title clear 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five cards carry bold names Route 53, Orders API, Orders table with their AWS kind lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey cards and on periwinkle fill remains clearly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack here: cells are laid out as two horizontal rows of service and database cards, with a one-swatch key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key is a bare swatch and sentence under the Cell 2 box on white, with no border around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatch colour is backed by the in-place 'failed' wording in Cell 2's title and the thicker blue card outlines."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white background for the key line."
+      }
+    },
+    "editorial": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "On the cream page the router card shows 'Key: customer name' and brown elbow lines labelled 'Names A–M HTTPS' and 'Names N–Z HTTPS' to Cells 1 and 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Cell 1 and Cell 2 dashed boxes each contain Orders API on Fargate and Orders table on Aurora linked by an SQL arrow."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "The beige Route 53 card stands alone at left outside the dashed cell frames; databases sit within each cell."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 heading 'failed: database down: 50% of orders' with both cards in terracotta fill and rust outline; Cell 1 keeps beige."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "The A–M route reaches the beige Cell 1 cards, showing the unaffected assignment going to a different cell."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "A terracotta swatch reads 'Shaded: part of the failed cell'; other borders and arrows are named in place by cell titles and protocol labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe-brown column headers on cream and dark title text have contrast above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards read CELL ROUTER Route 53, AWS FARGATE Orders API, AMAZON AURORA Orders table in both cells."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige and on the terracotta failed fill is easily readable."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series here: the picture is a router feeding two cell rows, and the key has a single terracotta swatch."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The terracotta swatch and sentence float on the cream page below the cells without a surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond tint, the failed cards carry a heavier rust border and Cell 2's own title says 'failed: database down'."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The sentence 'Shaded: part of the failed cell' is dark brown-black beside the terracotta swatch, set on the warm cream page behind it."
+      }
+    },
+    "midnight": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "On navy, router card says 'Key: customer name' and light slate lines are labelled 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS' to Cell 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Two dashed cell boxes each hold the same Orders API Fargate card and Orders table Aurora card with an SQL arrow."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "Dark slate Route 53 card sits left of and outside the dashed cell outlines; each cell holds its own database."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 title 'failed: database down: 50% of orders' and its cards turn steel blue with a bright blue border versus dark slate Cell 1."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "The A–M arrow lands on the dark, unshaded Cell 1 Orders API, a different cell than failed Cell 2."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "Single steel-blue swatch 'Shaded: part of the failed cell'; dashed cell frames and arrows are labelled in place."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue 'Routing layer'/'Service'/'Database' headers and white title on near-black navy are above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names Route 53, Orders API, Orders table appear on every dark card with service kind lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark slate cards and on the steel blue failed fill has strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack appears: dark cards in two cell rows plus a lone swatch key on a navy background."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatch and white text sit directly on the navy background with no frame around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Fill is reinforced by the light blue outline on failed cards and the textual 'failed' state in Cell 2's heading."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key sentence beside the steel-blue swatch is rendered in near-white lettering over the dark navy canvas, a very high ratio."
+      }
+    },
+    "neutral": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "Light grey router card shows 'Key: customer name'; grey elbow arrows labelled 'Names A–M HTTPS' and 'Names N–Z HTTPS' go to Cell 1 and Cell 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Each dashed Cell box contains the same Fargate Orders API and Aurora Orders table cards with an SQL link."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "Route 53 router is outside the dashed cells at left; each Orders table database is enclosed in its own cell."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 heading says 'failed: database down: 50% of orders' with both cards lavender-blue and blue-outlined; Cell 1 stays pale grey."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "The 'Names A–M HTTPS' arrow ends at the unshaded Cell 1 Orders API, separate from the failed Cell 2."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "A lavender swatch 'Shaded: part of the failed cell' is the only key entry; dashed cells and arrows are labelled in place."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-grey column headers and near-black title on white pass 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name: Route 53, Orders API, Orders table, under CELL ROUTER, AWS FARGATE, AMAZON AURORA."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale grey and lavender-blue card fills reads clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a router and two horizontal cell rows, with a single lavender swatch as the key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The swatch and its sentence sit unframed on white under the Cell 2 box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Colour is paired with a thicker blue border on failed cards and the words 'failed: database down' in Cell 2's title."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Black key text on a white page."
+      }
+    },
+    "technical": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "Router card on the pale blue-white page wraps 'Key:' over 'customer name'; navy lines labelled 'Names A–M HTTPS' and 'Names N–Z HTTPS' reach Cell 1 and Cell 2."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Cell 1 and Cell 2 dashed boundaries each hold identical Orders API Fargate and Orders table Aurora cards with SQL arrow."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "The Route 53 card is left of both dashed cell boundaries, while each cell holds its own Aurora database."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2 title 'failed: database down: 50% of orders' and its cards are steel-blue with navy outline, unlike pale Cell 1."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "'Names A–M HTTPS' leads to the pale unshaded Cell 1 Orders API, a different cell in the same scenario."
+      },
+      "cell-architecture-key": {
+        "answer": "yes",
+        "evidence": "Only one swatch 'Shaded: part of the failed cell' is keyed; dashed cell borders and arrows are named in place."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate column headers and dark navy title on off-white are well above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All cards are named: Route 53, Orders API, Orders table, with AWS FARGATE and AMAZON AURORA kind lines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale blue-grey cards and on the steel-blue shaded fill is legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack in this figure: two cell rows with service and database cards and a single-swatch key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key swatch with text lies loose on the off-white page, no box around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond the steel fill, failed cards have a dark navy outline and Cell 2's title states 'failed: database down'."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on off-white background."
+      }
+    }
+  }
+}
