@@ -1,295 +1,295 @@
 {
   "block": "test-result",
-  "definition": "sha256:d31e69b8885e4684045f9ea6591f5cbf76b552b75072639383d245d7b2f7aa04",
+  "definition": "sha256:f8a906eb6ffede7ef06ea6f0c888d93d779c6f984a32a7c925c99dd02790b4ae",
   "checklist": "sha256:eb70d4982e6435eefcf1f0844398f10b7b94d494cf5800489b2123f6a9b7857c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:57f9e634db9852d1bc8d205640075353d9568fd839237b2cb928fade5d6b7ce0",
-    "consulting": "sha256:79b2cfe440ba2312d7ea01ef108b95d0896650f4832dcd195d09204d0000c816",
-    "editorial": "sha256:4e53d36eed26687f472624672e4b0934c2210f3cc39ca44647d0f01b3cae6186",
-    "midnight": "sha256:e387aa0ea1734cd5dfe38336566fd77b4c732f59f23c95b81e5401937a1cad3f",
-    "neutral": "sha256:8df1754b5bc4cb54c2806c5b4ff00918a037601b0196da423764e4969f56f4e5",
-    "technical": "sha256:a2eaba476c06321462d356d73e37d999ebb793b1f2fea47320c8c62de56c56d1"
+    "clinical": "sha256:a3465f749eb8df289b03a679dae10103c5e32f2ee39292ca4fbd23e6c6de6517",
+    "consulting": "sha256:640edb73a6bc25569472d3695b9aaa6a18f81104e3b47c8f174f62a977793493",
+    "editorial": "sha256:1ff0b6307ef918b61b39a9e5ac0bfb01f4fb83cfe148e932017fb9049346058a",
+    "midnight": "sha256:7802d9a8a9dbe74051d29cdcd649296024ebf70c4c9feaea671ca4e8dd3cd069",
+    "neutral": "sha256:254ef437e3f6aaf08316683505836d304a38207d18e5146d3f63fb8acf76a43d",
+    "technical": "sha256:9cb8f9bf37acb19c2fb417fff9af347fbf8fcd195ebcb322bfe950e9f3afee6a"
   },
   "answers": {
     "clinical": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "The subtitle names checkout completion rate, and the two checkout cards and their percentage-point lift show the same outcome cited in the headline."
+        "evidence": "The outcome line names checkout completion rate for the US mobile store. The headline’s lift is the change from 61.2% to 63.8%, and the headline cites no other metric."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The upper context line dates the US mobile-store test 4–17 May 2026. Below the interval a separate note says Ended at the planned sample size."
+        "evidence": "The line under the headline ends with 4–17 May 2026. The note below the plot says the test ended at the planned sample size."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "No invalid-test flag appears. Beneath the blue-dot confidence interval the slide says Ended at the planned sample size."
+        "evidence": "No invalid-test flag: below the blue estimate and the +1 to +4 ticks, the slide says the test ended at the planned sample size."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "The left card says Control over Two-step checkout and the right card says Treatment over One-step checkout."
+        "evidence": "The left card pairs Control with Two-step checkout. The right card pairs Treatment with One-step checkout, spelling out the step that changed."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "The cards report 61.2% and 63.8%. To their lower right the difference is +2.6 percentage points, beside a whisker captioned 95% confidence interval with +1.2 and +4.0 ends."
+        "evidence": "Control reads 61.2% and Treatment reads 63.8%. The +2.6 percentage point callout is paired with a 95% interval whose caps are labeled +1.2 and +4.0."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The +1.2 and +4.0 labels sit directly above their respective interval caps, flanking the blue estimate dot."
+        "evidence": "Control and Treatment each sit inside their own card with the matching version and result. No difference is centered under the vertical reference line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The left and right card labels Control and Treatment are reused in Treatment vs control, and One-step checkout repeats the headline's wording."
+        "evidence": "The callout says Treatment vs control, reusing the two role names printed at the tops of the cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. Control and Treatment are card headers, and beneath them the thin capped line is a confidence interval with a blue dot."
+        "evidence": "There are no category labels beside horizontal bars. A single blue estimate dot sits on a capped confidence interval above a numeric axis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate labels Control and Treatment stand out on their light gray-blue cards, and No difference is clear on the white around the reference line."
+        "evidence": "The Control and Treatment labels are deep slate on pale blue-gray cards. The No difference and tick labels use similarly dark lettering against white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black bold finding and slate completion-rate subtitle are readable on the plain white space above the cards."
+        "evidence": "The bold checkout headline is dark charcoal on white, and the smaller line naming the outcome and dates is dark blue-gray on the same white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The large charcoal percentages are prominent on the pale cards. The small dark +1.2 and +4.0 and the forest-green lift sit on white with clear contrast."
+        "evidence": "The large 61.2% and 63.8% are charcoal on light panels. The cap values are charcoal on white and the lift figure is deep green on white."
       }
     },
     "consulting": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "The finding of lifted completion has its measure spelled out as checkout completion rate just below. The only card measure is the checkout percentage for each variant, with its lift quantified below."
+        "evidence": "Checkout completion rate appears directly below the one-step lift headline. The serif figures in the two cards show that rate, the sole metric behind the conclusion."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The dates 4–17 May 2026 follow US mobile store in the subtitle, and the gray closing line underneath No difference records the planned sample size was reached."
+        "evidence": "The US mobile store subtitle gives the run as 4–17 May 2026, and the final gray line confirms it ended at the planned sample size."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "No invalid-test flag is shown. The bold result says Treatment vs control and gives a positive percentage-point lift, with the planned-sample-size note below."
+        "evidence": "No invalidity notice is present. Under the capped interval, the footnote reports that the test ended at the planned sample size."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "Two-step checkout is explicitly underneath Control in the left panel, and One-step checkout is under Treatment over the 63.8% value on the right."
+        "evidence": "Above the serif 61.2% the slide names Control and Two-step checkout. Above 63.8% it names Treatment and One-step checkout."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "Large serif figures give 61.2% and 63.8%. The point estimate is printed as +2.6 percentage points next to the whisker bounded by +1.2 and +4.0 at 95% confidence."
+        "evidence": "The two big serif rates are 61.2% and 63.8%. A green +2.6 percentage points sits beside the plot labeled 95% confidence interval, with +1.2 and +4.0 printed over the caps."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Control and Treatment sit at the upper left of their respective silver panels, where each labels the version name and large serif result directly underneath."
+        "evidence": "The 95% confidence interval caption is over the left-hand plot, and +1.2 and +4.0 sit directly above the corresponding whisker ends."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Treatment vs control below the treatment card repeats the ordinary group names printed over the variant results, and the title uses the card's One-step checkout phrase."
+        "evidence": "One-step checkout is the wording used both to introduce the result in the headline and to identify the version inside the Treatment panel."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars carry category labels. The groups use separate gray number cards, and below them a blue estimate dot lies on a capped black interval."
+        "evidence": "The versions are named inside KPI cards, so there are no category labels beside horizontal bars. Below the cards a bright dot and two end caps plot the difference."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Medium-dark gray group labels are distinct on both silver panels. The confidence-interval label and No difference below are dark gray on white."
+        "evidence": "The axis’s No difference and +1 through +4 are medium-dark gray directly on white, while the two card roles are dark gray on a light gray fill."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heavy deep-navy headline and the darker gray text with the US mobile-store dates stand clearly on white."
+        "evidence": "The broad, heavy title uses near-black navy against white. The smaller checkout completion rate subtitle is dark gray and remains distinct from that background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Both serif rates are deep navy on the light gray panels. The dark interval ends and green +2.6 percentage points are clearly legible on white."
+        "evidence": "Large navy serif numerals stand out on the light gray cards. The smaller navy endpoint figures and bold forest-green difference are both on white."
       }
     },
     "editorial": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "Checkout completion rate is the measure introduced under the title, shown as the two prominent percentages in the tan cards and as their difference beside the interval."
+        "evidence": "The subtitle expands the headline’s completion claim to Checkout completion rate. The two rates on beige panels and the percentage-point difference describe that one outcome."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The test range, 4–17 May 2026, is printed after the US mobile-store scope. Below the reference marker, the last line says the test ended at the planned sample size."
+        "evidence": "On the cream canvas, the subtitle dates the test 4–17 May 2026. The bottom line explicitly says Ended at the planned sample size."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "There is no invalid-test flag. The warm slide shows a rust estimate marker and a green lift figure, and reports that the planned sample size was reached."
+        "evidence": "The slide has no flag declaring the test invalid. Below the terracotta point estimate, it gives a planned-sample completion note."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "Control heads the tan card marked Two-step checkout. The adjacent card heads the change One-step checkout with Treatment."
+        "evidence": "The beige cards put the role on the first line and the version name on the second. Control is Two-step checkout and Treatment is One-step checkout."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "The tan panels give 61.2% for control and 63.8% for treatment. A rust dot on the +1.2 to +4.0 interval accompanies the stated +2.6 percentage points and the 95% caption."
+        "evidence": "The serif rates read 61.2% for the two-step checkout and 63.8% for the one-step checkout. The terracotta dot accompanies a +2.6 percentage point result and a printed 95% interval from +1.2 to +4.0."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 95% confidence interval caption sits above the capped line, with each signed endpoint over its own cap and No difference just under the separate zero marker."
+        "evidence": "Treatment vs control sits immediately above the green +2.6 percentage points. The +1.2 and +4.0 labels sit directly over the two caps of the interval with the terracotta dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "One-step checkout in the lead matches the version in the right card, and the label Treatment vs control keeps the same group terms the two panels use."
+        "evidence": "The headline begins One-step checkout and the right beige card calls the treatment One-step checkout as well."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The slide has no category labels beside horizontal bars. It uses two cream-tan cards and a rust point on a horizontal whisker."
+        "evidence": "There are no labeled horizontal category bars. Below the beige cards a terracotta dot on a single capped line represents the lift and its interval."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray Control and Treatment labels are sufficiently dark on the tan panels, and the similar brown No difference remains distinct on the lighter cream field."
+        "evidence": "The brown-gray 95% confidence interval caption and baseline caption stand out on cream. The role labels have a similarly dark brown-gray tone against the lighter beige panels."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "On the warm cream background, the finding is nearly black, and the visibly darker brown date and measure line is readable under it."
+        "evidence": "The headline is near-black on the cream ground, with visibly dark brown-gray subtitle text directly below it."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 61.2% and 63.8% in the tan cards are clear, and the smaller dark endpoint numbers and deep green lift have good contrast on cream."
+        "evidence": "The beige panels carry nearly black serif rates, and the dark cap numbers and olive-green +2.6 percentage points are legible on the cream outside the panels."
       }
     },
     "midnight": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "The gray subtitle names checkout completion rate. That same outcome is shown as white percentages in the navy cards and the mint percentage-point lift under Treatment vs control."
+        "evidence": "Checkout completion rate is the metric named below the white headline. The white card rates quantify it and the mint lift callout expresses its change."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The muted line under the headline includes 4–17 May 2026. Below the white interval line, a closing note explicitly says Ended at the planned sample size."
+        "evidence": "4–17 May 2026 is visible in the slate-colored context line. The similarly colored footer states that the planned sample size was reached."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "The dark slide contains no invalid-test flag. It shows a mint treatment lift beside the whisker and a gray planned-sample-size note."
+        "evidence": "There is no invalid-test warning on the dark slide. Its status note under the plot records a finish at the planned sample size."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "The slightly lighter left panel names the Control as Two-step checkout and the right panel names the Treatment as One-step checkout."
+        "evidence": "Beneath the muted Control and Treatment labels, white type names the versions Two-step checkout and One-step checkout respectively."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "The white rates are 61.2% and 63.8%. A mint +2.6 percentage points accompanies the 95% confidence interval with +1.2 and +4.0 printed above the white caps."
+        "evidence": "The dark panels carry 61.2% and 63.8%, and the mint result reports +2.6 percentage points. The white whisker prints +1.2 and +4.0 under the 95% confidence interval caption."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Treatment vs control sits immediately above the mint lift to the right of the plot, while No difference is centered separately beneath the vertical gray reference."
+        "evidence": "Light +1.2 and +4.0 labels are placed above the left and right white caps. Treatment vs control is immediately over the mint effect value."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The white Treatment vs control label uses the two words atop the navy cards, and the treatment's One-step checkout is the same wording used in the title."
+        "evidence": "Treatment vs control uses the same role words as the two headings printed in muted type inside the dark cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels alongside horizontal bars. The versions are named inside navy cards and the chart below uses a blue dot on a white capped interval."
+        "evidence": "No category labels sit beside horizontal bars. The bottom exhibit uses a blue dot and a white interval with end caps, and the version names belong to separate cards."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light slate group labels contrast with the card backgrounds, and the near-white Treatment vs control and lighter slate reference text read clearly against the darker outer navy."
+        "evidence": "The axis's slate labels are light against the dark navy page. Control and Treatment also use light slate, against cards that are only slightly lighter than the page."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The text of the bold finding is almost white and even the smaller blue-gray subtitle stands distinctly against the deep navy header field."
+        "evidence": "The off-white headline has strong contrast with the deep navy field, and the smaller checkout metric and date line is a much lighter slate than that field."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The card rates stand out in white from dark slate, and the mint lift and small white +1.2 and +4.0 read clearly on the deeper navy outside the cards."
+        "evidence": "63.8% and 61.2% are near white on dark panels. The endpoint values are also near white and the lift number is bright mint on the deep navy outside the cards."
       }
     },
     "neutral": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "Checkout completion rate directly under the title identifies the one outcome, which the exhibit shows with the two large rates and the lift to the right of the blue point."
+        "evidence": "The context line identifies checkout completion rate for the US mobile store. The two black percentages and the teal change quantify the headline’s only outcome."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The subtitle ends with 4–17 May 2026 and the lowermost text line says Ended at the planned sample size, beneath the zero-reference label."
+        "evidence": "The subtitle ends with the run dates, 4–17 May 2026. The last line, below the axis labels, reads Ended at the planned sample size."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "No invalid-test warning is displayed. The conclusion reports that completion lifted, backed by a blue point estimate and a note that the test ended at its planned sample size."
+        "evidence": "The result carries no invalid-test flag. A completion note sits below the plot and says the test ended at its planned sample size."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "The first light gray card combines Control, Two-step checkout and 61.2%. The second combines Treatment, One-step checkout and 63.8%."
+        "evidence": "Each cool-gray panel names the role above its checkout version. The two-step flow is Control at left and the one-step flow is Treatment at right."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "61.2% and 63.8% are printed in the gray cards, and the line below gives a 95% confidence interval with limits +1.2 and +4.0 and a separate +2.6 percentage-point callout."
+        "evidence": "The dark sans serif figures report 61.2% and 63.8%. Together with the teal +2.6 percentage point annotation, the chart gives the 95% limits +1.2 and +4.0."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The left gray card's Control label sits on the same inset as the two-step name and 61.2%, giving that value a clear owner. No difference is placed below its own upright reference mark."
+        "evidence": "The +4.0 endpoint is above the right-hand cap, while the separate +4 tick sits below the axis. Their positions distinguish the endpoint from the scale value."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The result caption to the right of the estimate uses the same terms, treatment and control, as the gray card labels above, and the one-step wording matches the heading."
+        "evidence": "The right card’s One-step checkout uses the same name for the version as the opening words of the headline."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels are placed beside horizontal bars. The two variant names occupy gray blocks above a compact interval and vertical reference tick."
+        "evidence": "No labeled horizontal category bars are present. The +1 to +4 ticks belong to a numeric axis below a lone interval with a blue point."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark gray labels on the pale panels and 95% confidence interval on white remain readable at their smaller size."
+        "evidence": "The dark gray interval caption and +1 through +4 ticks are set directly on white. Control and Treatment use the same dark gray lettering over the light cool-gray cards."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black first line and the smaller gray completion-rate, place and time line clearly stand on white."
+        "evidence": "The compact, near-black result headline sits on white above a gray subtitle that is still substantially darker than the page."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal 61.2% and 63.8% stand out on the light gray panels. The dark interval bounds and deep teal +2.6 percentage points read on white."
+        "evidence": "The dark teal improvement figure is easy to read on white. The interval limits are near black on white, and the card percentages use the same strong dark treatment on light gray."
       }
     },
     "technical": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "The line immediately under the finding specifies checkout completion rate, with control and treatment results and their improvement providing the values for that single measure."
+        "evidence": "The heading’s checkout lift is tied to the explicitly named checkout completion rate in the subtitle. Its figures are the card rates and their difference."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "The subtitle lists 4–17 May 2026 alongside US mobile store. The slate line beneath the confidence plot says it ended at the planned sample size."
+        "evidence": "The slate subtitle dates the US mobile store run 4–17 May 2026. The line beneath the No difference scale says it ended at the planned sample size."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "There is no invalid-test flag. The footer records completion at the planned sample size, and the confidence plot shows a positive treatment difference."
+        "evidence": "No invalid-test flag accompanies the confidence interval. The footer gives the test’s stopping condition as reaching the planned sample size."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "The pale left panel labels the existing Two-step checkout Control, and the pale right panel labels One-step checkout Treatment."
+        "evidence": "The bold Two-step checkout and One-step checkout titles sit below Control and Treatment respectively, stating the switch in checkout steps."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "The two navy panel figures are 61.2% and 63.8%. Beneath them +2.6 percentage points is stated in teal and the 95% confidence interval is labelled +1.2 to +4.0."
+        "evidence": "The cards list 61.2% and 63.8%. The +2.6 percentage point callout is next to a 95% confidence interval with +1.2 over the left cap and +4.0 over the right."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The separate vertical line at the left has No difference beneath it. The smaller numbers are anchored over their caps and Treatment vs control sits over the teal comparison value."
+        "evidence": "No difference sits below the vertical zero marker, and the blue estimate dot and endpoint labels occupy the separate band above the axis."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "One-step checkout appears both as the title's subject and in the right panel. Treatment vs control reuses the two panel headings in ordinary language."
+        "evidence": "The variant cards name Control and Treatment in full. The comparison text beside the plot uses those same words in Treatment vs control."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The group captions are internal to pale blue number cards, and the thin horizontal measure has interval caps and a blue point."
+        "evidence": "No horizontal bars with category labels: Control and Treatment are named inside cards, and the lower chart has one blue estimate with interval caps at +1.2 and +4.0."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate Control and Treatment stand out on the mist-blue panels, and the slate No difference and dark Treatment vs control read on the paler surround."
+        "evidence": "The small slate-blue axis text has a pale blue-white ground. The Control and Treatment labels are also dark slate, set against panels only slightly darker than the ground."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy title text and the slate subtitle with the store and dates read clearly on the pale cool background."
+        "evidence": "The large navy headline and the smaller slate line about the outcome, store and dates remain well separated in tone from the pale blue-white canvas."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Both big rates are deep navy on light blue-gray. The distinct navy interval bounds and dark teal lift have clear contrast against the lighter plotting field."
+        "evidence": "The heaviest navy figures are the two percentages on pale blue-gray. Smaller navy endpoints and a dark teal +2.6 percentage points sit on the pale page."
       }
     }
   },
@@ -1129,6 +1129,297 @@
           "value-label-contrast": {
             "answer": "yes",
             "evidence": "Dark rate and bound numerals and dark teal lift text are legible on the light backgrounds."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d31e69b8885e4684045f9ea6591f5cbf76b552b75072639383d245d7b2f7aa04",
+      "checklist": "sha256:eb70d4982e6435eefcf1f0844398f10b7b94d494cf5800489b2123f6a9b7857c",
+      "images": {
+        "clinical": "sha256:57f9e634db9852d1bc8d205640075353d9568fd839237b2cb928fade5d6b7ce0",
+        "consulting": "sha256:79b2cfe440ba2312d7ea01ef108b95d0896650f4832dcd195d09204d0000c816",
+        "editorial": "sha256:4e53d36eed26687f472624672e4b0934c2210f3cc39ca44647d0f01b3cae6186",
+        "midnight": "sha256:e387aa0ea1734cd5dfe38336566fd77b4c732f59f23c95b81e5401937a1cad3f",
+        "neutral": "sha256:8df1754b5bc4cb54c2806c5b4ff00918a037601b0196da423764e4969f56f4e5",
+        "technical": "sha256:a2eaba476c06321462d356d73e37d999ebb793b1f2fea47320c8c62de56c56d1"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "The subtitle names checkout completion rate, and the two checkout cards and their percentage-point lift show the same outcome cited in the headline."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The upper context line dates the US mobile-store test 4–17 May 2026. Below the interval a separate note says Ended at the planned sample size."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "No invalid-test flag appears. Beneath the blue-dot confidence interval the slide says Ended at the planned sample size."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "The left card says Control over Two-step checkout and the right card says Treatment over One-step checkout."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "The cards report 61.2% and 63.8%. To their lower right the difference is +2.6 percentage points, beside a whisker captioned 95% confidence interval with +1.2 and +4.0 ends."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The +1.2 and +4.0 labels sit directly above their respective interval caps, flanking the blue estimate dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The left and right card labels Control and Treatment are reused in Treatment vs control, and One-step checkout repeats the headline's wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. Control and Treatment are card headers, and beneath them the thin capped line is a confidence interval with a blue dot."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate labels Control and Treatment stand out on their light gray-blue cards, and No difference is clear on the white around the reference line."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black bold finding and slate completion-rate subtitle are readable on the plain white space above the cards."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The large charcoal percentages are prominent on the pale cards. The small dark +1.2 and +4.0 and the forest-green lift sit on white with clear contrast."
+          }
+        },
+        "consulting": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "The finding of lifted completion has its measure spelled out as checkout completion rate just below. The only card measure is the checkout percentage for each variant, with its lift quantified below."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The dates 4–17 May 2026 follow US mobile store in the subtitle, and the gray closing line underneath No difference records the planned sample size was reached."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "No invalid-test flag is shown. The bold result says Treatment vs control and gives a positive percentage-point lift, with the planned-sample-size note below."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "Two-step checkout is explicitly underneath Control in the left panel, and One-step checkout is under Treatment over the 63.8% value on the right."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "Large serif figures give 61.2% and 63.8%. The point estimate is printed as +2.6 percentage points next to the whisker bounded by +1.2 and +4.0 at 95% confidence."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Control and Treatment sit at the upper left of their respective silver panels, where each labels the version name and large serif result directly underneath."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Treatment vs control below the treatment card repeats the ordinary group names printed over the variant results, and the title uses the card's One-step checkout phrase."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry category labels. The groups use separate gray number cards, and below them a blue estimate dot lies on a capped black interval."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Medium-dark gray group labels are distinct on both silver panels. The confidence-interval label and No difference below are dark gray on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy deep-navy headline and the darker gray text with the US mobile-store dates stand clearly on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Both serif rates are deep navy on the light gray panels. The dark interval ends and green +2.6 percentage points are clearly legible on white."
+          }
+        },
+        "editorial": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "Checkout completion rate is the measure introduced under the title, shown as the two prominent percentages in the tan cards and as their difference beside the interval."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The test range, 4–17 May 2026, is printed after the US mobile-store scope. Below the reference marker, the last line says the test ended at the planned sample size."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "There is no invalid-test flag. The warm slide shows a rust estimate marker and a green lift figure, and reports that the planned sample size was reached."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "Control heads the tan card marked Two-step checkout. The adjacent card heads the change One-step checkout with Treatment."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "The tan panels give 61.2% for control and 63.8% for treatment. A rust dot on the +1.2 to +4.0 interval accompanies the stated +2.6 percentage points and the 95% caption."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 95% confidence interval caption sits above the capped line, with each signed endpoint over its own cap and No difference just under the separate zero marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "One-step checkout in the lead matches the version in the right card, and the label Treatment vs control keeps the same group terms the two panels use."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide has no category labels beside horizontal bars. It uses two cream-tan cards and a rust point on a horizontal whisker."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The brown-gray Control and Treatment labels are sufficiently dark on the tan panels, and the similar brown No difference remains distinct on the lighter cream field."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "On the warm cream background, the finding is nearly black, and the visibly darker brown date and measure line is readable under it."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 61.2% and 63.8% in the tan cards are clear, and the smaller dark endpoint numbers and deep green lift have good contrast on cream."
+          }
+        },
+        "midnight": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "The gray subtitle names checkout completion rate. That same outcome is shown as white percentages in the navy cards and the mint percentage-point lift under Treatment vs control."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The muted line under the headline includes 4–17 May 2026. Below the white interval line, a closing note explicitly says Ended at the planned sample size."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "The dark slide contains no invalid-test flag. It shows a mint treatment lift beside the whisker and a gray planned-sample-size note."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "The slightly lighter left panel names the Control as Two-step checkout and the right panel names the Treatment as One-step checkout."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "The white rates are 61.2% and 63.8%. A mint +2.6 percentage points accompanies the 95% confidence interval with +1.2 and +4.0 printed above the white caps."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Treatment vs control sits immediately above the mint lift to the right of the plot, while No difference is centered separately beneath the vertical gray reference."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The white Treatment vs control label uses the two words atop the navy cards, and the treatment's One-step checkout is the same wording used in the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels alongside horizontal bars. The versions are named inside navy cards and the chart below uses a blue dot on a white capped interval."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light slate group labels contrast with the card backgrounds, and the near-white Treatment vs control and lighter slate reference text read clearly against the darker outer navy."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The text of the bold finding is almost white and even the smaller blue-gray subtitle stands distinctly against the deep navy header field."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The card rates stand out in white from dark slate, and the mint lift and small white +1.2 and +4.0 read clearly on the deeper navy outside the cards."
+          }
+        },
+        "neutral": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "Checkout completion rate directly under the title identifies the one outcome, which the exhibit shows with the two large rates and the lift to the right of the blue point."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The subtitle ends with 4–17 May 2026 and the lowermost text line says Ended at the planned sample size, beneath the zero-reference label."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "No invalid-test warning is displayed. The conclusion reports that completion lifted, backed by a blue point estimate and a note that the test ended at its planned sample size."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "The first light gray card combines Control, Two-step checkout and 61.2%. The second combines Treatment, One-step checkout and 63.8%."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "61.2% and 63.8% are printed in the gray cards, and the line below gives a 95% confidence interval with limits +1.2 and +4.0 and a separate +2.6 percentage-point callout."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The left gray card's Control label sits on the same inset as the two-step name and 61.2%, giving that value a clear owner. No difference is placed below its own upright reference mark."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The result caption to the right of the estimate uses the same terms, treatment and control, as the gray card labels above, and the one-step wording matches the heading."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels are placed beside horizontal bars. The two variant names occupy gray blocks above a compact interval and vertical reference tick."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark gray labels on the pale panels and 95% confidence interval on white remain readable at their smaller size."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black first line and the smaller gray completion-rate, place and time line clearly stand on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The charcoal 61.2% and 63.8% stand out on the light gray panels. The dark interval bounds and deep teal +2.6 percentage points read on white."
+          }
+        },
+        "technical": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "The line immediately under the finding specifies checkout completion rate, with control and treatment results and their improvement providing the values for that single measure."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "The subtitle lists 4–17 May 2026 alongside US mobile store. The slate line beneath the confidence plot says it ended at the planned sample size."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "There is no invalid-test flag. The footer records completion at the planned sample size, and the confidence plot shows a positive treatment difference."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "The pale left panel labels the existing Two-step checkout Control, and the pale right panel labels One-step checkout Treatment."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "The two navy panel figures are 61.2% and 63.8%. Beneath them +2.6 percentage points is stated in teal and the 95% confidence interval is labelled +1.2 to +4.0."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The separate vertical line at the left has No difference beneath it. The smaller numbers are anchored over their caps and Treatment vs control sits over the teal comparison value."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "One-step checkout appears both as the title's subject and in the right panel. Treatment vs control reuses the two panel headings in ordinary language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The group captions are internal to pale blue number cards, and the thin horizontal measure has interval caps and a blue point."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate Control and Treatment stand out on the mist-blue panels, and the slate No difference and dark Treatment vs control read on the paler surround."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy title text and the slate subtitle with the store and dates read clearly on the pale cool background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Both big rates are deep navy on light blue-gray. The distinct navy interval bounds and dark teal lift have clear contrast against the lighter plotting field."
           }
         }
       }

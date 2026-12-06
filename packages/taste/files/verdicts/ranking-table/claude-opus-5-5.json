@@ -1,50 +1,463 @@
 {
   "block": "ranking-table",
-  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+  "definition": "sha256:6b8ba5e11396ff53d67c41edccfc349727bd5be43fc151d6ea425f03c6134fee",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
-    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e"
+    "clinical": "sha256:03b3f3187c3953c35735d5511524f6eb98ed4a73f5bfe5ff4f9ef349e5353682",
+    "consulting": "sha256:d539278e43636c8903a34afcb225e7850dc4ce903812733bb3100c8470523992",
+    "editorial": "sha256:d1838912bdb76a322a654aa7c26faf007dc80f77a360b1f3b6f9432e57135090",
+    "midnight": "sha256:f052f576c939a48bdd29cd589a4e05c47123d020c0a29f3223731cfb1b0ee3ef",
+    "neutral": "sha256:4507f3c2f545d466b965ade47699a5175a5ba522b5ae25a1f2d6d1ad162d9de5",
+    "technical": "sha256:6cd3cefb703131b6becfa41de4cdee94a4b2e74e65ae68a7b0f31fde1c6bcb7f"
   },
   "answers": {
     "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a plain table with Rank, Store, a right-aligned 'Net sales 2025, £M' number column and a 'Places since 2024' arrow column."
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Rows fall from 48.2 (Leeds Briggate) to 27.1 (Edinburgh Princes) under 'Net sales 2025, £M'."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "A 'Rank' column of bold numerals 1-8 opens every row."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Each row prints its net sales in £M, right-aligned: 48.2, 45.9, ... 27.1."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Small black triangles ▲, ▼ or ► with a place count, e.g. '▼ 2' for Birmingham Bullring."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Column heading 'Places since 2024' names the base year."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester Arndale and Cardiff Queen Street show '► 0', not a blank."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot at rank 5 shows bold 'New' instead of a change."
       },
       "rt-uncertainty": {
         "answer": "n/a",
-        "evidence": "No estimate in the header: 'Net sales 2025, £M' is a booked sales figure in pounds, shown as 48.2 down to 27.1, not a survey score, rate or index."
+        "evidence": "Measure is booked net sales in £M, not an estimate; the column shows exact figures 48.2 to 27.1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each store name sits in its own row beside its rank and value, e.g. 'Glasgow Buchanan' 38.7."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'store sales' and 'climbs two places' match headers 'Store', 'Net sales' and 'Places since 2024'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: values are printed numbers in a table with hairline row rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Store names in dark charcoal Source Sans on white are strongly legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin grey rules with padding; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text, including '▲ 1' and values, is dark on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like 41.3 in dark text on white pass AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey column headings and the bold dark title on white are readable at AA."
       }
     },
     "consulting": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Ranked top-down by net sales: 48.2, 45.9, 41.3, 38.7, 36.0, 33.4, 29.8, 27.1."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Bold navy rank numerals 1 to 8 head each row in a Rank column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Net sales 2025 in £M printed per row, e.g. Liverpool One 33.4."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Navy ▲/▼/► marks with counts; Leeds Briggate '▲ 2' reads as up two places."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Header 'Places since 2024' states what change is measured against."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "No-change rows read '► 0' (Manchester Arndale, Cardiff Queen Street)."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot's change cell reads 'New' in bold."
+      },
       "rt-uncertainty": {
         "answer": "n/a",
-        "evidence": "No estimate in the header: the measure is actual net sales in £M (e.g. 45.9 for Manchester Arndale), a reported total rather than an estimated score."
+        "evidence": "Header names net sales £M, an accounting total, not a survey or index estimate; no range needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Store names in the 'Store' column, one per row, e.g. 'Birmingham Bullring' at rank 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Navy title words 'places' and 'store sales' recur in the column headers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: eight rows from Leeds Briggate to Edinburgh Princes with only numbers, small triangle markers and a bold 'New' for Bristol Cabot."
+        "evidence": "No bars beside labels: navy store names stand in a text column, with values as right-aligned numerals."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy store names on white are high contrast."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light grey hairlines divide rows; columns are spaced by padding, not blank columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy body text across all cells reads clearly on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Right-aligned navy values like 29.8 stand out on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header labels above the black rule and navy title are AA legible."
       }
     },
     "editorial": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "On cream, rows descend by net sales from 48.2 at rank 1 to 27.1 at rank 8."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Bold black rank digits form the first column for every store."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Each row shows its £M figure, e.g. Bristol Cabot 36.0."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Larger black triangles ▲▼► with numbers, e.g. '▼ 2' on Liverpool One."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Change column headed 'Places since 2024' in warm grey."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Level rows show a right-pointing triangle with 0, not an empty cell."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "'New' in bold replaces the change for Bristol Cabot."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: it names net sales in £M, a recorded total, and rows show exact figures like 36.0 and 29.8."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Store names appear on the same row as their rank and value, e.g. 'Cardiff Queen Street' at 7."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'climbs two places to lead store sales' uses the same words as 'Store', 'Net sales', 'Places'."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: on cream, the table shows bold rank numbers, store names, sales figures and black triangles such as '▼ 2' for Birmingham Bullring."
+        "evidence": "No bar marks; the table prints values as figures in a column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black store names on cream are clearly legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin warm-grey rules separate rows; no empty spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black cell text on cream is high contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values in black, e.g. 45.9, on cream pass AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey-brown headings and black title on cream read clearly."
       }
     },
     "midnight": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "White rows on navy run in descending net sales, 48.2 down to 27.1."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Bold white rank numbers 1-8 lead each row."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Every row prints its £M value in white, e.g. Glasgow Buchanan 38.7."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "White ▲, ▼ and ► triangles with place counts show direction without colour."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Heading 'Places since 2024' gives the comparison year."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "White '► 0' marks unchanged ranks for rows 2 and 7."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot reads 'New' in bold white."
+      },
       "rt-uncertainty": {
         "answer": "n/a",
-        "evidence": "No estimate in the header: the white-on-navy header reads 'Net sales 2025, £M', a revenue amount; the ranks follow the values 48.2 to 27.1 with large white arrow markers."
+        "evidence": "Net sales £M is a measured total, not an estimated score; the white figures are exact."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White store names sit on their own row beside rank and value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White title's 'places' and 'store sales' match the grey headers below it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: white store names and white numerals only, rows split by slate rules."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on dark navy are very high contrast."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint slate rules divide rows; no blank spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White cell text on near-black navy clears AA easily."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values like 33.4 on navy are strongly legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue column headings over a white rule are readable on navy."
+      }
+    },
+    "neutral": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Black-on-white rows run 1 to 8 with net sales falling 48.2 to 27.1."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "First column 'Rank' holds bold 1-8."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Net sales values in £M appear on every row, e.g. Cardiff Queen Street 29.8."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Solid black triangles with counts: '▲ 1' for Edinburgh Princes."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Header reads 'Places since 2024'."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Unchanged rows carry '► 0' rather than a blank."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Rank 5 Bristol Cabot is marked 'New'."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Header names net sales in £M, a hard total; no survey or rate estimate is involved."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each store name is on its own row next to its value, e.g. 'Manchester Arndale' 45.9."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and headers both say store, sales and places."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a plain numeric table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names on white are maximal contrast."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules and padding separate rows; no empty rows inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black cell text on white passes AA."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black values, e.g. 41.3, on white are high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey header labels and black title on white are AA legible."
+      }
+    },
+    "technical": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "On the pale blue-grey page, ranks 1-8 follow net sales from 48.2 down to 27.1."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Bold navy rank numerals sit in their own first column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Values in £M printed for every store, e.g. Edinburgh Princes 27.1."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Navy ▲▼► glyphs with counts, e.g. '▲ 2' Leeds Briggate, '▼ 2' Birmingham Bullring."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "Header 'Places since 2024' names the base."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "'► 0' fills the change cell for Manchester Arndale and Cardiff Queen Street."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot shows 'New' in bold navy."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "Header names a sales total in £M, not an estimate like a score or rate; figures are exact."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Store names, set in a geometric sans, sit row by row beside ranks and values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headers 'Store', 'Net sales 2025' and 'Places since 2024' echo the title's terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the table shows rank digits, store names and £M numbers on the pale blue-grey page."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names on the pale page are high contrast."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin grey rules split rows; columns spaced by padding only."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy cell text on very light blue-grey passes AA."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy values like 36.0 are crisp on the pale background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate column heads above a navy rule are AA legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+      "images": {
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a plain table with Rank, Store, a right-aligned 'Net sales 2025, £M' number column and a 'Places since 2024' arrow column."
+          },
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimate in the header: 'Net sales 2025, £M' is a booked sales figure in pounds, shown as 48.2 down to 27.1, not a survey score, rate or index."
+          }
+        },
+        "consulting": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimate in the header: the measure is actual net sales in £M (e.g. 45.9 for Manchester Arndale), a reported total rather than an estimated score."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: eight rows from Leeds Briggate to Edinburgh Princes with only numbers, small triangle markers and a bold 'New' for Bristol Cabot."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: on cream, the table shows bold rank numbers, store names, sales figures and black triangles such as '▼ 2' for Birmingham Bullring."
+          }
+        },
+        "midnight": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimate in the header: the white-on-navy header reads 'Net sales 2025, £M', a revenue amount; the ranks follow the values 48.2 to 27.1 with large white arrow markers."
+          }
+        }
+      }
+    }
+  ]
 }

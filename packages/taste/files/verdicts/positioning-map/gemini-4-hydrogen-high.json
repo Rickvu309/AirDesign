@@ -1,43 +1,84 @@
 {
   "block": "positioning-map",
-  "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+  "definition": "sha256:68e80e44e4575faae803fb461e29eb883d58abc72faed65cd52646e2b4aded40",
   "checklist": "sha256:3e222e2eb19bfa717ce0c23ae39c091470a97fbe4672a54713b4856a214a5eaa",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
-    "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
-    "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the clinical positioning map plots six numbered vehicle dots on a two-axis scatter chart rather than horizontal bars."
-      }
-    },
-    "neutral": {
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No players at the same position; all six numbered offerings (1 through 6) sit at distinct, well-separated coordinates on the scatter plot."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:dc3064a7dbd23aedd1d7b13b7291741c2c76df3566302bad5d5668e3e4c75ea8",
+      "checklist": "sha256:3e222e2eb19bfa717ce0c23ae39c091470a97fbe4672a54713b4856a214a5eaa",
+      "images": {
+        "neutral": "sha256:17e512a6729f7ba89eabf24fba267a1d36aefc6bcdb587672b7104f56fc26cee",
+        "technical": "sha256:7a01a987654e638bf5f6f280b844603943315e0bfa43c52f80ca82c5d7285f43",
+        "clinical": "sha256:ef0bcf55b4ee33d0f57e6128491741f935835af8aa7c0d6b374167b9fa54a360"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the neutral slide shows an XY scatter positioning map with numbered circle markers and a numbered 'Offerings' key on the right."
-      }
-    },
-    "technical": {
-      "positioning-map-05": {
-        "answer": "n/a",
-        "evidence": "No players at the same position; on the technical scatter plot, all six numbered points (1–6) occupy separate positions with no overlapping dots."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the clinical positioning map plots six numbered vehicle dots on a two-axis scatter chart rather than horizontal bars."
+          }
+        },
+        "neutral": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No players at the same position; all six numbered offerings (1 through 6) sit at distinct, well-separated coordinates on the scatter plot."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the neutral slide shows an XY scatter positioning map with numbered circle markers and a numbered 'Offerings' key on the right."
+          }
+        },
+        "technical": {
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No players at the same position; on the technical scatter plot, all six numbered points (1–6) occupy separate positions with no overlapping dots."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the technical slide displays a 2D scatter plot (EPA range vs. 240 V charge time) with a right-hand offerings legend and no horizontal bars."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the technical slide displays a 2D scatter plot (EPA range vs. 240 V charge time) with a right-hand offerings legend and no horizontal bars."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "positioning-map-05",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "positioning-map-05",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

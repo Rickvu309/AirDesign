@@ -1,80 +1,163 @@
 {
   "block": "ranking-table",
-  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
-  "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+  "definition": "sha256:6b8ba5e11396ff53d67c41edccfc349727bd5be43fc151d6ea425f03c6134fee",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
-    "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
-    "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
-    "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
-    "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
-    "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f"
-  },
-  "answers": {
-    "clinical": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the clinical ranking table, column headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and cell values ('New', numeric ranks 1–8) use clear, consistent plain-language terms."
-      }
-    },
-    "consulting": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the consulting ranking table, plain-language headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') match the plain tabular values ('1'–'8', 'New') with no term mismatch."
-      }
-    },
-    "editorial": {
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header; the numeric column header 'Net sales 2025, £M' reports exact store sales figures (48.2 down to 27.1) rather than a survey score, rate, or index estimate."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+      "checklist": "sha256:5ed34f88150a06ea1f4d8487c0594939f6aea417df392d35192d5c9be3299e34",
+      "images": {
+        "editorial": "sha256:948ca3719466d612b16ae8903051e19ce9adf69dd8992020a9ae5b3804fca73e",
+        "midnight": "sha256:ad4ef98641bc62ee9b4453c94d0b5f5e0383e59af1b8acf44fe0118edc200cfb",
+        "neutral": "sha256:9b8aa3908f85cdc92296a363c327bf72aeb47d853c147f4fb200bab4b6b4d489",
+        "technical": "sha256:301dbba6f7ed2d8cfb4bf9ed0596b82fd3db0ec7de893f096d32c009d859d25a",
+        "clinical": "sha256:3415bb8b8f500a9c5d53ad61977c0ba30be79bcb7042326a4d774361f5bc56e7",
+        "consulting": "sha256:a0629f06844c867db5a20286f58e1ee0ac348cc906096cf187629fa323dde84f"
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the editorial cream ranking table, headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row labels use consistent plain English terms throughout."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the dark navy midnight slide renders an eight-row ranking table with white text and no horizontal bar chart."
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the clinical ranking table, column headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and cell values ('New', numeric ranks 1–8) use clear, consistent plain-language terms."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the consulting ranking table, plain-language headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') match the plain tabular values ('1'–'8', 'New') with no term mismatch."
+          }
+        },
+        "editorial": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header; the numeric column header 'Net sales 2025, £M' reports exact store sales figures (48.2 down to 27.1) rather than a survey score, rate, or index estimate."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the editorial cream ranking table, headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row labels use consistent plain English terms throughout."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the dark navy midnight slide renders an eight-row ranking table with white text and no horizontal bar chart."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On the dark navy ranking table, plain-language column labels ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') align consistently with the store rows and 'New' entry."
+          }
+        },
+        "neutral": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header; the table ranks eight stores by 'Net sales 2025, £M' (exact monetary sales figures) with no survey score, rate, or index."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the neutral slide renders an eight-row store ranking table with numeric sales and rank-change columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the neutral ranking table, all column labels ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row entries use consistent plain terms without conflicting jargon."
+          }
+        },
+        "technical": {
+          "rt-uncertainty": {
+            "answer": "n/a",
+            "evidence": "No estimated measure in the header; the technical ranking table measures 'Net sales 2025, £M' (reported sales in millions) rather than an estimated score, rate, or index."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the technical slide shows an eight-row store ranking table with tabular numbers and triangle rank-change markers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "In the technical ranking table, headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row values ('New', numeric ranks) use consistent plain-language terms."
+          }
+        }
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On the dark navy ranking table, plain-language column labels ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') align consistently with the store rows and 'New' entry."
-      }
-    },
-    "neutral": {
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header; the table ranks eight stores by 'Net sales 2025, £M' (exact monetary sales figures) with no survey score, rate, or index."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the neutral slide renders an eight-row store ranking table with numeric sales and rank-change columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the neutral ranking table, all column labels ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row entries use consistent plain terms without conflicting jargon."
-      }
-    },
-    "technical": {
-      "rt-uncertainty": {
-        "answer": "n/a",
-        "evidence": "No estimated measure in the header; the technical ranking table measures 'Net sales 2025, £M' (reported sales in millions) rather than an estimated score, rate, or index."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the technical slide shows an eight-row store ranking table with tabular numbers and triangle rank-change markers."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "In the technical ranking table, headers ('Rank', 'Store', 'Net sales 2025, £M', 'Places since 2024') and row values ('New', numeric ranks) use consistent plain-language terms."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rt-uncertainty",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

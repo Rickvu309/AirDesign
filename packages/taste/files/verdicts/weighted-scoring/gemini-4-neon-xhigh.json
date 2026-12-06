@@ -1,28 +1,51 @@
 {
   "block": "weighted-scoring",
-  "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:f5904a15d347c37f6028b8ed7d8a1263443f443e35c28f9f9d01b935897e69e0",
+  "definition": "sha256:887ee4a40cde78df4f3ae6fbdcb245c237fd1c3e1cb27dc090bfdb57d114c96d",
+  "checklist": "sha256:347ad8b091a031fb7d5a0f9e52e171800112dcabc0e11df43de868d75a7851b2",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
-    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689"
-  },
-  "answers": {
-    "consulting": {
-      "ws-criteria-grouped": {
-        "answer": "n/a",
-        "evidence": "Not more than seven criteria: the weighted matrix scores four options (Shared service, Hybrid model, Outsource, Keep in-house) across only four criteria — Service quality (35%), Room to grow (25%), Ease of delivery (20%), and Staff support (20%)."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or bar-side category labels exist: the table presents purely numeric 0–100 criterion scores and bold weighted totals (74, 67, 63, 60) with rounded Chosen and Current status pills."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:f5904a15d347c37f6028b8ed7d8a1263443f443e35c28f9f9d01b935897e69e0",
+      "images": {
+        "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+        "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "consulting": {
+          "ws-criteria-grouped": {
+            "answer": "n/a",
+            "evidence": "Not more than seven criteria: the weighted matrix scores four options (Shared service, Hybrid model, Outsource, Keep in-house) across only four criteria — Service quality (35%), Room to grow (25%), Ease of delivery (20%), and Staff support (20%)."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or bar-side category labels exist: the table presents purely numeric 0–100 criterion scores and bold weighted totals (74, 67, 63, 60) with rounded Chosen and Current status pills."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "ws-criteria-grouped",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by the Claude and Codex re-ask on the polished drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

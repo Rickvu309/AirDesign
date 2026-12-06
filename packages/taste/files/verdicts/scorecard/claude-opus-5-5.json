@@ -1,487 +1,511 @@
 {
   "block": "scorecard",
-  "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
-  "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+  "definition": "sha256:db343ac1f6d96bf59ec9f3d32aaa61fce43523f0984e641dd463e962d64ce31d",
+  "checklist": "sha256:cf8f4491f9734e3b59464978cca56aacce7ab724071f1ab0b1b6645801cb6b46",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:14b93911bf6bf9314951dfbf22cb8c46f51508eafdd9410f1cbf9b479d3c95d0",
-    "consulting": "sha256:c0e3f9383bd58f4435841120c6c1ecc6a3ae957d681cac4b296e90699d54317b",
-    "editorial": "sha256:80a5a1939fd0c1f4d0c8bb1906a4798f06bdb114b55000148b8c350fa5d52989",
-    "midnight": "sha256:e2ecc65e23006bc4cd7d265b87dcd357a89c852ed2627e34f69c11d1f0f35190",
-    "neutral": "sha256:dc79d9e912b41254ca9785dedea32a182e7dd64c231d744c6a51e85f72c9296a",
-    "technical": "sha256:edb41740c92e3aa911c7dba5fee5e212023d20377971924ca14a8c7e3e2a12e4"
+    "clinical": "sha256:822c176a55867f515bf5da3d19c3a6af1663a9f2e7b61161ee3db371220fd7d0",
+    "consulting": "sha256:d81d4ee73602621b43d9aa2ec59503f9168c93776dddfe5b18ee7f421a03a681",
+    "editorial": "sha256:718f928ed3f3838a3293f63d5f7825703e2071fcc43b17f9de85c60396ffc0de",
+    "midnight": "sha256:f7bfe7a95c54263cc1dbe7923cafbd6490319169622eef10580ec317e53d4b5f",
+    "neutral": "sha256:21578febdef4c74516bccac2e8b2c64c619c3809a20d75733baf8ea7ae730fce",
+    "technical": "sha256:d08c5af210755437f3cd9379730a18df8a1032f5e198bba36a4ff200512bde9c"
   },
   "answers": {
     "clinical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All 7 initiatives have a ball in Value, Ease of delivery and Strategic fit, except Store format trial whose Strategic fit cell reads 'Not assessed' in grey."
+        "evidence": "Every cell has a Harvey ball except Store format trial's strategic fit, which reads 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Ratings are Harvey balls in one royal blue; the level is read from how much of the circle is filled (full, three-quarter, half, quarter)."
+        "evidence": "Ratings read from fill level: full, three-quarter, half and quarter blue balls."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "All three columns use the same five-step Harvey ball family in the same blue, full meaning Very high everywhere."
+        "evidence": "Value, Ease of delivery and Strategic fit all use the same blue Harvey ball scale."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows run by Value from three full balls (Dynamic pricing, Supplier consolidation, Warehouse automation) down to half balls (Shared service centre, Store format trial)."
+        "evidence": "Subtitle 'Initiatives ranked by value'; Value column runs full, full, full, ¾, ¾, ½, ½."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shaded rows or cells: the white table uses only thin grey hairlines between rows and a dark rule under the header."
+        "evidence": "No shaded rows or cells: white rows split by thin grey rules."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Key above the table spells out Very high, High, Moderate, Low, Very low next to a ball of each fill level."
+        "evidence": "Key above the table: Very high, High, Moderate, Low, Very low, each with its ball."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Balls in each column are the same ~40 px size and sit centred under 'Value' (x≈867), 'Ease of delivery' (x≈1240) and 'Strategic fit' (x≈1613)."
+        "evidence": "Balls in each column are one size and stacked on a single centre line under the header."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Not more than ten items: only seven initiative rows, from Dynamic pricing to Store format trial, with no group headings at the left."
+        "evidence": "No more than ten items: seven initiatives, from Dynamic pricing to Store format trial, in one ungrouped list."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Initiative names sit at the left of each hairline-separated row, and column headers sit directly above each ball column."
+        "evidence": "Initiative names sit at the left of each row, e.g. 'Warehouse automation'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain business terms such as 'Route optimisation' and 'Ease of delivery' are used, and the key words match the scale meaning."
+        "evidence": "Title 'leads on strategic fit' and subtitle 'by value' match column heads 'Strategic fit' and 'Value'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: ratings are Harvey ball circles, with row labels left-aligned at x 120."
+        "evidence": "No bars: ratings are blue Harvey balls in table cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Row labels are near-black on white; column headers are dark slate bold, both well above 4.5:1."
+        "evidence": "Dark charcoal row labels on white are high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Fill levels cannot be named in each cell without clutter, so the single key row is the only way to decode the balls; it is needed."
+        "evidence": "The key is needed: the balls carry no direct words, and the one-line key decodes the five fill levels."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart: a 7 x 3 Harvey ball matrix with an inline scale key."
+        "evidence": "No stacked bars; the key explains Harvey ball fill levels."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The five-entry key is a single line of balls and words on the white page with no frame around it."
+        "evidence": "The key is a bare row of balls and words with no surrounding box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries differ by fill amount (full to empty circle), matching the balls by shape, since every mark is the same blue."
+        "evidence": "Key entries match marks by fill shape (full to empty) plus their words."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words in mid-dark slate grey on white, roughly 6:1."
+        "evidence": "Grey key words like 'Moderate' on white are AA legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark title and slate column headers on white pass AA."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by padding and hairlines; there are no blank spacer rows or empty columns between Value and Ease of delivery."
+        "evidence": "Rows separated by hairline rules only; no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "'Not assessed' is mid grey on white, still about 5:1; other cells are blue marks with names in black."
+        "evidence": "Cell text 'Not assessed' in mid grey on white remains readable."
       }
     },
     "consulting": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "20 of 21 cells hold an electric-blue ball and the remaining Store format trial / Strategic fit cell says 'Not assessed'."
+        "evidence": "21 cells: 20 bright blue balls and one explicit 'Not assessed' for Store format trial's strategic fit."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Each rating is encoded by the filled fraction of a bright blue circle, so a greyscale print still shows quarter, half and full levels."
+        "evidence": "Fill fraction carries the score; all marks are the same bright blue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Value, Ease of delivery and Strategic fit share one ball family; a three-quarter ball means High in every column."
+        "evidence": "One Harvey ball family in all three rating columns, same direction (more fill = higher)."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Initiatives sorted by Value rating, descending from Very high (top three) through High to Moderate (bottom two)."
+        "evidence": "Sorted by Value as the grey subtitle states: three full balls, two three-quarter, two half."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shading on rows or cells: plain white rows divided by light grey rules under a black header line."
+        "evidence": "No row bands or cell fills; plain white rows with light grey rules."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "One key line at top left maps full, three-quarter, half, quarter and empty balls to Very high through Very low."
+        "evidence": "One key row spells out Very high through Very low with matching balls."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Every blue ball is the same diameter and the column of balls under each header lines up on one vertical axis."
+        "evidence": "Marks are uniform circles centred under 'Value', 'Ease of delivery' and 'Strategic fit'."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Seven rows only, under the ten-item threshold; no group bands, just one list of initiatives."
+        "evidence": "Seven items only (Dynamic pricing ... Store format trial), below the ten-item threshold."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row starts with its initiative name, e.g. 'Packaging redesign', level with its three balls; headers name each column."
+        "evidence": "Each initiative name leads its row, e.g. 'Route optimisation'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headers 'Value', 'Ease of delivery', 'Strategic fit' and initiative names are everyday words, no codes."
+        "evidence": "Headline 'strategic fit' matches the column 'Strategic fit'; subtitle 'value' matches 'Value'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars appear: the marks are electric blue Harvey balls in three columns."
+        "evidence": "No bars beside labels: initiative names lead rows of bright blue Harvey balls."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black initiative names on white and dark grey bold headers both exceed 4.5:1."
+        "evidence": "Navy initiative names on white are high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key is needed because the balls carry no words; a direct label per cell would replace the ball system."
+        "evidence": "Key is justified since the abstract fill marks cannot be read without it; nothing is labelled twice."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack present: the exhibit is a rating matrix with a one-line Harvey ball key."
+        "evidence": "No stack in this exhibit; the key covers five Harvey ball levels."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key sits as open text above the 'Initiative' header with no border or fill behind it."
+        "evidence": "Key sits loose under the subtitle, no frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key balls show the same fill fractions as the table marks, so matching relies on shape, not on the single blue hue."
+        "evidence": "Fill shape plus word label let entries match the cells without colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels like 'Moderate' are dark grey on white, above 4.5:1."
+        "evidence": "Grey key words on white read clearly."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold title and grey column heads on white pass AA."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing comes from row height and hairlines; the table has no empty filler rows or columns."
+        "evidence": "Hairlines and padding separate rows; no blank rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'Not assessed' text on white reads at roughly 5:1, above AA."
+        "evidence": "'Not assessed' grey text on white is legible."
       }
     },
     "editorial": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Rust balls fill every cell; the one missing Strategic fit rating for Store format trial is written as 'Not assessed'."
+        "evidence": "All rust Harvey balls present; the one gap is labelled 'Not assessed' in the Strategic fit column."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "All marks are the same rust brown; ratings differ by how much of each circle is filled, from solid to quarter."
+        "evidence": "Rust balls differ by how much is filled, so scores read without hue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same rust Harvey ball scale appears in all three columns with the same fill direction."
+        "evidence": "Every rating column uses the same rust Harvey ball scale."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "On the cream slide, rows descend by Value: three solid rust balls first, then two three-quarter, then two half balls."
+        "evidence": "Rows follow Value high to low, as the subtitle 'Initiatives ranked by value' states."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shaded bands: the cream background is uniform with faint taupe hairlines between rows."
+        "evidence": "No shaded rows: cream page with thin rules between rows."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Key line above the table: rust balls labelled Very high, High, Moderate, Low, Very low."
+        "evidence": "Rust key row: Very high, High, Moderate, Low, Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Rust balls are uniform in size and centred under each header, forming straight vertical columns."
+        "evidence": "Rust balls are equal size and centred under each column heading."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Not more than ten items: the cream table holds seven rows only, one list with no group band beside the initiative names."
+        "evidence": "No more than ten items: the cream table holds seven initiatives, ending with Store format trial."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Initiative names in dark charcoal lead each row and the tracked bold headers sit above each mark column."
+        "evidence": "Initiative names on the left identify each row, e.g. 'Packaging redesign'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words like 'Shared service centre' and 'Strategic fit', consistent with the key's wording."
+        "evidence": "Title and subtitle use 'strategic fit' and 'value', same as the column heads."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: rust circles in a matrix with left-aligned initiative names."
+        "evidence": "No bars; scores are rust Harvey balls."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Charcoal row names on cream and dark grey tracked headers both exceed 4.5:1."
+        "evidence": "Near-black labels on cream are high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Rust balls have no text, so the key is required to translate fill into a rating word."
+        "evidence": "Key is needed to decode the unlabeled fill levels; it is a single line."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: rust Harvey balls in a three-column scorecard with an inline key."
+        "evidence": "No stacked series; the rust key explains ball fills."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key sits open on the cream background with no enclosing box."
+        "evidence": "Key stands free on the cream page with no border."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key matches marks by fill fraction, e.g. quarter-filled 'Low' ball equals the Store format trial ease mark."
+        "evidence": "Fill shape and words match key to cells, not just colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words in warm dark grey on cream, about 6:1."
+        "evidence": "Key words 'Very high' to 'Very low' in a dark warm grey beside rust balls stay legible on the cream page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and warm grey headers on cream are readable."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row rhythm comes from padding and hairlines; no blank spacer rows or columns on the cream table."
+        "evidence": "Rows split by rules alone, no empty spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "'Not assessed' in muted grey on cream still reads at about 5:1."
+        "evidence": "Grey 'Not assessed' on cream remains legible."
       }
     },
     "midnight": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Every row has cornflower balls in all columns except Store format trial's Strategic fit, which reads 'Not assessed' in grey."
+        "evidence": "Pale blue balls fill every cell except one marked 'Not assessed' for Store format trial."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "On the navy slide the light blue balls vary only in filled fraction, so ratings are read by fill level."
+        "evidence": "Pale blue balls on navy show score by fill fraction."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "All three columns use the same light blue Harvey ball scale, full = Very high."
+        "evidence": "Same pale blue Harvey ball scale in all three columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows are ordered by descending Value rating, solid balls in the top three rows to half balls at the bottom."
+        "evidence": "Ordered by Value per the subtitle: three full, then three-quarter, then half."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shaded rows: the navy background is uniform with thin dark-grey divider lines and a white header rule."
+        "evidence": "No shaded rows or cells: the table sits straight on the navy slide, with rows split by slate hairlines."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Light grey key above the table labels five fill levels Very high to Very low."
+        "evidence": "Key in light grey lists the five levels with pale blue balls."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Cornflower balls are one size and stack on a single centre line under each of the three headers."
+        "evidence": "Balls are same size and centred in each column."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Not more than ten items: seven white initiative names on navy, listed as one block without group headings."
+        "evidence": "No more than ten items: seven white-labelled rows on the navy slide, Supplier consolidation second."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White initiative names start each row and grey bold headers sit above each ball column."
+        "evidence": "White initiative names lead each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row and column labels are plain language ('Warehouse automation', 'Ease of delivery')."
+        "evidence": "White title 'strategic fit' and subtitle 'value' match the grey column headers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: light blue circles in a dark-theme matrix."
+        "evidence": "No bars; Harvey balls on a dark table."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White row names on #0f1626 navy exceed 15:1; light grey headers exceed 7:1."
+        "evidence": "White labels on navy are very high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Balls carry no words, so the key line is required to name each level."
+        "evidence": "The fill marks need decoding; the single key row does that without duplicating labels."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked segments: navy slide with a Harvey ball scorecard and key line."
+        "evidence": "No stack; the key lists Harvey ball levels on the navy slide."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key sits directly on the navy background with no panel or border."
+        "evidence": "Key floats on the navy background, no box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key ball fill fractions match the table marks; all marks share one light blue, so shape is the matching cue."
+        "evidence": "Fill shapes and words link key to marks."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words in light grey on dark navy, roughly 8:1."
+        "evidence": "Light grey key text on navy is legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey headers on navy pass AA."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows separated by thin lines and padding; no empty spacer rows or columns in the dark table."
+        "evidence": "Rules separate rows; no blank spacers."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "'Not assessed' in mid grey on navy measures above 4.5:1; blue marks are bright against the dark ground."
+        "evidence": "Light grey 'Not assessed' on navy is readable."
       }
     },
     "neutral": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Cobalt balls appear in every cell; the single gap is labelled 'Not assessed' under Strategic fit for Store format trial."
+        "evidence": "Every rating cell has a royal blue ball, with 'Not assessed' written where Store format trial lacks a fit score."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Ratings are cobalt circles differing in fill amount, readable without hue."
+        "evidence": "Royal blue balls differ by quarter fills, readable in greyscale."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "One cobalt Harvey ball family across all three columns, same direction from empty to full."
+        "evidence": "One mark family across columns; full always means Very high."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Initiatives ranked by Value: Dynamic pricing, Supplier consolidation, Warehouse automation at Very high, ending with two Moderate rows."
+        "evidence": "Value column descends Very high to Moderate, matching 'Initiatives ranked by value'."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shading anywhere: plain white table with grey hairlines and a black header underline."
+        "evidence": "No shaded bands; white rows with light grey dividers."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Top-left key spells out the five levels next to cobalt sample balls."
+        "evidence": "Key row explains five fill levels from Very high to Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Cobalt balls are equal in size and line up vertically under Value, Ease of delivery and Strategic fit."
+        "evidence": "Balls share one centre per column and the same diameter."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Not more than ten items: seven rows only on the white table, from Dynamic pricing to Store format trial, with no group bands."
+        "evidence": "No more than ten items: the white table lists seven initiatives, with Warehouse automation third and Store format trial last."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Black initiative names sit left in each row, and grey bold column headers name each rating column."
+        "evidence": "Black initiative names at row starts, e.g. 'Shared service centre'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels are ordinary terms ('Packaging redesign', 'Value') with no jargon or codes."
+        "evidence": "'Strategic fit' and 'value' wording is shared by title, subtitle and columns."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: cobalt Harvey balls with left-aligned row names."
+        "evidence": "No horizontal bars: black initiative names sit beside rows of royal blue Harvey balls."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black row names on white and dark grey headers exceed 4.5:1."
+        "evidence": "Black labels on white are maximal contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key is the only place the fill levels are named, so it is needed."
+        "evidence": "Key is required to read the unlabeled fills and is kept to one line."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: cobalt ball scorecard with a single-line key."
+        "evidence": "No stacked bars; key is for royal blue Harvey balls."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key is free text and balls above the table with no box."
+        "evidence": "Key sits in open space without a frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key matches marks by fill shape; the three-quarter 'High' sample equals Route optimisation's balls."
+        "evidence": "Shape of fill plus label words match key to marks."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text in dark grey on white, above 5:1."
+        "evidence": "The key line ('Very high ... Very low') in charcoal grey on pure white is clearly readable next to the royal blue balls."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey headers on white are legible."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows have consistent padding with hairlines, no blank spacer rows or columns."
+        "evidence": "Rows divided by rules, no empty spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'Not assessed' on white is around 5:1, meeting AA."
+        "evidence": "Grey 'Not assessed' text on white reads clearly."
       }
     },
     "technical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Indigo balls fill all cells except one, which reads 'Not assessed' (Store format trial, Strategic fit)."
+        "evidence": "Navy balls fill all cells; the missing strategic fit for Store format trial reads 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Deep indigo marks are all the same colour; rating is shown by the fraction of each circle filled."
+        "evidence": "Dark navy balls encode score by fill level only."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Every column uses the identical indigo Harvey ball set with matching fill meanings."
+        "evidence": "All three columns share the navy Harvey ball scale and direction."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows descend by Value rating on the pale blue slide, Very high items first and Moderate items last."
+        "evidence": "Initiatives run by Value rating, top full balls to bottom half balls, as subtitled."
       },
       "scorecard-shading-not-the-message": {
         "answer": "n/a",
-        "evidence": "No shaded cells: pale blue-white background uniform behind rows, separated only by light grey rules."
+        "evidence": "No shaded rows or cells: rows on the pale blue-grey page are divided only by thin grey rules under a navy header rule."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "Key line at top lists indigo balls with Very high, High, Moderate, Low, Very low."
+        "evidence": "Key row lists Very high to Very low with navy balls."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Indigo balls are uniform in size and centred on each column's header axis."
+        "evidence": "Navy balls are equal size and centred under each header."
       },
       "scorecard-grouped-items": {
         "answer": "n/a",
-        "evidence": "Not more than ten items: seven rows only on the pale blue slide, a single list of initiatives with no group headings."
+        "evidence": "No more than ten items: the pale blue-grey table holds seven initiatives, Packaging redesign fifth and Shared service centre sixth."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Dark navy initiative names open each row; bold slate headers label the three rating columns."
+        "evidence": "Navy initiative names lead each row in a geometric sans."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row and column names are plain words such as 'Supplier consolidation' and 'Strategic fit'."
+        "evidence": "Title, subtitle and column heads share 'strategic fit' and 'value'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: indigo circles in a three-column rating matrix."
+        "evidence": "No bars: ratings are navy quarter-filled circles centred in three columns."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on very pale blue background, well above 4.5:1."
+        "evidence": "Navy labels on the pale page are high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Balls carry no words, so the key is necessary to state what each fill means."
+        "evidence": "The fills need a key; one compact key row serves it."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: indigo Harvey ball table with key above."
+        "evidence": "No stack; key decodes navy ball fills."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key sits on the pale background without any frame."
+        "evidence": "Key has no enclosing box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries match marks by fill fraction; e.g. half-filled 'Moderate' equals Shared service centre's three marks."
+        "evidence": "Fill shape and words, not hue, link key and marks."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels in dark slate on pale blue-white, about 7:1."
+        "evidence": "Slate key words on the pale page pass AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and slate headers are readable."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing from row padding and hairlines only; no empty rows or columns inserted."
+        "evidence": "Rules separate rows; no spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "'Not assessed' in dark slate grey on pale background, above 4.5:1."
+        "evidence": "Slate 'Not assessed' on the pale page is legible."
       }
     }
   },
@@ -509,6 +533,489 @@
           "scorecard-shading-not-the-message": {
             "answer": "n/a",
             "evidence": "No shaded rows or cells: the seven initiative rows sit on the plain pale background, separated only by thin grey rules; ratings are blue Harvey balls, and 'Not assessed' is plain grey text."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f097a52263b212b81a096bfb8574c8913acca6aadf335e4e3eb7fdd3f4d712d5",
+      "checklist": "sha256:d4260f2ded5a34b376c62c84db84934c4b3bbd38a0d583f84f80e27f2a8b8b22",
+      "images": {
+        "clinical": "sha256:14b93911bf6bf9314951dfbf22cb8c46f51508eafdd9410f1cbf9b479d3c95d0",
+        "consulting": "sha256:c0e3f9383bd58f4435841120c6c1ecc6a3ae957d681cac4b296e90699d54317b",
+        "editorial": "sha256:80a5a1939fd0c1f4d0c8bb1906a4798f06bdb114b55000148b8c350fa5d52989",
+        "midnight": "sha256:e2ecc65e23006bc4cd7d265b87dcd357a89c852ed2627e34f69c11d1f0f35190",
+        "neutral": "sha256:dc79d9e912b41254ca9785dedea32a182e7dd64c231d744c6a51e85f72c9296a",
+        "technical": "sha256:edb41740c92e3aa911c7dba5fee5e212023d20377971924ca14a8c7e3e2a12e4"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "All 7 initiatives have a ball in Value, Ease of delivery and Strategic fit, except Store format trial whose Strategic fit cell reads 'Not assessed' in grey."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Ratings are Harvey balls in one royal blue; the level is read from how much of the circle is filled (full, three-quarter, half, quarter)."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "All three columns use the same five-step Harvey ball family in the same blue, full meaning Very high everywhere."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Rows run by Value from three full balls (Dynamic pricing, Supplier consolidation, Warehouse automation) down to half balls (Shared service centre, Store format trial)."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded rows or cells: the white table uses only thin grey hairlines between rows and a dark rule under the header."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Key above the table spells out Very high, High, Moderate, Low, Very low next to a ball of each fill level."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Balls in each column are the same ~40 px size and sit centred under 'Value' (x≈867), 'Ease of delivery' (x≈1240) and 'Strategic fit' (x≈1613)."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: only seven initiative rows, from Dynamic pricing to Store format trial, with no group headings at the left."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Initiative names sit at the left of each hairline-separated row, and column headers sit directly above each ball column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain business terms such as 'Route optimisation' and 'Ease of delivery' are used, and the key words match the scale meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: ratings are Harvey ball circles, with row labels left-aligned at x 120."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Row labels are near-black on white; column headers are dark slate bold, both well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Fill levels cannot be named in each cell without clutter, so the single key row is the only way to decode the balls; it is needed."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: a 7 x 3 Harvey ball matrix with an inline scale key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The five-entry key is a single line of balls and words on the white page with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries differ by fill amount (full to empty circle), matching the balls by shape, since every mark is the same blue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words in mid-dark slate grey on white, roughly 6:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated by padding and hairlines; there are no blank spacer rows or empty columns between Value and Ease of delivery."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "'Not assessed' is mid grey on white, still about 5:1; other cells are blue marks with names in black."
+          }
+        },
+        "consulting": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "20 of 21 cells hold an electric-blue ball and the remaining Store format trial / Strategic fit cell says 'Not assessed'."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Each rating is encoded by the filled fraction of a bright blue circle, so a greyscale print still shows quarter, half and full levels."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Value, Ease of delivery and Strategic fit share one ball family; a three-quarter ball means High in every column."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Initiatives sorted by Value rating, descending from Very high (top three) through High to Moderate (bottom two)."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading on rows or cells: plain white rows divided by light grey rules under a black header line."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "One key line at top left maps full, three-quarter, half, quarter and empty balls to Very high through Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Every blue ball is the same diameter and the column of balls under each header lines up on one vertical axis."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Seven rows only, under the ten-item threshold; no group bands, just one list of initiatives."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each row starts with its initiative name, e.g. 'Packaging redesign', level with its three balls; headers name each column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers 'Value', 'Ease of delivery', 'Strategic fit' and initiative names are everyday words, no codes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear: the marks are electric blue Harvey balls in three columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black initiative names on white and dark grey bold headers both exceed 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key is needed because the balls carry no words; a direct label per cell would replace the ball system."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack present: the exhibit is a rating matrix with a one-line Harvey ball key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits as open text above the 'Initiative' header with no border or fill behind it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key balls show the same fill fractions as the table marks, so matching relies on shape, not on the single blue hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels like 'Moderate' are dark grey on white, above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Spacing comes from row height and hairlines; the table has no empty filler rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Grey 'Not assessed' text on white reads at roughly 5:1, above AA."
+          }
+        },
+        "editorial": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Rust balls fill every cell; the one missing Strategic fit rating for Store format trial is written as 'Not assessed'."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "All marks are the same rust brown; ratings differ by how much of each circle is filled, from solid to quarter."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "The same rust Harvey ball scale appears in all three columns with the same fill direction."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "On the cream slide, rows descend by Value: three solid rust balls first, then two three-quarter, then two half balls."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded bands: the cream background is uniform with faint taupe hairlines between rows."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Key line above the table: rust balls labelled Very high, High, Moderate, Low, Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Rust balls are uniform in size and centred under each header, forming straight vertical columns."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: the cream table holds seven rows only, one list with no group band beside the initiative names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Initiative names in dark charcoal lead each row and the tracked bold headers sit above each mark column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words like 'Shared service centre' and 'Strategic fit', consistent with the key's wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rust circles in a matrix with left-aligned initiative names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal row names on cream and dark grey tracked headers both exceed 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Rust balls have no text, so the key is required to translate fill into a rating word."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: rust Harvey balls in a three-column scorecard with an inline key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits open on the cream background with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key matches marks by fill fraction, e.g. quarter-filled 'Low' ball equals the Store format trial ease mark."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words in warm dark grey on cream, about 6:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Row rhythm comes from padding and hairlines; no blank spacer rows or columns on the cream table."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "'Not assessed' in muted grey on cream still reads at about 5:1."
+          }
+        },
+        "midnight": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Every row has cornflower balls in all columns except Store format trial's Strategic fit, which reads 'Not assessed' in grey."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "On the navy slide the light blue balls vary only in filled fraction, so ratings are read by fill level."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "All three columns use the same light blue Harvey ball scale, full = Very high."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Rows are ordered by descending Value rating, solid balls in the top three rows to half balls at the bottom."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded rows: the navy background is uniform with thin dark-grey divider lines and a white header rule."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Light grey key above the table labels five fill levels Very high to Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Cornflower balls are one size and stack on a single centre line under each of the three headers."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: seven white initiative names on navy, listed as one block without group headings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White initiative names start each row and grey bold headers sit above each ball column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Row and column labels are plain language ('Warehouse automation', 'Ease of delivery')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: light blue circles in a dark-theme matrix."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White row names on #0f1626 navy exceed 15:1; light grey headers exceed 7:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Balls carry no words, so the key line is required to name each level."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments: navy slide with a Harvey ball scorecard and key line."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits directly on the navy background with no panel or border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key ball fill fractions match the table marks; all marks share one light blue, so shape is the matching cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words in light grey on dark navy, roughly 8:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows separated by thin lines and padding; no empty spacer rows or columns in the dark table."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "'Not assessed' in mid grey on navy measures above 4.5:1; blue marks are bright against the dark ground."
+          }
+        },
+        "neutral": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Cobalt balls appear in every cell; the single gap is labelled 'Not assessed' under Strategic fit for Store format trial."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Ratings are cobalt circles differing in fill amount, readable without hue."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "One cobalt Harvey ball family across all three columns, same direction from empty to full."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Initiatives ranked by Value: Dynamic pricing, Supplier consolidation, Warehouse automation at Very high, ending with two Moderate rows."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shading anywhere: plain white table with grey hairlines and a black header underline."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Top-left key spells out the five levels next to cobalt sample balls."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Cobalt balls are equal in size and line up vertically under Value, Ease of delivery and Strategic fit."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: seven rows only on the white table, from Dynamic pricing to Store format trial, with no group bands."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Black initiative names sit left in each row, and grey bold column headers name each rating column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are ordinary terms ('Packaging redesign', 'Value') with no jargon or codes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: cobalt Harvey balls with left-aligned row names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black row names on white and dark grey headers exceed 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key is the only place the fill levels are named, so it is needed."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: cobalt ball scorecard with a single-line key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key is free text and balls above the table with no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key matches marks by fill shape; the three-quarter 'High' sample equals Route optimisation's balls."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text in dark grey on white, above 5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows have consistent padding with hairlines, no blank spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Grey 'Not assessed' on white is around 5:1, meeting AA."
+          }
+        },
+        "technical": {
+          "scorecard-complete-ratings": {
+            "answer": "yes",
+            "evidence": "Indigo balls fill all cells except one, which reads 'Not assessed' (Store format trial, Strategic fit)."
+          },
+          "scorecard-rating-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Deep indigo marks are all the same colour; rating is shown by the fraction of each circle filled."
+          },
+          "scorecard-one-scale": {
+            "answer": "yes",
+            "evidence": "Every column uses the identical indigo Harvey ball set with matching fill meanings."
+          },
+          "scorecard-item-order": {
+            "answer": "yes",
+            "evidence": "Rows descend by Value rating on the pale blue slide, Very high items first and Moderate items last."
+          },
+          "scorecard-shading-not-the-message": {
+            "answer": "n/a",
+            "evidence": "No shaded cells: pale blue-white background uniform behind rows, separated only by light grey rules."
+          },
+          "scorecard-rating-key": {
+            "answer": "yes",
+            "evidence": "Key line at top lists indigo balls with Very high, High, Moderate, Low, Very low."
+          },
+          "scorecard-marks-on-one-centre": {
+            "answer": "yes",
+            "evidence": "Indigo balls are uniform in size and centred on each column's header axis."
+          },
+          "scorecard-grouped-items": {
+            "answer": "n/a",
+            "evidence": "Not more than ten items: seven rows only on the pale blue slide, a single list of initiatives with no group headings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Dark navy initiative names open each row; bold slate headers label the three rating columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Row and column names are plain words such as 'Supplier consolidation' and 'Strategic fit'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: indigo circles in a three-column rating matrix."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on very pale blue background, well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Balls carry no words, so the key is necessary to state what each fill means."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: indigo Harvey ball table with key above."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits on the pale background without any frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by fill fraction; e.g. half-filled 'Moderate' equals Shared service centre's three marks."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels in dark slate on pale blue-white, about 7:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Spacing from row padding and hairlines only; no empty rows or columns inserted."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "'Not assessed' in dark slate grey on pale background, above 4.5:1."
           }
         }
       }

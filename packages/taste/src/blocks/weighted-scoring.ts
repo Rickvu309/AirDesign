@@ -1,8 +1,8 @@
 import { BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type Child, originBox } from "../block-tree.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-import { gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, readTable, ruledRows, underRule } from "./table.js"
 
 const rules = counts({ fewest: 2, most: 5, fewestCriteria: 2, mostCriteria: 7 })
 const band = "{space.150}"
@@ -28,6 +28,7 @@ export const weightedScoring = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.weightedScoring.minimum.w}" },
   props: {
+    title: text("Weighted scores by option", 'the table heading, or "" to omit it'),
     rows: list(
       list(text(""), [], gridMost.columns),
       [
@@ -52,7 +53,7 @@ export const weightedScoring = defineBlock({
     reason: text("", "why the chosen option was picked when its total is not the highest"),
   },
   variants: [],
-  build: ({ rows, weights, scale, baseline, focus, reason }, kit) => {
+  build: ({ title, rows, weights, scale, baseline, focus, reason }, kit) => {
     const block = "weighted-scoring"
     const { header, body, names } = readTable(block, rows, [], ["Highlight"], ["Header", "Scale", "Reason"])
     const criteria = header.slice(1)
@@ -118,16 +119,15 @@ export const weightedScoring = defineBlock({
       ["Header", "Scale", "Reason"],
     )
     const totalColumn = header.length
-    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-      type: "frame",
-      name: column === totalColumn ? "Total" : (names[column] ?? ""),
-      props: {
-        cell: { row: 0, col: column },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: column === 0 && kind === "body" ? "row" : "column",
+    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => {
+      const frame = column === 0 && kind === "body" ? rowFrame : columnFrame
+      return frame(
+        column === totalColumn ? "Total" : (names[column] ?? ""),
+        {
+          cell: { row: 0, col: column },
+          sizing: { w: "fill", h: "fill" },
           gap: "{space.100}",
-          padding: { t: kind === "head" ? gutter : band, r: gutter, b: band, l: column === 0 ? gutter : 0 },
+          padding: { t: band, r: gutter, b: band, l: column === 0 ? gutter : 0 },
           align:
             column === 0
               ? kind === "head"
@@ -137,9 +137,9 @@ export const weightedScoring = defineBlock({
                 ? "bottom-right"
                 : "top-right",
         },
-      },
-      children,
-    })
+        children,
+      )
+    }
     const heads = [
       ...header.map((said, column) =>
         holder(column, "head", [
@@ -210,31 +210,30 @@ export const weightedScoring = defineBlock({
       0,
       underRule,
     )
-    return {
-      type: "frame",
-      name: "Weighted scoring",
-      props: {
+    return columnFrame(
+      "Weighted scoring",
+      {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { ...stacked, gap: "{space.200}" },
+        gap: "{space.100}",
       },
-      children: [
+      [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim(), size: "small" })]),
         kit.part("label", { name: "Scale", text: scale, size: "caption", emphasis: "muted" }),
-        {
-          type: "frame",
-          name: "Scores",
-          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
-          children: ruledRows(kit, {
+        columnFrame(
+          "Scores",
+          { sizing: { w: "fill", h: "hug" } },
+          ruledRows(kit, {
             header: heads,
             body: ranked.map(entries),
             rowNames: keys.map((key) => `Option: ${key}`),
             total: false,
             grid,
           }),
-        },
+        ),
         ...(reason.trim() === "" ? [] : [kit.part("note", { name: "Reason", text: reason })]),
       ],
-    }
+    )
   },
   advice: "Group the criteria under a few named objectives, or screen the options down to the shortlist.",
 })
