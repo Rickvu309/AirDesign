@@ -300,7 +300,7 @@ const layouts = new Map([
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, ink: { top: 24 }, emptyHeight: 64, rowExtras: { "Long text": 16, "Number text": 32 } }],
   ["value-axis", { plotAxis: true }],
-  ["value-label", { sampleSizes: ["regular", "large", "headline"], requiredSize: "headline", explicitHardCases: true }],
+  ["value-label", { ...byColumn, explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
 ])
 

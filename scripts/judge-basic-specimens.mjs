@@ -17,14 +17,20 @@ export function captionSpecimens(kit) {
 export function valueLabelSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "+12.4 pts", emphasis })),
-    { hard: "Long text", text: "£1,248.75 per year" },
+    { hard: "Long text", text: "£1,248.75 per year for each active subscription during the contract term" },
     { hard: "Empty text", text: "" },
     { hard: "Number text", text: "1,248.75" },
   ]
   return cases.flatMap(({ hard, ...sample }) =>
-    ["regular", "large", "headline"].map((size) => {
-      const props = { ...sample, size, side: "none", align: "center", ink: "accent", figures: "tabular" }
-      return { props, hard, node: kit.part("value-label", props) }
+    [
+      { size: "regular" },
+      sample.text === ""
+        ? { size: "regular" }
+        : { treatment: "table", weight: sample.emphasis === "emphasised" ? "bold" : "regular" },
+      { size: "large" },
+    ].map((look, column) => {
+      const props = { ...sample, ...look, side: "none", align: "center", ink: "accent", figures: "tabular" }
+      return { props, column, hard, node: kit.part("value-label", props) }
     }),
   )
 }

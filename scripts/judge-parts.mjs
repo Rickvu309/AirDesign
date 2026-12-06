@@ -182,7 +182,7 @@ function sampleFor(part, catalog, samples, height) {
 }
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
-  const { matchColumn, matchProps, sampleSizes, requiredSize } = layoutFor(name)
+  const { matchColumn, matchProps, sampleSizes } = layoutFor(name)
   if (matchColumn) return samples.find((sample) => sample.column === column) ?? base
   if (matchProps) {
     const entries = Object.entries(matchProps[column])
@@ -190,10 +190,9 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
   }
   const size = props?.size
   if (!size?.options) return base
-  const treatments =
-    sampleSizes && (requiredSize === undefined || size.options.includes(requiredSize))
-      ? [sampleSizes[column]]
-      : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+  const treatments = sampleSizes
+    ? [sampleSizes[column]]
+    : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
   const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
   for (const treatment of treatments) {
     if (!size.options.includes(treatment)) continue
