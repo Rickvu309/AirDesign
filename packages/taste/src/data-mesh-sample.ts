@@ -7,14 +7,15 @@ export type MeshProduct = Item<"name" | "owner" | "port">
 export type MeshOwner = Item<"name" | "owner">
 
 export const retailTitle = "Marketing reads Orders only through the product's Athena table"
-export const retailSubtitle = "A retailer's Orders and Customers domains on AWS, each owning one data product"
+export const retailSubtitle = "Domains own data products; identity and access management (IAM) governs access"
 
-const source = (name: string, layer: string, technology: string): MeshElement => ({
+const source = (name: string, layer: string, technology: string, icon: string): MeshElement => ({
   name,
   layer,
   type: "source",
   technology,
   does: "",
+  icon,
 })
 const product = (name: string, layer: string): MeshElement => ({
   name,
@@ -23,31 +24,32 @@ const product = (name: string, layer: string): MeshElement => ({
   technology: "",
   does: "",
 })
-const consumer = (name: string, layer: string, technology: string): MeshElement => ({
+const consumer = (name: string, layer: string, technology: string, icon: string): MeshElement => ({
   name,
   layer,
   type: "consumer",
   technology,
   does: "",
+  icon,
 })
 
 const hub = "Governance"
 const platform = "Data platform"
 
 const shared: readonly MeshElement[] = [
-  { name: "Catalogue", layer: hub, type: "catalogue", technology: "AWS Glue Data Catalog", does: "" },
-  { name: "Access rules", layer: hub, type: "governance", technology: "AWS Lake Formation", does: "" },
-  { name: "Storage", layer: platform, type: "platform", technology: "Amazon S3", does: "" },
-  { name: "Pipelines", layer: platform, type: "platform", technology: "AWS Glue", does: "" },
+  { name: "Catalogue", layer: hub, type: "catalogue", technology: "Glue", does: "", icon: "aws/glue" },
+  { name: "Access rules", layer: hub, type: "governance", technology: "IAM", does: "", icon: "aws/iam" },
+  { name: "Storage", layer: platform, type: "platform", technology: "S3", does: "", icon: "aws/s3" },
+  { name: "Pipelines", layer: platform, type: "platform", technology: "Glue", does: "", icon: "aws/glue" },
 ]
 
 export const retailElements: readonly MeshElement[] = [
-  source("Order records", "Orders domain", "Amazon Aurora"),
+  source("Order log", "Orders domain", "Aurora", "aws/aurora"),
   product("Orders", "Orders domain"),
-  source("Accounts", "Customers domain", "Salesforce"),
+  source("Accounts", "Customers domain", "Aurora", "aws/aurora"),
   product("Profiles", "Customers domain"),
   ...shared,
-  consumer("Marketing analytics", "Marketing domain", "Amazon QuickSight"),
+  consumer("Marketing analytics", "Marketing domain", "Redshift", "aws/redshift"),
 ]
 
 export const retailZones: readonly MeshZone[] = [
@@ -75,19 +77,19 @@ export const retailPosterTitle = "Marketing reads two of the four domain product
 
 export const retailPoster = {
   title: retailPosterTitle,
-  subtitle: "A retailer's four domains on AWS, each owning one data product and reading others through ports",
+  subtitle: "Four retail domains own data products; identity and access management (IAM) governs access",
   elements: [
-    source("Order records", "Orders domain", "Amazon Aurora"),
+    source("Order log", "Orders domain", "Aurora", "aws/aurora"),
     product("Orders", "Orders domain"),
-    source("Accounts", "Customers domain", "Salesforce"),
+    source("Accounts", "Customers domain", "Aurora", "aws/aurora"),
     product("Profiles", "Customers domain"),
-    source("Payment events", "Payments domain", "Amazon Kinesis"),
+    source("Payment feed", "Payments domain", "Kinesis", "aws/kinesis-data-streams"),
     product("Payments", "Payments domain"),
-    source("Stock levels", "Inventory domain", "Amazon DynamoDB"),
+    source("Stock levels", "Inventory domain", "DynamoDB", "aws/dynamodb"),
     product("Inventory", "Inventory domain"),
     ...shared,
-    consumer("Sales reporting", "Marketing domain", "Amazon QuickSight"),
-    consumer("Campaign targeting", "Marketing domain", "Amazon SageMaker"),
+    consumer("Sales reporting", "Marketing domain", "OpenSearch", "aws/opensearch"),
+    consumer("Campaign targeting", "Marketing domain", "SageMaker", "aws/sagemaker"),
   ],
   zones: [
     { name: "Orders domain", icon: "" },

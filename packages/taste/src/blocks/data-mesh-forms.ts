@@ -5,7 +5,7 @@ import {
   card,
   cardProps,
   headingWidth,
-  sourceFits,
+  wordRoom,
   heightOf,
   portName,
   portProps,
@@ -14,6 +14,7 @@ import {
   type Wire,
   type Zone,
 } from "./data-mesh-draw.js"
+import type { MeshElement } from "../data-mesh-sample.js"
 import { type Domain, type Group, type Mesh, readersOf, rowOf, type Side, sideOf } from "./data-mesh-model.js"
 
 export type Plan = {
@@ -33,15 +34,9 @@ const shift = (zone: Zone, dy: number): Zone => ({
   cards: zone.cards.map((each) => ({ ...each, y: each.y + dy })),
 })
 
-function stacked(
-  domain: Domain,
-  { x, w, typed }: { x: number; w: number; typed: boolean },
-  cardW: number,
-  kit: Kit,
-  sizes: Sizes,
-): Placed {
+function stacked(domain: Domain, { x, w }: { x: number; w: number }, cardW: number, kit: Kit, sizes: Sizes): Placed {
   const left = x + (w - cardW) / 2
-  const sourceProps = cardProps(domain.source, typed)
+  const sourceProps = cardProps(domain.source)
   const hS = heightOf(sourceProps, cardW, kit, sizes)
   const hP = heightOf(productProps(domain), cardW, kit, sizes)
   const hC = heightOf(portProps(domain), cardW, kit, sizes)
@@ -98,6 +93,18 @@ function slideColumns(columns: number, needs: readonly number[], sizes: Sizes) {
   return { card, column: Math.max(card + 2 * sizes.pad, ...needs) }
 }
 
+function cardWidths(slots: readonly string[], needs: ReadonlyMap<string, number>, base: number, room: number) {
+  const fixed = new Map<string, number>()
+  for (;;) {
+    const free = slots.filter((slot) => !fixed.has(slot))
+    const left = room - [...fixed.values()].reduce((sum, each) => sum + each, 0)
+    const share = free.length === 0 ? base : Math.min(base, Math.floor(left / free.length))
+    const over = free.filter((slot) => needs.get(slot)! > share)
+    if (over.length === 0) return new Map(slots.map((slot) => [slot, fixed.get(slot) ?? share] as const))
+    for (const slot of over) fixed.set(slot, needs.get(slot)!)
+  }
+}
+
 export function slidePlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
   const sideGroups = new Map<Side, Group>(
     mesh.consumers.map((group) => [sideOf(readersOf(mesh, group)[0]!), group] as const),
@@ -113,13 +120,36 @@ export function slidePlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
     headingWidth(name, icon, kit, sizes),
   )
   const columns = mesh.domains.length + 1 + sideGroups.size
-  const { card: cardW, column: colW } = slideColumns(columns, needs, sizes)
-  const xOf = (slot: string) => order.indexOf(slot) * (colW + sizes.gutter)
-  const typed = sourceFits(mesh.domains, cardW, kit, sizes)
-  const domains = mesh.domains.map((domain, at) =>
-    stacked(domain, { x: xOf(sideOf(at)), w: colW, typed }, cardW, kit, sizes),
+  const base = slideColumns(columns, needs, sizes)
+  const holds = new Map<string, readonly MeshElement[]>([
+    ["hub", [mesh.hub.governance, mesh.hub.catalogue]],
+    ...mesh.domains.map((domain, at) => [sideOf(at), [domain.source, domain.product]] as const),
+    ...[...sideGroups].map(([side, group]) => [`${side} consumers`, group.parts] as const),
+  ])
+  const heading = new Map<string, number>([
+    ["hub", needs[0]!],
+    ...mesh.domains.map((_, at) => [sideOf(at), needs[1 + at]!] as const),
+    ...[...sideGroups.keys()].map((side, at) => [`${side} consumers`, needs[1 + mesh.domains.length + at]!] as const),
+  ])
+  const cards = cardWidths(
+    order,
+    new Map(
+      order.map((slot) => [slot, Math.max(wordRoom(kit, holds.get(slot)!, sizes), heading.get(slot)! - 2 * sizes.pad)]),
+    ),
+    base.card,
+    sizes.room - (columns - 1) * sizes.gutter - columns * 2 * sizes.pad,
   )
-  const hub = hubZone(mesh, { x: xOf("hub"), w: colW }, cardW, kit, sizes)
+  const even = order.every((slot) => cards.get(slot) === base.card)
+  const widthOf = (slot: string) =>
+    even ? base.column : Math.max(cards.get(slot)! + 2 * sizes.pad, heading.get(slot)!)
+  const cardOf = (slot: string) => cards.get(slot)!
+  const cardW = Math.min(...cards.values())
+  const xOf = (slot: string) =>
+    order.slice(0, order.indexOf(slot)).reduce((x, before) => x + widthOf(before) + sizes.gutter, 0)
+  const domains = mesh.domains.map((domain, at) =>
+    stacked(domain, { x: xOf(sideOf(at)), w: widthOf(sideOf(at)) }, cardOf(sideOf(at)), kit, sizes),
+  )
+  const hub = hubZone(mesh, { x: xOf("hub"), w: widthOf("hub") }, cardOf("hub"), kit, sizes)
   const zones: Zone[] = [...domains.map(({ zone }) => zone), hub.zone]
   const catalogue = hub.catalogue
   const wires: Wire[] = []
@@ -134,7 +164,14 @@ export function slidePlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
   for (const [side, group] of sideGroups) {
     const at = side === "left" ? 0 : 1
     const own = domains[at]!
-    const placed = column(group, { x: xOf(`${side} consumers`), w: colW }, cardW, false, kit, sizes)
+    const placed = column(
+      group,
+      { x: xOf(`${side} consumers`), w: widthOf(`${side} consumers`) },
+      cardOf(`${side} consumers`),
+      false,
+      kit,
+      sizes,
+    )
     const middle = (placed.cards[0]!.y + placed.cards.at(-1)!.y + placed.cards.at(-1)!.h) / 2
     const lowest = Math.max(...domains.map((each) => each.zone.y + each.zone.h))
     const zone = shift(placed, Math.min(middleOf(own.port) - middle, lowest - placed.h))
@@ -153,7 +190,7 @@ export function slidePlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
       gutters.set(wire, gutterAt(side === "left" ? zone.x + zone.w : zone.x - sizes.gutter))
     }
   }
-  const across = columns * colW + (columns - 1) * sizes.gutter
+  const across = order.reduce((x, slot) => x + widthOf(slot), 0) + (columns - 1) * sizes.gutter
   return settle({ zones, wires, gutters, cardW, w: across }, true)
 }
 
@@ -182,12 +219,12 @@ function settle({ zones, wires, gutters, cardW, w }: Omit<Plan, "h">, even = fal
 
 function paired(
   domain: Domain,
-  { x, side, chipAbove, typed }: { x: number; side: Side; chipAbove: boolean; typed: boolean },
+  { x, side, chipAbove }: { x: number; side: Side; chipAbove: boolean },
   cardW: number,
   kit: Kit,
   sizes: Sizes,
 ): Placed {
-  const sourceProps = cardProps(domain.source, typed)
+  const sourceProps = cardProps(domain.source)
   const tall = Math.max(heightOf(sourceProps, cardW, kit, sizes), heightOf(productProps(domain), cardW, kit, sizes))
   const hC = heightOf(portProps(domain), cardW, kit, sizes)
   const outer = x + sizes.pad
@@ -213,7 +250,6 @@ export function posterPlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
   const readers = group === undefined ? [] : readersOf(mesh, group)
   const consuming = readers.length === 0 ? 0 : rowOf(readers[0]!)
   const consumers = group
-  const typed = sourceFits(mesh.domains, cardW, kit, sizes)
   const domainW = 2 * cardW + sizes.stack + 2 * sizes.pad
   const middleCard = sizes.poster - 2 * (domainW + sizes.gutter) - 2 * sizes.pad
   const middleW = Math.max(
@@ -226,7 +262,7 @@ export function posterPlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
   const domains = mesh.domains.map((domain, at) =>
     paired(
       domain,
-      { x: sideOf(at) === "left" ? 0 : rightX, side: sideOf(at), chipAbove: rowOf(at) === 0, typed },
+      { x: sideOf(at) === "left" ? 0 : rightX, side: sideOf(at), chipAbove: rowOf(at) === 0 },
       cardW,
       kit,
       sizes,

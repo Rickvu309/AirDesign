@@ -1,368 +1,733 @@
 {
   "block": "data-mesh",
-  "definition": "sha256:4d61797b446c77f1bfa3389bad01823916d51f4388ff87f8752fa5f4edaff560",
+  "definition": "sha256:001d743f2862113cdef204af4499cbebd1c017366e7687330f043a0c970297b2",
   "checklist": "sha256:4e240793ba38d6906c68a41267a0b3ac33ec1698037136a634e6e18d684eb42b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:413dad8df32f68abc49b2a8a2e9237da8241819f7cd9a0877e66115412de6cda",
-    "consulting": "sha256:7269d3a0ef65d0174abc3d15990bf1f872fefc85351bbefa9a1b9d310f8e40c7",
-    "editorial": "sha256:2676443daec0d5e57f00156b88320e4a7512944867695b1f5e0a56616b589918",
-    "midnight": "sha256:7f302df3aa8c67af97f79ecbfcc8784e639aed13f0ead44caccc996f11fd455b",
-    "neutral": "sha256:fdbeede019ba69432d355e530f9007cd109e06082704b5309bd519b04ae4c2a3",
-    "technical": "sha256:1bf0ac49496710006f9cc3f31552158542b891389e26aa6d26dd34f9d857a90a"
+    "clinical": "sha256:ebfeb5579cf41c08b410fcca7df1a344db63c9e5b9036426c7d7e7660d682da0",
+    "consulting": "sha256:57d28108ce9b059460ab1d66f905c6f4227a20875ea1ba8e7c4bd84d359d40ef",
+    "editorial": "sha256:5b3063728091d561efce060d531d894576cbaca12fccd8d1d0eebd89dafa1463",
+    "midnight": "sha256:eb8de647ae08ab83419666406e1022033a0404c2443307d86b0acd190d105640",
+    "neutral": "sha256:60053dc7a0d686407f5c909b6f1416b9b5cb43fe5297a165d2f05449b428d189",
+    "technical": "sha256:c0a565ca6f9b4326f7e0478801fad5ee28c3a3af89dcae522537a8ce9a6895cb"
   },
   "answers": {
     "clinical": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Bold dark title 'Marketing reads Orders only through the product's Athena table' names Marketing and Orders; subtitle names Orders and Customers domains on AWS."
+        "evidence": "Bold dark title on white reads 'Marketing reads Orders only through the product's Athena table', naming the Marketing and Orders domains and the Athena sharing path."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Orders product shows 'Owner: Order team' and Profiles shows 'Owner: Customer team', each inside its own dashed domain box on the white slide."
+        "evidence": "Orders card shows 'Owner: Order team', Profiles card 'Owner: Customer team' and Marketing analytics 'Owner: Marketing team', each inside its own dashed domain frame."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] sits above the Orders product, which names Owner: Order team and a pale-blue band 'Port: Athena table'; Profiles has 'Port: Kinesis stream'."
+        "evidence": "Orders domain stacks 'SOURCE · AURORA Order log', the product with 'Owner: Order team', then a light-blue band 'Port: Athena table'; Customers has 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "A full-width dashed 'Data platform' band under the domains holds Storage: Amazon S3 and Pipelines: AWS Glue; a Governance zone with Access rules [AWS Lake Formation] sits between the domains, whose owners stay labelled."
+        "evidence": "A dashed 'Data platform' band under the domains holds S3 Storage and Glue Pipelines cards, and a 'Governance' frame with IAM Access rules sits in the row; owners remain in the domain frames."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with grey dashed arrows running in from the Orders and Customers products."
+        "evidence": "'CATALOGUE · GLUE Catalogue' card in the Governance frame receives grey dashed arrows from the Orders card (left) and the Profiles card (right)."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A solid blue arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, separate from the dashed registration arrows."
+        "evidence": "A solid blue arrow runs from the 'Port: Athena table' band left to the Marketing analytics consumer card, visually separate from the grey dashed registration arrows."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key below the diagram has three entries: solid blue arrow 'Reads through a port', dashed arrow 'Registers in the catalogue', dashed box 'Domain or shared zone'; the blue port fill is labelled 'Port:' in place."
+        "evidence": "Key under the diagram lists the solid blue arrow 'Reads through a port', the dashed arrow 'Registers in the catalogue' and the dashed box 'Domain or shared zone'; icons are labelled by their cards."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title and mid-grey subtitle on white; the slate zone labels like 'Orders domain' also read clearly."
+        "evidence": "Near-black bold title and slate-grey subtitle on a white background are clearly above 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card carries a bold name: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+        "evidence": "Every card carries a bold name: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey-blue cards and on the light blue port bands, such as 'Port: Kinesis stream', is high contrast."
+        "evidence": "Dark text on pale grey-teal cards and on the light blue 'Port:' bands is high contrast; zone labels are mid slate on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack in this image: it is a node-and-arrow mesh with three domain boxes and a platform band."
+        "evidence": "No stack here: this is a node-and-arrow data mesh diagram with domain frames and cards, no stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The three key entries sit in one row on the bare white background with no enclosing frame; the only box is the sample swatch."
+        "evidence": "The key is one centred row of three samples below the Data platform band with no enclosing box or fill."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key separates the solid arrow with a filled head from the dashed arrow with an open head, and every entry has direct text."
+        "evidence": "Key entries differ by shape and line style (solid arrow, dashed arrow, dashed rectangle) with direct text, matching the marks in the diagram without relying on colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text is dark grey on white, and the blue arrow sample is saturated against the white."
+        "evidence": "Dark slate key text on the white slide background is well above 4.5:1; the blue arrow sample is strong against white."
       }
     },
     "consulting": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Navy title 'Marketing reads Orders only through the product's Athena table' names the consuming and producing domains; the subtitle adds Orders and Customers domains on AWS."
+        "evidence": "Heavy navy title 'Marketing reads Orders only through the product's Athena table' names Marketing and Orders and the Athena path; subtitle states domains own data products."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Orders card shows 'Owner: Order team' and Profiles card 'Owner: Customer team', each within its own dashed domain frame with grey labels."
+        "evidence": "Grey cards show 'Owner: Order team' under Orders, 'Owner: Customer team' under Profiles and 'Owner: Marketing team' in the consumer, each in its own domain frame."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] feeds Orders (Owner: Order team) whose periwinkle band reads 'Port: Athena table'; the Customers side ends in 'Port: Kinesis stream'."
+        "evidence": "Orders product sits on 'SOURCE · AURORA Order log' and ends in a periwinkle 'Port: Athena table' band; the Profiles product ends in 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "Dashed 'Data platform' strip below holds Storage: Amazon S3 and Pipelines: AWS Glue; the central Governance box with Access rules [AWS Lake Formation] sits between the domains that still carry owners."
+        "evidence": "Dashed 'Data platform' band spans below the four frames with S3 Storage and Glue Pipelines; the Governance frame holds IAM Access rules, while domain frames keep their owners."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] sits in the Governance column; grey dashed arrows point into it from the Orders and Customers products."
+        "evidence": "Grey dashed arrows with open heads run from Orders and from Profiles into the 'CATALOGUE · GLUE Catalogue' card."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A bright blue solid arrow leaves the periwinkle 'Port: Athena table' and ends at Marketing analytics, Owner: Marketing team, distinct from the grey dashed registration lines."
+        "evidence": "A bright royal-blue solid arrow starts at the Athena table port and ends at the Marketing analytics consumer, distinct from the dashed grey catalogue links."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key lists bright-blue solid arrow 'Reads through a port', grey dashed arrow 'Registers in the catalogue', and dashed box 'Domain or shared zone', covering all line styles; port bands are named in place."
+        "evidence": "Key row explains blue solid arrow 'Reads through a port', dashed arrow 'Registers in the catalogue' and dashed box 'Domain or shared zone'; nothing else needs a key entry."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy title and grey subtitle on white; the zone labels such as 'Governance' are mid-grey on white, which holds up."
+        "evidence": "Very dark navy title and mid-grey subtitle on pure white pass 4.5:1 comfortably."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nine cards have a bold name line, from Order records and Orders to Storage and Pipelines, plus a bracketed service where relevant."
+        "evidence": "All nodes are named in bold: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black text on light grey cards and on the periwinkle port band is strong; the 'Port: Athena table' label stays easy to read."
+        "evidence": "Black text on light grey cards and dark text on the periwinkle port bands read clearly; grey zone titles on white are legible."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar with a separate key: this slide shows grey cards in dashed domain frames joined by one blue solid arrow and two grey dashed arrows, and its key lists line styles only."
+        "evidence": "No stack in this slide: the picture is a boxed domain diagram with cards and arrows, no stacked bars or segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key entries run in a single line on the white slide below the platform strip with no surrounding box."
+        "evidence": "The key sits as a bare row under the platform band, with no panel or border around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key distinguishes line style, solid versus dashed, and head shape, filled versus open, with a text label beside each."
+        "evidence": "Entries are matched by line style as well as colour: thick solid arrow, thin dashed arrow, dashed rectangle, each with a text label beside it."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey key text on white; the blue and grey arrow samples are clearly visible."
+        "evidence": "Dark grey key text on white; blue arrow sample is saturated against the white background."
       }
     },
     "editorial": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Black bold title on the cream slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+        "evidence": "Dark title on cream background says Marketing reads Orders only through the product's Athena table, naming two domains and the sharing path."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Beige cards say 'Owner: Order team' under Orders and 'Owner: Customer team' under Profiles, each inside its own dashed domain frame."
+        "evidence": "Beige cards read 'Owner: Order team', 'Owner: Customer team' and 'Owner: Marketing team' (wrapped to two lines) within separate dashed domain frames."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] sits over Orders (Owner: Order team) whose terracotta band is 'Port: Athena table'; Profiles ends in terracotta 'Port: Kinesis stream'."
+        "evidence": "Orders product with source 'AURORA Order log' and owner ends in a terracotta-tan 'Port: Athena table' band; Customers ends in 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "Dashed 'Data platform' band, label wrapped on two lines, holds Storage: Amazon S3 and Pipelines: AWS Glue below the domains; Governance with Access rules [AWS Lake Formation] stands between owned domains."
+        "evidence": "'Data platform' label (wrapped on two lines) heads a dashed band under the domains with S3 Storage and Glue Pipelines; a Governance frame with IAM Access rules is in the domain row."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with brown-grey dashed arrows entering it from Orders on the left and Profiles on the right."
+        "evidence": "Taupe dashed arrows lead from the Orders product and from Profiles to the 'CATALOGUE · GLUE Catalogue' card."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A rust-coloured solid arrow runs from the terracotta 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team."
+        "evidence": "A solid rust-orange arrow runs from the Athena table port to the Marketing analytics consumer card, apart from the dashed taupe registration arrows."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows a rust solid arrow 'Reads through a port', a dashed arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone'; the terracotta port fill is named by 'Port:' in place."
+        "evidence": "Key row names the rust solid arrow 'Reads through a port', the taupe dashed arrow 'Registers in the catalogue' and the dashed box 'Domain or shared zone'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on the off-white cream; zone labels in brown-grey letterspaced type stay readable."
+        "evidence": "Near-black title and warm grey subtitle on cream (#faf7f2-like) both clear 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each beige card has a bold name: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+        "evidence": "Each beige card has a bold name: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on beige cards and on the terracotta bands, for example 'Port: Kinesis stream', has strong contrast."
+        "evidence": "Dark brown-black text on beige cards and on the salmon-tan port bands reads clearly; zone titles are dark taupe on cream."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar with a separate key: this cream slide shows beige cards with terracotta port bands in dashed domain frames joined by a rust solid arrow and grey dashed arrows."
+        "evidence": "No stacked chart: this slide is a domain-frame architecture diagram on cream with cards and arrows only."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key entries sit loose on the cream background in one row under the Data platform band, with no frame."
+        "evidence": "The key is a loose row of rust arrow, dashed arrow and dashed square samples with labels, no enclosing box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Solid rust arrow versus dashed grey arrow differ in line style and head, and each has a text label, so colour is not the only cue."
+        "evidence": "Marks differ in shape and dash pattern (solid vs dashed arrow, dashed rectangle) and each has adjacent text, so colour is not the only cue."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black key text on cream; the rust arrow sample is saturated enough against the cream."
+        "evidence": "Dark brown-grey key text on the cream background is high contrast; the rust arrow sample is clearly visible."
       }
     },
     "midnight": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "White bold title on the navy slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+        "evidence": "White bold title on the navy slide says Marketing reads Orders only through the product's Athena table, naming the domains and the scope."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Dark navy cards read 'Owner: Order team' for Orders and 'Owner: Customer team' for Profiles, inside their own dashed domain frames."
+        "evidence": "Dark navy cards show 'Owner: Order team', 'Owner: Customer team' and 'Owner: Marketing team' in separate dashed domain frames."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] sits over Orders (Owner: Order team) with a slate-blue band 'Port: Athena table'; Profiles has 'Port: Kinesis stream'."
+        "evidence": "Orders domain shows 'SOURCE · AURORA Order log', the product with its owner and a steel-blue 'Port: Athena table' band; Customers has 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "Dashed 'Data platform' band with Storage: Amazon S3 and Pipelines: AWS Glue lies beneath; Governance with Access rules [AWS Lake Formation] is shown among domains that keep their owners."
+        "evidence": "Dashed 'Data platform' band beneath holds S3 Storage and Glue Pipelines; a Governance frame with IAM Access rules sits in the row and domain frames keep their owners."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with light grey dashed arrows coming in from the Orders and Customers products."
+        "evidence": "Light grey dashed arrows run from Orders and Profiles into the 'CATALOGUE · GLUE Catalogue' card on the dark background."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A light blue solid arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, apart from the dashed registration arrows."
+        "evidence": "A solid periwinkle-blue arrow runs from 'Port: Athena table' to the Marketing analytics consumer, separate from the dashed registration links."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows light-blue solid arrow 'Reads through a port', grey dashed arrow 'Registers in the catalogue' and dashed box 'Domain or shared zone'; port bands are labelled in place."
+        "evidence": "Key row under the platform explains the light blue solid arrow, the grey dashed arrow and the dashed zone box, with no duplicate entries."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey subtitle on near-black navy are high contrast; grey zone labels such as 'Customers domain' are still comfortably readable on the navy."
+        "evidence": "White title and light grey-blue subtitle on near-black navy exceed 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every dark card has a bold white name, including Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage and Pipelines."
+        "evidence": "All cards show names in bold white: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White and light text on dark navy cards and on the slate-blue port bands, such as 'Port: Athena table', clears AA easily."
+        "evidence": "White text on dark navy cards and on the mid-blue port bands is high contrast; grey zone titles on navy are legible."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack in this image: it is a dark slide of domain boxes, a platform band and arrows, with no stacked segments."
+        "evidence": "No stack is present: this dark slide is a node-and-arrow mesh diagram, no stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The three key entries sit directly on the dark navy background in a row with no panel around them."
+        "evidence": "Key samples and labels float on the dark background below the Data platform band with no box around them."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key sets the solid blue arrow with filled head against the dashed grey arrow with open head, and each has direct text."
+        "evidence": "Solid arrow, dashed arrow and dashed rectangle differ in form and carry text labels, matching the diagram marks beyond colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-white key text on dark navy; the blue arrow sample stands out against the dark ground."
+        "evidence": "Light grey-white key text on dark navy is well above 4.5:1; the pale blue arrow sample stands out."
       }
     },
     "neutral": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Black bold title on white, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle gives Orders and Customers domains on AWS."
+        "evidence": "Black bold title on near-white reads 'Marketing reads Orders only through the product's Athena table', naming the Marketing and Orders domains and the Athena path."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Pale grey cards show 'Owner: Order team' beneath Orders and 'Owner: Customer team' beneath Profiles, each in a dashed domain frame."
+        "evidence": "Pale grey cards state 'Owner: Order team', 'Owner: Customer team' and 'Owner: Marketing team', each inside its own dashed domain frame."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] over Orders (Owner: Order team) with a lavender band 'Port: Athena table'; Customers shows 'Port: Kinesis stream'."
+        "evidence": "Orders product has 'SOURCE · AURORA Order log', owner Order team and a light blue 'Port: Athena table' band; Profiles has 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "A dashed 'Data platform' band with Storage: Amazon S3 and Pipelines: AWS Glue runs under the domains; Governance with Access rules [AWS Lake Formation] sits between owned domains."
+        "evidence": "Dashed 'Data platform' band under the domains holds S3 Storage and Glue Pipelines; Governance frame with IAM Access rules is alongside, owners still shown in domain frames."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] is named in Governance; mid-grey dashed arrows point into it from Orders and Customers."
+        "evidence": "Dark grey dashed arrows lead from Orders and from Profiles to the 'CATALOGUE · GLUE Catalogue' card."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A solid royal-blue arrow leaves the lavender 'Port: Athena table' and ends at Marketing analytics, Owner: Marketing team, separate from the dashed lines."
+        "evidence": "A solid medium-blue arrow goes from the Athena table port band to the Marketing analytics consumer card, apart from the dashed grey links."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key lists a blue solid arrow 'Reads through a port', a dashed arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone', covering the lines and borders."
+        "evidence": "Key row defines the blue solid arrow 'Reads through a port', the grey dashed arrow 'Registers in the catalogue' and the dashed box 'Domain or shared zone'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and dark grey subtitle on white; the grey zone labels such as 'Orders domain' are also dark enough."
+        "evidence": "Black title and dark grey subtitle on the off-white slide pass 4.5:1 easily."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold name line: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+        "evidence": "Each card has a bold name: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black text on pale grey cards and on the lavender port bands, as in 'Port: Kinesis stream', is high contrast."
+        "evidence": "Black text on pale grey cards and on the light blue port bands is clearly legible; zone titles are dark grey on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar with a separate key: this white slide shows pale grey cards with lavender port bands in dashed domain frames, joined by a royal-blue solid arrow and dashed grey arrows."
+        "evidence": "No stack exists here: the slide shows domain frames with cards and arrows, no stacked bars."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key entries run in a line on the plain white ground under the platform band, with no enclosing frame."
+        "evidence": "The key is a plain row of three labelled samples under the platform band, with no border or fill."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Solid arrow with filled head versus dashed arrow with open head, plus text beside each, lets the reader match marks without colour."
+        "evidence": "Each entry has a distinct shape or dash style (solid arrow, dashed arrow, dashed square) plus text, so matching does not rely on colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey key text on white, with a clearly visible blue arrow sample."
+        "evidence": "Black key text on near-white background is very high contrast; blue arrow sample is solid and visible."
       }
     },
     "technical": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Dark navy bold title on the faint blue-white slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+        "evidence": "Bold black title on the lavender-white slide says Marketing reads Orders only through the product's Athena table, naming the domains and sharing scope."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Pale blue-grey cards say 'Owner: Order team' under Orders and 'Owner: Customer team' under Profiles, each inside its own dashed domain box."
+        "evidence": "Cards show 'Owner: Order team', 'Owner: Customer team' and 'Owner: Marketing team' (wrapped after 'Owner:'), each in a separate dashed domain frame."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Order records [Amazon Aurora] over Orders (Owner: Order team) with a steel-blue band 'Port: Athena table'; Profiles carries 'Port: Kinesis stream'."
+        "evidence": "Orders product has 'SOURCE · AURORA Order log', owner Order team and a slate-blue 'Port: Athena table' band; Customers ends in 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "Dashed 'Data platform' band, label on two lines, holds Storage: Amazon S3 and Pipelines: AWS Glue under the domains; Governance with Access rules [AWS Lake Formation] sits between owner-labelled domains."
+        "evidence": "'Data platform' band (label wrapped to two lines) under the domains has S3 Storage and Glue Pipelines; Governance frame with IAM Access rules sits in the row, domain ownership still visible."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, and slate dashed arrows run into it from the Orders and Customers products."
+        "evidence": "Slate dashed arrows run from the Orders card and the Profiles card into the 'CATALOGUE · GLUE Catalogue' card."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A solid navy-blue arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, apart from the dashed registration arrows."
+        "evidence": "A solid dark-blue arrow goes from the Athena table port to the Marketing analytics consumer, clearly different from the dashed registration arrows."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows a solid blue arrow 'Reads through a port', a dashed slate arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone'; port bands are named by 'Port:' in place."
+        "evidence": "Key row explains the navy solid arrow 'Reads through a port', the dashed arrow 'Registers in the catalogue' and the dashed box 'Domain or shared zone'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on the near-white background; the slate zone labels such as 'Governance' stay legible."
+        "evidence": "Black title and dark grey subtitle on a very pale lavender background clear 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All cards carry a bold name, such as Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage and Pipelines."
+        "evidence": "All cards carry bold names: Order log, Access rules, Catalogue, Accounts, Orders, Profiles, Marketing analytics, Storage, Pipelines."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale blue-grey cards and on the steel-blue port bands, such as 'Port: Athena table', has strong contrast."
+        "evidence": "Dark text on pale blue-grey cards and on the slate-blue port bands is legible; zone titles are dark slate on the light slide."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack in this image: it is a node-and-arrow mesh with three domain boxes and a platform band, with no stacked segments."
+        "evidence": "No stack in this slide: it is a compact node diagram with domain frames and arrows, no stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key sits as a bare row of three entries on the pale background beneath the Data platform band, with no enclosing box."
+        "evidence": "Key items sit in a bare row below the platform band, with no decorative box around them."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The solid arrow and dashed arrow differ in line pattern and head style, and each has a text label beside it."
+        "evidence": "Solid arrow, dashed arrow and dashed rectangle differ in form and each has a text label, so colour is not the sole cue."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy key text on near-white; the blue and slate arrow samples are clearly visible."
+        "evidence": "Black key text on the pale background is high contrast; the navy arrow sample is strong."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4d61797b446c77f1bfa3389bad01823916d51f4388ff87f8752fa5f4edaff560",
+      "checklist": "sha256:4e240793ba38d6906c68a41267a0b3ac33ec1698037136a634e6e18d684eb42b",
+      "images": {
+        "clinical": "sha256:413dad8df32f68abc49b2a8a2e9237da8241819f7cd9a0877e66115412de6cda",
+        "consulting": "sha256:7269d3a0ef65d0174abc3d15990bf1f872fefc85351bbefa9a1b9d310f8e40c7",
+        "editorial": "sha256:2676443daec0d5e57f00156b88320e4a7512944867695b1f5e0a56616b589918",
+        "midnight": "sha256:7f302df3aa8c67af97f79ecbfcc8784e639aed13f0ead44caccc996f11fd455b",
+        "neutral": "sha256:fdbeede019ba69432d355e530f9007cd109e06082704b5309bd519b04ae4c2a3",
+        "technical": "sha256:1bf0ac49496710006f9cc3f31552158542b891389e26aa6d26dd34f9d857a90a"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Bold dark title 'Marketing reads Orders only through the product's Athena table' names Marketing and Orders; subtitle names Orders and Customers domains on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Orders product shows 'Owner: Order team' and Profiles shows 'Owner: Customer team', each inside its own dashed domain box on the white slide."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] sits above the Orders product, which names Owner: Order team and a pale-blue band 'Port: Athena table'; Profiles has 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "A full-width dashed 'Data platform' band under the domains holds Storage: Amazon S3 and Pipelines: AWS Glue; a Governance zone with Access rules [AWS Lake Formation] sits between the domains, whose owners stay labelled."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with grey dashed arrows running in from the Orders and Customers products."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A solid blue arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, separate from the dashed registration arrows."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key below the diagram has three entries: solid blue arrow 'Reads through a port', dashed arrow 'Registers in the catalogue', dashed box 'Domain or shared zone'; the blue port fill is labelled 'Port:' in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and mid-grey subtitle on white; the slate zone labels like 'Orders domain' also read clearly."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card carries a bold name: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey-blue cards and on the light blue port bands, such as 'Port: Kinesis stream', is high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack in this image: it is a node-and-arrow mesh with three domain boxes and a platform band."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three key entries sit in one row on the bare white background with no enclosing frame; the only box is the sample swatch."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key separates the solid arrow with a filled head from the dashed arrow with an open head, and every entry has direct text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark grey on white, and the blue arrow sample is saturated against the white."
+          }
+        },
+        "consulting": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Navy title 'Marketing reads Orders only through the product's Athena table' names the consuming and producing domains; the subtitle adds Orders and Customers domains on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Orders card shows 'Owner: Order team' and Profiles card 'Owner: Customer team', each within its own dashed domain frame with grey labels."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] feeds Orders (Owner: Order team) whose periwinkle band reads 'Port: Athena table'; the Customers side ends in 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "Dashed 'Data platform' strip below holds Storage: Amazon S3 and Pipelines: AWS Glue; the central Governance box with Access rules [AWS Lake Formation] sits between the domains that still carry owners."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] sits in the Governance column; grey dashed arrows point into it from the Orders and Customers products."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A bright blue solid arrow leaves the periwinkle 'Port: Athena table' and ends at Marketing analytics, Owner: Marketing team, distinct from the grey dashed registration lines."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key lists bright-blue solid arrow 'Reads through a port', grey dashed arrow 'Registers in the catalogue', and dashed box 'Domain or shared zone', covering all line styles; port bands are named in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy title and grey subtitle on white; the zone labels such as 'Governance' are mid-grey on white, which holds up."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nine cards have a bold name line, from Order records and Orders to Storage and Pipelines, plus a bracketed service where relevant."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light grey cards and on the periwinkle port band is strong; the 'Port: Athena table' label stays easy to read."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar with a separate key: this slide shows grey cards in dashed domain frames joined by one blue solid arrow and two grey dashed arrows, and its key lists line styles only."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries run in a single line on the white slide below the platform strip with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key distinguishes line style, solid versus dashed, and head shape, filled versus open, with a text label beside each."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white; the blue and grey arrow samples are clearly visible."
+          }
+        },
+        "editorial": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Black bold title on the cream slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Beige cards say 'Owner: Order team' under Orders and 'Owner: Customer team' under Profiles, each inside its own dashed domain frame."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] sits over Orders (Owner: Order team) whose terracotta band is 'Port: Athena table'; Profiles ends in terracotta 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "Dashed 'Data platform' band, label wrapped on two lines, holds Storage: Amazon S3 and Pipelines: AWS Glue below the domains; Governance with Access rules [AWS Lake Formation] stands between owned domains."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with brown-grey dashed arrows entering it from Orders on the left and Profiles on the right."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A rust-coloured solid arrow runs from the terracotta 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows a rust solid arrow 'Reads through a port', a dashed arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone'; the terracotta port fill is named by 'Port:' in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm grey subtitle on the off-white cream; zone labels in brown-grey letterspaced type stay readable."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each beige card has a bold name: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige cards and on the terracotta bands, for example 'Port: Kinesis stream', has strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar with a separate key: this cream slide shows beige cards with terracotta port bands in dashed domain frames joined by a rust solid arrow and grey dashed arrows."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries sit loose on the cream background in one row under the Data platform band, with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid rust arrow versus dashed grey arrow differ in line style and head, and each has a text label, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black key text on cream; the rust arrow sample is saturated enough against the cream."
+          }
+        },
+        "midnight": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "White bold title on the navy slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Dark navy cards read 'Owner: Order team' for Orders and 'Owner: Customer team' for Profiles, inside their own dashed domain frames."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] sits over Orders (Owner: Order team) with a slate-blue band 'Port: Athena table'; Profiles has 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "Dashed 'Data platform' band with Storage: Amazon S3 and Pipelines: AWS Glue lies beneath; Governance with Access rules [AWS Lake Formation] is shown among domains that keep their owners."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, with light grey dashed arrows coming in from the Orders and Customers products."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A light blue solid arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, apart from the dashed registration arrows."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows light-blue solid arrow 'Reads through a port', grey dashed arrow 'Registers in the catalogue' and dashed box 'Domain or shared zone'; port bands are labelled in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on near-black navy are high contrast; grey zone labels such as 'Customers domain' are still comfortably readable on the navy."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every dark card has a bold white name, including Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage and Pipelines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White and light text on dark navy cards and on the slate-blue port bands, such as 'Port: Athena table', clears AA easily."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack in this image: it is a dark slide of domain boxes, a platform band and arrows, with no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three key entries sit directly on the dark navy background in a row with no panel around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key sets the solid blue arrow with filled head against the dashed grey arrow with open head, and each has direct text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-white key text on dark navy; the blue arrow sample stands out against the dark ground."
+          }
+        },
+        "neutral": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Black bold title on white, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle gives Orders and Customers domains on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Pale grey cards show 'Owner: Order team' beneath Orders and 'Owner: Customer team' beneath Profiles, each in a dashed domain frame."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] over Orders (Owner: Order team) with a lavender band 'Port: Athena table'; Customers shows 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "A dashed 'Data platform' band with Storage: Amazon S3 and Pipelines: AWS Glue runs under the domains; Governance with Access rules [AWS Lake Formation] sits between owned domains."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] is named in Governance; mid-grey dashed arrows point into it from Orders and Customers."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A solid royal-blue arrow leaves the lavender 'Port: Athena table' and ends at Marketing analytics, Owner: Marketing team, separate from the dashed lines."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key lists a blue solid arrow 'Reads through a port', a dashed arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone', covering the lines and borders."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and dark grey subtitle on white; the grey zone labels such as 'Orders domain' are also dark enough."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name line: Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage, Pipelines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey cards and on the lavender port bands, as in 'Port: Kinesis stream', is high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar with a separate key: this white slide shows pale grey cards with lavender port bands in dashed domain frames, joined by a royal-blue solid arrow and dashed grey arrows."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries run in a line on the plain white ground under the platform band, with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid arrow with filled head versus dashed arrow with open head, plus text beside each, lets the reader match marks without colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white, with a clearly visible blue arrow sample."
+          }
+        },
+        "technical": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title on the faint blue-white slide, 'Marketing reads Orders only through the product's Athena table', names the domains; subtitle names Orders and Customers on AWS."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Pale blue-grey cards say 'Owner: Order team' under Orders and 'Owner: Customer team' under Profiles, each inside its own dashed domain box."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Order records [Amazon Aurora] over Orders (Owner: Order team) with a steel-blue band 'Port: Athena table'; Profiles carries 'Port: Kinesis stream'."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "Dashed 'Data platform' band, label on two lines, holds Storage: Amazon S3 and Pipelines: AWS Glue under the domains; Governance with Access rules [AWS Lake Formation] sits between owner-labelled domains."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Catalogue [AWS Glue Data Catalog] is named in the Governance box, and slate dashed arrows run into it from the Orders and Customers products."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A solid navy-blue arrow runs from 'Port: Athena table' to Marketing analytics [Amazon QuickSight], Owner: Marketing team, apart from the dashed registration arrows."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows a solid blue arrow 'Reads through a port', a dashed slate arrow 'Registers in the catalogue' and a dashed box 'Domain or shared zone'; port bands are named by 'Port:' in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate subtitle on the near-white background; the slate zone labels such as 'Governance' stay legible."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All cards carry a bold name, such as Order records, Orders, Access rules, Catalogue, Accounts, Profiles, Marketing analytics, Storage and Pipelines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale blue-grey cards and on the steel-blue port bands, such as 'Port: Athena table', has strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack in this image: it is a node-and-arrow mesh with three domain boxes and a platform band, with no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits as a bare row of three entries on the pale background beneath the Data platform band, with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The solid arrow and dashed arrow differ in line pattern and head style, and each has a text label beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy key text on near-white; the blue and slate arrow samples are clearly visible."
+          }
+        }
+      }
+    }
+  ]
 }
