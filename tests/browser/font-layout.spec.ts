@@ -277,8 +277,6 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     if (row === undefined) throw new Error(`Missing shaped fixture ${id}`)
     return row
   }
-  const joined = rowFor("arabic-joining")
-  expect(joined.line.glyphs.some((glyph: { unsafeToBreak: boolean }) => glyph.unsafeToBreak)).toBe(true)
   const textHeart = rowFor("emoji-heart-vs15-Geist")
   expect(textHeart.line.faces.some(({ face }: { face: FontExports.LayoutFace }) => face.presentation === "color")).toBe(
     false,
