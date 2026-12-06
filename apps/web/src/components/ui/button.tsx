@@ -69,26 +69,24 @@ const buttonVariants = cva(
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
       size: {
-        default: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        default: "h-8 gap-1.5 px-2.5",
         action: "h-8 gap-1.5 px-3.5",
         "dense-action": "h-8 gap-1.5 px-3.5 text-[length:var(--type-dense)] leading-ui-tight",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[length:var(--type-dense)] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[length:var(--type-dense)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3.5",
         "panel-caption":
-          "h-6 gap-1 rounded-[min(var(--radius-md),12px)] px-1.5 text-[length:var(--type-caption)] font-normal text-quiet active:translate-y-0 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+          "h-6 gap-1 rounded-[min(var(--radius-md),12px)] px-1.5 text-[length:var(--type-caption)] font-normal text-quiet active:translate-y-0 in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3.5",
         compact: "h-7 gap-1 px-2.5 text-[length:var(--type-dense)]",
         segment: "h-7 rounded-[calc(var(--shape-control)-2px)] px-0 text-[length:var(--type-dense)] leading-ui-tight",
-        dense:
-          "h-8 gap-1.5 px-3 text-[length:var(--type-dense)] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        dense: "h-8 gap-1.5 px-3 text-[length:var(--type-dense)]",
         "wrap-dense":
           "h-auto min-h-8 px-2.5 py-1.5 text-left text-[length:var(--type-dense)] leading-snug break-words whitespace-normal active:translate-y-0",
-        "dense-dialog":
-          "h-9 gap-1.5 px-3 text-[length:var(--type-dense)] leading-ui-tight has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        "dense-dialog": "h-9 gap-1.5 px-3 text-[length:var(--type-dense)] leading-ui-tight",
+        lg: "h-9 gap-1.5 px-2.5",
         dialog: "h-9 px-4",
         pill: "h-12 rounded-full px-5 text-base",
         consent:
-          "h-10 gap-1.5 rounded-[var(--shape-card)] px-0 [text-box:trim-both_cap_alphabetic] motion-safe:enabled:active:scale-[0.97] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+          "h-10 gap-1.5 rounded-[var(--shape-card)] px-0 [text-box:trim-both_cap_alphabetic] motion-safe:enabled:active:scale-[0.97]",
         icon: "size-8",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",

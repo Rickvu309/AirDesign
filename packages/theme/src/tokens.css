@@ -296,9 +296,16 @@
     [data-slot="textarea"],
     [data-focus-edge]
   ),
-[data-focus-ring]:has(> :is(input, textarea):focus-visible) {
+[data-focus-ring] > :is(input, textarea):focus-visible ~ [data-field-ring] {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+[data-field-ring] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 :where(:root[data-quiet-focus])
@@ -346,7 +353,10 @@
   outline-offset: -1px;
 }
 
-:where([aria-invalid="true"]:not([data-focus-ring] > *), [data-focus-ring]:has(> [aria-invalid="true"])) {
+:where(
+  [aria-invalid="true"]:not([data-focus-ring] > *),
+  [data-focus-ring] > [aria-invalid="true"] ~ [data-field-ring]
+) {
   --focus-ring: var(--danger-text);
   box-shadow: none;
   outline: 1px solid var(--danger-text);

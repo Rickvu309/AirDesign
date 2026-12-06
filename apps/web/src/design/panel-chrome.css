@@ -12,7 +12,7 @@
   min-height: var(--panel-head-height);
 }
 
-[data-panel-kind="text"] > div:has([data-design-head]) [data-design-head] {
+[data-panel-kind="text"] > div [data-design-head] {
   border-bottom: 0;
 }
 
@@ -38,7 +38,7 @@
   height: 16px;
 }
 
-[data-design-panel] [role="group"] > button[aria-pressed="false"]:has(svg) {
+:where([data-design-panel] [role="group"] > button[aria-pressed="false"]) svg {
   color: var(--panel-icon);
 }
 

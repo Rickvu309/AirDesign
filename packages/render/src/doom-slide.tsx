@@ -78,12 +78,7 @@ function gather(value: doom.Doom, id: doom.NodeId, into: unknown[]): void {
 }
 
 function slideSignature(value: doom.Doom, slide: doom.NodeId): readonly unknown[] {
-  const signature: unknown[] = [deckLocale(value)]
-  for (const node of value.nodes.values())
-    if (node.type === "deck") {
-      signature.push(node)
-      break
-    }
+  const signature: unknown[] = [deckLocale(value), doom.deckNode(value)]
   gather(value, slide, signature)
   return signature
 }

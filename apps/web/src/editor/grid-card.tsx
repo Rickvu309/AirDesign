@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { memo, type CSSProperties, type ReactNode } from "react"
+import { memo, useState, type CSSProperties, type ReactNode } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideNumberLabel } from "@/lib/slide-numbering"
 import { GridGapAdd } from "@/editor/grid-gap-add"
@@ -56,6 +56,8 @@ export const GridCard = memo(function GridCard({
   readonly live?: ReactNode
 }) {
   const number = card.index + 1
+  const [hovered, setHovered] = useState(false)
+  const hover = { onPointerEnter: () => setHovered(true), onPointerLeave: () => setHovered(false) }
   const place: CSSProperties = {
     left: card.left,
     top: card.top,
@@ -73,6 +75,7 @@ export const GridCard = memo(function GridCard({
       data-number-placement={placement}
       data-lifted={lifted || undefined}
       data-taking={taking ? "" : undefined}
+      data-hovered={hovered || undefined}
       data-group-tint={tinted || undefined}
       data-wrapped={wrapped || undefined}
     >
@@ -95,6 +98,7 @@ export const GridCard = memo(function GridCard({
         data-slide-entry={number}
         data-selected={selected || undefined}
         data-slide-skipped={skipped || undefined}
+        {...hover}
       >
         <span
           className="pointer-events-none absolute top-0 left-0 block"
@@ -113,7 +117,7 @@ export const GridCard = memo(function GridCard({
         </div>
       )}
       <span data-grid-overlay data-grid-front>
-        <span aria-hidden="true" data-slide-number hidden={placement === "hidden"}>
+        <span aria-hidden="true" data-slide-number hidden={placement === "hidden"} {...hover}>
           {slideNumberLabel(card.index, skipped)}
         </span>
       </span>

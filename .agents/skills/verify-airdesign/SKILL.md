@@ -64,7 +64,7 @@ Fix or explain every finding: an intended one goes in `look/allow.json` with its
 
 ## Fast
 
-A PR that touches the editor's gestures pastes the `$V bench` table in its proof. `doom-type-40` and `doom-add-slide-40` time the next frame because Event Timing drops events under 16 ms.
+A PR that touches the editor's gestures pastes the `$V bench` table in its proof. `doom-type-40` and `doom-add-slide-40` time the next frame because Event Timing drops events under 16 ms. A change to paint, styles or per-frame work also runs `--cases doom-drag-full,doom-hover-full`, which time each pointer move on a 45-slide deck of 4,500 layers, near the slide and layer caps.
 
 ## Pick the proof
 

@@ -3,6 +3,7 @@
 import { useCallback, useLayoutEffect, useState } from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 import { cn } from "@/lib/class-names"
+import { OverlayMark } from "@/lib/page-mark"
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
@@ -46,6 +47,7 @@ function ContextMenuContent({
         align={align}
         sideOffset={sideOffset}
       >
+        <OverlayMark />
         <ContextMenuPrimitive.Popup
           ref={attachPopup}
           data-slot="context-menu-content"

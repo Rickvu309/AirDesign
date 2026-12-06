@@ -32,8 +32,7 @@ function readCodeRings(page: Page) {
     const restingStyle = getComputedStyle(resting)
     const caretStyle = getComputedStyle(active, "::after")
     return {
-      outlineStyle: groupStyle.outlineStyle,
-      outlineWidth: groupStyle.outlineWidth,
+      ringed: groupStyle.outlineStyle !== "none",
       outlineColor: groupStyle.outlineColor,
       activeShadow: activeStyle.boxShadow,
       restingShadow: restingStyle.boxShadow,
@@ -57,7 +56,7 @@ test("the 6-digit code marks the active box with a dark edge on focus and edges 
       await input.focus()
 
       const focused = await readCodeRings(page)
-      expect(focused.outlineWidth, `${reducedMotion} ${size.width}px no ring around the code on focus`).toBe("0px")
+      expect(focused.ringed, `${reducedMotion} ${size.width}px no ring around the code on focus`).toBe(false)
       expect(focused.activeShadow, `${reducedMotion} ${size.width}px the active box has a dark edge`).toBe(
         "rgb(34, 34, 34) 0px 0px 0px 1.5px inset",
       )
@@ -71,7 +70,7 @@ test("the 6-digit code marks the active box with a dark edge on focus and edges 
       await expect(page.locator("[data-code-error] [data-failure]")).toBeVisible()
 
       const invalid = await readCodeRings(page)
-      expect(invalid.outlineStyle, `${reducedMotion} ${size.width}px no ring around the code on error`).toBe("none")
+      expect(invalid.ringed, `${reducedMotion} ${size.width}px no ring around the code on error`).toBe(false)
       expect(invalid.restingShadow, `${reducedMotion} ${size.width}px every box edged in the error colour`).toBe(
         "rgb(185, 47, 47) 0px 0px 0px 1.5px inset",
       )

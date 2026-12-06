@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "@/lib/class-names"
+import { OverlayMark } from "@/lib/page-mark"
 
 function Popover({ actionsRef, onOpenChange, ...props }: PopoverPrimitive.Root.Props) {
   const ownActions = useRef<PopoverPrimitive.Root.Actions>(null)
@@ -50,6 +51,7 @@ function PopoverContent({
         anchor={anchor}
         className="isolate z-50"
       >
+        <OverlayMark />
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(

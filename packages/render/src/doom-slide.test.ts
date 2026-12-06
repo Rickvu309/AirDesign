@@ -87,18 +87,17 @@ it("keeps the deck locale while typing and rechecks it when a draft changes the 
       },
     ],
   })
-  const draft = (layer: doom.NodeId, chars: string) =>
-    doom.viewOf(base.doom, [
-      {
-        once: "typing",
-        author: { kind: "person", id: "typist" },
-        writes: [{ node: layer, prop: "text", value: doom.textFromMarkdown(chars, "title") }],
-      },
-    ])
+  const typedOn = (layer: doom.NodeId, chars: string) => [
+    { node: layer, prop: "text" as const, value: doom.textFromMarkdown(chars, "title") },
+  ]
+  const draft = (writes: readonly doom.Write[]) =>
+    doom.viewOf(base.doom, [{ once: "typing", author: { kind: "person", id: "typist" }, writes }])
   const { words, title } = base.ids
   if (words === undefined || title === undefined) throw new Error("Missing text layers")
-  expect(deckLocale(draft(title, "営業報告"), { before: base.doom, layer: title })).toBe("ja")
-  expect(deckLocale(draft(words, "Summary"), { before: base.doom, layer: words })).toBe("und")
+  const japanese = typedOn(title, "営業報告")
+  const english = typedOn(words, "Summary")
+  expect(deckLocale(draft(japanese), { before: base.doom, writes: japanese })).toBe("ja")
+  expect(deckLocale(draft(english), { before: base.doom, writes: english })).toBe("und")
 })
 
 describe("useDoomSlide", () => {

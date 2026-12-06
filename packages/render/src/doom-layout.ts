@@ -355,15 +355,23 @@ function sameTexts(before: doom.Doom, after: doom.Doom): boolean {
   return true
 }
 
-export function deckLocale(
-  value: doom.Doom,
-  typing?: { readonly before: doom.Doom; readonly layer: doom.NodeId },
-): string {
+export type LocaleSource = { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }
+
+function keepsLocale(value: doom.Doom, { before, writes }: LocaleSource): boolean {
+  if (doom.deckNode(before) !== doom.deckNode(value)) return false
+  return writes.every(
+    ({ node, prop }) =>
+      (prop !== "text" && prop !== "parent") ||
+      (prop === "text" && layerLanguage(before, node) === layerLanguage(value, node)),
+  )
+}
+
+export function deckLocale(value: doom.Doom, from?: LocaleSource): string {
   const known = locales.get(value)
   if (known !== undefined) return known
   let locale: string
-  if (typing !== undefined && layerLanguage(typing.before, typing.layer) === layerLanguage(value, typing.layer)) {
-    locale = deckLocale(typing.before)
+  if (from !== undefined && keepsLocale(value, from)) {
+    locale = deckLocale(from.before)
   } else if (latest !== undefined && sameTexts(latest.value, value)) {
     locale = latest.locale
   } else {

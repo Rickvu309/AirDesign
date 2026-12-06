@@ -53,10 +53,11 @@ const step = fc.oneof(
   fc.record({ kind: fc.constant("type" as const), shape: fc.nat(3), text: fc.constantFrom(...words) }),
   fc.record({ kind: fc.constant("leave" as const), shape: fc.nat(3) }),
   fc.record({ kind: fc.constant("back" as const) }),
+  fc.record({ kind: fc.constant("move" as const), shape: fc.nat(3) }),
 )
 
 describe("the deck's language", () => {
-  it("equals the language read from scratch after any chain of text edits and nodes leaving the map", () => {
+  it("equals the language read from scratch after any chain of text edits, moves and nodes leaving the map", () => {
     fc.assert(
       fc.property(
         fc.array(fc.constantFrom(...words), { minLength: 1, maxLength: 4 }),
@@ -70,9 +71,16 @@ describe("the deck's language", () => {
           expect(deckLocale(value)).toBe(fresh(value))
           for (const each of steps) {
             const node = shapes[each.kind === "back" ? 0 : each.shape % shapes.length]!
-            if (each.kind === "type" && value.nodes.has(node))
-              value = typed(value, [{ node, prop: "text", value: doom.textFromMarkdown(each.text, "body") }])
-            else if (each.kind === "leave") value = without(value, node)
+            if ((each.kind === "type" || each.kind === "move") && value.nodes.has(node)) {
+              const writes: readonly doom.Write[] = [
+                each.kind === "type"
+                  ? { node, prop: "text", value: doom.textFromMarkdown(each.text, "body") }
+                  : { node, prop: "box", value: { ...spot, x: spot.x + seen.length } },
+              ]
+              const next = typed(value, writes)
+              expect(deckLocale(next, { before: value, writes })).toBe(fresh(next))
+              value = next
+            } else if (each.kind === "leave") value = without(value, node)
             else if (each.kind === "back") value = seen.at(-2) ?? value
             seen.push(value)
             expect(deckLocale(value)).toBe(fresh(value))

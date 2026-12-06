@@ -3,9 +3,9 @@ import type { NodeId } from "./ids.js"
 import type { Align9, Layout, Sizing } from "./layout.js"
 import { lineRoute, routeBox } from "./line-ends.js"
 import { apply, boxMatrix, fitShift, identity, unfittedBox } from "./matrix.js"
-import type { Measure } from "./measure.js"
+import { type LayoutMeasure, type Size, keptLeafSize } from "./leaf-sizes.js"
 import type { Props, PropName } from "./props.js"
-import type { Box, GroupFit, LayoutBox } from "./resolved.js"
+import type { Box, LayoutBox } from "./resolved.js"
 import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
 import { graphEdges } from "./graph-routes.js"
 import { platesOf } from "./line-label.js"
@@ -16,9 +16,6 @@ import { plotBoxes } from "./solve-plot.js"
 import type { Node, Doom } from "./doom.js"
 import type { Theme } from "./theme.js"
 
-type LayoutMeasure = (...args: [...Parameters<Measure>, NodeId]) => ReturnType<Measure>
-
-type Size = { readonly w: number; readonly h: number; readonly fit?: GroupFit }
 type Mode = Sizing["w"]
 type Context = {
   readonly doom: Doom
@@ -81,6 +78,10 @@ function childrenOf(context: Context, id: NodeId): readonly Node[] {
 }
 
 function sizeOf(context: Context, node: Node, forcedW: number | null, forcedH: number | null): Size {
+  if (node.type !== "frame")
+    return keptLeafSize(node, context.theme, context.measure, `${String(forcedW)}|${String(forcedH)}`, (measure) =>
+      naturalSize({ ...context, measure }, node, forcedW, forcedH),
+    )
   const key = `${node.id}|${String(forcedW)}|${String(forcedH)}`
   const known = context.sizes.get(key)
   if (known !== undefined) return known

@@ -7,6 +7,7 @@ import { accountName } from "@/decks/account-name"
 import { DeckGlyph } from "@/decks/deck-glyph"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
+import { usePageMark } from "@/lib/page-mark"
 
 export function MobileHome({
   section,
@@ -23,6 +24,7 @@ export function MobileHome({
   onSignOut: () => void
   children: ReactNode
 }) {
+  usePageMark("own-insets")
   const profile = useAccountProfile()
   const name = profile?.name || accountName(email)
   return (

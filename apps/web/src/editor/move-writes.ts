@@ -73,7 +73,18 @@ export type Moved = {
   readonly writes: readonly doom.Write[]
 }
 
+const heldTargets = new WeakMap<SlideGeometry, { readonly key: string; readonly targets: SnapTargets }>()
+
 function targetsFor(input: MoveInput, movers: readonly Placed[]): SnapTargets {
+  const key = `${String(input.size.w)}x${String(input.size.h)} ${movers.map((each) => each.id).join(" ")}`
+  const held = heldTargets.get(input.geometry)
+  if (held?.key === key) return held.targets
+  const targets = freshTargets(input, movers)
+  heldTargets.set(input.geometry, { key, targets })
+  return targets
+}
+
+function freshTargets(input: MoveInput, movers: readonly Placed[]): SnapTargets {
   const first = movers[0]!
   const holder = first.parent === null ? undefined : input.geometry.byId.get(first.parent)
   const siblings = holder === undefined ? input.geometry.roots : holder.children

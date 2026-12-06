@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "@/lib/class-names"
+import { OverlayMark } from "@/lib/page-mark"
 import { CheckIcon } from "lucide-react"
 
 function DropdownMenu({ actionsRef, onOpenChange, ...props }: MenuPrimitive.Root.Props) {
@@ -77,6 +78,7 @@ function DropdownMenuContent({
         side={side}
         sideOffset={sideOffset}
       >
+        <OverlayMark />
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
