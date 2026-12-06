@@ -104,6 +104,9 @@
     "sizing.scenarioComparison.minimum.w": 960,
     "sizing.scorecard.minimum.w": 1024,
     "sizing.spectrum.minimum.w": 984,
+    "sizing.tenancyModel.growth": 1.3,
+    "sizing.tenancyModel.minimum.h": 680,
+    "sizing.tenancyModel.minimum.w": 1248,
     "sizing.testResult.minimum.h": 354,
     "sizing.testResult.minimum.w": 1064,
     "sizing.thenAndNow.minimum.w": 1200,
@@ -121,6 +124,7 @@
     "sizing.weightedScoring.minimum.w": 1000
   },
   "wide": {
+    "sizing.tenancyModel.minimum.w": 1360,
     "layout.region.equation.h": 360,
     "layout.region.gapAnalysis.name.w": 238,
     "layout.region.gapAnalysis.w": 1120,

@@ -1,0 +1,7 @@
+{
+  "id": "G4-TOPO-AWS-PLANES",
+  "title": "AWS Fault Isolation Boundaries, Control planes and data planes",
+  "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html",
+  "tier": 1,
+  "read": "full"
+}

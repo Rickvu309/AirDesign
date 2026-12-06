@@ -1,0 +1,344 @@
+{
+  "block": "tenancy-model",
+  "definition": "sha256:5e16758a7bdbb99b97b297ff9ba40eecc5ceba996e01d0fde64e09a3fd429082",
+  "checklist": "sha256:10496b973b7ce36e9206c42e1c021d2207474fd015e4a3734978db55e347d60b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:066f48e51c0ea55cac09a18860e07e6ec67e1044ef887aaf54c48f617d61578d",
+    "consulting": "sha256:8d0d33bb5d49845741665f9ca3f5556e16352ecf5121f50703006627c12e49a7",
+    "editorial": "sha256:06827f27c589a2d6141128b2c024db82a8688647a92e9da26971c9ebdc3fc5be",
+    "midnight": "sha256:e25a8898abd4401c041305b427c1318b65e6681b219853aae3e8fcffe08f53ce",
+    "neutral": "sha256:8fd0a6efe77c1740c4e17988e0ebb1150e7b46587daa2547081f712a3821e13f",
+    "technical": "sha256:6e82fabacc26488164df5c77a377c6809e0c6ba9eee4dddc72cb4ce08e42fcba"
+  },
+  "answers": {
+    "clinical": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "Pale grey-teal tenant cards Acme, Birch, Cobalt each send an HTTPS arrow into Shop app; PostgreSQL arrows then lead to the Acme, Birch frame and the Cobalt only frame."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Slate headers read 'App tier · pooled' and 'Storage tier · bridged', so each drawn tier states its assignment kind."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "The Cobalt orders Aurora database sits alone in a dashed frame titled 'Cobalt only', naming its single tenant."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app sits in the tall dashed App tier frame, and Shared orders sits in the dashed 'Acme, Birch' frame naming its tenants."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "The bridged storage tier shows both the shared Shared orders database (Acme, Birch) and the tenant-only Cobalt orders database."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Two key lines under the diagram explain the dashed-frame swatch and 'Bridged'; solid arrows and the orange and magenta icons are labelled in place by protocol text and service cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node carries text: TENANT Acme/Birch/Cobalt with plan, CONTAINERS Shop app, DATABASE · AURORA Shared orders and Cobalt orders."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal card text on very pale grey-teal fills is far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey tier headers and the near-black title on a white slide read clearly, well over 4.5:1 at their size."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: the clinical slide has tenant cards, tier frames and arrows only, no segmented bar."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key lines sit directly on the white slide below the app tier with no enclosing panel; only the small dashed sample swatch is drawn."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key entry shows a dashed outline swatch that matches the dashed frame shape, with the meaning written in words, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate key text on white is high contrast."
+      }
+    },
+    "consulting": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "Neutral grey tenant cards (Acme, Birch Standard; Cobalt Premium) connect by HTTPS to Shop app, which links via PostgreSQL to the 'Acme, Birch' and 'Cobalt only' database frames."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Mid-grey headers 'App tier · pooled' and 'Storage tier · bridged' name the assignment of both tiers."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "Cobalt orders is enclosed by its own dashed frame whose title is 'Cobalt only'."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app lies inside the dashed pooled App tier frame, and Shared orders lies inside the dashed frame titled 'Acme, Birch'."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "The 'bridged' storage column draws the shared Acme, Birch database above the Cobalt-only database, both visible."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed frame and what Bridged means; grey arrows have in-place HTTPS and PostgreSQL labels, so nothing unexplained or duplicated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All seven nodes are named: three TENANT cards, CONTAINERS Shop app and two DATABASE · AURORA cards (Shared orders, Cobalt orders)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on light grey cards, clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title is strong on white; the medium-grey tier headers are roughly 5:1 or better on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked series: this consulting slide has grey tenant boxes and dashed tier frames, with no bar stack needing a key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The grey key text floats on the white background beneath the diagram, with no card or border around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed rectangle sample matches the dashed frame outlines on the diagram and each line is spelled out in words."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for both key lines reads easily."
+      }
+    },
+    "editorial": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "On the cream slide, beige tenant cards each have an HTTPS arrow to Shop app, then PostgreSQL arrows to the 'Acme, Birch' and 'Cobalt only' storage frames."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Brown-grey letter-spaced headers 'App tier · pooled' and 'Storage tier · bridged' label each tier's model."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "Cobalt orders database stands inside its own dashed frame headed 'Cobalt only'."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app is in the dashed pooled tier box; Shared orders is boxed in a dashed frame titled 'Acme, Birch', naming participants."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "Storage tier is called bridged and shows the shared Acme, Birch database alongside the Cobalt-only one in the same column."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Two brown-dark key lines define the dashed frame and Bridged; the arrow labels and icons are named in place so the key repeats nothing."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each beige card shows a name: Acme, Birch, Cobalt, Shop app, Shared orders, Cobalt orders, with type lines above."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige card fills gives strong contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title on cream is strong; the warm grey-brown tier headers on cream sit above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: this editorial slide uses beige cards and dashed frames, no segmented bar."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key text sits straight on the cream background with no box; only the small dashed sample is drawn."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed swatch in the key reproduces the dashed outline shape used by the frames, plus explicit wording."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on cream background has high contrast."
+      }
+    },
+    "midnight": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "On the navy slide, dark-blue tenant cards Acme, Birch, Cobalt feed Shop app by HTTPS, and PostgreSQL arrows go on to the Acme, Birch and Cobalt only frames."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Muted blue-grey headers read 'App tier · pooled' and 'Storage tier · bridged'."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "Cobalt orders sits alone in a dashed frame titled 'Cobalt only'."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app is inside the dashed pooled tier frame and Shared orders is inside the dashed 'Acme, Birch' frame."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "The bridged storage tier shows both the shared Shared orders database and the Cobalt-only database stacked in the right column."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "White key lines explain the dashed frame and Bridged; light grey arrows carry their own HTTPS and PostgreSQL labels, so no duplicate entries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes carry white text names: TENANT Acme/Birch/Cobalt, CONTAINERS Shop app, DATABASE · AURORA Shared orders and Cobalt orders."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy-blue cards is very high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on near-black navy, and light blue-grey tier headers on the same dark background, both exceed 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack and no segment key: the midnight slide has dark cards, dashed frames and arrows only."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key lines are plain light text on the dark navy slide with no enclosing panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed outline swatch with a light stroke matches the dashed frames, and the descriptions are written as text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white key text on dark navy is high contrast."
+      }
+    },
+    "neutral": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "Light grey tenant cards route via HTTPS arrows to Shop app, and two PostgreSQL arrows lead to the 'Acme, Birch' and 'Cobalt only' frames."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Grey headers 'App tier · pooled' and 'Storage tier · bridged' declare each tier's assignment."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "The Cobalt orders database is wrapped in its own dashed frame labelled 'Cobalt only'."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app sits within the shared dashed App tier area and Shared orders within the dashed 'Acme, Birch' frame."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "Under the bridged label both a shared database (Acme, Birch) and a tenant-specific one (Cobalt only) are drawn."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Key lines explain the dashed-frame outline and Bridged; arrows and icons are named by their own labels and cards, so nothing is repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node has a visible name: three tenant names, Shop app, Shared orders, Cobalt orders."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale lavender-grey cards is clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black title on white and mid-grey tier headers on white are legible at over 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with key here: the neutral slide shows boxes and dashed frames, not segmented bars."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text lies on the white page with no surrounding box under the app tier frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The dashed swatch repeats the dashed frame outline shape, with full wording beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey key text on white is easy to read."
+      }
+    },
+    "technical": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "Blue-tinted tenant cards link by dark navy HTTPS arrows to Shop app, which links by PostgreSQL arrows to the Acme, Birch and Cobalt only database frames."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Slate-blue headers 'App tier · pooled' and 'Storage tier · bridged' state both tiers' models."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "Cobalt orders is enclosed in a dashed frame headed 'Cobalt only'."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "Shop app is within the dashed pooled tier area, and Shared orders is within the dashed 'Acme, Birch' frame."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "The 'bridged' storage tier visibly holds the shared Acme, Birch database and the separate Cobalt-only database."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Navy key lines define the dashed frame and Bridged; arrow labels and service icons are explained in place, so the key stays non-redundant."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a name line: Acme, Birch, Cobalt, Shop app, Shared orders, Cobalt orders."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey cards has high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white and slate-blue tier headers on the same background pass 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the technical slide is built from tenant cards, dashed frames and arrows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two key lines sit on the near-white slide with no decorative panel around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A dashed outline sample matching the frame borders, plus text explanations, gives a non-colour cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on near-white is high contrast."
+      }
+    }
+  }
+}

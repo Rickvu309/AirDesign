@@ -1,0 +1,137 @@
+{
+  "name": "control-data-plane",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Show how operators submit desired state and how workloads are served across a control plane above a data plane. Trace configuration or reconciliation down to serving components, telemetry up to management, and a serving dependency along the workload path. Use service-mesh for workload-bound sidecars and mesh policy, or architecture for a generic two-zone system.",
+  "references": [
+    {
+      "title": "Envoy Gateway, System Design, Architecture",
+      "url": "https://gateway.envoyproxy.io/community/design/system-design/",
+      "what was measured": "Management components occupy one shaded plane. CRUD and xDS are distinct from the request path to Backend Service. This is an application gateway example. “xDS Server” = 18 px of visible label ink. Gap 177–320 (Request Traffic mark right to Envoy proxy left) = 286 px. Inset 118–126 (control-plane edge to its Infra Manager left) = 16 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "Google Cloud, Apigee hybrid runtime plane services",
+      "url": "https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/service-config",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "what was measured": "The runtime figure has disjoint management, internal and runtime traffic styles. The services table explains configuration fetch, telemetry and request processing roles. “Cassandra” = 15 px of visible label ink. Gap 506–511 (Cassandra right to Redis left) = 10 px. Inset 211–246 (runtime plane left to Synchronizer left) = 70 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    },
+    {
+      "title": "AWS SaaS Architecture Fundamentals, Control plane vs. application plane",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/control-plane-vs.-application-plane.html",
+      "what was measured": "Separate administrative and serving application interfaces sit above their service groups. The figure highlights the split without depicting feedback loops. “Onboarding” = 44 px of visible label ink. Gap 711–733 (Onboarding right to Tenant service left) = 44 px. Inset 513–530 (Core services left to Onboarding left) = 34 px. Gap and inset coordinates are local to an aspect-preserving 960 × 540 fit and doubled for 1920 × 1080. Label ink was measured after the 1920 × 1080 fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "control-data-plane-two-planes",
+      "rule": "Is there a named control plane above a named data plane, with a desired-state interface in the upper plane and a serving interface in the lower plane?",
+      "source": {
+        "id": "G4-TOPO-AWS-PLANES",
+        "section": "Control planes and data planes, administrative/configuration APIs versus primary service functions. Stacking the planes is an AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "control-data-plane-reconciliation",
+      "rule": "Does a configuration or reconciliation path identify the desired state delivered down to the runtime and the serving component that applies it?",
+      "source": {
+        "id": "G4-TOPO-AWS-PLANES",
+        "section": "Control planes and data planes (“Those rules are created and distributed from the router’s control plane”; control planes “provide the administrative and configuration APIs”). Envoy Gateway System Design, xDS Server (“responsible for using xDS to configure the data plane”), agrees."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "control-data-plane-telemetry",
+      "rule": "Is the return channel up from serving to control identified by a concrete telemetry or status payload and a receiver?",
+      "source": {
+        "id": "G4-TOPO-APIGEE-RUNTIME",
+        "section": "Runtime services table / Universal Data Collection Agent and Watcher: analytics and deployment status travel to the management plane. Product documentation (tier 4); the AWS SaaS control plane also “analyze[s]” the environment, Envoy Gateway's figure draws no return channel. The upward channel is the A1 signature, so this is the block's convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "control-data-plane-serving-dependency",
+      "rule": "Does the workload path enter the serving interface and continue to a named serving dependency such as a backend or runtime store?",
+      "source": {
+        "id": "G4-TOPO-APIGEE-PLANES",
+        "section": "About the runtime plane / Message Processor and Cassandra datastore. Product documentation (tier 4) for the wording; observed in 3 of 3 references (Envoy Gateway routes to a backend Service, Apigee's Message Processor reads Cassandra, AWS SaaS puts backend services behind the tenant-facing application)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "control-data-plane-separate-channels",
+      "rule": "Can a reader follow configuration delivery and workload traffic as different paths?",
+      "source": {
+        "id": "G4-TOPO-APIGEE-PLANES",
+        "section": "API programs in a hybrid world and About the runtime plane / Synchronizer (the runtime pulls configuration from the management plane apart from API traffic). Product documentation (tier 4); Envoy Gateway's xDS path agrees, and the AWS SaaS figure separates the planes without drawing a channel. A1 requires the configuration channel apart from workload traffic, so this is the block's convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "control-data-plane-channel-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Avoid ambiguous lines."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1160 × 600 px (estimate)",
+      "expected": "Two named actors/interfaces on the left and three core parts in the planes. Allocate a 225 px input column, a 300 px interface column, a 290 px dependency column, and 345 px for paths/padding. Serving API is 156 px and Desired-state is 184 px at 28 px Geist semibold. Reports service health is 245 px at 24 px and can wrap to a second line in the telemetry channel. Two 176 px plane areas plus a 112 px cross-plane channel and 136 px for headings and key use 600 px. Offer this minimum when a smaller drawing cannot fit."
+    },
+    {
+      "case": "Two central components",
+      "expected": "Pair a controller and one serving component. Keep the desired-state and serving interfaces visible, show configuration down and status back, and include one serving dependency."
+    },
+    {
+      "case": "Largest slide case",
+      "expected": "Two planes and up to 10 clearly scoped parts, with a 1440 × 680 body. Each plane can hold up to four named elements in one 188 px row, with actor and interface roles grouped where appropriate. A 120 px cross-plane channel leaves 184 px for title, heading, traffic and key."
+    },
+    {
+      "case": "Long interface names or telemetry payloads",
+      "expected": "Wrap and preserve the visible state or payload noun. Keep the verbs and direction clear for configuration, reconciliation, telemetry or serving."
+    },
+    {
+      "case": "Missing direction, payload or serving dependency",
+      "expected": "Ask what the runtime applies, what it reports, and what it invokes to serve a request. Keep a known pull distinct from a push and record unknowns outside the view until the signature can be drawn."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split distinct management surfaces and serving workloads across focused two-plane diagrams. Use service-mesh for sidecars and policy links or architecture when the drawing only groups generic components."
+    }
+  ],
+  "measures": [
+    {
+      "id": "control-data-plane-element-name-size",
+      "what": "Visible size of a representative element-name line",
+      "how": "Fit the complete figure to 1920 × 1080 at its native aspect ratio. Measure the vertical ink bounds of one body name line, excluding the type and descriptor. Where an example has only group names or symbolic items, use a named group as indicated. The result is rendered ink height in px.",
+      "min": 15,
+      "max": 44,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. Apigee provides the strongest overlapping example, while the Envoy and SaaS diagrams isolate parts of the signed scope."
+    },
+    {
+      "id": "control-data-plane-element-gap",
+      "what": "Clear gap between a representative pair of elements or peer zones",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
+      "min": 10,
+      "max": 286,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. Apigee provides the strongest overlapping example, while the Envoy and SaaS diagrams isolate parts of the signed scope."
+    },
+    {
+      "id": "control-data-plane-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 16,
+      "max": 70,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. Apigee provides the strongest overlapping example, while the Envoy and SaaS diagrams isolate parts of the signed scope."
+    }
+  ],
+  "instead": ["legend-only-if-needed"]
+}

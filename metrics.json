@@ -8,8 +8,8 @@
     "better": "lower"
   },
   "eval-coverage": {
-    "now": 97,
-    "goal": 97,
+    "now": 99,
+    "goal": 99,
     "better": "higher"
   },
   "design-findings": {
