@@ -1,486 +1,14 @@
 {
   "block": "fishbone",
-  "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:7955ae506c85c639c93d01b55ba17bf7a4b56b776c6eaee5761e4278697061ad",
+  "definition": "sha256:90e3cb259390eb2f39d4d51b5cf0e9f441f2966857c471f732ed5a2012a2cc76",
+  "checklist": "sha256:21ff42e88c1f050a4ecc1b67e58203c5761ab6c6b0c2e61b646203be41a7e051",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
-    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
-    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
-    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
-    "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
-    "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
-  },
-  "answers": {
-    "clinical": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "One blue-outlined head box at the right end of the spine reads 'Why did 18% of online orders ship late in Q3?' and the spine arrow points into it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head states '18% of online orders' and 'Q3', a rate and a period, not a vague problem."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers sit in labelled grey-blue boxes, each at the end of a slanted bone that meets the spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bullet causes sits beside one category's bone and no cause repeats; there are no finer causes, and the causes float beside the bones with no twig lines."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four categories are shown: People, Process, Systems, Carriers."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "The caption 'Possible causes, untested' sits under the head box."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine is one straight left-to-right line ending in an arrow at the head, and all four bones slant down or up toward the head side."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black names on pale grey-blue boxes and dark head text on its light box are far above 4.5:1; the slate caption on white also reads clearly."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All eight causes are short noun phrases, such as 'Untrained new starters' and 'Label printer outages'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The causes are unordered and shown as bullets, so no numbering is needed."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each cause pair belongs to a category box on its bone, and 'Possible causes, untested' frames the lists; the lower two category names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate bullet text on the white page is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head label sits where the arrow lands, so each names its target."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Category names such as Carriers and Systems use the same plain words as their causes, for example 'Missed collection slots' and 'Label printer outages'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black category names on pale grey-blue boxes are high contrast."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Each bullet ('Four-hour lag in stock counts', 'Untrained new starters') is a bare phrase without trailing separator or 'and'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Round bullets only under each category, no icons."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Category boxes attach to angled ribs, no horizontal bars."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The captioned 'Possible causes, untested' lists under People, Process, Systems and Carriers carry no priority or order, and each uses plain round bullets rather than numbers."
-      }
-    },
-    "consulting": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "A single head box with a bright blue outline at the right end of the spine says 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head names '18%' of online orders and 'Q3', so it has a rate and a period."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers are named in light grey boxes, each at the end of a bone that joins the grey spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bulleted causes sits beside exactly one category's bone and none repeats; there are no sub-causes, and no twig lines join causes to bones."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four category boxes: People, Process, Systems, Carriers."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "Grey caption 'Possible causes, untested' under the head box says the causes are not proven."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine runs straight left to right into the head arrow and every bone leans toward the head from its side of the spine."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold names on light grey boxes and on the head box are very high contrast; the medium-grey caption on white is still readable and near the 4.5:1 line or above."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every cause is a short noun phrase, for example 'Manual checks on large orders' and 'Full rural routes'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Unordered causes use small round bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Category boxes on the bones name each group and the caption 'Possible causes, untested' introduces them; the lower names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black cause text on the white background is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head text is where the arrow ends."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Category names People, Process, Systems and Carriers match the plain words in their causes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold black category names on light grey boxes are high contrast."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets such as 'Too few night-shift pickers' and 'Label printer outages' end with no comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Cause lists use plain round bullets; no icons lead any item."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Category boxes sit on diagonal fishbone ribs, not beside horizontal bars."
-      }
-    },
-    "editorial": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "One rust-outlined head box on the cream page at the end of the spine reads 'Why did 18% of online orders ship late in Q3?' with the spine arrow ending on it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head gives '18%' and 'Q3', a rate and a period."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers are named in beige boxes, each at the end of a bone that meets the brown spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bullets stands beside one category's bone and no cause is repeated; there are no finer causes, and causes are not joined to the bones by twig lines."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four categories appear: People, Process, Systems, Carriers."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "The warm-grey caption 'Possible causes, untested' sits under the head."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine is one straight line with an arrowhead into the head and all four bones lean toward the head."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold text on beige boxes is high contrast; the warm-grey caption on cream reads clearly and appears to be above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All causes are short noun phrases such as 'Four-hour lag in stock counts' and 'Missed collection slots'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The causes have no sequence or rank and use bullets."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Unordered causes are marked with round bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Category names on the bones head each group and 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the cream background is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow lands."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Names like Carriers and Systems use the same plain words as their causes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black category names on beige boxes are high contrast."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Items are marked with plain dots only; no icons appear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Category labels People, Process, Systems, Carriers are on diagonal ribs; no horizontal bars."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Cream-slide bullets such as 'Next-day wait after 6 pm' and 'Label printer outages' end with no comma, semicolon or conjunction."
-      }
-    },
-    "midnight": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "One blue-outlined head box on the navy page at the end of the spine reads 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head states '18%' and 'Q3', so it carries a rate and a period."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers sit in dark slate boxes, each at the end of a thin light bone that meets the spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bulleted causes sits beside one category's bone and none appears twice; no sub-causes, and no twig lines tie causes to bones."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four category boxes: People, Process, Systems, Carriers."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "The muted blue-grey caption 'Possible causes, untested' sits under the head."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine runs straight left to right to the arrowhead at the head and every bone leans toward the head."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White bold text on dark slate boxes and head is very high contrast; the muted blue-grey caption on navy is clearly above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every cause is a short noun phrase, such as 'Too few night-shift pickers' and 'Label printer outages'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The unordered causes use round bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Category names on the bones head each cause group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white cause text on the dark navy background is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow ends."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Category names use the same plain words as their causes, for example Carriers and 'Full rural routes'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White bold category names on dark slate boxes are high contrast."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Dark slide bullets ('Too few night-shift pickers', 'Full rural routes') end without comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All entries use the same small dot bullet; no icons."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark fishbone with category boxes on ribs; no horizontal bars."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Causes are not ordered: dark navy tags for People, Process, Systems and Carriers sit beside bulleted causes like Missed collection slots, all presented as untested candidates."
-      }
-    },
-    "neutral": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "A single blue-outlined head box at the right end of the spine reads 'Why did 18% of online orders ship late in Q3?' with the arrow ending on it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head includes '18%' and 'Q3', a rate and a period."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers are in pale grey boxes, each at the end of a bone that joins the grey spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bullets is grouped beside one category's bone and no cause repeats; there are no finer causes, and the causes are not joined to bones by twig lines."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four categories are drawn."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "The grey caption 'Possible causes, untested' sits under the head."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine is a straight line with an arrow into the head and all four bones lean toward the head."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold text on pale grey boxes is high contrast; the mid-grey caption on white is readable and near or above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All eight causes are short noun phrases, for example 'Next-day wait after 6 pm' and 'Full rural routes'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Items are unordered and shown with bullets, so no numbering is needed."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "No sequence or priority is shown and bullets are used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the white page is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow ends."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Category names use the same plain words as their causes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black category names on pale grey boxes are high contrast."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets such as 'Label printer outages' and 'Manual checks on large orders' have no trailing semicolon, comma or conjunction."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Category labels are rib-end boxes of a fishbone, not labels beside horizontal bars."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the four cause lists under People, Process, Systems and Carriers use plain round bullet dots, beside diagonal bones to the blue-outlined Why did 18% of online orders ship late in Q3 box."
-      }
-    },
-    "technical": {
-      "fish-one-effect-at-head": {
-        "answer": "yes",
-        "evidence": "One navy-outlined head box at the end of the spine on the pale blue-white page reads 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
-      },
-      "fish-effect-with-data": {
-        "answer": "yes",
-        "evidence": "The head names '18%' of online orders and 'Q3'."
-      },
-      "fish-categories-on-spine": {
-        "answer": "yes",
-        "evidence": "People, Process, Systems and Carriers sit in pale blue-grey boxes, each at the end of a navy bone that meets the spine."
-      },
-      "fish-cause-on-one-bone": {
-        "answer": "yes",
-        "evidence": "Each pair of bullets is grouped beside one category's bone and no cause repeats; there are no sub-causes, and the bullets float beside the bones with no twig lines."
-      },
-      "fish-category-count": {
-        "answer": "yes",
-        "evidence": "Four categories: People, Process, Systems, Carriers."
-      },
-      "fish-possible-not-proven": {
-        "answer": "yes",
-        "evidence": "The slate caption 'Possible causes, untested' sits under the head box."
-      },
-      "fish-one-direction": {
-        "answer": "yes",
-        "evidence": "The spine runs straight to the arrowhead at the head and all four bones slant toward the head on their side of the spine."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy bold text on pale boxes is high contrast; the slate caption on the near-white page is comfortably readable and above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All causes are short noun phrases, such as 'Untrained new starters' and 'Missed collection slots'."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Unordered causes use small round bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy cause text on the near-white page is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow lands."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Category names use the same plain words as their causes, for example Systems and 'Four-hour lag in stock counts'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black navy category names on pale boxes are high contrast."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Entries such as 'Next-day wait after 6 pm' and 'Missed collection slots' end cleanly with no trailing punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Only identical small bullets precede items; no icons."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Labels are boxes at rib ends along a central spine, not labels beside horizontal bars."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Nothing is ranked here: the dot-bulleted causes on the diagonal bones, such as Label printer outages and Full rural routes, are parallel possibilities leading to the Q3 late-orders question box."
-      }
-    }
-  },
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
@@ -983,50 +511,1209 @@
           "settledBy": ["claude-opus-5-5", "gemini-4-hydrogen-high", "hy4-flash-free"]
         }
       ]
+    },
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:7955ae506c85c639c93d01b55ba17bf7a4b56b776c6eaee5761e4278697061ad",
+      "images": {
+        "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+        "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+        "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+          "freshHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+          "freshHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:ab17d5cb2cfcd11df27f544192958edcc571ee90cb3f0fd03668136a727f6755",
+          "freshHash": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "midnight": {
+          "judgedHash": "sha256:b1b0997da2ab230e5e41e937072ac7b4be94ce34e4dafe740f7508df0e85d68a",
+          "freshHash": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "neutral": {
+          "judgedHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+          "freshHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+          "freshHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "One blue-outlined head box at the right end of the spine reads 'Why did 18% of online orders ship late in Q3?' and the spine arrow points into it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head states '18% of online orders' and 'Q3', a rate and a period, not a vague problem."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers sit in labelled grey-blue boxes, each at the end of a slanted bone that meets the spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bullet causes sits beside one category's bone and no cause repeats; there are no finer causes, and the causes float beside the bones with no twig lines."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four categories are shown: People, Process, Systems, Carriers."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "The caption 'Possible causes, untested' sits under the head box."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine is one straight left-to-right line ending in an arrow at the head, and all four bones slant down or up toward the head side."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black names on pale grey-blue boxes and dark head text on its light box are far above 4.5:1; the slate caption on white also reads clearly."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All eight causes are short noun phrases, such as 'Untrained new starters' and 'Label printer outages'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The causes are unordered and shown as bullets, so no numbering is needed."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each cause pair belongs to a category box on its bone, and 'Possible causes, untested' frames the lists; the lower two category names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bullet text on the white page is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head label sits where the arrow lands, so each names its target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Category names such as Carriers and Systems use the same plain words as their causes, for example 'Missed collection slots' and 'Label printer outages'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black category names on pale grey-blue boxes are high contrast."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet ('Four-hour lag in stock counts', 'Untrained new starters') is a bare phrase without trailing separator or 'and'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Round bullets only under each category, no icons."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category boxes attach to angled ribs, no horizontal bars."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The captioned 'Possible causes, untested' lists under People, Process, Systems and Carriers carry no priority or order, and each uses plain round bullets rather than numbers."
+          }
+        },
+        "consulting": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "A single head box with a bright blue outline at the right end of the spine says 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head names '18%' of online orders and 'Q3', so it has a rate and a period."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers are named in light grey boxes, each at the end of a bone that joins the grey spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bulleted causes sits beside exactly one category's bone and none repeats; there are no sub-causes, and no twig lines join causes to bones."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four category boxes: People, Process, Systems, Carriers."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "Grey caption 'Possible causes, untested' under the head box says the causes are not proven."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine runs straight left to right into the head arrow and every bone leans toward the head from its side of the spine."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names on light grey boxes and on the head box are very high contrast; the medium-grey caption on white is still readable and near the 4.5:1 line or above."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every cause is a short noun phrase, for example 'Manual checks on large orders' and 'Full rural routes'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Unordered causes use small round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Category boxes on the bones name each group and the caption 'Possible causes, untested' introduces them; the lower names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black cause text on the white background is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head text is where the arrow ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Category names People, Process, Systems and Carriers match the plain words in their causes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black category names on light grey boxes are high contrast."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets such as 'Too few night-shift pickers' and 'Label printer outages' end with no comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Cause lists use plain round bullets; no icons lead any item."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category boxes sit on diagonal fishbone ribs, not beside horizontal bars."
+          }
+        },
+        "editorial": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "One rust-outlined head box on the cream page at the end of the spine reads 'Why did 18% of online orders ship late in Q3?' with the spine arrow ending on it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head gives '18%' and 'Q3', a rate and a period."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers are named in beige boxes, each at the end of a bone that meets the brown spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bullets stands beside one category's bone and no cause is repeated; there are no finer causes, and causes are not joined to the bones by twig lines."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four categories appear: People, Process, Systems, Carriers."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "The warm-grey caption 'Possible causes, untested' sits under the head."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine is one straight line with an arrowhead into the head and all four bones lean toward the head."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold text on beige boxes is high contrast; the warm-grey caption on cream reads clearly and appears to be above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All causes are short noun phrases such as 'Four-hour lag in stock counts' and 'Missed collection slots'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The causes have no sequence or rank and use bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Unordered causes are marked with round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Category names on the bones head each group and 'Possible causes, untested' frames them; the lower names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the cream background is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow lands."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Names like Carriers and Systems use the same plain words as their causes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black category names on beige boxes are high contrast."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items are marked with plain dots only; no icons appear."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category labels People, Process, Systems, Carriers are on diagonal ribs; no horizontal bars."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Cream-slide bullets such as 'Next-day wait after 6 pm' and 'Label printer outages' end with no comma, semicolon or conjunction."
+          }
+        },
+        "midnight": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "One blue-outlined head box on the navy page at the end of the spine reads 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head states '18%' and 'Q3', so it carries a rate and a period."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers sit in dark slate boxes, each at the end of a thin light bone that meets the spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bulleted causes sits beside one category's bone and none appears twice; no sub-causes, and no twig lines tie causes to bones."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four category boxes: People, Process, Systems, Carriers."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "The muted blue-grey caption 'Possible causes, untested' sits under the head."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine runs straight left to right to the arrowhead at the head and every bone leans toward the head."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White bold text on dark slate boxes and head is very high contrast; the muted blue-grey caption on navy is clearly above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every cause is a short noun phrase, such as 'Too few night-shift pickers' and 'Label printer outages'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The unordered causes use round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Category names on the bones head each cause group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white cause text on the dark navy background is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Category names use the same plain words as their causes, for example Carriers and 'Full rural routes'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold category names on dark slate boxes are high contrast."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Dark slide bullets ('Too few night-shift pickers', 'Full rural routes') end without comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All entries use the same small dot bullet; no icons."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark fishbone with category boxes on ribs; no horizontal bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Causes are not ordered: dark navy tags for People, Process, Systems and Carriers sit beside bulleted causes like Missed collection slots, all presented as untested candidates."
+          }
+        },
+        "neutral": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "A single blue-outlined head box at the right end of the spine reads 'Why did 18% of online orders ship late in Q3?' with the arrow ending on it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head includes '18%' and 'Q3', a rate and a period."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers are in pale grey boxes, each at the end of a bone that joins the grey spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bullets is grouped beside one category's bone and no cause repeats; there are no finer causes, and the causes are not joined to bones by twig lines."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four categories are drawn."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "The grey caption 'Possible causes, untested' sits under the head."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine is a straight line with an arrow into the head and all four bones lean toward the head."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold text on pale grey boxes is high contrast; the mid-grey caption on white is readable and near or above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All eight causes are short noun phrases, for example 'Next-day wait after 6 pm' and 'Full rural routes'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Items are unordered and shown with bullets, so no numbering is needed."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "No sequence or priority is shown and bullets are used."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the white page is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow ends."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Category names use the same plain words as their causes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black category names on pale grey boxes are high contrast."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets such as 'Label printer outages' and 'Manual checks on large orders' have no trailing semicolon, comma or conjunction."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category labels are rib-end boxes of a fishbone, not labels beside horizontal bars."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the four cause lists under People, Process, Systems and Carriers use plain round bullet dots, beside diagonal bones to the blue-outlined Why did 18% of online orders ship late in Q3 box."
+          }
+        },
+        "technical": {
+          "fish-one-effect-at-head": {
+            "answer": "yes",
+            "evidence": "One navy-outlined head box at the end of the spine on the pale blue-white page reads 'Why did 18% of online orders ship late in Q3?' and the arrow ends on it."
+          },
+          "fish-effect-with-data": {
+            "answer": "yes",
+            "evidence": "The head names '18%' of online orders and 'Q3'."
+          },
+          "fish-categories-on-spine": {
+            "answer": "yes",
+            "evidence": "People, Process, Systems and Carriers sit in pale blue-grey boxes, each at the end of a navy bone that meets the spine."
+          },
+          "fish-cause-on-one-bone": {
+            "answer": "yes",
+            "evidence": "Each pair of bullets is grouped beside one category's bone and no cause repeats; there are no sub-causes, and the bullets float beside the bones with no twig lines."
+          },
+          "fish-category-count": {
+            "answer": "yes",
+            "evidence": "Four categories: People, Process, Systems, Carriers."
+          },
+          "fish-possible-not-proven": {
+            "answer": "yes",
+            "evidence": "The slate caption 'Possible causes, untested' sits under the head box."
+          },
+          "fish-one-direction": {
+            "answer": "yes",
+            "evidence": "The spine runs straight to the arrowhead at the head and all four bones slant toward the head on their side of the spine."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy bold text on pale boxes is high contrast; the slate caption on the near-white page is comfortably readable and above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All causes are short noun phrases, such as 'Untrained new starters' and 'Missed collection slots'."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Unordered causes use small round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy cause text on the near-white page is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits at the end of its own bone and the head label is where the arrow lands."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Category names use the same plain words as their causes, for example Systems and 'Four-hour lag in stock counts'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black navy category names on pale boxes are high contrast."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Entries such as 'Next-day wait after 6 pm' and 'Missed collection slots' end cleanly with no trailing punctuation or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Only identical small bullets precede items; no icons."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Labels are boxes at rib ends along a central spine, not labels beside horizontal bars."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Nothing is ranked here: the dot-bulleted causes on the diagonal bones, such as Label printer outages and Full rural routes, are parallel possibilities leading to the Q3 late-orders question box."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-one-effect-at-head",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-effect-with-data",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-categories-on-spine",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-cause-on-one-bone",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-category-count",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-possible-not-proven",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "fish-one-direction",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
-      "freshHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
-      "freshHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ab17d5cb2cfcd11df27f544192958edcc571ee90cb3f0fd03668136a727f6755",
-      "freshHash": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "midnight": {
-      "judgedHash": "sha256:b1b0997da2ab230e5e41e937072ac7b4be94ce34e4dafe740f7508df0e85d68a",
-      "freshHash": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
-      "freshHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
-      "freshHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

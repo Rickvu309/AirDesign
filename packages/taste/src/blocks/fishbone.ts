@@ -8,15 +8,16 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { type Child, type LayoutFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 6, causes: 4 })
+const minimumWidth = "{sizing.fishbone.minimum.w}"
 
 type Category = Item<"name" | "causes">
 const noneFound = "None found"
-const rows = counts({ boxesAbove: 0, causesAbove: 1, spine: 2, causesBelow: 3, boxesBelow: 4 })
+const rows = counts({ above: 0, spine: 2, note: 3, below: 4 })
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("categories", `fishbone: ${note}`)
@@ -42,24 +43,7 @@ function checked(categories: readonly Category[]) {
   return categories
 }
 
-const holder = (
-  name: string,
-  cell: LayoutFrame["props"],
-  children: readonly Child[],
-  h: "fill" | "hug" = "fill",
-): LayoutFrame => ({
-  type: "frame",
-  name,
-  props: { sizing: { w: "fill", h }, ...cell },
-  children,
-})
-
-const anchor = (name: string): LayoutFrame => ({
-  type: "frame",
-  name,
-  props: { sizing: { w: "hug", h: "hug" } },
-  children: [],
-})
+const anchor = (name: string) => rowFrame(name, { sizing: { w: "hug", h: "hug" } }, [])
 
 function bone(
   kit: Kit,
@@ -72,16 +56,12 @@ function bone(
   const said = causesOf(category)
   const causes = said.length === 0 ? [noneFound] : said
   const causeKeys = keysOf(causes)
-  const box = kit.part(
-    "node",
-    { name: `Category: ${key}`, text: category.name, size: "detail" },
-    { sizing: { w: "fill", h: "hug" }, cell: { row: above ? rows.boxesAbove : rows.boxesBelow, col: column * 2 } },
-  )
-  const listed = holder(
+  const group = `Group: ${key}`
+  const listed = columnFrame(
     `Causes: ${key}`,
     {
-      cell: { row: above ? rows.causesAbove : rows.causesBelow, col: column * 2 + 1 },
-      layout: { mode: "column", gap: "{space.100}", padding: noPadding, align: "top-left" },
+      sizing: { w: "fill", h: "hug" },
+      gap: said.length === rules.causes ? "{space.050}" : "{space.100}",
     },
     causes.map((cause, at) =>
       said.length === 0
@@ -99,17 +79,37 @@ function bone(
             startAt: at + 1,
           }),
     ),
-    "hug",
+  )
+  const box = columnFrame(
+    group,
+    {
+      cell: { row: above ? rows.above : rows.below, col: column * 2 },
+      sizing: { w: "fill", h: "fill" },
+      gap: "{gap.related}",
+      align: above ? "bottom-left" : "top-left",
+    },
+    [
+      kit.part(
+        "node",
+        { name: `Category: ${key}`, text: category.name, size: "detail" },
+        { sizing: { w: "fill", h: "hug" } },
+      ),
+      rowFrame(
+        `Cause inset: ${key}`,
+        { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: "{part.node.inset.detail}" } },
+        [listed],
+      ),
+    ],
   )
   const line = kit.part("branch", {
     route: "straight",
     name: `Bone: ${key}`,
-    from: `Category: ${key}`,
+    from: group,
     to: `Joint ${String(column + 1)}`,
     fromSite: above ? "b" : "t",
     toSite: "c",
   })
-  return [box, listed, line]
+  return [box, line]
 }
 
 export const fishbone = defineBlock({
@@ -119,7 +119,8 @@ export const fishbone = defineBlock({
   guidance:
     "State the effect with its number in the head. Give three to six categories, each with up to four possible causes, one per line; a category with no cause found says so. Say whether the causes are still to be tested in note. To argue which causes produced a result, use cause and effect.",
   layout: "graph",
-  minimum: { w: "{sizing.fishbone.minimum.w}" },
+  minimum: { w: minimumWidth },
+  fitWidth: true,
   props: {
     effect: text("Why did 18% of online orders ship late in Q3?"),
     categories: items(
@@ -138,22 +139,28 @@ export const fishbone = defineBlock({
     marker: itemOrder(),
   },
   variants: [],
-  build: ({ effect, categories, note, marker }, kit) => {
+  build: ({ effect, categories, note, marker }, kit, _form, width) => {
     if (effect.trim() === "")
       throw new BlockPropertyError("effect", "fishbone: state the effect in the head, with its number")
     const given = checked(categories)
     const keys = keysOf(given.map(({ name }) => name))
     const across = Math.ceil(given.length / 2)
     const head = across * 2
+    const room = width ?? kit.number("{layout.region.body.w}")
+    const compact =
+      room < kit.number("{layout.region.fishbone.compactBelow}") ||
+      given.some((category) => causesOf(category).length === rules.causes)
+    const ribRoom = compact ? 0 : kit.number("{layout.region.fishbone.ribRoom}")
     const joints = Array.from({ length: across }, (_, column) =>
-      holder(
+      rowFrame(
         `Spine ${String(column + 1)}`,
         {
+          sizing: { w: "fill", h: "fill" },
           cell: { row: rows.spine, col: column * 2 },
-          layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" },
+          align: "center-right",
         },
         [
-          ...(column === 0 ? [anchor("Tail"), holder("Spine start", {}, [])] : []),
+          ...(column === 0 ? [anchor("Tail"), rowFrame("Spine start", { sizing: { w: "fill", h: "fill" } }, [])] : []),
           anchor(`Joint ${String(column + 1)}`),
         ],
       ),
@@ -171,8 +178,8 @@ export const fishbone = defineBlock({
           ).flat(),
           { fr: "{layout.region.fishbone.headShare}" },
         ],
-        rows: ["hug", "hug", "hug", "hug", "hug"],
-        gap: "{gap.related}",
+        rows: ["hug", { px: ribRoom }, "hug", "hug", "hug"],
+        gap: compact ? "{space.050}" : "{gap.related}",
       },
       [
         ...joints,
@@ -181,21 +188,19 @@ export const fishbone = defineBlock({
         ),
         kit.part(
           "node",
-          { name: "Effect", text: effect, size: "detail", emphasis: "emphasised" },
+          { name: "Effect", text: effect, size: "detail", tone: "soft" },
           { sizing: { w: "fill", h: "hug" }, cell: { row: rows.spine, col: head } },
         ),
-        ...(note.trim() === ""
-          ? []
-          : [
-              holder(
-                "Note",
-                {
-                  cell: { row: rows.causesBelow, col: head },
-                  layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
-                },
-                [kit.part("label", { name: "Note words", text: note, size: "caption", emphasis: "muted" })],
-              ),
-            ]),
+        columnFrame(
+          "Note",
+          {
+            cell: { row: rows.note, col: head },
+            sizing: { w: "fill", h: "hug", minH: ribRoom },
+          },
+          note.trim() === ""
+            ? []
+            : [kit.part("label", { name: "Note words", text: note, size: "caption", emphasis: "muted" })],
+        ),
         kit.part("arrow", { name: "Spine", from: "Tail", to: "Effect" }),
       ],
     )

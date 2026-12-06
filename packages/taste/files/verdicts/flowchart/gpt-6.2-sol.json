@@ -1,271 +1,271 @@
 {
   "block": "flowchart",
-  "definition": "sha256:41be81409c8c6adbf4a708723e6889b71dcbca208e464e4a821d48051da045ef",
+  "definition": "sha256:017be8fe4a550e2253a4c36188604a25af219ebff1a79db371309887fb324844",
   "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "images": {
-    "clinical": "sha256:4f2c7ba9253bd08cff06dcda50b4f8a7ef69fd11e55ba56c8f636c014f842b37",
-    "consulting": "sha256:30bf54c7d75b9a82aadd742e400b46c4343ff5372cfeeec79e46b915a0c382fa",
-    "editorial": "sha256:6a95775c39a6230fdc079d75518070b95931f3bc563dc2e1ed2c0e82d3e06cac",
-    "midnight": "sha256:93a46195aae3d0513509d7b79f797333e613d5ca976853d6a2ad72d712d1e049",
-    "neutral": "sha256:7ada58a7c0b6fdbcd2be6f719f980819a086052a6f82167e4c8432ee876632c4",
-    "technical": "sha256:fe7a9a1584bc50702af6460cf721502e8d1be2f2bf5ffcf573d291d49769af78"
+    "clinical": "sha256:c602ae62b279835070dc0fee0cacff6bffd92175a180666ff738fd604fc91459",
+    "consulting": "sha256:33caf8055156c6af54b289ce55d06b14fbf027bd4284a4e5a9b38ba6cd377c4a",
+    "editorial": "sha256:b9f798f30301336691c174b1701c1b1790d6f099d8ceccf1b7a9590f6e3a97b9",
+    "midnight": "sha256:60f4b41926cbdae26190a00f7c32f651aaffd1b173a78a0046322f7cf56403d9",
+    "neutral": "sha256:d45a1e8dea1f0c865fde426f285d64eceb056c9aaf70bc9563548b7afd89551b",
+    "technical": "sha256:063ce9d23025a5134577797f3372e1117bc39af3c7277e05f8605dc9c3994353"
   },
   "answers": {
     "clinical": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "The lone diamond sends one arrow from its right tip into Pay the claim and another from its bottom tip into the employee correction box."
+        "evidence": "Two outgoing arrows leave the sole diamond: the right one enters payment and the lower one enters the employee correction step."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "The middle diamond contains the single-line question ‘Receipts in order?’ with a binary Yes and No choice."
+        "evidence": "The diamond asks 'Receipts in order?' and its two links offer the binary Yes and No answers."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Yes is printed between the decision and the payment box, and No sits on the drop to Ask the employee to fix them, covering both outcomes."
+        "evidence": "'Yes' fills the gap on the horizontal line to 'Pay the claim'. 'No' fills the gap on the vertical line to the fix box."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "The left oval begins at Claim filed. The No arrow loops back through receipt checking and the payment arrow reaches the heavy-outlined Claim paid oval."
+        "evidence": "At left 'Claim filed' is the only starting oval. A failed check returns to receipt review, from which the payment path reaches the 'Claim paid' oval."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "The arrows carry the claim rightward from filing through payment, with the one leftward segment below the row turning up into the receipt check."
+        "evidence": "The main row reads from filing at the left to paid at the right. The lower detour returns through an L-shaped connector to receipt review."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Check the receipts, Pay the claim and the lower employee action are square-cornered rectangles, while the receipts question alone uses a diamond."
+        "evidence": "The check, payment and repair actions all occupy rectangles. The binary test has a diamond and the two terminators use ellipses."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second link style. The line under the receipt check and the main arrows share a solid slate stroke and a filled triangular tip."
+        "evidence": "Only one link style is present. Both the straight connectors and the bent return use solid slate strokes with the same filled triangular tips."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The return elbow runs through the open space below the checking box and the decision labels occupy separate horizontal and vertical gaps."
+        "evidence": "Each arrow ends at a node edge, with the return routed below the inspection box and the two decision labels separated in different gaps."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "The filing oval, receipt check, diamond, payment and paid oval share the same connector height, with the employee correction box directly below the diamond."
+        "evidence": "The start, receipt check, decision, payment and end all share a horizontal centerline. Only the employee correction step sits under the row."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The receipt-check and employee-action names are dark against pale blue-gray fills, and the branch labels are dark on the near-white canvas."
+        "evidence": "Dark bold text for 'Receipts in order?' is easy to read on the light gray diamond. The action rectangles and ovals use the same high-contrast pairing."
       }
     },
     "consulting": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Two links leave Receipts in order?: one continues level toward payment and one heads down to the wide fix-request rectangle."
+        "evidence": "The right tip of the diamond sends a gray arrow toward paying the claim and the bottom tip sends another toward asking the employee for a fix."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "The decision asks whether the receipts are in order, with the question mark inside the diamond and both possible answers placed by its edges."
+        "evidence": "'Receipts in order?' takes one line in the diamond and has a Yes/No choice indicated at the two exits."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "The payment-bound connector reads Yes beside its triangular tip. The other connector reads No above the employee instruction."
+        "evidence": "The sole decision has one rightward exit marked Yes and one downward exit marked No, covering both outcomes of the receipt question."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Claim filed is the sole oval with only an outgoing arrow. The correction route feeds back into Check the receipts, and Claim paid is the oval reached through Pay the claim."
+        "evidence": "The pair of ovals read 'Claim filed' and 'Claim paid'. The only off-row path feeds back into the check rectangle and can rejoin the path to the paid oval."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "A straight chain points right from Claim filed to Claim paid, and the employee box has an elbow that returns to the underside of Check the receipts."
+        "evidence": "The arrows across the top all point to the right. The route from the employee fix bends up under 'Check the receipts' as a return."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "Payment and receipt checking use matching rectangular blocks, the short correction block is rectangular too, and the decision has four sloped edges."
+        "evidence": "Three light-gray rectangles each carry an action verb. The gray-outlined diamond is reserved for the question and the outlined ovals denote the start and finish."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second connector treatment. The rightward payment link and the upward recheck return both have solid gray shafts and closed arrowheads."
+        "evidence": "The connectors have no second visual style. Even the link entering the check step from below uses the same solid gray line and triangular arrow tip as the payment link."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The Yes text fits between the diamond tip and the Pay the claim edge, while the lower connector travels left of the employee instruction before turning upward."
+        "evidence": "The gray return line runs through the open lower-left area and turns upward at the check box. Yes and No have separate blank space around their text."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Both endpoint ovals are centered at the height of the decision tips and the two action boxes, with the No outcome hanging beneath that axis."
+        "evidence": "A straight horizontal line through the middle of 'Pay the claim' also passes through the centers of the check, decision and endpoint nodes. The No arrow leaves downward."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy lettering stands out in the light-gray payment rectangle and endpoint ovals. The Yes and No labels retain that dark ink in the white gaps."
+        "evidence": "The dark heavy wording inside both endpoint ovals has clear contrast with their pale gray interiors, which also back the dark wording of the steps and decision."
       }
     },
     "editorial": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "At the receipts diamond, the Yes connector reaches the payment rectangle on its right and the No connector reaches the correction rectangle underneath."
+        "evidence": "The brown path drops from the diamond's bottom tip to the repair action and a second path leaves its right tip for payment."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "‘Receipts in order?’ appears as a punctuated question in the wide diamond and is answered by the two branches marked Yes and No."
+        "evidence": "The single-line receipt question ends with a question mark. 'Yes' and 'No' on its connectors state the two allowed replies."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "The forward arrow to Pay the claim carries Yes at mid-height, and the vertical arrow to the fix request carries No below the lower vertex."
+        "evidence": "The affirmative label sits just before the right arrow into the payment rectangle, and the negative label sits below the diamond before the downward arrow."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "The thin-outlined Claim filed oval feeds the check. The lower action circles back to it, and the accepted receipts route finishes in the thicker Claim paid oval."
+        "evidence": "The left beige oval marks filing and the right beige oval marks payment complete. The detour from the correction rectangle connects back to check, with 'Claim paid' as the visible finish."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "All four links on the middle row point toward the right edge. The employee action hooks left in the space below and returns upward into the check."
+        "evidence": "The straight chain of brown arrowheads carries the main reading direction to the right. The repair path runs left below that chain and bends up into an earlier action."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "The flat-edged beige rectangles carry the three actions, the pointed node carries the receipts decision, and the state at each end is an oval."
+        "evidence": "'Ask the employee to fix them' uses the same square-cornered shape as the check and pay steps. The receipts test alone has four angled edges."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second link style. Both the arrow entering the diamond and the elbow out of the employee box end in the same filled brown triangle."
+        "evidence": "Only one link style is present. The short drop into the beige repair rectangle and the long sweep back toward check both use a solid brown stroke and filled triangular head."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The No label sits in an open break between the diamond and correction step. The return line bends below the check and reaches its bottom edge without crossing the decision."
+        "evidence": "Yes and No sit in clear openings in the right and lower connectors, and the repair arrow runs across empty canvas to the bottom of the check step."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "A single horizontal axis runs through both ovals, the centers of the payment and check boxes, and the diamond tips. The correction rectangle sits on a lower row."
+        "evidence": "Both ovals, both upper rectangles and the diamond are centered on one row. The wider correction rectangle sits directly below the diamond."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text reads clearly on the muted beige nodes, including the small lower action box, and on the cream background behind the exit labels."
+        "evidence": "The near-black text in the lower employee-action box stands out on beige, and the same dark lettering is used on the pale decision and terminals."
       }
     },
     "midnight": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Two light arrow shafts leave the only decision: its right-hand point leads to Pay the claim and its bottom point leads to the employee fix."
+        "evidence": "The outlined diamond has a silver-gray arrow leading right into the pay step and another dropping into the box that asks the employee to fix the receipts."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "The broad outlined diamond asks ‘Receipts in order?’ in white type, and the adjacent Yes and No labels give the two responses."
+        "evidence": "In the outlined diamond, the white text asks whether receipts are in order, with Yes and No as the complete choice shown."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "The white Yes is placed in the rightward connector gap, and the white No interrupts the downward shaft before the employee box."
+        "evidence": "White 'No' identifies the short vertical link below the decision and white 'Yes' identifies the onward link, each on a break in its own stroke."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Claim filed opens the flow at the far left. The payment rectangle points into Claim paid at the far right and the fix step has a return arrow into the check."
+        "evidence": "'Claim filed' has no incoming connector and 'Claim paid' closes the forward route. The lower arrow loops back into receipt checking so the correction path stays connected to that finish."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "The pale arrowheads across the top chain all face right, while the only arrow pointing back up belongs to the loop under Check the receipts."
+        "evidence": "Filing, review and payment advance left to right across the navy row. Rework uses a separate hook returning into the check rectangle from below."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "The dark action panels have straight sides and square corners at both heights. The question is the only sloped diamond, with oval terminals at either end."
+        "evidence": "The three dark rectangular panels denote actions. A light outline defines the only diamond for the question and outlines two ovals for the endpoints."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second link style. The pale solid return elbow terminates in the same triangular point used on the links between the main nodes."
+        "evidence": "No alternative link style appears on the dark canvas. The branch to the employee box uses the same pale solid stroke and triangular arrowhead as the final link into Claim paid."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The elbow uses the dark space below the left half of the main row, and Yes and No have separate breaks in their own connectors."
+        "evidence": "The silver links stay in the navy gaps between nodes. The two branch captions are isolated in the horizontal and vertical gaps, and the return touches only its source and destination."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "Claim filed and Claim paid bracket a level row containing the check, decision and payment. The employee fix is the sole box beneath that row."
+        "evidence": "The five upper nodes share the line through the diamond's left and right tips. The repair branch starts at its bottom vertex."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The step names and receipts question are near white on dark navy panels, and the short exit labels are equally bright on the darker background."
+        "evidence": "The white 'Check the receipts' wording has strong separation from its dark blue panel, as do the other white action, decision and endpoint names."
       }
     },
     "neutral": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "The central diamond branches to two separate rectangles, one level with it for paying and one beneath it for asking the employee to fix the receipts."
+        "evidence": "The Yes arrow runs out of the diamond to the payment rectangle and the No arrow leaves from below for the wider correction rectangle."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "The middle shape asks ‘Receipts in order?’ and the decision has a named affirmative and negative outcome."
+        "evidence": "The center reads 'Receipts in order?' as a direct question. The options correspond to its rightwards Yes and downwards No."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "Yes is written immediately past the diamond's right tip. No is centered under the bottom point, before the downward arrowhead."
+        "evidence": "The horizontal gap after the diamond contains Yes, and the white vertical gap between the diamond and the repair box contains No. Every exit is accounted for."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "A single Claim filed oval starts the row. The branch below feeds back into the check, and the last rightward arrow ends inside the thicker Claim paid boundary."
+        "evidence": "The entry ellipse 'Claim filed' starts the row that ends in 'Claim paid'. Asking for a fix feeds into the receipt check again, keeping an onward route to the final ellipse."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "Checking, deciding and paying are encountered from left to right between the two ovals. The correction link runs back below them and turns upward."
+        "evidence": "The left endpoint feeds the decision and then the right endpoint across one row, with the only leftward segment being the loop below it."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "The employee fix uses the same square-cornered silhouette as the taller check and pay blocks, and the yes-or-no prompt gets a diamond."
+        "evidence": "Checking, paying and asking the employee are all drawn as filled rectangles. The decision is a diamond and only the two terminal states are ovals."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second link style. The vertical No arrow and the horizontal arrow into Claim paid both have solid charcoal lines and filled tips."
+        "evidence": "The figure uses one solid gray connector treatment. The right-angle return and short horizontal links have matching filled tips, so no second style calls for a key."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The lower line leaves the fix box on its left and stays clear of the diamond until it turns into the bottom of the receipt-check rectangle. The two exit words are separated."
+        "evidence": "The No label clears the bottom tip of the diamond and the Yes label clears the right tip. The return moves through the gap beneath the main row without crossing a node."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "The diameter of each oval meets the horizontal line through the action centers and decision tips. The No exit drops away from it to the repair step."
+        "evidence": "The two endpoint ovals bookend a row of horizontally centered actions and a decision. The lower rectangle hangs off the No branch."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The almost black wording on the pale gray fix, check and payment boxes is distinct. Both shorter branch words use dark lettering against white."
+        "evidence": "The pale gray 'Pay the claim' tile has near-black bold lettering, matching the other filled symbols. The exit labels also read dark against white."
       }
     },
     "technical": {
       "flowchart-decision-splits": {
         "answer": "yes",
-        "evidence": "Two arrowheads lead away from the diamond with the two-line label: the right one enters the pay step and the lower one enters the employee instruction."
+        "evidence": "The two-line decision splits into an arrow to the right for payment and a downward arrow to ask the employee for corrections."
       },
       "flowchart-decision-is-a-question": {
         "answer": "yes",
-        "evidence": "The diamond breaks ‘Receipts in order?’ over two lines and keeps the question mark visible above the pair of Yes and No exits."
+        "evidence": "The diamond breaks 'Receipts' onto the first line and 'in order?' onto the next, forming a single question answered by the Yes and No exits."
       },
       "flowchart-exit-labels": {
         "answer": "yes",
-        "evidence": "The horizontal gap leading to Pay the claim contains Yes, and the gap above the lower correction rectangle contains No, covering the receipts question."
+        "evidence": "Yes appears on the line continuing toward the right-hand rectangle and No under the diamond, directly over the repair arrowhead. The pair covers the binary test."
       },
       "flowchart-start-and-end": {
         "answer": "yes",
-        "evidence": "Claim filed feeds the receipt check from the left. The employee route rejoins that step, and the payment path reaches the oval with the bolder Claim paid border."
+        "evidence": "The left oval is 'Claim filed' and the last node is 'Claim paid'. The bent arrow from the employee step ends at the check box, allowing the process to reach that paid node after rechecking."
       },
       "flowchart-one-direction": {
         "answer": "yes",
-        "evidence": "The upper row advances from the thin start oval through the two-line decision to the thick end oval. The lower arrow loops back into the check from below."
+        "evidence": "All links on the principal row point toward the right-hand oval. The return from the correction box turns upward into 'Check the receipts' below that row."
       },
       "flowchart-consistent-symbols": {
         "answer": "yes",
-        "evidence": "The wrapped question fits in the single diamond, while each instruction, including the long lower one, remains in a flat rectangle."
+        "evidence": "The wrapped question remains in the sole diamond, the three action nodes are pale blue rectangles, and the start and end are ovals."
       },
       "flowchart-link-key": {
         "answer": "n/a",
-        "evidence": "There is no second link style. The blue-gray line that returns to the check and the line leaving the start oval use matching triangular heads."
+        "evidence": "No second link style is present. Payment, correction and the bent return use one solid steel-blue stroke and one type of triangular tip."
       },
       "flowchart-routing": {
         "answer": "yes",
-        "evidence": "The arrow below the wrapped decision has clear space for No, and the low rectangular turn reaches Check the receipts without touching the left oval or decision."
+        "evidence": "The only vertical branch leaves the bottom of the diamond and reaches the rectangle directly below, with No clear of all shapes. The return stays in open space until it reaches check."
       },
       "flowchart-primary-line": {
         "answer": "yes",
-        "evidence": "The two-line question stays centered on the level set by Claim filed, both top rectangles and Claim paid. The lower employee rectangle branches straight down."
+        "evidence": "The center of the two-line question still aligns with the row containing both terminal ovals and both forward steps. The No link drops out of that row."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Both lines of the question are deep navy against the light blue-gray diamond, with equally dark exit labels on the very light surrounding canvas."
+        "evidence": "Dark navy gives both lines in the decision diamond clear separation from the pale blue fill. The other nodes use the same high-contrast treatment."
       }
     }
   },
@@ -963,6 +963,273 @@
           "flowchart-link-key": {
             "answer": "yes",
             "evidence": "The pale blue flow uses a single slate arrow treatment through the two-line decision diamond, the return loop and the route into the heavier outlined end oval."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:41be81409c8c6adbf4a708723e6889b71dcbca208e464e4a821d48051da045ef",
+      "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+      "images": {
+        "clinical": "sha256:4f2c7ba9253bd08cff06dcda50b4f8a7ef69fd11e55ba56c8f636c014f842b37",
+        "consulting": "sha256:30bf54c7d75b9a82aadd742e400b46c4343ff5372cfeeec79e46b915a0c382fa",
+        "editorial": "sha256:6a95775c39a6230fdc079d75518070b95931f3bc563dc2e1ed2c0e82d3e06cac",
+        "midnight": "sha256:93a46195aae3d0513509d7b79f797333e613d5ca976853d6a2ad72d712d1e049",
+        "neutral": "sha256:7ada58a7c0b6fdbcd2be6f719f980819a086052a6f82167e4c8432ee876632c4",
+        "technical": "sha256:fe7a9a1584bc50702af6460cf721502e8d1be2f2bf5ffcf573d291d49769af78"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "The lone diamond sends one arrow from its right tip into Pay the claim and another from its bottom tip into the employee correction box."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "The middle diamond contains the single-line question ‘Receipts in order?’ with a binary Yes and No choice."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "Yes is printed between the decision and the payment box, and No sits on the drop to Ask the employee to fix them, covering both outcomes."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "The left oval begins at Claim filed. The No arrow loops back through receipt checking and the payment arrow reaches the heavy-outlined Claim paid oval."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "The arrows carry the claim rightward from filing through payment, with the one leftward segment below the row turning up into the receipt check."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "Check the receipts, Pay the claim and the lower employee action are square-cornered rectangles, while the receipts question alone uses a diamond."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second link style. The line under the receipt check and the main arrows share a solid slate stroke and a filled triangular tip."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The return elbow runs through the open space below the checking box and the decision labels occupy separate horizontal and vertical gaps."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "The filing oval, receipt check, diamond, payment and paid oval share the same connector height, with the employee correction box directly below the diamond."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The receipt-check and employee-action names are dark against pale blue-gray fills, and the branch labels are dark on the near-white canvas."
+          }
+        },
+        "consulting": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "Two links leave Receipts in order?: one continues level toward payment and one heads down to the wide fix-request rectangle."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "The decision asks whether the receipts are in order, with the question mark inside the diamond and both possible answers placed by its edges."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "The payment-bound connector reads Yes beside its triangular tip. The other connector reads No above the employee instruction."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "Claim filed is the sole oval with only an outgoing arrow. The correction route feeds back into Check the receipts, and Claim paid is the oval reached through Pay the claim."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "A straight chain points right from Claim filed to Claim paid, and the employee box has an elbow that returns to the underside of Check the receipts."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "Payment and receipt checking use matching rectangular blocks, the short correction block is rectangular too, and the decision has four sloped edges."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second connector treatment. The rightward payment link and the upward recheck return both have solid gray shafts and closed arrowheads."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The Yes text fits between the diamond tip and the Pay the claim edge, while the lower connector travels left of the employee instruction before turning upward."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "Both endpoint ovals are centered at the height of the decision tips and the two action boxes, with the No outcome hanging beneath that axis."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy lettering stands out in the light-gray payment rectangle and endpoint ovals. The Yes and No labels retain that dark ink in the white gaps."
+          }
+        },
+        "editorial": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "At the receipts diamond, the Yes connector reaches the payment rectangle on its right and the No connector reaches the correction rectangle underneath."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "‘Receipts in order?’ appears as a punctuated question in the wide diamond and is answered by the two branches marked Yes and No."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "The forward arrow to Pay the claim carries Yes at mid-height, and the vertical arrow to the fix request carries No below the lower vertex."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "The thin-outlined Claim filed oval feeds the check. The lower action circles back to it, and the accepted receipts route finishes in the thicker Claim paid oval."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "All four links on the middle row point toward the right edge. The employee action hooks left in the space below and returns upward into the check."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "The flat-edged beige rectangles carry the three actions, the pointed node carries the receipts decision, and the state at each end is an oval."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second link style. Both the arrow entering the diamond and the elbow out of the employee box end in the same filled brown triangle."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The No label sits in an open break between the diamond and correction step. The return line bends below the check and reaches its bottom edge without crossing the decision."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "A single horizontal axis runs through both ovals, the centers of the payment and check boxes, and the diamond tips. The correction rectangle sits on a lower row."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text reads clearly on the muted beige nodes, including the small lower action box, and on the cream background behind the exit labels."
+          }
+        },
+        "midnight": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "Two light arrow shafts leave the only decision: its right-hand point leads to Pay the claim and its bottom point leads to the employee fix."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "The broad outlined diamond asks ‘Receipts in order?’ in white type, and the adjacent Yes and No labels give the two responses."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "The white Yes is placed in the rightward connector gap, and the white No interrupts the downward shaft before the employee box."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "Claim filed opens the flow at the far left. The payment rectangle points into Claim paid at the far right and the fix step has a return arrow into the check."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "The pale arrowheads across the top chain all face right, while the only arrow pointing back up belongs to the loop under Check the receipts."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "The dark action panels have straight sides and square corners at both heights. The question is the only sloped diamond, with oval terminals at either end."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second link style. The pale solid return elbow terminates in the same triangular point used on the links between the main nodes."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The elbow uses the dark space below the left half of the main row, and Yes and No have separate breaks in their own connectors."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "Claim filed and Claim paid bracket a level row containing the check, decision and payment. The employee fix is the sole box beneath that row."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The step names and receipts question are near white on dark navy panels, and the short exit labels are equally bright on the darker background."
+          }
+        },
+        "neutral": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "The central diamond branches to two separate rectangles, one level with it for paying and one beneath it for asking the employee to fix the receipts."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "The middle shape asks ‘Receipts in order?’ and the decision has a named affirmative and negative outcome."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "Yes is written immediately past the diamond's right tip. No is centered under the bottom point, before the downward arrowhead."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "A single Claim filed oval starts the row. The branch below feeds back into the check, and the last rightward arrow ends inside the thicker Claim paid boundary."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "Checking, deciding and paying are encountered from left to right between the two ovals. The correction link runs back below them and turns upward."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "The employee fix uses the same square-cornered silhouette as the taller check and pay blocks, and the yes-or-no prompt gets a diamond."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second link style. The vertical No arrow and the horizontal arrow into Claim paid both have solid charcoal lines and filled tips."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The lower line leaves the fix box on its left and stays clear of the diamond until it turns into the bottom of the receipt-check rectangle. The two exit words are separated."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "The diameter of each oval meets the horizontal line through the action centers and decision tips. The No exit drops away from it to the repair step."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The almost black wording on the pale gray fix, check and payment boxes is distinct. Both shorter branch words use dark lettering against white."
+          }
+        },
+        "technical": {
+          "flowchart-decision-splits": {
+            "answer": "yes",
+            "evidence": "Two arrowheads lead away from the diamond with the two-line label: the right one enters the pay step and the lower one enters the employee instruction."
+          },
+          "flowchart-decision-is-a-question": {
+            "answer": "yes",
+            "evidence": "The diamond breaks ‘Receipts in order?’ over two lines and keeps the question mark visible above the pair of Yes and No exits."
+          },
+          "flowchart-exit-labels": {
+            "answer": "yes",
+            "evidence": "The horizontal gap leading to Pay the claim contains Yes, and the gap above the lower correction rectangle contains No, covering the receipts question."
+          },
+          "flowchart-start-and-end": {
+            "answer": "yes",
+            "evidence": "Claim filed feeds the receipt check from the left. The employee route rejoins that step, and the payment path reaches the oval with the bolder Claim paid border."
+          },
+          "flowchart-one-direction": {
+            "answer": "yes",
+            "evidence": "The upper row advances from the thin start oval through the two-line decision to the thick end oval. The lower arrow loops back into the check from below."
+          },
+          "flowchart-consistent-symbols": {
+            "answer": "yes",
+            "evidence": "The wrapped question fits in the single diamond, while each instruction, including the long lower one, remains in a flat rectangle."
+          },
+          "flowchart-link-key": {
+            "answer": "n/a",
+            "evidence": "There is no second link style. The blue-gray line that returns to the check and the line leaving the start oval use matching triangular heads."
+          },
+          "flowchart-routing": {
+            "answer": "yes",
+            "evidence": "The arrow below the wrapped decision has clear space for No, and the low rectangular turn reaches Check the receipts without touching the left oval or decision."
+          },
+          "flowchart-primary-line": {
+            "answer": "yes",
+            "evidence": "The two-line question stays centered on the level set by Claim filed, both top rectangles and Claim paid. The lower employee rectangle branches straight down."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Both lines of the question are deep navy against the light blue-gray diamond, with equally dark exit labels on the very light surrounding canvas."
           }
         }
       }

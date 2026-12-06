@@ -1,0 +1,488 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:90e3cb259390eb2f39d4d51b5cf0e9f441f2966857c471f732ed5a2012a2cc76",
+  "checklist": "sha256:21ff42e88c1f050a4ecc1b67e58203c5761ab6c6b0c2e61b646203be41a7e051",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-06",
+  "images": {
+    "clinical": "sha256:718c77044e7984dfb709e595fdf2fdf5078cd852a7b09d647d4b4c9d147ee507",
+    "consulting": "sha256:3dbc15028831e8bff40d6c7171391fe9b3cf501c5b32737087f0bf9d30c6a4a9",
+    "editorial": "sha256:93166f6504d118c8c83a9d9187194096f72049771eef8b88a24efbc8bb5d98b2",
+    "midnight": "sha256:a46ebfe0ca199c5a6f7bbe405fb10e171bea1770eff399efe112c1b3459b35aa",
+    "neutral": "sha256:b70aa77ccce3cd9242adcf0f1bebefe2c6f39c21d0dcbb940eca7d45c8f891d0",
+    "technical": "sha256:e23cb7ea91a3297940e28ebe63a7d00e55896cd0f3c0a440ae62436c062110ce"
+  },
+  "answers": {
+    "clinical": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "Both junctions feed a single right-pointing arrow into the blue box asking why online orders shipped late."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head quantifies late shipments as 18% of online orders and dates the result to Q3."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "On the left, diagonals from the People list and the Systems strip share a junction. Process and Carriers repeat the pairing at the next junction."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "The stock-count lag and printer outages sit together under Systems at the lower-left bone, each as a direct cause."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "I count two named strips above the line and two below, giving four categories before the effect box."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The blue-gray caption immediately below the effect reads 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The diagonals from People and Process descend to the right, and the lower pair rise to the right into the same horizontal spine."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Under People, 'Too few night-shift pickers' and 'Untrained new starters' are both noun phrases describing staff."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list appears. The two bullets under People give a staffing shortage and a training gap equal weight."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small round bullets precede each of the alternatives, including both the wait and the manual checks listed under Process."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list starts with a bold strip title, such as Systems above the lag and outage entries."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The Carriers entries end directly at 'slots' and 'routes', with no punctuation or conjunction trailing either word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list-item icons appear. The two Process entries are both marked with ordinary dots in the left gutter."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Even the regular-weight 'Next-day wait after 6 pm' is very dark on white, with the same foreground treatment used across the cause lists."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark head question sits on a light blue fill, and the other filled nodes put bold dark type on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Carriers bar is immediately above the collection-slot and rural-route items and touches the rising diagonal on that side."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Systems' is the plain category for the stock-count and printer issues named immediately below it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal data bars are shown. The pale strips are category headings feeding diagonals into a spine."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The small 'Possible causes, untested' label uses distinct dark blue-gray text against the white page, while category names are darker still."
+      }
+    },
+    "consulting": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The line from the far left collects the four branches and ends in one lavender head containing the Q3 shipping question."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The first line of the question names 18% of online orders and the second states they shipped late in Q3."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "Process is grouped with after-hours waiting and manual checks above the second join, and the Carriers group connects to it from below. People and Systems use the earlier join."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "The two bullets about collection slots and rural routes occur only in the lower-right Carriers group assigned to that diagonal."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "People, Process, Systems and Carriers are the four gray band labels, with the lavender question set apart as the outcome."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The gray status line aligned with the left edge of the lavender box calls the causes possible and untested."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "At both gray junctions, the branch ends are farther left than their joins. The straight spine points right into the effect."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "'Next-day wait after 6 pm' and 'Manual checks on large orders' use a noun as their core and add a qualifying phrase."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. The plain dots under Systems mark a four-hour stock-count lag and printer outages as peer causes."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The staffing and training entries are set on separate lines with matching dots, like the other category lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The gray Process banner introduces the line about waiting overnight and the line about checking large orders."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The Systems bullets stop at 'counts' and 'outages', with their line endings left bare."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no pictograms on the list entries. 'Untrained new starters' starts with the same plain bullet as the staffing entry above it."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The lower-left list has dark ink directly on white, including the thin strokes of 'Four-hour lag in stock counts'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The outcome uses heavy near-black letters with clear separation from the lavender rectangle, as do the black labels on the lighter gray strips."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process is set above a two-entry column whose diagonal starts beneath the second entry and joins the right-hand junction."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The People label uses an ordinary term for the pickers and new starters described by that group's text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars representing values. The only long horizontal stroke is the connector with an arrow at the Q3 question."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy 'People' and 'Process' names are nearly black on a light gray strip, and the note is darker than the surrounding white canvas."
+      }
+    },
+    "editorial": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "One peach rectangle catches the arrow from all four branches and contains one question about late shipment."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The question wraps after 'online', keeping 18% in the opening line and Q3 at the end of the second."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "The four beige-headed groups are arranged as two pairs. Each pair sends one upper and one lower diagonal to the brown spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "'Next-day wait after 6 pm' and 'Manual checks on large orders' have equal indents under Process alone, with one branch for their group."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "The warm header blocks form a two-by-two arrangement labeled People, Systems, Process and Carriers."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The treatment separates the peach outcome panel from a smaller line explicitly identifying the causes as untested."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The low Systems diagonal rises into the first join and the high Process diagonal falls into the second, each moving right along the route to the arrow."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "'Missed collection slots' and 'Full rural routes' both start with a modifier and finish with a plural noun."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The candidate causes have no ordered relationship. Missed collection slots and full rural routes are peer entries in the lower right."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Filled circular markers align vertically to the left of the two lines in each group, including under the beige Systems band."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The People label occupies a distinct beige heading band above both the picker and the starter entries."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The top-right entries end at 'pm' and 'orders', and neither ending carries list punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There is no icon-led list. The bold People heading is followed by two lines marked with simple round bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The black 'Manual checks on large orders' line and its solid dot read cleanly off the warm off-white canvas."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark shipping question is clearly separated from the soft peach fill, with comparably dark titles on the beige blocks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Systems sits in the lower-left band at the endpoint of the diagonal, directly over the inventory and printer details it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Carriers plainly names the part of shipping described by the collection slots and rural routes beneath it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This exhibit has no horizontal bars with category labels beside them. Its beige heading strips sit above text lists associated with slanted bones."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown-gray 'Possible causes, untested' text reads against the off-white background, and the heavier category text reads against beige."
+      }
+    },
+    "midnight": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The pale spine terminates at one navy panel asking the shipping-delay question, to the right of both branch pairs."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The white head text puts an 18% late-shipment figure in the stated period of Q3 and specifies online orders."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "A light diagonal approaches the spine from each of the People and Systems groups on the left and from each of the Process and Carriers groups farther right."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Both staff causes are indented beneath People only, with their group sitting at the outer end of the first upper diagonal."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "There are four small navy title strips across the two rows, plus a separate larger outcome box at the arrow."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "A muted light line under the navy outcome box explicitly says 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The light spine keeps a level course from its open left end to the arrowhead. Each V closes on its right."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bottom-left group pairs two noun phrases, 'Four-hour lag in stock counts' and 'Label printer outages'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The display contains no ordered list. Under Process, the white bullets mark two independent hypotheses about the wait after 6 pm and manual checks."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White circular bullets mark the two unranked Carriers hypotheses as well as the causes under the other three headers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The lower-right navy strip reads 'Carriers' before the white lines about missed collection slots and routes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The People entries end with the words 'pickers' and 'starters' and neither continues with a conjunction or punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The cause lists contain no icons. A pair of miniature white dots marks each category's two entries."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "'Full rural routes' is bright white directly on the near-black page, as are the other regular-weight causes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The bold white question stands out on deep navy, and bold white names on the darker title strips have similarly strong separation."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The upper-left People strip and its two indented lines form one group, with the falling diagonal leaving from below 'Untrained new starters'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The word Process fits the operational steps described in its accompanying text, waiting until the next day and checking large orders manually."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal data bars here. The navy ribbons title four cause groups around a silver spine."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Even the subdued blue-gray qualifier below the head is clearly separated from the nearly black canvas. The category text is white on dark strips."
+      }
+    },
+    "neutral": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "After the Process and Carriers join, the arrow continues into a single pale periwinkle box naming the late online orders."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The 18% share and Q3 period are both in the bold head, specifying the size and timing of the late-shipment effect."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "The People and Process lists connect downward to the spine, while diagonals connected to the Systems and Carriers headers meet it from below."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "The printer outage is listed beneath the stock-count lag under Systems. Both serve as peer causes belonging to the first lower bone."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Each of the two junctions has a named category above and a named category below, totaling four."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "An unboxed caption under the pale head labels the bullet lists as possible causes still untested."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The lower-right branch starts at the Carriers strip and rises toward the arrow, mirroring an upper branch that falls right toward the same join."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The Process entries have parallel fragment structure, naming a wait and checks with details of when or where they occur."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list is shown. The lower-right Carriers group gives missed collection slots and full rural routes matching bullet markers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Two black dots in the People group mark separate causes at the same indent. That unordered format extends through all four groups."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A tinted Systems band precedes the two issues it introduces, the four-hour lag and the printer outages."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'Missed collection slots' and 'Full rural routes' are clean line-ending fragments, with neither punctuation nor a connecting word at the end."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list icons are used. Under Systems, black bullet dots serve as the markers for the stock-count and printer lines."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The two Carriers lines use near-black regular-weight lettering on white, giving the smallest cause text strong contrast."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark 'orders ship late in Q3?' line stays prominent inside the light periwinkle head, and category nodes use similar ink on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The right arrowhead touches the box with the shipping-delay question, making it clear what the combined branches point to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The four short category names use ordinary language, with People directly supported by references to pickers and new starters."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The widths of the gray title strips are uniform and their associated marks are angled connectors."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black category text reads clearly on the very light gray header strips, and the darker gray note is legible on the white margin below the outcome."
+      }
+    },
+    "technical": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "All four diagonals join the steel-blue spine before its only arrow tip, which touches the single box about online orders shipping late."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The effect box combines the observed rate of 18% with the quarter Q3, framing one measured outcome."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "Above the spine the diagonals leave the People and Process text groups. Below it they reach the bands for Systems and Carriers."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "The rural-route and collection-slot issues both belong to the Carriers bone, indicated by their shared indent beneath that band."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Alongside the spine I can count four gray-blue header bands, one for each distinct cause group."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "Immediately under the blue-gray question box, a separate line states the causes are possible and untested."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "Starting from the open left end, the spine passes both junctions without bending. The top and bottom diagonals meet it to the right of their groups."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Both People causes are short worker descriptions, one naming too few pickers and the other untrained starters."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No item order or priority is signaled. The lists group hypotheses such as a printer outage alongside stock-count lag by category."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The evening wait and manual-check entries each get a small round point with the same left offset under Process."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The blue-gray strip labeled Carriers introduces its two cause rows before either route or collection detail appears."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Across the lower-left list, the end words 'counts' and 'outages' stand alone without semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no item-specific icons. The regular dots beside the Process causes act as bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark regular text for 'Four-hour lag in stock counts' has strong separation from the near-white blue ground, like the rest of the cause text."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy question has a much lighter blue-gray fill behind it, and the category panels use an even lighter fill behind dark text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Carriers header meets the lower diagonal at its upper edge and sits over the matching collection and route entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Systems plainly groups the inventory-count and label-printer problems shown in that same exhibit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The slide displays no horizontal bars with adjacent category labels. The tinted rectangles cap cause lists and the main stroke is a rightward arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The steel-blue note has a light icy canvas directly behind it, and the black band names have light backgrounds of their own."
+      }
+    }
+  }
+}

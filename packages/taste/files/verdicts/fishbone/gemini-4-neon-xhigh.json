@@ -1,43 +1,84 @@
 {
   "block": "fishbone",
-  "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:7955ae506c85c639c93d01b55ba17bf7a4b56b776c6eaee5761e4278697061ad",
+  "definition": "sha256:90e3cb259390eb2f39d4d51b5cf0e9f441f2966857c471f732ed5a2012a2cc76",
+  "checklist": "sha256:21ff42e88c1f050a4ecc1b67e58203c5761ab6c6b0c2e61b646203be41a7e051",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
-    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
-    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7"
-  },
-  "answers": {
-    "consulting": {
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Along the four ribs of the white consulting fishbone diagram leading to the blue-framed Q3 shipping box, all eight bullet items ('Too few night-shift pickers', 'Untrained new starters', 'Next-day wait after 6 pm', 'Manual checks on large orders', 'Four-hour lag in stock counts', 'Label printer outages', 'Missed collection slots', 'Full rural routes') avoid trailing semicolons, commas, and conjunctions."
-      }
-    },
-    "editorial": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the four fishbone cause branches (People, Process, Systems, Carriers) list two causes each with plain round bullet dots."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:7955ae506c85c639c93d01b55ba17bf7a4b56b776c6eaee5761e4278697061ad",
+      "images": {
+        "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+        "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+        "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7"
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The four bone labels (People, Process, Systems, Carriers) and cause bullets ('Manual checks on large orders', 'Four-hour lag in stock counts', 'Missed collection slots') use plain-language terms consistent with the head box ('Why did 18% of online orders ship late in Q3?') and 'Possible causes, untested' note."
-      }
-    },
-    "midnight": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequential or ranked lists: the four fishbone ribs (People, Process, Systems, Carriers) attach unordered pairs of untested possible causes leading to 'Why did 18% of online orders ship late in Q3?', such as 'Too few night-shift pickers' and 'Untrained new starters' under People."
+      "date": "2026-12-06",
+      "answers": {
+        "consulting": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Along the four ribs of the white consulting fishbone diagram leading to the blue-framed Q3 shipping box, all eight bullet items ('Too few night-shift pickers', 'Untrained new starters', 'Next-day wait after 6 pm', 'Manual checks on large orders', 'Four-hour lag in stock counts', 'Label printer outages', 'Missed collection slots', 'Full rural routes') avoid trailing semicolons, commas, and conjunctions."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the four fishbone cause branches (People, Process, Systems, Carriers) list two causes each with plain round bullet dots."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The four bone labels (People, Process, Systems, Carriers) and cause bullets ('Manual checks on large orders', 'Four-hour lag in stock counts', 'Missed collection slots') use plain-language terms consistent with the head box ('Why did 18% of online orders ship late in Q3?') and 'Possible causes, untested' note."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequential or ranked lists: the four fishbone ribs (People, Process, Systems, Carriers) attach unordered pairs of untested possible causes leading to 'Why did 18% of online orders ship late in Q3?', such as 'Too few night-shift pickers' and 'Untrained new starters' under People."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All eight white-bulleted items across the four ribs—'Too few night-shift pickers', 'Untrained new starters', 'Next-day wait after 6 pm', 'Manual checks on large orders', 'Four-hour lag in stock counts', 'Label printer outages', 'Missed collection slots', and 'Full rural routes'—end cleanly without trailing semicolons, commas, or conjunctions."
+          }
+        }
       },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All eight white-bulleted items across the four ribs—'Too few night-shift pickers', 'Untrained new starters', 'Next-day wait after 6 pm', 'Manual checks on large orders', 'Four-hour lag in stock counts', 'Label printer outages', 'Missed collection slots', and 'Full rural routes'—end cleanly without trailing semicolons, commas, or conjunctions."
-      }
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["Claude and Codex rejudged the current drawing with no disagreements."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
