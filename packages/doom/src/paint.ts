@@ -81,10 +81,11 @@ const hexText = matching(/^#[0-9a-fA-F]{6}$/, 7, { code: "hex" })
 export const readHex: Reader<Hex> = (raw) => hexText(raw).toLowerCase() as Hex
 rememberExpectation(readHex, { code: "hex" })
 
-export const readColor: Reader<Color> = oneOf<Color>(
-  readHex,
-  object({ var: literal(colorVars) }, { tint: finite(-1, 1) }),
-)
+const readColorVar = object({ var: literal(colorVars) }, { tint: finite(-1, 1) })
+const readAnyColor = oneOf<Color>(readHex, readColorVar)
+const readVarColor = oneOf<Color>(readColorVar)
+export const readColor: Reader<Color> = (raw) =>
+  typeof raw === "object" && raw !== null ? readVarColor(raw) : readAnyColor(raw)
 
 export const readSides: Reader<Sides> = object({ t: size, r: size, b: size, l: size })
 

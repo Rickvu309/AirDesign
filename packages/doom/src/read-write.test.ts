@@ -66,6 +66,19 @@ describe("readWrite", () => {
     })
   })
 
+  it("answers limit for a value whose stored form passes a row, however short its words", () => {
+    const spanned = (count: number) => ({
+      ...textOf("a".repeat(count)),
+      spans: Array.from({ length: count }, (_, at) => ({ end: at + 1, bold: at % 2 === 0, color: { var: "accent1" } })),
+    })
+    expect(readWrite({ node: ids.title, prop: "text", value: spanned(2_500) }, doom)).toMatchObject({
+      refused: "limit",
+    })
+    expect(readWrite({ node: ids.title, prop: "text", value: spanned(1_000) }, doom)).toMatchObject({
+      value: spanned(1_000),
+    })
+  })
+
   it("reads theme keys by their own readers", () => {
     expect(readWrite({ node: ids.deck, prop: "theme.fonts.heading", value: "Fraunces" }, doom)).toMatchObject({
       value: "Fraunces",

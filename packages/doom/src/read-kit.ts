@@ -302,36 +302,28 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
   required: R,
   optional?: O,
 ): Reader<Required<R> & Optional<O>> {
-  const requiredFields = Object.entries(required)
-  const optionalFields = Object.entries(optional ?? {})
-  const requiredKeys = requiredFields.map(([key]) => key)
-  const allowed = new Set([...requiredKeys, ...optionalFields.map(([key]) => key)])
+  const requiredKeys = Object.keys(required)
+  const keys = [...requiredKeys, ...Object.keys(optional ?? {})]
+  const readers = [...Object.values(required), ...Object.values(optional ?? {})]
+  const needed = requiredKeys.length
+  const allowed = new Set(keys)
   const accepted: Expectation = { code: "one-of", options: [...allowed] }
   const read = (raw: unknown) => {
     const found = plain(raw)
-    let given = 0
-    for (const key in found) {
-      if (!Object.hasOwn(found, key)) continue
-      if (!allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
-      given += 1
-    }
+    const given = Object.keys(found)
+    for (const key of given) if (!allowed.has(key)) throw new Reject("shape", key, "unknown", accepted)
+    let left = given.length
     const built: Record<string, unknown> = {}
-    for (const [key, reader] of requiredFields) {
-      if (!Object.hasOwn(found, key)) throw new Reject("shape", key, "missing", expectationOf(reader))
-      try {
-        built[key] = reader(found[key])
-      } catch (thrown) {
-        annotateField(key, thrown)
-        throw thrown
+    for (let at = 0; at < keys.length && (left > 0 || at < needed); at += 1) {
+      const key = keys[at]!
+      const value = found[key]
+      if (value === undefined && !Object.hasOwn(found, key)) {
+        if (at < needed) throw new Reject("shape", key, "missing", expectationOf(readers[at]!))
+        continue
       }
-    }
-    let left = given - requiredFields.length
-    for (const [key, reader] of optionalFields) {
-      if (left === 0) break
-      if (!Object.hasOwn(found, key)) continue
       left -= 1
       try {
-        built[key] = reader(found[key])
+        built[key] = readers[at]!(value)
       } catch (thrown) {
         annotateField(key, thrown)
         throw thrown

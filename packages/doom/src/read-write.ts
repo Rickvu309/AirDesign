@@ -29,6 +29,25 @@ const smallValueProps: ReadonlySet<WriteKey> = new Set([
   "cell",
 ])
 
+function underBytes(value: unknown, room: number): number {
+  if (typeof value === "string") return room - 6 * value.length - 2
+  if (typeof value !== "object" || value === null) return room - 24
+  if (Array.isArray(value)) {
+    let left = room - 2
+    for (const each of value) {
+      if (left < 0) return left
+      left = underBytes(each, left - 1)
+    }
+    return left
+  }
+  let left = room - 2
+  for (const key in value) {
+    if (left < 0) return left
+    left = underBytes((value as Record<string, unknown>)[key], left - 6 * key.length - 4)
+  }
+  return left
+}
+
 const plain = (raw: unknown): Record<string, unknown> | undefined =>
   typeof raw === "object" && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : undefined
 
@@ -56,7 +75,7 @@ const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.eleme
 export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   const found = plain(raw)
   if (found === undefined) return refuse("shape")
-  for (const key in found) if (Object.hasOwn(found, key) && !writeKeys.has(key)) return refuse("shape")
+  for (const key of Object.keys(found)) if (!writeKeys.has(key)) return refuse("shape")
   const node = readNodeId(found.node)
   if (node === undefined) return refuse("shape")
   const key = readWriteKey(found.prop)
@@ -105,7 +124,8 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     typeof value === "number" ||
     typeof value === "boolean" ||
     (typeof value === "string" && value.length < 10_000) ||
-    smallValueProps.has(key)
+    smallValueProps.has(key) ||
+    underBytes(value, limits.row) > 0
   if (!surelySmall && bytesOf(JSON.stringify(value)) >= limits.row) return refuse("limit", node, key)
   return { ...made, value }
 }
