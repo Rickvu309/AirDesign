@@ -99,8 +99,8 @@ export default async function drive(kit) {
   expect(answer("state")).toMatchObject({ ok: true, openDeck: { deck } })
   expect(answer("slides")).toMatchObject({
     ok: true,
-    name: "slides",
-    text: expect.stringContaining("# Designing slides"),
+    name: "air-mode",
+    text: expect.stringContaining("# Air mode"),
   })
   expect(answer("execute")).toMatchObject({ ok: true, name: "execute" })
   expect(answer("kit")).toMatchObject({ ok: true, name: "kit", text: expect.stringContaining("kit/cover") })

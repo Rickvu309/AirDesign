@@ -21,7 +21,7 @@ const source = new FontSource({
   read: async (key) => cache.get(key),
   write: async (key, bytes) => cache.set(key, bytes),
 })
-const styles = new URL("../packages/taste/files/styles/", import.meta.url)
+const styles = new URL("../packages/taste/files/procedures/choose-style/styles/", import.meta.url)
 const styleFiles = (await readdir(styles)).filter((file) => file.endsWith(".json"))
 const families = new Set()
 for (const file of styleFiles) {

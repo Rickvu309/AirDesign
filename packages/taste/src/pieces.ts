@@ -4,7 +4,7 @@ import { filesDir, fs, nodePath } from "./package-files.js"
 import { style } from "./styles.js"
 import { formats, variablesOf } from "./variables.js"
 
-const piecesDir = () => nodePath().join(filesDir(), "kit")
+const piecesDir = () => nodePath().join(filesDir(), "procedures", "kit")
 const pieceName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const alias = /^\{([^{}]+)\}$/
 

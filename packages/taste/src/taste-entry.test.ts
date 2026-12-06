@@ -38,7 +38,7 @@ describe("the taste entry", () => {
       "variablesOf",
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
-      taste.guide("slides"),
+      taste.guide("air-mode"),
       taste.piece("cover", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
       taste.style("neutral"),
       taste.styleText("neutral"),
@@ -47,7 +47,7 @@ describe("the taste entry", () => {
   })
 
   it("pairs every style's theme file with its text file", () => {
-    const files = readdirSync(new URL("../files/styles", import.meta.url))
+    const files = readdirSync(new URL("../files/procedures/choose-style/styles", import.meta.url))
     const named = (extension: string) =>
       files
         .filter((file) => file.endsWith(extension))

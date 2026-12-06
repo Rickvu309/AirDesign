@@ -65,7 +65,7 @@ it("gives Aira the model's MCP tools and instructions plus private plan and ques
   try {
     const { tools } = await client.listTools()
     const instructions = client.getInstructions()
-    expect(instructions).toContain("read the `slides` guide with airdesign_read_skill")
+    expect(instructions).toContain("read the `air-mode` guide with airdesign_read_skill")
     replay.play({ name: "turn.sse" })
     const body = { deck, messages: [{ role: "user", content: "How should slide two open?" }] }
     expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)

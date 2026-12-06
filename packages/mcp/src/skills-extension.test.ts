@@ -34,38 +34,38 @@ async function withClient(use: (client: Client) => Promise<void>): Promise<void>
 
 const sha256 = (text: string) => `sha256:${createHash("sha256").update(text, "utf8").digest("hex")}`
 
-it("negotiates the skills extension and lists every guide at its skill URI", async () => {
+it("negotiates the skills extension and lists air-mode and the playbooks at their skill URIs", async () => {
   await withClient(async (client) => {
     expect(client.getServerCapabilities()?.resources).toBeDefined()
     expect(client.getServerCapabilities()?.extensions?.[SKILLS_EXTENSION_ID]).toEqual({})
     const listing = await new SkillsClient(client).list()
     expect(listing.invalid).toEqual([])
-    expect(listing.skills.map((skill) => skill.uri)).toEqual(
-      guides()
-        .map((each) => `skill://${each.name}/SKILL.md`)
-        .sort(),
+    const listed = guides().filter((each) => each.listed)
+    expect(listed.map((each) => each.name)).toContain("air-mode")
+    expect(listing.skills.map((skill) => skill.uri).sort()).toEqual(
+      listed.map((each) => `skill://${each.name}/SKILL.md`).sort(),
     )
-    for (const each of guides()) {
+    for (const each of listed) {
       const entry = listing.skills.find((skill) => skill.uri === `skill://${each.name}/SKILL.md`)
-      expect(entry?.frontmatter).toEqual({ name: each.name.split("/").at(-1), description: each.description })
+      expect(entry?.frontmatter).toEqual({ name: each.name, description: each.description })
     }
   })
 })
 
-it("gets the slides skill and reads its SKILL.md with a matching digest", async () => {
+it("gets an unlisted guide by its skill URI and reads its SKILL.md with a matching digest", async () => {
   await withClient(async (client) => {
-    const { skill } = await new SkillsClient(client).get("skill://slides/SKILL.md")
+    const { skill } = await new SkillsClient(client).get("skill://action-title/SKILL.md")
     const manifest = skill.resources === "dynamic" ? undefined : skill.resources.find((file) => file.uri === skill.uri)
     expect(manifest).toBeDefined()
 
-    const read = await client.readResource({ uri: "skill://slides/SKILL.md" })
+    const read = await client.readResource({ uri: "skill://action-title/SKILL.md" })
     const text = (read.contents[0] as { readonly text: string }).text
     expect(sha256(text)).toBe(manifest?.digest)
     expect(Buffer.byteLength(text, "utf8")).toBe(manifest?.size)
 
     const verified = await new SkillsClient(client).read(skill)
     expect(verified.verified).toBe(true)
-    expect(verified.body?.trim()).toBe(guide("slides")?.markdown)
+    expect(verified.body?.trim()).toBe(guide("action-title")?.markdown)
   })
 })
 

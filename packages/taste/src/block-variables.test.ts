@@ -21,7 +21,7 @@ for (const [folder, suffix] of [
   ["./blocks/", ".ts"],
   ["./parts/", ".ts"],
   ["./", ".ts"],
-  ["../files/kit/", ".json"],
+  ["../files/procedures/kit/", ".json"],
   ["../files/variables/", ".json"],
   ["../files/variables/by-part/", ".json"],
   [needFolder, ".json"],

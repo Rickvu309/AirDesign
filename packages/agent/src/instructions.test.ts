@@ -10,12 +10,12 @@ it("guides agents through slide edits with execute, without the old tools or lin
   expect(instructions).not.toMatch(/Chart a series|clustered-chart|kind component|grammar 1/)
 })
 
-it("sends the agent to the slides guide before it designs, and the guide opens", () => {
+it("sends the agent to air-mode before it designs, and the guide opens", () => {
   const line = instructions
     .split("\n")
-    .find((each) => each.includes("airdesign_read_skill") && each.includes("`slides`"))
-  expect(line).toContain("Before designing, read the `slides` guide with airdesign_read_skill")
-  expect(guide("slides")?.markdown).toContain("# Designing slides")
+    .find((each) => each.includes("airdesign_read_skill") && each.includes("`air-mode`"))
+  expect(line).toContain("Before designing, read the `air-mode` guide with airdesign_read_skill")
+  expect(guide("air-mode")?.markdown).toContain("# Air mode")
 })
 
 it("calls the execute reference a guide and reserves skill for the tool name", () => {

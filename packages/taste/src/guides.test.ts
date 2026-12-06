@@ -31,17 +31,24 @@ const needLine = (need: string, when: string) => {
 
 const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`
 
+const folders = guideFoldersIn(filesDir)
+const folderOf = (name: string) => folders.find((folder) => folder.split("/").at(-1) === name)!
+const skillFile = (name: string) => readFileSync(path.join(filesDir, folderOf(name), "SKILL.md"), "utf8")
+const linesOf = (name: string) => skillFile(name).trimEnd().split("\n").length
+
 describe("guides", () => {
   const all = guides()
   const listed = all.map((each) => each.name)
   const kit = all.find(({ name }) => name === "kit")
 
-  it("reads every SKILL.md folder as a guide named by its path", () => {
-    expect(listed).toEqual(guideFoldersIn(filesDir))
-    expect(listed).toEqual(expect.arrayContaining(["execute", "look"]))
+  it("reads every SKILL.md folder as a guide named by its own folder, each name once", () => {
+    expect(listed).toEqual(folders.map((folder) => folder.split("/").at(-1)!).sort())
+    expect(new Set(listed).size).toBe(listed.length)
+    expect(listed).toEqual(expect.arrayContaining(["air-mode", "execute", "look", "kit"]))
     for (const each of all) {
-      const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
-      expect(raw.startsWith(`---\nname: ${each.name.split("/").at(-1)!}\n`)).toBe(true)
+      expect(each.folder).toBe(folderOf(each.name).split("/")[0])
+      const raw = skillFile(each.name)
+      expect(raw.startsWith(`---\nname: ${each.name}\n`)).toBe(true)
       expect(each.description.length).toBeGreaterThan(0)
       expect(each.description.length).toBeLessThanOrEqual(1024)
     }
@@ -49,7 +56,7 @@ describe("guides", () => {
 
   it("reads each guide body and fills the kit’s map of needs", () => {
     for (const each of guides()) {
-      const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
+      const raw = skillFile(each.name)
       const body = raw.slice(raw.indexOf("\n---\n", 4) + 5).trim()
       expect(guide(each.name)).toEqual(each)
       if (each.name === "kit") {
@@ -133,7 +140,7 @@ describe("guides", () => {
     for (const each of guides()) {
       expect(each.files[0]?.path).toBe("SKILL.md")
       for (const file of each.files) {
-        const bytes = readFileSync(path.join(filesDir, each.name, file.path))
+        const bytes = readFileSync(path.join(filesDir, folderOf(each.name), file.path))
         if (each.name === "kit" && file.path === "SKILL.md") {
           expect(new TextDecoder().decode(file.bytes)).toBe(
             bytes
@@ -160,13 +167,15 @@ describe("guides", () => {
   })
 
   it("reads a guide only by its exact name", () => {
-    expect(guide("slides")?.name).toBe("slides")
+    expect(guide("air-mode")?.name).toBe("air-mode")
     for (const name of [
       "",
-      "slides.md",
-      " slides",
+      "air-mode.md",
+      " air-mode",
+      "slides",
       "index",
-      "charts",
+      "playbooks/new-deck",
+      "procedures/kit",
       "styles",
       "styles/editorial",
       "../package.json",
@@ -176,50 +185,54 @@ describe("guides", () => {
       expect(guide(name), name).toBeUndefined()
   })
 
-  it("reads the style and the outline before building slides", () => {
-    const markdown = (guide("slides")?.markdown ?? "").replace(/[ \t]+/g, " ")
-    const steps = [
-      "airdesign_get_style {name: <style>}",
-      "Action title | Evidence | Slide job",
-      "Read the titles in order.",
-      "variables({ style, variant })",
-      'airdesign_read_skill({ name: "kit/jobs/<job>" })',
-    ]
-    const positions = steps.map((step) => markdown.indexOf(step))
-    expect(positions).not.toContain(-1)
-    expect(positions).toEqual(positions.toSorted((first, second) => first - second))
-  })
-
-  it("states the title limit without a trigger, in the router and every Headlines pause", () => {
-    expect(guide("slides")?.markdown).toMatch(/12 words or fewer/)
-    const playbooks = guides().filter((each) => each.name.startsWith("playbooks/"))
-    expect(playbooks.length).toBe(5)
-    for (const each of playbooks) {
-      const headlines = each.markdown.split(/\n(?=## )/).find((section) => section.startsWith("## Pause 3: Headlines"))
-      expect(headlines, each.name).toMatch(/12 words or fewer/)
-    }
+  it("lists only air-mode and the playbooks; every other guide is read by name", () => {
+    expect(all.filter((each) => each.listed).map((each) => each.folder)).toEqual(
+      expect.arrayContaining(["air-mode", "playbooks"]),
+    )
+    for (const each of all)
+      expect(each.listed, each.name).toBe(each.folder === "air-mode" || each.folder === "playbooks")
+    expect(guide("kit/bar")?.listed).toBe(false)
   })
 
   it.each([
-    ["slides", 50],
-    ["playbooks/", 70],
-  ])("keeps %s within %i lines", (prefix, most) => {
-    const named = guides().filter((each) =>
-      prefix.endsWith("/") ? each.name.startsWith(prefix) : each.name === prefix,
-    )
-    expect(named.length).toBeGreaterThan(0)
-    for (const each of named) {
-      const lines = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
-        .trimEnd()
-        .split("\n").length
-      expect(lines, each.name).toBeLessThanOrEqual(most)
+    ["air-mode", "", 60],
+    ["playbooks", "Read when ", 25],
+    ["principles", "Apply when ", 12],
+    ["rules", "Apply ", 12],
+    ["procedures", "Run ", 0],
+  ])("opens each %s description with %j and keeps it short", (folder, opening, most) => {
+    const held = all.filter((each) => each.folder === folder)
+    expect(held.length).toBeGreaterThan(0)
+    for (const each of held) {
+      expect(each.description.startsWith(opening), each.name).toBe(true)
+      if (most > 0) expect(linesOf(each.name), each.name).toBeLessThanOrEqual(most)
     }
   })
 
-  it("leads each playbook description with the moment to read it", () => {
-    const playbooks = guides().filter((each) => each.name.startsWith("playbooks/"))
-    expect(playbooks.length).toBe(5)
-    for (const each of playbooks) expect(each.description, each.name).toMatch(/^Read when /)
-    for (const each of guides()) expect(each.description, each.name).not.toMatch(/before you design/i)
+  it("gives each playbook an owner and a reply", () => {
+    for (const each of all.filter((guide) => guide.folder === "playbooks")) {
+      expect(each.markdown, each.name).toMatch(/^\*\*You own [^*]+\.\*\*/m)
+      expect(each.markdown, each.name).toMatch(/^\*\*Reply:\*\* /m)
+    }
+  })
+
+  it("says in each rule whether get() checks it, naming the problem it reports", () => {
+    for (const each of all.filter((guide) => guide.folder === "rules"))
+      expect(each.markdown, each.name).toMatch(
+        /\n\n`get\(\)` (checks it: problem `[a-z-]+`(, `[a-z-]+`)*( or `[a-z-]+`)?|does not check it yet, so check it yourself)\.$/,
+      )
+  })
+
+  it.each([
+    ["12 words or fewer", "title-length"],
+    ["40 words", "body-length"],
+    ["5 to 8 slides", "deck-length"],
+    ["zero baseline", "zero-baseline"],
+    ["re-add every total", "recompute-totals"],
+  ])("states the limit %j in the %s rule alone", (limit, owner) => {
+    const saying = all
+      .filter((each) => each.markdown.toLowerCase().includes(limit.toLowerCase()))
+      .map((each) => each.name)
+    expect(saying).toEqual([owner])
   })
 })

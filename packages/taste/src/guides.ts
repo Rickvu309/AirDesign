@@ -16,6 +16,8 @@ export type Guide = {
   readonly description: string
   readonly markdown: string
   readonly files: readonly GuideFile[]
+  readonly folder: string
+  readonly listed: boolean
 }
 
 const manifest = "SKILL.md"
@@ -42,18 +44,20 @@ function guideFile(path: string, bytes: Uint8Array): GuideFile {
   return { path, bytes, digest: digestOf(bytes), size: bytes.byteLength }
 }
 
-function readFolder(root: string, name: string): Guide {
-  const dir = nodePath().join(root, name)
+const listedFolders = ["air-mode", "playbooks"]
+
+function readFolder(root: string, folderPath: string): Guide {
+  const dir = nodePath().join(root, folderPath)
   const paths = filesUnder(dir).sort((a, b) => (a === manifest ? -1 : b === manifest ? 1 : a < b ? -1 : 1))
   const files = paths.map((path) => {
     const bytes = new Uint8Array(fs().readFileSync(nodePath().join(dir, path)))
     return guideFile(path, bytes)
   })
   const text = new TextDecoder().decode(files[0]!.bytes)
-  const folder = name.slice(name.lastIndexOf("/") + 1)
+  const name = folderPath.slice(folderPath.lastIndexOf("/") + 1)
   const matched = frontmatterPattern.exec(text)
-  if (matched === null || matched[1] !== folder) {
-    throw new Error(`${name}/${manifest} must open with "name: ${folder}" and a quoted description.`)
+  if (matched === null || matched[1] !== name) {
+    throw new Error(`${folderPath}/${manifest} must open with "name: ${name}" and a quoted description.`)
   }
   const body = text.slice(matched[0].length).trim()
   const markdown = name === "kit" ? body.replace("{{jobs}}", jobMap).replace("{{needs}}", needMap) : body
@@ -63,16 +67,20 @@ function readFolder(root: string, name: string): Guide {
     description: JSON.parse(matched[2]!) as string,
     markdown,
     files,
+    folder: folderPath.split("/")[0]!,
+    listed: listedFolders.includes(folderPath.split("/")[0]!),
   }
 }
 
 export function guides(): readonly Guide[] {
   const root = filesDir()
-  return filesUnder(root)
+  const read = filesUnder(root)
     .filter((path) => path.endsWith(`/${manifest}`))
-    .map((path) => path.slice(0, -manifest.length - 1))
-    .sort()
-    .map((name) => readFolder(root, name))
+    .map((path) => readFolder(root, path.slice(0, -manifest.length - 1)))
+    .sort((a, b) => (a.name < b.name ? -1 : 1))
+  const twice = read.find((each, index) => index > 0 && read[index - 1]!.name === each.name)
+  if (twice !== undefined) throw new Error(`Two guides are named "${twice.name}"; each folder name must be unique.`)
+  return read
 }
 
 function pieceGuide(name: string) {
@@ -101,5 +109,12 @@ export function guide(name: string): Guide | undefined {
   if (detail === undefined) return undefined
   const { description, markdown } = detail
   const text = `---\nname: ${page.slice(page.lastIndexOf("/") + 1)}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`
-  return { name, description, markdown, files: [guideFile(manifest, new TextEncoder().encode(text))] }
+  return {
+    name,
+    description,
+    markdown,
+    files: [guideFile(manifest, new TextEncoder().encode(text))],
+    folder: "kit",
+    listed: false,
+  }
 }

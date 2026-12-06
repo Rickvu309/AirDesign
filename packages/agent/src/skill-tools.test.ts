@@ -11,7 +11,7 @@ function sessionFor(): Session {
 }
 
 describe("airdesign_read_skill and airdesign_get_style", () => {
-  it("returns the skill index with no name and opens every skill named in it", async () => {
+  it("lists air-mode and the playbooks with no name, and opens every guide by name", async () => {
     const session = sessionFor()
     const host = memoryDecks(started)
     const indexResult = await callTool("airdesign_read_skill", {}, session, host)
@@ -25,9 +25,17 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     }
     expect(index.ok).toBe(true)
     expect(index.skills.length).toBeGreaterThan(0)
-    expect(index.skills.map((skill) => skill.name)).toContain("execute")
-    expect(index.skills.filter(({ name }) => name.startsWith("principles/"))).toEqual([])
-    expect(index.text).toContain("execute")
+    expect(index.skills.map((skill) => skill.name)).toEqual(
+      guides()
+        .filter((each) => each.folder === "air-mode" || each.folder === "playbooks")
+        .map((each) => each.name),
+    )
+    expect(index.skills.map((skill) => skill.name)).not.toContain("execute")
+    expect(index.text).toContain("Start with `air-mode`")
+    for (const each of guides()) {
+      const read = await callTool("airdesign_read_skill", { name: each.name }, session, host)
+      expect(read.ok, each.name).toBe(true)
+    }
     expect(index.note).toContain("airdesign_read_skill")
 
     for (const entry of index.skills) {

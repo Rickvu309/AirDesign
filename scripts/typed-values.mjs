@@ -7,7 +7,7 @@ import { definitionValues } from "./typed-definition-values.mjs"
 await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
-const kitDir = "packages/taste/files/kit"
+const kitDir = "packages/taste/files/procedures/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
@@ -117,7 +117,7 @@ const read = (root, file) => readFileSync(path.join(root, file), "utf8")
 export function typedValues(root) {
   const files = worktreeFiles(root, [
     ":(glob)packages/taste/files/**/SKILL.md",
-    ":(glob)packages/taste/files/styles/**/*.md",
+    ":(glob)packages/taste/files/procedures/choose-style/styles/**/*.md",
     `:(glob)${kitDir}/*.json`,
     ...definitionDirs.map((dir) => `:(glob)${dir}/**/*.ts`),
   ])
