@@ -114,16 +114,24 @@ describe("the color scale", () => {
               steps.map(({ stored }) => doom.propOf(stored, "bound")?.["fills.0.color"]),
               label,
             ).toEqual(rampSteps.map((n) => `part.heat-cell.${ramp}.${String(n)}`))
+            expect(
+              steps.flatMap(({ stored }) => doom.propOf(stored, "strokes") ?? []),
+              label,
+            ).toEqual([])
             const first = steps[0]!.box
             const last = steps.at(-1)!.box
             const ink = (name: string) => drawn.layer(name).resolved.text!.lines[0]!
             const low = drawn.layer("Scale low")
             const high = drawn.layer("Scale high")
+            const bold = emphasis === "emphasised"
+            for (const { stored } of [low, high])
+              expect(doom.propOf(stored, "text")?.spans[0]?.bold === true, label).toBe(bold && middle === "")
             expect(low.box.x + ink("Scale low").x, label).toBeCloseTo(first.x, 0)
             expect(high.box.x + ink("Scale high").x + ink("Scale high").w, label).toBeCloseTo(last.x + last.w, 0)
             expect(low.box.y, label).toBeGreaterThan(first.y + first.h)
             if (middle !== "") {
               const centre = drawn.layer("Scale middle")
+              expect(doom.propOf(centre.stored, "text")?.spans[0]?.bold === true, label).toBe(bold)
               const middleStep = steps[2]!.box
               expect(centre.box.x + ink("Scale middle").x + ink("Scale middle").w / 2, label).toBeCloseTo(
                 middleStep.x + middleStep.w / 2,

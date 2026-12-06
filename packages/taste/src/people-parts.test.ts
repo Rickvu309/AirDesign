@@ -24,6 +24,15 @@ const refusal = (name: string, props: Readonly<Record<string, unknown>>) => {
 }
 
 describe("the avatar", () => {
+  it("makes initials larger as avatars grow", () => {
+    const sizes = avatarSizes.map(
+      (size) =>
+        drawnPart((kit) => kit.part("avatar", { name: "Face", person: "Maya Chen", size }), looks[0]!).layer("Face")
+          .resolved.text?.lines[0]?.runs[0]?.size,
+    )
+    expect(sizes).toEqual([24, 28, 40])
+  })
+
   for (const look of looks)
     it(`draws a photo or initials at every size and emphasis alone in ${look.label} with no problems`, () => {
       const variables = variablesOf(look.theme, look.format.size)

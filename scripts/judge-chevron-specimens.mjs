@@ -7,11 +7,10 @@ export function chevronSpecimens(kit) {
     { hard: "Empty text", text: "" },
     { hard: "Number text", text: "1,248.75" },
   ]
-  return [348, 408, 492].flatMap((width, column) =>
+  const h = kit.number("{part.chevron.height}")
+  return [432, 408, 456].flatMap((width, column) =>
     cases.map(({ hard, ...sample }) => {
-      const height = column === 0 && hard !== "Long text" ? "short" : "regular"
-      const props = { tone: "light", ...sample, height }
-      const h = kit.number(height === "short" ? "{part.chevron.height.short}" : "{part.chevron.height}")
+      const props = { tone: "light", ...sample }
       const node = kit.part("chevron", props, {
         box: { x: 0, y: 0, w: width, h, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },

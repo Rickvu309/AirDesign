@@ -51,6 +51,14 @@ describe("the titled box", () => {
       }
     })
 
+  it("ends at the heading strip when the box has no content", () => {
+    for (const look of looks) {
+      const drawn = drawnPart((kit) => kit.part("titled-box", { name: "Impact", title: "Financial impact" }), look)
+      expect(drawn.problems, look.label).toEqual([])
+      expect(drawn.layer("Impact").box, look.label).toEqual(drawn.layer("Impact title").box)
+    }
+  })
+
   it("refuses a box with no title, and a part that is not a container refuses content", () => {
     expect(refusal("titled-box", { title: "" })).toMatchObject({ field: "title" })
     const kit = kitFor({ name: "Sample" })
