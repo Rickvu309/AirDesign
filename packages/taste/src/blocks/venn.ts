@@ -164,7 +164,10 @@ export const venn = defineBlock({
             ...Object.entries(layout.shared).map(([key, spot]) => {
               const text = said.get(key) ?? none
               const mainOverlap = named.length === rules.fewest && text !== none
-              const fits = mainOverlap && kit.labelSize(`**${text}**`, "body").w <= layout.diameter / 2
+              const fits =
+                mainOverlap &&
+                kit.labelSize(`**${text}**`, "body").w <=
+                  layout.diameter * kit.number("{layout.region.venn.pair.labelShare}")
               return zoneLabel(
                 kit,
                 `Zone: ${key
