@@ -4,11 +4,10 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { checkJobsFor } from "./change-map.mjs"
+import { checkJobsFor, unitShardBudget as budget } from "./change-map.mjs"
 import { propertyParameters } from "./property-seed.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
 
-const budget = 900
 const folders = ["packages/oauth/", "packages/doom/", "apps/api/", "tests/"]
 const pool = folders.flatMap((folder) =>
   Array.from({ length: 8 }, (_, index) => `${folder}${folder === "tests/" ? "" : "src/"}t${index}.test.ts`),
