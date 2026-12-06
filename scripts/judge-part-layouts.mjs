@@ -209,7 +209,16 @@ const layouts = new Map([
       ink: { top: 48 },
     },
   ],
-  ["map-pin", { ...byColumn, ...equalColumns }],
+  [
+    "map-pin",
+    {
+      ...byColumn,
+      ...equalColumns,
+      sizes: ["Regular", "Large", "Extra large"],
+      emptyTitle: "No label",
+      emptyHeight: 96,
+    },
+  ],
   ["milestone", { ...byColumn, ...equalColumns }],
   ["node", { sampleSizes: ["detail", "small", "regular"], rowExtras: { "Long text": 72 } }],
   [
