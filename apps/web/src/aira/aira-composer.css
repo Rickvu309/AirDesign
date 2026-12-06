@@ -8,37 +8,37 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .aira-morph-out {
-    animation: aira-morph-out 120ms ease-in both;
+    animation: aira-morph-out var(--aira-press) var(--aira-ease-out) both;
   }
 
   .aira-morph-in {
-    animation: aira-morph-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-morph-in var(--aira-enter-small) var(--aira-ease-out) both;
   }
 
   .aira-morph-in .aira-morph-mark {
-    animation: aira-morph-mark 200ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+    animation: aira-morph-mark var(--aira-enter-small) var(--aira-ease-out) var(--aira-morph-delay) both;
   }
 
   .aira-orbit {
-    animation: aira-orbit-in 200ms ease both;
+    animation: aira-orbit-in var(--aira-enter-small) var(--aira-ease-out) both;
   }
 
   .aira-orbit svg {
-    animation: aira-orbit 1100ms linear infinite;
+    animation: aira-orbit var(--aira-loop-orbit) linear infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aira-morph-out {
-    animation: aira-morph-fade-out 150ms ease both;
+    animation: aira-morph-fade-out var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-morph-in {
-    animation: aira-orbit-in 150ms ease both;
+    animation: aira-orbit-in var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-orbit {
-    animation: aira-orbit-quiet 1400ms ease-in-out infinite alternate;
+    animation: aira-orbit-quiet var(--aira-loop-pulse) var(--aira-ease-in-out) infinite alternate;
   }
 }
 

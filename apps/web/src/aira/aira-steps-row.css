@@ -32,46 +32,46 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .aira-roll-in {
-    animation: aira-roll-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-roll-in var(--aira-roll) var(--aira-ease-out) both;
   }
 
   .aira-roll-out {
-    animation: aira-roll-out 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-roll-out var(--aira-exit) var(--aira-ease-out) both;
   }
 
   .aira-sheen::after {
-    animation: aira-sheen 1100ms linear infinite;
+    animation: aira-sheen var(--aira-loop-sheen) linear infinite;
   }
 
   .aira-step-enter {
-    animation: aira-step-enter 280ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+    animation: aira-step-enter var(--aira-enter) var(--aira-ease-out) var(--aira-handoff-delay) both;
   }
 
   .aira-step-leave {
-    animation: aira-step-leave 160ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-step-leave var(--aira-exit) var(--aira-ease-out) both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aira-roll-in {
-    animation: aira-fade-in 150ms ease both;
+    animation: aira-fade-in var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-roll-out {
-    animation: aira-fade-out 150ms ease both;
+    animation: aira-fade-out var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-sheen::after {
     clip-path: none;
-    animation: aira-sheen-fade 1100ms ease-in-out infinite alternate;
+    animation: aira-sheen-fade var(--aira-loop-pulse) var(--aira-ease-in-out) infinite alternate;
   }
 
   .aira-step-enter {
-    animation: aira-fade-in 150ms ease both;
+    animation: aira-fade-in var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-step-leave {
-    animation: aira-fade-out 150ms ease both;
+    animation: aira-fade-out var(--aira-quiet) var(--aira-ease-out) both;
   }
 }
 

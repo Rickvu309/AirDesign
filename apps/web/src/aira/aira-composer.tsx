@@ -16,7 +16,12 @@ import "./aira-composer.css"
 const buttonRing = "outline-hidden"
 const sendLook = cn("size-8 place-items-center rounded-full bg-white text-foreground", surfaceShadow, buttonRing)
 
-type Morph = { readonly working: boolean; readonly turn: number; readonly leaving?: "send" | "stop" }
+type Morph = {
+  readonly working: boolean
+  readonly turn: number
+  readonly leaving?: "send" | "stop"
+  readonly instant?: true
+}
 
 function StopLook() {
   return (
@@ -83,12 +88,19 @@ export function AiraComposer({
 }) {
   const picker = useRef<HTMLInputElement>(null)
   const [morph, setMorph] = useState<Morph>({ working, turn: 0 })
-  if (morph.working !== working) setMorph({ working, turn: morph.turn + 1, leaving: morph.working ? "stop" : "send" })
+  const [keyed, setKeyed] = useState(false)
+  if (morph.working !== working) {
+    const turn = morph.turn + 1
+    setMorph(keyed ? { working, turn, instant: true } : { working, turn, leaving: morph.working ? "stop" : "send" })
+    if (keyed) setKeyed(false)
+  }
+  const morphs = morph.turn > 0 && morph.instant !== true
   const waiting = blocked !== undefined
   const hint = blocked ?? (answering ? airaCopy.answerAira : working ? airaCopy.addToRequest : airaCopy.askAira)
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (composing(event) || event.key !== "Enter" || event.shiftKey) return
     event.preventDefault()
+    setKeyed(!working && !waiting && !reading && (draft.trim() !== "" || files.length > 0))
     onSend()
   }
   return (
@@ -96,6 +108,7 @@ export function AiraComposer({
       className="flex shrink-0 flex-col px-3 pb-3"
       onSubmit={(event) => {
         event.preventDefault()
+        setKeyed(false)
         onSend()
       }}
     >
@@ -201,7 +214,7 @@ export function AiraComposer({
               {working ? (
                 <PromptInputButton
                   key={`stop-${String(morph.turn)}`}
-                  className={cn("size-8 rounded-full", buttonRing, morph.turn > 0 && "aira-morph-in")}
+                  className={cn("size-8 rounded-full", buttonRing, morphs && "aira-morph-in")}
                   aria-label="Stop"
                   onClick={onStop}
                 >
@@ -211,11 +224,7 @@ export function AiraComposer({
                 <PromptInputButton
                   key={`send-${String(morph.turn)}`}
                   type="submit"
-                  className={cn(
-                    sendLook,
-                    "disabled:cursor-not-allowed disabled:opacity-40",
-                    morph.turn > 0 && "aira-morph-in",
-                  )}
+                  className={cn(sendLook, "disabled:cursor-not-allowed disabled:opacity-40", morphs && "aira-morph-in")}
                   aria-label={answering ? airaCopy.answer : airaCopy.send}
                   disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
                 >

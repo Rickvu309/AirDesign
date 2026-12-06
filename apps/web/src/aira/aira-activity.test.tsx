@@ -97,15 +97,48 @@ describe("a dropped reply", () => {
 })
 
 describe("the status mark", () => {
-  it("sweeps the halo leg round the star while Aira thinks, with no circle drawn", () => {
-    const markup = view(exchange([], "working"), "waiting")
-    expect(markup).toContain('data-aira-mark="halo"')
-    expect(markup).toContain("data-aira-halo-leg")
-    expect(markup).not.toContain("<circle")
-    expect(markup).not.toContain("data-compass")
+  const running = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" } satisfies AiraStep
+
+  it("is the Aira mark, its star twinkling only while Aira thinks", () => {
+    for (const phase of ["waiting", "next"] as const) {
+      const markup = view(exchange([], "working"), phase)
+      expect(markup).toContain('data-aira-mark="aira"')
+      expect(markup).toContain('d="M4.5 20.5 9.4 10.2"')
+      expect(markup).toContain('d="M19.5 20.5 14.6 10.2"')
+      expect(markup).toMatch(/data-aira-mark="aira"[^>]*data-moving/u)
+      expect(markup).toContain("data-aira-star")
+      expect(markup).not.toContain("halo")
+    }
+    expect(view(exchange([], "stopped"))).not.toContain("data-aira-mark")
   })
 
-  it("rolls the phase words in", () => {
-    expect(view(exchange([], "working"), "waiting")).toMatch(/class="aira-phase-roll[^"]*"[^>]*>.*Thinking/u)
+  it("keeps one busy signal: a running step's spinner hides the mark", () => {
+    const tool = view(exchange([running], "working"), "tool")
+    expect(tool).not.toContain("data-aira-mark")
+    const markup = renderToStaticMarkup(
+      <ExchangeView
+        exchange={exchange([running], "working")}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+        phase="next"
+        activeTool={undefined}
+      />,
+    )
+    expect(markup).toMatch(/data-aira-mark="aira"[^>]*data-moving/u)
+    expect(marks(markup)).not.toContain("progress")
+  })
+
+  it("never adds a note under the status line on a long request", () => {
+    const markup = view(exchange([], "working"), "waiting")
+    expect(markup).not.toContain("data-aira-slow")
+    expect(Object.keys(airaCopy)).not.toContain("slow")
+  })
+
+  it("fades the phase words in the first time, without a roll", () => {
+    const markup = view(exchange([], "working"), "waiting")
+    expect(markup).toMatch(/class="aira-phase-roll[^"]*"[^>]*>.*Thinking/u)
+    expect(markup).toContain("aira-phase-first")
+    expect(markup).not.toContain("aira-phase-in")
   })
 })

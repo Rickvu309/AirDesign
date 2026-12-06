@@ -1,53 +1,53 @@
 @media (prefers-reduced-motion: no-preference) {
-  .aira-activity-note {
-    animation: aira-note-rise var(--ease-grid) both;
+  .aira-phase-first {
+    animation: aira-quiet-in var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-phase-in {
-    animation: aira-phase-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-phase-in var(--aira-roll) var(--aira-ease-out) both;
   }
 
   .aira-phase-out {
-    animation: aira-phase-out 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: aira-phase-out var(--aira-exit) var(--aira-ease-out) both;
   }
 
-  [data-aira-mark="halo"][data-moving] [data-aira-halo-leg] {
-    transform-box: view-box;
-    transform-origin: 12px 12px;
-    animation: aira-halo-leg 1400ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  [data-aira-mark="aira"][data-moving] [data-aira-star] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aira-star-twinkle var(--aira-loop-twinkle) var(--aira-ease-in-out) infinite;
   }
 
   [data-aira-plug] {
-    animation: aira-plug 1600ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    animation: aira-plug var(--aira-loop-unplugged) var(--aira-ease-in-out) infinite;
   }
 
   [data-aira-socket] {
-    animation: aira-socket 1600ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    animation: aira-socket var(--aira-loop-unplugged) var(--aira-ease-in-out) infinite;
   }
 
   [data-aira-spark] {
     transform-box: fill-box;
     transform-origin: center;
     opacity: 0;
-    animation: aira-spark 1600ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    animation: aira-spark var(--aira-loop-unplugged) var(--aira-ease-out) infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aira-phase-in {
-    animation: aira-quiet-in 150ms ease both;
+  :is(.aira-phase-first, .aira-phase-in) {
+    animation: aira-quiet-in var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   .aira-phase-out {
-    animation: aira-quiet-out 150ms ease both;
+    animation: aira-quiet-out var(--aira-quiet) var(--aira-ease-out) both;
   }
 
-  [data-aira-mark="halo"][data-moving] [data-aira-halo-leg] {
-    animation: aira-quiet-fade 1400ms ease-in-out infinite alternate;
+  [data-aira-mark="aira"][data-moving] [data-aira-star] {
+    animation: aira-quiet-fade var(--aira-loop-pulse) var(--aira-ease-in-out) infinite alternate;
   }
 
   [data-aira-mark="unplugged"] {
-    animation: aira-quiet-fade 1600ms ease-in-out infinite alternate;
+    animation: aira-quiet-fade var(--aira-loop-unplugged) var(--aira-ease-in-out) infinite alternate;
   }
 
   [data-aira-plug] {
@@ -60,13 +60,6 @@
 
   [data-aira-spark] {
     opacity: 0;
-  }
-}
-
-@keyframes aira-note-rise {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
   }
 }
 
@@ -86,14 +79,18 @@
   }
 }
 
-@keyframes aira-halo-leg {
-  from {
-    transform: rotate(0deg);
+@keyframes aira-star-twinkle {
+  0% {
+    transform: rotate(0deg) scale(1);
   }
 
-  80%,
-  to {
-    transform: rotate(360deg);
+  45% {
+    transform: rotate(90deg) scale(1.22);
+  }
+
+  70%,
+  100% {
+    transform: rotate(90deg) scale(1);
   }
 }
 

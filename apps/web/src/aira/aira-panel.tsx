@@ -44,7 +44,6 @@ export type AiraStart = {
   readonly activity?: ReplyActivity
 }
 
-const longWaitMs = 10_000
 const headControl = "outline-hidden active:translate-y-0"
 
 export function AiraPanel({
@@ -99,7 +98,6 @@ export function AiraPanel({
   const target = dismissal.key === selectedKey && dismissal.dismissed ? undefined : selection
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
-  const [slow, setSlow] = useState(false)
   const [activity, setActivity] = useState<ReplyActivity | undefined>(start.activity)
   const [dealtAt, setDealtAt] = useState<number>()
   const [checking, setChecking] = useState<string>()
@@ -219,10 +217,6 @@ export function AiraPanel({
     const controller = new AbortController()
     stopper.current = controller
     setSettling(true)
-    setSlow(false)
-    const timer = setTimeout(() => {
-      if (stopper.current === controller && !controller.signal.aborted) setSlow(true)
-    }, longWaitMs)
     const asking = start(latest.current, {
       signal: controller.signal,
       show: (next, event) => {
@@ -255,7 +249,7 @@ export function AiraPanel({
       ...(changedSlides === undefined ? {} : { changedSlides }),
     })
     finishing.current = asking
-    const done = await asking.finally(() => clearTimeout(timer))
+    const done = await asking
     if (done.exchanges.at(-1)?.end === "stopped") refreshUsage()
     if (stopper.current !== controller) return
     stopper.current = null
@@ -464,7 +458,6 @@ export function AiraPanel({
                   dealt={index === dealtAt}
                   phase={index === chat.exchanges.length - 1 ? activity?.phase : undefined}
                   activeTool={index === chat.exchanges.length - 1 ? activity?.tool : undefined}
-                  slow={slow && index === chat.exchanges.length - 1}
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
                   onAnswer={answering && index === chat.exchanges.length - 1 ? answer : undefined}
@@ -484,9 +477,7 @@ export function AiraPanel({
         </div>
       )}
       <div role="status" className="sr-only">
-        {activity === undefined || answering
-          ? ""
-          : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
+        {activity === undefined || answering ? "" : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}`}
       </div>
       <AiraQueue
         queued={queued}

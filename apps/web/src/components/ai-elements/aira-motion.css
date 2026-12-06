@@ -1,0 +1,41 @@
+:root {
+  --aira-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --aira-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --aira-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --aira-press: 120ms;
+  --aira-exit: 160ms;
+  --aira-enter-small: 200ms;
+  --aira-enter: 240ms;
+  --aira-theatre: 380ms;
+
+  --aira-roll: 220ms;
+  --aira-ink: 180ms;
+  --aira-quiet: 150ms;
+
+  --aira-stagger: 40ms;
+  --aira-handoff-delay: 60ms;
+  --aira-morph-delay: 60ms;
+  --aira-viewfinder-hold: 120ms;
+  --aira-stamp-delay: 220ms;
+  --aira-nudge-delay: 380ms;
+
+  --aira-loop-twinkle: 1200ms;
+  --aira-loop-sheen: 1100ms;
+  --aira-loop-orbit: 1100ms;
+  --aira-loop-nib: 500ms;
+  --aira-loop-unplugged: 1600ms;
+  --aira-loop-pulse: 1400ms;
+}
+
+[data-aira-chip] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: var(--aira-press);
+  transition-timing-function: var(--aira-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-aira-chip]:enabled:active {
+    scale: 0.97;
+  }
+}

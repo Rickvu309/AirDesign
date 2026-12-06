@@ -396,7 +396,6 @@ export function ExchangeView({
   resets,
   phase = "waiting",
   activeTool,
-  slow = false,
   onUndo,
   onRetry,
   onNewChat,
@@ -413,7 +412,6 @@ export function ExchangeView({
   onExpandOutline?: () => void
   phase?: Activity | undefined
   activeTool?: string | undefined
-  slow?: boolean
   onUndo: (() => void) | undefined
   onNewChat?: (() => void) | undefined
   onAnswer?: ((id: string, text: string) => void) | undefined
@@ -454,11 +452,11 @@ export function ExchangeView({
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
   const reviewLatest = steps.at(-1)?.kind === "review"
-  const shownByItself = exchange.end === "working" && !slow && (phase === "writing" || phase === "tool")
+  const shownByItself = exchange.end === "working" && (phase === "writing" || phase === "tool")
   const activity =
     (exchange.end === "working" && !waiting && !reviewLatest && !shownByItself) ||
     (exchange.end === "stopped" && resume === undefined) ? (
-      <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
+      <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null || exchange.run !== undefined)) {
     parts.push({ from: "assistant", steps: [] })

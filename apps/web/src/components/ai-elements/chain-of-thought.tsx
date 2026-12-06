@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
+import "./aira-motion.css"
 
 export type StepStatus = "queued" | "running" | "error" | "stopped"
 
@@ -18,7 +19,7 @@ function StepMark({ status }: { status: StepStatus | undefined }) {
   }
   const running = status === "running"
   const settled = status === "error" || status === "stopped" ? "x" : "check"
-  const fade = "col-start-1 row-start-1 motion-safe:[transition:opacity_var(--ease-micro)]"
+  const fade = "col-start-1 row-start-1 motion-safe:[transition:opacity_var(--aira-exit)_var(--aira-ease-out)]"
 
   return (
     <span data-step-mark={running ? "progress" : settled} className="grid size-3 shrink-0" aria-hidden="true">
@@ -51,7 +52,7 @@ export function ChainOfThoughtCount({ className, children, ...props }: Component
         viewBox="0 0 10 10"
         width={10}
         height={10}
-        className="shrink-0 [transition:transform_var(--ease-micro)] group-data-[panel-open]/steps:rotate-90"
+        className="shrink-0 motion-safe:[transition:transform_var(--aira-enter-small)_var(--aira-ease-out)] group-data-[panel-open]/steps:rotate-90"
         aria-hidden="true"
       >
         <path d="M3.5 2.5 7 5l-3.5 2.5z" fill="currentColor" />
@@ -85,7 +86,7 @@ export function ChainOfThought({ className, ...props }: ComponentProps<typeof Co
 export function ChainOfThoughtContent({ className, children, ...props }: ComponentProps<typeof CollapsibleContent>) {
   return (
     <CollapsibleContent
-      className="h-(--collapsible-panel-height) overflow-hidden [transition:height_var(--ease-micro)] data-[ending-style]:h-0 data-[starting-style]:h-0"
+      className="h-(--collapsible-panel-height) overflow-hidden [transition:height_var(--aira-enter-small)_var(--aira-ease-out)] data-[ending-style]:h-0 data-[ending-style]:[transition-duration:var(--aira-exit)] data-[starting-style]:h-0 motion-reduce:[transition:none]"
       {...props}
     >
       <ul className={cn("mt-1 ml-1 flex flex-col gap-0.5 border-l border-line pl-3", className)}>{children}</ul>

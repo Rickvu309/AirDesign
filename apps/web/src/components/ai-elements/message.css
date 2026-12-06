@@ -145,18 +145,18 @@
   border-radius: 1px;
   background: var(--primary);
   vertical-align: -0.12em;
-  animation: ink-nib 500ms ease-in-out infinite alternate;
+  animation: ink-nib var(--aira-loop-nib) var(--aira-ease-in-out) infinite alternate;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .message-response .ink-word {
-    animation: ink-in 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: ink-in var(--aira-ink) var(--aira-ease-out) both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .message-response .ink-word {
-    animation: ink-fade 180ms ease both;
+    animation: ink-fade var(--aira-quiet) var(--aira-ease-out) both;
   }
 }
 

@@ -199,7 +199,6 @@ export const airaCopy = {
   runningStep: "Running a step",
   requestStopped: "Request stopped",
   reconnecting: "Connection lost. Reconnecting…",
-  slow: "Still working. Select Stop to end this request.",
   latest: "Show latest message",
   failedTitle: "Unable to finish your request",
   stepsFailedTitle: "Unable to finish every step",
