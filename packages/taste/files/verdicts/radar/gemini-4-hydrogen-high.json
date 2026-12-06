@@ -1,60 +1,113 @@
 {
   "block": "radar",
-  "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+  "definition": "sha256:eb2e1b820a3bfdad5a02e54f7d4c5099304ce8b0e19842f3fff247c3bf392644",
   "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
-    "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
-    "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
-    "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
-    "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
-    "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
-  },
-  "answers": {
-    "clinical": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Clinical blue-and-dashed radar chart keeps all six pathway axis names (Referral closure through Follow-up) and series names North/South clean and unclipped."
-      }
-    },
-    "consulting": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Consulting electric-blue radar chart places all six care-pathway vertex labels and North/South series names cleanly without truncation."
-      }
-    },
-    "editorial": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Editorial terracotta-and-dashed radar chart on cream renders all six vertex names and North/South labels legibly around the hexagon."
-      }
-    },
-    "midnight": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Midnight periwinkle-and-white-dashed radar chart on dark navy displays all six vertex labels cleanly with zero clipping."
-      }
-    },
-    "neutral": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Neutral cobalt radar chart arranges all six pathway labels and North/South tags clearly around the hexagonal web."
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:4ed534840e859e675eb083200a49a13eb48d0866e614199fc0a84f4073d8cb91",
+      "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
+      "images": {
+        "clinical": "sha256:62fe880358987e4e511c29f11c46160484ff7a352bc3dbca818ecca0461d8981",
+        "consulting": "sha256:0a3d721be2daa615e60ad79f939d3407ce4758945e45c10f3b6353c6c06d1898",
+        "editorial": "sha256:cca12895d0d57da6e245f0fcf9aa4ab4d35d695b9794b622cfea52d6caad2284",
+        "midnight": "sha256:f896bde1335fd76741e71a0497539daa6f068c73717749237d81058479921ff1",
+        "neutral": "sha256:80388c09037f60d6a8688b8bfee7420e0f12758578688760fd58b633de67e96f",
+        "technical": "sha256:70f0a71d9c2673f0fb2ff1269dc663bf7ec532fff42e115b4ea9d0f3f23482fd"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: six audit dimension names sit around a hexagonal radar web comparing North and South."
-      }
-    },
-    "technical": {
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Technical deep-navy radar chart on pale slate presents all six care-pathway labels concisely without overlap or truncation."
-      }
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Clinical blue-and-dashed radar chart keeps all six pathway axis names (Referral closure through Follow-up) and series names North/South clean and unclipped."
+          }
+        },
+        "consulting": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Consulting electric-blue radar chart places all six care-pathway vertex labels and North/South series names cleanly without truncation."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Editorial terracotta-and-dashed radar chart on cream renders all six vertex names and North/South labels legibly around the hexagon."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Midnight periwinkle-and-white-dashed radar chart on dark navy displays all six vertex labels cleanly with zero clipping."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Neutral cobalt radar chart arranges all six pathway labels and North/South tags clearly around the hexagonal web."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: six audit dimension names sit around a hexagonal radar web comparing North and South."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Technical deep-navy radar chart on pale slate presents all six care-pathway labels concisely without overlap or truncation."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["radar rings relabelled on the score scale; re-asked with claude-opus-5-5 and grok-4.7"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
