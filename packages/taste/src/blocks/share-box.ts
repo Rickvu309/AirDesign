@@ -19,26 +19,35 @@ export const shareBox = defineBlock({
   build: ({ title, share, label, whole }, kit) =>
     columnFrame(
       "Share box",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}" },
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.800}" },
       [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title })]),
-        plotFrame(
-          "Bar",
+        columnFrame(
+          "Share comparison",
           {
-            box: originBox(0, "{sizing.shareBox.bar.h}"),
-            sizing: { w: "fill", h: "fixed" },
-            x: { kind: "linear", min: 0, max: 1 },
-            y: { kind: "band", count: 1, share: 1 },
+            sizing: { w: "fill", h: "hug" },
+            gap: "{gap.group}",
           },
           [
-            kit.part("bar", { name: "Share", emphasis: "emphasised" }, { plot: { x: [0, share] } }),
-            kit.part("bar", { name: "Rest", tone: "remainder" }, { plot: { x: [share, 1] } }),
+            plotFrame(
+              "Bar",
+              {
+                box: originBox(0, "{sizing.shareBox.bar.h}"),
+                sizing: { w: "fill", h: "fixed" },
+                x: { kind: "linear", min: 0, max: 1 },
+                y: { kind: "band", count: 1, share: 1 },
+              },
+              [
+                kit.part("bar", { name: "Share", emphasis: "emphasised" }, { plot: { x: [0, share] } }),
+                kit.part("bar", { name: "Rest", tone: "remainder" }, { plot: { x: [share, 1] } }),
+              ],
+            ),
+            rowFrame("Labels", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left" }, [
+              kit.part("value-label", { name: "Share label", text: label, size: "headline", side: "none" }),
+              kit.part("label", { name: "Whole label", text: whole, emphasis: "muted", align: "right" }),
+            ]),
           ],
         ),
-        rowFrame("Labels", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
-          kit.part("value-label", { name: "Share label", text: label, treatment: "share" }),
-          kit.part("label", { name: "Whole label", text: whole, emphasis: "muted", align: "right" }),
-        ]),
       ],
     ),
 })
