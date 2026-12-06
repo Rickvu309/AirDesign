@@ -432,6 +432,7 @@
     "sizing.logicModel.minimum.h": 560,
     "sizing.logicModel.minimum.w": 1210,
     "part.logic-model.titled-box.compact.gap": 0,
+    "sizing.maturityLadder.compact.w": 1440,
     "sizing.maturityLadder.minimum.h": 640,
     "sizing.maturityLadder.minimum.w": 1016,
     "sizing.multiRegionFailover.growth": 1.3,

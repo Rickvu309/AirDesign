@@ -1,12 +1,11 @@
 import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { endpoint, intervalFrame, intervalRow, intervalTicks, intervalValuePlot, unavailable } from "./interval-plot.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, fields: 4 })
-const half = 1 / 2
 const advice =
   "Keep the assumptions that drive the outcome and move extra assumptions to a table. Use scenario comparison when several inputs change together."
 const tests = [
@@ -87,7 +86,13 @@ export const tornado = defineBlock({
     const sideOf = (x: number, other: number, first: boolean): "left" | "right" =>
       x < baseline || (x === baseline && (other > baseline || (other === baseline && first))) ? "left" : "right"
     const firstSplit = Math.sign((lower ?? baseline) - baseline) === Math.sign((higher ?? baseline) - baseline)
-    const plotWidth = kit.number("{layout.region.stack.w}") - kit.number("{layout.region.tornadoNames.w}")
+    const width = kit.number("{layout.region.body.w}")
+    const roomy = rows.length < rules.most && width > kit.number("{layout.region.stack.w}")
+    const pitch = roomy ? "{sizing.tornadoRow.roomy}" : "{sizing.tornadoRow}"
+    const axisPitch = roomy ? "{sizing.tornadoTick.roomy}" : "{sizing.tornadoTick}"
+    const plotWidth = width - kit.number("{layout.region.tornadoNames.w}")
+    const hairline = kit.number("{sizing.rule}")
+    const pairOffset = kit.number("{layout.region.tornado.pairOffset}")
     const { key, labels } = kit.legendNames(
       tests.map(({ words, tone }) => ({ part: "bar", words, props: { tone } })),
       lower === undefined || higher === undefined || lower === higher
@@ -97,7 +102,7 @@ export const tornado = defineBlock({
               const scenario = tests[at]!
               const side = sideOf(x, first.outcomes[1 - at]!, at === 0)
               return {
-                place: { plot: { x, y: intervalRow(0) + (firstSplit ? scenario.offset * half : 0) } },
+                place: { plot: { x, y: intervalRow(0) + (firstSplit ? scenario.offset * pairOffset : 0) } },
                 side,
                 part: "value-label",
                 text: `${scenario.words}\n${shown(first.inputs[at]!, inputs, inputSuffix)}`,
@@ -106,7 +111,7 @@ export const tornado = defineBlock({
                   kit.number("{gap.group}"),
                 h: firstSplit
                   ? kit.number("{sizing.tornadoMark.paired}")
-                  : kit.number("{sizing.tornadoRow}") + kit.number("{gap.group}"),
+                  : kit.number(pitch) + kit.number("{gap.group}"),
               }
             }),
           ],
@@ -118,8 +123,9 @@ export const tornado = defineBlock({
       const sameSide = Math.sign(a - baseline) === Math.sign(b - baseline)
       return tests.flatMap(({ end, tone, offset }, i) => {
         const x = effects[i]!
-        const row = sameSide ? y + offset * half : y
+        const row = sameSide ? y + offset * pairOffset : y
         const side = sideOf(x, effects[1 - i]!, i === 0)
+        const narrow = (Math.abs(x - baseline) / (ticks.high - ticks.low)) * plotWidth < hairline
         return [
           ...(x === baseline
             ? []
@@ -128,7 +134,12 @@ export const tornado = defineBlock({
                   "bar",
                   { name: `${end}: ${key}`, tone },
                   {
-                    plot: { x: [Math.min(x, baseline), Math.max(x, baseline)], y: row },
+                    ...(narrow
+                      ? {
+                          box: originBox("{sizing.rule}", 0),
+                          plot: { x, y: row, align: side === "left" ? "center-right" : "center-left" },
+                        }
+                      : { plot: { x: [Math.min(x, baseline), Math.max(x, baseline)], y: row } }),
                     sizing: {
                       w: "fixed",
                       h: "fill",
@@ -156,8 +167,8 @@ export const tornado = defineBlock({
     const plot = intervalValuePlot(
       {
         rows,
-        pitch: "{sizing.tornadoRow}",
-        axisPitch: "{sizing.tornadoTick}",
+        pitch,
+        axisPitch,
         nameWidth: "{layout.region.tornadoNames.w}",
         ticks,
         reference: baseline,
@@ -166,6 +177,6 @@ export const tornado = defineBlock({
       },
       kit,
     )
-    return intervalFrame("Tornado", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, key)
+    return intervalFrame("Tornado", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, key)
   },
 })
