@@ -68,11 +68,16 @@ export function mapPlot(extent: Extent, children: readonly Child[]): LayoutFrame
   )
 }
 
-export function regionMark(region: MapRegion, fill: "land" | "missing" | RampFill | "diverging lower", kit: Kit) {
+export function regionMark(
+  region: MapRegion,
+  fill: "land" | "missing" | RampFill | "diverging lower",
+  kit: Kit,
+  edge: "map" | "phase-map" = "map",
+) {
   const { code, name, outline, bounds } = region
   return kit.part(
     "region",
-    { name: `Region: ${name} (${code})`, outline, fill, edge: "map" },
+    { name: `Region: ${name} (${code})`, outline, fill, edge },
     { plot: { x: [bounds.west, bounds.east], y: [bounds.south, bounds.north] }, sizing: { w: "fill", h: "fill" } },
   )
 }

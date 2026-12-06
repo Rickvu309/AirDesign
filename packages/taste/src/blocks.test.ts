@@ -260,6 +260,7 @@ describe("part settings", () => {
     ],
     "code-mark": [{ treatment: "line", line: "let count = 1" }],
     rule: [{ treatment: "quote", emphasis: "muted" }],
+    region: [{ edge: "map", fill: "missing" }],
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
     node: [{ treatment: "panel", emphasis: "emphasised" }],

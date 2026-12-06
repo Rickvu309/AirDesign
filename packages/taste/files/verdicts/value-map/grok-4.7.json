@@ -1,536 +1,1303 @@
 {
   "block": "value-map",
-  "definition": "sha256:91445dac92ac3d5948aecd5939cd6715164a374ec20332f62b1205b6818dc730",
+  "definition": "sha256:308d0134c55f88699a3c58d7dee210054954589b25ac00b4ad46161416b30cd3",
   "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
   "judge": {
     "vendor": "xai",
     "model": "grok-4.7"
   },
-  "date": "2026-12-05",
-  "images": {
-    "clinical": "sha256:604b054938f8fb7e456d455f0c44ab42c17a8b65494dcb507fc080768555344c",
-    "consulting": "sha256:b7f1ad96bf68d8c14efad1b54ff41bb05acefda057778f91859849ce2407b75b",
-    "editorial": "sha256:acf7d14990d921560f17107949224658a378dcecf587fdf17b3861e02b2c4945",
-    "midnight": "sha256:f88057fd6fb1702a50813ad96cccaf6cb8510a6575d0dcdfc4528c96f54906aa",
-    "neutral": "sha256:fd5d7720d317043cd7a6d013441a62d26869ab0e3207aa620873103cc25b109b",
-    "technical": "sha256:015122fcb0c9001188182043610ca3dc35b240a4b46163b7db4777886e845bdc"
-  },
-  "answers": {
-    "clinical": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The headline says working from home peaks in South East England, and that southeastern region is the darkest navy shape on the white map, called out as Highest · 36.4%."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The key is headed Employees, % and every class is a percentage span, from 15.0 to 19.9% through 35.0 to 40.0%, rather than a count of people."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five ordered swatches run down the key, pale blue then three deepening blues then near-black navy, plus a dashed No data box that sits outside the numeric sequence."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No diverging scale: the fills move in one direction from pale blue to navy, Scotland is a single mid-blue, and the southeast is the darkest region."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "No two periods are compared: the subtitle gives only 2025, and the key lists level bands such as 30.0 to 34.9% rather than a rate of change."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title, Working from home peaks in South East England, sits at the upper left above the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the peak is in South East England, and that same corner of the map is the darkest region, annotated Highest · 36.4%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is eight words, Working from home peaks in South East England, which is under fifteen."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens straight onto the finding with Working from home peaks, with no figure number or map-of preamble before it."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The gray subtitle reads Employees mainly working from home by United Kingdom region, 2025, %, naming the measure, the UK regions and the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is near-black on the white page and the subtitle is a dark slate gray that stays easy to read across its full length."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each percentage range sits beside its own swatch, and the line South East (England) sits directly under Highest · 36.4% next to the dark southeastern region."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The key says Employees, % in the same plain words as the subtitle Employees mainly working from home, and the callout South East (England) matches the title's South East England."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The title, the subtitle, the five range labels, the No data line and the Highest callout are all set on horizontal lines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No category name is very long: the key uses short spans such as 20.0 to 24.9%, and the only place name is South East (England)."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the values are region fills on a UK map, with a swatch key to the right of England and a dashed Northern Ireland outline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The key labels and the Highest · 36.4% line are dark text on white, including the smaller South East (England) line under the callout."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The first source line names AirDesign worked example: employees working from home by UK region (simulated), and the next line names the ONS Open Government Licence v.3.0."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The three attribution lines sit in the lower left, underneath the map, with the map and the key above them."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source lines share the title's left edge and run ragged to the right, rather than sitting centered under the island."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source is a medium slate gray on white, and the Crown copyright line at the bottom remains readable."
-      }
-    },
-    "consulting": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "South East England is named in the title as the peak, and that region is the near-black patch on the southeast coast, with Highest · 36.4% printed beside it."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The callout 36.4% falls inside the top band 35.0 to 40.0%, and every key row is a share of employees rather than a headcount."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Under the Employees, % heading the breaks step from 15.0 to 19.9% through 35.0 to 40.0% in five ordered rows, and No data is a separate dashed row after them."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No neutral midpoint: colour only deepens, the pale eastern English regions sit at the light end, and the southeast matches the darkest swatch."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "No second period is shown: 2025 is the only year in the subtitle, and the key has no change-rate label between two dates."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The exhibit carries the bold left-hand title Working from home peaks in South East England."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The visible extreme is the dark southeast, and the headline names that same place as where working from home peaks."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline runs to eight words and ends on England, inside the fifteen-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Working from home peaks begins the title, and the line is not delayed by a chart-type label or a source name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle under the headline states employees mainly working from home, United Kingdom region, and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title lettering and a darker gray subtitle stand on the plain white ground with a clear edge between the letters and the page."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 35.0 to 40.0% swatch is the same near-black as the southeast, and South East (England) is written on that callout rather than on Wales or Scotland."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Employees in the key heading is the same word the subtitle uses, and the percent sign is the unit on both the subtitle and every band label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Beside the blue swatches, 15.0 to 19.9% through 35.0 to 40.0% sit on horizontal baselines, and Highest · 36.4% with South East (England) is a horizontal two-line callout under the key."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category appears: the longest place label is South East (England), and the band labels are compact numeric ranges."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars: they form a vertical swatch list to the right of the UK outline, whose southwest peninsula is a brighter blue than pale Wales."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark label text, including Employees, % and the 15.0 to 19.9% row, reads clearly on white next to the blue squares."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Attribution names the simulated analysis employees working from home by UK region, then the Office for National Statistics Open Government Licence v.3.0 for the boundaries."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source block begins under the southern coast of the map, not in the header and not inside the key."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Each source line starts at the left margin in line with the title, including the Boundaries line and the Contains OS data line."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Gray source type on white is dark enough that the licence sentence and the 2025 database-right line can be read without strain."
-      }
-    },
-    "editorial": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "On the warm paper ground the headline points to South East England, and that region is the darkest brown mass, marked Highest · 36.4%."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The mapped quantity is a percentage of employees, shown as bands ending in a percent sign and a high value of 36.4%, not a raw total."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "The key has five ordered brown steps, from a pale blush for 15.0 to 19.9% to a near-black brown for 35.0 to 40.0%, then a dashed No data sample."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No diverging palette around a middle value: Scotland is one dusty mid-brown, the sequence only darkens, and there is no gray class for zero change."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "A single period, 2025, is printed in the subtitle, and the brown key never names a rate of change between two years."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold black headline Working from home peaks in South East England is the title on the cream page."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's claim matches the picture: the southeast corner is darker brown than Scotland, Wales and the southwest peninsula."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "South East England closes an eight-word headline, fewer than fifteen words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with Working from home peaks rather than with a year, a source, or the word choropleth."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle on the cream ground gives employees mainly working from home, United Kingdom region, and 2025 together with the percent unit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title type on the ivory background is strong, and the warm-gray subtitle stays distinctly darker than the paper."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The darkest brown square is labelled 35.0 to 40.0%, and the callout ties 36.4% to South East (England), the region painted that dark brown."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Working from home in the title and Employees mainly working from home in the subtitle use the same everyday wording as the Employees, % key."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The band labels on the right, from 15.0 to 19.9% down to No data, sit horizontally beside the brown squares."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no very long category to shorten: place text is only South East (England), and the classes are short percentage ranges on the cream page."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar chart is present, so there is no column of category labels along horizontal bars; the brown squares are a map legend beside a tan Wales."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark label text on the cream page, including the Highest · 36.4% line, keeps a strong edge against the ivory background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source line specifies the AirDesign worked example of employees working from home by UK region and says it is simulated, then cites the ONS boundary licence."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The three-line attribution is placed below the brown map, along the bottom of the cream canvas."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Those attribution lines are left-aligned with the headline, not centered beneath Great Britain."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source is a muted warm gray that is still clearly darker than the ivory page, so the Open Government Licence line reads cleanly."
-      }
-    },
-    "midnight": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The white headline names South East England as the peak, and on the navy page that region is the palest blue shape, with Highest · 36.4% in the key."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The pale southeast encodes a share: the top class is 35.0 to 40.0% and the callout is 36.4%, under the key title Employees, %."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five discrete breaks run from a dark navy swatch at 15.0 to 19.9% to a pale ice-blue swatch at 35.0 to 40.0%, with a dashed No data outline after them."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No diverging scale around a neutral middle: the blue sequence lightens as the percentage rises, and Scotland stays in the darker half of that sequence."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "Two periods are not compared: 2025 is the only year, and the key classes are levels of employees in percent, not a computed change."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Working from home peaks in South East England appears in white bold type at the upper left of the dark page."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's South East peak is the light region at the bottom-right of England, the same place named under Highest · 36.4%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline contains eight words, inside the fifteen-word bound."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The white title begins with Working from home peaks, and the place name finishes that sentence instead of following a long introductory clause."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "A pale subtitle directly under the white title reads Employees mainly working from home by United Kingdom region, 2025, %, covering measure, geography and year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is white on the deep navy ground, and the subtitle is a light gray that separates cleanly from that same ground."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The ice-blue square is labelled 35.0 to 40.0%, matching the pale southeastern region, and South East (England) is written on the callout next to that region."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The light key heading Employees, % repeats the subtitle's employees and percent wording, and South East (England) is the plain name of the highlighted region."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Light label text in the key is horizontal, including 30.0 to 34.9% and the two callout lines under the No data row."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name appears on the dark ground; the classes stay short ranges such as 20.0 to 24.9%."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The figure has no horizontal bars to align; the labels belong to map swatches on the right of a dark UK silhouette whose Northern Ireland outline is a light dashed loop."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is light on the navy page, so Employees, % and South East (England) stay readable beside the swatches."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The bottom source names the simulated AirDesign worked example for employees working from home by UK region, and the next line names the ONS Open Government Licence v.3.0 boundaries."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution sits along the bottom edge, below both the pale southeast and the key, not beside the title."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The three source lines start at the left, aligned with the white title, on the navy page."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source is a pale blue-gray, lighter than the navy background, and the full Crown copyright sentence can still be read."
-      }
-    },
-    "neutral": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The title locates the high in South East England, and that small southeastern block is the darkest slate-navy on the map, labelled Highest · 36.4%."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "Bands are shares of employees, each written with a percent sign, and the subtitle ends in %, so the map does not show raw totals."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "The ordered value breaks are five, from 15.0 to 19.9% in a pale gray-blue swatch to 35.0 to 40.0% in dark navy, with No data dashed underneath."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No diverging scale: there is no light-dark-light split around a middle number, only a gray-blue sequence that darkens toward 40%, with Wales among the lighter fills."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "The map is not a change between two periods; 2025 stands alone in the subtitle, and 36.4% is printed as a level, not a difference."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "An identifiable bold title, Working from home peaks in South East England, is set above the gray subtitle and the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The finding in the title, a peak in South East England, is the region the note marks at 36.4% and the darkest fill on the white page."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses eight words and does not run past fifteen."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Nothing precedes the finding: the first words of the title line are Working from home peaks in South East England."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle supplies the frame in one line: employees mainly working from home, United Kingdom region, and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title letters and a charcoal-gray subtitle sit on white, and both lines keep a sharp boundary against the page."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The dark navy square marked 35.0 to 40.0% matches the southeast, and the callout names South East (England) immediately beside that shape."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The callout and the title both say South East in ordinary words, and the key's Employees, % does not switch to a code the subtitle never uses."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels do not rotate with the coastline; 15.0 to 19.9% through No data are horizontal, and so is Highest · 36.4%."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "A very long category name is not present to shorten; the geographic label is the brief South East (England) under the 36.4% note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars are absent, so there are no bar-end category labels sharing a right edge; the text column is the legend beside the UK regions."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text for the band labels and for South East (England) contrasts with the white ground next to the pale gray-blue and navy squares."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source identifies the simulated AirDesign example on employees working from home by UK region, and adds the ONS licence for the boundaries rather than stopping at a generic agency name."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Source, boundary credit and Crown copyright stack below the map on the lower left of the white page."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The stack is left-aligned; the word Source begins at the same inset as the title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Source lettering is gray but clearly darker than the white page, including the licence line and the copyright line."
-      }
-    },
-    "technical": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "Against the pale gray canvas, the title says the peak is in South East England, and that region is the darkest navy body on the south coast, noted as Highest · 36.4%."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The key quantity is Employees, % with classes such as 25.0 to 29.9%, and the 36.4% callout is a rate inside the top class 35.0 to 40.0%."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "The key shows five ordered discrete breaks, 15.0 to 19.9% through 35.0 to 40.0%, darkening step by step, and then a separate dashed No data swatch."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "No diverging scale with a neutral middle on a meaningful value: the blues only get darker, and the pale gray page is background rather than a zero-change class."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "No second period is compared: the subtitle's only date is 2025, and the legend does not say change or percentage points."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The chart has a title on the gray canvas, Working from home peaks in South East England, in bold dark type."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title's finding is visible on the map: the southeast is darker than Scotland's mid-blue and darker than the pale regions of northern England."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words make up the headline on the gray page, under the fifteen-word limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title line leads with Working from home peaks, so the result is the opening phrase rather than a trailing clause after a description of the chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle on the gray ground names employees mainly working from home, coverage by United Kingdom region, and the year 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title text and a slate subtitle both stand out from the pale cool-gray background behind them."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The legend row 35.0 to 40.0% uses the same dark navy as the southeast polygon, and South East (England) sits with the 36.4% note rather than next to Scotland."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The subtitle's employees and the key's Employees, % refer to the same share, and the title's South East England is the callout's South East (England)."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "On the gray canvas every label is horizontal, from the Employees, % heading through the percentage rows to South East (England)."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no very long category name; the bands are brief ranges and the highlighted region name is the short South East (England)."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars on this gray slide; the only text column is the map key, with a small detached island above Scotland."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Label text is dark on the pale gray canvas, so the 20.0 to 24.9% row and the No data row stay distinct from the background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The line under the map names the particular simulated analysis, AirDesign worked example: employees working from home by UK region, and the ONS Open Government Licence v.3.0 for the boundaries."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Three attribution lines sit under the UK outline on the pale gray field, below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Those lines are left-aligned on the gray page, starting flush with the title rather than centered under the map."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-gray source text remains readable on the pale gray canvas, including the Office for National Statistics boundary line and the Crown copyright line."
-      }
+  "date": "2026-12-06",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:91445dac92ac3d5948aecd5939cd6715164a374ec20332f62b1205b6818dc730",
+      "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
+      "images": {
+        "clinical": "sha256:604b054938f8fb7e456d455f0c44ab42c17a8b65494dcb507fc080768555344c",
+        "consulting": "sha256:b7f1ad96bf68d8c14efad1b54ff41bb05acefda057778f91859849ce2407b75b",
+        "editorial": "sha256:acf7d14990d921560f17107949224658a378dcecf587fdf17b3861e02b2c4945",
+        "midnight": "sha256:f88057fd6fb1702a50813ad96cccaf6cb8510a6575d0dcdfc4528c96f54906aa",
+        "neutral": "sha256:fd5d7720d317043cd7a6d013441a62d26869ab0e3207aa620873103cc25b109b",
+        "technical": "sha256:015122fcb0c9001188182043610ca3dc35b240a4b46163b7db4777886e845bdc"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The headline says working from home peaks in South East England, and that southeastern region is the darkest navy shape on the white map, called out as Highest · 36.4%."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The key is headed Employees, % and every class is a percentage span, from 15.0 to 19.9% through 35.0 to 40.0%, rather than a count of people."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five ordered swatches run down the key, pale blue then three deepening blues then near-black navy, plus a dashed No data box that sits outside the numeric sequence."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale: the fills move in one direction from pale blue to navy, Scotland is a single mid-blue, and the southeast is the darkest region."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No two periods are compared: the subtitle gives only 2025, and the key lists level bands such as 30.0 to 34.9% rather than a rate of change."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title, Working from home peaks in South East England, sits at the upper left above the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the peak is in South East England, and that same corner of the map is the darkest region, annotated Highest · 36.4%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is eight words, Working from home peaks in South East England, which is under fifteen."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens straight onto the finding with Working from home peaks, with no figure number or map-of preamble before it."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The gray subtitle reads Employees mainly working from home by United Kingdom region, 2025, %, naming the measure, the UK regions and the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is near-black on the white page and the subtitle is a dark slate gray that stays easy to read across its full length."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each percentage range sits beside its own swatch, and the line South East (England) sits directly under Highest · 36.4% next to the dark southeastern region."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key says Employees, % in the same plain words as the subtitle Employees mainly working from home, and the callout South East (England) matches the title's South East England."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The title, the subtitle, the five range labels, the No data line and the Highest callout are all set on horizontal lines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is very long: the key uses short spans such as 20.0 to 24.9%, and the only place name is South East (England)."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the values are region fills on a UK map, with a swatch key to the right of England and a dashed Northern Ireland outline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The key labels and the Highest · 36.4% line are dark text on white, including the smaller South East (England) line under the callout."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The first source line names AirDesign worked example: employees working from home by UK region (simulated), and the next line names the ONS Open Government Licence v.3.0."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The three attribution lines sit in the lower left, underneath the map, with the map and the key above them."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source lines share the title's left edge and run ragged to the right, rather than sitting centered under the island."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source is a medium slate gray on white, and the Crown copyright line at the bottom remains readable."
+          }
+        },
+        "consulting": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "South East England is named in the title as the peak, and that region is the near-black patch on the southeast coast, with Highest · 36.4% printed beside it."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The callout 36.4% falls inside the top band 35.0 to 40.0%, and every key row is a share of employees rather than a headcount."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Under the Employees, % heading the breaks step from 15.0 to 19.9% through 35.0 to 40.0% in five ordered rows, and No data is a separate dashed row after them."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No neutral midpoint: colour only deepens, the pale eastern English regions sit at the light end, and the southeast matches the darkest swatch."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No second period is shown: 2025 is the only year in the subtitle, and the key has no change-rate label between two dates."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The exhibit carries the bold left-hand title Working from home peaks in South East England."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The visible extreme is the dark southeast, and the headline names that same place as where working from home peaks."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline runs to eight words and ends on England, inside the fifteen-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Working from home peaks begins the title, and the line is not delayed by a chart-type label or a source name."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle under the headline states employees mainly working from home, United Kingdom region, and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title lettering and a darker gray subtitle stand on the plain white ground with a clear edge between the letters and the page."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 35.0 to 40.0% swatch is the same near-black as the southeast, and South East (England) is written on that callout rather than on Wales or Scotland."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Employees in the key heading is the same word the subtitle uses, and the percent sign is the unit on both the subtitle and every band label."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Beside the blue swatches, 15.0 to 19.9% through 35.0 to 40.0% sit on horizontal baselines, and Highest · 36.4% with South East (England) is a horizontal two-line callout under the key."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category appears: the longest place label is South East (England), and the band labels are compact numeric ranges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars: they form a vertical swatch list to the right of the UK outline, whose southwest peninsula is a brighter blue than pale Wales."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark label text, including Employees, % and the 15.0 to 19.9% row, reads clearly on white next to the blue squares."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Attribution names the simulated analysis employees working from home by UK region, then the Office for National Statistics Open Government Licence v.3.0 for the boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source block begins under the southern coast of the map, not in the header and not inside the key."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Each source line starts at the left margin in line with the title, including the Boundaries line and the Contains OS data line."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Gray source type on white is dark enough that the licence sentence and the 2025 database-right line can be read without strain."
+          }
+        },
+        "editorial": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "On the warm paper ground the headline points to South East England, and that region is the darkest brown mass, marked Highest · 36.4%."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The mapped quantity is a percentage of employees, shown as bands ending in a percent sign and a high value of 36.4%, not a raw total."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "The key has five ordered brown steps, from a pale blush for 15.0 to 19.9% to a near-black brown for 35.0 to 40.0%, then a dashed No data sample."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging palette around a middle value: Scotland is one dusty mid-brown, the sequence only darkens, and there is no gray class for zero change."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "A single period, 2025, is printed in the subtitle, and the brown key never names a rate of change between two years."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold black headline Working from home peaks in South East England is the title on the cream page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's claim matches the picture: the southeast corner is darker brown than Scotland, Wales and the southwest peninsula."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "South East England closes an eight-word headline, fewer than fifteen words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts with Working from home peaks rather than with a year, a source, or the word choropleth."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle on the cream ground gives employees mainly working from home, United Kingdom region, and 2025 together with the percent unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title type on the ivory background is strong, and the warm-gray subtitle stays distinctly darker than the paper."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The darkest brown square is labelled 35.0 to 40.0%, and the callout ties 36.4% to South East (England), the region painted that dark brown."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Working from home in the title and Employees mainly working from home in the subtitle use the same everyday wording as the Employees, % key."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The band labels on the right, from 15.0 to 19.9% down to No data, sit horizontally beside the brown squares."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no very long category to shorten: place text is only South East (England), and the classes are short percentage ranges on the cream page."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart is present, so there is no column of category labels along horizontal bars; the brown squares are a map legend beside a tan Wales."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark label text on the cream page, including the Highest · 36.4% line, keeps a strong edge against the ivory background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source line specifies the AirDesign worked example of employees working from home by UK region and says it is simulated, then cites the ONS boundary licence."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The three-line attribution is placed below the brown map, along the bottom of the cream canvas."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Those attribution lines are left-aligned with the headline, not centered beneath Great Britain."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source is a muted warm gray that is still clearly darker than the ivory page, so the Open Government Licence line reads cleanly."
+          }
+        },
+        "midnight": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The white headline names South East England as the peak, and on the navy page that region is the palest blue shape, with Highest · 36.4% in the key."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The pale southeast encodes a share: the top class is 35.0 to 40.0% and the callout is 36.4%, under the key title Employees, %."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five discrete breaks run from a dark navy swatch at 15.0 to 19.9% to a pale ice-blue swatch at 35.0 to 40.0%, with a dashed No data outline after them."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale around a neutral middle: the blue sequence lightens as the percentage rises, and Scotland stays in the darker half of that sequence."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "Two periods are not compared: 2025 is the only year, and the key classes are levels of employees in percent, not a computed change."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Working from home peaks in South East England appears in white bold type at the upper left of the dark page."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's South East peak is the light region at the bottom-right of England, the same place named under Highest · 36.4%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The white headline contains eight words, inside the fifteen-word bound."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The white title begins with Working from home peaks, and the place name finishes that sentence instead of following a long introductory clause."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "A pale subtitle directly under the white title reads Employees mainly working from home by United Kingdom region, 2025, %, covering measure, geography and year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is white on the deep navy ground, and the subtitle is a light gray that separates cleanly from that same ground."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The ice-blue square is labelled 35.0 to 40.0%, matching the pale southeastern region, and South East (England) is written on the callout next to that region."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The light key heading Employees, % repeats the subtitle's employees and percent wording, and South East (England) is the plain name of the highlighted region."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Light label text in the key is horizontal, including 30.0 to 34.9% and the two callout lines under the No data row."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name appears on the dark ground; the classes stay short ranges such as 20.0 to 24.9%."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The figure has no horizontal bars to align; the labels belong to map swatches on the right of a dark UK silhouette whose Northern Ireland outline is a light dashed loop."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is light on the navy page, so Employees, % and South East (England) stay readable beside the swatches."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom source names the simulated AirDesign worked example for employees working from home by UK region, and the next line names the ONS Open Government Licence v.3.0 boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution sits along the bottom edge, below both the pale southeast and the key, not beside the title."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The three source lines start at the left, aligned with the white title, on the navy page."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source is a pale blue-gray, lighter than the navy background, and the full Crown copyright sentence can still be read."
+          }
+        },
+        "neutral": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The title locates the high in South East England, and that small southeastern block is the darkest slate-navy on the map, labelled Highest · 36.4%."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "Bands are shares of employees, each written with a percent sign, and the subtitle ends in %, so the map does not show raw totals."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "The ordered value breaks are five, from 15.0 to 19.9% in a pale gray-blue swatch to 35.0 to 40.0% in dark navy, with No data dashed underneath."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale: there is no light-dark-light split around a middle number, only a gray-blue sequence that darkens toward 40%, with Wales among the lighter fills."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "The map is not a change between two periods; 2025 stands alone in the subtitle, and 36.4% is printed as a level, not a difference."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "An identifiable bold title, Working from home peaks in South East England, is set above the gray subtitle and the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding in the title, a peak in South East England, is the region the note marks at 36.4% and the darkest fill on the white page."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline uses eight words and does not run past fifteen."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Nothing precedes the finding: the first words of the title line are Working from home peaks in South East England."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle supplies the frame in one line: employees mainly working from home, United Kingdom region, and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title letters and a charcoal-gray subtitle sit on white, and both lines keep a sharp boundary against the page."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The dark navy square marked 35.0 to 40.0% matches the southeast, and the callout names South East (England) immediately beside that shape."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The callout and the title both say South East in ordinary words, and the key's Employees, % does not switch to a code the subtitle never uses."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels do not rotate with the coastline; 15.0 to 19.9% through No data are horizontal, and so is Highest · 36.4%."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "A very long category name is not present to shorten; the geographic label is the brief South East (England) under the 36.4% note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars are absent, so there are no bar-end category labels sharing a right edge; the text column is the legend beside the UK regions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text for the band labels and for South East (England) contrasts with the white ground next to the pale gray-blue and navy squares."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies the simulated AirDesign example on employees working from home by UK region, and adds the ONS licence for the boundaries rather than stopping at a generic agency name."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source, boundary credit and Crown copyright stack below the map on the lower left of the white page."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The stack is left-aligned; the word Source begins at the same inset as the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Source lettering is gray but clearly darker than the white page, including the licence line and the copyright line."
+          }
+        },
+        "technical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "Against the pale gray canvas, the title says the peak is in South East England, and that region is the darkest navy body on the south coast, noted as Highest · 36.4%."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The key quantity is Employees, % with classes such as 25.0 to 29.9%, and the 36.4% callout is a rate inside the top class 35.0 to 40.0%."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "The key shows five ordered discrete breaks, 15.0 to 19.9% through 35.0 to 40.0%, darkening step by step, and then a separate dashed No data swatch."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "No diverging scale with a neutral middle on a meaningful value: the blues only get darker, and the pale gray page is background rather than a zero-change class."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "No second period is compared: the subtitle's only date is 2025, and the legend does not say change or percentage points."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The chart has a title on the gray canvas, Working from home peaks in South East England, in bold dark type."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's finding is visible on the map: the southeast is darker than Scotland's mid-blue and darker than the pale regions of northern England."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words make up the headline on the gray page, under the fifteen-word limit."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title line leads with Working from home peaks, so the result is the opening phrase rather than a trailing clause after a description of the chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle on the gray ground names employees mainly working from home, coverage by United Kingdom region, and the year 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title text and a slate subtitle both stand out from the pale cool-gray background behind them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The legend row 35.0 to 40.0% uses the same dark navy as the southeast polygon, and South East (England) sits with the 36.4% note rather than next to Scotland."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle's employees and the key's Employees, % refer to the same share, and the title's South East England is the callout's South East (England)."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "On the gray canvas every label is horizontal, from the Employees, % heading through the percentage rows to South East (England)."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no very long category name; the bands are brief ranges and the highlighted region name is the short South East (England)."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars on this gray slide; the only text column is the map key, with a small detached island above Scotland."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label text is dark on the pale gray canvas, so the 20.0 to 24.9% row and the No data row stay distinct from the background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line under the map names the particular simulated analysis, AirDesign worked example: employees working from home by UK region, and the ONS Open Government Licence v.3.0 for the boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Three attribution lines sit under the UK outline on the pale gray field, below the chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Those lines are left-aligned on the gray page, starting flush with the title rather than centered under the map."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-gray source text remains readable on the pale gray canvas, including the Office for National Statistics boundary line and the Crown copyright line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-place",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-rate",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-bands",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-midpoint",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-one-period-change",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["Superseded by fresh Claude Opus and Codex verdicts for the updated drawing."],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

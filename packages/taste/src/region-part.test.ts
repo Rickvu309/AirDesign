@@ -23,6 +23,12 @@ describe("the region", () => {
     expect(value.layer("Region").resolved.strokes).toEqual(layer.resolved.strokes)
   })
 
+  it.each(looks)("draws missing map data with a readable dashed border in $label", (look) => {
+    const map = drawnPart((kit) => kit.part("region", { fill: "missing", edge: "map" }), look)
+    const variables = variablesOf(look.theme, look.format.size)
+    expect(map.layer("Region").resolved.stroke).toMatchObject({ dash: "dash", weight: variables["stroke.thin"] })
+  })
+
   it.each(["M0 0L1 1", "M0 0L1 0L2 1Z"])("refuses an unusable outline %s", (outline) => {
     expect(() => kitFor({ name: "Map" }).part("region", { outline })).toThrow(/outline/)
   })

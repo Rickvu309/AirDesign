@@ -84,7 +84,7 @@ describe("rollout map", () => {
     )
   })
 
-  it("draws five ordered phases and distinguishes a known phase with no date from an unset phase", () => {
+  it.each(styles)("keys five phases and missing dates with the map colours in $name", ({ theme }) => {
     const tree = block(
       "rollout-map",
       {
@@ -98,16 +98,22 @@ describe("rollout map", () => {
           ["TLH", null],
         ],
       },
-      deck,
+      { ...deck, theme },
     )
     const children = (node: typeof tree): (typeof tree)[] => [node, ...(node.children ?? []).flatMap(children)]
     const nodes = children(tree)
-    const byName = (name: string) => nodes.find((node) => node.name === name)?.props
+    const byName = (name: string) => {
+      const props = nodes.find((node) => node.name === name)?.props
+      return typeof props === "object" ? props : undefined
+    }
     const phase = byName("Phase key range 2")
     expect(phase).toMatchObject({ text: { chars: "Phase 2 · Date to confirm" } })
-    const colours = (props: typeof tree.props) => (typeof props === "object" ? props.fills : undefined)
-    expect(colours(byName("Region: North West (England) (TLD)"))).toEqual(colours(byName("Phase key swatch 2")))
-    expect(colours(byName("Region: East (England) (TLH)"))).toEqual(colours(byName("Phase key swatch Missing")))
-    expect(colours(byName("Phase key swatch 2"))).not.toEqual(colours(byName("Phase key swatch Missing")))
+    const phaseSwatch = byName("Phase key swatch 2")
+    expect(byName("Region: North West (England) (TLD)")?.fills).toEqual(phaseSwatch?.fills)
+    const missingRegion = byName("Region: East (England) (TLH)")
+    const missingSwatch = byName("Phase key swatch Missing")
+    expect(missingRegion?.fills).toEqual(missingSwatch?.fills)
+    expect(missingRegion?.strokes).toEqual(missingSwatch?.strokes)
+    expect(phaseSwatch?.fills).not.toEqual(missingSwatch?.fills)
   })
 })

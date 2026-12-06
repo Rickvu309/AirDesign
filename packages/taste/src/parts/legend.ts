@@ -215,7 +215,7 @@ export const legend = definePart({
     proseAlign: choice(aligns, "left"),
     entries: list(entry, [entry.default], limits.keys),
     flow: choice(["row", "column"], "row"),
-    treatment: choice(["samples", "allocations", "map-site", "scale"], "samples"),
+    treatment: choice(["samples", "allocations", "map-site", "scale", "phase-scale"], "samples"),
     ...scaleKeyProps,
     site: text(""),
     allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.row }),
@@ -291,9 +291,9 @@ export const legend = definePart({
     if (prose !== "") return kit.part("label", { name, text: prose, size: "caption", align: proseAlign, emphasis })
     if (treatment === "allocations") return allocationKey(name, allocations, marker === "numbered", total, kit)
     if (treatment === "map-site") return siteKey(name, site, siteSample, rangeGap, kit)
-    if (treatment === "scale")
+    if (treatment === "scale" || treatment === "phase-scale")
       return scaleKey(
-        { name, ...scale, keyed: true },
+        { name, ...scale, keyed: true, edge: treatment === "phase-scale" ? "phase-map" : "map" },
         { height: rangeSampleHeight, keyWidth: siteSample, near: rangeGap },
         kit,
       )

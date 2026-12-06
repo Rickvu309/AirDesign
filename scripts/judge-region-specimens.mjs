@@ -1,4 +1,4 @@
-const sizes = [84, 132, 192]
+const sizes = [84, 132, 168]
 const cases = [
   { name: "Central region", fill: "sequential 3", edge: "map" },
   { name: "Central region", fill: "sequential 3", edge: "map", emphasis: "emphasised" },
@@ -28,14 +28,19 @@ export function regionSpecimens(kit) {
         },
         children: [shape],
       }
-      const label = kit.part("label", {
-        name: "Region label",
-        text: props.emphasis === "emphasised" ? `**${props.name}**` : props.name,
-        emphasis: props.emphasis === "muted" ? "muted" : "default",
-        size: "caption",
-        align: "center",
-        fit: "hug",
-      })
+      const wraps = hard === "Long text"
+      const label = kit.part(
+        "label",
+        {
+          name: "Region label",
+          text: props.emphasis === "emphasised" ? `**${props.name}**` : props.name,
+          emphasis: props.emphasis === "muted" ? "muted" : "default",
+          size: "caption",
+          align: "center",
+          fit: wraps ? "wrap" : "hug",
+        },
+        wraps ? { box: box(210, 0), sizing: { w: "fixed", h: "hug" } } : {},
+      )
       return {
         hard,
         props,
