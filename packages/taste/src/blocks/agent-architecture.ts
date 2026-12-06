@@ -1,16 +1,25 @@
 import { BlockPropertyError, filled, items } from "../block-props.js"
 import type { Kit } from "../parts/define-part.js"
+import { linkKey } from "./card-labels.js"
 import { defineBlock } from "./define-block.js"
 import { stageLayout } from "./stage-layout.js"
 import type { ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const parts = [
+const sampleParts = [
   {
-    name: "Bedrock Guardrails",
+    name: "Support chat",
+    layer: "Entry",
+    type: "Channel",
+    technology: "",
+    does: "Sends prompts",
+    icon: "lucide/message-square",
+  },
+  {
+    name: "Content filter",
     layer: "Inputs",
     type: "Guardrail",
-    technology: "",
+    technology: "Bedrock",
     does: "Screens prompts",
     icon: "aws/bedrock",
   },
@@ -48,8 +57,9 @@ const parts = [
   },
 ] satisfies readonly ZonePart[]
 
-const links = [
-  { from: "Bedrock Guardrails", to: "Support agent", says: "Screened prompt", over: "AgentCore" },
+const sampleLinks = [
+  { from: "Support chat", to: "Content filter", says: "Chat prompt", over: "HTTPS" },
+  { from: "Content filter", to: "Support agent", says: "Screened prompt", over: "AgentCore" },
   { from: "Session memory", to: "Support agent", says: "Order history", over: "DynamoDB" },
   { from: "Support agent", to: "Reasoning model", says: "Plan request", over: "Bedrock" },
   { from: "Support agent", to: "Order lookup", says: "Order ID call", over: "Lambda" },
@@ -65,6 +75,7 @@ const role = (pattern: RegExp) => (part: ZonePart) => pattern.test(part.type.tri
 const agent = role(/^agent$/i)
 const capability = role(/^(model|tool|memory)$/i)
 const guardrail = role(/^guardrail$/i)
+const channel = role(/^channel$/i)
 
 function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width: number, kit: Kit) {
   const agents = elements.filter(agent)
@@ -79,8 +90,15 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
     if (!elements.some(role(new RegExp(`^${kind}$`, "i"))))
       refuse("elements", `add the agent's ${kind.toLowerCase()} with type ${kind}`)
   const named = (name: string) => elements.find((part) => part.name.trim() === name.trim())
-  const unknown = elements.find((part) => !agent(part) && !capability(part) && !guardrail(part))
-  if (unknown !== undefined) refuse("elements", `give ${unknown.name} type Agent, Model, Tool, Memory or Guardrail`)
+  const unknown = elements.find((part) => !agent(part) && !capability(part) && !guardrail(part) && !channel(part))
+  if (unknown !== undefined)
+    refuse("elements", `give ${unknown.name} type Agent, Model, Tool, Memory, Guardrail or Channel`)
+  if (elements.filter(channel).length > 1) refuse("elements", "give one Channel: the app the prompt comes from")
+  if (elements.some(channel) && kit.number("{sizing.agentArchitecture.entry}") === 0)
+    refuse(
+      "elements",
+      "a Channel needs a fourth stage that 4:3 slides lack: use a wide slide, or drop the Channel part",
+    )
   const joins = (a: string, b: string) => flows.some(({ from, to }) => from.trim() === a && to.trim() === b)
   for (const part of elements.filter(capability)) {
     const name = part.name.trim()
@@ -92,6 +110,13 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
   for (const part of elements.filter(guardrail))
     if (!flows.some(({ from, to }) => [from.trim(), to.trim()].includes(part.name.trim())))
       refuse("links", `put ${part.name} on the exchange it checks`)
+  for (const part of elements.filter(channel))
+    if (
+      !flows.some(
+        ({ from, to }) => from.trim() === part.name.trim() && named(to) !== undefined && guardrail(named(to)!),
+      )
+    )
+      refuse("links", `link ${part.name} to the guardrail to show the prompt it sends`)
   for (const { from, to } of flows) {
     const ends = [named(from), named(to)]
     if (ends.every((end) => end !== undefined && capability(end)))
@@ -106,13 +131,12 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
         most: kit.number("{sizing.agentArchitecture.stages}"),
         across: kit.number("{sizing.agentArchitecture.partsPerStage}"),
       },
-      cardStyle: (part) =>
-        agent(part)
-          ? { tone: "light", emphasis: "emphasised" }
-          : guardrail(part)
-            ? { tone: "quiet", outline: "dashed" }
-            : { tone: "quiet" },
+      cardStyle: () => ({ tone: "quiet" }),
       gutterLimit: kit.number("{sizing.agentArchitecture.gutter.max}"),
+      rowGap: kit.number("{sizing.agentArchitecture.rowGap}"),
+      cardFloor: kit.number("{sizing.agentArchitecture.card}"),
+      inset: kit.number("{sizing.agentArchitecture.inset}"),
+      cards: "labelled",
       refuse,
     },
     kit,
@@ -124,23 +148,34 @@ export const agentArchitecture = defineBlock({
   need: "explain",
   family: "architecture-diagrams",
   checkLines: true,
+  cards: "labelled",
   purpose: "Show one deciding AI agent with its model, tools, memory and guardrail.",
   guidance:
-    "Use for what one AI agent is made of. Give exactly one part type Agent, and others type Model, Tool, Memory or Guardrail. List stages left to right in elements.layer: inputs such as the guardrail and memory, the agent, then its model and tools. Link the agent to every capability, return each tool result and memory write to the bottom card of its stage, and put the guardrail on the exchange it checks. Use two words or more in says for the call, result, read or write, and over for how it travels. For two or more deciding agents, use multi-agent-system. For retrieval over an indexed corpus, use rag-pipeline. Write the finding in title.",
+    "Use for what one AI agent is made of. Give exactly one part type Agent, and others type Model, Tool, Memory or Guardrail. Optionally give the app the prompt comes from type Channel and link it to the guardrail. List stages left to right in elements.layer: inputs such as the channel, the guardrail and memory, the agent, then its model and tools. Link the agent to every capability, return each tool result and memory write to the bottom card of its stage, and put the guardrail on the exchange it checks. Use two words or more in says for the call, result, read or write, and over for how it travels. For two or more deciding agents, use multi-agent-system. For retrieval over an indexed corpus, use rag-pipeline. Write the finding in title.",
   layout: "graph",
   fitWidth: true,
   minimum: { w: "{sizing.agentArchitecture.minimum.w}", h: "{sizing.agentArchitecture.minimum.h}" },
   props: {
     title: filled("Support agent alone calls its model, memory and tool"),
-    elements: items(["name", "layer", "type", "technology", "does"], parts, { min: 2, max: 9 }, ["icon"]),
-    links: items(["from", "to", "says", "over"], links, { min: 1, max: 12 }),
+    elements: items(["name", "layer", "type", "technology", "does"], sampleParts, { min: 2, max: 9 }, ["icon"]),
+    links: items(["from", "to", "says", "over"], sampleLinks, { min: 1, max: 12 }),
   },
   variants: [],
   advice: "Shorten a link label or split independent tool paths across slides that repeat the agent.",
   build: ({ title, elements, links }, kit, _form, width) => {
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.agentArchitecture.minimum.w}"), width ?? body))
-    const child = system(elements, links, w, kit)
+    const entry = new Set(sampleParts.filter(channel).map(({ name }) => name))
+    const sampled =
+      kit.number("{sizing.agentArchitecture.entry}") === 0 && JSON.stringify(elements) === JSON.stringify(sampleParts)
+    const child = sampled
+      ? system(
+          elements.filter(({ name }) => !entry.has(name)),
+          links.filter(({ from, to }) => !entry.has(from) && !entry.has(to)),
+          w,
+          kit,
+        )
+      : system(elements, links, w, kit)
     const aligned = {
       box: { x: 0, y: 0, w: child.props.box.w, h: 0, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "hug" },
@@ -152,11 +187,9 @@ export const agentArchitecture = defineBlock({
         name: "Key",
         sampleSize: "diagram",
         entries: [
-          { part: "swatch", props: { mark: "highlighted-node" }, words: "Agent" },
-          { part: "swatch", props: { mark: "part" }, words: "Capability" },
-          { part: "swatch", props: { mark: "near-critical-node" }, words: "Guardrail" },
+          { part: "swatch", props: { mark: "part" }, words: "Part" },
           { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: "Link: what moves [how]" },
+          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold", "labelled") },
         ],
       },
       aligned,

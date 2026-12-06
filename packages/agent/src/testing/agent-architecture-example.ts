@@ -9,7 +9,7 @@ const twoAgents = () =>
 export const agentArchitectureScenario: Scenario = {
   id: "architecture-agent-architecture",
   prompt:
-    "Draw what our AWS support agent is made of. One Support agent on Bedrock AgentCore decides each next step. Bedrock Guardrails screens customer prompts before they reach it. It asks a Claude reasoning model for the plan, calls an Order lookup tool on AWS Lambda whose order status returns to the same agent, and reads and writes session history in DynamoDB. Label every exchange with what moves and how.",
+    "Draw what our AWS support agent is made of. Customers write in a Support chat widget, and each prompt goes to a Content filter on Bedrock Guardrails before it reaches the agent. One Support agent on Bedrock AgentCore decides each next step. It asks a Claude reasoning model for the plan, calls an Order lookup tool on AWS Lambda whose order status returns to the same agent, and reads and writes session history in DynamoDB. Label every exchange with what moves and how.",
   theme: "technical",
   script: (slide) => blockInsert("agent-architecture", slide),
   wrong: (slide) =>
@@ -20,11 +20,11 @@ export const agentArchitectureScenario: Scenario = {
       ),
     }),
   landed: (end) =>
-    ["Support agent", "Bedrock Guardrails", "Reasoning model", "Session memory", "Order lookup"].every((name) =>
-      texts(end).some((text) => text.startsWith(name)),
+    ["Support chat", "Support agent", "Content filter", "Reasoning model", "Session memory", "Order lookup"].every(
+      (name) => texts(end).some((text) => text.includes(name)),
     ) &&
     icons(end).includes("aws/lambda") &&
-    lineLabels(end).length === 6 &&
-    lineLabels(end).includes("Order status result [Lambda]"),
+    lineLabels(end).length === 7 &&
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Order status result Lambda"),
   reason: "tool",
 }
