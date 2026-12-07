@@ -1,4 +1,9 @@
-homeless:
+metadata:
+  purpose: The repository root, which holds only the config and docs that tools and agents need there.
+public: []
+max_public_names: 0
+max_lines: 0
+layout:
   - .gitignore
   - .node-version
   - .oxfmtrc.json

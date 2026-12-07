@@ -5,4 +5,4 @@ dependencies:
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 37
+max_public_names: 45

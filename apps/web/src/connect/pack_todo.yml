@@ -1,6 +1,0 @@
-apps/web/public:
-  apps/web/public/_headers?raw:
-    violations:
-      - privacy
-    files:
-      - apps/web/src/connect/oauth-frame.test.tsx

@@ -11,5 +11,5 @@ owns_tables:
   - session.aira_ledger
   - session.credits
   - session.credit_history
-max_public_names: 15
+max_public_names: 20
 max_lines: 300

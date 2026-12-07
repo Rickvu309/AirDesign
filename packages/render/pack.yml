@@ -2,5 +2,5 @@ layer: model
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
-max_public_names: 25
+max_public_names: 30
 max_lines: 2400

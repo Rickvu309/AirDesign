@@ -103,7 +103,7 @@ const todoCeilingStale = (ctx) => {
         file: ceilingFile,
         why,
         decision:
-          "a pack_todo.yml or packwerk_todo.yml entry was added, and the baseline only shrinks; remove the entry or ask the owner to raise the ceiling",
+          "a pack_todo.yml or packwerk_todo.yml entry was added, and the baseline only shrinks; fix the violation, give the file a home (a root config file goes in the layout of the root pack.yml), or ask the owner to raise the ceiling",
         command: null,
       },
     ]
@@ -173,6 +173,7 @@ export const generators = [
     name: "todo-ceiling",
     check: "package-boundaries",
     writes: [ceilingFile],
+    part: true,
     inputs: ["**/pack_todo.yml", "packwerk_todo.yml", ceilingFile],
     command: ["pnpm", "regen", "--only", "todo-ceiling"],
     safe: true,
@@ -183,6 +184,7 @@ export const generators = [
     name: "feature-index",
     check: "unit-tests",
     writes: [indexFile],
+    part: true,
     inputs: [`${featureFolder}/*.md`, `${journeyFolder}/*.mjs`],
     command: ["pnpm", "regen", "--only", "feature-index"],
     safe: true,

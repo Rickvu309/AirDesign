@@ -15,6 +15,8 @@ for (const file of [
   "AGENTS.md",
   "CHECKS.md",
   "specs/edit/Edit.tla",
+  "packwerk.yml",
+  ".agents/skills/verify-airdesign/features/README.md",
 ]) {
   same(`${file} is written by agents`, authored(file), true)
 }
@@ -26,6 +28,7 @@ for (const file of [
   "apps/web/src/editor/revenue-slide-art.ts",
   "apps/site/public/mark.svg",
   "docs/packs.md",
+  "packages/doom/src/index.ts",
 ]) {
   same(`${file} is not written by agents`, authored(file), false)
 }

@@ -1,6 +1,0 @@
-tests:
-  tests/fixtures/aira-source.pdf?raw:
-    violations:
-      - privacy
-    files:
-      - apps/web/src/aira/aira-attachments.test.ts

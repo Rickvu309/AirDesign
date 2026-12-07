@@ -57,7 +57,7 @@
     "postcss": "^8.5.32",
     "railway": "3.16.0",
     "svgo": "4.1.0",
-    "ts-packwerk": "0.2.0",
+    "ts-packwerk": "0.2.1",
     "typescript": "catalog:",
     "typescript-api": "npm:typescript@6.0.3",
     "vitest": "5.1.0",

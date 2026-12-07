@@ -1,6 +1,6 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { checkPacks } from "./packs-check.mjs"
+import { checkPacks, findingLine } from "./packs-check.mjs"
 import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -9,5 +9,37 @@ same("a stale page fails", await checkPacks(root, { page: "COMMANDS.md" }), {
   status: 1,
   lines: ["COMMANDS.md is stale; run ts-packwerk docs --out COMMANDS.md"],
 })
+
+const finding = (fromPack, file) => ({
+  rule: "layout",
+  file,
+  line: 0,
+  column: 0,
+  fromPack,
+  message: `${file} is not in ${fromPack}'s layout; add an entry for it to pack.yml layout; run ts-packwerk where ${file}`,
+})
+same(
+  "a file outside every nested pack is told that only a root config file joins the root layout",
+  findingLine(finding(".", "newtool/helper.ts")),
+  "newtool/helper.ts:0:0  layout  newtool/helper.ts is not in .'s layout; only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (scripts/packs-check.rule.md); run ts-packwerk where newtool/helper.ts",
+)
+same(
+  "a file outside a nested pack's layout keeps the tool's words",
+  findingLine(finding("packages/taste", "packages/taste/src/x.ts")),
+  "packages/taste/src/x.ts:0:0  layout  packages/taste/src/x.ts is not in packages/taste's layout; add an entry for it to pack.yml layout; run ts-packwerk where packages/taste/src/x.ts",
+)
+
+same(
+  "a door over its budget names the way through for a real feature",
+  findingLine({
+    rule: "door_budget",
+    file: "packages/agent/pack.yml",
+    line: 1,
+    column: 1,
+    fromPack: "packages/agent",
+    message: "packages/agent has 21 public names, over its max_public_names of 20; make the names nobody uses private",
+  }),
+  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; make the names nobody uses private; or, when a feature needs the names, raise max_public_names in packages/agent/pack.yml and say why in the pull request body (scripts/packs-check.rule.md)",
+)
 
 console.log("packs-check tests passed")
