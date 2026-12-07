@@ -6,6 +6,17 @@ import { show } from "./by-need/show.js"
 import { state } from "./by-need/state.js"
 import type { Need } from "./needs.js"
 
-export const blocksByNeed = { prove, explain, compare, plan, show, state } satisfies Record<Need, readonly unknown[]>
+type ByNeed = {
+  readonly prove: typeof prove
+  readonly explain: typeof explain
+  readonly compare: typeof compare
+  readonly plan: typeof plan
+  readonly show: typeof show
+  readonly state: typeof state
+}
 
-export const definitions = Object.values(blocksByNeed).flat()
+type Listed = ByNeed[Need][number]
+
+export const blocksByNeed: ByNeed = { prove, explain, compare, plan, show, state }
+
+export const definitions: Listed[] = Object.values(blocksByNeed).flat()

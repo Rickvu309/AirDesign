@@ -107,6 +107,8 @@
     "sizing.boxPlot.minimum.groups8.w": 1480,
     "sizing.boxPlot.minimum.h": 440,
     "sizing.boxPlot.minimum.w": 960,
+    "sizing.breakeven.minimum.h": 600,
+    "sizing.breakeven.minimum.w": 1240,
     "sizing.bubble.minimum.h": 560,
     "sizing.bubble.minimum.w": 1000,
     "sizing.bubbleMap.key.w": 300,

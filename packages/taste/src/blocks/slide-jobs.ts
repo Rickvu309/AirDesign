@@ -111,6 +111,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "Costs, returns or outcomes under different assumptions",
       blocks: ["scenario-comparison", "cost-benefit", "sensitivity-table", "tornado"],
     },
+    { evidence: "Fixed cost, unit cost and price across a range of volume", blocks: ["breakeven"] },
     { evidence: "Levels of an offer or positions on one scale", blocks: ["tiers", "spectrum", "trade-off-scale"] },
     { evidence: "Paired examples of behaviour or beliefs to correct", blocks: ["do-and-dont", "myth-and-fact"] },
     { evidence: "Membership shared by two or three groups", blocks: ["venn"] },

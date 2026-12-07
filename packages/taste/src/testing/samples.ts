@@ -57,6 +57,7 @@ const samples: Readonly<Record<string, Sample>> = {
     title: "Online orders gained share in every region, with the North still last",
     source: "AirDesign, UK retail orders by region and channel, 2016–2025 (illustrative)",
   },
+  breakeven: { source: "AirDesign, Leeds bottling plant FY27 budget and cost model (illustrative)" },
   "control-chart": { source: "AirDesign, Riverside clinic weekly check-in waits, August–October 2026 (illustrative)" },
   pareto: { source: "AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)" },
   scatter: { source: "AirDesign, UK store footprint and sales productivity dataset, FY25 (illustrative)" },

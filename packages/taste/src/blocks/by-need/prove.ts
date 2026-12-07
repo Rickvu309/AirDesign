@@ -1,6 +1,7 @@
 import { area } from "../area.js"
 import { bar } from "../bar.js"
 import { boxPlot } from "../box-plot.js"
+import { breakeven } from "../breakeven.js"
 import { bubble } from "../bubble.js"
 import { bubbleMap } from "../bubble-map.js"
 import { bumpChart } from "../bump-chart.js"
@@ -58,6 +59,7 @@ export const prove = [
   area,
   bar,
   boxPlot,
+  breakeven,
   bubble,
   bubbleMap,
   bumpChart,
