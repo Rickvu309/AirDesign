@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
 import { startRules, variablesOf } from "@airdesign/taste"
 import { card, deckName, frame, layers, placed, slide, title, under, words } from "./deck.js"
-import { isShown, type Finding, type Tracked } from "./rules.js"
+import { isShown, type Finding, type Made, type Tracked } from "./rules.js"
 import type { Schedule } from "./schedule.js"
 import { deviceOf, wireTo, type Device } from "./stand-ins.js"
 
@@ -13,6 +13,7 @@ export type Page = {
   readonly follow: AbortController
   lastRev: number
   held: number
+  made: Made[]
 }
 
 export type Person = {
@@ -41,7 +42,15 @@ const resultText = (result: unknown): string => {
   return `${value.reason ?? "refused"}${value.refused?.refused === undefined ? "" : ` ${value.refused.refused}`}`
 }
 
-export const personKinds = 12
+export const personKinds = 13
+
+const paint = (choice: number) => [{ kind: "solid", color: { var: `accent${String((choice % 6) + 1)}` } }]
+
+const restyled = (node: doom.NodeId, choice: number, value: string): doom.Write[] => [
+  { node, prop: "name", value },
+  { node, prop: "fills", value: paint(choice) },
+  { node, prop: "opacity", value: ((choice % 9) + 1) / 10 },
+]
 
 export function crowdOf(
   schedule: Schedule,
@@ -65,6 +74,7 @@ export function crowdOf(
       follow: new AbortController(),
       lastRev: 0,
       held: 0,
+      made: [],
     }
     person.page = page
     person.pages.push(page)
@@ -154,7 +164,10 @@ export function crowdOf(
     const target = targets[choice % targets.length] ?? card
     const value = `${person.name}${String(choice)}`
     const push = (what: string, writes: doom.Write[]) => {
+      const before = deck.view()
+      const seen = deck.server().rev
       const result = deck.push(writes)
+      if (result.ok && "once" in result) page?.made.push({ once: result.once, before, seen, writes })
       label(`${what} ${JSON.stringify(writes.map((write) => [write.node, write.prop]))} -> ${resultText(result)}`)
       track(person, what, false, result)
     }
@@ -169,10 +182,22 @@ export function crowdOf(
         { node: made, prop: "box", value: placed(choice) },
       ])
     }
-    if (kind === 4) return push("delete", [{ node: target, prop: "parent", value: null }])
+    if (kind === 4) return push("delete", [{ node: choice % 3 === 0 ? frame : target, prop: "parent", value: null }])
     if (kind === 5)
-      return push("reparent", [{ node: card, prop: "parent", value: under(choice % 2 === 0 ? frame : slide) }])
+      return push("reparent", [
+        { node: card, prop: "parent", value: under(choice % 2 === 0 ? frame : slide) },
+        ...(choice % 4 < 2 ? [] : [{ node: card, prop: "fills" as const, value: paint(choice) }]),
+      ])
+    if (kind === 12) {
+      const other = targets[(choice + 1) % targets.length] ?? target
+      return push("restyle", [
+        ...restyled(target, choice, value),
+        ...(other === target ? [] : restyled(other, choice + 1, `${value}b`)),
+        { node: target, prop: "box", value: placed(choice) },
+      ])
+    }
     if (kind === 6 || kind === 7) {
+      if (page !== undefined) page.made = []
       const result = kind === 6 ? deck.undo() : deck.redo()
       label(`${kind === 6 ? "undo" : "redo"} -> ${resultText(result)}`)
       if (!result.ok && result.reason === "refused") schedule.count(`refused-${result.refused.refused}`)
@@ -183,11 +208,24 @@ export function crowdOf(
     label(`undo run ${run}`)
     void deck.undoRun(run).then((result) => {
       schedule.note(`  ${page?.name ?? person.name} undo run ${run} -> ${resultText(result)}`)
+      if (result.ok && page !== undefined) page.made = []
       track(person, "undo run", true, result)
     })
   }
 
   return { people, open, leave, act, resultText }
+}
+
+function agentWrites(target: doom.NodeId, choice: number, made: number): doom.Write[] {
+  const kind = Math.floor(choice / 4) % 4
+  if (kind === 0) return [{ node: target, prop: "name", value: `agent${String(made)}` }]
+  if (kind === 1) return [{ node: target, prop: "box", value: placed(500 + made) }]
+  if (kind === 2) return [{ node: target, prop: "fills", value: paint(made) }]
+  if (target === frame) return [{ node: target, prop: "fills", value: paint(made) }]
+  return [
+    { node: target, prop: "parent", value: under(Math.floor(choice / 16) % 2 === 0 ? frame : slide) },
+    { node: target, prop: "fills", value: paint(made) },
+  ]
 }
 
 export function agentOf(schedule: Schedule, server: DoomRemote) {
@@ -208,11 +246,7 @@ export function agentOf(schedule: Schedule, server: DoomRemote) {
       phase = "start"
     } else if (choice % 4 === 3) phase = "stop"
     const writes: doom.Write[] =
-      phase === "stop" || target === undefined
-        ? []
-        : choice % 2 === 0
-          ? [{ node: target, prop: "name", value: `agent${String((made += 1))}` }]
-          : [{ node: target, prop: "box", value: placed(500 + (made += 1)) }]
+      phase === "stop" || target === undefined ? [] : agentWrites(target, choice, (made += 1))
     const run = current
     if (phase === "stop") current = undefined
     schedule.note(

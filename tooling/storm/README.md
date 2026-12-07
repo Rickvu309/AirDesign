@@ -5,7 +5,7 @@
 ```sh
 pnpm storm                  # 1,600 seeds from the one this commit picks, as ci does (about 25 s)
 pnpm storm --seeds <n>      # run n seeds
-pnpm storm --minutes <n>    # run seeds for n minutes, for a longer hunt
+pnpm storm --minutes <n>    # run seeds for n minutes, for a longer hunt (0.5 is half a minute)
 pnpm storm --from <seed>    # start at this seed instead of the commit's
 pnpm storm --seed <n>       # replay one seed and save its draws
 pnpm storm --replay <file>  # replay a saved list of draws
@@ -22,6 +22,7 @@ The first failure of each rule is shrunk, to the fewest draws, steps and actors 
 
 ```
 fail edits-kept seed 6 step 200: a: type a5-4, delete a5-5 neither landed nor was told
+  a seed can hit a fault already on main: pnpm storm --seed 6 in a checkout of origin/main checks it
   shrunk to 125 draws over 60 steps with a, b: pnpm storm --replay ~/.cache/airdesign/storm/edits-kept-seed-6.json, or the whole seed anywhere: pnpm storm --seed 6
 ```
 
@@ -37,7 +38,7 @@ Every choice is one number drawn from a single list: which event runs next, whet
 - Stand-ins (`tests/storm/stand-ins.ts`): the network, where each request, answer and refusal is an event; the device, where each storage write commits as an event, a polite reload commits every write already called, and a crash drops them; the clock, timers and the turn replay's slices.
 - The server is `memoryDoomRemote` on the real landing code. The agent lands edits on it directly, in runs.
 
-The rules are in `tests/storm/rules.ts`. Each states only what the product promises; `tests/storm/rules.test.ts` keeps the false alarms that taught each rule its limits.
+The rules are in `tests/storm/rules.ts`. Each states only what the product promises; `tests/storm/rules.test.ts` keeps the false alarms that taught each rule its limits. The undo rules check values, not only that redo returns: an undo puts back every value the edit wrote and leaves the rest of each layer alone, except a value someone else wrote since, a layer someone else deleted since, and where a layer sits when it is in another frame than before (its size and colour still come back). A run's undo does the same for what the run wrote. A refused undo must not be refused the same way on the next press.
 
 ## Where the parts live
 

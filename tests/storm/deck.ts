@@ -25,7 +25,15 @@ export const words = (chars: string): doom.Text => ({
   alignV: "top",
 })
 
-export const placed = (x: number) => ({ x, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false })
+export const placed = (x: number) => ({
+  x,
+  y: 0,
+  w: 100 + (x % 5) * 20,
+  h: 50,
+  rotation: 0,
+  flipH: false,
+  flipV: false,
+})
 
 export const start: doom.Edit = {
   once: "start",

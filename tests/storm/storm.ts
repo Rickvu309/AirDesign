@@ -3,7 +3,17 @@ import { memoryDoomRemote } from "@airdesign/live"
 import { deckName, start } from "./deck.js"
 import { drawsFrom, type Source } from "./draws.js"
 import { agentOf, crowdOf, personKinds, type Person } from "./people.js"
-import { lostEdits, redoSkipsDeletedLayer, shownDiff, strayChange, type Finding } from "./rules.js"
+import {
+  lostEdits,
+  redoSkipsDeletedLayer,
+  runUnrestored,
+  shownDiff,
+  skippedMoves,
+  strayChange,
+  unrestored,
+  type Finding,
+  type Made,
+} from "./rules.js"
 import { scheduleOf } from "./schedule.js"
 
 export const actors = ["a", "b", "agent"] as const
@@ -147,24 +157,53 @@ export async function storm(options: Options): Promise<Outcome> {
     }
   }
 
-  async function undoProbe(person: Person) {
+  async function landedOnce(once: string, fold: doom.Doom): Promise<readonly doom.Write[]> {
+    const at = fold.onces.get(once)
+    const log = at === undefined ? undefined : await server.since({ deck: deckName, rev: at - 1 })
+    const landed = log?.ok === true ? (log.edits[0] as doom.Landed | undefined) : undefined
+    return landed?.once === once ? landed.writes : []
+  }
+
+  async function checkedUndo(person: Person, made: Made | undefined) {
     const before = deckOf(person).view()
     const undone = deckOf(person).undo()
     schedule.note(`-- probe undo -> ${crowd.resultText(undone)}`)
     await rest()
+    if (!undone.ok && undone.reason === "refused") {
+      const again = deckOf(person).undo()
+      schedule.note(`-- probe undo again -> ${crowd.resultText(again)}`)
+      await rest()
+      if (!again.ok && again.reason === "refused" && again.refused.refused === undone.refused.refused)
+        stop({ rule: "undo-drains", detail: `undo refused ${again.refused.refused} twice` })
+    }
+    if (!undone.ok || made === undefined) return undone
+    const after = await serverFold()
+    const missed = unrestored({ ...made, writes: await landedOnce(made.once, after) }, before, after)
+    if (missed !== undefined) stop({ rule: "undo-restores", detail: `undo of ${made.once} left ${missed}` })
+    schedule.count("probe-undo-restores")
+    return undone
+  }
+
+  async function undoProbe(person: Person) {
+    const before = deckOf(person).view()
+    let top: Made | undefined
+    for (const made of person.page!.made.toReversed())
+      if ((await landedOnce(made.once, before)).length > 0) {
+        top = made
+        break
+      }
+    const undone = await checkedUndo(person, top)
     if (!undone.ok) return
     const redone = deckOf(person).redo()
     schedule.note(`-- probe redo -> ${crowd.resultText(redone)}`)
     await rest()
     if (redone.ok) {
-      const differs = shownDiff(before, deckOf(person).view())
+      const undid = await landedOnce(undone.once, deckOf(person).view())
+      const differs = shownDiff(before, deckOf(person).view(), skippedMoves(before, undid))
       if (differs !== undefined) stop({ rule: "undo-redo", detail: `differs at ${differs}` })
       return
     }
-    const rev = (await serverFold()).onces.get(undone.once)
-    const log = rev === undefined ? undefined : await server.since({ deck: deckName, rev: rev - 1 })
-    const writes = log?.ok === true ? ((log.edits[0] as doom.Landed | undefined)?.writes ?? []) : []
-    if (!redoSkipsDeletedLayer(before, writes))
+    if (!redoSkipsDeletedLayer(before, await landedOnce(undone.once, await serverFold())))
       stop({ rule: "undo-redo", detail: `redo after undo answered ${crowd.resultText(redone)}` })
     schedule.count("probe-redo-skips-deleted-layer")
   }
@@ -195,6 +234,16 @@ export async function storm(options: Options): Promise<Outcome> {
     const after = await converged("after the run's undo")
     const stray = strayChange(fold, after, written)
     if (stray !== undefined) stop({ rule: "run-undo-own", detail: `${run} changed ${stray}` })
+    const edits = answer.ok
+      ? (answer.edits as doom.RunEdit[]).map((edit, at) => ({
+          ...edit,
+          replaced: answer.replaced[at] as doom.Replaced[],
+        }))
+      : []
+    const log = await server.since({ deck: deckName, rev: edits[0] === undefined ? fold.rev : edits[0].rev - 1 })
+    const missed = runUnrestored(edits, result, log.ok ? (log.edits as doom.Landed[]) : [], fold, after)
+    if (missed !== undefined) stop({ rule: "run-undo-restores", detail: `${run}: ${missed}` })
+    schedule.count("probe-run-undo-restores")
   }
 
   try {
