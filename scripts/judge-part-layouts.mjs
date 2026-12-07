@@ -271,7 +271,10 @@ const layouts = new Map([
       specimenScales: [1, 0.92, 0.92],
     },
   ],
-  ["picture-mask", { ...byColumn, explicitHardCases: true, ink: { top: 16 } }],
+  [
+    "picture-mask",
+    { ...byColumn, explicitHardCases: true, columns: [234, 676, 1226], widths: [396, 504, 616], ink: { top: 16 } },
+  ],
   ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"], emptyHeight: 72 }],
   [

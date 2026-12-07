@@ -2,7 +2,7 @@ const box = (w, h) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: fal
 const fixed = { w: "fixed", h: "fixed" }
 const sides = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 
-const widths = [364, 464, 552]
+const widths = [384, 492, 604]
 const photoHeight = 416
 
 function mask(kit, name, picture, width, children) {
