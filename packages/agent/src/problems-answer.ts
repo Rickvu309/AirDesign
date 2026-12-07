@@ -5,6 +5,7 @@ import { namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
+import { pictureProblems } from "./picture-quality.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
 
@@ -200,7 +201,7 @@ export async function layoutOf(
                   ...lineProblems(fold, layers),
                 ],
           pictured:
-            layers === undefined ? [] : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures, problemRules),
+            layers === undefined ? [] : pictureProblems(fold, new Map([[slide, layers]]), pictures, problemRules),
           unread: doom.unmeasuredTexts(fold, [slide], missing),
         }
         found.set(slide, check)

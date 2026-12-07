@@ -99,7 +99,6 @@ door:
     src/path-segments.ts: [PathSegment, pathSegments]
     src/picture-crop.ts: [ImageCrop, coverCrop, cropSides]
     src/picture-fit.ts: [pictureFit]
-    src/picture-problems.ts: [PictureProblem, pictureProblems]
     src/place-slide.ts: [Bounds, Corners, PlacedBox, placeBox]
     src/placeholder-words.ts: [Draw, PlaceholderVocabulary]
     src/placement-rules.ts: [PlacementRules]

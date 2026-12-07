@@ -1,10 +1,13 @@
-import { propOf } from "./doom-walk.js"
-import type { Doom } from "./doom.js"
-import { type NodeId, readNodeId } from "./ids.js"
-import type { Natural } from "./intent-draft.js"
-import type { ProblemRules } from "./layout-problems.js"
-import type { ImagePaint } from "./paint.js"
-import type { Resolved } from "./resolved.js"
+import {
+  type Doom,
+  type ImagePaint,
+  type Natural,
+  type NodeId,
+  type ProblemRules,
+  type Resolved,
+  propOf,
+  readNodeId,
+} from "@airdesign/doom"
 
 export type PictureProblem = { readonly node: NodeId } & (
   | { readonly code: "missing-image" }

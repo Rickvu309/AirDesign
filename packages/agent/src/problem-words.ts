@@ -1,19 +1,15 @@
 import * as doom from "@airdesign/doom"
 import { type IconProblem, type LineProblem, variablesOf } from "@airdesign/taste"
 
+import type { PictureProblem } from "./picture-quality.js"
+
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
   readonly node: doom.NodeId
   readonly layers: readonly doom.NodeId[]
 }
 
-export type Finding =
-  | doom.LayoutProblem
-  | doom.PictureProblem
-  | doom.ThemeProblem
-  | IconProblem
-  | LineProblem
-  | DroppedEdits
+export type Finding = doom.LayoutProblem | PictureProblem | doom.ThemeProblem | IconProblem | LineProblem | DroppedEdits
 export type Problem = Finding & { readonly note: string }
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
