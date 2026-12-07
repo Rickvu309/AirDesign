@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest"
 import {
   type Deck,
   type Drawn,
+  type Feed,
+  leavesOf,
   measure,
   placedFresh,
   rebuilt,
@@ -56,18 +58,33 @@ function judged(key: string, found: readonly string[]) {
   )
 }
 
+const propKey = (block: string, deck: Saved, at: readonly (string | number)[]) =>
+  `${caseKey("data change", block, deck)}, at ${at.join(".")}`
+
+function skipped(key: string, skip: (note: string) => void, why: string) {
+  expect(expected[key], `${key} is listed in expected-faults.json but skipped: ${why}`).toBeUndefined()
+  skip(why)
+}
+
 export function testExpectedFaults() {
   it("lists only cases the corpus holds, each finding under a known kind", () => {
     const held = new Set(
       corpus.flatMap((deck) => {
         const nodes = Object.values(
-          (deck.stored.fold as { readonly nodes: Readonly<Record<string, { readonly origin?: { block: string } }>> })
-            .nodes,
+          (
+            deck.stored.fold as {
+              readonly nodes: Readonly<Record<string, { readonly origin?: { block: string; props: unknown } }>>
+            }
+          ).nodes,
         )
         return nodes.flatMap(({ origin }) =>
           origin === undefined
             ? []
-            : [caseKey("data change", origin.block, deck), caseKey("style switch", origin.block, deck)],
+            : [
+                caseKey("data change", origin.block, deck),
+                caseKey("style switch", origin.block, deck),
+                ...leavesOf(origin.props).map(({ path: at }) => propKey(origin.block, deck, at)),
+              ],
         )
       }),
     )
@@ -80,7 +97,74 @@ export function testExpectedFaults() {
   })
 }
 
-export function testSavedDecks(decks: readonly Saved[]) {
+function blocksOf(deck: Saved, opened: doom.Doom) {
+  const look = doom.deckOf(opened)
+  return doom.slidesOf(opened).flatMap((slide) => {
+    const alone = once(() => slideOnly(deck.stored.fold, slide.id))
+    return doom.childrenOf(opened, slide.id).flatMap((root) => {
+      const origin = doom.propOf(root, "origin")
+      if (origin === undefined) return []
+      const { w, h } = doom.propOf(root, "box")!
+      const room = { w, h }
+      return [
+        {
+          root,
+          origin,
+          room,
+          look,
+          before: once((): Drawn => ({ fold: alone(), root: alone().nodes.get(root.id)! })),
+          today: once(() => placedFresh(origin.block, origin.props, look, room)),
+          ...textFeeds({ fold: opened, root }, origin.props),
+        },
+      ]
+    })
+  })
+}
+type Block = ReturnType<typeof blocksOf>[number]
+
+function testPropChanges(deck: Saved, block: Block, feeds: readonly Feed[]) {
+  const { origin, look, room } = block
+  for (const feed of feeds) {
+    const key = propKey(origin.block, deck, feed.path)
+    it(key, ({ skip }) => {
+      const today = block.today()
+      if (typeof today === "string") return skipped(key, skip, "a block placed today refuses the saved props")
+      const before = block.before()
+      const [top, ...inside] = feed.path
+      const words = wordsFor(feed.words)
+      const asked = { [top!]: withLeaf((origin.props as Readonly<Record<string, unknown>>)[top!], inside, words) }
+      const todayAfter = placedFresh(origin.block, { ...origin.props, ...asked }, look, room)
+      if (typeof todayAfter === "string") return skipped(key, skip, "a block placed today refuses the new words")
+      if (!shows(todayAfter, words)) return skipped(key, skip, "a block placed today does not show the new words")
+      const after = rebuilt(before.fold, before.root, asked)
+      return judged(
+        key,
+        typeof after === "string"
+          ? [`refused rebuild: ${after}`]
+          : changeFindings({
+              before,
+              after: { fold: after, root: after.nodes.get(before.root.id)! },
+              todayBefore: today,
+              todayAfter,
+              fed: feed.layer.node.id,
+              words,
+            }),
+      )
+    })
+  }
+}
+
+function testLaterProps(decks: readonly Saved[]) {
+  for (const deck of decks) {
+    const opened = doom.readFold(deck.stored.fold)
+    if (opened === undefined) continue
+    describe(`${deck.label}, every prop after the first`, () => {
+      for (const block of blocksOf(deck, opened)) testPropChanges(deck, block, block.feeds.slice(1))
+    })
+  }
+}
+
+export function testSavedDecks(decks: readonly Saved[], props: "first" | "every") {
   for (const deck of decks) {
     const opened = doom.readFold(deck.stored.fold)
     describe(deck.label, () => {
@@ -91,55 +175,27 @@ export function testSavedDecks(decks: readonly Saved[]) {
           expect(doom.resolveSlide(opened!, slide.id, measure)).not.toEqual([])
       })
       if (opened === undefined) return
-      const look = doom.deckOf(opened)
-      const styled: Deck = { theme: restyledTo.theme, size: look.size }
+      const styled: Deck = { theme: restyledTo.theme, size: doom.deckOf(opened).size }
       const variables = variablesOf(styled.theme, styled.size)
       const switched = once(() => restyled(opened, restyledTo.theme))
-      const roots = doom
-        .slidesOf(opened)
-        .flatMap((slide) =>
-          doom.childrenOf(opened, slide.id).flatMap((node) => (doom.propOf(node, "origin") ? [{ slide, node }] : [])),
-        )
-      for (const { slide, node: root } of roots) {
-        const origin = doom.propOf(root, "origin")!
-        const { w, h } = doom.propOf(root, "box")!
-        const room = { w, h }
-        const saved: Drawn = { fold: opened, root }
-        const alone = once(() => slideOnly(deck.stored.fold, slide.id))
+      for (const block of blocksOf(deck, opened)) {
+        const { origin, root, room } = block
 
         const change = caseKey("data change", origin.block, deck)
         it(change, ({ task }) => {
-          const today = placedFresh(origin.block, origin.props, look, room)
+          const today = block.today()
           if (typeof today === "string") {
-            Object.assign(task.meta, { savedDeck: { judged: true, older: true } })
+            Object.assign(task.meta, { savedDeck: { older: true } })
             return judged(change, [`refused rebuild: ${today}`])
           }
-          const before: Drawn = { fold: alone(), root: alone().nodes.get(root.id)! }
-          const older = !sameDrawing(before, today)
-          for (const feed of textFeeds(before, today, origin.props)) {
-            const [top, ...inside] = feed.path
-            const words = wordsFor(feed.words)
-            const asked = { [top!]: withLeaf((origin.props as Readonly<Record<string, unknown>>)[top!], inside, words) }
-            const todayAfter = placedFresh(origin.block, { ...origin.props, ...asked }, look, room)
-            if (typeof todayAfter === "string" || !shows(todayAfter, words)) continue
-            const after = rebuilt(before.fold, before.root, asked)
-            Object.assign(task.meta, { savedDeck: { judged: true, older } })
-            if (typeof after === "string") return judged(change, [`refused rebuild: ${after}`])
-            return judged(
-              change,
-              changeFindings({
-                before,
-                after: { fold: after, root: after.nodes.get(root.id)! },
-                todayBefore: today,
-                todayAfter,
-                fed: feed.layer.node.id,
-                words,
-              }),
-            )
-          }
-          Object.assign(task.meta, { savedDeck: { judged: false, older } })
+          Object.assign(task.meta, { savedDeck: { older: !sameDrawing(block.before(), today) } })
           return judged(change, [])
         })
+        for (const { path: at, why } of block.skips) {
+          const key = propKey(origin.block, deck, at)
+          it(key, ({ skip }) => skipped(key, skip, why))
+        }
+        testPropChanges(deck, block, props === "first" ? block.feeds.slice(0, 1) : block.feeds)
 
         const switching = caseKey("style switch", origin.block, deck)
         it(switching, () => {
@@ -147,7 +203,7 @@ export function testSavedDecks(decks: readonly Saved[]) {
           judged(
             switching,
             switchFindings(
-              saved,
+              { fold: opened, root },
               { fold: after, root: after.nodes.get(root.id)! },
               () => {
                 const fresh = placedFresh(origin.block, origin.props, styled, room)
@@ -160,4 +216,10 @@ export function testSavedDecks(decks: readonly Saved[]) {
       }
     })
   }
+}
+
+export function testFullPart(part: number, of: number) {
+  const mine = (decks: readonly Saved[]) => decks.filter((_, index) => index % of === part - 1)
+  testSavedDecks(mine(rest), "every")
+  testLaterProps(mine(sample))
 }

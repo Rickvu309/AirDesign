@@ -150,7 +150,7 @@ export const sameDrawing = (saved: Drawn, fresh: Drawn) =>
 
 type Leaf = { readonly path: readonly (string | number)[]; readonly words: string }
 
-function leavesOf(value: unknown, at: readonly (string | number)[] = []): readonly Leaf[] {
+export function leavesOf(value: unknown, at: readonly (string | number)[] = []): readonly Leaf[] {
   if (typeof value === "string") return value.trim() === "" ? [] : [{ path: at, words: value }]
   if (Array.isArray(value)) return value.flatMap((each, index) => leavesOf(each, [...at, index]))
   if (typeof value === "object" && value !== null)
@@ -166,20 +166,26 @@ export function withLeaf(value: unknown, [head, ...rest]: readonly (string | num
 }
 
 export type Feed = { readonly path: readonly (string | number)[]; readonly words: string; readonly layer: Layer }
+export type Skip = { readonly path: readonly (string | number)[]; readonly why: string }
 
-export function textFeeds(saved: Drawn, today: Drawn, props: object): readonly Feed[] {
+export function textFeeds(
+  saved: Drawn,
+  props: object,
+): { readonly feeds: readonly Feed[]; readonly skips: readonly Skip[] } {
   const leaves = leavesOf(props)
   const layers = layersOf(saved).filter(({ node }) => charsOf(node) !== undefined)
-  const todays = matched(saved, today)
-  const feeds = leaves.flatMap((leaf) => {
-    if (leaves.some((other) => other !== leaf && other.words === leaf.words)) return []
+  const sorted = leaves.map((leaf): Feed | Skip => {
+    if (leaves.some((other) => other !== leaf && other.words === leaf.words))
+      return { path: leaf.path, why: "another prop has the same words" }
     const holding = layers.filter(({ node }) => plain(charsOf(node)!).includes(plain(leaf.words)))
-    if (holding.length !== 1) return []
-    const layer = holding[0]!
-    const drawnToday = canon(doom.propOf(layer.node, "text")) === canon(doom.propOf(todays.get(layer.node.id), "text"))
-    return [{ ...leaf, layer, drawnToday }]
+    if (holding.length === 0) return { path: leaf.path, why: "no text layer shows its words" }
+    if (holding.length > 1) return { path: leaf.path, why: "more than one text layer shows its words" }
+    return { ...leaf, layer: holding[0]! }
   })
-  return [...feeds.filter((each) => !each.drawnToday), ...feeds.filter((each) => each.drawnToday)]
+  return {
+    feeds: sorted.filter((each): each is Feed => "layer" in each),
+    skips: sorted.filter((each): each is Skip => "why" in each),
+  }
 }
 
 type StoredFold = {
