@@ -7,7 +7,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - The app paints before the network. After a UI action, wait for the server copy with `expect.poll` on `doomRoutes.open` or `deckRoutes.list` before you call it saved.
 - Every feature that changes data proves it through a second view: the server copy, Home after a reload, or Trash.
 - When an entry point is not reachable in this stack, report it as not verified with the reason. Do not report it as verified through another path.
-- A seam no journey covers is driven with a scratch journey, `$V journey <run> ~/tmp/<name>.mjs`. Pin a fault it finds as a `test.fail` in the nearest browser spec.
+- A seam no journey covers is driven with `$V drive <run> <step>...`, or a scratch journey, `$V journey <run> ~/tmp/<name>.mjs`, when steps cannot say it. Pin a fault it finds as a `test.fail` in the nearest browser spec.
 
 ## Features
 

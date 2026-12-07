@@ -23,7 +23,15 @@ Other agents share the machine. Run one journey at a time, never beside your own
 
 Read `features/README.md` before driving. It maps each user feature to its journeys and steps.
 
-To prove what no journey covers, write a file that exports `default async function drive(kit)`, and run it by its path. The kit gives you these:
+To prove what no journey covers, drive it with short steps before you write a script:
+
+```sh
+$V drive <run> "new deck" "agent insert({ parent: get().slides[0], kind: \"text\", text: \"Churn fell\" })" "select Churn fell" "press Mod+z" "see no Churn fell" "shot canvas"
+```
+
+Each step is a few words; `$V drive <run> x` lists them. It prints each picture's path; `--json` gives every step's result, `--steps <file>` reads one step per line. A failed step names what it looked for, the closest controls on the page, and a picture, and exits 1; a setup error exits 2. Steps sign in as one proof account per run, so `open last` picks up the deck the previous drive left: look at a picture, then drive the next steps. `agent` runs `airdesign_execute` as a connected agent and waits until the open editor shows the run, and `{result}` passes the id it gave to the next step. Leave out the run and add `--base <ref>` (or `--before-run`, `--after-run`) to drive the same steps on the base and on this change and get paired pictures.
+
+When the steps cannot say it (held or failed replies, two tabs, offline, files, downloads), write a file that exports `default async function drive(kit)`, and run it by its path. The kit gives you these:
 
 - `page`, `context`: fresh Chromium at 1470x923, scale 2, reduced motion, `baseURL` at the run.
 - `signIn(email?)`: real email-code sign-in. Returns `{ email, cookie }`.
