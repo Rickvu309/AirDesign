@@ -124,7 +124,7 @@ describe("a deck with many deleted layers", () => {
 
     trip.cursor = true
     expect(await deck.catchUp()).toEqual({ ok: true })
-    expect(trip.opened.at(-1)?.held).toEqual([kept])
+    expect(trip.opened.at(-1)?.held).toEqual([kept, slide, row, deckNode])
     expect(deck.server().nodes.has(kept)).toBe(true)
 
     expect(deck.undo()).toMatchObject({ ok: true })

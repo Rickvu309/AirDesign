@@ -2,7 +2,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { createDoomDeck, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
+import { createDoomDeck, type DoomRemote, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
 import { describe, expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
 import * as view from "../specs/undo-deleted-frames/view.mjs"
@@ -54,7 +54,7 @@ const start: doom.Edit = {
   ],
 }
 
-async function join(remote: ReturnType<typeof memoryDoomRemote>, client: string, how: "create" | "open") {
+async function join(remote: DoomRemote, client: string, how: "create" | "open") {
   let next = 0
   const opened = await (how === "create" ? createDoomDeck : openDoomDeck)(remote, "deleted-frames", {
     once: () => `${client}-${(next += 1)}`,
@@ -85,7 +85,19 @@ const answers = {
 
 async function played(route: readonly { readonly action: string; readonly from: Spec; readonly to: Spec }[]) {
   const remote = memoryDoomRemote(start)
-  const mine = await join(remote, "a", "create")
+  const trip = { cursor: false }
+  const mine = await join(
+    {
+      ...remote,
+      since: async (body, signal) => {
+        if (!trip.cursor) return remote.since(body, signal)
+        trip.cursor = false
+        return { ok: false, refusal: "cursor" }
+      },
+    },
+    "a",
+    "create",
+  )
   const theirs = await join(remote, "b", "open")
   const edits = new Map<string, number>([["start", 0]])
   let landed = 0
@@ -108,6 +120,14 @@ async function played(route: readonly { readonly action: string; readonly from: 
       const pushed = mine.push(writes)
       if (!("once" in pushed)) throw new Error(`the step sent nothing: ${JSON.stringify(pushed)}`)
       named(pushed.once)
+    } else if (action === "OtherDelete" && to.reopen !== "no") {
+      await theirs.catchUp()
+      const pushed = theirs.push([{ node: Number(to.gone) === 1 ? outer : inner, prop: "parent", value: null }])
+      if (!("once" in pushed)) throw new Error(`the other tab sent nothing: ${JSON.stringify(pushed)}`)
+      named(pushed.once)
+      expect(await theirs.sync()).toEqual({ ok: true })
+      trip.cursor = true
+      expect(await mine.catchUp()).toEqual({ ok: true })
     } else if (action === "OtherDelete")
       await fromTheirs([{ node: Number(to.gone) === 1 ? outer : inner, prop: "parent", value: null }])
     else if (action === "OtherPaint") await fromTheirs([paint(Number(to.cK))])
@@ -127,9 +147,11 @@ async function played(route: readonly { readonly action: string; readonly from: 
     expect(await mine.sync()).toEqual({ ok: true })
   }
   const now = mine.view()
+  const whole = await remote.open({ deck: "deleted-frames" })
+  if (!whole.ok) throw new Error(JSON.stringify(whole))
   const writerOf = (prop: "parent" | "fills") => {
     const writer = now.revs.get(card)?.get(prop)
-    const once = [...now.onces].find(([, rev]) => rev === writer)?.[0]
+    const once = [...whole.fold.onces].find(([, rev]) => rev === writer)?.[0]
     return once === undefined ? -1 : (edits.get(once) ?? -1)
   }
   const seen: Seen = {
@@ -159,7 +181,14 @@ async function replayed(graph: Graph, failures: string[]) {
   type Leg = { readonly action: string; readonly from: Spec; readonly to: Spec }
   const paths = new Map<string, readonly Leg[]>(firsts.map((name) => [name, []]))
   const queued = [...firsts]
-  const seen = { starts: firsts.length, edges: 0, backUnderDeleted: 0, colourWithoutMove: 0, broughtBack: 0 }
+  const seen = {
+    starts: firsts.length,
+    edges: 0,
+    backUnderDeleted: 0,
+    colourWithoutMove: 0,
+    broughtBack: 0,
+    backAfterReopen: 0,
+  }
   while (queued.length > 0) {
     const from = queued.shift() as string
     const source = graph.states.get(from) as Spec
@@ -183,6 +212,8 @@ async function replayed(graph: Graph, failures: string[]) {
         seen.backUnderDeleted += 1
       if (pressed && source.pK === target.pK && source.cK !== target.cK) seen.colourWithoutMove += 1
       if (edge.action === "OtherUndo" && Number(source.pK) === 2) seen.broughtBack += 1
+      if (pressed && source.reopen === "held" && Number(source.pK) === -1 && Number(target.pK) === 2)
+        seen.backAfterReopen += 1
       if (!paths.has(edge.to)) {
         paths.set(edge.to, route)
         queued.push(edge.to)
@@ -195,7 +226,7 @@ async function replayed(graph: Graph, failures: string[]) {
 }
 
 describe("undo deleted frames replay", () => {
-  it("drives every edge of a card's steps, another tab's delete, paint and undo, and the person's undo and redo through the real device deck", async () => {
+  it("drives every edge of a card's steps, another tab's delete seen or met on a reopen, paint and undo, and the person's undo and redo through the real device deck", async () => {
     assertJar(jarPath())
     const spec = topics(root).find((topic: { name: string }) => topic.name === "undo-deleted-frames")
     if (spec === undefined) throw new Error("no undo-deleted-frames spec")
@@ -210,5 +241,6 @@ describe("undo deleted frames replay", () => {
     expect(seen.backUnderDeleted).toBeGreaterThan(0)
     expect(seen.colourWithoutMove).toBeGreaterThan(0)
     expect(seen.broughtBack).toBeGreaterThan(0)
+    expect(seen.backAfterReopen).toBeGreaterThan(0)
   }, 120_000)
 })

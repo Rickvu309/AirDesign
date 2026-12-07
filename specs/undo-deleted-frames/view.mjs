@@ -1,6 +1,6 @@
 const steps = {
   PersonStep: "the person drags the card K into frame H, and may paint it in the same edit, or deletes K",
-  OtherDelete: "another tab deletes frame F or frame G",
+  OtherDelete: "another tab deletes frame F or frame G, which this tab may hear of only by reopening the deck",
   OtherPaint: "another tab paints K",
   OtherUndo: "another tab presses Ctrl+Z, which brings back the frame it deleted",
   Undo: "the person presses Ctrl+Z",
@@ -17,7 +17,8 @@ const depth = (stack) => (stack === 0 ? 0 : 1 + depth(Math.floor(stack / 8)))
 export const state = (v) =>
   `${v.pK === -1 ? "K is deleted" : `K is in ${names[v.pK]}`} (by ${writer(v, v.wK)}), ` +
   `${paints[v.cK]} (by ${writer(v, v.wC)})` +
-  `${v.gone === 0 ? "" : `, ${names[v.gone]} is deleted`}; ` +
+  `${v.gone === 0 ? "" : `, ${names[v.gone]} is deleted`}` +
+  `${v.reopen === "no" ? "" : v.reopen === "held" ? " (the tab reopened and kept it)" : " (the tab reopened without it)"}; ` +
   `${depth(v.us)} undo and ${depth(v.rs)} redo steps` +
   `${v.told === "none" ? "" : `; the last press: ${v.told}`}`
 
