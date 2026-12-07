@@ -71,6 +71,10 @@ const failureLines = (output) => {
   return [...tests, ...causes]
 }
 
+const drawn = (file) => /^(packages\/(taste|doom)\/|tooling\/skiair\/|skiair\.config\.mjs$)/.test(file)
+
+const drawsCommit = (commit) => commit.files.some(drawn)
+
 const counted = (count) => `${count} ${count === 1 ? "commit" : "commits"}`
 
 const rebaseAdvice =
@@ -113,10 +117,23 @@ export const premergeRecheck = async ({ git, gh, repository, head, gate, now = D
     .split("\n")
     .filter((file) => file !== "")
   const verdicts = verdictRecheckNeeded({ changed, moved })
+  const drawings = changed.some(drawn) && moved.some(drawsCommit)
   const started = now()
-  const ran = await gate({ commit, main, verdicts })
+  const ran = await gate({ commit, main, verdicts, drawings })
   const seconds = `${Math.round((now() - started) / 1000)} s`
   const where = `${short(head)} merged with origin/main ${short(main)}`
+  if (ran.status === 0 && ran.drawings !== undefined && ran.drawings !== 0)
+    return {
+      ok: false,
+      main,
+      lines: [
+        `${where} passes pnpm gate but pnpm skiair:all finds a drawing unlike its gold in ${seconds}. ${gained}.`,
+        "Main changed what taste or Doom draws after ci ran. After the rebase, run pnpm skiair:all and accept only the units main's change explains. Main gained:",
+        ...firstOf(moved.filter(drawsCommit)),
+        ...(ran.log === undefined ? [] : [`The whole output is in ${ran.log}`]),
+        rebaseAdvice,
+      ],
+    }
   if (ran.status === 0 && ran.verdicts !== undefined && ran.verdicts.status !== 0)
     return {
       ok: false,
@@ -155,7 +172,7 @@ export const premergeRecheck = async ({ git, gh, repository, head, gate, now = D
 
 export const scratchGate =
   ({ git, folder = path.join(os.homedir(), "tmp", "recheck") }) =>
-  async ({ commit, main, verdicts = false }) => {
+  async ({ commit, main, verdicts = false, drawings = false }) => {
     fs.mkdirSync(folder, { recursive: true })
     const dir = path.join(folder, commit.slice(0, 12))
     const log = `${dir}.log`
@@ -180,13 +197,14 @@ export const scratchGate =
       const installed = await step("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"])
       const status =
         installed === 0 ? await step(process.execPath, ["scripts/gate.mjs", "--base", main, "--all"]) : installed
-      if (status !== 0 || !verdicts) return { status, output: fs.readFileSync(log, "utf8"), log }
+      const drawn = status === 0 && drawings ? { drawings: await step("pnpm", ["skiair:all"]) } : {}
+      if (status !== 0 || !verdicts) return { status, output: fs.readFileSync(log, "utf8"), log, ...drawn }
       const judged = await step("pnpm", ["exec", "vitest", "run", verdictTest], {
         ...process.env,
         VERDICT_COUNTS_FILE: countsFile,
       })
       const counts = readCounts(fs.existsSync(countsFile) ? fs.readFileSync(countsFile, "utf8") : "")
-      return { status, output: fs.readFileSync(log, "utf8"), log, verdicts: { status: judged, counts } }
+      return { status, output: fs.readFileSync(log, "utf8"), log, verdicts: { status: judged, counts }, ...drawn }
     } finally {
       fs.closeSync(out)
       fs.rmSync(countsFile, { force: true })
