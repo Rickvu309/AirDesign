@@ -81,7 +81,7 @@ const pr970 = replay()
 const caught = await pr970.run()
 same("the replay of pull request 970 on main 2a7448aa0 fails the recheck", caught.ok, false)
 same("the gate runs once, on the merge of the head and the newest main, against that main", pr970.gated, [
-  { commit: "recheck1111", main: shortcuts, verdicts: false },
+  { commit: "recheck1111", main: shortcuts, verdicts: false, drawings: false },
 ])
 same(
   "the merge is one commit on main holding the merged tree, so the gate's linear-branch rule judges it as a rebase",
@@ -221,3 +221,19 @@ same("a pull request with no taste file does not ask for the verdict test", else
 const quiet = replay({ moved: shortcutsCommit, changed: tastePull, gate: passingGate })
 await quiet.run()
 same("a taste pull request does not ask for it when main gained no taste change", quiet.gated[0].verdicts, false)
+
+const redrawn = replay({ moved: pinCommit, changed: tastePull, gate: { ...passingGate, drawings: 1 } })
+const unlike = await redrawn.run()
+same("a taste pull request meeting a taste change on main asks for every drawing", redrawn.gated[0].drawings, true)
+same(
+  "a drawing unlike its gold refuses although the gate passed, and says what to run",
+  [unlike.ok, unlike.lines.some((line) => line.includes("run pnpm skiair:all and accept only"))],
+  [false, true],
+)
+same(
+  "and names the commit main gained",
+  unlike.lines.some((line) => line.includes("Polish the map pin")),
+  true,
+)
+same("a pull request with no drawn file does not ask for the drawings", elsewhere.gated[0].drawings, false)
+same("nor does one whose main gained nothing drawn", quiet.gated[0].drawings, false)
