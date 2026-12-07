@@ -1,0 +1,65 @@
+import { readFileSync } from "node:fs"
+import { same } from "../../scripts/same.mjs"
+import adapter, { goldFolder } from "./adapter.mjs"
+import config from "../../skiair.config.mjs"
+
+const starts = adapter
+  .units()
+  .filter(({ kind }) => kind === "start")
+  .map(({ id }) => id)
+
+same(
+  "every block, part, kit piece and slide start is a unit",
+  [...new Set(adapter.units().map(({ kind }) => kind))].sort(),
+  ["block", "kit", "part", "start"],
+)
+same(
+  "a block's samples are cases of each look",
+  adapter.looks({ id: "block/bar" }).filter(({ id }) => id === "consulting.wide"),
+  ["single", "grouped", "stacked", "100%"].map((sample) => ({ id: "consulting.wide", case: sample })),
+)
+same(
+  "gold lives in one file per unit under the taste package, inside the config's gold globs",
+  [adapter.goldPath({ id: "block/bar" }), config.gold],
+  [`${goldFolder}/block/bar.gold.json`, [`${goldFolder}/**/*.gold.json`]],
+)
+same(
+  "the gold names its unit",
+  JSON.parse(readFileSync(new URL(`../../${goldFolder}/part/axis.gold.json`, import.meta.url), "utf8")).unit,
+  "part/axis",
+)
+same("a change no drawing reads reaches no unit", adapter.reach(["apps/web/src/editing/pack.yml", "AGENTS.md"]), [])
+same(
+  "a test, a card or a gold file reaches no unit",
+  adapter.reach([
+    "packages/taste/src/agenda-block.test.ts",
+    "packages/doom/src/edit-cost.test.ts",
+    "packages/taste/files/cards/bar.json",
+    `${goldFolder}/block/bar.gold.json`,
+  ]),
+  [],
+)
+same(
+  "a block's own file reaches that block and the slide starts, which place blocks",
+  adapter.reach(["packages/taste/src/blocks/agenda.ts"]),
+  ["block/agenda", ...starts].sort(),
+)
+same("a kit piece reaches itself", adapter.reach(["packages/taste/files/procedures/kit/cloud-zone.json"]), [
+  "kit/cloud-zone",
+])
+same(
+  "a slide start's content reaches the slide starts",
+  adapter.reach(["packages/taste/src/start-content.ts"]),
+  starts.toSorted(),
+)
+same(
+  "Doom, this adapter, a style and the shared variables reach every unit",
+  [
+    adapter.reach(["packages/doom/src/index.ts"]),
+    adapter.reach(["tooling/skiair/adapter.mjs"]),
+    adapter.reach(["packages/taste/files/procedures/choose-style/styles/consulting.json"]),
+    adapter.reach(["packages/taste/files/variables/core.json"]),
+  ],
+  [undefined, undefined, undefined, undefined],
+)
+console.log("skiair adapter tests passed")

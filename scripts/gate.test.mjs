@@ -425,6 +425,21 @@ same("the script-tests step runs only the chosen files", ofName(full, "script-te
   ["scripts/tooling-tests.mjs", "scripts/land.test.mjs"],
 ])
 same(
+  "a taste or Doom change checks the drawings it reaches if few, an editor change none, and ci every drawing",
+  [
+    ofName(checkSteps.affectedGateStages({ packages: ["packages/taste"] }), "same-drawings"),
+    ofName(checkSteps.affectedGateStages({ packages: ["packages/doom"] }), "same-drawings")?.[2],
+    ofName(full, "same-drawings"),
+    ofName(checkSteps.stagesFor("source", true), "same-drawings"),
+  ],
+  [
+    ["same-drawings", "node", ["tooling/skiair/gate.mjs"]],
+    ["tooling/skiair/gate.mjs"],
+    undefined,
+    ["same-drawings", "pnpm", ["skiair:all"]],
+  ],
+)
+same(
   "a docs change runs the cheap checks alone",
   checkSteps.affectedGateStages({ tests: [], tooling: [], packages: [] }),
   [],

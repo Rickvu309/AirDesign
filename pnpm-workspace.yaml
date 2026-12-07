@@ -33,6 +33,7 @@ minimumReleaseAgeExclude:
   - "@sentry/replay@11.23.0"
   - "@sentry/server-runtime-injection@11.23.0"
   - "@sentry/server-utils@11.23.0"
+  - skiair@0.2.0
 
 patchedDependencies:
   harfbuzzjs@1.6.4: patches/harfbuzzjs@1.6.4.patch

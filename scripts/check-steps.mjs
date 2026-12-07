@@ -101,6 +101,11 @@ const gateTooling = ({ tooling }, [name]) =>
 
 const stormReaches = ["packages/doom", "packages/live"]
 
+const drawingReaches = ["packages/doom", "packages/taste"]
+
+const gateDrawings = ({ packages }, [name, command]) =>
+  packages?.some((folder) => drawingReaches.includes(folder)) ? [name, "node", ["tooling/skiair/gate.mjs"]] : undefined
+
 const gateStorm = ({ packages }, [name, command, args]) =>
   packages?.some((folder) => stormReaches.includes(folder)) ? [name, command, args] : undefined
 
@@ -182,6 +187,14 @@ const rows = [
     command: "node",
     args: ["tooling/storm/storm.mjs"],
     gate: { order: 4, select: gateStorm },
+  },
+  {
+    name: "same-drawings",
+    kind: "tests",
+    command: "pnpm",
+    args: ["skiair:all"],
+    gate: { order: 5, select: gateDrawings },
+    showOnSuccess: true,
   },
   {
     name: "lint-rules",

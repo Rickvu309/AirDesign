@@ -19,6 +19,7 @@ layout:
   - playwright.production.config.ts
   - pnpm-lock.yaml
   - pnpm-workspace.yaml
+  - skiair.config.mjs
   - tsconfig.base.json
   - tsconfig.json
   - vitest.config.mts

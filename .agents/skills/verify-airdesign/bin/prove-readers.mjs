@@ -48,14 +48,16 @@ export const readVitest = (ran) => {
   return read
 }
 
-export const readStale = (ran) => {
-  const counts = /verdict pairs: (\d+) failing/.exec(ran.output)
-  if (counts === null) return { status: "FAIL", evidence: tail(ran.output) || "the verdict count did not finish" }
-  const stale = /stale sheets: (.+)/.exec(ran.output)?.[1]
-  if (ran.status === 0 && stale === undefined) return { status: "PASS", evidence: "0 sheets with a changed drawing" }
+export const readSame = (ran) => {
+  const output = plain(ran.output)
+  const summary = /^\d+ drawings in \d+ units: .+$/m.exec(output)?.[0]
+  if (summary === undefined) return { status: "FAIL", evidence: tail(ran.output) || "the check did not finish" }
+  if (ran.status === 0) return { status: "PASS", evidence: summary }
+  const units = [...new Set([...output.matchAll(/^(?:changed|new|gone|error|card)\s+(\S+)/gm)].map(([, unit]) => unit))]
+  const more = units.length > 5 ? ` and ${String(units.length - 5)} more` : ""
   return {
     status: "FAIL",
-    evidence: stale === undefined ? `${counts[1]} failing verdict pairs` : `changed: ${stale}`,
+    evidence: units.length === 0 ? summary : `${summary}: ${units.slice(0, 5).join(", ")}${more}`,
   }
 }
 

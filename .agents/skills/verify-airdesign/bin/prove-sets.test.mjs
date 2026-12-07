@@ -3,7 +3,7 @@ import os from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { chunks, failedIn, failedTests, idleFiles, readNodeTest, reachedTests } from "./prove-reached.mjs"
-import { exitCode, notStarted, readBundle, readJourney, readStale, readVitest, says } from "./prove-readers.mjs"
+import { exitCode, notStarted, readBundle, readJourney, readSame, readVitest, says } from "./prove-readers.mjs"
 import {
   boxes,
   commandSets,
@@ -45,16 +45,12 @@ describe("the table", () => {
     for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
 
-  it("marks the stand-in with the tool it waits for, and gives every command box a timeout", () => {
-    const standIns = [...new Set(boxes.map(({ check }) => check))]
-      .map((check) =>
-        rowsOf("MOVE")
-          .concat(rowsOf("STORE"))
-          .find((row) => row.check === check),
-      )
-      .filter((row) => row?.standIn)
-      .map(({ standIn }) => standIn)
-    expect(standIns).toEqual(["skiair check"])
+  it("checks every drawing with skiair, and gives every command box a timeout", () => {
+    expect(
+      rowsOf("MOVE")
+        .find(({ box }) => box === "Look")
+        .shows({}),
+    ).toBe("pnpm skiair:all")
     expect(listSets().join("\n")).toContain("deck-view-size.mjs")
     for (const set of commandSets) for (const row of rowsOf(set)) expect(row.limit).toBeGreaterThan(0)
   })
@@ -110,12 +106,22 @@ describe("reading a box's result", () => {
     })
   })
 
-  it("names the sheets whose drawing changed", () => {
-    const output = "verdict pairs: 3 failing (ceiling 0), 0 provisional\nstale sheets: wide/bar, wide/pie\n"
-    expect(readStale({ status: 1, output })).toEqual({ status: "FAIL", evidence: "changed: wide/bar, wide/pie" })
-    expect(readStale({ status: 0, output: "verdict pairs: 0 failing (ceiling 0), 2 provisional\n" }).status).toBe(
-      "PASS",
-    )
+  it("names the units whose drawing changed", () => {
+    const output = [
+      "changed  block/bar     consulting.wide  grouped",
+      "changed  block/bar     consulting.standard  grouped",
+      "new      block/pie     consulting.wide",
+      "30 drawings in 2 units: 27 same, 2 changed, 1 new",
+    ].join("\n")
+    expect(readSame({ status: 1, output })).toEqual({
+      status: "FAIL",
+      evidence: "30 drawings in 2 units: 27 same, 2 changed, 1 new: block/bar, block/pie",
+    })
+    expect(readSame({ status: 0, output: "11850 drawings in 358 units: all same as gold\n" })).toEqual({
+      status: "PASS",
+      evidence: "11850 drawings in 358 units: all same as gold",
+    })
+    expect(readSame({ status: 1, output: "packages/taste is not built\n" }).status).toBe("FAIL")
   })
 
   it("fails a bundle that grows past half a percent and shows both sizes", () => {
