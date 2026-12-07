@@ -1,4 +1,8 @@
+import { mkdtempSync, readFileSync, rmSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { chunks, failedIn, readNodeTest, reachedTests } from "./prove-reached.mjs"
 import { exitCode, notStarted, readBundle, readJourney, readStale, readVitest, says } from "./prove-readers.mjs"
 import {
   boxes,
@@ -41,7 +45,7 @@ describe("the table", () => {
     for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
 
-  it("marks the three stand-ins with the tool each waits for", () => {
+  it("marks the stand-in with the tool it waits for, and gives every command box a timeout", () => {
     const standIns = [...new Set(boxes.map(({ check }) => check))]
       .map((check) =>
         rowsOf("MOVE")
@@ -50,8 +54,9 @@ describe("the table", () => {
       )
       .filter((row) => row?.standIn)
       .map(({ standIn }) => standIn)
-    expect(standIns.sort()).toEqual(["skiair check", "ts-packwerk tests --run"])
+    expect(standIns).toEqual(["skiair check"])
     expect(listSets().join("\n")).toContain("deck-view-size.mjs")
+    for (const set of commandSets) for (const row of rowsOf(set)) expect(row.limit).toBeGreaterThan(0)
   })
 })
 
@@ -83,6 +88,13 @@ describe("reading the flags", () => {
     const err = writer()
     expect(await proveSetCommand(["--set", "POWER"], { repo: ".", out: writer(), err })).toBe(2)
     expect(err.text()).toBe("prove: POWER's boxes are reviews and trials, not commands yet; prove --list shows them\n")
+  })
+
+  it("names a bad base in one line of its own and exits 2", async () => {
+    const err = writer()
+    const args = ["--set", "MOVE", "--packs", "scripts", "--base", "no-such-ref"]
+    expect(await proveSetCommand(args, { repo: ".", out: writer(), err })).toBe(2)
+    expect(err.text()).toBe("prove: no commit no-such-ref; pass --base <commit or branch>\n")
   })
 })
 
@@ -145,14 +157,76 @@ describe("a box that cannot run", () => {
     expect(notStarted({ status: 127, output: "" })).toBe(true)
     expect(notStarted({ status: 1, output: '\u001b[31m×\u001b[39m Command "storm" not found' })).toBe(true)
     expect(notStarted({ status: 1, output: "No test files found, exiting with code 1" })).toBe(true)
-    const thrown = { run: async () => Promise.reject(new Error("spawn pnpm ENOENT")) }
+    const thrown = { limit: 5, run: async () => Promise.reject(new Error("spawn pnpm ENOENT")) }
     expect(await runRow(thrown, {})).toEqual({ status: "NOT RUN", evidence: "could not start: spawn pnpm ENOENT" })
-    expect(await runRow({ live: true, run: async () => ({ status: "PASS" }) }, { live: false })).toEqual({
+    expect(await runRow({ live: true, limit: 5, run: async () => ({ status: "PASS" }) }, { live: false })).toEqual({
       status: "NOT RUN",
       evidence: "needs --live",
     })
     expect((await runRow({ waitsFor: "a review" }, {})).status).toBe("NOT RUN")
     expect(says(/0 broke a rule/)({ status: 0, output: "" }).status).toBe("NOT RUN")
     expect(readVitest({ status: 0, output: " Tests  5 skipped (5)\n" }).status).toBe("NOT RUN")
+  })
+})
+
+describe("a box that runs too long", () => {
+  it("is not run, says its timeout, and leaves no process it started", async () => {
+    const folder = mkdtempSync(path.join(os.tmpdir(), "prove-timeout-"))
+    const pidFile = path.join(folder, "pid")
+    try {
+      const row = {
+        limit: 1,
+        run: (ctx) =>
+          ctx.exec(["sh", ["-c", `sleep 60 & echo $! > ${pidFile}; wait`]]).then(() => ({ status: "PASS" })),
+      }
+      const started = Date.now()
+      expect(await runRow(row, { repo: "." })).toEqual({ status: "NOT RUN", evidence: "timed out after 1 s" })
+      expect(Date.now() - started).toBeLessThan(10_000)
+      const sleeper = Number(readFileSync(pidFile, "utf8"))
+      expect(() => process.kill(sleeper, 0)).toThrow(/ESRCH/)
+    } finally {
+      rmSync(folder, { recursive: true, force: true })
+    }
+  })
+})
+
+describe("the reached tests", () => {
+  const passing = { status: 0, output: " Tests  3 passed (3)\n" }
+  const found =
+    (unit, extra = {}) =>
+    async () => ({ unit, tool: [], other: [], readers: [], ...extra })
+
+  it("runs six files at a time and passes only when every batch passed", async () => {
+    const ran = []
+    const ctx = { base: "abc", exec: async ([, args]) => (ran.push(args.slice(2)), passing) }
+    const files = Array.from({ length: 8 }, (_, at) => `a${String(at)}.test.ts`)
+    expect(await reachedTests(ctx, { find: found(files) })).toMatchObject({ status: "PASS" })
+    expect(ran.map((batch) => batch.length)).toEqual([6, 2])
+  })
+
+  it("is not run when the cap cuts it short, with the count left", async () => {
+    let now = 0
+    const ctx = { base: "abc", exec: async () => ((now += 200_000), passing) }
+    const files = Array.from({ length: 20 }, (_, at) => `a${String(at)}.test.ts`)
+    const result = await reachedTests(ctx, { find: found(files), cap: 240, clock: () => now })
+    expect(result).toEqual({
+      status: "NOT RUN",
+      evidence: "ran 12 of 20 reached files, in batches of 6 before the 240 s cap; 8 left",
+    })
+  })
+
+  it("is not run when a reached file has no local runner", async () => {
+    const ctx = { base: "abc", exec: async () => passing }
+    const result = await reachedTests(ctx, { find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }) })
+    expect(result.status).toBe("NOT RUN")
+  })
+
+  it("reads node --test and names the failed files", () => {
+    expect(readNodeTest({ status: 0, output: "ℹ tests 2\nℹ pass 2\nℹ fail 0\n" }).status).toBe("PASS")
+    expect(readNodeTest({ status: 0, output: "ℹ tests 0\nℹ pass 0\n" }).status).toBe("NOT RUN")
+    expect(failedIn("✖ scripts/b.test.mjs (20ms)\n", ["scripts/a.test.mjs", "scripts/b.test.mjs"])).toEqual([
+      "scripts/b.test.mjs",
+    ])
+    expect(chunks([1, 2, 3, 4, 5, 6, 7])).toEqual([[1, 2, 3, 4, 5, 6], [7]])
   })
 })
