@@ -4,13 +4,15 @@
 
 ```
 pnpm where                 this worktree: branch, main, changes, jobs, its pull request and ci
-pnpm where --local         the worktree part only, with no network, under 1 s
+pnpm where --local         the worktree part only, with no network
 pnpm where 2499            another pull request, for a lead checking a worker
 pnpm where --wait          block until nothing is in motion, then report
 pnpm where --json          the same report as JSON
 ```
 
-Read the `next` line and run it. Exit 0 means nothing needs you, 1 means act (red ci, conflicts with main, a pull request head that is not your commit), 2 means a setup fault (no `gh` login, not a GitHub checkout, a bad argument) or a `--wait` that reached its `--timeout`.
+Through `pnpm` each call takes about 2 s, nearly all of it pnpm starting. The same script run directly skips that: `node tooling/where/where.mjs --local` answers in about 0.4 s, and it takes every argument above.
+
+Read the `next` line and run it. Exit 0 means nothing needs you, 1 means act (red or cancelled ci, conflicts with main, a pull request head that is not your commit, a failed detached job, no branch checked out), 2 means a setup fault (no `gh` login, not a GitHub checkout, a bad argument) or a `--wait` that reached its `--timeout`.
 
 ## What it reads
 

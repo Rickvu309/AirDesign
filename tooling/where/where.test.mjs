@@ -1,7 +1,8 @@
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { startDetached, waitDetached } from "../../scripts/detach.mjs"
 import { same } from "../../scripts/same.mjs"
 import { runner } from "../../scripts/land-git.mjs"
@@ -320,4 +321,228 @@ try {
   if (seconds >= 1) throw new Error(`the local report took ${seconds.toFixed(2)} s; its limit is 1 s`)
 } finally {
   fs.rmSync(folder, { recursive: true, force: true })
+}
+
+const script = fileURLToPath(new URL("./where.mjs", import.meta.url))
+const stray = fs.mkdtempSync(path.join(os.tmpdir(), "where-outside-"))
+try {
+  const spawned = (argv, cwd) => {
+    const done = spawnSync(process.execPath, [script, ...argv], { cwd, encoding: "utf8" })
+    return { code: done.status, out: done.stdout, err: done.stderr }
+  }
+  const nowhere = spawned(["--json"], stray)
+  same(
+    "--json outside a repository prints one JSON document and exits 2",
+    [nowhere.code, JSON.parse(nowhere.out).exit, nowhere.err],
+    [2, 2, ""],
+  )
+  const bad = spawned(["--merge", "--json"], stray)
+  same(
+    "--json with a bad argument prints one JSON document",
+    [bad.code, JSON.parse(bad.out).error],
+    [2, "--merge is not an argument of pnpm where"],
+  )
+} finally {
+  fs.rmSync(stray, { recursive: true, force: true })
+}
+const badJson = await report(["--timeout", "soon", "--json"], github().gh)
+same("a bad --timeout with --json is JSON too", [badJson.code, badJson.json.exit], [2, 2])
+
+const missing = await report(["99999"], (args) =>
+  args[0] === "pr"
+    ? {
+        status: 1,
+        stdout: "",
+        stderr: "GraphQL: Could not resolve to a PullRequest with the number of 99999. (repository.pullRequest)",
+      }
+    : github().gh(args),
+)
+same(
+  "a pull request number that does not exist names the command that lists real ones",
+  [missing.code, missing.text],
+  [2, `where: no pull request 99999 in ${repository}. List the open ones: gh pr list --repo ${repository}`],
+)
+const offline = await report(["41"], () => ({
+  status: 1,
+  stdout: "",
+  stderr: 'Post "https://api.github.com/graphql": dial tcp: lookup api.github.com: no such host',
+}))
+same(
+  "a network failure names the command that still answers",
+  [
+    offline.code,
+    offline.text.endsWith(
+      "GitHub could not be reached. Run pnpm where --local for this worktree, and pnpm where again once the network is back",
+    ),
+    offline.text.split("\n").length,
+  ],
+  [2, true, 1],
+)
+
+polls = -100
+const stuckText = await report(["41", "--wait", "--timeout", "60"], moving, timing)
+same(
+  "a wait that reaches its timeout prints one line naming what it still waits for",
+  [stuckText.code, stuckText.text],
+  [2, "waited 60 s and the ci run of the head is still in motion. Run: pnpm where --wait"],
+)
+polls = -100
+const stuckJson = await report(["41", "--wait", "--timeout", "60", "--json"], moving, timing)
+same("and with --json it is one small JSON document", stuckJson.json, {
+  waited: 60,
+  waitingFor: "the ci run of the head",
+  next: "pnpm where --wait",
+  exit: 2,
+})
+
+const cancelledRuns = JSON.parse(fixture("pull-2146-runs-cancelled-head.json"))
+const cancelledHead = cancelledRuns[0].head
+const cancelled = await report(
+  ["2146"],
+  github({
+    pulls: [
+      pull({
+        number: 2146,
+        url: `https://github.com/${repository}/pull/2146`,
+        headRefOid: cancelledHead,
+        headRefName: "remove-aira-icon-background",
+        createdAt: "2026-12-02T00:35:04Z",
+      }),
+    ],
+    runs: cancelledRuns,
+  }).gh,
+)
+same(
+  "a cancelled ci run on the head starts a new attempt-1 run by reopening, never a rerun",
+  [cancelled.code, cancelled.text.split("\n").at(-1)],
+  [
+    1,
+    "next     ci was cancelled on this head and no run replaced it. Start one: gh pr close 2146 && gh pr reopen 2146, then pnpm where --wait. Never gh run rerun",
+  ],
+)
+
+const evidence = async (name, jobName) =>
+  (await report(["41", "--json"], github({ jobs: [{ id: 7, name: jobName }], logs: { 7: fixture(name) } }).gh)).json
+    .failures.failures[0].evidence
+same(
+  "a vitest failure keeps what was expected and what was received",
+  await evidence("unit-job-verdict-ceiling.log", "check (source 2/6)"),
+  [
+    "- Expected:",
+    "undefined",
+    "+ Received:",
+    '"114 failing verdict pairs, above the ceiling of 0 in packages/taste/files/verdict-ceiling.json"',
+  ],
+)
+same(
+  "a playwright failure keeps the broken screen it names",
+  await evidence("design-job-every-screen.log", "check (design 2/2)"),
+  [
+    "- Object {}",
+    "+ Object {",
+    '+   "/screens/s43-05-editor-tools-shapes-expanded": Array [',
+    '+     "Error: visible content",',
+    "+   ],",
+    "+ }",
+  ],
+)
+same(
+  "a journey failure keeps the expected and received strings",
+  await evidence("journeys-job-slide-background.log", "journeys / journeys"),
+  ['Expected substring: "blob:"', 'Received string:    "none"'],
+)
+const shownEvidence = await report(
+  ["41"],
+  github({ jobs: [{ id: 7, name: "check (source 2/6)" }], logs: { 7: fixture("unit-job-verdict-ceiling.log") } }).gh,
+)
+same(
+  "the text report prints the evidence under the error",
+  shownEvidence.text.includes('      "114 failing verdict pairs, above the ceiling of 0'),
+  true,
+)
+
+const readme = fs.readFileSync(new URL("./README.md", import.meta.url), "utf8")
+same(
+  "the README names the fast local command and claims no pnpm time it cannot keep",
+  [readme.includes("node tooling/where/where.mjs --local"), /pnpm where --local[^\n]*under 1 s/.test(readme)],
+  [true, false],
+)
+
+const repo = fs.mkdtempSync(path.join(os.tmpdir(), "where-repo-"))
+try {
+  const root = path.join(repo, "work")
+  const git = (...args) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8" })
+  execFileSync("git", ["init", "-q", "-b", "main", root])
+  git("config", "user.email", "where@example.com")
+  git("config", "user.name", "where")
+  git("remote", "add", "origin", `https://github.com/${repository}.git`)
+  fs.writeFileSync(path.join(root, "README.md"), "one\n")
+  git("add", ".")
+  git("commit", "-qm", "base", "--date", "2026-12-05T01:00:00Z")
+  git("update-ref", "refs/remotes/origin/main", "HEAD")
+  git("switch", "-qc", "stage-columns")
+  fs.writeFileSync(path.join(root, "README.md"), "two\n")
+  git("commit", "-qam", "two")
+  const noNetwork = () => {
+    throw new Error("this report reads no network")
+  }
+  const local = async (argv, extra = {}) => {
+    const lines = []
+    const code = await where({
+      args: parseArgs(argv),
+      git: runner("git", root),
+      gh: noNetwork,
+      ask: noNetwork,
+      root,
+      say: (text) => lines.push(text),
+      machine: path.join(repo, "machine"),
+      detachFolder: path.join(repo, "detached"),
+      ...extra,
+    })
+    return { code, text: lines.join("\n") }
+  }
+
+  const detachFolder = path.join(repo, "detached")
+  startDetached({
+    folder: detachFolder,
+    root,
+    command: [process.execPath, "-e", "console.log('gate refused 2 files'); process.exit(3)"],
+    say: () => {},
+  })
+  await waitDetached({ folder: detachFolder, root, say: () => {} })
+  const failedJob = await local(["--local"])
+  const log = JSON.parse(
+    fs.readFileSync(path.join(detachFolder, fs.readdirSync(detachFolder)[0], "run.json"), "utf8"),
+  ).log
+  same(
+    "a failed detached job of this worktree is something to act on, with the command that shows its output",
+    [failedJob.code, failedJob.text.split("\n").at(-1)],
+    [
+      1,
+      `next     the detached job ${process.execPath} -e console.log('gate refused 2 files'); process.exit(3) ended exit 3. Read its output: tail -n 80 ${log}`,
+    ],
+  )
+  git("commit", "-q", "--allow-empty", "-m", "fix", "--date", "2099-01-01T00:00:00Z")
+  execFileSync("git", ["-C", root, "commit", "-q", "--amend", "--no-edit", "--allow-empty"], {
+    env: { ...process.env, GIT_COMMITTER_DATE: "2099-01-01T00:00:00Z" },
+  })
+  same("a failed job older than the newest commit no longer blocks", (await local(["--local"])).code, 0)
+
+  git("checkout", "-q", "--detach")
+  const detached = await local([])
+  same(
+    "a detached HEAD says no branch is checked out, names the command that makes one, and reads no network",
+    [
+      detached.code,
+      detached.text.split("\n")[0].startsWith("branch   none, HEAD is detached at "),
+      detached.text.includes("pull     none"),
+      detached.text.split("\n").at(-1),
+    ],
+    [1, true, false, "next     no branch is checked out. Make one: git switch -c <name>"],
+  )
+
+  const fast = spawnSync(process.execPath, [script, "--local", "--json"], { cwd: root, encoding: "utf8" })
+  same("the fast local command answers with JSON", JSON.parse(fast.stdout).local.root, root)
+} finally {
+  fs.rmSync(repo, { recursive: true, force: true })
 }

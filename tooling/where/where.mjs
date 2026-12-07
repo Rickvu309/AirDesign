@@ -9,6 +9,7 @@ import { SetupError } from "./remote.mjs"
 export const usage = "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]"
 
 export const parseArgs = (argv) => {
+  const json = argv.includes("--json")
   const args = { wait: false, json: false, local: false, timeout: waitLimitMs / 1000 }
   for (let at = 0; at < argv.length; at += 1) {
     const word = argv[at]
@@ -18,10 +19,10 @@ export const parseArgs = (argv) => {
     else if (word === "--timeout") {
       args.timeout = Number(argv[at + 1])
       at += 1
-      if (!(args.timeout > 0)) return { fault: "--timeout takes a number of seconds above 0" }
-    } else if (word === "--help" || word === "-h") return { help: true }
+      if (!(args.timeout > 0)) return { fault: "--timeout takes a number of seconds above 0", json }
+    } else if (word === "--help" || word === "-h") return { help: true, json }
     else if (/^#?\d+$/.test(word) && args.number === undefined) args.number = Number(word.replace("#", ""))
-    else return { fault: `${word} is not an argument of pnpm where` }
+    else return { fault: `${word} is not an argument of pnpm where`, json }
   }
   return args
 }
@@ -57,7 +58,9 @@ const localLines = (local, now) => {
       : `${local.ahead} ahead, ${local.behind} behind origin/main${local.fetched ? ` (fetched ${ago(local.fetched, now)})` : ""}, ${local.conflicts.length === 0 ? "no conflicts" : `conflicts in ${listed(local.conflicts)}`}`
   const jobs = [...local.jobs, ...(local.detached === undefined ? [] : [local.detached])]
   return [
-    `branch   ${local.branch} at ${local.head.slice(0, 8)} in ${local.root}`,
+    local.branch === null
+      ? `branch   none, HEAD is detached at ${local.head.slice(0, 8)} in ${local.root}`
+      : `branch   ${local.branch} at ${local.head.slice(0, 8)} in ${local.root}`,
     `main     ${mainLine}`,
     `changed  ${local.changed.length === 0 ? "nothing against origin/main" : local.changed.map((group) => `${group.pack} (${group.files.length})`).join(", ")}`,
     `dirty    ${local.dirty.length === 0 ? "clean" : `${local.dirty.length} ${local.dirty.length === 1 ? "file" : "files"}: ${listed(local.dirty)}`}`,
@@ -94,6 +97,7 @@ const failureLines = (report) => [
   ...shown(report.failures).flatMap((failure) => [
     `  ${jobsText(failure.jobs)}  ${placeOf(failure)}${failure.name === undefined ? "" : ` › ${failure.name}`}`,
     ...(failure.error === "" ? [] : [`    ${failure.error}`]),
+    ...(failure.evidence ?? []).map((line) => `      ${line}`),
     `    reached: ${failure.reached}; on main: ${failure.onMain === undefined ? "unknown" : failure.onMain ? "fails there too" : "passes"}`,
   ]),
 ]
@@ -101,7 +105,7 @@ const failureLines = (report) => [
 export const textOf = (report, now) => {
   const lines = report.local === undefined ? [] : localLines(report.local, now)
   const { pull, ci } = report
-  if (pull === undefined && report.local !== undefined && report.offline !== true)
+  if (pull === undefined && report.local !== undefined && report.local.branch !== null && report.offline !== true)
     lines.push("pull     none for this branch")
   if (pull !== undefined) {
     const match =
@@ -188,18 +192,17 @@ export const where = async ({
   detachFolder,
   proc,
 }) => {
+  const fault = (error) => {
+    say(args.json ? JSON.stringify({ error, usage, exit: 2 }) : `${error}\n${usage}`)
+    return 2
+  }
   if (args.help) {
-    say(usage)
+    say(args.json ? JSON.stringify({ usage, exit: 0 }) : usage)
     return 0
   }
-  if (args.fault !== undefined) {
-    say(`${args.fault}\n${usage}`)
-    return 2
-  }
-  if (args.local && args.number !== undefined) {
-    say(`--local reads this worktree only, so it takes no pull request number\n${usage}`)
-    return 2
-  }
+  if (args.fault !== undefined) return fault(args.fault)
+  if (args.local && args.number !== undefined)
+    return fault("--local reads this worktree only, so it takes no pull request number")
   const build = (remote = !args.local) =>
     buildReport({ git, gh, ask, root, number: args.number, now, remote, machine, detachFolder, proc })
   const show = (report) => say(args.json ? JSON.stringify(report, null, 1) : textOf(report, now()))
@@ -216,12 +219,13 @@ export const where = async ({
           break
         }
         if (Date.parse(now()) >= until) {
-          report = {
-            ...report,
-            waited: `${args.timeout} s, and ${motion} is still in motion. Run pnpm where --wait again`,
-            exit: 2,
-          }
-          break
+          const next = "pnpm where --wait"
+          say(
+            args.json
+              ? JSON.stringify({ waited: args.timeout, waitingFor: motion, next, exit: 2 })
+              : `waited ${args.timeout} s and ${motion} is still in motion. Run: ${next}`,
+          )
+          return 2
         }
         const local = motion === localMotion
         await sleep(Math.max(10, Math.min(local ? 1000 : gap, until - Date.parse(now()))))
@@ -243,13 +247,15 @@ export const where = async ({
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = process.cwd()
   const git = runner("git", root)
+  const args = parseArgs(process.argv.slice(2))
   const top = git(["rev-parse", "--show-toplevel"])
-  if (top.status !== 0) {
-    console.log("where: not inside a git checkout. Run it from an AirDesign worktree.")
+  if (top.status !== 0 && args.fault === undefined && !args.help) {
+    const error = "not inside a git checkout. Run it from an AirDesign worktree."
+    console.log(args.json ? JSON.stringify({ error, exit: 2 }) : `where: ${error}`)
     process.exit(2)
   }
   const code = await where({
-    args: parseArgs(process.argv.slice(2)),
+    args,
     git: runner("git", top.stdout.trim()),
     gh: ghRunner(20000),
     ask: ghAsker(20000),

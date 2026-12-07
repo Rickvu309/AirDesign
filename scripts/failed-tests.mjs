@@ -19,11 +19,8 @@ export const failedSteps = (text) => {
 
 const vitestFailure = /^ FAIL\s+(?:\S+\s+)??(\S+\.(?:test|spec)\.\w+)(?: > (.+?))?(?: \[ .+ \])?\s*$/
 
-const nextError = (lines, from) =>
-  lines
-    .slice(from)
-    .find((line) => line.trim() !== "" && !vitestFailure.test(line))
-    ?.trim() ?? ""
+const errorAt = (lines, from) =>
+  lines.findIndex((line, at) => at >= from && line.trim() !== "" && !vitestFailure.test(line))
 const playwrightFailure = /^\s*\d+\) (\S+\.spec\.\w+):(\d+):\d+ › (.+?)[\s─]*$/
 const designStatesFile = "tests/browser/design-states.spec.ts"
 const quotedField = (key) => new RegExp(`"${key}": "([^"]*)"`)
@@ -52,7 +49,23 @@ const designStatesIn = (lines) => {
   return states
 }
 
-export const failedTests = (text) => {
+const evidenceLimit = 8
+const evidenceEnd =
+  /^\s*(?:at |>?\s*\d+\s*\||Call Log:|attachment #|Error Context:|Duration |Test Files |Tests |❯ |(?:ok|fail|failed|start|warn|metric) )|⎯/
+const evidenceNoise = /^\s*(?:expect\(|[-+] (?:Expected|Received)\s+[-+] \d+\s*$)/
+
+const evidenceAfter = (lines, from) => {
+  const found = []
+  for (const line of lines.slice(from)) {
+    if (vitestFailure.test(line) || playwrightFailure.test(line) || evidenceEnd.test(line)) break
+    if (line.trim() !== "" && !evidenceNoise.test(line)) found.push(line.trim())
+  }
+  return found.length <= evidenceLimit
+    ? found
+    : [...found.slice(0, evidenceLimit - 1), `… ${found.length - evidenceLimit + 1} more lines`]
+}
+
+export const failedTests = (text, { evidence = false } = {}) => {
   const lines = plainLog(text).split("\n")
   const found = new Map()
   lines.forEach((line, at) => {
@@ -65,7 +78,8 @@ export const failedTests = (text) => {
           ? [playwright[1], playwright[3], Number(playwright[2])]
           : []
     if (file === undefined) return
-    const headline = nextError(lines, at + 1)
+    const headlineAt = errorAt(lines, at + 1)
+    const headline = headlineAt === -1 ? "" : lines[headlineAt].trim()
     const states = file === designStatesFile ? designStatesIn(failureBlock(lines, at)) : []
     const tests =
       states.length === 0
@@ -75,6 +89,7 @@ export const failedTests = (text) => {
               name: name ?? "(the whole file)",
               error: headline,
               ...(lineNumber === undefined ? {} : { line: lineNumber }),
+              ...(evidence && headlineAt !== -1 ? { evidence: evidenceAfter(lines, headlineAt + 1) } : {}),
             },
           ]
         : states.map((state) => ({
