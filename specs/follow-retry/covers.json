@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#follow-retry",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-follow.ts",
+      "names": ["followDoom"],
+      "digest": "20f1ad40ee1e",
+      "blob": "6477369a9803e70e5a952789e7db08606bad7adf"
+    },
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["connected"],
+      "digest": "9092ff0593b5",
+      "blob": "8f2ec0a89d48a1092498599ee8078426b28521df"
+    },
+    {
+      "file": "packages/live/src/doom-reach.ts",
+      "names": ["reachOf"],
+      "digest": "1e347a34717d",
+      "blob": "a855b9d73aaa4a6bbba398309f4b4b89bf8b81d6"
+    }
+  ]
+}

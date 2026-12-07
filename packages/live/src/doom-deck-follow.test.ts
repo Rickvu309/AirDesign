@@ -66,6 +66,50 @@ describe("following a deck", () => {
     await following
   })
 
+  it.each(["session", "cursor"] as const)(
+    "sends an edit that failed while following waited out a %s refusal once the wait ends, with nothing more from the person",
+    async (refusal) => {
+      const shared = memoryDoomRemote(start)
+      let asked = 0
+      let reachable = true
+      const flaky: DoomRemote = {
+        ...shared,
+        since: async (body, signal) => {
+          asked += 1
+          return asked === 2 ? { ok: false, refusal } : shared.since(body, signal)
+        },
+        edit: async (body) => {
+          if (!reachable) throw new TypeError("Failed to fetch")
+          return shared.edit(body)
+        },
+      }
+      const waits: (() => void)[] = []
+      const made = await createDoomDeck(flaky, "follow", {
+        client: "mine",
+        storage: memoryStorage(),
+        pause: () => new Promise<void>((resolve) => waits.push(resolve)),
+      })
+      if (!made.ok) throw new Error(JSON.stringify(made))
+      const mine = made.deck
+      const stop = new AbortController()
+      const following = mine.follow(stop.signal)
+      await vi.waitFor(() => expect(waits).toHaveLength(1))
+      reachable = false
+      mine.push([{ node: card, prop: "name", value: "Mine" }])
+      expect(await mine.sync()).toEqual({ ok: false, reason: "offline" })
+      expect(mine.status()).toEqual({ kind: "offline" })
+      reachable = true
+      waits[0]?.()
+      await vi.waitFor(() => expect(mine.status()).toEqual({ kind: "saved" }))
+      expect(mine.pending()).toEqual([])
+      const stored = await shared.open({ deck: mine.deck })
+      expect(stored.ok && nameOf(stored.fold)).toBe("Mine")
+      stop.abort()
+      for (const wake of waits) wake()
+      await following
+    },
+  )
+
   it("counts every edit the server already held as caught up, even when the first answer brings only some", async () => {
     const shared = memoryDoomRemote(start)
     const other = await opened(shared, createDoomDeck, "other")

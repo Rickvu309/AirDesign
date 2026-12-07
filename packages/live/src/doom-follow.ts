@@ -64,6 +64,7 @@ export function followDoom({
     let wait = false
     let retry = retryMilliseconds
     const backoff = async () => {
+      wait = false
       await pause(retry, signal)
       retry = Math.min(retry * 2, maxRetryMilliseconds)
     }
@@ -105,7 +106,6 @@ export function followDoom({
       } catch {
         if (signal.aborted) return "stopped"
         if (request.signal.reason === selectionChanged) continue
-        wait = false
         await backoff()
       }
     }
