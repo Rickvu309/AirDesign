@@ -13,3 +13,5 @@ blob-report/
 .stryker-tmp/
 .wrangler
 .skiair/
+packages/taste/gold/**/*.lock
+packages/taste/gold/**/*.tmp
