@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { chunks, failedIn, failedTests, idleFiles, readNodeTest, reachedTests } from "./prove-reached.mjs"
 import { exitCode, notStarted, readBundle, readJourney, readSame, readVitest, says } from "./prove-readers.mjs"
 import {
@@ -15,6 +15,17 @@ import {
   UsageError,
   verdictOf,
 } from "./prove-sets.mjs"
+
+const stateOf = (pid) => {
+  try {
+    return readFileSync(`/proc/${String(pid)}/stat`, "utf8")
+      .split(") ")[1]
+      .split(" ")[0]
+  } catch (error) {
+    if (error.code === "ENOENT") return "gone"
+    throw error
+  }
+}
 
 const writer = () => {
   let text = ""
@@ -190,7 +201,7 @@ describe("a box that runs too long", () => {
       expect(await runRow(row, { repo: "." })).toEqual({ status: "NOT RUN", evidence: "timed out after 1 s" })
       expect(Date.now() - started).toBeLessThan(10_000)
       const sleeper = Number(readFileSync(pidFile, "utf8"))
-      expect(() => process.kill(sleeper, 0)).toThrow(/ESRCH/)
+      await vi.waitFor(() => expect(["gone", "Z"]).toContain(stateOf(sleeper)), { timeout: 5000 })
     } finally {
       rmSync(folder, { recursive: true, force: true })
     }
