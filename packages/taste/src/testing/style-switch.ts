@@ -30,7 +30,12 @@ const families = styles.map(({ id, theme, variants }) => ({
 }))
 const looks = families.flatMap(({ base, variants }) => [base, ...variants])
 const baseLooks = families.map(({ base }) => base)
-const blocksWithSeparateSwitchTests: ReadonlySet<string> = new Set(["calendar", "calendar-heat-map", "waffle"])
+const blocksWithSeparateSwitchTests: ReadonlySet<string> = new Set([
+  "calendar",
+  "calendar-heat-map",
+  "high-availability",
+  "waffle",
+])
 type Rebuild = ReturnType<typeof rebuildOf>
 
 function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
