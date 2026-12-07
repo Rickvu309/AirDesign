@@ -70,6 +70,11 @@ export async function ciResult(ctx, { reach, gh = ghRunner(20000) }) {
         `pull request ${String(pull.number)} moved to ${short(state.head)} while prove read it: ${push}`,
         push,
       )
+    if (state.state !== "OPEN")
+      return notRun(
+        `pull request ${String(pull.number)} is ${state.state.toLowerCase()}, so its CI no longer judges ${short(head)}; ${why}: reopen it or open one, then pnpm where --wait`,
+        `gh pr reopen ${String(pull.number)}`,
+      )
     const workflow = Number(read(ciWorkflowArgs(repository)).trim())
     const ci = fromCi(state, workflow)
     const run = ci.runs.length === 0 ? "no CI run" : `CI run ${ci.runs.join(", ")}`
