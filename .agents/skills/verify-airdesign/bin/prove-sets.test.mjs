@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { chunks, failedIn, readNodeTest, reachedTests } from "./prove-reached.mjs"
+import { chunks, failedIn, failedTests, idleFiles, readNodeTest, reachedTests } from "./prove-reached.mjs"
 import { exitCode, notStarted, readBundle, readJourney, readStale, readVitest, says } from "./prove-readers.mjs"
 import {
   boxes,
@@ -223,6 +223,25 @@ describe("the reached tests", () => {
     const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
     const result = await reachedTests(ctx, { find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }) })
     expect(result.status).toBe("NOT RUN")
+  })
+
+  it("names a file that failed to load or ran no test beside other files", () => {
+    const repo = path.resolve(import.meta.dirname, "../../../..")
+    const report = {
+      testResults: [
+        {
+          name: path.join(repo, "package.json"),
+          status: "failed",
+          assertionResults: [{ status: "failed", fullName: "red" }],
+        },
+        { name: path.join(repo, "pnpm-lock.yaml"), status: "failed", assertionResults: [] },
+        { name: path.join(repo, "AGENTS.md"), status: "passed", assertionResults: [] },
+      ],
+    }
+    expect(failedTests(report, repo)).toEqual(["package.json > red", "pnpm-lock.yaml"])
+    const skipped = { name: path.join(repo, "AGENTS.md"), assertionResults: [{ status: "skipped" }] }
+    const passed = { name: path.join(repo, "package.json"), assertionResults: [{ status: "passed" }] }
+    expect(idleFiles({ testResults: [skipped, passed] }, repo)).toEqual(["AGENTS.md"])
   })
 
   it("reads node --test and names the failed files", () => {

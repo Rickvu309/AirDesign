@@ -34,11 +34,17 @@ export const failedIn = (output, files) => {
 }
 
 export const failedTests = (report, cwd) =>
-  (report?.testResults ?? []).flatMap((result) =>
-    (result.assertionResults ?? [])
-      .filter((each) => each.status === "failed")
-      .map((each) => `${path.relative(realpathSync(cwd), realpathSync(result.name))} > ${each.fullName}`),
-  )
+  (report?.testResults ?? []).flatMap((result) => {
+    const file = path.relative(realpathSync(cwd), realpathSync(result.name))
+    const failed = (result.assertionResults ?? []).filter((each) => each.status === "failed")
+    if (failed.length === 0) return result.status === "failed" ? [file] : []
+    return failed.map((each) => `${file} > ${each.fullName}`)
+  })
+
+export const idleFiles = (report, cwd) =>
+  (report?.testResults ?? [])
+    .filter((result) => !(result.assertionResults ?? []).some((each) => each.status === "passed"))
+    .map((result) => path.relative(realpathSync(cwd), realpathSync(result.name)))
 
 const readReport = (file) => {
   if (!existsSync(file)) return undefined
@@ -77,16 +83,18 @@ export async function reachedFiles(ctx) {
   }
 }
 
-const runBatches = async (ctx, batches, cwd) => {
+const runBatches = async (ctx, batches, cwd, { guess = true } = {}) => {
   const failed = []
   const empty = []
   const json = path.join(ctx.scratch, "batch.json")
   for (const [kind, files] of batches) {
     const ran = await ctx.exec(batchCommand(kind, files, kind === "unit" ? json : undefined), { cwd })
-    const named = kind === "unit" ? failedTests(readReport(json), cwd) : []
+    const report = kind === "unit" ? readReport(json) : undefined
+    const named = failedTests(report, cwd)
     const read = kind === "unit" ? readVitest(ran) : readNodeTest(ran)
-    if (read.status === "FAIL") failed.push(...(named.length > 0 ? named : failedIn(ran.output, files)))
+    if (read.status === "FAIL") failed.push(...(named.length > 0 || !guess ? named : failedIn(ran.output, files)))
     else if (read.status === "NOT RUN") empty.push(...files)
+    else empty.push(...idleFiles(report, cwd))
   }
   return { failed, empty }
 }
@@ -99,7 +107,7 @@ const redOnBase = async (ctx, failed) => {
     const kinds = ["unit", "tool"].flatMap((kind) =>
       chunks(there.filter((file) => ctx.kindOf(file) === kind)).map((files) => [kind, files]),
     )
-    return (await runBatches(ctx, kinds, dir)).failed
+    return (await runBatches(ctx, kinds, dir, { guess: false })).failed
   } finally {
     execFileSync("git", ["worktree", "remove", "--force", dir], { cwd: ctx.repo, stdio: "ignore" })
   }
