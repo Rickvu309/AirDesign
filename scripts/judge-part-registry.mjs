@@ -51,6 +51,7 @@ import { areaSpecimens } from "./judge-area-specimens.mjs"
 import { targetMarkSpecimens } from "./judge-target-mark-specimens.mjs"
 import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
 import { thresholdLabelSpecimens } from "./judge-threshold-label-specimens.mjs"
+import { labelSpecimens } from "./judge-label-specimens.mjs"
 import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
 import { sourceLineSpecimens } from "./judge-source-line-specimens.mjs"
@@ -133,6 +134,7 @@ export const specimenRegistry = {
   whisker: whiskerSpecimens,
   "target-mark": targetMarkSpecimens,
   "threshold-label": thresholdLabelSpecimens,
+  label: labelSpecimens,
   logo: logoSpecimens,
   swimlane: swimlaneSpecimens,
   swatch: swatchSpecimens,
