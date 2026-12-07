@@ -19,6 +19,7 @@ export function cardColumns(
     gutter,
     joined,
     picked,
+    plain,
   }: {
     readonly name: string
     readonly keys: readonly string[]
@@ -26,6 +27,7 @@ export function cardColumns(
     readonly gutter: number
     readonly joined: boolean
     readonly picked?: { readonly index: number; readonly draw: (name: string, place: LayoutProps) => Child }
+    readonly plain?: (name: string, place: LayoutProps) => Child
   },
 ): LayoutFrame {
   const colOf = (at: number) => at * 2
@@ -36,7 +38,8 @@ export function cardColumns(
       cell: { row: 0, col: colOf(at), rowSpan: rows.length },
       sizing: { w: "fill", h: "fill" },
     }
-    return at === picked?.index ? picked.draw(name, place) : kit.part("card", { name, emphasis: "default" }, place)
+    if (at === picked?.index) return picked.draw(name, place)
+    return plain === undefined ? kit.part("card", { name, emphasis: "default" }, place) : plain(name, place)
   })
   const grid = tableGrid({
     name,

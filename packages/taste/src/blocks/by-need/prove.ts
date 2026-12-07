@@ -1,6 +1,7 @@
 import { area } from "../area.js"
 import { bar } from "../bar.js"
 import { boxPlot } from "../box-plot.js"
+import { breakeven } from "../breakeven.js"
 import { bubble } from "../bubble.js"
 import { bubbleMap } from "../bubble-map.js"
 import { bumpChart } from "../bump-chart.js"
@@ -13,6 +14,7 @@ import { columnWithLine } from "../column-with-line.js"
 import { compositionBar } from "../composition-bar.js"
 import { confusionMatrix } from "../confusion-matrix.js"
 import { controlChart } from "../control-chart.js"
+import { costCurve } from "../cost-curve.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
 import { errorBarChart } from "../error-bar-chart.js"
@@ -26,6 +28,7 @@ import { kpi } from "../kpi.js"
 import { kpiDashboard } from "../kpi-dashboard.js"
 import { kpiWithTrend } from "../kpi-with-trend.js"
 import { line } from "../line.js"
+import { marketSizing } from "../market-sizing.js"
 import { mekko } from "../mekko.js"
 import { numberWithPicture } from "../number-with-picture.js"
 import { pareto } from "../pareto.js"
@@ -58,6 +61,7 @@ export const prove = [
   area,
   bar,
   boxPlot,
+  breakeven,
   bubble,
   bubbleMap,
   bumpChart,
@@ -70,6 +74,7 @@ export const prove = [
   compositionBar,
   confusionMatrix,
   controlChart,
+  costCurve,
   divergingBar,
   dotPlot,
   errorBarChart,
@@ -83,6 +88,7 @@ export const prove = [
   kpiDashboard,
   kpiWithTrend,
   line,
+  marketSizing,
   mekko,
   numberWithPicture,
   pareto,

@@ -111,6 +111,7 @@
     "sizing.milestones.minimum.w": 1168,
     "sizing.nextSteps.minimum.w": 1104,
     "sizing.nowNextLater.minimum.w": 1024,
+    "sizing.operatingRhythm.minimum.w": 1248,
     "sizing.ownersTable.minimum.w": 944,
     "sizing.percent": 72,
     "sizing.phases.minimum.w": 1024,

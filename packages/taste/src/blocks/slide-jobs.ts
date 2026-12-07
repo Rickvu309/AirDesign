@@ -66,6 +66,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "A latest value and earlier readings", blocks: ["kpi-with-trend"] },
     { evidence: "A share or count out of a whole", blocks: ["share-box", "waffle", "pictogram"] },
+    { evidence: "A market sized from the total down to the share we can win", blocks: ["market-sizing"] },
     { evidence: "A figure and a photo of its subject", blocks: ["number-with-picture"] },
   ],
   comparison: [
@@ -111,10 +112,15 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
       evidence: "Costs, returns or outcomes under different assumptions",
       blocks: ["scenario-comparison", "cost-benefit", "sensitivity-table", "tornado"],
     },
+    { evidence: "Fixed cost, unit cost and price across a range of volume", blocks: ["breakeven"] },
     { evidence: "Levels of an offer or positions on one scale", blocks: ["tiers", "spectrum", "trade-off-scale"] },
     { evidence: "Paired examples of behaviour or beliefs to correct", blocks: ["do-and-dont", "myth-and-fact"] },
     { evidence: "Membership shared by two or three groups", blocks: ["venn"] },
     { evidence: "Tenants and the resources they share or own at each tier", blocks: ["tenancy-model"] },
+    {
+      evidence: "Customer segments by share of customers and of value, with their needs",
+      blocks: ["segment-profiles"],
+    },
     {
       evidence: "Current and target architecture with stable part IDs and change marks",
       blocks: ["migration-current-target"],
@@ -122,6 +128,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Named risks with likelihood and impact", blocks: ["risk-matrix"] },
     { evidence: "Rates or shares by region", blocks: ["value-map"] },
     { evidence: "Predicted and actual class counts", blocks: ["confusion-matrix"] },
+    { evidence: "Suppliers' capacity and unit cost against demand", blocks: ["cost-curve"] },
   ],
   trend: [
     {
@@ -152,7 +159,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "A result and its measured or possible drivers",
-      blocks: ["driver-equation", "pareto", "cause-and-effect", "fishbone", "formula-breakdown"],
+      blocks: ["driver-equation", "pareto", "cause-and-effect", "fishbone", "iceberg", "formula-breakdown"],
     },
     { evidence: "Volumes that drop off or move between stages", blocks: ["funnel", "sankey"] },
     { evidence: "Parent goals, hypotheses or connected concepts", blocks: ["goal-tree", "issue-tree", "concept-map"] },
@@ -283,6 +290,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "Stakeholder influence or a representative user's needs", blocks: ["stakeholder-map", "persona"] },
     { evidence: "Staffing demand and capacity by period", blocks: ["resource-plan"] },
+    { evidence: "Forums by cadence, with their chairs and decisions", blocks: ["operating-rhythm"] },
   ],
   showcase: [
     { evidence: "Past work with measured results", blocks: ["case-card"] },

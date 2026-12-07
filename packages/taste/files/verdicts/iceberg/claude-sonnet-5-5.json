@@ -1,0 +1,344 @@
+{
+  "block": "iceberg",
+  "definition": "sha256:cf3ba7bc7e6b4c5dcdd5b1b2770ecf95ec373bb7f60fc5df6e982156e08f4cd3",
+  "checklist": "sha256:7be940a90c708524ec6ac2520cf28093532be320dc795b22f54eb64f043f2cbd",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:3f5de8f9e6ce6aaaf71b6307c2bcde639390cda5ee5306c0401950236f42478e",
+    "consulting": "sha256:6a8166b8171ee60317c030cd82d932b3c7ed984268940b41620c0e50a4d73ffc",
+    "editorial": "sha256:81b1b2a1a1c04e7f201a03ef8b33ed9b2943689cbfe4c8aa4940cf9dd8178607",
+    "midnight": "sha256:9e116d924376718a6fd797d432b20d6e04ad2020c1941f58d921d53ac93390b9",
+    "neutral": "sha256:96753fcd654eeb2d9d15e6e089f7f532047ac524107b5d27d0bd51bce48b3b36",
+    "technical": "sha256:a1e14c4b2edd239a41e7624f51461c87108b595ca51d4599db9425b585e24e39"
+  },
+  "answers": {
+    "clinical": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A thin blue rule under the grey Events cards divides them from the three light-to-navy bands; no cause sits above it and no event below."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Events strip is one row about 120px tall at the top, while Patterns, Structures and Mindsets bands fill roughly 500px beneath."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "Three measurable cards: 'Churn up to 4.1% a month', 'Complaints up 38% since Q1', 'Branch satisfaction down 12 points'."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Below the line the order is Patterns (churn spikes after fee changes), Structures (pricing on fee income), Mindsets (leaders treat customers as accounts)."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Bands darken from pale blue to mid blue to deep navy, and the caption 'Deeper causes take longer to change, and move more when they do' states what depth means."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "Each of Patterns, Structures and Mindsets has a case sentence beside it, e.g. 'Pricing is set on fee income, and no team owns retention'."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are all plural nouns naming a kind of cause."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Exactly three bands below the blue line: Patterns, Structures, Mindsets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold row name sits at left of its own band or card row, so 'Structures' clearly names the middle blue band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names Events, Patterns, Structures, Mindsets are plain words and the caption's 'Deeper causes' matches the same layers without new jargon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the image shows full-width stacked bands with row names left-aligned at x=148."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale blue Patterns band and white on navy Mindsets are strong; the grey caption on white is readable."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark text on light grey event cards, dark text on mid-blue Structures band, and white text on navy Mindsets band all read clearly."
+      }
+    },
+    "consulting": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A bright blue line beneath the grey event cards and the caption separates the three events from the periwinkle-to-indigo bands."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Three event cards occupy about 130px at top; the three cause bands below take about 490px of the height."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "Cards read 'Churn up to 4.1% a month', 'Complaints up 38% since Q1', 'Branch satisfaction down 12 points', all checkable figures."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Bands run Patterns, then Structures, then Mindsets, top to bottom, moving from behaviour to design to belief."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Blue deepens from pale periwinkle to saturated blue to dark indigo, and the grey caption explains that deeper causes move more."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "'Churn spikes two weeks after each fee change, then settles higher' sits beside Patterns, and each other level has its own sentence."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are parallel plural nouns."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Three bands under the line: Patterns, Structures, Mindsets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold left-hand names align with their rows, so 'Mindsets' sits in the darkest indigo band it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Level names stay the same plain words as the caption's 'deeper causes' idea, with no alternate terms for the same layer."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the slide shows three full-width colour bands with left-aligned names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale periwinkle Patterns and white on indigo Mindsets have high contrast."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the mid blue Structures band (about 5:1) and white on dark indigo are readable; event cards are dark on light grey."
+      }
+    },
+    "editorial": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A thin terracotta rule on the cream page divides the beige event cards from the three brown bands."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Event cards take about 125px in the top row; the pink, terracotta and brown bands fill about 500px under the line."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "Cards state counted outcomes: 4.1% monthly churn, 38% more complaints since Q1, satisfaction down 12 points."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Rows go Patterns, Structures, Mindsets, ending on the belief 'customers as accounts to earn from'."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Bands turn from blush to terracotta to dark chocolate brown, and the caption 'Deeper causes take longer to change, and move more when they do' names the meaning of depth."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "Each band carries a line such as 'Pricing is set on fee income, and no team owns retention' next to its name."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are all plural nouns."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Three bands sit below the terracotta line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold names at left, such as 'Structures', share a baseline with their band text, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row names are plain single words and are not renamed elsewhere on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; it shows stacked brown bands and left-aligned row names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on blush Patterns and cream-white text on dark brown Mindsets are both strongly contrasted."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the terracotta Structures band is about 5:1, white on deep brown is high, and dark on beige cards is high."
+      }
+    },
+    "midnight": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A bright blue line on the navy background sits under the dark event cards and caption, above the three bands."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Event cards are one 120px row at the top, whereas the three cause bands use about 500px beneath the waterline."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "Cards give figures: 'Churn up to 4.1% a month', 'Complaints up 38% since Q1', 'Branch satisfaction down 12 points'."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Below the line it reads Patterns, Structures, Mindsets in that order."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Bands brighten from dark navy to mid blue to pale periwinkle with depth, and the grey caption says deeper causes move more."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "'Leaders treat customers as accounts to earn from, not relationships to keep' explains Mindsets, with similar lines on the others."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are parallel plural nouns."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Three bands below the blue line: dark Patterns, mid Structures, light Mindsets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold names at left sit on the same row as the band they name; 'Patterns' is on the darkest navy band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names stay Events, Patterns, Structures, Mindsets with no alternative wording elsewhere."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the image shows three full-width bands on a dark page."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and dark text on pale periwinkle Mindsets band both have strong contrast; the grey caption is legible on navy."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the mid blue Structures band is about 5:1, and white on the dark event cards is high."
+      }
+    },
+    "neutral": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A royal blue rule under the pale grey event cards and caption divides them from the three blue bands."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Events occupy a single row of about 120px; Patterns, Structures and Mindsets bands take about 500px below."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "The three cards are measured outcomes, for example 'Complaints up 38% since Q1'."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Levels run Patterns, Structures, Mindsets from top to bottom."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Bands go from pale lavender-blue through medium blue to dark navy, and the caption explains that deeper causes move more."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "Patterns carries 'Churn spikes two weeks after each fee change, then settles higher', and the others have their own lines."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are all plural nouns of the same kind."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Three bands under the line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Left-aligned bold names share a row with their text; 'Structures' sits on the medium blue band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain single-word level names are used once each and match the caption's deeper-causes framing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the image has stacked full-width bands with names at x=148."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale blue Patterns and white on navy Mindsets are strongly contrasted; the grey caption on white is legible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the medium blue Structures band (about 5:1) and white on navy both pass."
+      }
+    },
+    "technical": {
+      "iceberg-waterline-separates": {
+        "answer": "yes",
+        "evidence": "A navy rule on the off-white page sits right below the light grey event cards and caption, above the bands."
+      },
+      "iceberg-few-visible": {
+        "answer": "yes",
+        "evidence": "Events take one row of about 115px, while the three cause bands fill about 510px beneath the line."
+      },
+      "iceberg-symptoms-observable": {
+        "answer": "yes",
+        "evidence": "Cards hold checkable figures like '4.1% a month' and 'down 12 points' rather than explanations."
+      },
+      "iceberg-shallow-to-deep": {
+        "answer": "yes",
+        "evidence": "Top to bottom: Patterns, Structures, Mindsets, ending in the belief about customers as accounts."
+      },
+      "iceberg-depth-cue": {
+        "answer": "yes",
+        "evidence": "Slate-blue bands darken from pale to deep navy, and the caption 'Deeper causes take longer to change, and move more when they do' says what depth means."
+      },
+      "iceberg-each-level-explained": {
+        "answer": "yes",
+        "evidence": "Each band has a sentence next to its name, such as 'Pricing is set on fee income, and no team owns retention'."
+      },
+      "iceberg-parallel-level-names": {
+        "answer": "yes",
+        "evidence": "Events, Patterns, Structures, Mindsets are parallel plural nouns."
+      },
+      "iceberg-level-count": {
+        "answer": "yes",
+        "evidence": "Three bands below the waterline: Patterns, Structures, Mindsets."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold name is at the left of its own band, so 'Mindsets' clearly names the navy band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names are plain single words and the caption uses 'deeper causes' for the same levels without a new term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the image has three full-width slate bands with names left-aligned."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale slate Patterns and white on deep navy Mindsets both read clearly."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the slate-blue Structures band is about 4.8:1, and white on navy is high; event card text is near-black on light grey."
+      }
+    }
+  }
+}

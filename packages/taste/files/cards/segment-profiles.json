@@ -1,0 +1,132 @@
+{
+  "name": "segment-profiles",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Size three to five segments of one customer base side by side: each column names the segment and who is in it, shows its share of all customers and its share of all value as two proportional bars on one 0 to 100% scale, and lists its two or three needs. The segment the title calls out is the only one emphasised. One fictional user goes to persona, features ticked across products to the feature matrix.",
+  "references": [
+    {
+      "title": "Pew Research Center, Beyond Red vs. Blue: The Political Typology (November 2021)",
+      "url": "https://www.pewresearch.org/politics/2021/11/09/beyond-red-vs-blue-the-political-typology-2021/",
+      "page": "Web report read in summary on 2026-12-07; overview and engagement chapters",
+      "what was measured": "Nine groups of one public, each sized as a share of the general public (Faith and Flag Conservatives 10%, Committed Conservatives 7%, Populist Right 11%, Ambivalent Right 12%, Stressed Sideliners 15%, Outsider Left 10%, Democratic Mainstays 16%, Establishment Liberals 13%, Progressive Left 6%) and as a share of its party coalition, with a short profile of who the group is and what it wants. The text sets a second base against the first: Stressed Sideliners 'make up 15% of the public but constituted just 10% of voters in 2020'."
+    },
+    {
+      "title": "Defra, A Framework for Pro-Environmental Behaviours (January 2008)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a789f08ed915d04220640a4/pb13574-behaviours-report-080110.pdf",
+      "page": "Box 7 and Figure 7, read in summary on 2026-12-07",
+      "what was measured": "Seven population segments from a cluster analysis of 44 attitude variables, each with its name, its share of the population (Positive greens 18%, 7.6 million; Honestly disengaged 18%, 7.4 million), a short description of who is in it and what would move it. Segments are placed by willingness and ability to act; the report names the segments to target first."
+    },
+    {
+      "title": "WooCommerce, Customer Analytics documentation: Customer Segments",
+      "url": "https://woocommerce.com/document/customer-analytics/",
+      "page": "Web page read in summary on 2026-12-07",
+      "what was measured": "Six segment cards of one store's customers (Champions, Loyal, At Risk, About to Sleep, Hibernating, Lost), each with a one-line description, its customer count, its '% of revenue' and its average lifetime value, followed by two bar charts, 'Customers per segment' and 'Revenue per segment', on shared axes. Revenue is the one value unit on every card."
+    },
+    {
+      "title": "Bain & Company, Management Tools: Customer Segmentation",
+      "url": "https://www.bain.com/insights/management-tools-customer-segmentation/",
+      "page": "Web page read in full on 2026-12-07",
+      "what was measured": "Defines segmentation as 'the subdivision of a market into discrete customer groups that share similar characteristics'. Asks managers to 'divide the market into meaningful and measurable segments', to 'determine the profit potential of each segment by analyzing the revenue and cost impacts of serving each segment', and to use segments to 'identify unmet customer needs'. Written guidance, no drawn exhibit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "segment-profiles-one-base",
+      "rule": "Are the columns segments of one customer base, groups of real customers sharing traits, rather than products, options or one fictional person?",
+      "source": {
+        "id": "BAIN-MT-CUSTOMER-SEGMENTATION",
+        "section": "Definition: 'the subdivision of a market into discrete customer groups that share similar characteristics'. Pew's nine groups and Defra's seven segments each divide one population."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "segment-profiles-three-to-five",
+      "rule": "Does the block put three to five segments side by side?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Use Comparison Tables for Up to 5 Items: \"If you can't keep a static table down to at most 5 comparable options, reconsider if it should be a static comparison table at all.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "segment-profiles-who",
+      "rule": "Does each segment carry its name and a short line on who is in it?",
+      "source": {
+        "id": "DEFRA-PEB-2008",
+        "section": "Box 7: every segment has a name and a short description of who is in it. Observed in 3 of 3 drawn references (Pew, Defra, WooCommerce one-line descriptions)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "segment-profiles-two-shares",
+      "rule": "Does every segment show both its share of customers and its share of value as printed percentages, so a reader can see where the two differ?",
+      "source": {
+        "id": "BAIN-MT-CUSTOMER-SEGMENTATION",
+        "section": "'Divide the market into meaningful and measurable segments' and 'determine the profit potential of each segment by analyzing the revenue and cost impacts of serving each segment'. Pew sets a second base against the first ('15% of the public but ... just 10% of voters')."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "segment-profiles-one-scale",
+      "rule": "Is each share drawn as a bar whose length is proportional to its percent, from one zero to one 100% end that every segment shares?",
+      "source": {
+        "id": "IBCS-V12",
+        "section": "CH 4.1 Use identical scale for the same unit (\"If presenting more than one chart of the same unit on one page, use the identical scale for these charts\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "segment-profiles-value-unit",
+      "rule": "Is value measured in one named unit, such as revenue or profit, worded the same way in every segment?",
+      "source": {
+        "id": "WOO-CUSTOMER-ANALYTICS",
+        "section": "Every segment card prints '% of revenue', and the 'Revenue per segment' chart uses the same unit. Bain measures profit potential from revenue and cost for each segment alike."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "segment-profiles-needs",
+      "rule": "Does every segment list one to three needs, each a short line, rather than a paragraph or none?",
+      "source": {
+        "id": "BAIN-MT-CUSTOMER-SEGMENTATION",
+        "section": "'Customer Segmentation can be a powerful means to identify unmet customer needs'; segments are used to 'choose specific product features' and 'establish appropriate service options'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "segment-profiles-one-focus",
+      "rule": "Is at most one segment emphasised, with a visible word such as Focus saying why, and every other segment drawn alike?",
+      "source": {
+        "id": "FEW-RICH-POOR",
+        "section": "Techniques for Highlighting What Needs Attention"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1200 px, the same as tiers: four columns of the sample need about 270 px each for a header like 'Enterprise', a share line like '12% of customers' and needs that wrap to two lines. Refuse a narrower box and name 1200 px."
+    },
+    {
+      "case": "Three segments",
+      "expected": "Draw three columns at the normal width with the same rows, bars still on the 0 to 100% scale."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Five segments. Above five, merge the smallest into Other or split by a parent dimension across slides."
+    },
+    {
+      "case": "Shares that do not add to 100%",
+      "expected": "Shares may add to less than 100% when the rest is unsegmented; refuse a total above 100% (with 1 point of rounding)."
+    },
+    {
+      "case": "More than three needs",
+      "expected": "Refuse and ask for the top three; a full list goes to a table."
+    }
+  ],
+  "measures": [],
+  "evidenceNotes": [
+    "Pew and Defra are read in summary: their overview graphics are images, and the figures above come from their text. Pew's printed second base is voters, not value; WooCommerce supplies the customer-and-revenue pairing. No reference draws the two shares as paired bars inside each column; that pairing is ours, built from WooCommerce's two bar charts on shared axes and IBCS CH 4.1."
+  ]
+}

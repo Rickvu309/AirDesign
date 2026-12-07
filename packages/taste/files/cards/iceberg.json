@@ -1,0 +1,132 @@
+{
+  "name": "iceberg",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "A waterline that separates the few symptoms a reader already sees from the causes beneath them, set in two or three levels from shallow to deep, such as patterns, structures and mindsets. Use it when the point is that the visible problem is not the thing to fix; use fishbone to sort many candidate causes of one problem, cause-and-effect to argue which causes produced it, and layers for a stack where each level serves the one above.",
+  "references": [
+    {
+      "title": "ASCD Educational Leadership, The Iceberg Model, adapted from M. Goodman (2002)",
+      "url": "https://files.ascd.org/staticfiles/ascd/pdf/journals/ed_lead/el200910_kohm_iceberg.pdf",
+      "page": 1,
+      "what was measured": "One-page figure. Four levels from top to bottom: Events (\"What's happening?\"), Patterns of Behavior (\"What are the trends?\"), Structures (\"What has influenced the patterns?\") and Mental Models (\"What values, beliefs, and assumptions...\"). Only Events sits in \"What is seen\"; the three levels beneath are \"What is generally unseen\". A side arrow labelled \"Learning Leverage\" runs down the levels."
+    },
+    {
+      "title": "The Donella Meadows Project, The Iceberg Model",
+      "url": "https://donellameadows.org/wp-content/userfiles/iceberg-model.pdf",
+      "page": 1,
+      "what was measured": "One-page tool, portrait. Same four levels in the same order: Events, Patterns of Behavior, Systems Structure, Mental Models, each with one question beneath its name (\"What is happening?\", \"What trends are there over time?\", \"How are the parts related?\", \"What values, assumptions, + beliefs shape the system?\"). An arrow labelled \"Increasing Leverage\" points down the levels."
+    },
+    {
+      "title": "JustLead Washington, REJI Organizational Race Equity Toolkit, Tool E",
+      "url": "https://justleadwa.org/wp-content/uploads/2018/09/REJI-Organizational-Toolkit_Tool-E.pdf",
+      "page": 1,
+      "what was measured": "Toolkit page 67: an iceberg with Events and Trends & Patterns above the waterline and Tangible Structures and Intangible Structures or Mental Models below it, each with prompting questions beside. The text states \"Events, trends, and patterns are above the waterline; what we see the most\" and \"Structures are below the surface\"."
+    }
+  ],
+  "rules": [
+    {
+      "id": "iceberg-waterline-separates",
+      "rule": "Does one clearly drawn waterline separate what the reader can see from the causes beneath it, with every symptom above the line and every cause below it?",
+      "source": {
+        "id": "G3-ICE-REJI-TOOL-E",
+        "section": "Tool E, page 67: \"Events, trends, and patterns are above the waterline; what we see the most and are most familiar with. Structures are below the surface\"; ASCD splits the same levels into \"What is seen\" and \"What is generally unseen\". Observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "iceberg-few-visible",
+      "rule": "Is the part above the waterline small next to the part below it, a handful of symptoms over deeper levels that take most of the height?",
+      "source": {
+        "id": "G3-ICE-ASCD-KOHM",
+        "section": "Only Events sits in \"What is seen\"; Patterns of Behavior, Structures and Mental Models fill \"What is generally unseen\". The Meadows tool and REJI Tool E draw the same small tip over a larger body. Observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "iceberg-symptoms-observable",
+      "rule": "Is each symptom above the waterline something a reader can observe or check, such as an event or a measured figure, rather than an explanation of it?",
+      "source": {
+        "id": "G3-ICE-DMP",
+        "section": "Events: \"What is happening?\"; ASCD Events: \"What's happening?\"; REJI: \"What are the events that we are concerned about?\""
+      },
+      "basis": "references"
+    },
+    {
+      "id": "iceberg-shallow-to-deep",
+      "rule": "Do the levels below the waterline run from the shallowest cause to the deepest, such as patterns, then structures, then the beliefs behind them?",
+      "source": {
+        "id": "G3-ICE-DMP",
+        "section": "Events, Patterns of Behavior, Systems Structure, Mental Models, top to bottom; the same order in ASCD (after Goodman) and REJI Tool E. Observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "iceberg-depth-cue",
+      "rule": "Does the drawing show that the deeper levels matter more, by a tone that grows stronger with depth, an arrow or a label such as \"more leverage\", and does a word on the slide say what depth means?",
+      "source": {
+        "id": "G3-ICE-MEADOWS-LEVERAGE",
+        "section": "The list of places to intervene runs \"in increasing order of effectiveness\", parameters \"dead last\" and the mindset or paradigm near the top; the Meadows iceberg tool draws \"Increasing Leverage\" and ASCD \"Learning Leverage\" as an arrow down the levels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iceberg-each-level-explained",
+      "rule": "Does every level below the waterline carry one short line that says what that level holds in this case, not only the level's name?",
+      "source": {
+        "id": "G3-ICE-ASCD-KOHM",
+        "section": "Each level carries its own question beneath its name (\"What has influenced the patterns?\", \"What values, beliefs, and assumptions...\"); the Meadows tool and REJI Tool E do the same. Observed in 3 of 3 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "iceberg-parallel-level-names",
+      "rule": "Are the level names written in the same grammatical form, each naming the same kind of thing?",
+      "source": {
+        "id": "USPL",
+        "section": "Usability guidance / Use consistent headings: \"Headings should be written with a parallel structure\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "iceberg-level-count",
+      "rule": "Does the block draw two or three levels below the waterline?",
+      "source": {
+        "id": "G3-ICE-REJI-TOOL-E",
+        "section": "Two levels below the waterline in REJI Tool E (tangible and intangible structures), three in ASCD and the Meadows tool (patterns, structures, mental models)"
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 x 680 px",
+      "expected": "Fit three symptoms in one row above the waterline and three levels below it, each cause allowed to wrap to two lines inside its band."
+    },
+    {
+      "case": "Four or more levels below the waterline",
+      "expected": "Three is the cap. Merge neighbouring levels, such as tangible and intangible structures, under one name."
+    },
+    {
+      "case": "Many candidate causes with no depth order",
+      "expected": "Use fishbone, which sorts causes into categories instead of levels."
+    },
+    {
+      "case": "A level with no cause line",
+      "expected": "Refuse it and ask for one line on what the level holds in this case."
+    }
+  ],
+  "measures": [
+    {
+      "id": "iceberg-level-count",
+      "what": "Number of levels below the waterline",
+      "how": "Count the tinted depth bands below the waterline.",
+      "min": 2,
+      "max": 3,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed min-max in the three references: 2 (REJI Tool E) to 3 (ASCD, Meadows)."
+    }
+  ],
+  "evidenceNotes": [
+    "Three figures of Goodman's iceberg model (ASCD, the Donella Meadows Project, JustLead Washington) read in full as text on 2026-12-07; their pixel geometry was not measured. Meadows' leverage-points essay (tier 1) grounds the depth cue."
+  ]
+}

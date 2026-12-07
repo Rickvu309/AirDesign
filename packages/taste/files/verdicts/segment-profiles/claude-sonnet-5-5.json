@@ -1,0 +1,656 @@
+{
+  "block": "segment-profiles",
+  "definition": "sha256:147d4c51ba43821716aa8955ed71c5d2b93117a2cf5a32cf9a583576931687b1",
+  "checklist": "sha256:53bdca40d4aa29a6b7f3ef185f4f6549811c955c73e335e7dcfcce336019f161",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:a216b87e4c5da60dade376dcf02fa935de6fd6f41b7713e3b2f4df48726cf822",
+    "consulting": "sha256:031f67fa737e68a04abbc106398f6a0a46ef3cc98d960566a4d4ae15550419be",
+    "editorial": "sha256:18952e7feb28b4291b612d4ceb3dd33f11a236896fb515707a8b5f6675f816f8",
+    "midnight": "sha256:7aa4d7a63f9884772eb2583536ba78f995d4e9c794725e730163bfc7940613c3",
+    "neutral": "sha256:3504e181cd8256921bc714214ad9cb5ebaff7c80f28a5944547f8f88230c6ed2",
+    "technical": "sha256:50ef601d359c3bb43069bc65dd8fab4b8ec78b741a0d6c3e965053c754671e42"
+  },
+  "answers": {
+    "clinical": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Micro, Small, Mid-market and Enterprise are company-size bands of one customer base, defined by staff counts, on the white clinical slide."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four white cards sit side by side: Micro, Small, Mid-market, Enterprise."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name and a grey-blue who line such as '1 to 9 staff' and '500 staff or more'."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Every card prints '58% of customers' style and '14% of revenue' style percentages, e.g. Mid-market 12% vs 41%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Slate and cobalt bars start at the same left edge in a light grey track of equal width in every card; 58% fills about 58% of the track, 3% a sliver."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "Value is 'of revenue' in all four cards, worded identically."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Under a grey 'Needs' heading each card has two bullet lines, Mid-market three, all short phrases like 'Audit trail and single sign-on'."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market has a cobalt border and a solid cobalt 'Focus' tag; the other three have thin grey borders and no tag."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads 'Focus', one word, 5 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Focus' sits on a single line inside its cobalt rectangle."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The Focus tag is an emphasis marker, not a status tag; it is a solid cobalt rectangle above the Mid-market name."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Focus' is readable as white text on its own, with no need for the cobalt fill to convey meaning."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The tag does not repeat: one cobalt Focus tag on the Mid-market card only."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on dark cobalt fill has strong contrast, well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold names on white are very high contrast; slate staff lines on white are around 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'58% of customers' sits directly above the slate bar and '14% of revenue' above the cobalt bar, so each names its bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'customers' and 'revenue' are used the same way on every card and match the bar colour pairing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit above their bars, not beside horizontal bars; each is left-aligned at the card padding."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black labels on white background, contrast above 15:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are all noun phrases: 'Payroll across several states', 'Links to their HR system', 'A named account manager'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs under the slate 'Needs' heading are round-bulleted lines in the four white cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Needs use small round bullets in every card."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A slate-grey 'Needs' heading introduces the bullets in each card."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end on their last word, e.g. 'Set-up in under an hour' and 'Phone help at month end', with no semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "List items use plain round bullets, not icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for bullets; the slate 'Needs' heading is about 6:1."
+      }
+    },
+    "consulting": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Micro to Enterprise are size tiers of one customer base, set out on a white slide with electric-blue accent."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four equal outlined cards run across the slide."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "Heavy navy-black names with light grey lines '50 to 499 staff' and '1 to 9 staff' beneath."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Each card prints both a customers percentage and a revenue percentage, e.g. Enterprise 3% and 22%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Neutral grey and bright blue bars start at the same left edge over identical pale grey tracks; lengths follow the numbers (58% about 58% of track)."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "Every card says 'of revenue'; no other value wording."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Two bullets per card, three for Mid-market, all short single-line phrases under 'Needs'."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market has a bright blue border and a 'Focus' tag; other cards stay thin grey outlines."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag text is 'Focus' only."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The square-cornered blue 'Focus' tag holds its single word on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The 'Focus' tag marks emphasis rather than a status; it is a bright blue block above Mid-market."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Focus' is legible as text in white; meaning does not rely on the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: a single bright blue Focus tag sits on the Mid-market card while the other three cards have none."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue is roughly 6:1 or better."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on white; grey staff lines are about 5:1 or higher."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold percentage label sits right above its own bar, with grey for customers and blue for revenue."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels read 'of customers' and 'of revenue' throughout, plain terms matching the Needs and headings."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels are above bars rather than beside them, left-aligned within each card."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark labels on white backgrounds, very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are noun phrases such as 'Custom approval steps' and 'Audit trail and single sign-on'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs are dot-bulleted lines beneath a grey 'Needs' heading in the outlined cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dot bullets precede each need."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The grey 'Needs' subheading leads each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end on their last word, e.g. 'Tax filing done for them' and 'Custom approval steps', with nothing trailing."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: needs start with small round dots in the white cards with a blue Focus card."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; mid-grey 'Needs' heading still above 4.5:1."
+      }
+    },
+    "editorial": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Four size tiers of one customer base on a cream page, each defined by staff range."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four cards side by side with thin warm-grey borders."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "Dark serif-less names with muted brown lines like '10 to 49 staff'."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Both 'x% of customers' and 'y% of revenue' printed on every card, e.g. Small 27% and 23%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Taupe and rust bars start at one left edge in beige tracks of equal length; Micro's 58% bar is about 58% of the track."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "Revenue is the single value unit, worded 'of revenue' in all cards."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Two short bullets per card and three in Mid-market, each one line."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market gets a rust border and a rust 'Focus' tag; the other three look alike."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "A single word, 'Focus'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rust rectangle holds 'Focus' on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "'Focus' on the rust block marks emphasis, not a status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Focus' in cream text states the meaning without colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: one rust Focus rectangle appears on the Mid-market card and nowhere else on the cream slide."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Cream-white text on dark rust is about 5.5:1, above AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names on cream are very high contrast; brown-grey staff lines are around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percent label directly sits above the taupe or rust bar it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'customers' and 'revenue' wording is the same across all four cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels beside bars: each percent label stacks above its taupe or rust bar on the cream slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text on cream, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are noun phrases: 'Set-up in under an hour', 'A price under $10 a month'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs are black round-bulleted lines on the cream slide."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round black bullets mark each need."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A brown-grey 'Needs' heading precedes each bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Links to their HR system' and 'A named account manager' stop at the last word without a semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each need begins with a plain black dot on the cream cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; the brown-grey 'Needs' heading is about 5:1."
+      }
+    },
+    "midnight": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Micro, Small, Mid-market and Enterprise are staff-size tiers of one customer base on a dark navy slide."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four outlined cards on navy, evenly spaced."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "White bold names, with grey-blue lines such as '50 to 499 staff' under them."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Each card prints a customers percentage and a revenue percentage, e.g. Mid-market 12% and 41%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey and periwinkle bars share one left edge over identical dark tracks; bar lengths match percentages (Enterprise 3% is a sliver)."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "All four cards say 'of revenue'."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Two bullets in three cards and three in Mid-market, each a short line in white."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market has a bright blue border and a pill 'Focus' tag; other cards have faint grey borders."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Focus' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The periwinkle pill holds 'Focus' on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The pill 'Focus' flags emphasis, not a status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Focus' is readable as text in the pill regardless of its blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: a single periwinkle pill reading Focus above Mid-market on the navy slide, none on the other cards."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light periwinkle pill gives high contrast, above 7:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White names on navy are very high contrast; light grey-blue staff lines are about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White percent labels sit above the grey-blue and periwinkle bars they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'of customers' and 'of revenue' repeat identically across cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels beside bars: white percent labels sit above the pale and periwinkle bars on the navy slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white text on dark navy, around 16:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are noun phrases like 'Payroll across several states' and 'A named account manager'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs are white round-bulleted lines on the navy cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small white bullets lead each need."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A muted blue-grey 'Needs' heading introduces the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No semicolons, commas or trailing 'and' on needs like 'Tax filing done for them'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: needs begin with small white dots on the dark navy cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white bullet text on navy; the grey-blue 'Needs' heading is about 5:1."
+      }
+    },
+    "neutral": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Four company-size groups of one customer base, on a plain white slide."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four cards in a row, Micro through Enterprise."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "Bold black names with grey staff-range lines like '500 staff or more'."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Each card has both a customers percent and a revenue percent, e.g. Micro 58% and 14%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Charcoal and royal-blue bars share one left edge over equal light tracks; lengths are proportional (Mid-market 41% about 41% of track)."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "'of revenue' wording is the same in every card."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Two bullets per card, three in Mid-market, all single short lines."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market has a blue border and a rounded 'Focus' tag; the rest are thin grey outlines."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag says only 'Focus'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rounded blue pill carries 'Focus' on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The rounded 'Focus' pill is an emphasis marker, not a status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "'Focus' in white text reads independently of the royal-blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: one royal-blue rounded pill says Focus on Mid-market, and Micro, Small and Enterprise show no tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on royal blue is about 7:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black names on white, and mid-grey staff lines at roughly 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percent label is directly above the bar it measures, charcoal for customers and blue for revenue."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same 'customers' and 'revenue' words are used in all four cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit above the bars in every card, not beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black labels on white, very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are noun phrases such as 'Custom approval steps' and 'Phone help at month end'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs are black round-bulleted lines in the white cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Black round bullets before each need."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Grey 'Needs' subheading above each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Set-up in under an hour' and 'A price under $10 a month' end on the last word with no semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every need begins with a small black dot in the white cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey 'Needs' heading still around 5:1."
+      }
+    },
+    "technical": {
+      "segment-profiles-one-base": {
+        "answer": "yes",
+        "evidence": "Four staff-size tiers of one customer base on a faint blue-white slide."
+      },
+      "segment-profiles-three-to-five": {
+        "answer": "yes",
+        "evidence": "Four cards across: Micro, Small, Mid-market, Enterprise."
+      },
+      "segment-profiles-who": {
+        "answer": "yes",
+        "evidence": "Each name is followed by a slate staff-range line such as '1 to 9 staff'."
+      },
+      "segment-profiles-two-shares": {
+        "answer": "yes",
+        "evidence": "Every card shows a customers percent and a revenue percent, e.g. Enterprise 3% and 22%."
+      },
+      "segment-profiles-one-scale": {
+        "answer": "yes",
+        "evidence": "Slate-navy and deep-blue bars begin at the same left edge over equal pale tracks; lengths are proportional to the percentages."
+      },
+      "segment-profiles-value-unit": {
+        "answer": "yes",
+        "evidence": "'of revenue' is the only value wording, repeated in all four cards."
+      },
+      "segment-profiles-needs": {
+        "answer": "yes",
+        "evidence": "Two short bullet lines per card and three in Mid-market, none a paragraph."
+      },
+      "segment-profiles-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Mid-market has a deep blue border and a rounded-rectangle 'Focus' tag; the rest are alike with grey-blue outlines."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word: 'Focus'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The deep blue tag keeps 'Focus' on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "The rounded 'Focus' tag marks emphasis rather than a status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text 'Focus' states the meaning without relying on the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: one deep blue rounded-rectangle Focus tag sits on Mid-market, the other three cards are untagged."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on deep navy-blue is about 8:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy names on near-white, and slate staff lines at roughly 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold percent label is placed above its own slate or blue bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'customers' and 'revenue' are the terms in every card, consistent with the card text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels are stacked above bars, not beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy-black on near-white, very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Needs are parallel noun phrases like 'Links to their HR system' and 'A price under $10 a month'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the needs are small dot-bulleted lines under a slate heading on the blue-white slide."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dot bullets before every need."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A slate 'Needs' heading introduces each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions, e.g. 'Payroll across several states'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: needs start with tiny dots under the slate heading on the pale blue slide."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white; the slate-blue 'Needs' heading is about 6:1."
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ const exhibits = [
   "area",
   "bar",
   "box-plot",
+  "breakeven",
   "bubble",
   "bubble-map",
   "bump-chart",

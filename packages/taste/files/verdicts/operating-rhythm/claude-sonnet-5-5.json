@@ -1,0 +1,320 @@
+{
+  "block": "operating-rhythm",
+  "definition": "sha256:ef6bd9919e94486cd049be27917091bdc31e1a109b091801ce6fd0b8117df98a",
+  "checklist": "sha256:d3531f2e176e2b9796e71e6a9a004d7ac25bf913f16dd72878fea7b394b1fd0f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:3939cd29e9a60c85fd959b1a62600e26538891bb22ed2ca0dc25592e511f2f61",
+    "consulting": "sha256:728c6e2846f106d323bf9ef0ece8dd5f66c85754b62981b599fdc461d84c8e2d",
+    "editorial": "sha256:4f3d10243cd2596473d9b660c7831780c0b56ca1c58bf67198597526e911372c",
+    "midnight": "sha256:365dfe4aa22c0c10e5da6daaedb4ff7e593237b28610d2a719c44bbdb5141ec8",
+    "neutral": "sha256:5240f431d77502e488c560e3e9f33715309f2b7a13cc3684d96b4898d21d3718",
+    "technical": "sha256:d4dc98dacf4cd7b6f1903e871e30a991219de9f0350fa917d6d361166e0d80df"
+  },
+  "answers": {
+    "clinical": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Clinical white slide: grey-teal band cells read Quarterly, Monthly, Weekly from top to bottom, one cadence per row."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Clinical: Board review sits only in Quarterly, Executive and Investment committees only in Monthly, Operations review, Commercial huddle and Programme office only in Weekly."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Clinical: every one of the six pale cards ends in a single grey 'Chair:' line, from Board chair down to Programme lead."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Clinical chairs are Board chair, CEO, CFO, COO, CCO and Programme lead, all recognisable roles, none blank or a team."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Clinical cards use 'Decides' plus a bold decision such as 'Budget shifts above €2m' and 'Prices and promotions'."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Clinical: six distinct decisions (strategy and CEO pay, budget shifts, projects above €500k, staffing, prices, escalated risks), none repeated in another card."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Clinical shows three cadence rows and the weekly row holds three cards, the maximum allowed; other rows hold one and two."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Clinical cards carry only a bold forum name, a Decides line and a Chair line, same size and tint in all six."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinical bold band labels Quarterly, Monthly and Weekly sit left of their rows in a tinted column, clearly naming each row's cadence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Clinical uses plain words Quarterly, Monthly, Weekly, Decides and Chair, consistent across all cards with no jargon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in this clinical slide: it shows a grid of rectangular forum cards beside band labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical dark navy text on near-white and pale grey-teal fills is high contrast; the lighter grey Chair line on the pale card still looks above 4.5:1."
+      }
+    },
+    "consulting": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Consulting slide with neutral grey bands: Quarterly on top, Monthly in the middle, Weekly at the bottom, each row a single cadence."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Consulting: Board review appears once under Quarterly; the two committees only under Monthly; the three weekly forums only under Weekly."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Consulting: each light-grey card closes with a 'Chair:' line in mid-grey, all six present."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Consulting chairs read Board chair, CEO, CFO, COO, CCO, Programme lead, all roles an audience knows."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Consulting cards state 'Decides' followed by bold actions such as 'Projects above €500k' and 'Escalated risks', phrased as decisions."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Consulting: no decision text recurs, e.g. 'Strategy, capital plan and CEO pay' appears only on the Board review card."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Consulting has 3 cadences with 1, 2 and 3 forums, within the limit of three per row."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Consulting cards hold name, Decides line and Chair line only, uniform flat grey rectangles with square-ish corners."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Consulting black bold band labels in a grey left column name each row as Quarterly, Monthly or Weekly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consulting wording stays plain and consistent: cadence words in bands, 'Decides' and 'Chair' in every card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here: consulting version is a row grid of grey forum cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting near-black bold text on light grey cards is strong; the mid-grey Chair line on light grey looks near the 4.5:1 line but readable and passes."
+      }
+    },
+    "editorial": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Editorial cream slide with beige band cells: Quarterly above Monthly above Weekly, one cadence in each row."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Editorial: Board review once under Quarterly, Executive and Investment committees under Monthly, three forums under Weekly, no forum duplicated."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Editorial: each beige card has its own 'Chair:' line, including Chair: COO and Chair: Programme lead."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Editorial chairs are Board chair, CEO, CFO, COO, CCO and Programme lead, recognisable roles rather than teams."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Editorial cards say 'Decides' then bold decisions, e.g. 'Store staffing and supply' and 'Budget shifts above €2m'."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Editorial: each of the six decisions is unique to its card, nothing like 'Prices and promotions' appears twice."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Editorial shows three cadences, weekly holding three forums at most."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Editorial beige cards carry only title, Decides line and Chair line, matching in size and tone."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Editorial bold labels Quarterly, Monthly, Weekly in the darker beige left column clearly name the row cadences."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Editorial copy uses plain terms throughout, with band names matching the cadence of the cards and repeated Decides/Chair labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: editorial slide shows beige forum cards in a three-row grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial near-black text on cream and beige is high contrast; the muted brown-grey Chair line on beige still reads clearly and meets 4.5:1."
+      }
+    },
+    "midnight": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Midnight dark navy slide: white band labels Quarterly, Monthly, Weekly stacked top to bottom, one cadence per row."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Midnight: Board review only in Quarterly; Executive and Investment committees only in Monthly; Operations review, Commercial huddle, Programme office only in Weekly."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Midnight: all six rounded dark-blue cards show a muted grey 'Chair:' line at the bottom."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Midnight chairs, Board chair, CEO, CFO, COO, CCO, Programme lead, are all named roles with none blank."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Midnight cards give white bold decisions after 'Decides', such as 'Escalated risks' and 'Prices and promotions'."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Midnight: every decision phrase differs, so each has one home card, e.g. 'Budget shifts above €2m' only under Executive committee."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Midnight has three cadence rows and a maximum of three rounded cards in the weekly row."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Midnight rounded navy cards hold only name, Decides line and Chair line, identical in layout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Midnight white bold labels on a slightly lighter navy column name each row Quarterly, Monthly or Weekly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Midnight uses the same plain words as the other versions: cadence names, Decides, Chair, no jargon or mismatch."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this midnight slide: it is a grid of rounded navy forum cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight white text on dark navy is very high contrast; the grey Chair line on navy still looks well over 4.5:1."
+      }
+    },
+    "neutral": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Neutral white slide with soft grey-lavender cards: Quarterly, Monthly, Weekly from top to bottom, one cadence per row."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Neutral: Board review appears only on the Quarterly row, two committees only Monthly, three forums only Weekly."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Neutral: every rounded card has a 'Chair:' line in grey under its decision, six of six."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Neutral chairs are Board chair, CEO, CFO, COO, CCO and Programme lead, roles the audience would recognise."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Neutral cards phrase 'Decides' plus bold items like 'Strategy, capital plan and CEO pay' and 'Store staffing and supply'."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Neutral: no decision repeats across cards, each of the six sits in a single forum."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Neutral shows 3 cadences; the weekly row has three cards, the monthly two, the quarterly one."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Neutral rounded cards contain only name, Decides and Chair lines, uniform tint and size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Neutral bold black band labels in a light left column plainly name the cadence of each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Neutral keeps plain consistent terms: Quarterly, Monthly, Weekly bands and Decides and Chair on every card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: neutral slide shows soft grey rounded cards in rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral near-black bold text on pale lavender-grey is high contrast; grey Chair text on that tint reads clearly and passes 4.5:1."
+      }
+    },
+    "technical": {
+      "operating-rhythm-cadence-rows": {
+        "answer": "yes",
+        "evidence": "Technical pale blue-white slide in a wide geometric font: Quarterly, Monthly, Weekly stacked top to bottom, each band one cadence."
+      },
+      "operating-rhythm-one-cadence": {
+        "answer": "yes",
+        "evidence": "Technical: Board review only in Quarterly, Executive and Investment committees only in Monthly, Operations review, Commercial huddle and Programme office only in Weekly."
+      },
+      "operating-rhythm-chair": {
+        "answer": "yes",
+        "evidence": "Technical: all six blue-grey cards end with one 'Chair:' line, from Chair: Board chair to Chair: Programme lead."
+      },
+      "operating-rhythm-chair-named": {
+        "answer": "yes",
+        "evidence": "Technical chairs are Board chair, CEO, CFO, COO, CCO, Programme lead, all recognisable roles, none blank."
+      },
+      "operating-rhythm-decisions": {
+        "answer": "yes",
+        "evidence": "Technical cards state 'Decides' with bold decisions such as 'Projects above €500k' and 'Escalated risks'."
+      },
+      "operating-rhythm-decision-home": {
+        "answer": "yes",
+        "evidence": "Technical: every decision is distinct, so each belongs to exactly one forum card."
+      },
+      "operating-rhythm-few-forums": {
+        "answer": "yes",
+        "evidence": "Technical has three cadence rows with at most three forums, in the weekly row."
+      },
+      "operating-rhythm-card-content": {
+        "answer": "yes",
+        "evidence": "Technical cards show only forum name, Decides line and Chair line, same blue-grey fill throughout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Technical bold band labels Quarterly, Monthly, Weekly in a left tinted column name each row's cadence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Technical copy uses plain, consistent terms: cadence band names with Decides and Chair labelling on every card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: technical slide is a grid of blue-grey forum cards beside band labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Technical dark navy text on pale blue-white cards is high contrast; the slate Chair line on the pale fill meets 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "breakeven",
+  "kind": "block",
+  "exhibits": ["statistical-chart"],
+  "layout": "plot",
+  "job": "Show the volume at which revenue overtakes total cost, and the loss and profit either side, from one fixed cost, one unit cost and one price.",
+  "references": [
+    {
+      "title": "OpenStax, Principles of Accounting, Volume 2: Managerial Accounting, Figure 3.3 Break-Even Point",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "what was measured": "Dollars up, units sold across. Total revenue rises from the origin; total costs start on the dollar axis above the origin and rise less steeply. The crossing is labelled Break-Even Point; the space between the lines is coloured and labelled Loss to its left and Profit to its right."
+    },
+    {
+      "title": "OpenStax, Principles of Accounting, Volume 2: Managerial Accounting, Figure 3.5 Hicks Manufacturing Break-Even Point for 225 Units",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "what was measured": "Total costs start on the dollar axis at the $18,000 fixed cost; dotted lines run from the break-even point to both axes, printing 225 units and $22,500."
+    },
+    {
+      "title": "OpenStax, Principles of Accounting, Volume 2: Managerial Accounting, Figure 3.8 Hicks Manufacturing Break-Even Point for 300 Units",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "what was measured": "A planned volume of 300 units is drawn as a line meeting both the cost and the sales lines; the gap between them at that volume is named as the $6,000 profit, beside the 225-unit break-even point."
+    }
+  ],
+  "rules": [
+    {
+      "id": "breakeven-lines",
+      "rule": "Are revenue, total cost and fixed cost drawn as named lines over volume, with revenue starting at zero and total cost starting at the fixed cost on the money axis?",
+      "source": {
+        "id": "OPENSTAX-CVP-BE",
+        "section": "Figure 3.3 Break-Even Point: total revenue from the origin; total costs begin on the y axis above the origin; Figure 3.5 total costs start at the $18,000 fixed cost"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-point",
+      "rule": "Is the break-even point marked where revenue crosses total cost, with its volume and its value printed beside it?",
+      "source": {
+        "id": "OPENSTAX-CVP-BE",
+        "section": "Figure 3.5: dotted lines from the break-even point to both axes, showing 225 units and $22,500"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-regions",
+      "rule": "Is the gap between revenue and total cost shaded and named Loss before the break-even point and Profit after it, quietly enough that the lines stay in front?",
+      "source": {
+        "id": "OPENSTAX-CVP-BE",
+        "section": "Figure 3.3: the space between the lines to the left of the point is coloured and labelled Loss; to the right, Profit"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-words",
+      "rule": "Are loss and profit, and each line, told apart by words or position as well as colour?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 Use of Color: colour is not the only visual means of conveying information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-zero",
+      "rule": "Do both axes start at zero, so the shaded loss and profit areas are measured from a true origin?",
+      "source": {
+        "id": "ONS-AXES",
+        "section": "Axis start point: charts with filled areas, such as bar and area charts, must always begin at zero"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-margin",
+      "rule": "Where a planned or current volume is drawn, does the block state the margin of safety, the gap between that volume and break-even, and the profit it brings?",
+      "when": "a planned volume",
+      "source": {
+        "id": "OPENSTAX-CVP-MOS",
+        "section": "Margin of safety: the difference between current sales and break-even sales, also given as a share of budgeted sales"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "breakeven-assumptions",
+      "rule": "Does the block state the assumption behind its straight lines, such as price and unit cost held flat across the volume shown?",
+      "source": {
+        "id": "OPENSTAX-CVP-MOS",
+        "section": "Ethical Considerations: ignoring relevant ranges in setting assumptions about cost behaviour distorts the information given to management"
+      },
+      "basis": "standard"
+    }
+  ],
+  "measures": []
+}

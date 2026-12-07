@@ -1,0 +1,512 @@
+{
+  "block": "breakeven",
+  "definition": "sha256:53504e78bff731b3d2d9433298f112e153b3ae643f6f3e017a25f4d5386967e4",
+  "checklist": "sha256:c949a1f38b51eeff70d641d66d89a866c2936d907d9256f79e6e1c352ee16ff1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:6191ae075a7716be0124949223246e56a57358511b418ef7a05ab43a7f27bc5c",
+    "consulting": "sha256:66feb7a1a1c62644ea9b879f64d792bf05d60e0e5f6c7280a1c12810dab7478f",
+    "editorial": "sha256:ff4ecc30bf8e5852df1d3caf1dab38cafa9dd75b24a2baf20528a0bd0528f9d3",
+    "midnight": "sha256:66593f22ecda463325ae5c33f21e914e053d137d0aee179653ec5920854701bc",
+    "neutral": "sha256:47405c12c8ca4224a8980ae2e376f95191b5e52a928c286a434c8dc3255a3efc",
+    "technical": "sha256:8d991d915579c1404fc3a0375b329d42a66c860c6edbd1d1fe584d3a5ec515e7"
+  },
+  "answers": {
+    "clinical": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "Medium-blue Revenue rises from the 0,0 corner; the charcoal Total cost line leaves the money axis at about 4.2, exactly where the grey dashed Fixed cost line sits, and all three carry names at their right ends."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "A filled near-black dot sits where blue meets charcoal at 70k, with a leader up to bold text 'Break-even 70k cases / £6.7m revenue'."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "Pale cool grey fills the wedge left of 70k and carries 'Loss'; a very light blue wash right of it carries 'Profit'; both tints are faint so the 2px lines read on top."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "The shaded areas are written 'Loss' and 'Profit', and bold 'Revenue', plain 'Total cost' and grey 'Fixed cost' sit at each line's end, so nothing depends on the blue vs charcoal hue alone."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "The money axis is ticked 0, 5, 10, 15 and the volume axis 0, 50, 100, and Revenue leaves the shared 0 corner at the bottom left."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "A thin vertical at 95k is captioned 'Plan 95k cases: £1.5m profit' and the note reads 'Margin of safety 25k cases, 26% of plan'."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "After the margin note, the footer line adds 'Price and unit cost held flat across volume', which explains the straight lines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each line name is set level with its line's endpoint at the right edge, and the break-even caption hangs from a leader to the dot, so every label points at one mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels say 'Revenue', 'Total cost' and 'Plan', the same words the subtitle ('revenue and cost') and the headline ('below plan') use."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every word in the plot, including the '£ million a year' unit placed above the y-axis rather than rotated, reads left to right on a level baseline."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category names here: the x-axis is a continuous volume scale ticked only 0, 50 and 100 thousand cases."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the clinical slide plots three straight lines across a volume axis with shaded wedges between them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey 'Loss' on the pale grey wedge and 'Profit' on the faint blue wash look comfortably readable, and the near-black line names on white are high contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold '£6.7m revenue' value is near-black on a plain white field, far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title tops the slide: 'The Leeds plant breaks even at 70,000 cases, 25,000 below plan'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the break-even volume and its gap to plan, both visible as the dot at 70k and the plan line at 95k."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual revenue and cost against volume, Leeds bottling plant, FY27 budget' names the measure, the place and the year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title in heavy charcoal and subtitle in mid slate both sit on white with strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The last line cites 'AirDesign, Leeds bottling plant FY27 budget and cost model (illustrative)', a named analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source sentence is dark slate on white at body size and reads cleanly, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "A bright royal-blue revenue ray starts at the origin, the near-black total cost ray begins on the y-axis just above 4, meeting the dashed fixed-cost rule there; each is labelled at the right."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "The crossing at 70k is a black dot with a vertical stem rising to a two-line bold caption giving 70k cases and £6.7m revenue."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "The left triangle is filled with a soft grey-green and named Loss; the right wedge has a lavender-blue tint named Profit; the fills are light and sit behind the strokes."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "Words do the work: 'Loss' sits under the cost line on the left, 'Profit' between the lines on the right, and the three line names are stacked by height at the right edge."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "Both scales begin at 0 at the same bottom-left corner (y 0-15, x 0-100+), so the wedges are measured from a true origin."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "The 95k plan rule is captioned with '£1.5m profit', and the footnote gives a 25k-case margin of safety, 26% of plan."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "The footnote's second clause states price and unit cost are held flat across volume."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Revenue is set beside the top line end, Total cost beside the middle one and Fixed cost on the dash level, so a reader matches each name to its stroke by position."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The line names reuse the plain words from the headline and subtitle: revenue, cost, plan, break-even."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text: tick numbers, the unit line and all annotations run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no category names; the consulting chart's x-axis is numeric annual volume in thousand cases."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the consulting slide draws a royal-blue revenue line, a black total cost line and a dashed fixed cost line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The mid-grey Loss and Profit words keep clear contrast on their pale fills, and the black 'Revenue' and 'Total cost' names stand out on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Break-even numbers are set bold in deep navy-black against white, easily meeting AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide opens with a large bold navy headline naming the Leeds plant's break-even."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Breaks even at 70,000 cases, 25,000 below plan' is the finding the dot and the plan rule show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle gives the measure (annual revenue and cost against volume), the site (Leeds bottling plant) and the period (FY27 budget)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title is strongly dark on white; the grey subtitle is still a dark enough mid-grey at large size."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the specific Leeds FY27 budget and cost model, marked illustrative."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer source in medium grey on white is legible at body size and looks above the AA threshold."
+      }
+    },
+    "editorial": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "On the cream page a rust-orange revenue line climbs from zero, while the black total cost line starts on the money axis level with the grey dashed fixed cost; names appear at the right ends."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "A black dot marks the rust/black crossing, and above it bold black text reads 'Break-even 70k cases' over '£6.7m revenue'."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "A warm taupe-grey wedge labelled Loss and a pale peach wedge labelled Profit sit beneath the lines, muted enough that the rust and black strokes lead."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "Loss and Profit are spelled out inside their areas, and the right margin names Revenue (bold), Total cost and Fixed cost, top to bottom."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "The y-axis reads 0 to 15 and the x-axis 0 to beyond 100, with both zeros meeting at the bottom-left origin."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "A thin rule at 95k reads 'Plan 95k cases: £1.5m profit', and the footer adds 'Margin of safety 25k cases, 26% of plan'."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "The editorial footer says 'Price and unit cost held flat across volume', the reason for the straight lines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The break-even caption has a hairline stem to the dot, the plan caption sits over its rule, and each series name is aligned with its own line end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Revenue', 'Total cost', 'Fixed cost' and 'Plan' match the subtitle's 'revenue and cost' and the headline's 'plan'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All editorial labels, in the geometric sans, are set horizontally; the unit sits above the axis rather than turned sideways."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: the horizontal axis is continuous volume with three numeric ticks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar labels exist: the editorial chart is a line chart with two shaded wedges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm-grey 'Loss' on the taupe fill and 'Profit' on the peach tint stay readable; black series names on cream are strongly contrasted."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The '£6.7m revenue' value is bold black on the off-white cream background, well over AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline across the top names the Leeds plant break-even."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives 70,000 cases and 25,000 below plan, the same facts drawn by the dot and the 95k rule."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm-grey subtitle supplies measure, location (Leeds bottling plant) and period (FY27 budget)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on cream is near maximum contrast; the brown-grey subtitle is large and clearly legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The cream footer's source names the Leeds bottling plant FY27 budget and cost model as the analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is a darkish warm grey on cream and reads clearly at body size."
+      }
+    },
+    "midnight": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide a periwinkle revenue line runs up from the origin and a white total cost line starts at about 4.2 on the y-axis, on the dashed slate fixed cost line; all three are named at the right."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "The intersection is a white dot with a pale stem leading to white bold 'Break-even 70k cases' and '£6.7m revenue'."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "The loss wedge is a slightly lighter slate than the background and the profit wedge a faint deep blue, with Loss and Profit written in; the bright lines clearly sit on top."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "Even on dark ground the areas carry the words Loss and Profit, and the white labels Revenue, Total cost and grey Fixed cost name each line by position."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "The light axis lines meet at 0 on both scales; y ticks 0/5/10/15 and x ticks 0/50/100 are printed in pale grey."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "The pale vertical at 95k is captioned 'Plan 95k cases: £1.5m profit' and the grey footnote states the 25k-case, 26% margin of safety."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "The dark-theme footnote ends 'Price and unit cost held flat across volume'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Line names line up with each stroke's right end, and the break-even caption is tied to the white dot by a stem, so each label's target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same plain words as the white headline and grey subtitle: revenue, total cost, plan."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label on the midnight slide, axis title and unit included, is set level, none rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category names: on the navy slide the x-axis is a numeric volume scale in thousand cases, ticked 0, 50 and 100 in pale grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: on dark navy the chart shows a periwinkle revenue line and a white total cost line over volume."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey Loss on the slate wedge and Profit on the deep blue tint remain readable, and the white Revenue and Total cost labels are strong on navy."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The break-even value is bold white on near-black navy, far beyond 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline at top left gives the chart its title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline states the 70,000-case break-even and its 25,000 shortfall to plan, shown by the dot and the plan rule."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The blue-grey subtitle lists annual revenue and cost against volume, the Leeds bottling plant and FY27 budget."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title text and the light grey subtitle both stand out sharply against the dark navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "In pale grey at the bottom, the source names the Leeds plant FY27 budget and cost model (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light grey source on the dark navy reads clearly and looks well above the AA ratio."
+      }
+    },
+    "neutral": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "The cobalt revenue line rises from 0 while the black total cost line meets the y-axis near 4.2 beside the dashed grey fixed cost; the three get right-side names."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "Black dot at the 70k crossing, stem upward, and bold black text gives volume (70k cases) and value (£6.7m revenue)."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "Neutral light grey shades the loss triangle and an ice-blue tint shades profit; Loss and Profit labels sit inside and the fills stay behind the lines."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "The areas are told apart by the printed words Loss (left, below cost) and Profit (right, between the lines), and each line has its name at its end."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "Zero is labelled on both axes at the shared corner, the y scale running to 15 and the x scale past 100."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "The 95k plan line is annotated with '£1.5m profit' and the grey footnote states margin of safety 25k cases, 26% of plan."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "The note under the chart says price and unit cost are held flat across volume."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Revenue' is set level with the cobalt end, 'Total cost' with the black end and 'Fixed cost' with the dash, and the break-even caption is joined to its dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The neutral slide's labels repeat the subtitle's 'revenue' and 'cost' and the headline's 'plan' word for word."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text throughout: tick values, unit '£ million a year', axis title and all annotations."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category labels at all; the neutral chart's x-axis is a volume scale in thousand cases."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars or bar labels: the neutral chart has three straight lines with a grey loss wedge and an ice-blue profit wedge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-grey Loss and Profit on the very light grey and ice-blue fills are readable, and black series names on white have high contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black '70k cases / £6.7m revenue' against white is clearly AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The neutral slide carries a bold black headline about the Leeds plant break-even."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline names the break-even (70,000 cases) and the gap to plan (25,000), the chart's main finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle covers the measure, Leeds bottling plant as coverage and the FY27 budget period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white is maximal; the mid-grey subtitle is large and still clearly legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It cites 'AirDesign, Leeds bottling plant FY27 budget and cost model (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line on white reads clearly at its size and appears to pass AA."
+      }
+    },
+    "technical": {
+      "breakeven-lines": {
+        "answer": "yes",
+        "evidence": "Over a faint blue-white ground, a dark steel-blue revenue line starts at the origin and the navy-black total cost starts on the y-axis at the fixed-cost dash height, with names Revenue, Total cost and Fixed cost at the right."
+      },
+      "breakeven-point": {
+        "answer": "yes",
+        "evidence": "A navy dot marks the crossing at 70k; a stem rises to the bold two-line label with 70k cases and £6.7m revenue."
+      },
+      "breakeven-regions": {
+        "answer": "yes",
+        "evidence": "A blue-grey wash fills the loss wedge and a pale periwinkle wash the profit wedge, labelled Loss and Profit, both light enough that the strokes dominate."
+      },
+      "breakeven-words": {
+        "answer": "yes",
+        "evidence": "With two similar blues on this slide, the words Loss, Profit, Revenue, Total cost and Fixed cost carry the distinction by text and placement."
+      },
+      "breakeven-zero": {
+        "answer": "yes",
+        "evidence": "Axes start at 0 on both the y scale (0-15, £ million) and x scale (0, 50, 100 thousand cases) at a common origin."
+      },
+      "breakeven-margin": {
+        "answer": "yes",
+        "evidence": "The plan marker at 95k is labelled 'Plan 95k cases: £1.5m profit', and below the axis the note gives the 25k-case, 26%-of-plan margin of safety."
+      },
+      "breakeven-assumptions": {
+        "answer": "yes",
+        "evidence": "The technical footnote states 'Price and unit cost held flat across volume'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each series name is placed at its line's terminal point and the break-even text hangs on a stem to the navy dot, so targets are unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The annotations use revenue, total cost and plan, the same everyday words as the technical subtitle and headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the technical slide is horizontal, including the y unit above the axis and the x title under the right end."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long categories: the technical chart's horizontal axis is numeric annual volume, not named categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on the technical slide; it plots straight revenue and cost lines with tinted wedges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate Loss on the blue-grey wash and Profit on periwinkle remain legible, and navy line names on the pale ground are strong."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value text is bold deep navy on near-white, clearly over 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline heads the technical slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's 70,000-case break-even, 25,000 below plan, matches the dot and the 95k marker."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle: annual revenue and cost against volume (measure), Leeds bottling plant (coverage), FY27 budget (period)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and slate subtitle are both dark against the faint blue-white background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The slate source line identifies the Leeds bottling plant FY27 budget and cost model as illustrative AirDesign analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-grey source on the near-white ground is clearly readable at body size."
+      }
+    }
+  }
+}
