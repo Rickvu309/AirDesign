@@ -271,27 +271,48 @@ export const ownCode: DrawingCode = { block, sampleOf, styles, format: formats[0
 
 const shown = ({ id: _id, children, ...layer }: doom.Resolved): unknown => ({ ...layer, children: children.map(shown) })
 
-export function drawingsOf(
-  name: string,
-  { block, sampleOf, styles, format, doom }: DrawingCode = ownCode,
-  variant?: string,
+export function drawnSlide(
+  code: DrawingCode["doom"],
+  fold: doom.Doom,
+  slide: doom.NodeId,
+  measure = code.measureWith({}),
 ) {
-  const measure = doom.measureWith({})
-  const sample = sampleOf(name, variant)
-  return styles.map(({ id, theme }) => {
-    const tree = block(name, sample, { theme, size: format.size })
-    const props = tree.props as doom.Props
-    const atOrigin = { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0 } } }
-    const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [atOrigin] }] })
-    const slide = grown.slides[0]!
-    return [
-      id,
-      {
-        background: doom.slideBackground(grown.doom, slide),
-        layers: doom.resolveSlide(grown.doom, slide, measure).map(shown),
-      },
-    ] as const
-  })
+  const background = code.slideBackground(fold, slide)
+  const layers = code.resolveSlide(fold, slide, measure)
+  return { fold, slide, layers, drawing: { background, layers: layers.map(shown) } }
+}
+
+export function onSlide(
+  code: DrawingCode["doom"],
+  theme: doom.Theme,
+  size: Format["size"],
+  children: readonly doom.TreeNode[],
+  measure = code.measureWith({}),
+) {
+  const grown = code.doomFromTree({ theme, size, slides: [{ children }] })
+  return drawnSlide(code, grown.doom, grown.slides[0]!, measure)
+}
+
+export function blockOnSlide(
+  name: string,
+  sample: ReturnType<typeof sampleOf>,
+  { block, doom }: Pick<DrawingCode, "block" | "doom">,
+  theme: doom.Theme,
+  format: Format,
+  measure = doom.measureWith({}),
+) {
+  const tree = block(name, sample, { theme, size: format.size })
+  const props = tree.props as doom.Props
+  const atOrigin = { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0 } } }
+  return onSlide(doom, theme, format.size, [atOrigin], measure)
+}
+
+export function drawingsOf(name: string, code: DrawingCode = ownCode, variant?: string) {
+  const measure = code.doom.measureWith({})
+  const sample = code.sampleOf(name, variant)
+  return code.styles.map(
+    ({ id, theme }) => [id, blockOnSlide(name, sample, code, theme, code.format, measure).drawing] as const,
+  )
 }
 
 export function checklistOf(

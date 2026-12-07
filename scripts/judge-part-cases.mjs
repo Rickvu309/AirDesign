@@ -1,5 +1,7 @@
-import { numberText, textCases } from "./judge-part-catalog.mjs"
+import { numberText } from "./judge-part-catalog.mjs"
 import { layoutFor } from "./judge-part-layouts.mjs"
+
+const textCases = ["Long text", "Empty text", "Number text"]
 
 export const titleOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll("-", " ")
 export const nested = function* (node) {
@@ -65,9 +67,9 @@ export function partCases(part, specimens) {
     ],
   ]
   return definitions.flatMap(([title, candidates]) => {
-    const hardAxis = isAxis && textCases.some(([kind]) => kind === title)
+    const hardAxis = isAxis && textCases.includes(title)
     const preferred = candidates.filter((sample) => !hardAxis || sample.hard === title)
-    const emphasisRow = !textCases.some(([kind]) => kind === title)
+    const emphasisRow = !textCases.includes(title)
     const content = (sample) =>
       (sample.words.length || isAxis || part.group === "container") && title !== "Empty text" && sample.longest === 0
         ? 2
