@@ -452,6 +452,16 @@ const layouts = new Map([
       ink: { left: 12 },
     },
   ],
+  [
+    "label",
+    {
+      ...byColumn,
+      explicitHardCases: true,
+      sizes: ["Small", "Secondary", "Regular"],
+      emptyTitle: "No text",
+      emptyHeight: 64,
+    },
+  ],
   ["tier", byColumn],
   ["tile", byColumn],
   ["titled-box", { ...captionSizes, emptyHeight: 96, rowExtras: { "Long text": 30 }, specimenScales: [1, 1, 0.97] }],
