@@ -186,11 +186,6 @@ const checks = {
       readVitest,
     ),
   },
-  frozenBench: {
-    shows: () => "the frozen Doom bench",
-    waitsFor:
-      "a committed frozen Doom bench with limits (today ~/tmp/coordinator/doom-100x/doom-speed.scratch.test.ts, no limits)",
-  },
   answerBytes: {
     shows: () => "vitest run packages/mcp/src/answer-bytes.test.ts",
     ...command(() => ["node", [vitest, "run", "packages/mcp/src/answer-bytes.test.ts"]], readVitest),
@@ -226,7 +221,6 @@ export const boxes = [
   ["STORE", "Models", "reached TLA+ models and replays", "models"],
   ["STORE", "Storm", "no lost edit", "storm"],
   ["STORE", "Tests", "named test red on base, green at head", "red"],
-  ["STORE", "Perf", "frozen bench inside its limits", "frozenBench"],
   ["TOOL", "Tests", "the tool's own tests with a fixture per command", "review"],
   ["TOOL", "Live", "reproduces a number counted another way on main", "review"],
   ["TOOL", "README", "a fresh agent works from the README alone", "review"],

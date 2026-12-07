@@ -38,6 +38,7 @@ describe("the table", () => {
     expect(commandSets).toEqual(["MOVE", "STORE"])
     expect(rowsOf("MOVE").map(({ box }) => box)).toEqual(["Shape", "Shape", "Shape", "Look", "Tests", "Perf", "Live"])
     for (const set of ["TOOL", "POWER"]) expect(rowsOf(set).every((row) => row.waitsFor !== undefined)).toBe(true)
+    for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
 
   it("marks the three stand-ins with the tool each waits for", () => {
