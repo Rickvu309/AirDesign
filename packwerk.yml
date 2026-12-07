@@ -30,6 +30,8 @@ test_inputs:
   "{vitest.config.mts,scripts/vitest-clean-environment.mjs,scripts/vitest-assertions.mjs,scripts/vitest-metrics.mjs}": "{{apps,packages,tests}/**/*.test.{ts,tsx},tooling/*/src/**/*.test.ts,.agents/skills/**/*.test.mjs}"
   "{apps/api/src/testing/postgres-setup.ts,apps/api/src/platform/testing/painted-font-setup.ts,scripts/vitest-api-database.mjs}": "apps/api/**/*.test.ts"
   "scripts/vitest-act-environment.mjs": "packages/render/**/*.test.{ts,tsx}"
+  "packages/doom/src/**": "tests/theme-preset-boundary.test.ts"
+  "packages/taste/{files,src}/**": "packages/mcp/src/answer-bytes.test.ts"
 layers:
   - app
   - feature
