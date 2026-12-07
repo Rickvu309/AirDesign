@@ -327,7 +327,7 @@ const layouts = new Map([
       explicitHardCases: true,
       columns: [234, 666, 1210],
       widths: [376, 488, 632],
-      ink: { left: 12 },
+      ink: { left: 12, top: 8 },
       emptyHeight: 76,
       rowExtras: { "Long text": 28 },
     },
