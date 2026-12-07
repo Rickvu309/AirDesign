@@ -26,7 +26,7 @@ const alias = [
     replacement: path.join(import.meta.dirname, "packages/agent/src/testing/evals.ts"),
   },
   {
-    find: /^@airdesign\/(doom|taste)\/testing$/,
+    find: /^@airdesign\/(doom|live|taste)\/testing$/,
     replacement: path.join(import.meta.dirname, "packages/$1/src/testing/index.ts"),
   },
   {

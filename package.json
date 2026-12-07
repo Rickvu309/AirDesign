@@ -12,6 +12,7 @@
     "pr-body": "node scripts/pr-body-update.mjs",
     "gate": "node scripts/gate.mjs",
     "regen": "node tooling/regen/regen.mjs",
+    "storm": "node tooling/storm/storm.mjs",
     "rules": "node scripts/rules.mjs",
     "sweep": "node scripts/sweep.mjs",
     "where": "node tooling/where/where.mjs",

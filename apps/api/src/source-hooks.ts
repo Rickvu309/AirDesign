@@ -9,8 +9,8 @@ registerHooks({
     const workspace = /^@airdesign\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(specifier)
     if (workspace !== null) {
       const [, name = "", part = "index"] = workspace
-      const source = `${packages}${name}/src/${part}.ts`
-      if (existsSync(source)) return { url: pathToFileURL(source).href, shortCircuit: true }
+      const source = [`${packages}${name}/src/${part}.ts`, `${packages}${name}/src/${part}/index.ts`].find(existsSync)
+      if (source !== undefined) return { url: pathToFileURL(source).href, shortCircuit: true }
     }
     if (specifier.startsWith(".") && specifier.endsWith(".js") && context.parentURL !== undefined) {
       const source = new URL(specifier.replace(/\.js$/, ".ts"), context.parentURL)

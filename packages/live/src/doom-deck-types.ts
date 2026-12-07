@@ -2,6 +2,7 @@ import type { DeckId, DoomScreenshotsKept, DoomRefusal, SlideScreenshots } from 
 import type * as doom from "@airdesign/doom"
 import type { DeckStatus } from "./doom-status.js"
 import type { DoomStorage } from "./doom-storage.js"
+import type { Slices } from "./turn-replay.js"
 
 export type Notice = {
   readonly once: string
@@ -88,6 +89,7 @@ export type DoomOptions = {
   readonly pause?: (ms: number) => Promise<void>
   readonly measure?: () => doom.Measure | null
   readonly now?: () => number
+  readonly slices?: Slices
 }
 
 export type Opened = { readonly ok: true; readonly deck: DoomDeck } | Exclude<DoomRefusal, { readonly refusal: "edit" }>
