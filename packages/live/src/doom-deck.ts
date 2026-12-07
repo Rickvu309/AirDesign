@@ -230,7 +230,7 @@ function connected(
   async function standOnly(once: string): Promise<boolean> {
     const fold = server
     const pending = queue
-    const kept = await onStanding(fold, pending, turned, once, measure())
+    const kept = await onStanding(fold, pending, turned, once, measure(), options.slices)
     if (gone || server !== fold || queue !== pending) return true
     if (kept === undefined) return false
     queue = kept.queue

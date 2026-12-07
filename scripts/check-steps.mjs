@@ -99,6 +99,11 @@ const gateTests = ({ tests }, [name, command, , env]) =>
 const gateTooling = ({ tooling }, [name]) =>
   tooling?.length ? [name, "node", ["scripts/tooling-tests.mjs", ...tooling]] : undefined
 
+const stormReaches = ["packages/doom", "packages/live"]
+
+const gateStorm = ({ packages }, [name, command, args]) =>
+  packages?.some((folder) => stormReaches.includes(folder)) ? [name, command, args] : undefined
+
 const gateBuild = ({ packages }, [name, command]) =>
   packages?.length
     ? [
@@ -170,6 +175,13 @@ const rows = [
     args: ["test:tooling"],
     part: "scripts",
     gate: { order: 3, select: gateTooling },
+  },
+  {
+    name: "storm",
+    kind: "tests",
+    command: "node",
+    args: ["tooling/storm/storm.mjs"],
+    gate: { order: 4, select: gateStorm },
   },
   {
     name: "lint-rules",

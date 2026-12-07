@@ -49,13 +49,15 @@ function nextTask(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
+export type Slices = { readonly now?: () => number; readonly nextTask?: () => Promise<void> }
+
 export async function onStanding(
   server: doom.Doom,
   queue: readonly Queued[],
   turned: ReadonlyMap<string, Pressed>,
   once: string,
   measure: doom.Measure,
-  now = performance.now,
+  { now = performance.now, nextTask: yieldTask = nextTask }: Slices = {},
 ): Promise<Replayed | undefined> {
   const head = queue[0]
   const pressed = turned.get(once)
@@ -103,7 +105,7 @@ export async function onStanding(
 
   for (const original of queue) {
     if (clock() >= deadline) {
-      await nextTask()
+      await yieldTask()
       deadline = clock() + sliceMilliseconds
     }
     const each = releaseBases(original, released)
