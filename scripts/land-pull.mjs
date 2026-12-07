@@ -66,8 +66,11 @@ const sortChecks = (contexts, requiredNames = []) => {
   const runs = new Map()
   for (const context of newest.values())
     if (runOf(context) !== undefined) runs.set(runOf(context), { id: runOf(context), workflow: workflowOf(context) })
+  const origins = {}
+  for (const [name, context] of newest) origins[name] = { run: runOf(context), workflow: workflowOf(context) }
   return {
     runs: [...runs.values()],
+    origins,
     checks: split(
       names.filter((name) => newest.has(name)),
       states,
@@ -96,6 +99,12 @@ export const parsePull = (text) => {
     armed: pullRequest.autoMergeRequest !== null,
     ...sortChecks(rollup?.contexts.nodes ?? [], ref?.refUpdateRule?.requiredStatusCheckContexts ?? []),
   }
+}
+
+export const requiredState = ({ required }) => {
+  if (required.failed.length > 0) return "failed"
+  if (required.running.length > 0) return "running"
+  return required.passed.length > 0 ? "green" : "none"
 }
 
 export const queueLine = (pull) =>

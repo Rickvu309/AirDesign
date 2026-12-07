@@ -2,7 +2,7 @@ import { confirmFreshRaces, failedTwice, freshRunVerdict, takeFreshRun } from ".
 import { failedJobLogs } from "./job-logs.mjs"
 import { ciFailureLines } from "./land-report.mjs"
 import { mainGreenComment, mainRedLine, mainsFault } from "./main-red.mjs"
-import { queueLine, readPull } from "./land-pull.mjs"
+import { queueLine, readPull, requiredState } from "./land-pull.mjs"
 import { forceTheGap } from "./race-issue.mjs"
 
 const runsOf = ({ gh, repository, branch }) => {
@@ -192,8 +192,7 @@ export const followPull = async ({
       if (await freshRun(pull, report(failure))) continue
       return 1
     }
-    const green =
-      pull.required.running.length === 0 && pull.required.failed.length === 0 && pull.required.passed.length > 0
+    const green = requiredState(pull) === "green"
     if (green && confirmedHead !== pull.head) {
       confirmedHead = pull.head
       const recorded = confirmFreshRaces({
