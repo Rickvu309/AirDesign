@@ -1,10 +1,9 @@
+import explainValues from "../packages/taste/files/variables/by-need/explain.json" with { type: "json" }
+import showValues from "../packages/taste/files/variables/by-need/show.json" with { type: "json" }
 import { packageBuild } from "./package-build.mjs"
-import { panelSpecimenAtBaseWidth } from "./judge-panel-specimens.mjs"
-import { specimenRegistry } from "./judge-part-registry.mjs"
-import { textCases } from "./judge-part-specimens.mjs"
 import { widths } from "./judge-part-layouts.mjs"
 
-export { textCases, widths }
+export { widths }
 
 export async function partCatalog(repo, wanted = []) {
   const { style, formats, variablesOf } = await packageBuild(repo, "@airdesign/taste")
@@ -17,6 +16,7 @@ export async function partCatalog(repo, wanted = []) {
   const { BlockPropertyError } = await packageBuild(repo, "@airdesign/taste", "block-props.js")
   const { kitFor, parts } = await packageBuild(repo, "@airdesign/taste", "parts/index.js")
   const { sampleOf, variantsOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
+  const { blockUses, partSamples, textCases } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
   const { childrenOf, doomFromTree, measureWith, solveLayout, textFromMarkdown } = await packageBuild(
     repo,
     "@airdesign/doom",
@@ -168,10 +168,10 @@ export async function partCatalog(repo, wanted = []) {
   const usage = [...usedBy]
     .map(([name, users]) => ({ name, count: users.size, blocks: [...users] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  for (const [name, build] of Object.entries(specimenRegistry)) {
-    if (!specimens.has(name)) continue
+  for (const [name, build] of Object.entries(partSamples)) {
+    if (!specimens.has(name) || Object.hasOwn(blockUses, name)) continue
     const kit = kitFor({ name: "part page" }, { theme, variables })
-    specimens.set(name, await build(kit, { repo, sampleOf, collected: specimens.get(name) }))
+    specimens.set(name, build(kit))
   }
   return {
     usage,
@@ -237,4 +237,40 @@ function collect(root, { specimens, calls, direct, partNamesOf, block, hard, raw
     for (const child of node.children ?? []) visit(child, mode === "plot" ? node : plot)
   }
   visit(root)
+}
+
+const panelSpecimenWidths = {
+  "{layout.region.apiExample.w}": showValues.base["layout.region.apiExample.w"],
+  "{layout.region.codeBlock.w}": showValues.base["layout.region.codeBlock.w"],
+  "{layout.region.participantFlow.w}": explainValues.base["layout.region.participantFlow.w"],
+}
+
+export function panelSpecimenAtBaseWidth(block, root, partNamesOf) {
+  const width = panelSpecimenWidths[root.props.box.w]
+  if (width === undefined) return root
+
+  const specimen = (node) => {
+    const names = partNamesOf(node)
+    if (block === "code-block" && names.includes("panel")) {
+      const inset = "{part.panel.inset}"
+      const layout = { ...node.props.layout, padding: { t: inset, r: inset, b: inset, l: inset } }
+      return { ...node, props: { ...node.props, layout } }
+    }
+    if (block === "api-example" && names.includes("code-snippet")) {
+      const children = node.children.map((row) =>
+        row.props.layout.gap === "{gap.group}"
+          ? { ...row, props: { ...row.props, layout: { ...row.props.layout, gap: "{part.code-snippet.gap}" } } }
+          : row,
+      )
+      return { ...node, children }
+    }
+    if (!node.children) return node
+    const children = node.children.map(specimen)
+    if (block === "participant-flow" && node.name === "Trial flow") {
+      const layout = { ...node.props.layout, gap: "{space.150}", padding: { ...node.props.layout.padding, t: 0 } }
+      return { ...node, props: { ...node.props, layout }, children }
+    }
+    return children.some((child, index) => child !== node.children[index]) ? { ...node, children } : node
+  }
+  return { ...specimen(root), props: { ...root.props, box: { ...root.props.box, w: width } } }
 }
