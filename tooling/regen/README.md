@@ -27,7 +27,7 @@ Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`,
 | Generator        | Writes                                                           | Safe                                                     |
 | ---------------- | ---------------------------------------------------------------- | -------------------------------------------------------- |
 | `packs-page`     | `docs/packs.md`                                                  | yes                                                      |
-| `todo-ceiling`   | `todo_ceiling` in `packwerk.yml`                                 | yes to lower it, a decision to raise it                  |
+| `todo-ceiling`   | `metadata.todo_ceiling` in `packwerk.yml`                        | yes to lower it, a decision to raise it                  |
 | `feature-index`  | the list in `.agents/skills/verify-airdesign/features/README.md` | yes                                                      |
 | `lockfile`       | `pnpm-lock.yaml`                                                 | yes                                                      |
 | `timing-records` | the three timing records                                         | a decision: they change alone, in their own pull request |

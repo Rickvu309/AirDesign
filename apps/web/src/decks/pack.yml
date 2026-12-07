@@ -21,3 +21,5 @@ public:
   - home.tsx
   - not-found-page.tsx
   - shell-account.ts
+max_public_names: 28
+max_lines: 3700

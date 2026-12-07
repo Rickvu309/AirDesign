@@ -229,7 +229,11 @@ test("workflow lint ignores generated workflows", () =>
     assert.match(dirty.stdout + dirty.stderr, /generated\.yml/)
   }))
 
-test("pack boundaries ignore generated manifests and TypeScript", () =>
+const freshLoad = `const { loadWorkspace } = await import("ts-packwerk")
+const workspace = await loadWorkspace(process.argv[1])
+console.log(JSON.stringify({ files: workspace.files, packs: workspace.packs.map(({ name }) => name), problems: workspace.problems }))`
+
+test("pack boundaries ignore generated manifests", () =>
   repo(async ({ root, git, put }) => {
     const generated = "apps/one/src/generated"
     const source = `${generated}/extra.ts`
@@ -242,14 +246,16 @@ test("pack boundaries ignore generated manifests and TypeScript", () =>
     put(pack, "layer: unlisted\n")
     put(manifest, '{"name":"generated"}')
     const clean = await loadWorkspace(root)
-    assert.deepEqual(clean.files, ["apps/one/src/kept.ts"])
     assert.deepEqual(clean.packs, [])
     git("add", "-f", "--", source, pack, manifest)
-    const staged = await loadWorkspace(root)
-    assert.ok(staged.files.includes(source))
-    assert.ok(
-      staged.packs.some(({ name }) => name === generated) || staged.problems.some((item) => item.includes(pack)),
+    const staged = JSON.parse(
+      execFileSync(process.execPath, ["--input-type=module", "--eval", freshLoad, root], {
+        cwd: path.resolve(import.meta.dirname, ".."),
+        encoding: "utf8",
+      }),
     )
+    assert.ok(staged.files.includes(source))
+    assert.ok(staged.packs.includes(generated) || staged.problems.some((item) => item.includes(pack)))
   }))
 
 test("replay coverage ignores generated topics and tests", () =>

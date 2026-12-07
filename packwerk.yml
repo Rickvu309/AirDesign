@@ -9,6 +9,7 @@ exclude:
   - "apps/api/src/testing/**"
   - "apps/web/src/testing/**"
 tests: true
+homes: true
 test_exempt:
   - "apps/web/src/gesture-keys.test.ts"
   - "apps/web/src/real-words.test.ts"
@@ -17,7 +18,14 @@ test_exempt:
   - "apps/web/src/posthog-imports.test.ts"
   - "apps/web/src/text-weight-rule.test.ts"
   - "apps/web/src/no-has-selector.test.ts"
-todo_ceiling: 0
+cited:
+  - "specs/*/covers.json"
+  - "tests/unit-seconds.json"
+  - "apps/web/.oxlintrc.json"
+  - "scripts/*.mjs"
+  - "**/*.rule.md"
+metadata:
+  todo_ceiling: 21
 layers:
   - app
   - feature

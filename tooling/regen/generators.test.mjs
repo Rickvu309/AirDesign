@@ -39,7 +39,7 @@ const repo = (ceiling, entries) => {
   execFileSync("git", ["init", "-q"], { cwd: root })
   fs.writeFileSync(
     path.join(root, "packwerk.yml"),
-    `include:\n  - "a/**"\ntodo_ceiling: ${ceiling}\nlayers:\n  - app\n`,
+    `include:\n  - "a/**"\nmetadata:\n  todo_ceiling: ${ceiling}\nlayers:\n  - app\n`,
   )
   fs.mkdirSync(path.join(root, "a"))
   const todo =
@@ -59,7 +59,7 @@ test("a ceiling above the entries is lowered to them, and a second run finds not
       [["packwerk.yml", undefined]],
     )
     todo.fix({ root })
-    assert.match(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"), /^todo_ceiling: 2$/m)
+    assert.match(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"), /^ {2}todo_ceiling: 2$/m)
     assert.match(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"), /layers:\n {2}- app\n$/)
     assert.deepEqual(await todo.stale({ root }), [])
   } finally {
@@ -112,7 +112,7 @@ test("a ceiling line that is gone is a decision with no command that would not h
   try {
     const [item] = await byName("todo-ceiling").stale({ root })
     assert.equal(item.command, null)
-    assert.match(item.why, /no todo_ceiling line/)
+    assert.match(item.why, /no metadata.todo_ceiling line/)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }

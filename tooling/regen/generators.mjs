@@ -17,7 +17,7 @@ import {
 
 const ceilingFile = "packwerk.yml"
 const lockfile = "pnpm-lock.yaml"
-const ceilingLine = /^todo_ceiling:.*$/m
+const ceilingLine = /^( {2}todo_ceiling:).*$/m
 
 const failure = ({ stdout = "", stderr = "" }) =>
   `${stderr}${stdout}`
@@ -58,19 +58,19 @@ const todoCeilingStale = (ctx) => {
     return [
       {
         file: ceilingFile,
-        why: `${ceilingFile} has no todo_ceiling line and pack_todo.yml lists ${String(count)}`,
-        decision: `add a todo_ceiling line to ${ceilingFile}; the owner sets where the baseline starts`,
+        why: `${ceilingFile} has no metadata.todo_ceiling line and the todo files list ${String(count)}`,
+        decision: `add metadata.todo_ceiling to ${ceilingFile}; the owner sets where the baseline starts`,
         command: null,
       },
     ]
-  const why = `todo_ceiling is ${String(ceiling)} and pack_todo.yml lists ${String(count)}`
+  const why = `todo_ceiling is ${String(ceiling)} and the todo files list ${String(count)}`
   if (ceiling < count)
     return [
       {
         file: ceilingFile,
         why,
         decision:
-          "a pack_todo.yml entry was added, and the baseline only shrinks; remove the entry or ask the owner to raise the ceiling",
+          "a pack_todo.yml or packwerk_todo.yml entry was added, and the baseline only shrinks; remove the entry or ask the owner to raise the ceiling",
         command: null,
       },
     ]
@@ -80,8 +80,8 @@ const todoCeilingStale = (ctx) => {
 const lowerTodoCeiling = (ctx) => {
   const file = path.join(ctx.root, ceilingFile)
   const text = ceilingText(ctx)
-  if (!ceilingLine.test(text)) throw new Error(`${ceilingFile} has no todo_ceiling line`)
-  fs.writeFileSync(file, text.replace(ceilingLine, `todo_ceiling: ${String(todoCount(ctx.root))}`))
+  if (!ceilingLine.test(text)) throw new Error(`${ceilingFile} has no metadata.todo_ceiling line`)
+  fs.writeFileSync(file, text.replace(ceilingLine, `$1 ${String(todoCount(ctx.root))}`))
 }
 
 const lockfileStale = (ctx) => {
@@ -130,7 +130,7 @@ export const generators = [
     name: "todo-ceiling",
     check: "package-boundaries",
     writes: [ceilingFile],
-    inputs: ["**/pack_todo.yml", ceilingFile],
+    inputs: ["**/pack_todo.yml", "packwerk_todo.yml", ceilingFile],
     command: ["pnpm", "regen", "--only", "todo-ceiling"],
     safe: true,
     stale: todoCeilingStale,

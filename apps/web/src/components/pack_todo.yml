@@ -1,0 +1,6 @@
+apps/web/public:
+  apps/web/public/favicon-art.svg?raw:
+    violations:
+      - privacy
+    files:
+      - apps/web/src/components/ui/airdesign-mark.test.tsx

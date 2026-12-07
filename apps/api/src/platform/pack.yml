@@ -33,3 +33,5 @@ public:
       start-settings.ts,
     ]
   testing: [testing/migrations.ts]
+max_public_names: 96
+max_lines: 4000

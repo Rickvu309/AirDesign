@@ -4,3 +4,5 @@ dependencies:
   - packages/mcp#runtime
 public:
   - mcp.ts
+max_public_names: 3
+max_lines: 200
