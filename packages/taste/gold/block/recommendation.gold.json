@@ -1,0 +1,156 @@
+{
+  "skiair": "gold 1",
+  "unit": "block/recommendation",
+  "looks": {
+    "clinical.contrast.standard": {
+      "data": "sha256:dcedd5299aeda3aeffadaeb9d60ff6ec62f7dcf4a2f25f7ad87bd40a7ae43498",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "clinical.contrast.wide": {
+      "data": "sha256:41c223b9203d3684acabfae5d2c4807c8f2e3b8498fe50f3c0bdece78592b4ce",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "clinical.dense.standard": {
+      "data": "sha256:3377d2dfe8afce8bda0b6a89d1ba92fe22963857dfa3dbf2bed21880d364d79f",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "clinical.dense.wide": {
+      "data": "sha256:bc317facbb239ab03829144989d6f983ca20d09f26a59648884c336e261bf227",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "clinical.standard": {
+      "data": "sha256:24a5757c972a30fca237305b61897531cc6c9a72bd18f856d314799b0b3827b1",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "clinical.wide": {
+      "data": "sha256:96cc9c00da17dffdad95bc4a2e49207e98202fe0c44d766420b5af31fedf4277",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "consulting.dense.standard": {
+      "data": "sha256:d433b1ec8e348e071b7e4246eb46a5adeee64e98aaf22034d303d263078e6358",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "consulting.dense.wide": {
+      "data": "sha256:634fc82af9591a581609474456d294e556124ff901e41034a5918870a46199e6",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "consulting.standard": {
+      "data": "sha256:c88a7b51bc62b660f2cf11c43a7cb80e65a2fd535e66f5a61bab7c6c7da7736d",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "consulting.wide": {
+      "data": "sha256:7afcd2eb3b3faf2312357fd1c682649629cbf63495e88fc89320143106bb70db",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "editorial.research.standard": {
+      "data": "sha256:04d8cc483b09f27eb73faf61e1050a8dc6b1e6f3776a63d6356cb757fd0b92ce",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "editorial.research.wide": {
+      "data": "sha256:438abd382f463fc8272653c59268dcf604dea7de7f0c3708428b13bb00cfefe4",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "editorial.standard": {
+      "data": "sha256:04d8cc483b09f27eb73faf61e1050a8dc6b1e6f3776a63d6356cb757fd0b92ce",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "editorial.wide": {
+      "data": "sha256:438abd382f463fc8272653c59268dcf604dea7de7f0c3708428b13bb00cfefe4",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.briefing.standard": {
+      "data": "sha256:1556800ef308775eb69d15133d1a31e398e31eaa7ff2298c5b8be9c2c420c69b",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.briefing.wide": {
+      "data": "sha256:ba3b9b9a390b5d1ecc370c2279f19631c8c7fc742a40bb9ffe2876a858f8cb74",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.growth.standard": {
+      "data": "sha256:33f2048e677f993def2db89b5770538366c115ff96ff369ea7a0b73dff9b0140",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.growth.wide": {
+      "data": "sha256:5455b85d3edd0ae6307bfc8a149bb68d65eec6f0b8ef62618dae1009deeac207",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.standard": {
+      "data": "sha256:33f2048e677f993def2db89b5770538366c115ff96ff369ea7a0b73dff9b0140",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "midnight.wide": {
+      "data": "sha256:5455b85d3edd0ae6307bfc8a149bb68d65eec6f0b8ef62618dae1009deeac207",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.calm.standard": {
+      "data": "sha256:97360b2d4f33cc74c38ee4fe1932846c093a1b7ad7adc8d5d9456379a0b2aab6",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.calm.wide": {
+      "data": "sha256:4cbc756a3cb3ed11136f9e9e4cefa4de563cb7459559ca423817612806547a9a",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.dense.standard": {
+      "data": "sha256:3dc68d7923d07b84476a5c23bbf2b9263c588122d290abffb5900da11bbb8b86",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.dense.wide": {
+      "data": "sha256:9e0afd913f76b01041a48df63837c81a4f78060b6b2c3a52e699c2d133e4a014",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.standard": {
+      "data": "sha256:97360b2d4f33cc74c38ee4fe1932846c093a1b7ad7adc8d5d9456379a0b2aab6",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "neutral.wide": {
+      "data": "sha256:4cbc756a3cb3ed11136f9e9e4cefa4de563cb7459559ca423817612806547a9a",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "technical.dense.standard": {
+      "data": "sha256:679259daf4b79f5ac6c25a7ddab0ecc7e72483f4022468eae51246928c98dec8",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "technical.dense.wide": {
+      "data": "sha256:d1295ea2dea69ca2833e8e5fcccb19e4fceae06692dafa19166904e58c20b1e4",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "technical.standard": {
+      "data": "sha256:bb77741cef92ad47b2a79497fbc7f6d0f60b1ac3eaf22180ec136672066c4fb0",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    },
+    "technical.wide": {
+      "data": "sha256:eccf3b7bd0f8c3b005b49bfba8c6f94dae9679f16a6999a47b40943424bc2e29",
+      "by": "skiair adoption",
+      "at": "2026-12-07"
+    }
+  }
+}

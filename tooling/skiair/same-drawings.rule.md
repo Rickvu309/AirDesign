@@ -1,0 +1,9 @@
+# No drawing changes unseen: every block, part, kit piece and slide start draws the same as its gold, or the change names it
+
+[skiair](https://github.com/Rickvu309/skiair) draws each unit the taste `testing` door names in every look and sample, through `tooling/skiair/adapter.mjs`, and compares each drawing's digest with the gold kept in `packages/taste/gold/<kind>/<name>.gold.json`. The `same-drawings` step in `scripts/check-steps.mjs` runs it. ci draws every unit, on pull requests and on main, so a unit `reach` misses never merges. The gate draws only when a taste or Doom change reaches at most 40 units, about 10 s on 48 cores (`tooling/skiair/gate.mjs`); for a larger reach, or one of every unit, such as a Doom change, it prints one line that ci draws it and that `pnpm skiair:changed` draws it here. `pnpm prove`'s Look box draws every unit. The adapter reads taste from source, so nothing needs a build first.
+
+The adapter drops the findings taste's door returns with each drawing, because `accept` refuses a unit with a finding and 43 units draw with findings today. Findings come back when `skiair eval` is adopted. `tooling/skiair/adapter.test.mjs` holds what `reach` names for each kind of file; `pnpm exec skiair reach --verify` draws everything and names any unit `reach` missed.
+
+- See what changed: `pnpm skiair:changed` checks the units your branch can reach; `pnpm skiair:all` checks every drawing. `pnpm skiair:show <unit>` prints each changed value by its path in the drawing, old and new.
+- Accept an intended change: `pnpm skiair:accept <unit>...` for the units the check named, and commit the gold files. Never `--all`: other agents share this checkout, and it would accept their changes too.
+- A new block, part, kit piece or slide start has no gold yet, so the check reports its looks as `new`. Once its own tests pass, `pnpm skiair:accept <unit>` writes its gold; commit it with the unit.

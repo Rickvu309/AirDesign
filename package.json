@@ -36,7 +36,11 @@
     "test:journeys": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build && playwright test -c playwright.journeys.config.mts",
     "build:browser": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build",
     "build": "pnpm -r --if-present run build",
-    "aira-eval": "node scripts/aira-eval.mjs"
+    "aira-eval": "node scripts/aira-eval.mjs",
+    "skiair:changed": "skiair check --changed --base origin/main",
+    "skiair:all": "skiair check",
+    "skiair:show": "skiair show",
+    "skiair:accept": "skiair accept"
   },
   "devDependencies": {
     "@astrojs/compiler": "^4.0.0",
@@ -56,6 +60,7 @@
     "pngjs": "7.0.0",
     "postcss": "^8.5.32",
     "railway": "3.16.0",
+    "skiair": "0.2.0",
     "svgo": "4.1.0",
     "ts-packwerk": "0.2.1",
     "typescript": "catalog:",
