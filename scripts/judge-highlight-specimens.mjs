@@ -1,7 +1,7 @@
 const regions = ["North", "South", "West"]
 const columnWidth = 120
 const columnHeight = 92
-const nodeWidth = 280
+const nodeWidth = 292
 const padding = { t: 0, r: 0, b: 0, l: 0 }
 const fixed = { w: "fixed", h: "fixed" }
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
