@@ -7,14 +7,14 @@ const sizes = [
 ]
 
 const points = [
-  [0, 0.52],
-  [0.14, 0.46],
-  [0.29, 0.49],
+  [0, 0.6],
+  [0.14, 0.5],
+  [0.29, 0.55],
   [0.43, 0.4],
-  [0.57, 0.43],
-  [0.71, 0.32],
-  [0.86, 0.28],
-  [1, 0.22],
+  [0.57, 0.45],
+  [0.71, 0.27],
+  [0.86, 0.2],
+  [1, 0.1],
 ]
 
 const cases = [
@@ -28,7 +28,7 @@ const fixed = { w: "fixed", h: "fixed" }
 const targetHeight = 28
 
 export async function sparklineSpecimens(kit, { repo }) {
-  const { columnFrame, originBox } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
+  const { columnFrame, originBox, rowFrame } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   const place = (x, y, w, h, sizing = fixed) => ({ absolute: true, box: { ...originBox(w, h), x, y }, sizing })
   const area = (baseline) =>
     kit.part("area", {
@@ -46,7 +46,36 @@ export async function sparklineSpecimens(kit, { repo }) {
       const targetTop = reference === null ? 0 : top + h * reference - targetHeight / 2
       const specimenHeight = Math.max(top + h, targetTop + targetHeight)
       const props = { emphasis, size, points, reference }
-      const chart = kit.part("sparkline", props, place(0, top, w, h))
+      const chart = kit.part(
+        "sparkline",
+        props,
+        size === "word" ? { box: originBox(w, h), sizing: fixed } : place(0, top, w, h),
+      )
+      const drawn =
+        emphasis === "emphasised" ? { ...chart, children: [area(reference ?? 1), ...chart.children] } : chart
+      if (size === "word") {
+        return {
+          hard,
+          props,
+          column,
+          empty: label === "",
+          node: rowFrame("Trend specimen", { sizing: { w: "hug", h: "hug" }, gap: 8, align: "center-left" }, [
+            ...(label === ""
+              ? []
+              : [
+                  kit.part(
+                    "label",
+                    { name: "Measure", text: label, size: "caption", fit: hard === "Long text" ? "wrap" : "hug" },
+                    {
+                      box: originBox(hard === "Long text" ? 240 : 0, 0),
+                      sizing: { w: hard === "Long text" ? "fixed" : "hug", h: "hug" },
+                    },
+                  ),
+                ]),
+            drawn,
+          ]),
+        }
+      }
       return {
         hard,
         props,
@@ -62,14 +91,14 @@ export async function sparklineSpecimens(kit, { repo }) {
                   place(0, 0, 340, 0, { w: "fixed", h: "hug" }),
                 ),
               ]),
-          emphasis === "emphasised" ? { ...chart, children: [area(reference ?? 1), ...chart.children] } : chart,
+          drawn,
           ...(reference === null
             ? []
             : [
                 kit.part(
                   "label",
                   { name: "Target", text: "Target", size: "caption", emphasis: "muted", alignV: "center" },
-                  place(w, targetTop, 72, targetHeight),
+                  place(w + 12, targetTop, 72, targetHeight),
                 ),
               ]),
         ]),
