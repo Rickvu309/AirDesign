@@ -1,0 +1,17 @@
+2026-11-30T03:11:27.1333949Z ##[group]Run pnpm build:browser
+2026-11-30T03:11:27.1334547Z [36;1mpnpm build:browser[0m
+2026-11-30T03:11:27.1385687Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:11:27.1386009Z env:
+2026-11-30T03:11:27.1386333Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-11-30T03:11:27.1386686Z ##[endgroup]
+2026-11-30T03:11:27.1658861Z $ pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build
+2026-11-30T03:11:27.1898569Z $ tsc -b
+2026-11-30T03:11:29.4074306Z ##[error]../../packages/taste/src/blocks/flowchart.ts(113,3): error TS2322: Type '"Show a procedure that branches at yes-or-no decisions."' is not assignable to type '"compare" | "explain" | "plan" | "prove" | "show" | "state"'.
+2026-11-30T03:11:31.4994706Z [ELIFECYCLE] Command failed with exit code 2.
+2026-11-30T03:11:31.5002782Z Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+2026-11-30T03:11:31.5003186Z 
+2026-11-30T03:11:31.5004406Z   × "pnpm recursive run" failed in /home/runner/work/AirDesign/AirDesign/apps/
+2026-11-30T03:11:31.5005324Z   │ api
+2026-11-30T03:11:31.5005541Z 
+2026-11-30T03:11:31.5022871Z [ELIFECYCLE] Command failed with exit code 1.
+2026-11-30T03:11:31.5047729Z ##[error]Process completed with exit code 1.

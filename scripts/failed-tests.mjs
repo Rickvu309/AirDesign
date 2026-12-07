@@ -17,13 +17,13 @@ export const failedSteps = (text) => {
         .map((step) => step.trim())
 }
 
+const vitestFailure = /^ FAIL\s+(?:\S+\s+)??(\S+\.(?:test|spec)\.\w+)(?: > (.+?))?(?: \[ .+ \])?\s*$/
+
 const nextError = (lines, from) =>
   lines
     .slice(from)
-    .find((line) => line.trim() !== "")
+    .find((line) => line.trim() !== "" && !vitestFailure.test(line))
     ?.trim() ?? ""
-
-const vitestFailure = /^ FAIL\s+(?:\S+\s+)??(\S+\.(?:test|spec)\.\w+)(?: > (.+?))?(?: \[ .+ \])?\s*$/
 const playwrightFailure = /^\s*\d+\) (\S+\.spec\.\w+):(\d+):\d+ › (.+?)[\s─]*$/
 const designStatesFile = "tests/browser/design-states.spec.ts"
 const quotedField = (key) => new RegExp(`"${key}": "([^"]*)"`)
@@ -142,4 +142,28 @@ export const failedCauses = (text) => {
       ? []
       : [{ step, lines: named.slice(0, causeLimit), more: Math.max(0, named.length - causeLimit) }]
   })
+}
+
+const githubStep = /^##\[group\]Run (.+)$/
+const githubError = /^##\[error\](.+)$/
+const exitLine = /^Process completed with exit code \d+\.$/
+
+const thrownLine = /\bERROR\b|^\s*(?:Uncaught )?\w*Error(?: \[\w+\])?: /
+
+export const githubErrors = (text) => {
+  const found = []
+  let step = "(no step)"
+  let block = []
+  for (const line of plainLog(text).split("\n")) {
+    const started = githubStep.exec(line)?.[1]
+    const error = githubError.exec(line)?.[1]
+    if (started !== undefined) [step, block] = [started, []]
+    else if (error === undefined) block.push(line)
+    else if (!exitLine.test(error)) found.push({ step, error })
+    else if (!found.some((each) => each.step === step)) {
+      const thrown = block.find((each) => thrownLine.test(each))
+      if (thrown !== undefined) found.push({ step, error: thrown.trim() })
+    }
+  }
+  return found
 }

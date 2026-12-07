@@ -1,5 +1,5 @@
 import fs from "node:fs"
-import { failedCauses, failedScripts, failedSteps, failedTests, plainLog } from "./failed-tests.mjs"
+import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors, plainLog } from "./failed-tests.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -201,5 +201,36 @@ same(
       undefined,
       "Test timeout of 240000ms exceeded.",
     ],
+  ],
+)
+
+const grouped = failedTests(fixture("vitest-grouped-failed.log"))
+same(
+  "vitest groups tests that fail alike under one error, and each test takes that error, never the next FAIL line",
+  [...new Set(grouped.map((test) => test.error))],
+  ["AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]"],
+)
+same("each grouped test is named once", grouped.length, 7)
+
+same(
+  "a job with no test or step marker names GitHub's error and its step, never the exit line",
+  githubErrors(fixture("job-build-annotated-failed.log")),
+  [
+    {
+      step: "pnpm build:browser",
+      error:
+        '../../packages/taste/src/blocks/flowchart.ts(113,3): error TS2322: Type \'"Show a procedure that branches at yes-or-no decisions."\' is not assignable to type \'"compare" | "explain" | "plan" | "prove" | "show" | "state"\'.',
+    },
+  ],
+)
+
+same(
+  "a step that only ends in GitHub's exit line names the first error its own output printed",
+  githubErrors(fixture("job-mutation-dry-run-failed.log")),
+  [
+    {
+      step: "code=0",
+      error: "03:14:55 (2629) ERROR DryRunExecutor One or more tests failed in the initial test run:",
+    },
   ],
 )

@@ -1,0 +1,21 @@
+2026-12-05T04:55:14.5999215Z [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+2026-12-05T04:55:14.5999836Z 
+2026-12-05T04:55:14.6016833Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/taste/src/verdict-ceiling.test.ts[2m > [22mkeeps the failing verdict pairs at or below the recorded ceiling and counts the provisional ones
+2026-12-05T04:55:14.6018618Z [31m[1mAssertionError[22m: expected '114 failing verdict pairs, above the …' to be undefined[39m
+2026-12-05T04:55:14.6019226Z 
+2026-12-05T04:55:14.6019616Z [32m- Expected:[39m
+2026-12-05T04:55:14.6020645Z undefined
+2026-12-05T04:55:14.6020885Z 
+2026-12-05T04:55:14.6021280Z [31m+ Received:[39m
+2026-12-05T04:55:14.6022138Z "114 failing verdict pairs, above the ceiling of 0 in packages/taste/files/verdict-ceiling.json"
+2026-12-05T04:55:14.6022708Z 
+2026-12-05T04:55:14.6121892Z [2m   Duration [22m 330.00s[2m (tests 83%, import 8%, setup 6%, transform 3%)[22m
+2026-12-05T04:55:14.6152946Z 
+2026-12-05T04:55:14.9142473Z fail unit-tests 333.4s
+2026-12-05T04:55:14.9155234Z start metrics
+2026-12-05T04:55:15.1722070Z metric long-titles     now 6  goal 0
+2026-12-05T04:55:15.1723045Z known-failures read the whole unit run, and this run did not run every unit test, so main's full run measures them.
+2026-12-05T04:55:15.1764316Z ok metrics 0.3s
+2026-12-05T04:55:15.1794581Z metric check-duration  now 333.7  limit 40
+2026-12-05T04:55:15.1795452Z check-duration is 333.7 and its limit is 40. Make it faster.
+2026-12-05T04:55:15.1796071Z failed: unit-tests

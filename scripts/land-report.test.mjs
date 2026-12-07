@@ -190,5 +190,13 @@ const silent = reportFor("check (main)", "failed: unit-tests\n")
 same(
   "a log with no cause still says to read it",
   silent[1],
-  "  no failed test was named in the log. Read it with: gh run view 43261070420 --log-failed",
+  "  no failed test was named in the log. Read it with: gh api repos/Rickvu309/AirDesign/actions/jobs/1/logs",
+)
+
+same(
+  "a log whose only marker is GitHub's annotation names that error, not the empty gh run view --log-failed route",
+  reportFor("check (pdf)", fixture("job-build-annotated-failed.log"))[1].startsWith(
+    "  pnpm build:browser: ../../packages/taste/src/blocks/flowchart.ts(113,3): error TS2322",
+  ),
+  true,
 )

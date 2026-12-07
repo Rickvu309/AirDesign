@@ -1,0 +1,19 @@
+2026-12-04T18:41:32.1282700Z [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+2026-12-04T18:41:32.1283450Z 
+2026-12-04T18:41:32.1285086Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mdraws its sample in neutral: named layers, parts with type, technology and job, labelled arrows, a key
+2026-12-04T18:41:32.1286395Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mdraws its sample in consulting: named layers, parts with type, technology and job, labelled arrows, a key
+2026-12-04T18:41:32.1287648Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mdraws its sample in editorial: named layers, parts with type, technology and job, labelled arrows, a key
+2026-12-04T18:41:32.1288872Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mdraws its sample in midnight: named layers, parts with type, technology and job, labelled arrows, a key
+2026-12-04T18:41:32.1290081Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mdraws its sample in technical: named layers, parts with type, technology and job, labelled arrows, a key
+2026-12-04T18:41:32.1291129Z [31m[1mAssertionError[22m: expected [ …(3) ] to deeply equal [ …(3) ][39m
+2026-12-04T18:41:32.1291318Z 
+2026-12-04T18:41:32.1315523Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mholds 3 layers of 3 parts in consulting
+2026-12-04T18:41:32.1316691Z [41m[1m FAIL [22m[49m [30m[42m unit [49m[39m packages/agent/src/diagram-architecture.test.ts[2m > [22mthe architecture block[2m > [22mholds 3 layers of 3 parts in midnight
+2026-12-04T18:41:32.1317260Z [31m[1mAssertionError[22m: expected [ …(3) ] to deeply equal [ …(3) ][39m
+2026-12-04T18:41:32.1317508Z 
+2026-12-04T18:41:32.7912119Z metric long-titles     now 3  goal 0
+2026-12-04T18:41:32.7912866Z known-failures read the whole unit run, and this run did not run every unit test, so main's full run measures them.
+2026-12-04T18:41:32.7959705Z ok metrics 0.4s
+2026-12-04T18:41:32.7986959Z metric check-duration  now 244.5  limit 40
+2026-12-04T18:41:32.7987755Z check-duration is 244.5 and its limit is 40. Make it faster.
+2026-12-04T18:41:32.7988131Z failed: unit-tests

@@ -63,6 +63,23 @@ export const startDetached = ({ folder = detachFolder, root, command, say }) => 
   return 0
 }
 
+export const detachedRun = ({ folder = detachFolder, root }) => {
+  const where = runFolder(folder, root)
+  const held = readJson(path.join(where, "run.json"))
+  if (held === undefined) return undefined
+  const code = exitCode(where)
+  const ended = code === undefined ? undefined : fs.statSync(path.join(where, "status")).mtime.toISOString()
+  return {
+    command: held.command,
+    log: held.log,
+    started: held.started,
+    pid: held.pid,
+    code,
+    ended,
+    alive: alive(held.pid),
+  }
+}
+
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export const waitDetached = async ({ folder = detachFolder, root, limitMs = waitLimitMs, say, write = say }) => {
