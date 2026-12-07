@@ -4,11 +4,13 @@ function sizeText(node, size) {
   return { ...node, props: { ...node.props, text: { ...text, spans: spans.map((span) => ({ ...span, size })) } } }
 }
 
+const emptyHeight = 64
+
 export function tileSpecimens(kit) {
   const sizes = [
-    { w: 248, h: 108, inset: "{space.200}", labelSize: "{size.24}", valueSize: "{size.32}" },
-    { w: 312, h: 120, inset: "{space.250}", labelSize: "{size.28}", valueSize: "{size.40}" },
-    { w: 450, h: 126, inset: "{space.300}", labelSize: "{size.32}", valueSize: "{size.56}" },
+    { w: 248, h: 112, inset: "{space.200}", labelSize: "{size.24}", valueSize: "{size.32}" },
+    { w: 312, h: 128, inset: "{space.250}", labelSize: "{size.28}", valueSize: "{size.40}" },
+    { w: 450, h: 136, inset: "{space.300}", labelSize: "{size.32}", valueSize: "{size.48}" },
   ]
   const cases = [
     { surface: "neutral", label: "Clothing", value: "126" },
@@ -37,7 +39,7 @@ export function tileSpecimens(kit) {
           }),
         )
       const node = kit.part("tile", props, {
-        box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w, h: label === undefined ? emptyHeight : h, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
         layout: {
           mode: "column",
