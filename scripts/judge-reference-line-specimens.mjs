@@ -1,7 +1,7 @@
 import { packageBuild } from "./package-build.mjs"
 
 const values = [42, 58, 34, 66]
-const target = 82
+const target = 55
 const share = 0.72
 const reach = [-share / 2, values.length - 1 + share / 2]
 
@@ -15,14 +15,14 @@ export async function referenceLineSpecimens(kit, { repo }) {
         box: originBox(640, 280),
         sizing: { w: "fixed", h: "fixed" },
         x: { kind: "band", count: values.length, share },
-        y: { kind: "linear", min: 0, max: 100 },
+        y: { kind: "linear", min: 0, max: 72 },
         padding: { t: 20, r: 108, b: 16, l: 16 },
       },
       [
         ...values.map((value, index) =>
           kit.part(
             "bar",
-            { name: `Quarter ${index + 1}`, orientation: "vertical", tone: "total" },
+            { name: `Quarter ${index + 1}`, orientation: "vertical", emphasis: "muted" },
             { plot: { x: index, y: [0, value] } },
           ),
         ),
