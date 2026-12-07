@@ -218,7 +218,6 @@ export type PosterOptions = {
   readonly stepColumns?: number
   readonly iconsAbove?: boolean
   readonly columnGap?: number
-  readonly faded?: readonly string[]
   readonly labelsOnLine?: boolean
   readonly unlabelled?: string
 }
@@ -241,7 +240,6 @@ export function posterLayout(
     stepColumns,
     iconsAbove = false,
     columnGap,
-    faded = [],
     labelsOnLine = false,
     unlabelled,
     refuse,
@@ -337,7 +335,6 @@ export function posterLayout(
       room,
       numberOf: (link) => steps.indexOf(link) + 1,
       emphasised: emphasise ? path : [],
-      faded,
       labelsOnLine,
       ...(unlabelled === undefined ? {} : { unlabelled }),
       keyFor,

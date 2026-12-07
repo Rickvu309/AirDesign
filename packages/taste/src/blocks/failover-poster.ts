@@ -1,4 +1,3 @@
-import { BlockPropertyError } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { joinLastWords } from "../last-words.js"
 import { posterSizes } from "./poster-marks.js"
@@ -8,7 +7,6 @@ import type { ZoneLink } from "./zone-links.js"
 import { type PosterMark, zonePosterPage } from "./zone-poster-page.js"
 
 type Refuse = (field: string, note: string) => never
-type Traced = { readonly route: string; readonly faded: readonly string[] }
 
 export type FailoverPoster = {
   readonly name: string
@@ -24,24 +22,13 @@ export type FailoverPoster = {
   readonly job: string
   readonly split: string
   readonly snug?: boolean
-  readonly traced?: Traced
   readonly region?: string
   readonly group?: string
 }
 
 const saysOf = (link: ZoneLink) => link.says?.trim() ?? ""
 
-export function failoverPoster(poster: FailoverPoster, refuse: Refuse, kit: Kit): LayoutFrame {
-  if (poster.traced !== undefined)
-    try {
-      return failoverPage(poster, poster.traced, refuse, kit)
-    } catch (error) {
-      if (!(error instanceof BlockPropertyError)) throw error
-    }
-  return failoverPage(poster, undefined, refuse, kit)
-}
-
-function failoverPage(
+export function failoverPoster(
   {
     name,
     title,
@@ -59,7 +46,6 @@ function failoverPage(
     region,
     group,
   }: FailoverPoster,
-  traced: Traced | undefined,
   refuse: Refuse,
   kit: Kit,
 ): LayoutFrame {
@@ -76,16 +62,10 @@ function failoverPage(
   const layers = [...new Set(parts.map(({ layer }) => layer.trim()))]
   const marks: readonly PosterMark[] = [
     { mark: "frame", words: frame },
-    ...(path.length < 2
-      ? []
-      : [
-          traced === undefined
-            ? { mark: "step" as const, words: route }
-            : { mark: "route" as const, words: traced.route },
-        ]),
+    ...(path.length < 2 ? [] : [{ mark: "step" as const, words: route }]),
   ]
   const drawn = links.map((link) =>
-    onPath(link) && traced === undefined
+    onPath(link)
       ? { ...link, over: joinLastWords(link.over.trim()) }
       : saysOf(link) === ""
         ? link
@@ -107,7 +87,7 @@ function failoverPage(
     )
   }
   const snugged = (room: Kit): Kit =>
-    snug && traced === undefined
+    snug
       ? {
           ...room,
           number: (reference) =>
@@ -139,7 +119,6 @@ function failoverPage(
           limits: { most: Math.max(layers.length, limits.layers), across: limits.across },
           growth: 1,
           form: "poster",
-          ...(traced === undefined ? {} : { emphasisePath: true, poster: { faded: traced.faded } }),
           refuse: (field, reason) => (/ px of /.test(reason) ? cut(field, reason) : refuse(field, reason)),
         },
         snugged(room),
