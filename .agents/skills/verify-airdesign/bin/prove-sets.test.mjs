@@ -51,6 +51,7 @@ describe("the table", () => {
         .find(({ box }) => box === "Look")
         .shows({}),
     ).toBe("pnpm skiair:all")
+    expect(listSets().join("\n")).toContain("[misses paint in packages/render and font metrics in packages/fonts]")
     expect(listSets().join("\n")).toContain("deck-view-size.mjs")
     for (const set of commandSets) for (const row of rowsOf(set)) expect(row.limit).toBeGreaterThan(0)
   })
