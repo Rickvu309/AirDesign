@@ -143,6 +143,7 @@ const checks = {
   drawings: {
     shows: () => "pnpm skiair:all",
     limit: 240,
+    misses: "paint in packages/render and font metrics in packages/fonts",
     ...command(() => ["pnpm", ["skiair:all"]], readSame),
   },
   reached: {
@@ -285,7 +286,7 @@ export function listSets() {
     `${set}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
     ...rowsOf(set).map((row) => {
       const how = row.waitsFor ? `waits for ${row.waitsFor}` : `${row.shows({})} (timeout ${String(row.limit)} s)`
-      return `  ${row.box.padEnd(9)} ${row.what}: ${how}`
+      return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.misses ? ` [misses ${row.misses}]` : ""}`
     }),
   ])
 }
@@ -385,7 +386,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
       }
       results.push(result)
       say(
-        `${result.status.padEnd(7)} ${row.box.padEnd(9)} ${row.what.padEnd(42)} ${String(result.seconds).padStart(6)} s  load ${String(before.oneMinute)}  ${result.evidence}`,
+        `${result.status.padEnd(7)} ${row.box.padEnd(9)} ${row.what.padEnd(42)} ${String(result.seconds).padStart(6)} s  load ${String(before.oneMinute)}  ${result.evidence}${row.misses ? `  [misses ${row.misses}]` : ""}`,
       )
       if (flags.failFast && result.status === "FAIL") break
     }
