@@ -7,7 +7,7 @@ const padding = (t, r, b = t) => ({ t, r, b, l: r })
 const devices = [
   { device: "browser", width: 560, height: 330, screen: padding(20, 24) },
   { device: "laptop", width: 600, height: 340, screen: padding(20, 24) },
-  { device: "phone", width: 340, height: 460, screen: padding(40, 18, 16) },
+  { device: "phone", width: 360, height: 420, screen: padding(36, 30, 16) },
   { device: "none", width: 560, height: 290, screen: padding(20, 24) },
 ]
 

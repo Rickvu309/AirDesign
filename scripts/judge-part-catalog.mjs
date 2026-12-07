@@ -129,30 +129,19 @@ export async function partCatalog(repo, wanted = []) {
     const variants = variantsOf(block).map((variant) => sampleOf(block, variant))
     for (const form of definition.forms) for (const props of [sample, ...variants, {}]) draw(props, form)
     inventory = false
-    if (wanted.includes("value-axis") && block === "pareto") {
-      draw(
-        {
-          causes: [
-            ["Stock shortage", 840],
-            ["Label reprint", 460],
-            ["Carrier handoff", 200],
-          ],
-        },
-        undefined,
-        "Number text",
-      )
-      draw(
-        {
-          causes: [
-            ["Stock shortage", 840_000_000],
-            ["Label reprint", 460_000_000],
-            ["Carrier handoff", 200_000_000],
-          ],
-        },
-        undefined,
-        "Long text",
-      )
-    }
+    if (wanted.includes("value-axis") && block === "pareto")
+      for (const [hard, scale, values] of [
+        [undefined, 1, [100, 35, 15]],
+        ["Number text", 1, [840, 460, 200]],
+        ["Long text", 1_000_000, [840, 460, 200]],
+      ])
+        draw(
+          {
+            causes: ["Stock shortage", "Label reprint", "Carrier handoff"].map((name, i) => [name, values[i] * scale]),
+          },
+          undefined,
+          hard,
+        )
     if (wanted.includes("value-axis") && block === "column")
       draw(
         {
