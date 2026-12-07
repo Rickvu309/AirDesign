@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { exitCode, notStarted, readBundle, readJourney, readStale, readVitest } from "./prove-readers.mjs"
+import { exitCode, notStarted, readBundle, readJourney, readStale, readVitest, says } from "./prove-readers.mjs"
 import {
   boxes,
   commandSets,
@@ -152,5 +152,7 @@ describe("a box that cannot run", () => {
       evidence: "needs --live",
     })
     expect((await runRow({ waitsFor: "a review" }, {})).status).toBe("NOT RUN")
+    expect(says(/0 broke a rule/)({ status: 0, output: "" }).status).toBe("NOT RUN")
+    expect(readVitest({ status: 0, output: " Tests  5 skipped (5)\n" }).status).toBe("NOT RUN")
   })
 })

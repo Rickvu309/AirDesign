@@ -23,10 +23,14 @@ const findings = (output) =>
     .slice(0, 2)
     .join(" | ")
 
-export const exitCode = ({ status, output }, passed) =>
-  status === 0
-    ? { status: "PASS", evidence: passed?.(output) ?? (tail(output, 1) || "exit 0") }
-    : { status: "FAIL", evidence: findings(output) || tail(output) || `exit ${String(status)}` }
+export const exitCode = ({ status, output }, passed, said) => {
+  if (status !== 0) return { status: "FAIL", evidence: findings(output) || tail(output) || `exit ${String(status)}` }
+  if (said !== undefined && !said.test(plain(output)))
+    return { status: "NOT RUN", evidence: `exit 0 without its result line: ${tail(output, 1) || "no output"}` }
+  return { status: "PASS", evidence: passed?.(output) ?? (tail(output, 1) || "exit 0") }
+}
+
+export const says = (pattern) => (ran) => exitCode(ran, undefined, pattern)
 
 const vitestCount = (output) => {
   const tests = /Tests\s+(.+?)\s*(?:\(|$)/m.exec(plain(output))?.[1]
@@ -34,7 +38,7 @@ const vitestCount = (output) => {
 }
 
 export const readVitest = (ran) => {
-  const read = exitCode(ran, vitestCount)
+  const read = exitCode(ran, vitestCount, /Tests\s+.*\b[1-9]\d* passed/)
   if (read.status === "FAIL") {
     const failed = [...plain(ran.output).matchAll(/FAIL\s+(?:\|?[\w-]+\|?\s+)?(\S+\.test\.\w+)/g)].map(
       (match) => match[1],
