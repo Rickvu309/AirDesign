@@ -7,6 +7,8 @@ import { cards, sheetsOf } from "./testing/cards.js"
 import { verdictStandingFault } from "./testing/verdict-standing.js"
 import { auditSheet, verdictsOf } from "./testing/verdicts.js"
 
+const sheetName = ({ block, variant, defaultSample }: { block: string; variant?: string; defaultSample?: true }) =>
+  `${block}${variant === undefined || defaultSample ? "" : `--${variant}`}`
 const imageOf = (
   { block, variant, defaultSample }: { block: string; variant?: string; defaultSample?: true },
   style: string,
@@ -20,6 +22,7 @@ it(
     const all = cards()
     let failing = 0
     const provisional: string[] = []
+    const stale = new Set<string>()
     for (const { name } of Object.values(blocksByNeed).flat()) {
       const filed = verdictsOf(name)
       const judged = new Set(["wide", ...filed.map(({ verdict }) => verdict.format ?? "wide")])
@@ -29,6 +32,8 @@ it(
           for (const pair of auditSheet(sheet, filed).pairs) {
             if (pair.provisional) provisional.push(`${format.name}/${imageOf(sheet, pair.style)}/${pair.rule}`)
             else if (pair.reasons.length > 0) failing++
+            if (!pair.provisional && pair.reasons.includes("stale-checklist-or-drawing"))
+              stale.add(`${format.name}/${sheetName(sheet)}`)
           }
         }
     }
@@ -37,7 +42,7 @@ it(
     if (countsFile)
       fs().writeFileSync(
         countsFile,
-        JSON.stringify({ failing, provisional: provisional.length, ceiling: failingPairs }),
+        JSON.stringify({ failing, provisional: provisional.length, ceiling: failingPairs, stale: [...stale].sort() }),
       )
     const fault = verdictStandingFault({
       failing,
