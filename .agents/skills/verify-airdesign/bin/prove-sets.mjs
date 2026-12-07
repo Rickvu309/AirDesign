@@ -149,7 +149,7 @@ const checks = {
   },
   reached: {
     shows: (ctx) =>
-      `${shown(listCommand(short(ctx)))}, plus the tests that read a changed file, then ${String(batchSize)} at a time: node scripts/selected-unit-tests.mjs 2 <files> or node --test <files>, starting none after ${String(capSeconds)} s`,
+      `${shown(listCommand(short(ctx)))}, plus the tests that read a changed file, then ${String(batchSize)} at a time: node scripts/selected-unit-tests.mjs 2 <files> or node --test <files>, starting none after ${String(capSeconds)} s; when they would not finish in ${String(capSeconds)} s and --local is not given, the required CI checks on this exact HEAD instead`,
     limit: 600,
     run: reachedTests,
   },
@@ -248,7 +248,7 @@ export function verdictOf(results) {
 export class UsageError extends Error {}
 
 export function readSetArgs(args) {
-  const flags = { live: false, json: false, failFast: false, list: false }
+  const flags = { live: false, json: false, failFast: false, list: false, local: false }
   const valued = { "--set": "set", "--packs": "packs", "--red-test": "redTest", "--base": "base" }
   for (let at = 0; at < args.length; at += 1) {
     const word = args[at]
@@ -256,6 +256,7 @@ export function readSetArgs(args) {
     else if (word === "--json") flags.json = true
     else if (word === "--fail-fast") flags.failFast = true
     else if (word === "--list") flags.list = true
+    else if (word === "--local") flags.local = true
     else if (word in valued) {
       const value = args[at + 1]
       if (value === undefined || value.startsWith("--")) throw new UsageError(`${word} needs a value`)
@@ -304,14 +305,15 @@ export async function runRow(row, ctx, group = processGroup(ctx.repo)) {
   return withinTimeout(group, row.limit, work)
 }
 
-const nextCommand = (flags, verdict) => {
-  const again = `pnpm prove --set ${flags.set}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}`
+export const nextCommand = (flags, verdict) => {
+  const again = `pnpm prove --set ${flags.set}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${flags.base ? ` --base ${flags.base}` : ""}${flags.local ? " --local" : ""}`
+  const live = flags.live ? `${again} --live` : again
   if (verdict.verdict === "PASS")
     return flags.live || !rowsOf(flags.set).some((row) => row.live) ? "pnpm land" : `${again} --live`
   const first = verdict.boxes[0]
   if (first.evidence === "needs --live") return `${again} --live`
   if (first.evidence.startsWith("waits for")) return `none: ${first.box} ${first.evidence}`
-  if (first.evidence.startsWith("interrupted")) return again
+  if (first.evidence.startsWith("interrupted")) return live
   return first.rerun ?? first.command
 }
 

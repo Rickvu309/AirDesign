@@ -1,0 +1,3 @@
+# `pnpm prove`'s Tests box hands a change too wide to run here to CI, and passes it only on the required CI checks of the exact HEAD commit
+
+`reachedTests` in `prove-reached.mjs` estimates the reached files' time from `tests/unit-seconds.json` and the Vitest cache; over the 240 s cap, and without `--local`, `ciResult` in `prove-ci.mjs` judges them with `readPull` and `requiredState` from `scripts/land-pull.mjs`, the code `pnpm land` merges on, kept to the checks of `ci.yml`. A pull request head that is not HEAD, a check still running or missing, or a GitHub answer that fails is NOT RUN with the command to run next. `prove-ci.test.mjs` holds it.

@@ -192,6 +192,7 @@ describe("a box that runs too long", () => {
 
 describe("the reached tests", () => {
   const passing = { status: 0, output: " Tests  3 passed (3)\n" }
+  const none = async () => ({})
   const found =
     (unit, extra = {}) =>
     async () => ({ unit, tool: [], other: [], readers: [], ...extra })
@@ -204,7 +205,7 @@ describe("the reached tests", () => {
       exec: async ([, args]) => (ran.push(args.filter((arg) => arg.endsWith(".test.ts"))), passing),
     }
     const files = Array.from({ length: 8 }, (_, at) => `a${String(at)}.test.ts`)
-    expect(await reachedTests(ctx, { find: found(files) })).toMatchObject({ status: "PASS" })
+    expect(await reachedTests(ctx, { find: found(files), seconds: none })).toMatchObject({ status: "PASS" })
     expect(ran.map((batch) => batch.length)).toEqual([6, 2])
   })
 
@@ -212,17 +213,22 @@ describe("the reached tests", () => {
     let now = 0
     const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => ((now += 200_000), passing) }
     const files = Array.from({ length: 20 }, (_, at) => `a${String(at)}.test.ts`)
-    const result = await reachedTests(ctx, { find: found(files), cap: 240, clock: () => now })
+    const result = await reachedTests(ctx, { find: found(files), cap: 240, clock: () => now, seconds: none })
     expect(result).toEqual({
       status: "NOT RUN",
-      evidence: "ran 12 of 20 reached files, in batches of 6 before the 240 s cap; 8 left",
+      evidence: "ran 12 of 20 reached files here, in batches of 6 before the 240 s cap; 8 left",
     })
   })
 
   it("is not run when a reached file has no local runner", async () => {
     const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
-    const result = await reachedTests(ctx, { find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }) })
+    const result = await reachedTests(ctx, {
+      find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }),
+      seconds: none,
+    })
     expect(result.status).toBe("NOT RUN")
+    expect(result.evidence).toContain("run the browser specs with pnpm test:browser tests/browser/x.spec.ts")
+    expect(result.rerun).toBe("pnpm test:browser tests/browser/x.spec.ts")
   })
 
   it("names a file that failed to load or ran no test beside other files", () => {
