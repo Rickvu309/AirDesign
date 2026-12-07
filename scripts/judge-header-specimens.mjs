@@ -8,9 +8,9 @@ const cases = [
 ]
 
 const sizes = [
-  ["small", 300],
-  ["regular", 400],
-  ["large", 640],
+  ["smaller", 300],
+  ["small", 400],
+  ["small", 640],
 ]
 
 export function headerSpecimens(kit) {
