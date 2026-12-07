@@ -109,6 +109,7 @@ const samples: Readonly<Record<string, Sample>> = {
     target: 50.9,
   },
   "heat-map": { source: "AirDesign worked example: flu vaccine uptake by English region and age (simulated)" },
+  "market-sizing": { source: "AirDesign worked example: payroll software market sizing, EU and UK (simulated)" },
   "ranked-list": { source: "AirDesign worked example: European store sales by city, FY26 (simulated)" },
   "share-box": { title: "We serve a quarter of the $20M addressable market" },
   "sparkline-table": { source: "AirDesign simulation: contact centre service levels, Nov 2024–Oct 2025" },

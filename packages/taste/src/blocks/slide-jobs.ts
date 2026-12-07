@@ -66,6 +66,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "A latest value and earlier readings", blocks: ["kpi-with-trend"] },
     { evidence: "A share or count out of a whole", blocks: ["share-box", "waffle", "pictogram"] },
+    { evidence: "A market sized from the total down to the share we can win", blocks: ["market-sizing"] },
     { evidence: "A figure and a photo of its subject", blocks: ["number-with-picture"] },
   ],
   comparison: [

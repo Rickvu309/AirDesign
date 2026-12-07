@@ -221,6 +221,13 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     marker: "",
     suffix: "k",
   },
+  "market-sizing": {
+    tiers: [
+      { name: "Total market (TAM)", value: 9, basis: "120,000 clinics × $75,000 a year" },
+      { name: "Serviceable market (SAM)", value: 2.5, basis: "Clinics with 5 to 50 doctors" },
+      { name: "Obtainable share (SOM)", value: 0.4, basis: "16% of SAM, our pilot win rate" },
+    ],
+  },
   pareto: {
     causes: [
       ["Other", 10],

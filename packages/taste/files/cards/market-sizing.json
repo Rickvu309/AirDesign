@@ -1,0 +1,116 @@
+{
+  "name": "market-sizing",
+  "kind": "block",
+  "exhibits": ["statistical-chart"],
+  "layout": "plot",
+  "job": "Use market-sizing to size a market in two or three nested tiers, total, serviceable and obtainable, each figure with how it was sized. Use share-box for one share of a whole, funnel for drop-off through stages, treemap for the parts of one whole side by side, and concentric-circles for nested levels with no figures.",
+  "references": [
+    {
+      "title": "AirBed&Breakfast seed pitch deck, 2008, slide 5 Market Size",
+      "url": "https://seedforge.com/blog/airbnb-pitch-deck",
+      "what was measured": "Three tiers in one unit (trips): Total Available Market 2B+ trips booked worldwide, Serviceable Available Market 560M budget and online trips, Share of Market 84M trips (15% of the serviceable market). Drawn as three circles with each figure, its tier name and a source under the first two. Read from the slide text; not measured in pixels."
+    },
+    {
+      "title": "SCRA, Instructions for SCRA Pitch Deck Template, January 2021",
+      "url": "https://www.scra.org/wp-content/uploads/2021/01/PITCH-DECK-INSTRUCTIONS-Jan2021.pdf",
+      "what was measured": "The market slide names the three tiers, total addressable (TAM), serviceable addressable (SAM) and serviceable obtainable (SOM), and asks for the method behind the share, such as last year's revenue divided by last year's serviceable market. Read as text; not measured in pixels."
+    },
+    {
+      "title": "Summit Wireless Technologies, investor presentation, Form 8-K Exhibit 99.1, 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/1682149/000114420419038401/tv527117_ex99-1.htm",
+      "what was measured": "A serviceable market of TV units narrowed step by step to the share with external audio (25%) and then the attach rate the company expects (20%), each step with its stated basis; a separate slide gives the total market. Read as text; not measured in pixels."
+    }
+  ],
+  "rules": [
+    {
+      "id": "market-sizing-named-tiers",
+      "rule": "Does the slide size the market in nested tiers, from the total market to the part the company can serve or the share it can win, each tier named?",
+      "source": {
+        "id": "FIELD-writing-a-business-plan",
+        "section": "Market Potential: calculate the TAM (top down), SAM (bottoms up) and SOM"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "market-sizing-nested",
+      "rule": "Is each tier drawn inside the one before it, from the largest to the smallest, so the reader sees each as a part of the tier above?",
+      "source": {
+        "id": "REF-AIRBNB-2008-MARKET",
+        "section": "Slide 5 Market Size: total, serviceable and share-of-market tiers drawn as nested shapes"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "market-sizing-area-in-proportion",
+      "rule": "Are the tier shapes sized so their areas are in proportion to their figures, with no tier drawn larger or smaller than its figure says?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Magnitude: proportional symbol, size of the shape in proportion to the value"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "market-sizing-figure-and-basis",
+      "rule": "Does every tier carry its figure, its name and a short basis saying how the figure was sized?",
+      "source": {
+        "id": "REF-SCRA-PITCH-2021",
+        "section": "Market slide: TAM, SAM and SOM, with the method used for the market share"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "market-sizing-one-unit",
+      "rule": "Are all the figures written in one unit and currency, named once in the figures or the subtitle?",
+      "source": {
+        "id": "REF-AIRBNB-2008-MARKET",
+        "section": "Slide 5 counts all three tiers in trips; the later revenue slide mixing trips and dollars is the slip to avoid"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "market-sizing-callout",
+      "rule": "Is the innermost tier, the share the title calls out, the one tier set apart in colour or weight, with the outer tiers quieter?",
+      "source": {
+        "id": "IBCS",
+        "section": "EXPRESS and SAY: highlight the message, so the figure the title states stands out"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "market-sizing-labels-aligned",
+      "rule": "Do the tier labels sit in one aligned column beside the shapes, each level with its own tier, with no label crossing a shape?",
+      "source": {
+        "id": "REF-WISA-2019-SAM",
+        "section": "Serviceable market slide: each narrowing step and its basis stated in one column beside the figure"
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The default three tiers, 14, 4 and 0.6",
+      "expected": "Three nested boxes from one bottom-left corner, areas in proportion, the innermost in the strong accent, and three labels in one column, each level with the top of its box."
+    },
+    {
+      "case": "Two tiers, such as total and serviceable market only",
+      "expected": "Draw two nested boxes, the inner one in the strong accent, each with its figure, name and basis."
+    },
+    {
+      "case": "One tier, or four or more",
+      "expected": "Refuse: one share of a whole goes to share-box, stages that lose items to funnel."
+    },
+    {
+      "case": "A tier as large as or larger than the one before it",
+      "expected": "Refuse and name the two tiers; each tier sits inside the one before it."
+    },
+    {
+      "case": "The obtainable market under 0.5% of the total",
+      "expected": "Refuse: the innermost box would be too small to see. Size it against the serviceable market in a share-box or narrow the total."
+    },
+    {
+      "case": "Long bases on a 4:3 slide",
+      "expected": "Wrap each basis under its tier; when two labels would overlap, refuse and ask for shorter text."
+    }
+  ],
+  "measures": []
+}

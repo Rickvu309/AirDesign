@@ -1,0 +1,512 @@
+{
+  "block": "market-sizing",
+  "definition": "sha256:8764a3dc92f4af0368028a09ee4ae72406204707cc3fa07c397678b8f6853f31",
+  "checklist": "sha256:0f5b24d3514ad29a24adf294b3e00545f5afee043c789f36b8fc9f35a0dd2cfb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:44c6fe96f8a38bee03d1a46b067b5412b2a9edafff1715fbfd64aab888401995",
+    "consulting": "sha256:1edce527e6e71b14e3fa24e1a8421b6f9a3584d1b2bb92970663fb10cf90efbf",
+    "editorial": "sha256:6beb99ccf57260d39c0263989f3a3e9f8c08052a87300832ef8102665327294a",
+    "midnight": "sha256:d36063ca5cc80c160d1e1a16c897b7d627e678da19bc9512c9e711f02e6f11ee",
+    "neutral": "sha256:fb16915fd35cadae6f37370a87e7cf5ed6ce87963dff11931d13fc9cd4fa4a6b",
+    "technical": "sha256:4f5bbbaf5aabd45ff07366e82e9df7d70f56c04df1076687d2ecd6406c809b5c"
+  },
+  "answers": {
+    "clinical": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Three named tiers on a white slide: Total market (TAM) $14B, Serviceable market (SAM) $4B, Obtainable share (SOM) $0.6B, running from whole market down to the winnable share."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "Pale grey TAM rectangle holds a light steel-blue SAM rectangle, which holds a small mid-blue SOM rectangle, all anchored to the same bottom-left corner."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM is about 672x488 px, SAM about 359x261 (about 29% of TAM, matching 4/14) and SOM about 139x101 (about 4.3% of TAM, matching 0.6/14)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "Each tier has a big figure, a bold name and a grey basis line: '1.9M firms with 10+ staff x $7,400 a year each', 'Firms with 50 to 500 staff in our six countries', '15% of SAM, our share in Germany today'."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "All three figures are in US dollars billions ($14B, $4B, $0.6B), and the subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' gives the annual-spend measure."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "The SOM square is the strongest mid-blue and its '$0.6B' figure is in saturated blue, while TAM is flat light grey and the other figures are near-black."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "All three label blocks start at the same left edge (x about 843) to the right of the shapes, ordered top to bottom like the tiers, and none overlaps a rectangle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black figures and names on white, slate-grey basis lines on white, and the blue $0.6B on white all look well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label's name and figure sit level with its own tier (TAM at the top, SAM near the SAM box top at y about 612, SOM beside the small box), so each names its shape."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels read 'Total market', 'Serviceable market' and 'Obtainable share', matching the 'payroll software market' wording in the title, with TAM/SAM/SOM in brackets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, figure and basis line is set in horizontal text in the right-hand column."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the names are short ('Total market (TAM)', 'Serviceable market (SAM)', 'Obtainable share (SOM)') and fit on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is three nested rectangles, with labels left-aligned to the right of the shapes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark tier names and mid-grey basis text on the white background read clearly, comfortably above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline 'We can win $0.6B a year of a $14B payroll software market by 2030' sits above the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the result shown: a $0.6B obtainable share inside a $14B market, matching the small blue box inside the big grey one."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' gives the measure (annual spend), the geography (EU and UK) and the period (2030)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black bold title and slate-grey subtitle on a plain white background are both high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Footer reads 'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)', naming the particular analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is grey-slate text on white at the bottom left, readable and above 4.5:1."
+      }
+    },
+    "consulting": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Serif-figure slide with three named tiers: $14B Total market (TAM), $4B Serviceable market (SAM), $0.6B Obtainable share (SOM)."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "A grey TAM block contains a lavender SAM block, which contains a bright royal-blue SOM block, all sharing the lower-left corner."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM about 672x480 px, SAM about 359x256 (about 28.5% of TAM, as 4/14 says) and SOM about 139x99 (about 4.3%, as 0.6/14 says)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "Every tier has a serif figure, bold name and basis line, e.g. '1.9M firms with 10+ staff x $7,400 a year each' under TAM and '15% of SAM, our share in Germany today' under SOM."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "$14B, $4B and $0.6B are all billions of dollars, and the subtitle names the annual payroll software spend they measure."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "SOM is the only saturated vivid-blue box with a matching bright blue '$0.6B', while TAM is neutral grey and SAM is a pale periwinkle."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "The three label stacks share one left edge at x about 843, right of the rectangles, in tier order, with nothing crossing a shape."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black-navy serif figures and bold names on white, grey basis lines, and a bright blue large $0.6B all meet the thresholds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stack pairs a serif dollar figure with a bold tier name and sits level with its own box, so it is clear which tier it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names 'Total market', 'Serviceable market' and 'Obtainable share' use the same market wording as the title and subtitle, with acronyms in brackets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the label column is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: the longest, 'Serviceable market (SAM)', fits in one short line beside the shapes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here: tiers are nested grey, periwinkle and blue rectangles, with labels in a left-aligned column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black tier names and mid-grey basis lines on white are clearly legible, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark headline 'We can win $0.6B a year of a $14B payroll software market by 2030' appears at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the boxes show, the small blue $0.6B share inside the $14B market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' covers measure, geography and year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-grey subtitle on white have strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)' names the specific analysis behind the slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer is mid-grey on white, a little lighter than the title but still above 4.5:1."
+      }
+    },
+    "editorial": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Warm cream slide with three named tiers in order: Total market (TAM) $14B, Serviceable market (SAM) $4B, Obtainable share (SOM) $0.6B."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "A beige TAM block holds a dusty tan SAM block, which holds a small terracotta SOM block, aligned at the bottom-left."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM about 672x477 px, SAM about 359x255 (about 28.6% of TAM, equal to 4/14) and SOM about 139x99 (about 4.3%, equal to 0.6/14)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "Each tier carries a serif figure, a bold name and a brownish-grey basis, e.g. 'Firms with 50 to 500 staff in our six countries' under SAM."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "All figures are in dollars billions ($14B, $4B, $0.6B); the subtitle states annual payroll software spend, EU and UK."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "The SOM box is the deep terracotta colour and its '$0.6B' is set in rust orange, whereas TAM and SAM are muted beige and tan."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "The three label stacks start at one left edge at x about 843, right of the shapes, in the same order as the nested tiers, with none overlapping a box."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif figures and names on cream, taupe-grey basis lines and the large rust $0.6B figure all stay above the AA limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tier name plus figure and basis stack beside its own rectangle, so a reader can tell the TAM, SAM or SOM block each names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total market', 'Serviceable market' and 'Obtainable share' echo the 'payroll software market' wording in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal in the right column."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three tier names are short and fit on a single line, for example 'Obtainable share (SOM)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is nested beige, tan and terracotta rectangles with a left-aligned label column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold names and taupe basis text on cream have good contrast, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'We can win $0.6B a year of a $14B payroll software market by 2030' over the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding drawn: the $0.6B terracotta share inside the $14B market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' names the measure, EU and UK coverage and 2030."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on the off-white cream background are legible and exceed 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer 'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)' identifies the particular analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey footer text on cream is slightly softer than the title yet still above 4.5:1."
+      }
+    },
+    "midnight": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Dark navy slide with three named tiers: $14B Total market (TAM), $4B Serviceable market (SAM), $0.6B Obtainable share (SOM)."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "A dark slate TAM block holds a steel-blue SAM block, which holds a cornflower SOM block, all pinned to the bottom-left corner."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM about 672x479 px, SAM about 359x256 (about 28.6% of TAM, as 4/14), SOM about 139x99 (about 4.3%, as 0.6/14)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "White figure, white bold name and pale-grey basis per tier, such as '1.9M firms with 10+ staff x $7,400 a year each' and '15% of SAM, our share in Germany today'."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "$14B, $4B and $0.6B all use dollars in billions, and the subtitle 'Annual payroll software spend' frames the measure."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "The SOM block is the brightest cornflower blue against the dark slate TAM and SAM, and its $0.6B figure is cornflower while other figures are white."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "Labels share a left edge at x about 843 to the right of the shapes, in tier order, with no text over a block."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures and names and pale grey-blue basis text on dark navy are high contrast, and the cornflower $0.6B is clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tier name and its figure sits level with its own block in the column, so the reader can match TAM, SAM and SOM to the shapes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total market', 'Serviceable market' and 'Obtainable share' reuse the market wording of the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and basis lines run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: each is a short phrase such as 'Total market (TAM)' on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit uses nested slate and blue rectangles on a navy field, with labels in a left-aligned column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white bold names and light grey-blue basis lines on dark navy stay well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline 'We can win $0.6B a year of a $14B payroll software market by 2030' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding: a $0.6B share of a $14B market, shown by the small blue block inside the large slate block."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' gives measure, region and year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on the dark navy background are high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer 'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)' names the specific analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source text on dark navy is legible, above 4.5:1."
+      }
+    },
+    "neutral": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Plain white slide with bold sans figures and three named tiers: Total market (TAM) $14B, Serviceable market (SAM) $4B, Obtainable share (SOM) $0.6B."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "Light grey TAM block contains a periwinkle SAM block, which contains a medium-blue SOM block, with a shared bottom-left corner."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM about 672x488 px, SAM about 359x261 (about 28.6% of TAM, equal to 4/14) and SOM about 139x101 (about 4.3%, equal to 0.6/14)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "Every tier has a heavy sans figure, a bold name and a grey basis line, e.g. 'Firms with 50 to 500 staff in our six countries' for SAM."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "All figures are billions of dollars ($14B, $4B, $0.6B), and the subtitle names annual payroll software spend."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "The SOM block is the strongest medium-blue and '$0.6B' is royal blue, with grey TAM and pale periwinkle SAM and black outer figures."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "One label column at x about 843 sits right of the shapes, with the three stacks in tier order and none crossing a block."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black figures and names on white, mid-grey basis text and royal-blue $0.6B all pass 4.5:1 or 3:1 for the large figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name, figure and basis stacks beside its own rectangle, so it is clear which block each describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total market', 'Serviceable market' and 'Obtainable share' match the 'payroll software market' wording used in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: tier names are brief, 'Serviceable market (SAM)' being the longest, on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is three nested rectangles in grey, periwinkle and blue with a separate label column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black names and mid-grey basis lines on white are clear, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black headline 'We can win $0.6B a year of a $14B payroll software market by 2030' above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states what the nested blocks show: $0.6B obtainable out of a $14B market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' states measure, geographic scope and year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and grey subtitle on pure white have strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)' names the specific analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey on white, above 4.5:1."
+      }
+    },
+    "technical": {
+      "market-sizing-named-tiers": {
+        "answer": "yes",
+        "evidence": "Pale blue-white slide with three named tiers in a rounded grotesque face: $14B Total market (TAM), $4B Serviceable market (SAM), $0.6B Obtainable share (SOM)."
+      },
+      "market-sizing-nested": {
+        "answer": "yes",
+        "evidence": "A blue-grey TAM block holds a greyish-blue SAM block, which holds a denim-blue SOM block, all sharing the lower-left corner."
+      },
+      "market-sizing-area-in-proportion": {
+        "answer": "yes",
+        "evidence": "TAM about 672x510 px, SAM about 359x273 (about 28.6% of TAM, matching 4/14) and SOM about 139x106 (about 4.3%, matching 0.6/14)."
+      },
+      "market-sizing-figure-and-basis": {
+        "answer": "yes",
+        "evidence": "Each tier has a figure, a bold name and a slate basis line, such as '1.9M firms with 10+ staff x $7,400 a year each' and '15% of SAM, our share in Germany today'."
+      },
+      "market-sizing-one-unit": {
+        "answer": "yes",
+        "evidence": "$14B, $4B and $0.6B are all dollars in billions, with the subtitle naming annual payroll software spend."
+      },
+      "market-sizing-callout": {
+        "answer": "yes",
+        "evidence": "The SOM block is the darkest denim blue and '$0.6B' is deep blue, while TAM is pale blue-grey and the other figures are near-black."
+      },
+      "market-sizing-labels-aligned": {
+        "answer": "yes",
+        "evidence": "Three label stacks share one left edge at x about 843 beside the shapes, in tier order, with none overlapping a block."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy figures and names on a near-white background, slate basis lines and a deep blue $0.6B all clear the AA limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stack lines up with the vertical band of its own block (SOM label near the small block at the bottom), so each names its tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Total market', 'Serviceable market' and 'Obtainable share' use the same market wording as the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the label column is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: each tier name is short and fits on one line, for example 'Obtainable share (SOM)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is nested blue-grey rectangles with a left-aligned label column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy names and slate basis text on near-white are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark headline 'We can win $0.6B a year of a $14B payroll software market by 2030' sits above the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the blocks show: a $0.6B share inside a $14B market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Annual payroll software spend, EU and UK, 2030 estimate' covers the measure, geography and year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on the pale background have high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer 'Source: AirDesign worked example: payroll software market sizing, EU and UK (simulated)' identifies the particular analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey source text on the pale blue-white background is legible and above 4.5:1."
+      }
+    }
+  }
+}

@@ -7,12 +7,9 @@ import { swatch } from "./suite-art.js"
 import { heldRun, noteTouched, runningWith, stoppedRun } from "./suite-changed-decks.js"
 import { type Attempt, type Reason, type Step, type Task, edit, estimate, read, run, stop } from "./score.js"
 import { architectureRows } from "./suite-architecture.js"
-import { capabilityMapRow } from "./capability-map-scenarios.js"
 import { contextMapRow } from "./context-map-scenarios.js"
-import { dataMeshRow } from "./data-mesh-scenarios.js"
 import { deploymentBlockRows } from "./deployment-blocks-scenarios.js"
-import { gridRows } from "./grid-blocks-scenarios.js"
-import { landingZoneRow } from "./landing-zone-scenarios.js"
+import { blockScenarioRows } from "./block-scenario-rows.js"
 import { edgeNetworkRow } from "./suite-edge-network.js"
 import { logoRows } from "./suite-logos.js"
 import { templateRows } from "./suite-templates.js"
@@ -521,12 +518,9 @@ export const suite: readonly SuiteRow[] = [
   ...logoRows,
   ...architectureRows,
   edgeNetworkRow,
-  capabilityMapRow,
-  landingZoneRow,
-  dataMeshRow,
+  ...blockScenarioRows,
   contextMapRow,
   ...deploymentBlockRows,
-  ...gridRows,
   {
     task: {
       id: "board-brief",

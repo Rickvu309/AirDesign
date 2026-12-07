@@ -143,6 +143,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   "location-map": ["region", "map-pin", "label", "legend"],
   "logic-model": ["titled-box", "flow-arrow", "list-item", "label"],
   "logo-wall": ["logo"],
+  "market-sizing": ["header", "caption", "bar", "value-label", "label", "note"],
   "maturity-assessment": ["row", "label", "track", "point", "legend"],
   "maturity-ladder": ["tier", "label", "caption", "marker-number", "highlight"],
   "medical-image-panel": ["picture-mask", "marker-number", "caption", "callout"],

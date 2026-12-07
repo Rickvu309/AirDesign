@@ -26,6 +26,7 @@ import { kpi } from "../kpi.js"
 import { kpiDashboard } from "../kpi-dashboard.js"
 import { kpiWithTrend } from "../kpi-with-trend.js"
 import { line } from "../line.js"
+import { marketSizing } from "../market-sizing.js"
 import { mekko } from "../mekko.js"
 import { numberWithPicture } from "../number-with-picture.js"
 import { pareto } from "../pareto.js"
@@ -83,6 +84,7 @@ export const prove = [
   kpiDashboard,
   kpiWithTrend,
   line,
+  marketSizing,
   mekko,
   numberWithPicture,
   pareto,
