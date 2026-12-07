@@ -19,3 +19,8 @@ it("sends every kept edit on seed 6829, which left ten unsent behind a held long
   const outcome = await storm({ source: { seed: 6829 } })
   expect(outcome.finding).toBeUndefined()
 })
+
+it("drains the undo stack on seed 3034225331, where a reopened tab lost the deleted frame its undo put a card back into", async () => {
+  const outcome = await storm({ source: { seed: 3034225331 } })
+  expect(outcome.finding).toBeUndefined()
+})
