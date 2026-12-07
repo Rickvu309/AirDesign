@@ -12,7 +12,7 @@ export async function targetMarkSpecimens(kit, { repo }) {
   const hole = kit.number("{layout.region.gauge.holeShare}")
   const width = 408
   const height = 144
-  const arcTop = 44
+  const arcTop = 56
   const dialHeight = arcTop + Math.max(...sizes.map((size) => size.dial)) / 2
   const place = (x, y, w, h, fit = "fixed") => ({
     absolute: true,
@@ -54,9 +54,10 @@ export async function targetMarkSpecimens(kit, { repo }) {
     const radius = dial / 2
     const arc = place(center - radius, arcTop, dial, radius)
     const angle = (0.75 + at * 0.5) * Math.PI * 2
-    const tickX = center + radius * Math.sin(angle)
-    const tickY = arcTop + radius - radius * Math.cos(angle)
-    const gaugeLabelW = 56
+    const tip = radius * (1 + kit.number("{part.target-mark.radial.reach}"))
+    const tipX = center + tip * Math.sin(angle)
+    const tipY = arcTop + radius - tip * Math.cos(angle)
+    const gaugeLabelW = 48
     return [
       onBar("Benchmark on an actual bar", {}),
       onBar("Emphasised benchmark on an actual bar", { emphasis: "emphasised" }),
@@ -67,8 +68,6 @@ export async function targetMarkSpecimens(kit, { repo }) {
         caption: "Minimum service level across all regions",
       }),
       onBar("Unlabeled target on a bar", {
-        shown: Math.round(span * 0.46),
-        at: 0.72,
         line: height / 2,
         hard: "Empty text",
         caption: "",
@@ -81,7 +80,7 @@ export async function targetMarkSpecimens(kit, { repo }) {
           kit.part("track", { shape: "dial", hole }, arc),
           kit.part("slice", { name: "Actual", turn: "half", to: 0.54, hole, emphasis: "emphasised" }, arc),
           kit.part("target-mark", radial, arc),
-          label("67%", tickX + 6, tickY - 8, gaugeLabelW),
+          label("67%", tipX - gaugeLabelW / 2, tipY - 30, gaugeLabelW),
         ],
         "Number text",
         dialHeight,

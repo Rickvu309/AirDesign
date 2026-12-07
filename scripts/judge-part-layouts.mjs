@@ -433,7 +433,7 @@ const layouts = new Map([
       ...equalColumns,
       explicitHardCases: true,
       emptyTitle: "No label",
-      emptyHeight: 64,
+      emptyHeight: 80,
       rowExtras: { "Number text": 48 },
     },
   ],
