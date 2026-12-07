@@ -146,7 +146,8 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         await use(await deployedStack(production))
         return
       }
-      execFileSync("pnpm", ["--filter", "@airdesign/api", "build"], { stdio: "ignore" })
+      if (process.env.AIRDESIGN_WEB_BUILT !== "1")
+        execFileSync("pnpm", ["--filter", "@airdesign/api", "build"], { stdio: "ignore" })
       const { startEmptyCluster } = await import("../../apps/api/src/testing/postgres-setup.js")
       const { runBootstrap, runSetup } = await import("../../apps/api/src/platform/provision.js")
       const { openPool } = await import("../../apps/api/src/platform/pool.js")

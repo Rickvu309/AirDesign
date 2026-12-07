@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
+import { changeMap, ciParts, githubOutput, readChangeGraph, unitShardLimit } from "./change-map.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
@@ -96,8 +96,8 @@ const sourceShardsFit = (said, name) => {
   const shards = JSON.parse(said.check).filter((job) => job.part === "source" && job.shard !== undefined)
   const { loads } = weightedShares({ keys: selected, seconds: readUnitSeconds(root), total: shards.length })
   assert.ok(
-    shards.length > 1 && loads.every((load) => load <= unitShardBound),
-    `${name}: every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
+    shards.length > 1 && (shards.length === unitShardLimit || loads.every((load) => load <= unitShardBound)),
+    `${name}: every source shard fits in ${unitShardBound} estimated seconds, or the run has all ${String(unitShardLimit)} shards: ${loads}`,
   )
 }
 const everyPartAndJob = (said, name) => {
@@ -111,7 +111,7 @@ try {
   same(
     "895aee5b4, a glossary row, runs only source and scripts, with no unit test folder and no model check",
     [partsOn(docs), jobsOf(docs), docs["unit-tests"], docs["model-check"]],
-    [["source", "scripts"], ["source", "scripts"], "[]", "false"],
+    [["source", "scripts"], ["source"], "[]", "false"],
   )
   const reopened = step("pull_request", "reopened")
   same(
@@ -139,8 +139,8 @@ try {
   )
   const { loads } = weightedShares({ keys: selected, seconds, total: shards })
   assert.ok(
-    loads.every((load) => load <= unitShardBound),
-    `every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
+    shards === unitShardLimit || loads.every((load) => load <= unitShardBound),
+    `every source shard fits in ${unitShardBound} estimated seconds, or the run has all ${String(unitShardLimit)} shards: ${loads}`,
   )
 
   const small = pullRequest(["packages/oauth/src/index.test.ts"])
@@ -176,16 +176,7 @@ try {
     same(
       `${file} runs the full browser matrix`,
       jobsOf(shared).filter((job) => job.startsWith("browser")),
-      [
-        "browser 1/8",
-        "browser 2/8",
-        "browser 3/8",
-        "browser 4/8",
-        "browser 5/8",
-        "browser 6/8",
-        "browser 7/8",
-        "browser 8/8",
-      ],
+      ["browser 1/4", "browser 2/4", "browser 3/4", "browser 4/4"],
     )
     same(`${file} also reaches PDF`, shared.pdf, "true")
   }
@@ -255,9 +246,9 @@ same("the changes job runs on every event", changes.if, undefined)
 same("the changes job reads the merge commit and its first parent", changes.steps[0].with, { "fetch-depth": 2 })
 same("the changes job uses the one action", mapStep.uses, "./.github/actions/ci-changes")
 same(
-  "the changes job hands out each part, the specs to model check, the journey names, the unit test folders, the check jobs and whether a queue run passed",
+  "the changes job hands out each part, the specs to model check, the journey names, the unit test folders, the check jobs and the carried seconds it pinned",
   Object.keys(changes.outputs),
-  [...ciParts, "model-specs", "journey-names", "unit-tests", "check"],
+  [...ciParts, "model-specs", "journey-names", "unit-tests", "check", "carried"],
 )
 same("the action exposes the same outputs", Object.keys(action.outputs), [
   ...ciParts,
@@ -291,6 +282,7 @@ same("the source part runs the unit test folders and model check that changes ch
   AIRDESIGN_MODEL_CHECK: "${{ needs.changes.outputs.model-check }}",
   AIRDESIGN_MODEL_SPECS: "${{ needs.changes.outputs.model-specs }}",
   AIRDESIGN_BROWSER_SPECS: "${{ toJSON(matrix.browserSpecs) }}",
+  AIRDESIGN_CARRIED: "${{ needs.changes.outputs.carried }}",
 })
 
 const saveSpecCache = check.steps.find(
@@ -364,6 +356,18 @@ same(
       said(
         all,
         checkJobs.filter(({ part }) => part !== "pdf"),
+      ),
+    ),
+  ),
+  false,
+)
+same(
+  "ci fails when the scripts part must run and no whole source job ran to run it",
+  passes(
+    ran(
+      said(
+        all,
+        checkJobs.map((job) => (job.part === "source" ? { part: "source", shard: "1/2" } : job)),
       ),
     ),
   ),

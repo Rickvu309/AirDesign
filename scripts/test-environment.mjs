@@ -1,3 +1,5 @@
+import { carriedVariable } from "./carried-seconds.mjs"
+
 const repositorySelectors = new Set([
   "GIT_DIR",
   "GIT_WORK_TREE",
@@ -11,8 +13,13 @@ const providerPrefixes = ["ANTHROPIC_", "CLAUDE_", "CODEX_", "OPENAI_"]
 
 const providerNames = new Set(["CLAUDECODE"])
 
+const runNames = new Set([carriedVariable])
+
 export const isInherited = (name) =>
-  repositorySelectors.has(name) || providerNames.has(name) || providerPrefixes.some((prefix) => name.startsWith(prefix))
+  repositorySelectors.has(name) ||
+  providerNames.has(name) ||
+  runNames.has(name) ||
+  providerPrefixes.some((prefix) => name.startsWith(prefix))
 
 export const cleanEnvironment = (env) => Object.fromEntries(Object.entries(env).filter(([name]) => !isInherited(name)))
 

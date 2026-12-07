@@ -32,6 +32,7 @@ jobs:
       journey-names: ${{ steps.map.outputs.journey-names }}
       unit-tests: ${{ steps.map.outputs.unit-tests }}
       check: ${{ steps.map.outputs.check }}
+      carried: ${{ steps.carried.outputs.carried }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -39,6 +40,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: .node-version
+      - id: seconds
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        continue-on-error: true
+        with:
+          path: /home/runner/.cache/airdesign/carried-seconds
+          key: carried-seconds-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: carried-seconds-
+      - id: carried
+        continue-on-error: true
+        run: node scripts/carried-seconds.mjs pack /home/runner/.cache/airdesign/carried-seconds
       - id: map
         uses: ./.github/actions/ci-changes
         with:
@@ -56,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: ${{ (matrix.part != 'source' && matrix.part != 'scripts') && 1 || 0 }}
+          fetch-depth: ${{ ((matrix.part != 'source' || matrix.shard) && matrix.part != 'scripts') && 1 || 0 }}
       - id: work
         env:
           PART: ${{ matrix.part }}
@@ -97,6 +108,9 @@ jobs:
           AIRDESIGN_MODEL_CHECK: ${{ needs.changes.outputs.model-check }}
           AIRDESIGN_MODEL_SPECS: ${{ needs.changes.outputs.model-specs }}
           AIRDESIGN_BROWSER_SPECS: ${{ toJSON(matrix.browserSpecs) }}
+          AIRDESIGN_CARRIED: ${{ needs.changes.outputs.carried }}
+      - if: steps.work.outputs.needed == 'true' && matrix.part == 'source' && !matrix.shard && needs.changes.outputs.scripts == 'true'
+        run: pnpm check --part=scripts
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'source'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         continue-on-error: true
@@ -173,7 +187,8 @@ jobs:
           echo "$RESULTS" | jq -e --arg event "$EVENT_NAME" '.changes.outputs as $said
             | (try ($said.check | fromjson) catch null) as $ran
             | .changes.result == "success" and ($ran | type) == "array"
-            and all("source", "scripts", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p))
+            and all("source", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p))
+            and ($said.scripts == "false" or any($ran[]; .part == "source" and (.shard | not)))
             and all(to_entries[]; .value.result == "success" or .value.result == "skipped"
               and (.key == "check" and $ran == []
                 or .key == "journeys" and ($said.journeys == "false" or $event == "push")))' > /dev/null
@@ -186,6 +201,38 @@ jobs:
           if [ -n "$open" ]; then
             gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "ci passed on main at ${GITHUB_SHA::7}. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           fi
+      - if: github.event_name == 'push'
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: scripts/carried-seconds.mjs
+          sparse-checkout-cone-mode: false
+      - if: github.event_name == 'push'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: unit-seconds-*
+          path: measured
+      - if: github.event_name == 'push'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: browser-timings-browser-*
+          path: measured
+      - id: fold
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: node scripts/carried-seconds.mjs fold /home/runner/.cache/airdesign/carried-seconds measured
+        env:
+          AIRDESIGN_CARRIED: ${{ needs.changes.outputs.carried }}
+      - if: github.event_name == 'push' && steps.fold.outcome == 'success' && steps.fold.outputs.measured != '0'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: /home/runner/.cache/airdesign/carried-seconds
+          key: carried-seconds-${{ github.run_id }}-${{ github.run_attempt }}
       - name: ci-duration
         if: github.event_name == 'push'
         continue-on-error: true

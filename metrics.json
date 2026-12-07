@@ -24,7 +24,7 @@
     "limit": 60
   },
   "ci-duration": {
-    "limit": 40
+    "limit": 7
   },
   "time-to-merge": {
     "limit": 45

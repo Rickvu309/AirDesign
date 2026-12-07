@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { designScans, editorSpeedSpec } from "./browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
-import { readSpecSeconds, specFiles, specFolder, weightedShares } from "./spec-seconds.mjs"
+import { shardSpecSeconds, specFiles, specFolder, weightedShares } from "./spec-seconds.mjs"
 import { unitTestsIn } from "./unit-test-files.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
@@ -11,7 +11,7 @@ export { designScans }
 export const onCi = (env) => env.CI === "true" || env.CI === "1"
 export const designShardVariable = "AIRDESIGN_DESIGN_SHARD"
 export const unitShardVariable = "AIRDESIGN_UNIT_SHARD"
-export const statesPerDesignShard = 200
+export const statesPerDesignShard = 400
 export const designShardCount = (states) => Math.max(1, Math.ceil(states / statesPerDesignShard))
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -20,7 +20,7 @@ const exceptDesignScans = designScans.map((file) => path.basename(file).replaceA
 export const browserShares = (folder, total) =>
   weightedShares({
     keys: specFiles(folder).filter((name) => !designScans.includes(`${specFolder}/${name}`)),
-    seconds: readSpecSeconds(folder).seconds,
+    seconds: shardSpecSeconds(folder),
     total,
     serialKey: editorSpeedSpec,
   })

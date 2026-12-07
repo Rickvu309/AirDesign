@@ -33,8 +33,8 @@
     "prove": "node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs prove",
     "test:browser": "if [ \"${AIRDESIGN_WEB_BUILT:-}\" != 1 ]; then pnpm build:browser; fi && playwright test",
     "test:production": "playwright test -c playwright.production.config.ts",
-    "test:journeys": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build && playwright test -c playwright.journeys.config.mts",
-    "build:browser": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build",
+    "test:journeys": "pnpm build:browser && playwright test -c playwright.journeys.config.mts",
+    "build:browser": "tsc -b apps/api apps/web ${CI:+--noCheck} && pnpm --filter web exec vite build",
     "build": "pnpm -r --if-present run build",
     "aira-eval": "node scripts/aira-eval.mjs"
   },

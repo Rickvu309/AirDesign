@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import { readCarried } from "./carried-seconds.mjs"
 import { worktreeFiles } from "./git-files.mjs"
 
 export const specFolder = "tests/browser"
@@ -13,6 +14,11 @@ export const narrowedRun = (argv) => argv.some((word) => narrowing.test(word))
 const recordPath = (root) => path.join(root, specFolder, specSecondsName)
 
 export const readSpecSeconds = (root) => JSON.parse(fs.readFileSync(recordPath(root), "utf8"))
+
+export const shardSpecSeconds = (root, env = process.env) => ({
+  ...readSpecSeconds(root).seconds,
+  ...readCarried("spec", env),
+})
 
 export const specFiles = (root) =>
   worktreeFiles(root, [`:(glob)${specFolder}/**/*.spec.ts`]).map((file) => file.slice(specFolder.length + 1))

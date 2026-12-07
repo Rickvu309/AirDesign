@@ -118,7 +118,7 @@ const ciParts = [...JSON.stringify(workflow).matchAll(/matrix\.part\s*[!=]=\s*'(
   ([, comparison, flag]) => comparison ?? flag,
 )
 assert.deepEqual(
-  ciParts.filter((part) => !matrixParts.includes(part)),
+  ciParts.filter((part) => !matrixParts.includes(part) && !checkSteps.parts().includes(part)),
   [],
   "ci.yml conditions and commands name declared parts",
 )

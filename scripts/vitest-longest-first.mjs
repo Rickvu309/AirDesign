@@ -2,7 +2,7 @@ import path from "node:path"
 import { BaseSequencer } from "vitest/node"
 import { longestFirst } from "./longest-first.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
-import { readUnitSeconds } from "./unit-test-files.mjs"
+import { shardUnitSeconds } from "./unit-test-files.mjs"
 
 export default class LongestFirst extends BaseSequencer {
   async shard(files) {
@@ -10,7 +10,7 @@ export default class LongestFirst extends BaseSequencer {
     const bySpecFile = new Map(files.map((spec) => [path.relative(root, spec.moduleId), spec]))
     const { shares } = weightedShares({
       keys: [...bySpecFile.keys()],
-      seconds: readUnitSeconds(root),
+      seconds: shardUnitSeconds(root),
       total: shard.count,
     })
     return shares[shard.index - 1].map((key) => bySpecFile.get(key))

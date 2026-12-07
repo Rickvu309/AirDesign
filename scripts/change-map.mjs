@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf } from "../tests/journeys/journey-shards.mjs"
 import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
-import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
+import { shardSpecSeconds, weightedShares } from "./spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
-import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { shardUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { worktreeFiles } from "./git-files.mjs"
 import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
@@ -344,7 +344,7 @@ export const readChangeGraph = (root) => {
       .filter((file) => file.startsWith(journeyFolder))
       .map((file) => journeyNameOf(file.slice(journeyFolder.length)))
       .filter(Boolean),
-    browserSeconds: readSpecSeconds(root).seconds,
+    browserSeconds: shardSpecSeconds(root),
     packages,
     imports: readImports(root, files, packages),
     reads: testReads(root, files),
@@ -374,20 +374,22 @@ const wholeSourceJob = (job) =>
   Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
 
 export const unitShardBudget = 720
+export const unitShardLimit = 7
 
 const unitShardCount = (keys, seconds) => {
-  for (let total = 1; total < keys.length; total += 1) {
+  const most = Math.min(unitShardLimit, Math.max(1, keys.length))
+  for (let total = 1; total < most; total += 1) {
     const { loads, shares } = weightedShares({ keys, seconds, total })
     if (loads.every((load, index) => load <= unitShardBudget || shares[index].length === 1)) return total
   }
-  return Math.max(1, keys.length)
+  return most
 }
 
 const narrowedSourceJobs = (active, unitTests, root) => {
   const firstSource = active.findIndex((job) => job.part === "source")
   if (firstSource === -1) return active
   const source = wholeSourceJob(active[firstSource])
-  const total = unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), readUnitSeconds(root))
+  const total = unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), shardUnitSeconds(root))
   const narrowed =
     total === 1
       ? [source]

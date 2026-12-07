@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { checkJobsFor, unitShardBudget as budget } from "./change-map.mjs"
+import { checkJobsFor, unitShardBudget as budget, unitShardLimit as limit } from "./change-map.mjs"
 import { propertyParameters } from "./property-seed.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
 
@@ -51,11 +51,16 @@ try {
     fc.property(record, fc.subarray(folders, { minLength: 1 }), (seconds, selected) => {
       const keys = pool.filter((file) => selected.some((folder) => file.startsWith(folder)))
       const total = shardCount(jobsFor(selected, seconds))
-      if (!meets(keys, seconds, total) && total < keys.length)
+      if (total > limit) throw new Error(`${total} shards are more than the ${limit} a run may start`)
+      if (!meets(keys, seconds, total) && total < Math.min(limit, keys.length))
         throw new Error(`${total} shards leave one over ${budget} s with more than one file`)
       if (total > 1 && meets(keys, seconds, total - 1)) throw new Error(`${total - 1} shards would already do`)
     }),
-    parameters("counts the fewest source shards that keep each within the budget or to one file", 1, 60),
+    parameters(
+      "counts the fewest source shards, up to the limit, that keep each within the budget or to one file",
+      1,
+      60,
+    ),
   )
 
   fc.assert(

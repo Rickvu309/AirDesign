@@ -80,7 +80,8 @@ test("every named state of this design shard is reached and scanned in one stack
     }),
   )
   const started = performance.now()
-  execFileSync("pnpm", ["--filter", "@airdesign/api", "build"], { cwd: root, stdio: "ignore" })
+  if (process.env.AIRDESIGN_WEB_BUILT !== "1")
+    execFileSync("pnpm", ["--filter", "@airdesign/api", "build"], { cwd: root, stdio: "ignore" })
   const { run, origin } = JSON.parse(
     execFileSync(process.execPath, [helper, "launch", "--no-build"], { cwd: root, encoding: "utf8" }),
   ) as { run: string; origin: string }

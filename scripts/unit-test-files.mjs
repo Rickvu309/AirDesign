@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import { readCarried } from "./carried-seconds.mjs"
 import { worktreeFiles } from "./git-files.mjs"
 
 const unitGlobs = [
@@ -38,3 +39,5 @@ export const unitTestsIn = (folders, files = unitTestFiles(path.resolve(import.m
 export const unitSecondsFile = "tests/unit-seconds.json"
 
 export const readUnitSeconds = (root) => JSON.parse(fs.readFileSync(`${root}/${unitSecondsFile}`, "utf8"))
+
+export const shardUnitSeconds = (root, env = process.env) => ({ ...readUnitSeconds(root), ...readCarried("unit", env) })

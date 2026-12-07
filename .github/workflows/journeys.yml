@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.journey-names != '' && '[1]' || '[1,2]') }}
+        shard: [1]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

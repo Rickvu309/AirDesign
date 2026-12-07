@@ -25,7 +25,13 @@ const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "ma
 const designEntries = JSON.parse(fs.readFileSync(path.join(root, checkJobsFile), "utf8")).filter(
   (entry) => entry.part === "design",
 )
-same("a design shard is sized from the count of states", [1, 200, 201, 400, 401].map(designShardCount), [1, 1, 2, 2, 3])
+same(
+  "a design shard is sized from the count of states",
+  [1, statesPerDesignShard, statesPerDesignShard + 1, 2 * statesPerDesignShard, 2 * statesPerDesignShard + 1].map(
+    designShardCount,
+  ),
+  [1, 1, 2, 2, 3],
+)
 same(
   `the design scans run in one check job per ${statesPerDesignShard} states, ${designShards} for ${stateCount} states`,
   designEntries.map((entry) => entry.shard),

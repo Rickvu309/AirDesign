@@ -35,6 +35,6 @@ same(
   job.steps.find((step) => step.if === "failure()").with.name.includes("matrix.shard"),
   true,
 )
-same("a change that names journeys runs one shard", job.strategy.matrix.shard.includes("'[1]'"), true)
+same("the journeys run in one job, so they add one check", job.strategy.matrix.shard, [1])
 if (failures > 0) process.exit(1)
 console.log("journeys-workflow: all assertions passed")
