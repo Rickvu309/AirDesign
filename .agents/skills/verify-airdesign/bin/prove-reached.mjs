@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync, realpathSync, rmSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { baseTree, installIn } from "./proof.mjs"
@@ -12,8 +12,10 @@ const fromRepo = (repo, file) => import(pathToFileURL(path.join(repo, file)).hre
 
 export const listCommand = (base) => ["pnpm", ["--silent", "exec", "ts-packwerk", "tests", "--base", base, "--strict"]]
 
-export const batchCommand = (kind, files) =>
-  kind === "unit" ? ["node", ["scripts/selected-unit-tests.mjs", "2", ...files]] : ["node", ["--test", ...files]]
+export const batchCommand = (kind, files, json) =>
+  kind === "unit"
+    ? ["node", ["scripts/selected-unit-tests.mjs", "2", ...(json ? [`--json=${json}`] : []), ...files]]
+    : ["node", ["--test", ...files]]
 
 export const shown = ([command, args]) => [command, ...args].join(" ")
 
@@ -30,6 +32,22 @@ export const failedIn = (output, files) => {
   const named = files.filter((file) => lines.some((line) => line.includes(file)))
   return named.length > 0 ? named : files
 }
+
+export const failedTests = (report, cwd) =>
+  (report?.testResults ?? []).flatMap((result) =>
+    (result.assertionResults ?? [])
+      .filter((each) => each.status === "failed")
+      .map((each) => `${path.relative(realpathSync(cwd), realpathSync(result.name))} > ${each.fullName}`),
+  )
+
+const readReport = (file) => {
+  if (!existsSync(file)) return undefined
+  const report = JSON.parse(readFileSync(file, "utf8"))
+  rmSync(file, { force: true })
+  return report
+}
+
+const fileOf = (failure) => failure.split(" > ")[0]
 
 export async function reachedFiles(ctx) {
   const [command, args] = listCommand(ctx.base)
@@ -62,10 +80,12 @@ export async function reachedFiles(ctx) {
 const runBatches = async (ctx, batches, cwd) => {
   const failed = []
   const empty = []
+  const json = path.join(ctx.scratch, "batch.json")
   for (const [kind, files] of batches) {
-    const ran = await ctx.exec(batchCommand(kind, files), { cwd })
+    const ran = await ctx.exec(batchCommand(kind, files, kind === "unit" ? json : undefined), { cwd })
+    const named = kind === "unit" ? failedTests(readReport(json), cwd) : []
     const read = kind === "unit" ? readVitest(ran) : readNodeTest(ran)
-    if (read.status === "FAIL") failed.push(...failedIn(ran.output, files))
+    if (read.status === "FAIL") failed.push(...(named.length > 0 ? named : failedIn(ran.output, files)))
     else if (read.status === "NOT RUN") empty.push(...files)
   }
   return { failed, empty }
@@ -75,7 +95,7 @@ const redOnBase = async (ctx, failed) => {
   const dir = baseTree(ctx.repo, ctx.base, [], path.join(ctx.scratch, "trees"))
   try {
     installIn(dir)
-    const there = failed.filter((file) => existsSync(path.join(dir, file)))
+    const there = [...new Set(failed.map(fileOf))].filter((file) => existsSync(path.join(dir, file)))
     const kinds = ["unit", "tool"].flatMap((kind) =>
       chunks(there.filter((file) => ctx.kindOf(file) === kind)).map((files) => [kind, files]),
     )
@@ -107,13 +127,14 @@ export async function reachedTests(ctx, { cap = capSeconds, clock = Date.now, fi
   if (failed.length > 0) {
     const kindOf = (file) => (unit.includes(file) ? "unit" : "tool")
     const red = await redOnBase({ ...ctx, kindOf }, failed)
-    const fresh = failed.filter((file) => !red.includes(file))
-    const already = red.length > 0 ? `; already red at ${ctx.base.slice(0, 8)}: ${red.join(", ")}` : ""
+    const fresh = failed.filter((failure) => !red.includes(failure))
+    const old = failed.filter((failure) => red.includes(failure))
+    const already = old.length > 0 ? `; already red at ${ctx.base.slice(0, 8)}: ${old.join(", ")}` : ""
     if (fresh.length > 0)
       return {
         status: "FAIL",
         evidence: `failed ${fresh.join(", ")}${already}; ${reach}`,
-        rerun: chunks(fresh)
+        rerun: chunks([...new Set(fresh.map(fileOf))])
           .map((files) => shown(batchCommand(kindOf(files[0]), files)))
           .join("; "),
       }
