@@ -41,6 +41,13 @@ export const parseArguments = (argv) => {
   return options
 }
 
+const refMissing = (base) => {
+  const branch = /^origin\/(.+)$/.exec(base)?.[1]
+  return branch === undefined
+    ? `${base} is not a ref in this repository, so changed inputs cannot be found. Pass --base with a ref git branch -a lists`
+    : `${base} is missing, so changed inputs cannot be found. Run: git fetch origin ${branch}`
+}
+
 const git = (root, args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
 
@@ -51,9 +58,13 @@ export const contextFor = (root, base) => {
     if (commit === undefined) {
       try {
         git(root, ["rev-parse", "--verify", "--quiet", base])
+      } catch {
+        throw new RegenError(refMissing(base))
+      }
+      try {
         commit = git(root, ["merge-base", base, "HEAD"])
       } catch {
-        throw new RegenError(`${base} is missing, so changed inputs cannot be found. Run: git fetch origin main`)
+        throw new RegenError(`${base} shares no history with HEAD, so changed inputs cannot be found`)
       }
     }
     return commit
@@ -73,32 +84,46 @@ export const contextFor = (root, base) => {
 
 export const regen = async ({ root, argv, table = generators, context }) => {
   const options = parseArguments(argv)
-  if (options.help) return { text: usage, status: 0 }
+  if (options.help)
+    return { text: options.json ? JSON.stringify({ mode: "--help", status: 0, usage }) : usage, status: 0 }
   const ctx = context ?? contextFor(root, options.base)
   const checking = options.check === true
   const everything = checking || options.all === true
   const changed = everything || options.only !== undefined ? [] : ctx.changed()
   const { selected, skipped } = selectGenerators(table, { all: everything, only: options.only, changed })
+  const skippedEntry = (generator) => ({ generator: generator.name, why: `inputs unchanged since ${options.base}` })
   const mode = checking ? "--check" : options.dryRun ? "--dry-run" : "run"
   const entries = checking || options.dryRun ? await checkGenerators(selected, ctx) : await fixGenerators(selected, ctx)
   const counts = summary({ entries, selected, skipped })
   const status = exitCode(counts)
   const text = options.json
-    ? JSON.stringify({ mode, status, counts, entries, skipped: skipped.map((generator) => generator.name) })
-    : reportText({ entries, counts, mode })
+    ? JSON.stringify({ mode, status, counts, entries, skipped: skipped.map(skippedEntry) })
+    : reportText({ entries, counts, mode, skipped: skipped.map(skippedEntry) })
   return { text, status }
+}
+
+export const main = async (input) => {
+  try {
+    const { text, status } = await regen(input)
+    return { stdout: text, stderr: "", status }
+  } catch (error) {
+    const fault = !(error instanceof RegenError)
+    if (input.argv.includes("--json"))
+      return {
+        stdout: JSON.stringify({ status: 2, error: error.message, ...(fault ? { fault } : {}) }),
+        stderr: "",
+        status: 2,
+      }
+    const lines = [`regen: ${error.message}`]
+    if (fault) lines.push("regen: this is a fault in regen itself; its folder is tooling/regen")
+    return { stdout: "", stderr: lines.join("\n"), status: 2 }
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
-  try {
-    const { text, status } = await regen({ root, argv: process.argv.slice(2) })
-    console.log(text)
-    process.exitCode = status
-  } catch (error) {
-    console.error(`regen: ${error.message}`)
-    if (!(error instanceof RegenError))
-      console.error("regen: this is a fault in regen itself; its folder is tooling/regen")
-    process.exitCode = 2
-  }
+  const { stdout, stderr, status } = await main({ root, argv: process.argv.slice(2) })
+  if (stdout !== "") console.log(stdout)
+  if (stderr !== "") console.error(stderr)
+  process.exitCode = status
 }

@@ -68,7 +68,7 @@ const entry = (generator, item, status) => ({
   status,
   file: item.file,
   why: item.why,
-  command: commandText(item.command ?? generator.command),
+  command: item.command === null ? null : commandText(item.command ?? generator.command),
   ...(generator.safe
     ? item.decision === undefined
       ? {}
@@ -79,7 +79,7 @@ const entry = (generator, item, status) => ({
 const isDecision = (generator, item) => !generator.safe || item.decision !== undefined
 
 export const checkGenerators = async (selected, ctx) => {
-  const found = await Promise.all(selected.map((generator) => generator.stale(ctx)))
+  const found = await Promise.all(selected.map(async (generator) => generator.stale(ctx)))
   return selected.flatMap((generator, index) =>
     found[index].map((item) => entry(generator, item, isDecision(generator, item) ? "decision" : "stale")),
   )
@@ -137,12 +137,12 @@ const verbs = {
   failed: "failed",
 }
 
-export const reportText = ({ entries, counts, mode }) => {
+export const reportText = ({ entries, counts, mode, skipped = [] }) => {
   const lines = entries.map((each) => {
     const head = `${verbs[each.status].padEnd(8)} ${each.file}  ${each.why}`
     if (each.status === "fixed") return `${head}  (${each.command})`
     if (each.status === "decision")
-      return `${head}\n         needs a decision${each.decision === undefined ? "" : `: ${each.decision}`}\n         then: ${each.command}`
+      return `${head}\n         needs a decision${each.decision === undefined ? "" : `: ${each.decision}`}${each.command === null ? "" : `\n         then: ${each.command}`}`
     return `${head}\n         fix: ${each.command}`
   })
   const parts = [
@@ -151,7 +151,8 @@ export const reportText = ({ entries, counts, mode }) => {
     counts.decision > 0 ? `${counts.decision} need a decision` : undefined,
     counts.failed > 0 ? `${counts.failed} failed` : undefined,
     `${counts.fresh} fresh`,
-    counts.skipped > 0 ? `${counts.skipped} skipped, inputs unchanged` : undefined,
+    counts.skipped > 0 ? `${counts.skipped} skipped` : undefined,
   ].filter(Boolean)
-  return [...lines, `regen ${mode}: ${parts.join(", ")}`].join("\n")
+  const left = skipped.map((each) => `${"skipped".padEnd(8)} ${each.generator}  ${each.why}`)
+  return [...lines, ...left, `regen ${mode}: ${parts.join(", ")}`].join("\n")
 }

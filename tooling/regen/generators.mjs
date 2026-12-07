@@ -6,7 +6,14 @@ import { timingRecords, timingRefusals, firstUnitTimings } from "../../scripts/t
 import { readCeiling, todoCount } from "../../scripts/todo-ceiling.mjs"
 import { unitSecondsFile } from "../../scripts/unit-test-files.mjs"
 import { RegenError } from "./engine.mjs"
-import { featureFolder, indexFile, journeyFolder, featureIndexIsStale, writeFeatureIndex } from "./feature-index.mjs"
+import {
+  featureFolder,
+  featureIndexIsStale,
+  indexFile,
+  indexIsMissing,
+  journeyFolder,
+  writeFeatureIndex,
+} from "./feature-index.mjs"
 
 const ceilingFile = "packwerk.yml"
 const lockfile = "pnpm-lock.yaml"
@@ -25,7 +32,17 @@ const runCommand = (ctx, command) => {
   if (result.status !== 0) throw new Error(failure(result) || `exited ${String(result.status)}`)
 }
 
+const ceilingText = (ctx) => {
+  const file = path.join(ctx.root, ceilingFile)
+  if (!fs.existsSync(file))
+    throw new RegenError(
+      `${ceilingFile} is missing. Restore it: git checkout ${ctx.base ?? "origin/main"} -- ${ceilingFile}`,
+    )
+  return fs.readFileSync(file, "utf8")
+}
+
 const packsStale = async (ctx) => {
+  ceilingText(ctx)
   const workspace = await loadWorkspace(ctx.root)
   if (workspace.problems.length > 0) throw new RegenError(`pack config problem: ${workspace.problems[0]}`)
   const file = path.join(ctx.root, packsPage)
@@ -34,18 +51,27 @@ const packsStale = async (ctx) => {
 }
 
 const todoCeilingStale = (ctx) => {
-  const ceiling = readCeiling(fs.readFileSync(path.join(ctx.root, ceilingFile), "utf8"))
+  const ceiling = readCeiling(ceilingText(ctx))
   const count = todoCount(ctx.root)
   if (ceiling === count) return []
+  if (ceiling === undefined)
+    return [
+      {
+        file: ceilingFile,
+        why: `${ceilingFile} has no todo_ceiling line and pack_todo.yml lists ${String(count)}`,
+        decision: `add a todo_ceiling line to ${ceilingFile}; the owner sets where the baseline starts`,
+        command: null,
+      },
+    ]
   const why = `todo_ceiling is ${String(ceiling)} and pack_todo.yml lists ${String(count)}`
-  if (ceiling === undefined || ceiling < count)
+  if (ceiling < count)
     return [
       {
         file: ceilingFile,
         why,
         decision:
           "a pack_todo.yml entry was added, and the baseline only shrinks; remove the entry or ask the owner to raise the ceiling",
-        command: ["git", "checkout", "origin/main", "--", ceilingFile],
+        command: null,
       },
     ]
   return [{ file: ceilingFile, why }]
@@ -53,12 +79,13 @@ const todoCeilingStale = (ctx) => {
 
 const lowerTodoCeiling = (ctx) => {
   const file = path.join(ctx.root, ceilingFile)
-  const text = fs.readFileSync(file, "utf8")
+  const text = ceilingText(ctx)
   if (!ceilingLine.test(text)) throw new Error(`${ceilingFile} has no todo_ceiling line`)
   fs.writeFileSync(file, text.replace(ceilingLine, `todo_ceiling: ${String(todoCount(ctx.root))}`))
 }
 
 const lockfileStale = (ctx) => {
+  if (!fs.existsSync(path.join(ctx.root, lockfile))) return [{ file: lockfile, why: "is missing" }]
   const result = ctx.run(["pnpm", "install", "--frozen-lockfile", "--lockfile-only", "--offline"])
   if (result.status === 0) return []
   const output = `${result.stderr}${result.stdout}`
@@ -78,7 +105,7 @@ const timingStale = (ctx) => {
     .map((record) => ({
       file: record,
       why: "changed beside other files",
-      command: ["git", "checkout", "origin/main", "--", record],
+      command: ["git", "checkout", ctx.base ?? "origin/main", "--", record],
     }))
 }
 
@@ -116,8 +143,12 @@ export const generators = [
     inputs: [`${featureFolder}/*.md`, `${journeyFolder}/*.mjs`],
     command: ["pnpm", "regen", "--only", "feature-index"],
     safe: true,
-    stale: (ctx) =>
-      featureIndexIsStale(ctx.root) ? [{ file: indexFile, why: "does not list the feature pages and journeys" }] : [],
+    stale: (ctx) => {
+      if (indexIsMissing(ctx.root)) return [{ file: indexFile, why: "is missing" }]
+      return featureIndexIsStale(ctx.root)
+        ? [{ file: indexFile, why: "does not list the feature pages and journeys" }]
+        : []
+    },
     fix: (ctx) => {
       writeFeatureIndex(ctx.root)
     },

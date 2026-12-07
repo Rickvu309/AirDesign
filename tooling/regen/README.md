@@ -9,10 +9,14 @@ pnpm regen --all           # run every safe generator
 pnpm regen --only <name>   # run one
 pnpm regen --dry-run       # what a plain run would fix, writing nothing
 pnpm regen --base <ref>    # compare with another ref than origin/main
-pnpm regen --json          # the same answer as one JSON line
+pnpm regen --json          # the same answer as one JSON document on stdout, an error included
 ```
 
+Run it from the repo root. pnpm looks for a script in the nearest `package.json`, and only the root one has `regen`; from a package folder, run `pnpm -w regen`.
+
 Exit 0: nothing is left to do. Exit 1: something is stale, failed or waits on a decision; each line names the file, why, and the command. Exit 2: a usage or setup mistake, with one line.
+
+pnpm runs its own install before a script, so a lockfile that does not match a `package.json` is rewritten by pnpm before `regen --check` starts, and `--check` cannot prevent that.
 
 A plain run twice changes nothing the second time. `--check` reads every generator whatever changed, so a file that was already stale on `origin/main` shows there and not in a plain run.
 
@@ -28,7 +32,7 @@ Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`,
 | `lockfile`       | `pnpm-lock.yaml`                                                 | yes                                                      |
 | `timing-records` | the three timing records                                         | a decision: they change alone, in their own pull request |
 
-The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names, sorted by title. To add a feature, add the page and run `pnpm regen`.
+The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names. Each page but the first declares where it comes in with an `After: <page>` line under its title, the page name without `.md`, so the list keeps the order a person meets the features. To add a feature, add the page with its `After:` line and run `pnpm regen`. A deleted index is rebuilt from its last committed copy.
 
 ## What it leaves
 

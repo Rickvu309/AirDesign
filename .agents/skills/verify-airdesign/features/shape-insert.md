@@ -1,5 +1,7 @@
 # Insert a shape
 
+After: picture-add
+
 `tests/browser/editor-tools.spec.ts` holds the shape tools, the tray and frames.
 
 ## Gotchas

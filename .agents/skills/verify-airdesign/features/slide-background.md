@@ -1,5 +1,7 @@
 # Set a slide's background
 
+After: design-panel
+
 `tests/browser/editor-design.spec.ts` and `editor-gradient-fill.spec.ts` hold solid, gradient and picture backgrounds.
 
 ## Gotchas

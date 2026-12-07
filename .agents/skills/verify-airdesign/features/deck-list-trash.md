@@ -1,5 +1,7 @@
 # Deck list and Trash
 
+After: open-edit-save
+
 Journey `deck-list-trash` and `tests/browser/home.spec.ts` drive the list, Trash and Restore; `apps/api/src/deck-list-doom.test.ts` holds the server side.
 
 ## Driving it with verify-airdesign

@@ -1,5 +1,7 @@
 # Add a text layer and delete a layer
 
+After: canvas-select
+
 `tests/browser/editor-text.spec.ts` and `tests/browser/editor.spec.ts` hold placing, editing, emptying and deleting.
 
 ## Gotchas

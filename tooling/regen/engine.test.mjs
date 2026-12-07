@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import {
+  RegenError,
   checkGenerators,
   exitCode,
   fixGenerators,
@@ -164,6 +165,51 @@ test("the text names each file, its fix command and the totals", async () => {
       "stale    out/b.txt  behind its inputs",
       "         fix: make b",
       "regen --check: 2 stale, 0 fresh",
+    ].join("\n"),
+  )
+})
+
+test("a generator that throws at once leaves no unhandled rejection from the others", async () => {
+  const seen = []
+  const listener = (error) => seen.push(error)
+  process.on("unhandledRejection", listener)
+  try {
+    const table = [
+      stub("sync", {
+        stale: () => {
+          throw new RegenError("first")
+        },
+      }),
+      stub("later", { stale: async () => Promise.reject(new RegenError("second")) }),
+    ]
+    await assert.rejects(checkGenerators(table, {}), /first/)
+    await new Promise((resolve) => setImmediate(resolve))
+    assert.deepEqual(seen, [])
+  } finally {
+    process.off("unhandledRejection", listener)
+  }
+})
+
+test("a decision with no command prints no command line, and each skipped generator is named with its reason", () => {
+  const entries = [
+    {
+      generator: "ceiling",
+      status: "decision",
+      file: "packwerk.yml",
+      why: "raised",
+      command: null,
+      decision: "ask the owner",
+    },
+  ]
+  const skipped = [{ generator: "lockfile", why: "inputs unchanged since origin/main" }]
+  const counts = summary({ entries, selected: [stub("ceiling")], skipped })
+  assert.equal(
+    reportText({ entries, counts, mode: "run", skipped }),
+    [
+      "decision packwerk.yml  raised",
+      "         needs a decision: ask the owner",
+      "skipped  lockfile  inputs unchanged since origin/main",
+      "regen run: 1 need a decision, 0 fresh, 1 skipped",
     ].join("\n"),
   )
 })

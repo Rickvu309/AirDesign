@@ -1,4 +1,6 @@
-# Add, duplicate, move and delete slides
+# Slide commands and Present
+
+After: slide-background
 
 `tests/browser/editor-slides.spec.ts`, `editor-slides-transform.spec.ts`, `editor-presenting.spec.ts` and `editor-slide-address.spec.ts` hold slide commands, the show and the slide address.
 

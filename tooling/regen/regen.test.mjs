@@ -2,8 +2,11 @@ import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { test } from "node:test"
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
 import { RegenError } from "./engine.mjs"
-import { parseArguments, regen } from "./regen.mjs"
+import { contextFor, main, parseArguments, regen } from "./regen.mjs"
 
 const entry = path.join(import.meta.dirname, "regen.mjs")
 
@@ -35,7 +38,7 @@ const world = () => {
   return { state, table }
 }
 
-const context = (changed) => ({ root: ".", changed: () => changed, baseCommit: () => "base" })
+const context = (changed) => ({ root: ".", base: "origin/main", changed: () => changed, baseCommit: () => "base" })
 
 test("the words are parsed, and a wrong one is refused with the usage", () => {
   assert.deepEqual(parseArguments(["--check", "--json"]), { base: "origin/main", check: true, json: true })
@@ -62,12 +65,16 @@ test("a plain run fixes what its changed inputs made stale, then a second run an
   const changed = context(["src/a.ts"])
   const first = await regen({ root: ".", argv: [], table, context: changed })
   assert.equal(first.status, 0)
-  assert.match(
+  assert.equal(
     first.text,
-    /^fixed {4}docs\/page\.md {2}behind {2}\(make page\)\nregen run: 1 fixed, 0 fresh, 1 skipped, inputs unchanged$/,
+    [
+      "fixed    docs/page.md  behind  (make page)",
+      "skipped  other  inputs unchanged since origin/main",
+      "regen run: 1 fixed, 0 fresh, 1 skipped",
+    ].join("\n"),
   )
   const second = await regen({ root: ".", argv: [], table, context: changed })
-  assert.equal(second.text, "regen run: 1 fresh, 1 skipped, inputs unchanged")
+  assert.equal(second.text, "skipped  other  inputs unchanged since origin/main\nregen run: 1 fresh, 1 skipped")
   assert.equal(second.status, 0)
   assert.equal(state.writes, 1)
   assert.equal((await regen({ root: ".", argv: ["--check"], table, context: changed })).status, 0)
@@ -77,7 +84,7 @@ test("a run with no changed input skips the generators and leaves the stale file
   const { state, table } = world()
   const { text, status } = await regen({ root: ".", argv: [], table, context: context(["lib/x.ts"]) })
   assert.equal(status, 0)
-  assert.equal(text, "regen run: 1 fresh, 1 skipped, inputs unchanged")
+  assert.equal(text, "skipped  page  inputs unchanged since origin/main\nregen run: 1 fresh, 1 skipped")
   assert.equal(state.writes, 0)
 })
 
@@ -116,4 +123,87 @@ test("the command exits 2 with one line and no stack for a usage mistake", () =>
   assert.equal(missing.status, 2)
   assert.match(missing.stderr, /^regen: no generator named nothing\. Names: /)
   assert.doesNotMatch(missing.stderr, /\n\s+at /)
+})
+
+test("--json names each skipped generator with its reason", async () => {
+  const { table } = world()
+  const { text } = await regen({ root: ".", argv: ["--json", "--base", "v1"], table, context: context(["src/a.ts"]) })
+  assert.deepEqual(JSON.parse(text).skipped, [{ generator: "other", why: "inputs unchanged since v1" }])
+})
+
+test("with --json every outcome is one JSON document on stdout and nothing else, an error included", async () => {
+  const { table } = world()
+  const bad = await main({ root: ".", argv: ["--json", "--nope"], table, context: context([]) })
+  assert.deepEqual([bad.status, bad.stderr], [2, ""])
+  assert.deepEqual(JSON.parse(bad.stdout), { status: 2, error: "unknown argument --nope" })
+  const broken = {
+    ...context([]),
+    changed: () => {
+      throw new TypeError("boom")
+    },
+  }
+  const fault = await main({ root: ".", argv: ["--json"], table, context: broken })
+  assert.deepEqual([fault.status, fault.stderr], [2, ""])
+  assert.deepEqual(JSON.parse(fault.stdout), { status: 2, error: "boom", fault: true })
+  const help = await main({ root: ".", argv: ["--json", "--help"], table, context: context([]) })
+  assert.equal(JSON.parse(help.stdout).status, 0)
+  const ok = await main({ root: ".", argv: ["--json", "--check"], table, context: context([]) })
+  assert.equal(JSON.parse(ok.stdout).status, 1)
+  assert.equal(ok.stderr, "")
+})
+
+test("without --json an error is one line on stderr, and a fault in regen itself says so", async () => {
+  const { table } = world()
+  const bad = await main({ root: ".", argv: ["--nope"], table, context: context([]) })
+  assert.deepEqual([bad.status, bad.stdout, bad.stderr], [2, "", "regen: unknown argument --nope"])
+  const broken = {
+    ...context([]),
+    changed: () => {
+      throw new TypeError("boom")
+    },
+  }
+  const fault = await main({ root: ".", argv: [], table, context: broken })
+  assert.equal(fault.stderr, "regen: boom\nregen: this is a fault in regen itself; its folder is tooling/regen")
+})
+
+const repository = () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-base-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
+  return root
+}
+
+test("a missing base names the ref that was given, and fetch advice only for a remote branch", () => {
+  const root = repository()
+  try {
+    const advice = (base) => {
+      try {
+        contextFor(root, base).baseCommit()
+      } catch (error) {
+        return error.message
+      }
+      return undefined
+    }
+    assert.equal(
+      advice("origin/main"),
+      "origin/main is missing, so changed inputs cannot be found. Run: git fetch origin main",
+    )
+    assert.equal(
+      advice("origin/release"),
+      "origin/release is missing, so changed inputs cannot be found. Run: git fetch origin release",
+    )
+    assert.equal(
+      advice("v1"),
+      "v1 is not a ref in this repository, so changed inputs cannot be found. Pass --base with a ref git branch -a lists",
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("the README says where to run it and why, and what pnpm does to the lockfile first", () => {
+  const readme = fs.readFileSync(path.join(import.meta.dirname, "README.md"), "utf8")
+  assert.match(readme, /Run it from the repo root/)
+  assert.match(readme, /pnpm -w regen/)
+  assert.match(readme, /nearest `package\.json`/)
+  assert.match(readme, /pnpm runs its own install before a script/)
 })

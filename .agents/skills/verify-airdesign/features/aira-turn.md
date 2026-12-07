@@ -1,5 +1,7 @@
 # Ask Aira through the server
 
+After: delete-account
+
 `apps/api/src/aira.test.ts`, `aira-stop.test.ts` and `aira-stop-order.test.ts` hold every refusal, the next turn, the ledger and the stop; journey `aira-panel` drives a turn from the browser.
 
 ## Driving it with verify-airdesign

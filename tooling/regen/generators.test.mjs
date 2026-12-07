@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 import { checkSteps } from "../../scripts/check-steps.mjs"
-import { orderGenerators } from "./engine.mjs"
+import { RegenError, orderGenerators } from "./engine.mjs"
 import { generators } from "./generators.mjs"
 
 const byName = (name) => generators.find((generator) => generator.name === name)
@@ -73,7 +73,7 @@ test("a ceiling below the entries is a decision, never a rewrite", async () => {
     const [item] = await byName("todo-ceiling").stale({ root })
     assert.equal(item.file, "packwerk.yml")
     assert.match(item.decision, /baseline only shrinks/)
-    assert.deepEqual(item.command, ["git", "checkout", "origin/main", "--", "packwerk.yml"])
+    assert.equal(item.command, null)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }
@@ -96,6 +96,44 @@ test("a timing record changed beside other files is listed with the command that
   ])
 })
 
+test("a timing record is put back to the base that was given", async () => {
+  const [item] = await byName("timing-records").stale({
+    root: ".",
+    base: "origin/release",
+    baseCommit: () => "base",
+    changed: () => ["scripts/a.mjs", "tests/browser/spec-seconds.json"],
+  })
+  assert.deepEqual(item.command, ["git", "checkout", "origin/release", "--", "tests/browser/spec-seconds.json"])
+})
+
+test("a ceiling line that is gone is a decision with no command that would not help", async () => {
+  const root = repo(0, 0)
+  fs.writeFileSync(path.join(root, "packwerk.yml"), 'include:\n  - "a/**"\nlayers:\n  - app\n')
+  try {
+    const [item] = await byName("todo-ceiling").stale({ root })
+    assert.equal(item.command, null)
+    assert.match(item.why, /no todo_ceiling line/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("a missing packwerk.yml is one plain refusal from each generator that reads it", async () => {
+  const root = repo(0, 0)
+  fs.rmSync(path.join(root, "packwerk.yml"))
+  try {
+    for (const name of ["todo-ceiling", "packs-page"])
+      await assert.rejects(
+        async () => byName(name).stale({ root, base: "origin/main" }),
+        (error) =>
+          error instanceof RegenError && /^packwerk\.yml is missing\. Restore it: git checkout /.test(error.message),
+        name,
+      )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test("a timing record changed alone, or no record changed, is fine", async () => {
   assert.deepEqual(await timing(["tests/browser/spec-seconds.json"]), [])
   assert.deepEqual(await timing(["scripts/a.mjs"]), [])
@@ -103,10 +141,22 @@ test("a timing record changed alone, or no record changed, is fine", async () =>
 
 test("the lockfile is stale only when pnpm says it is outdated, and any other failure is loud", () => {
   const lockfile = byName("lockfile")
-  const ctx = (status, stderr) => ({ run: () => ({ status, stderr, stdout: "" }) })
+  const ctx = (status, stderr) => ({ root: ".", run: () => ({ status, stderr, stdout: "" }) })
   assert.deepEqual(lockfile.stale(ctx(0, "")), [])
   assert.deepEqual(lockfile.stale(ctx(1, "ERR_PNPM_OUTDATED_LOCKFILE")), [
     { file: "pnpm-lock.yaml", why: "does not match the package.json files" },
   ])
   assert.throws(() => lockfile.stale(ctx(1, "ENOTFOUND registry")), /could not read the lockfile: ENOTFOUND registry/)
+})
+
+test("a deleted lockfile is stale, not a fault", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-lock-"))
+  try {
+    assert.deepEqual(
+      byName("lockfile").stale({ root, run: () => ({ status: 1, stderr: "ERR_PNPM_NO_LOCKFILE", stdout: "" }) }),
+      [{ file: "pnpm-lock.yaml", why: "is missing" }],
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
 })
