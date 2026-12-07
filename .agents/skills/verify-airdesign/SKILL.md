@@ -80,6 +80,8 @@ A PR that touches the editor's gestures pastes the `$V bench` table in its proof
 
 `pnpm gate` and `ci` run the test suites, so never run `pnpm prove` just for unit tests. When a change touches UI, a state machine or a browser spec, run `pnpm prove` before `pnpm land` (narrow it with `--only look,model-check,browser-tests`) and quote its `proof.md`. A failure that passes alone has found a race: force the gap and fix it.
 
+When a unit names a verification set, run it: `pnpm prove --set MOVE --packs <packs>` or `pnpm prove --set STORE --red-test <file>::<test name>`, with `--live` for the journey box. `pnpm prove --list` shows every box and its command. Only PASS means every box ran and passed; quote the table.
+
 ## Stop
 
 Run `$V stop <run>` after every run, passed or failed, including a failed launch.

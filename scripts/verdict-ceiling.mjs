@@ -67,6 +67,7 @@ const report = (root, final) => {
     console.log(
       `verdict pairs: ${counts.failing} failing (ceiling ${counts.ceiling}), ${counts.provisional} provisional`,
     )
+    if (counts.stale?.length > 0) console.log(`stale sheets: ${counts.stale.join(", ")}`)
     if (run.status !== 0) process.stderr.write(`${run.stdout ?? ""}${run.stderr ?? ""}`)
     return run.status === 0 ? 0 : 1
   } finally {

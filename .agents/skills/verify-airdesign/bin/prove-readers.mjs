@@ -1,0 +1,82 @@
+const bundleLimit = 0.005
+
+export const plain = (output) => output.replace(/\u001b\[[0-9;]*m/g, "")
+export const lastJson = (output) => {
+  const line = output.split("\n").findLast((each) => each.trim().startsWith("{"))
+  return line === undefined ? undefined : JSON.parse(line)
+}
+export const tail = (output, lines = 3) =>
+  plain(output)
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "" && !line.startsWith("at ") && !/ELIFECYCLE|ERR_PNPM/.test(line))
+    .slice(-lines)
+    .join(" | ")
+    .slice(0, 400)
+const percent = (ratio) => `${ratio >= 0 ? "+" : ""}${(ratio * 100).toFixed(2)}%`
+const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`
+
+const findings = (output) =>
+  plain(output)
+    .split("\n")
+    .filter((line) => /^\S+:\d+:\d+\s{2}\S/.test(line.trim()))
+    .slice(0, 2)
+    .join(" | ")
+
+export const exitCode = ({ status, output }, passed) =>
+  status === 0
+    ? { status: "PASS", evidence: passed?.(output) ?? (tail(output, 1) || "exit 0") }
+    : { status: "FAIL", evidence: findings(output) || tail(output) || `exit ${String(status)}` }
+
+const vitestCount = (output) => {
+  const tests = /Tests\s+(.+?)\s*(?:\(|$)/m.exec(plain(output))?.[1]
+  return tests === undefined ? undefined : `tests ${tests.replace(/\s+/g, " ")}`
+}
+
+export const readVitest = (ran) => {
+  const read = exitCode(ran, vitestCount)
+  if (read.status === "FAIL") {
+    const failed = [...plain(ran.output).matchAll(/FAIL\s+(?:\|?[\w-]+\|?\s+)?(\S+\.test\.\w+)/g)].map(
+      (match) => match[1],
+    )
+    return { ...read, evidence: failed.length > 0 ? `failed ${[...new Set(failed)].join(", ")}` : read.evidence }
+  }
+  return read
+}
+
+export const readStale = (ran) => {
+  const counts = /verdict pairs: (\d+) failing/.exec(ran.output)
+  if (counts === null) return { status: "FAIL", evidence: tail(ran.output) || "the verdict count did not finish" }
+  const stale = /stale sheets: (.+)/.exec(ran.output)?.[1]
+  if (ran.status === 0 && stale === undefined) return { status: "PASS", evidence: "0 sheets with a changed drawing" }
+  return {
+    status: "FAIL",
+    evidence: stale === undefined ? `${counts[1]} failing verdict pairs` : `changed: ${stale}`,
+  }
+}
+
+export const readBundle = (ran) => {
+  const size = lastJson(ran.output)
+  if (ran.status !== 0 || size?.head === undefined)
+    return { status: "FAIL", evidence: tail(ran.output) || "the size probe printed nothing" }
+  const line = `${kb(size.base.bytes)} -> ${kb(size.head.bytes)} (${percent(size.growth)}, limit +0.50%; gzip ${kb(size.base.gzip)} -> ${kb(size.head.gzip)}${size.base.cached ? ", base cached" : ""})`
+  return { status: size.growth <= bundleLimit ? "PASS" : "FAIL", evidence: line }
+}
+
+export const readJourney = (ran) => {
+  const answer = lastJson(ran.output)
+  if (ran.status === 0 && answer?.passed === true)
+    return { status: "PASS", evidence: `${answer.journey} passed, evidence ${answer.evidence}` }
+  return { status: "FAIL", evidence: answer?.evidence ? `failed, evidence ${answer.evidence}` : tail(ran.output) }
+}
+
+const notFound = /Cannot find module|ERR_PNPM_NO_SCRIPT|Command "[^"]+" not found|No test files found|command not found/
+
+export const notStarted = ({ status, output }) => status === 127 || notFound.test(plain(output))
+
+export const why = (output) =>
+  plain(output)
+    .split("\n")
+    .find((line) => notFound.test(line))
+    ?.trim()
+    .slice(0, 200) ?? tail(output, 1)

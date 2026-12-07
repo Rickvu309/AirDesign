@@ -139,7 +139,7 @@ export function baseTree(repo, commit, carry = [], root = scratchRoot) {
   return dir
 }
 
-function installIn(dir) {
+export function installIn(dir) {
   if (existsSync(path.join(dir, "node_modules"))) return
   try {
     execFileSync("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], {

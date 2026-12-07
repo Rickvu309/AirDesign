@@ -432,6 +432,9 @@ try {
   } else if (command === "suites") {
     const { suitesCommand } = await import("./suites.mjs")
     process.stdout.write(`${JSON.stringify(await suitesCommand(rest, { repo, evidenceRoot }))}\n`)
+  } else if (command === "prove" && (rest.includes("--set") || rest.includes("--list"))) {
+    const { proveSetCommand } = await import("./prove-sets.mjs")
+    process.exitCode = await proveSetCommand(rest, { repo })
   } else if (command === "prove") {
     const { proveCommand } = await import("./prove.mjs")
     process.stdout.write(`${JSON.stringify(await proveCommand(rest, { repo, evidenceRoot }))}\n`)
