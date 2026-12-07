@@ -119,4 +119,31 @@ const rack: Scenario = {
   reason: "tool",
 }
 
-export const gridRows = [subnetPlan, sharedResponsibility, rack].map(diagramRow)
+const forums = [
+  { cadence: "Quarterly", forum: "Board review", chair: "Board chair", decides: "Strategy and capital plan" },
+  { cadence: "Monthly", forum: "Executive committee", chair: "CEO", decides: "Budget shifts above €2m" },
+  { cadence: "Monthly", forum: "Investment committee", chair: "CFO", decides: "Projects above €500k" },
+  { cadence: "Weekly", forum: "Operations review", chair: "COO", decides: "Staffing and supply fixes" },
+]
+
+const operatingRhythm: Scenario = {
+  id: "operating-rhythm-governance",
+  prompt:
+    "Show our governance rhythm: the board review meets quarterly, chaired by the board chair, and decides strategy and the capital plan. Monthly, the CEO chairs the executive committee (budget shifts above €2m) and the CFO chairs the investment committee (projects above €500k). Weekly, the COO chairs the operations review on staffing and supply fixes.",
+  theme: "consulting",
+  script: (slide) =>
+    insert("operating-rhythm", slide, {
+      title: "Four forums own every decision, from strategy down to staffing",
+      subtitle: "Governance forums by how often they meet, with each forum's chair",
+      forums,
+    }),
+  landed: (end) =>
+    ["Cadence: Quarterly", "Cadence: Weekly", "Forum: Investment committee", "Decides: Operations review"].every(
+      (name) => named(end, name),
+    ),
+  wrong: (slide) =>
+    insert("operating-rhythm", slide, { forums: forums.map((forum) => ({ ...forum, cadence: "Monthly" })) }),
+  reason: "tool",
+}
+
+export const gridRows = [subnetPlan, sharedResponsibility, rack, operatingRhythm].map(diagramRow)

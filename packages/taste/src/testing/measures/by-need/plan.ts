@@ -12,6 +12,7 @@ import { lessonPlan } from "../lesson-plan.js"
 import { milestones } from "../milestones.js"
 import { nextSteps } from "../next-steps.js"
 import { nowNextLater } from "../now-next-later.js"
+import { operatingRhythm } from "../operating-rhythm.js"
 import { ownersTable } from "../owners-table.js"
 import { phases } from "../phases.js"
 import { planTable } from "../plan-table.js"
@@ -39,6 +40,7 @@ export const plan = {
   milestones,
   "next-steps": nextSteps,
   "now-next-later": nowNextLater,
+  "operating-rhythm": operatingRhythm,
   "owners-table": ownersTable,
   phases,
   "plan-table": planTable,

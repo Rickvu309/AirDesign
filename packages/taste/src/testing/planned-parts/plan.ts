@@ -152,6 +152,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   "myth-and-fact": ["row", "label", "icon-badge", "header-row"],
   "next-steps": ["list-item", "marker-number", "label", "avatar", "tag"],
   "now-next-later": ["titled-box", "list-item", "tag"],
+  "operating-rhythm": ["swimlane", "card", "label", "key-value"],
   "number-with-picture": ["big-number", "label", "picture-mask", "caption"],
   "options-table": ["header-row", "row", "cell", "label", "status-mark", "highlight", "tag"],
   "org-chart": ["node", "branch", "avatar"],

@@ -1,0 +1,130 @@
+{
+  "name": "operating-rhythm",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a governance model as an operating rhythm: one row per cadence, from the forum that meets least often at the top to the one that meets most often at the bottom, with each forum as a card naming its chair and the decisions it owns. Use it to show who decides what, and how often. The letters matrix assigns roles to tasks, the plan table lists actions with owners and dates, and the Gantt places tasks on dates.",
+  "references": [
+    {
+      "title": "Umbrex, Operating Rhythm Framework",
+      "url": "https://umbrex.com/resources/frameworks/supply-chain-frameworks/operating-rhythm-framework/",
+      "what was measured": "Section 3 lists cadences from annual and quarterly through monthly and weekly to daily, each with its forums (QBR, S&OP/IBP, S&OE). The FAQ keeps forums to four: daily huddles, weekly S&OE, monthly IBP, quarterly portfolio. Cadence count 4 to 6."
+    },
+    {
+      "title": "The Chartered Governance Institute UK & Ireland, Terms of reference for the audit committee, May 2022",
+      "url": "https://www.sportsgovernanceacademy.org.uk/media/4bcjxbcx/sample-terms-of-reference-for-the-audit-committee.pdf",
+      "what was measured": "Model terms with one chair per committee, a meeting frequency (at least [three] times a year) and a stated remit and authority. One committee, one cadence."
+    },
+    {
+      "title": "Zephior, How to answer an RFP governance model question",
+      "url": "https://zephior.com/insights/answer-an-rfp-governance-model-question",
+      "what was measured": "Three example forums in three tiers: an operational service review, a commercial board and an executive forum. Each forum specifies its purpose, chair, decision authority, members and cadence. 'Three tiers are common, not mandatory.' Tier count 3."
+    }
+  ],
+  "rules": [
+    {
+      "id": "operating-rhythm-cadence-rows",
+      "rule": "Is each row one cadence, named in its band, ordered from the least frequent at the top to the most frequent at the bottom?",
+      "source": {
+        "id": "REF-UMBREX-OPERATING-RHYTHM",
+        "section": "3, Design principles: 'Strategic in quarterly; policy in monthly; trade-offs in weekly; operations in daily'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "operating-rhythm-one-cadence",
+      "rule": "Does every forum appear once, in the row of how often it meets?",
+      "source": {
+        "id": "CGI-AUDIT-TOR",
+        "section": "Frequency of meetings: 'The committee shall meet at least [three] times a year at appropriate intervals'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "operating-rhythm-chair",
+      "rule": "Does every forum name the one role that chairs it?",
+      "source": {
+        "id": "REF-ZEPHIOR-GOVERNANCE-MODEL",
+        "section": "For each forum, 'specify purpose, chair, decision authority, required members, quorum if relevant'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "operating-rhythm-chair-named",
+      "rule": "Is each chair a role or body the audience recognises, such as CEO or Board chair, rather than a team or a blank?",
+      "source": {
+        "id": "CGI-AUDIT-TOR",
+        "section": "Membership: 'The committee shall be chaired by an independent non-executive director'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "operating-rhythm-decisions",
+      "rule": "Does every forum state the decisions it owns, worded as what it decides rather than a topic it reports on?",
+      "source": {
+        "id": "REF-UMBREX-OPERATING-RHYTHM",
+        "section": "3, Design principles: 'Meetings exist to decide, not to report.' Artifacts: a charter names the 'decisions owned'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "operating-rhythm-decision-home",
+      "rule": "Does each decision appear in only one forum, so the reader can find its home?",
+      "source": {
+        "id": "REF-UMBREX-OPERATING-RHYTHM",
+        "section": "5, Step 4, Write forum charters and RACIs: 'Resolve overlaps, each decision has a home forum'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "operating-rhythm-few-forums",
+      "rule": "Are there two to four cadences and at most three forums in any cadence?",
+      "source": {
+        "id": "REF-UMBREX-OPERATING-RHYTHM",
+        "section": "11, FAQs: 'Keep forums few and focused'. Section 8, Meeting sprawl: 'retire a forum when you add one'. The four-row and three-card limits are AirDesign slide conventions."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "operating-rhythm-card-content",
+      "rule": "Does each card hold only the forum's name, its chair and its decisions, so the cards stay scannable and alike?",
+      "source": {
+        "id": "NNCD",
+        "section": "Cards: a container for a few short, related pieces of information"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1248 px, the standard body. Sample: three cadences (Quarterly, Monthly, Weekly) and six forums, at most three a row. A 176 px cadence band, 24 px lane insets and three cards with two 24 px gaps leave each card about 330 px; every forum name fits on one line and each decision wraps to at most two lines, so three rows stay inside the 680 px body."
+    },
+    {
+      "case": "One cadence",
+      "expected": "Refuse: forums that all meet as often are a list of meetings."
+    },
+    {
+      "case": "Five cadences or four forums in one cadence (outside the range)",
+      "expected": "Refuse and say so: merge cadences that decide the same things, or fold a forum into the one that owns its decisions."
+    },
+    {
+      "case": "A forum with no chair or no decision",
+      "expected": "Refuse and name the forum: a forum with no decision to own is a status meeting and stays off."
+    },
+    {
+      "case": "Rows with fewer forums than the fullest row",
+      "expected": "Keep the card columns aligned across rows and leave the open slots empty, so every card has the same width."
+    }
+  ],
+  "measures": [
+    {
+      "id": "operating-rhythm-cadence-count",
+      "what": "Number of cadence rows",
+      "how": "Count the cadence rows drawn in the block, one per named band.",
+      "unit": "count",
+      "min": 2,
+      "max": 4,
+      "basis": "Measured, no published source. Umbrex lists four to six cadences including daily and real time; a slide holds the two to four that own decisions."
+    }
+  ]
+}

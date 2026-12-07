@@ -283,6 +283,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "Stakeholder influence or a representative user's needs", blocks: ["stakeholder-map", "persona"] },
     { evidence: "Staffing demand and capacity by period", blocks: ["resource-plan"] },
+    { evidence: "Forums by cadence, with their chairs and decisions", blocks: ["operating-rhythm"] },
   ],
   showcase: [
     { evidence: "Past work with measured results", blocks: ["case-card"] },
