@@ -9,6 +9,14 @@
 \* K in the same edit, as one edit of an agent run can, or a delete of K. Once the person has a step, another tab
 \* may act once: delete F or G, or paint K while it shows. After its delete it may press Ctrl+Z once, which brings
 \* the frame back.
+\* This tab may hear of the delete by reopening the deck, as a `cursor` answer makes it do, before it saw the
+\* delete as an edit. The reopen ships live layers and the deleted ones the tab names (`openAsk` in
+\* packages/live/src/open-ask.ts), and leaves a deleted frame it does not name behind on the server with every
+\* layer in it. The tab names each layer its steps name and the frames above them (`heldBySteps` in
+\* packages/live/src/doom-steps.ts); every step here names K, so the tab keeps F, G and K while a step is on
+\* either stack. reopen is "no" while the tab saw the delete as an edit, "held" when it reopened and kept them and
+\* "lost" when it did not. A turn that writes to a layer the tab does not have, or moves K into one, is refused
+\* as `missing` and leaves the step on top.
 \* Edits are numbered from 1 in the order they land. wK and wC name the edit that wrote K's parent and colour last,
 \* others is the set of the other tab's edits and turned the set of turns that landed, each as bits.
 \* A step is a slot: 100 times the colour it replaced plus 1, or 0 when it paints nothing, 10 times its edit, and
@@ -26,10 +34,10 @@
 EXTENDS Integers
 
 VARIABLES pK, cK, wK, wC, gone, n, us, rs, s1, s2, s3, s4, s5, turned, others, made, turns, acts, presses,
-  told
+  told, reopen
 
 vars == <<pK, cK, wK, wC, gone, n, us, rs, s1, s2, s3, s4, s5, turned, others, made, turns, acts, presses,
-  told>>
+  told, reopen>>
 
 Par(v) == CASE v = 1 -> (IF gone = 1 THEN -1 ELSE 0) [] v = 2 -> (IF gone = 2 THEN -1 ELSE 1) [] OTHER -> 0
 \* Frame t and every frame above it stand.
@@ -52,18 +60,24 @@ PutsK(k) == OwnsK(k) /\ (KTo(k) = 8 \/ Back(KTo(k)))
 KAfter(k) == IF PutsK(k) THEN (IF KTo(k) = 8 THEN -1 ELSE KTo(k)) ELSE pK
 Paints(k) == OwnsC(k) /\ (pK # -1 \/ PutsK(k))
 Writes(k) == PutsK(k) \/ Paints(k)
+\* Layer t is deleted with its frame and left behind on the server by the reopen.
+Missing(t) == reopen = "lost" /\ gone # 0 /\ t \in {1, 2} /\ t >= gone
+Refused(k) == Writes(k) /\ (Missing(pK) \/ (PutsK(k) /\ Missing(KTo(k))))
+Held == us # 0 \/ rs # 0
 
 TypeOK ==
   /\ pK \in -1..4 /\ cK \in 0..1 /\ {wK, wC} \subseteq 0..7 /\ gone \in {0, 1, 2}
   /\ n \in 0..7 /\ us \in 0..32767 /\ rs \in 0..32767 /\ {s1, s2, s3, s4, s5} \subseteq 0..279
   /\ turned \in 0..255 /\ others \in 0..255
   /\ made \in 0..2 /\ turns \in 0..3 /\ acts \in 0..2 /\ presses \in 0..3
-  /\ told \in {"none", "undone", "redone", "nothing to undo", "nothing to redo"}
+  /\ told \in {"none", "undone", "redone", "nothing to undo", "nothing to redo", "undo refused", "redo refused"}
+  /\ reopen \in {"no", "held", "lost"}
 
 Init ==
   /\ pK = 2 /\ cK = 0 /\ wK = 0 /\ wC = 0 /\ gone = 0 /\ n = 0 /\ us = 0 /\ rs = 0
   /\ s1 = 0 /\ s2 = 0 /\ s3 = 0 /\ s4 = 0 /\ s5 = 0
   /\ turned = 0 /\ others = 0 /\ made = 0 /\ turns = 0 /\ acts = 0 /\ presses = 0 /\ told = "none"
+  /\ reopen = "no"
 
 Paint(paints, by) ==
   /\ cK' = IF paints THEN 1 - cK ELSE cK
@@ -80,24 +94,25 @@ PersonStep ==
     /\ made < 2 /\ presses = 0 /\ Shows /\ t # pK /\ (t = -1 \/ Stands(t)) /\ (paints => t # -1)
     /\ pK' = t /\ wK' = n + 1 /\ Paint(paints, n + 1)
     /\ Push(Pack(IF paints THEN 1 + cK ELSE 0, n + 1, pK))
-    /\ UNCHANGED <<gone, s3, s4, s5, turned, others, turns, acts, presses>>
+    /\ UNCHANGED <<gone, s3, s4, s5, turned, others, turns, acts, presses, reopen>>
 
 Other == others' = others + 2 ^ (n + 1) /\ n' = n + 1 /\ told' = "none"
 Unpressed == UNCHANGED <<pK, wK, us, rs, s1, s2, s3, s4, s5, turned, made, turns, presses>>
 
 OtherDelete ==
-  \E f \in {1, 2} :
-    /\ acts = 0 /\ made > 0 /\ gone' = f /\ acts' = 1
+  \E f \in {1, 2}, unseen \in BOOLEAN :
+    /\ acts = 0 /\ made > 0 /\ gone' = f /\ acts' = 1 /\ (unseen => presses = 0 /\ pK = -1)
+    /\ reopen' = IF ~unseen THEN "no" ELSE IF Held THEN "held" ELSE "lost"
     /\ Other /\ Unpressed /\ UNCHANGED <<cK, wC>>
 
 OtherPaint ==
   /\ acts = 0 /\ made > 0 /\ Shows /\ acts' = 2
   /\ Paint(TRUE, n + 1)
-  /\ Other /\ Unpressed /\ UNCHANGED gone
+  /\ Other /\ Unpressed /\ UNCHANGED <<gone, reopen>>
 
 OtherUndo ==
   /\ acts = 1 /\ gone' = 0 /\ acts' = 2
-  /\ Other /\ Unpressed /\ UNCHANGED <<cK, wC>>
+  /\ Other /\ Unpressed /\ UNCHANGED <<cK, wC, reopen>>
 
 \* Turn slot k: write the parts it puts back and fill the next turn slot with the step that writes them back again.
 Turns(k) ==
@@ -118,19 +133,19 @@ Undo ==
   /\ presses < 3 /\ us > 0
   /\ presses' = presses + 1
   /\ LET k == us % 8 IN
-       IF Writes(k)
-       THEN Turns(k) /\ us' = us \div 8 /\ rs' = rs * 8 + 3 + turns /\ told' = "undone"
-       ELSE us' = us \div 8 /\ told' = "nothing to undo" /\ Kept /\ UNCHANGED rs
-  /\ UNCHANGED <<gone, s1, s2, others, made, acts>>
+       CASE Refused(k) -> told' = "undo refused" /\ Kept /\ UNCHANGED <<us, rs>>
+         [] Writes(k) -> Turns(k) /\ us' = us \div 8 /\ rs' = rs * 8 + 3 + turns /\ told' = "undone"
+         [] OTHER -> us' = us \div 8 /\ told' = "nothing to undo" /\ Kept /\ UNCHANGED rs
+  /\ UNCHANGED <<gone, s1, s2, others, made, acts, reopen>>
 
 Redo ==
   /\ presses < 3 /\ rs > 0
   /\ presses' = presses + 1
   /\ LET k == rs % 8 IN
-       IF Writes(k)
-       THEN Turns(k) /\ rs' = rs \div 8 /\ us' = us * 8 + 3 + turns /\ told' = "redone"
-       ELSE rs' = rs \div 8 /\ told' = "nothing to redo" /\ Kept /\ UNCHANGED us
-  /\ UNCHANGED <<gone, s1, s2, others, made, acts>>
+       CASE Refused(k) -> told' = "redo refused" /\ Kept /\ UNCHANGED <<us, rs>>
+         [] Writes(k) -> Turns(k) /\ rs' = rs \div 8 /\ us' = us * 8 + 3 + turns /\ told' = "redone"
+         [] OTHER -> rs' = rs \div 8 /\ told' = "nothing to redo" /\ Kept /\ UNCHANGED us
+  /\ UNCHANGED <<gone, s1, s2, others, made, acts, reopen>>
 
 Next == PersonStep \/ OtherDelete \/ OtherPaint \/ OtherUndo \/ Undo \/ Redo
 
@@ -166,7 +181,8 @@ NeverCoversTheirs ==
   [][/\ (wK' # wK /\ In(turned', wK')) => ~In(others, wK)
      /\ (wC' # wC /\ In(turned', wC')) => ~In(others, wC)]_vars
 
-\* Every press takes a step off its stack, so the next press reaches the step below it.
+\* Every press takes a step off its stack, so the next press reaches the step below it, even after the tab
+\* reopened the deck since the other tab deleted the frame.
 NeverStuck == [][Pressed => <<us', rs'>> # <<us, rs>>]_vars
 
 ====

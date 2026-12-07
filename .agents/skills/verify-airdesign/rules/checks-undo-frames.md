@@ -23,9 +23,9 @@ Strict Figma would lose a card deleted from a frame whose parent another tab del
 - `NeverDropsAVisibleEdit`: a press puts back the card's colour, size or words whatever happens to its move, unless someone changed them since.
 - `NeverLosesAStep`: a press that answers nothing takes off only a step whose every part is spent.
 - `NeverCoversTheirs`: a turn never writes the card's parent or colour when the other tab wrote it last.
-- `NeverStuck`: every press takes a step off its stack.
+- `NeverStuck`: every press takes a step off its stack, also when the tab heard of the delete only by reopening the deck, because the tab names the layers its steps name and the frames above them when it reopens.
 
-Leaves out: a drag into G with H deleted, the other tab's delete of the card (undo-pending-moves), frames (undo-frames), nested moves (undo-moves), and agent runs (`invert-run.test.ts`).
+Leaves out: a drag into G with H deleted, a delete met on a reopen after a press or before K is deleted (`doom-undo-deleted-layer.test.ts`), the other tab's delete of the card (undo-pending-moves), frames (undo-frames), nested moves (undo-moves), and agent runs (`invert-run.test.ts`).
 
 ## undo-pending-moves
 

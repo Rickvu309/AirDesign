@@ -17,7 +17,9 @@ export async function runInLog(
     throw new Error(answer.refusal)
   }
   if (answer.edits.length === 0) return undefined
-  const named = [...writtenNodes(answer.edits.map((raw) => (raw as { readonly writes?: unknown }).writes))]
+  const named = [
+    ...writtenNodes([...answer.edits.map((raw) => (raw as { readonly writes?: unknown }).writes), answer.replaced]),
+  ]
   const missing = named.filter((node) => !viewOf().nodes.has(node as doom.NodeId))
   if (missing.length > 0 && !(await hold(missing))) return undefined
   const view = viewOf()

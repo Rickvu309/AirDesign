@@ -1,4 +1,5 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
+import { writtenNodes } from "./open-ask.js"
 
 export type Step = {
   readonly onces: readonly string[]
@@ -42,4 +43,17 @@ export function recordStep(steps: Step[], step: Step, canJoin: boolean) {
       writes: [...open.writes, ...step.writes],
     }
   } else steps.push(step)
+}
+
+export function heldBySteps(steps: readonly Step[]): Set<string> {
+  const held = new Set<string>()
+  for (const { before, writes } of steps)
+    for (const node of writtenNodes(writes)) {
+      let at: doom.NodeId | undefined = node as doom.NodeId
+      for (let hops = 0; at !== undefined && hops <= before.nodes.size; hops += 1) {
+        held.add(at)
+        at = doom.parentOf(before.nodes.get(at))?.id
+      }
+    }
+  return held
 }

@@ -31,7 +31,7 @@ import type {
 import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
 import { offline, reachOf } from "./doom-reach.js"
 import { dropNotices } from "./doom-set-aside.js"
-import { forgetSteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
+import { forgetSteps, heldBySteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
@@ -166,7 +166,8 @@ function connected(
 
   async function resync(extra: readonly string[] = []): Promise<boolean> {
     const asked = server
-    const answer = await remote.open({ deck, ...openAsk(queue, { fold: server, after: first.rev, extra }) })
+    const held = [...extra, ...heldBySteps([...undoSteps, ...redoSteps])]
+    const answer = await remote.open({ deck, ...openAsk(queue, { fold: server, after: first.rev, extra: held }) })
     if (!answer.ok) return false
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
