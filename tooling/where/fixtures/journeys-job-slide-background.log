@@ -1,0 +1,24 @@
+2026-11-20T05:00:02.5576946Z [13/73] tests/journeys/journeys.spec.ts:102:3 › shape-fill
+2026-11-20T05:00:09.6063759Z [14/73] tests/journeys/journeys.spec.ts:102:3 › border-style
+2026-11-20T05:00:12.8545388Z   1) tests/journeys/journeys.spec.ts:102:3 › slide-background ──────────────────────────────────────
+2026-11-20T05:00:12.8546168Z 
+2026-11-20T05:00:12.8546538Z     Error: expect(received).toContain(expected) // indexOf
+2026-11-20T05:00:12.8546975Z 
+2026-11-20T05:00:12.8547194Z     Expected substring: "blob:"
+2026-11-20T05:00:12.8547674Z     Received string:    "none"
+2026-11-20T05:00:12.8547967Z 
+2026-11-20T05:00:12.8548124Z     Call Log:
+2026-11-20T05:00:12.8548693Z     - Timeout 5000ms exceeded while waiting on the predicate
+2026-11-20T05:00:12.8549147Z 
+2026-11-20T05:00:12.8549627Z        at ../../.agents/skills/verify-airdesign/journeys/slide-background.mjs:235
+2026-11-20T05:00:12.8550208Z 
+2026-11-20T05:00:12.8550218Z 
+2026-11-20T05:00:12.8551042Z         at drive (/home/runner/work/AirDesign/AirDesign/.agents/skills/verify-airdesign/journeys/slide-background.mjs:235:140)
+2026-11-20T05:00:12.8552559Z         at drive (/home/runner/work/AirDesign/AirDesign/tests/journeys/journeys.spec.ts:29:5)
+2026-11-20T05:00:12.8553773Z         at /home/runner/work/AirDesign/AirDesign/tests/journeys/journeys.spec.ts:103:5
+2026-11-20T05:00:12.8554398Z 
+2026-11-20T05:03:42.1102659Z   1 failed
+2026-11-20T05:03:42.1103699Z     tests/journeys/journeys.spec.ts:102:3 › slide-background ───────────────────────────────────────
+2026-11-20T05:03:42.1104278Z   72 passed (4.4m)
+2026-11-20T05:03:42.1309273Z [ELIFECYCLE] Command failed with exit code 1.
+2026-11-20T05:03:42.1342593Z ##[error]Process completed with exit code 1.

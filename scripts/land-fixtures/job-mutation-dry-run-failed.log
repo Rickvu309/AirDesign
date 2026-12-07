@@ -1,0 +1,22 @@
+2026-11-30T03:10:58.0983498Z ##[group]Run code=0
+2026-11-30T03:14:56.3575646Z mutating 4 changed: packages/taste/src/blocks/flowchart.ts packages/taste/src/blocks/index.ts packages/taste/src/parts/line-layer.ts packages/taste/src/parts/node.ts
+2026-11-30T03:14:56.3578424Z [91m03:14:55 (2629) ERROR DryRunExecutor[39m One or more tests failed in the initial test run:
+2026-11-30T03:14:56.3579927Z 	guides > names no block after a need
+2026-11-30T03:14:56.3581614Z 		flowchart: expected [ 'prove', 'explain', 'compare', …(3) ] to include 'Show a procedure that branches at yes…'
+2026-11-30T03:14:56.3583510Z [91m03:14:55 (2629) ERROR Stryker[39m There were failed tests in the initial test run.
+2026-11-30T03:14:56.3586189Z file:///home/runner/work/AirDesign/AirDesign/node_modules/.pnpm/@stryker-mutator+core@10.1.1_@types+node@24.19.2/node_modules/@stryker-mutator/core/dist/src/process/3-dry-run-executor.js:65
+2026-11-30T03:14:56.3588417Z                     throw new ConfigError('There were failed tests in the initial test run.');
+2026-11-30T03:14:56.3589641Z                           ^
+2026-11-30T03:14:56.3590232Z 
+2026-11-30T03:14:56.3590992Z ConfigError: There were failed tests in the initial test run.
+2026-11-30T03:14:56.3593490Z     at DryRunExecutor.validateResultCompleted (file:///home/runner/work/AirDesign/AirDesign/node_modules/.pnpm/@stryker-mutator+core@10.1.1_@types+node@24.19.2/node_modules/@stryker-mutator/core/dist/src/process/3-dry-run-executor.js:65:27)
+2026-11-30T03:14:56.3597226Z     at DryRunExecutor.executeDryRun (file:///home/runner/work/AirDesign/AirDesign/node_modules/.pnpm/@stryker-mutator+core@10.1.1_@types+node@24.19.2/node_modules/@stryker-mutator/core/dist/src/process/3-dry-run-executor.js:100:14)
+2026-11-30T03:14:56.3599261Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-30T03:14:56.3601608Z     at async WorkItem.execute (file:///home/runner/work/AirDesign/AirDesign/node_modules/.pnpm/@stryker-mutator+core@10.1.1_@types+node@24.19.2/node_modules/@stryker-mutator/core/dist/src/concurrent/pool.js:34:28)
+2026-11-30T03:14:56.3604406Z     at async file:///home/runner/work/AirDesign/AirDesign/node_modules/.pnpm/@stryker-mutator+core@10.1.1_@types+node@24.19.2/node_modules/@stryker-mutator/core/dist/src/concurrent/pool.js:71:13 {
+2026-11-30T03:14:56.3606341Z   innerError: undefined
+2026-11-30T03:14:56.3606762Z }
+2026-11-30T03:14:56.3606945Z 
+2026-11-30T03:14:56.3607115Z Node.js v24.22.3
+2026-11-30T03:14:56.3607759Z mutation crashed, exit 1. Its lines above say why.
+2026-11-30T03:14:56.3618401Z ##[error]Process completed with exit code 1.

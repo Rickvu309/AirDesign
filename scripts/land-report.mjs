@@ -1,5 +1,5 @@
 import { browserSpec, deckStateNote } from "./deck-state-file.mjs"
-import { failedCauses, failedScripts, failedSteps, failedTests } from "./failed-tests.mjs"
+import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "./failed-tests.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 
 export const mainWhenRunStarted = ({ repository, run, gh }) => {
@@ -63,8 +63,14 @@ export const failureLines = ({ repository, run, gh, read }) => {
     lines.push(`  ${cause.step}:`, ...cause.lines.map((line) => `    ${line}`))
     if (cause.more > 0) lines.push(`    and ${cause.more} more`)
   }
-  if (tests.length === 0 && causes.length === 0)
-    lines.push("  no failed test was named in the log. Read it with: gh run view " + run.id + " --log-failed")
+  const annotated = tests.length === 0 && causes.length === 0 ? githubErrors(joined) : []
+  for (const each of annotated) lines.push(`  ${each.step}: ${each.error}`)
+  if (tests.length === 0 && causes.length === 0 && annotated.length === 0) {
+    const routes = (read.jobs ?? []).map((job) => `gh api repos/${repository}/actions/jobs/${job.id}/logs`)
+    lines.push(
+      `  no failed test was named in the log. Read it with: ${routes.join(", ") || `https://github.com/${repository}/actions/runs/${run.id}`}`,
+    )
+  }
   const artifacts = gh(["api", `repos/${repository}/actions/runs/${run.id}/artifacts`, "--jq", ".artifacts[].name"])
   const kept = artifacts.stdout.split("\n").filter((line) => line.startsWith("test-results"))
   for (const name of kept) lines.push(`kept test results: ${name} (gh run download ${run.id} -n ${name})`)

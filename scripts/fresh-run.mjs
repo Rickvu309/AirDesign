@@ -90,7 +90,7 @@ export const pullFiles = ({ gh, repository, number }) => {
   return files?.length < 3000 ? files : undefined
 }
 
-const freshRunState = ({ gh, repository, number, head }) => {
+export const freshRunState = ({ gh, repository, number, head }) => {
   const answer = gh([
     "api",
     "--paginate",
