@@ -33,7 +33,7 @@ it("hands other packs only the Doom names they import", () => {
     doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land
-    landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
+    landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
     numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace

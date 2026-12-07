@@ -1,3 +1,4 @@
+import { liveRuns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { told, type Answer } from "./answer.js"
@@ -20,8 +21,7 @@ function sentence(each: OtherRun): string {
 
 export function withOtherRuns(read: Answer, fold: doom.Doom, agent: string): Answer {
   if (!read.ok) return read
-  const otherRuns: OtherRun[] = doom
-    .liveRuns(fold)
+  const otherRuns: OtherRun[] = liveRuns(fold)
     .filter((run) => run.agent !== agent)
     .map((run) => ({
       agent: shownName(run.name),

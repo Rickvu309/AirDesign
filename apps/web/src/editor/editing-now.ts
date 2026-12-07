@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { liveRuns } from "@airdesign/doom"
+import { liveRuns } from "@airdesign/catalog"
 
 export const editingWindow = 30_000
 

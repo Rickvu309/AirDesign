@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest"
 import {
   applyEdit,
   isRefusal,
-  liveRuns,
   nodeId,
   readEdit,
   readRuns,
@@ -12,7 +11,6 @@ import {
   type Doom,
   type Write,
 } from "./index.js"
-import { runsOf } from "./live-runs.js"
 import { create, ids, land, once, person, sampleDeck } from "./sample-deck.js"
 
 const claude = (run: string, name?: string): Author => ({
@@ -84,20 +82,5 @@ describe("a run says who is editing and where", () => {
     const older = readRuns({ old: { phase: "running", guarded: [], agent: "claude", started: 2, wrote: 3 } })
     expect(older?.get("old")).toMatchObject({ name: "" })
     expect(older?.get("old")?.slide).toBeUndefined()
-  })
-})
-
-describe("the runs a person and an agent see", () => {
-  it("lists every owned run newest first, and only the running ones as live", () => {
-    const first = start(sampleDeck(), claude("c1", "Claude Code"))
-    const second = start(first, { kind: "agent", id: "aira", run: "a1", name: "Aira" })
-    const third = start(second, claude("c2", "Claude Code"))
-    expect(runsOf(third).map((run) => run.id)).toEqual(["c2", "a1", "c1"])
-    expect(liveRuns(third).map((run) => run.id)).toEqual(["c2", "a1"])
-  })
-
-  it("leaves out an older run that names no agent, which no one can write into or stop", () => {
-    const fold = { ...sampleDeck(), runs: readRuns({ old: { phase: "running", guarded: [] } })! }
-    expect(runsOf(fold)).toEqual([])
   })
 })

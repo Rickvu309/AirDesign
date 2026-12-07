@@ -1,4 +1,6 @@
-import type { Doom, Run } from "./doom.js"
+import type { Doom } from "@airdesign/doom"
+
+type Run = Doom["runs"] extends ReadonlyMap<string, infer Each> ? Each : never
 
 export type ListedRun = Run & { readonly id: string }
 

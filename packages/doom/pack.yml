@@ -74,7 +74,6 @@ door:
     src/line-label.ts: [labelStyle, spotAlong]
     src/link.ts: [readLinkAddress]
     src/live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
-    src/live-runs.ts: [liveRuns]
     src/lost-ends.ts: [leavingRoots, returningRoots]
     src/markdown.ts: [textFromMarkdown, textToMarkdown]
     src/matrix.ts:

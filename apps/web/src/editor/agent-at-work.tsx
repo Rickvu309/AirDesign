@@ -1,3 +1,4 @@
+import { liveRuns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useSyncExternalStore } from "react"
 import { agentEditingMark, agentShownName } from "@/copy/agent-runs-copy"
@@ -24,7 +25,7 @@ export function AgentAtWork({
   readonly slide: doom.NodeId
   readonly onOpen: () => void
 }) {
-  const live = doom.liveRuns(view).filter((run) => editing.has(run.id))
+  const live = liveRuns(view).filter((run) => editing.has(run.id))
   const [only] = live
   if (only === undefined) return null
   const names = [...new Set(live.map((run) => agentShownName(run.name)))]
@@ -44,7 +45,7 @@ export function AgentAtWork({
 }
 
 const runsShown = (view: doom.Doom) => [
-  ...doom.liveRuns(view).map((run) => `${run.id} ${run.name} ${run.slide ?? ""}`),
+  ...liveRuns(view).map((run) => `${run.id} ${run.name} ${run.slide ?? ""}`),
   ...doom.slidesOf(view).map((each) => each.id),
 ]
 

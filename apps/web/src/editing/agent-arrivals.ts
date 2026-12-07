@@ -1,6 +1,7 @@
+import type { liveRuns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
-type ArrivalRun = Pick<ReturnType<typeof doom.liveRuns>[number], "name" | "wrote">
+type ArrivalRun = Pick<ReturnType<typeof liveRuns>[number], "name" | "wrote">
 
 type Arrival = { readonly kind: "made" | "changed"; readonly run: ArrivalRun }
 

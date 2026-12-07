@@ -79,7 +79,6 @@ export { routeDistance, routeSpots } from "./line-ends.js"
 export { labelStyle, spotAlong } from "./line-label.js"
 export { readLinkAddress } from "./link.js"
 export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
-export { liveRuns } from "./live-runs.js"
 export { leavingRoots, returningRoots } from "./lost-ends.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
 export {
