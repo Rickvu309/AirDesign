@@ -6,7 +6,7 @@ import path from "node:path"
 import { test } from "node:test"
 import { checkSteps } from "../../scripts/check-steps.mjs"
 import { RegenError, orderGenerators } from "./engine.mjs"
-import { generators } from "./generators.mjs"
+import { declaredDoors, generators } from "./generators.mjs"
 
 const byName = (name) => generators.find((generator) => generator.name === name)
 
@@ -26,6 +26,7 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
     generators.map(({ name, safe }) => [name, safe]),
     [
       ["packs-page", true],
+      ["doors", true],
       ["todo-ceiling", true],
       ["feature-index", true],
       ["lockfile", true],
@@ -74,6 +75,20 @@ test("a ceiling below the entries is a decision, never a rewrite", async () => {
     assert.equal(item.file, "packwerk.yml")
     assert.match(item.decision, /baseline only shrinks/)
     assert.equal(item.command, null)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("doors are read from the door entries of pack.yml files", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-doors-"))
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: root })
+    fs.mkdirSync(path.join(root, "kit"))
+    fs.writeFileSync(path.join(root, "kit", "pack.yml"), "door:\n  src/index.ts:\n    src/a.ts: [a]\n")
+    fs.mkdirSync(path.join(root, "plain"))
+    fs.writeFileSync(path.join(root, "plain", "pack.yml"), "public: []\n")
+    assert.deepEqual(declaredDoors(root), [{ folder: "kit", files: ["kit/src/index.ts"] }])
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }

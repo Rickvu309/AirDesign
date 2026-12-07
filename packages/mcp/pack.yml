@@ -8,3 +8,8 @@ public:
   runtime: [src/index.ts]
 max_public_names: 5
 max_lines: 500
+layout:
+  - package.json
+  - tsconfig.json
+  - src/index.ts
+  - src/*.ts

@@ -1,6 +1,9 @@
 import fs from "node:fs"
 import path from "node:path"
-import { docs, loadWorkspace } from "ts-packwerk"
+import { fileURLToPath } from "node:url"
+import { docs, loadWorkspace, runCli } from "ts-packwerk"
+import YAML from "yaml"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 import { packsPage } from "../../scripts/packs-check.mjs"
 import { timingRecords, timingRefusals, firstUnitTimings } from "../../scripts/timings.mjs"
 import { readCeiling, todoCount } from "../../scripts/todo-ceiling.mjs"
@@ -16,6 +19,36 @@ import {
 } from "./feature-index.mjs"
 
 const ceilingFile = "packwerk.yml"
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+
+export const declaredDoors = (root) =>
+  worktreeFiles(root, ["pack.yml", ":(glob)**/pack.yml"]).flatMap((file) => {
+    const door = YAML.parse(fs.readFileSync(path.join(root, file), "utf8"))?.door
+    const folder = path.posix.dirname(file)
+    return door === null || typeof door !== "object"
+      ? []
+      : [{ folder, files: Object.keys(door).map((name) => path.posix.join(folder, name)) }]
+  })
+
+const doors = declaredDoors(repoRoot)
+
+const packwerk = async (argv) => {
+  const out = []
+  const err = []
+  const status = await runCli(argv, { out: (line) => out.push(line), err: (line) => err.push(line) })
+  return { status, out: out.join("\n"), err }
+}
+
+const doorsStale = async (ctx) => {
+  const result = await packwerk(["generate", "--dry-run", "--json", "--root", ctx.root])
+  if (result.status !== 0) throw new RegenError(`ts-packwerk generate refused: ${result.err.slice(0, 3).join(" | ")}`)
+  return JSON.parse(result.out).written.map(({ file, difference }) => ({ file, why: difference }))
+}
+
+const writeDoors = async (ctx) => {
+  const result = await packwerk(["generate", "--root", ctx.root])
+  if (result.status !== 0) throw new Error(result.err.slice(0, 3).join(" | ") || `exited ${String(result.status)}`)
+}
 const lockfile = "pnpm-lock.yaml"
 const ceilingLine = /^( {2}todo_ceiling:).*$/m
 
@@ -125,6 +158,16 @@ export const generators = [
     safe: true,
     stale: packsStale,
     fix: (ctx) => runCommand(ctx, ["pnpm", "exec", "ts-packwerk", "docs", "--out", packsPage]),
+  },
+  {
+    name: "doors",
+    check: "package-boundaries",
+    writes: doors.flatMap(({ files }) => files),
+    inputs: ["**/pack.yml", ...doors.map(({ folder }) => `${folder}/**`)],
+    command: ["pnpm", "exec", "ts-packwerk", "generate"],
+    safe: true,
+    stale: doorsStale,
+    fix: writeDoors,
   },
   {
     name: "todo-ceiling",
