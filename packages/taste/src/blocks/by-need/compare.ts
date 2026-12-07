@@ -19,6 +19,7 @@ import { rankingTable } from "../ranking-table.js"
 import { riskMatrix } from "../risk-matrix.js"
 import { scenarioComparison } from "../scenario-comparison.js"
 import { scorecard } from "../scorecard.js"
+import { segmentProfiles } from "../segment-profiles.js"
 import { spectrum } from "../spectrum.js"
 import { tenancyModel } from "../tenancy-model.js"
 import { testResult } from "../test-result.js"
@@ -51,6 +52,7 @@ export const compare = [
   riskMatrix,
   scenarioComparison,
   scorecard,
+  segmentProfiles,
   spectrum,
   tenancyModel,
   testResult,

@@ -281,6 +281,7 @@ export const plannedParts: Readonly<Record<string, readonly string[]>> = {
   themes: ["card", "header", "quote", "tag"],
   "then-and-now": ["card", "header", "list-item", "arrow"],
   tiers: ["card", "header", "big-number", "list-item", "tag"],
+  "segment-profiles": ["header", "note", "label", "progress-bar", "list-item", "tag"],
   timeline: ["time-axis", "milestone", "card", "label", "caption", "marker-number"],
   tornado: ["header", "bar", "reference-line", "label", "value-label", "source-line"],
   "trade-off-scale": ["track", "label", "marker-number"],

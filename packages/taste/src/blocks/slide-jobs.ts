@@ -116,6 +116,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Membership shared by two or three groups", blocks: ["venn"] },
     { evidence: "Tenants and the resources they share or own at each tier", blocks: ["tenancy-model"] },
     {
+      evidence: "Customer segments by share of customers and of value, with their needs",
+      blocks: ["segment-profiles"],
+    },
+    {
       evidence: "Current and target architecture with stable part IDs and change marks",
       blocks: ["migration-current-target"],
     },
