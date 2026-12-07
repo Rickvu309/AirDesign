@@ -352,11 +352,13 @@ export function routeLinks<L extends PosterLink>(
     routeApart = false,
     numberOf,
     emphasised = [],
+    faded = [],
     labelsOnLine = false,
     unlabelled,
     keyFor,
     refuse,
   }: {
+    readonly faded?: readonly string[]
     readonly labelsOnLine?: boolean
     readonly unlabelled?: string
     readonly links: readonly L[]
@@ -457,7 +459,8 @@ export function routeLinks<L extends PosterLink>(
     )
   }
   const onLine = settled(true)
-  const beside = crossingsOf(onLine) === 0 ? onLine : settled(false)
+  const placesOnLine = labelsOnLine || links.some((link) => numberOf(link) > 0)
+  const beside = !placesOnLine || crossingsOf(onLine) === 0 ? onLine : settled(false)
   const planned = crossingsOf(beside) < crossingsOf(onLine) ? beside : onLine
   const arrows = planned.flatMap(({ link: { from, to }, label, number, routed, silent }) => {
     if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
@@ -483,6 +486,7 @@ export function routeLinks<L extends PosterLink>(
     )
       throw new Error("A poster link needs attached line geometry")
     lanes.set(name, routed.channels)
+    const stroke = typeof arrow.props?.stroke === "object" ? arrow.props.stroke : undefined
     const node: TemplateNode = {
       type: arrow.type,
       name,
@@ -495,6 +499,9 @@ export function routeLinks<L extends PosterLink>(
           channels: routed.channels,
           ...(share === undefined ? {} : { labelAt: share }),
         },
+        ...(stroke !== undefined && (faded.includes(from) || faded.includes(to))
+          ? { stroke: { ...stroke, dash: "dash" } }
+          : {}),
       },
     }
     if (carried || silent) return [drawBlock(node)]
