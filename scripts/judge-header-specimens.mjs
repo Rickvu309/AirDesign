@@ -8,8 +8,8 @@ const cases = [
 ]
 
 const sizes = [
-  ["small", 300],
-  ["regular", 400],
+  ["regular", 300],
+  ["regular", 600],
   ["large", 640],
 ]
 
