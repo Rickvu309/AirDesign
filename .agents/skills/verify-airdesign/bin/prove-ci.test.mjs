@@ -28,12 +28,12 @@ const check = (
   checkSuite: { workflowRun: { databaseId: run, workflow: { databaseId: workflow } } },
 })
 
-const graphql = (contexts, pullHead = head) =>
+const graphql = (contexts, pullHead = head, state = "OPEN") =>
   JSON.stringify({
     data: {
       repository: {
         pullRequest: {
-          state: "OPEN",
+          state,
           merged: false,
           baseRefName: "main",
           headRefOid: pullHead,
@@ -49,7 +49,7 @@ const graphql = (contexts, pullHead = head) =>
 
 const ok = (stdout) => ({ status: 0, stdout, stderr: "" })
 
-const github = ({ pulls, contexts = [], pullHead = head, jobs = [], fail } = {}) => {
+const github = ({ pulls, contexts = [], pullHead = head, jobs = [], fail, state } = {}) => {
   const asked = []
   const gh = (args) => {
     asked.push(args.join(" "))
@@ -72,7 +72,7 @@ const github = ({ pulls, contexts = [], pullHead = head, jobs = [], fail } = {})
           ],
         ),
       )
-    if (args[1] === "graphql") return ok(graphql(contexts, pullHead))
+    if (args[1] === "graphql") return ok(graphql(contexts, pullHead, state))
     if (args[1] === `repos/${repository}/actions/workflows/ci.yml`) return ok(`${String(ciWorkflow)}\n`)
     if (args[1]?.includes("/jobs?per_page=100")) return ok(JSON.stringify(jobs))
     return { status: 1, stdout: "", stderr: `unexpected gh ${args.join(" ")}` }
@@ -110,6 +110,14 @@ describe("the Tests box judged by CI", () => {
     expect(result.status).toBe("NOT RUN")
     expect(result.evidence).toContain(`HEAD ${head.slice(0, 8)} is not pushed`)
     expect(result.rerun).toBe("push, then pnpm where --wait")
+  })
+
+  it("is not run when the pull request at this exact commit is closed or merged", async () => {
+    for (const state of ["CLOSED", "MERGED"]) {
+      const result = await judge({ contexts: [check("ci", "passed"), check("bar", "passed")], state })
+      expect(result).toMatchObject({ status: "NOT RUN", rerun: "gh pr reopen 41" })
+      expect(result.evidence).toContain(`is ${state.toLowerCase()}`)
+    }
   })
 
   it("is not run when the branch has no pull request yet", async () => {
