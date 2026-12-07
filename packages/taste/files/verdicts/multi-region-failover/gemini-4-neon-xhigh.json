@@ -1,488 +1,973 @@
 {
   "block": "multi-region-failover",
-  "definition": "sha256:92b65ae61190057aa6570c7df52893298630d98bae7be39516e12b54e591ff5e",
+  "definition": "sha256:184480174a091e295d6c92d7e1181be33ada062e64d4368c87984fd07580e0c8",
   "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "images": {
-    "clinical": "sha256:d90f15ad2a139b4270a36b2857eb6d7a98bc5cb563889dc0cb06fa2218417dd7",
-    "consulting": "sha256:8c25686ba24fc5f6a0e97dcce951e4d00b58b00eb09838dd56d4f9502622fcde",
-    "editorial": "sha256:89d9f71bb7987bdb7fb1d4eb3ceefc4a8e2cd5e5557d0085cd091a796800918b",
-    "midnight": "sha256:cdaead9e5c04ac60b3117c718343744bd8cc59238fb90b1890b4ce5590455213",
-    "neutral": "sha256:76ee8830135c33168936ea31da90cf98feb08a1217a13bd99ac2b3222ebca237",
-    "technical": "sha256:c0f312f8e93d26150b0514cfad3cbd39ae33e065253220132ceb7b431d9d4f03"
+    "clinical": "sha256:56b9c1ef417c10f4b670bad77614d0f3c406c972a558bc0fce677eafeb5e085a",
+    "consulting": "sha256:68cea98dd957a8e99ff457cbf77f629787dca2052f21727738b1227a59b473e0",
+    "editorial": "sha256:73d31af8099cceca7c908d289a57350773dc82fb90d5707c0523b46b556f410d",
+    "midnight": "sha256:7f2d7baabf32253bec4c9af4ec859645293eade2a53bd94a0e8c46bc372a773b",
+    "neutral": "sha256:a02aee029d927b892cb36715d8db90647b6f7b3c73a93084be2a73251ebc358d",
+    "technical": "sha256:5fcddb6428d17637872a9f8072523b13bcc03a75002e3201d0e27e316a73be68"
   },
   "answers": {
     "clinical": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "Two dashed region frames clearly assign steady-state roles: East US 2 states 'Active until 3 failed probes' while West US 2 states 'Passive standby'."
+        "evidence": "The left dashed enclosure is titled East US 2 with subtitle 'Active until 3 failed probes', while the right enclosure is titled West US 2 with subtitle 'Passive standby', clearly separating steady-state primary from standby."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A separate horizontal gray arrow labelled 'Copies writes / delayed' runs directly from Azure SQL East to Azure SQL West, fully distinct from Front Door client traffic."
+        "evidence": "A standalone horizontal slate arrow runs rightward from Azure SQL East to Azure SQL West across the bottom gap, labelled 'Copies writes' / 'delayed' well below the client HTTPS paths."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "East US 2 is named in both the headline ('when East US 2 fails') and the left dashed box, which states the exact failover trigger: 'Active until 3 failed probes'."
+        "evidence": "The headline names East US 2 as the failing region ('when East US 2 fails'), the East US 2 boundary specifies the switch condition 'Active until 3 failed probes', and the right-hand route starts with 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Gray normal routing enters Shop East and Azure SQL East while thicker azure-blue failover routing ('On failover / HTTPS') enters Shop West and continues via SQL to Azure SQL West, with both styles named in the legend."
+        "evidence": "Front Door sends steady-state 'Shop traffic' / 'HTTPS' down through Shop East to Azure SQL East via slate arrows and shifts 'On failover' / 'HTTPS' through Shop West to Azure SQL West via blue arrows, with both arrow styles defined in the bottom key."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Directly beneath the Shop headline, both workload recovery commitments appear with units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "Directly beneath the slide title, the subtitle states 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s' with explicit minute and second units."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Only five service-level nodes appear—Front Door load balancer, Shop East and West Kubernetes clusters, and Azure SQL East and West databases—keeping the failover path uncluttered and central."
+        "evidence": "Five matching service cards cover only steering (Front Door), compute endpoints (Shop East, Shop West), and databases (Azure SQL East, Azure SQL West) at uniform granularity so failover remains the central narrative."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "The footer explains the gray normal arrow with bold protocol/delay convention, the azure failover arrow, and the dashed Region box while skipping icons already named inside their cards."
+        "evidence": "The bottom key defines the slate arrow ('Normal route or link: when protocol or delay'), the blue arrow ('Failover route'), and the dashed box ('Region'), while omitting icons already paired with service names inside their cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every stacked connector label ('Shop traffic / HTTPS', 'On failover / HTTPS', 'Copies writes / delayed', 'SQL') sits squarely in a break along its own arrow, and region headings sit inside their dashed boundaries."
+        "evidence": "Edge captions ('Shop traffic / HTTPS', 'On failover / HTTPS', 'SQL', 'Copies writes / delayed') sit centered in clean line breaks, region titles sit inside the upper-left corner of each dashed frame, and card text sits beside each service icon."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms match directly across title, legend, and labels: 'Shop traffic', 'East US 2', and 'West US 2' match the headline, 'On failover' aligns with 'Failover route', and 'delayed' reflects the key's 'protocol or delay'."
+        "evidence": "The arrows and frames reuse the headline's exact vocabulary—'Shop traffic', 'East US 2', and 'West US 2'—while 'On failover' and 'delayed' align directly with the key's 'Failover route' and 'protocol or delay' wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or side category labels are present: this slide centers a compact five-card cloud failover diagram with two dashed region frames on a white background."
+        "evidence": "No category labels beside horizontal bars: the slide renders a cloud failover topology with five shaded service cards, two dashed region frames, and orthogonal directional arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are spelled out where introduced in the subtitle, min and s are standard SI units, US belongs to Azure region names, and HTTPS and SQL are established protocol and database terms."
+        "evidence": "RTO and RPO are introduced in full in the subtitle before their abbreviations, card headers spell out LOAD BALANCER, KUBERNETES, and DATABASE completely, and only standard protocol or region codes (HTTPS, SQL, US) appear unexpanded."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black normal connector copy, deep azure-blue 'On failover / HTTPS' and 'SQL' failover labels, and dark slate region role captions all maintain clear contrast against pure white."
+        "evidence": "Dark charcoal normal-path captions, rich ocean-blue failover captions ('On failover / HTTPS', 'SQL'), and dark slate region sublabels sit on a pure white background with crisp readability well above WCAG AA."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All five architecture nodes display clear bold names: Front Door at top, Shop East and Azure SQL East on the left, and Shop West and Azure SQL West on the right."
+        "evidence": "Every service card carries a bold visible name next to its icon: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal service categories ('LOAD BALANCER', 'KUBERNETES', 'DATABASE') and bold node titles read crisply against the pale cool-gray card rectangles."
+        "evidence": "Deep charcoal uppercase categories and bold service names sit on pale cool-grey card fills, giving high legibility across all five nodes."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark-slate title, crisp RTO/RPO subline, East US 2 and West US 2 labels, and dark slate status subheaders stand out clearly over the white background."
+        "evidence": "Both the bold dark-charcoal title ('Shop traffic moves to West US 2 when East US 2 fails') and the RTO/RPO subtitle sit directly on pure white with strong contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar or area chart with a separate legend appears; the bottom key defines normal versus failover arrows and the dashed Region boundary for a two-region failover diagram."
+        "evidence": "No stacked chart segments with a separate key: the bottom key defines two connector arrow types and one dashed region border for an architecture diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The three-item legend rests cleanly on the open white canvas below the two dashed region rectangles without any enclosing box."
+        "evidence": "The three legend items sit in a centered horizontal strip directly on the open white canvas with no enclosing border or background panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Beyond color, Region uses a dashed outline, and Failover route arrows carry a thicker shaft and larger arrowhead plus the explicit 'On failover' label directing traffic into West US 2 ('Passive standby')."
+        "evidence": "Beyond colour, failover arrows use a visibly heavier stroke and larger arrowhead plus 'On failover' text inside the Passive standby side, normal links use thinner arrows with 'Shop traffic' and 'Copies writes', and regions use a dashed rectangle."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal legend copy including bold 'protocol or delay' contrasts strongly against the pure white slide surface."
+        "evidence": "The legend text ('Normal route or link: when protocol or delay', 'Failover route', 'Region') is set in dark charcoal on pure white with clear contrast."
       }
     },
     "consulting": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "East US 2 is clearly identified as active production ('Active until 3 failed probes') while West US 2 is labelled 'Passive standby' inside its companion dashed rectangle."
+        "evidence": "East US 2 is explicitly marked 'Active until 3 failed probes' inside the left dashed region box, contrasting directly with West US 2 marked 'Passive standby' on the right."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "Steady-state database replication runs independently from Azure SQL East to Azure SQL West via a dedicated bottom horizontal arrow labelled 'Copies writes / delayed'."
+        "evidence": "Database replication is isolated on its own horizontal grey connector from Azure SQL East to Azure SQL West, pointing right with the inline note 'Copies writes' / 'delayed' independent of Front Door's HTTPS traffic."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "The affected region East US 2 is named in both the headline ('when East US 2 fails') and the left dashed outline directly above the switchover trigger 'Active until 3 failed probes'."
+        "evidence": "East US 2 is identified as the failing region in the top claim ('when East US 2 fails'), its frame states the threshold 'Active until 3 failed probes', and the royal-blue standby path is annotated 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Normal traffic travels along the gray path to Shop East and Azure SQL East while failover traffic travels along the cobalt-blue 'On failover / HTTPS' path through Shop West to Azure SQL West, both named in the bottom key."
+        "evidence": "Steady-state routing flows along grey lines from Front Door via 'Shop traffic / HTTPS' to Shop East and via 'SQL' to Azure SQL East, while failover routing continues along royal-blue lines from Front Door via 'On failover / HTTPS' through Shop West and 'SQL' to Azure SQL West, matching both key entries."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Both workload objectives sit beneath the headline as explicit durations with units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "Both targets appear together in the subheading line—'Recovery time objective (RTO) 5 min' and 'Recovery point objective (RPO) 5 s'—each paired with explicit time units."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "A focused five-node topology—Front Door load balancer, two Shop Kubernetes endpoints, and two Azure SQL databases—maintains uniform service granularity so regional failover tells the whole story."
+        "evidence": "Only the global balancer (Front Door), two Kubernetes endpoints (Shop East, Shop West), and two Azure SQL databases appear, keeping abstraction consistent so regional steering and failover stay front and center."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Every visual convention used—gray normal arrows with bold protocol/delay styling, blue failover arrows, and dashed Region outlines—is defined at bottom with zero duplication of named card icons."
+        "evidence": "Every stroke and frame convention—grey normal arrows, royal-blue failover arrows, and dashed region rectangles—is accounted for at the bottom without duplicating any card icon that already sits beside its service name."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Connector labels sit squarely on their corresponding lines with clear spacing from cards, while region titles and card labels sit cleanly inside their own containers."
+        "evidence": "Each connector splits cleanly around its centered text ('Shop traffic / HTTPS', 'On failover / HTTPS', 'SQL', 'Copies writes / delayed'), and every box title sits flush inside the top-left of the dashed region it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Everyday wording stays unified between prose and labels: 'Shop traffic' echoes the title, 'On failover' echoes the key's 'Failover route', and 'Copies writes / delayed' matches 'protocol or delay'."
+        "evidence": "Consistent plain terms link prose and diagram: 'Shop traffic', 'East US 2', and 'West US 2' match the title verbatim, and 'On failover' plus 'delayed' echo the key's 'Failover route' and 'protocol or delay' descriptions."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Category labels beside horizontal bars are absent; the figure arranges five warm-gray service cards across a Front Door load balancer and two dashed Azure region frames."
+        "evidence": "No category labels beside horizontal bars: instead of bar rows, this slide lays out a central Front Door load balancer branching to two side-by-side dashed region columns."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are expanded right in the subtitle, min and s are standard time units, US is part of Azure's region names, and HTTPS and SQL are established industry acronyms with no ad-hoc shortenings."
+        "evidence": "The subtitle defines RTO and RPO in full alongside their initials, role lines write out LOAD BALANCER, KUBERNETES, and DATABASE without truncation, and only established names like HTTPS, SQL, and US appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black normal route labels, saturated cobalt-blue failover annotations, and medium-dark gray region role lines remain sharp and high contrast over pure white."
+        "evidence": "Near-black edge text, saturated royal-blue failover text ('On failover / HTTPS', 'SQL'), and medium-dark warm-grey region notes ('Active until 3 failed probes', 'Passive standby') all stand out legibly against the white background."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each of the five nodes displays a bold visible name beside its service icon: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+        "evidence": "All five rectangular cards display bold primary names: Front Door at top center, Shop East and Azure SQL East on the left, and Shop West and Azure SQL West on the right."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category headings and bold component names read effortlessly against the light warm-gray card backgrounds on all five tiles."
+        "evidence": "Each node sets dark ink category and service-name text over a soft warm-grey rectangular surface, maintaining crisp readability throughout."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Heavy dark-navy headline type, dark RTO/RPO subline text, and dark-gray East US 2 and West US 2 titles with medium-dark role captions stand clearly against the white slide."
+        "evidence": "The heavy navy-black headline and dark regular-weight RTO/RPO line appear on a clean white background with high contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stacked bar or area chart using a separate key; the centered bottom legend documents normal arrows, failover arrows, and dashed regional containers."
+        "evidence": "No stacked chart segments with a separate key: the single-row footer explains normal arrows, failover arrows, and dashed region outlines for a failover diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "All three key entries float freely on the bare white background underneath the dashed region outlines without any surrounding box or border."
+        "evidence": "The footer legend rests freely on the white slide margin with no outer frame, rule box, or tinted pill enclosing its three entries."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Non-color cues pair every legend item to the diagram: dashed borders identify Region, while heavier shafts, enlarged arrowheads, standby placement, and 'On failover' text identify Failover route links."
+        "evidence": "Failover connectors pair a thicker line and fuller arrowhead with explicit 'On failover' wording on the Passive standby half, contrasting with thinner normal arrows ('Shop traffic', 'Copies writes') and the dashed rectangular Region swatch."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Near-black legend text including bold 'protocol or delay' delivers high readability directly over pure white."
+        "evidence": "All footer legend descriptions are rendered in crisp near-black humanist sans-serif directly on white, comfortably exceeding WCAG AA."
       }
     },
     "editorial": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "Inside its dashed outline, East US 2 reads 'Active until 3 failed probes' to indicate steady-state production, while West US 2 reads 'Passive standby' on the right."
+        "evidence": "Inside the warm-outlined dashed containers, East US 2 declares 'Active until 3 failed probes' while West US 2 declares 'Passive standby', unambiguously distinguishing active serving from passive standby."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A standalone warm-gray arrow marked 'Copies writes / delayed' connects Azure SQL East rightward to Azure SQL West along the bottom, independent of client routing."
+        "evidence": "A dedicated warm-taupe arrow links Azure SQL East rightward to Azure SQL West with the centered note 'Copies writes' / 'delayed', visually separate from the upper client routing from Front Door."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "East US 2 is explicitly identified as the region that fails in the headline and carries the exact probe threshold directly inside its frame: 'Active until 3 failed probes'."
+        "evidence": "The title specifies the failure event ('when East US 2 fails'), the left dashed box states the probe threshold ('Active until 3 failed probes'), and the terracotta branch announces 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Warm-gray normal links trace traffic through Shop East to Azure SQL East while heavier rust-colored failover links trace 'On failover / HTTPS' through Shop West to Azure SQL West, with both paths keyed below."
+        "evidence": "Normal client traffic traces taupe arrows from Front Door into Shop East and down via 'SQL' to Azure SQL East, while failover traffic traces terracotta arrows via 'On failover / HTTPS' into Shop West and down via 'SQL' to Azure SQL West, with both routes explained in the footer key."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "The subtitle states both recovery targets for the Shop workload with duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "The line below the heading prints both objectives for the Shop workload—'Recovery time objective (RTO) 5 min' and 'Recovery point objective (RPO) 5 s'—with clear duration units."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Keeping the figure to five matching service-level cards—Front Door, Shop East, Shop West, Azure SQL East, and Azure SQL West—keeps regional failover unmistakably the primary focus."
+        "evidence": "The figure limits itself to five peer-level cards—Front Door for steering, Shop East and Shop West for compute, and Azure SQL East and Azure SQL West for state—keeping the failover path uncluttered and central."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "All three visual marks used—normal warm-gray arrows with bold protocol/delay labels, burnt-sienna failover arrows, and dashed Region frames—are explained in the key without duplicating card-labelled icons."
+        "evidence": "The footer key accounts for the taupe arrow ('Normal route or link: when protocol or delay'), the terracotta arrow ('Failover route'), and the dashed box ('Region'), without repeating icons already identified inside their named cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every arrow caption interrupts its own connector cleanly ('Shop traffic / HTTPS', 'On failover / HTTPS', 'SQL', 'Copies writes / delayed'), and region headings anchor the upper-left inside their dashed boxes."
+        "evidence": "Every edge label ('Shop traffic / HTTPS', 'On failover / HTTPS', 'SQL', 'Copies writes / delayed') breaks its own line cleanly, region captions sit inside their respective dashed borders, and card text sits directly inside each beige tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Label terms align cleanly with the accompanying slide text: 'Shop traffic' and region names echo the headline, 'On failover' matches 'Failover route', and 'delayed' fits the key's 'protocol or delay'."
+        "evidence": "Region and traffic labels repeat the exact wording of the headline ('Shop traffic', 'East US 2', 'West US 2'), and the inline labels 'On failover' and 'delayed' match the key's 'Failover route' and 'protocol or delay' terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar categories exist here; this warm cream slide illustrates five sand-beige service cards linked across two dashed Azure regions."
+        "evidence": "No category labels beside horizontal bars: the exhibit shows an editorial-palette multi-region system diagram of sand-toned service cards connected by right-angle arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are defined verbatim in the subtitle, min and s follow standard duration notation, US belongs to Azure region names, and HTTPS and SQL are standard technical acronyms."
+        "evidence": "RTO and RPO are spelled out on first mention in the subtitle, card headers use full words (LOAD BALANCER, KUBERNETES, DATABASE), and no ad-hoc truncations appear alongside established protocol and region terms (HTTPS, SQL, US)."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep charcoal normal labels, rich burnt-sienna failover labels, and dark warm-taupe region status notes all stand out clearly over the light cream canvas."
+        "evidence": "Deep espresso normal labels, dark burnt-sienna failover labels, and medium-dark taupe region subtitles remain clearly legible against the warm cream background."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All five cards bear bold readable names next to their icons: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+        "evidence": "Visible bold titles name every component card: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal categories and bold service titles contrast crisply against the pale beige card rectangles across all five nodes."
+        "evidence": "Dark espresso uppercase roles and bold component names sit over warm sand-beige cards with generous contrast across all five tiles."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark-charcoal title typography, dark RTO/RPO subtitle text, and dark warm-gray East US 2 and West US 2 headings with muted-dark status lines read cleanly on warm cream."
+        "evidence": "Both the bold espresso title and regular-weight RTO/RPO line read sharply against the warm ivory slide surface."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart segments or separate stack legend appear; the footer maps arrow styles and dashed regional boundaries for an architecture failover diagram."
+        "evidence": "No stacked chart segments with a separate key: the footer key maps arrow treatments and dashed frames rather than ordered segments of a stacked bar or area."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The legend sits open and unframed on the warm cream canvas below the dashed region boxes with no decorative border enclosing it."
+        "evidence": "The legend sits unframed directly on the cream background along the bottom row, with no surrounding border or card container."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Even in monochrome, dashed outlines identify Region, while visibly thicker strokes, larger arrowheads, West US 2 standby positioning, and the 'On failover' label separate Failover route links from normal links."
+        "evidence": "In addition to hue, the terracotta failover lines are visibly thicker with larger arrowheads and carry 'On failover' text on the Passive standby side, normal lines are thinner with 'Shop traffic' and 'Copies writes', and Region uses a dashed rectangular outline."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Near-black legend text including bold 'protocol or delay' contrasts strongly against the pale cream canvas."
+        "evidence": "Legend labels appear in dark espresso sans-serif against the light warm-cream canvas, comfortably satisfying WCAG AA."
       }
     },
     "midnight": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "The left dashed enclosure names East US 2 as 'Active until 3 failed probes' while the right dashed enclosure names West US 2 as 'Passive standby', separating production from standby at a glance."
+        "evidence": "Two light-dashed frames on the dark navy canvas explicitly state their steady-state roles: 'East US 2' carries 'Active until 3 failed probes' while 'West US 2' carries 'Passive standby'."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A dedicated horizontal light-gray arrow labelled 'Copies writes / delayed' connects Azure SQL East to Azure SQL West along the bottom without crossing client request paths."
+        "evidence": "A light-grey arrow spans horizontally from Azure SQL East to Azure SQL West with the centered white label 'Copies writes' / 'delayed', cleanly separated from the client HTTPS routing above."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "Both the white headline ('when East US 2 fails') and the East US 2 box subline ('Active until 3 failed probes') identify the failing region and state the probe-failure switching trigger."
+        "evidence": "The white headline specifies 'when East US 2 fails', the East US 2 frame gives the concrete trigger 'Active until 3 failed probes', and the bright blue standby path is tagged 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Light-gray normal links route traffic from Front Door to Shop East and Azure SQL East, while thicker sky-blue failover links ('On failover / HTTPS' and 'SQL') serve Shop West and Azure SQL West, with both named in the footer."
+        "evidence": "Grey arrows trace normal 'Shop traffic / HTTPS' and 'SQL' through East US 2, while periwinkle-blue arrows trace 'On failover / HTTPS' from Front Door into Shop West and down via 'SQL' into Azure SQL West, with both line types named in the bottom key."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Below the Shop title, both recovery targets are printed with explicit duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "The crisp light-silver subtitle explicitly reports both recovery metrics with units: 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s'."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Five evenly scoped service tiles—Front Door load balancer, Shop East and West clusters, and Azure SQL East and West databases—keep the luminous failover flow front and center."
+        "evidence": "Five evenly sized dark-slate cards present only traffic steering (Front Door), application tiers (Shop East, Shop West), and data stores (Azure SQL East, Azure SQL West), keeping focus squarely on failover."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Three bottom entries explain light-gray normal arrows with bold protocol/delay text, sky-blue failover arrows, and dashed Region frames while leaving card-labelled icons unrepeated."
+        "evidence": "The bottom legend explains the light-grey arrow ('Normal route or link: when protocol or delay'), the cornflower-blue arrow ('Failover route'), and the dashed box ('Region'), without restating icons already named inside the five service cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Stacked route captions sit centered inside clean gaps along their respective connectors, region headers sit top-left inside their dashed boxes, and card copy stays contained inside each dark tile."
+        "evidence": "Each connector caption interrupts its own line cleanly with clear whitespace, region headings and role notes sit tucked inside the top-left of their dashed frames, and every service label belongs to its dark-slate card."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms match consistently across title, key, and diagram: 'Shop traffic' and region names mirror the title, 'On failover' mirrors 'Failover route', and 'delayed' aligns with the key's 'protocol or delay'."
+        "evidence": "The diagram labels reuse 'Shop traffic', 'East US 2', and 'West US 2' straight from the white headline, and match the key's 'Failover route' and 'protocol or delay' phrasing via 'On failover' and 'delayed'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar labels appear on this midnight-navy slide; it lays out five dark slate architecture cards across a Front Door load balancer and two dashed Azure regions."
+        "evidence": "No category labels beside horizontal bars: this dark-theme slide presents a regional architecture diagram of five slate-blue component cards and two dashed region boxes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are expanded in full inside the subtitle, min and s follow standard duration units, US belongs to Azure's region names, and HTTPS and SQL are established technical acronyms."
+        "evidence": "RTO and RPO are expanded in full inside the subtitle, card category headers spell out LOAD BALANCER, KUBERNETES, and DATABASE completely, and only standard established acronyms (HTTPS, SQL, US) appear on the diagram."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Crisp white normal route captions, bright sky-blue 'On failover / HTTPS' and 'SQL' text, and light cool-slate region role notes stand out sharply against the deep midnight-navy background."
+        "evidence": "Pure white normal-path captions, luminous cornflower-blue failover captions, and bright silver-grey region headings and subtitles stand out sharply against the deep midnight-navy canvas."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card prints a bold white name beside its icon: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+        "evidence": "Bold white names visibly identify every architecture node: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Crisp white node titles and bright off-white service categories ('LOAD BALANCER', 'KUBERNETES', 'DATABASE') contrast cleanly over the dark slate-navy card surfaces."
+        "evidence": "Crisp white bold node titles and bright light-grey uppercase category labels sit on dark slate-navy card fills with high legibility."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bright white display headline text, crisp off-white RTO/RPO subline copy, silver-white East US 2 and West US 2 headers, and light slate role text all contrast cleanly against deep navy."
+        "evidence": "Both the bold white slide title and the bright silver-white RTO/RPO subheading have strong contrast on the dark midnight-navy background."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "Absent a stacked bar or area chart with a separate legend; the footer explains normal and failover connector arrows plus dashed Region frames on a dark failover topology."
+        "evidence": "No stacked chart segments with a separate key: the dark-canvas footer decodes two directional route arrows and a dashed region frame for a system diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The centered key rests directly on the open midnight-navy background below the region frames with no surrounding box or border."
+        "evidence": "The bottom key entries sit straight on the midnight-navy background with no enclosing rectangle or decorative panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Without relying on hue, Region uses a dashed outline, while Failover route connectors feature visibly thicker lines, larger arrowheads, standby-side placement in West US 2, and direct 'On failover' wording."
+        "evidence": "Failover arrows are rendered with a thicker stroke and larger arrowhead plus 'On failover' copy on the Passive standby side, while normal links use thinner strokes with 'Shop traffic' and 'Copies writes', and Region is distinguished by its dashed box shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Bright white legend copy—including bold 'protocol or delay'—reads cleanly with high contrast directly against the dark midnight-navy canvas."
+        "evidence": "All legend descriptions are printed in crisp white sans-serif directly over the deep navy canvas, well above WCAG AA."
       }
     },
     "neutral": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "East US 2 is marked 'Active until 3 failed probes' for steady-state serving, whereas West US 2 on the right is explicitly designated 'Passive standby'."
+        "evidence": "Left and right dashed boundaries clearly assign roles: East US 2 states 'Active until 3 failed probes' for steady-state serving, and West US 2 states 'Passive standby'."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "Steady-state data copying is shown by an independent bottom gray arrow labelled 'Copies writes / delayed' running directly from Azure SQL East to Azure SQL West."
+        "evidence": "An independent grey arrow moves left-to-right from Azure SQL East to Azure SQL West carrying 'Copies writes' / 'delayed', distinct from all Front Door client paths."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "East US 2 is named in the top headline ('when East US 2 fails') and paired inside its dashed border with the exact probe trigger: 'Active until 3 failed probes'."
+        "evidence": "The neo-grotesque headline names East US 2 as the failed region ('when East US 2 fails'), the East US 2 box gives the switch trigger 'Active until 3 failed probes', and the blue path starts with 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Gray normal links carry Shop traffic into Shop East and Azure SQL East while royal-blue failover links ('On failover / HTTPS' and 'SQL') carry traffic into Shop West and Azure SQL West, with both paths keyed below."
+        "evidence": "Both routes are traced end-to-end and named in the key: grey arrows carry 'Shop traffic / HTTPS' through Shop East to Azure SQL East, while blue arrows carry 'On failover / HTTPS' through Shop West and 'SQL' to Azure SQL West."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Right under the Shop headline, both objectives appear with explicit time units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "Recovery targets sit prominently beneath the title as 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s', each with numeric value and unit."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Limiting the architecture to five uniform cloud-service nodes—Front Door, Shop East, Shop West, Azure SQL East, and Azure SQL West—keeps regional failover unmistakably the lead story."
+        "evidence": "With Front Door at top and mirrored Kubernetes and Azure SQL cards in each region, every component stays at one clean service tier so the failover story dominates."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "All diagram graphics—gray normal arrows with bold protocol/delay typography, royal-blue failover arrows, and dashed Region outlines—are defined below without duplicating named card icons."
+        "evidence": "The key clarifies the neutral grey arrow ('Normal route or link: when protocol or delay'), the royal-blue arrow ('Failover route'), and the dashed border ('Region'), without echoing card icons already labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every stacked link caption breaks only its own connector cleanly, region titles and status notes anchor inside their respective dashed frames, and card labels stay tightly inside each tile."
+        "evidence": "Inline arrow labels sit inside unambiguous gaps in their respective connectors, region labels occupy the top-left interior of each dashed frame, and card labels sit beside their icons inside each grey rectangle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording stays consistent throughout: 'Shop traffic' and both region names match the headline verbatim, 'On failover' aligns with 'Failover route', and 'delayed' fits the key's 'protocol or delay'."
+        "evidence": "Diagram text mirrors the headline's terms ('Shop traffic', 'East US 2', 'West US 2') and pairs 'On failover' and 'delayed' cleanly with the legend's 'Failover route' and 'protocol or delay' phrasing."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or adjacent category labels exist here; the pure white canvas displays a compact five-card Azure failover diagram divided into two dashed region rectangles."
+        "evidence": "No category labels beside horizontal bars: the neutral-styled canvas shows a two-region failover schematic with five service cards and orthogonal connectors."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are introduced with full expansions in the subtitle, min and s are standard duration units, US belongs to Azure region names, and HTTPS and SQL are established industry acronyms."
+        "evidence": "The subtitle introduces both RTO and RPO in full, service-type headers use complete words (LOAD BALANCER, KUBERNETES, DATABASE), and only widely established codes (HTTPS, SQL, US) appear unexpanded."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Crisp black normal link captions, deep royal-blue failover labels, and dark neutral-gray region role notes maintain strong contrast against pure white."
+        "evidence": "Near-black regular-path text, vivid royal-blue failover text ('On failover / HTTPS', 'SQL'), and medium-dark neutral-grey region captions read cleanly against the white page."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All five architecture cards present visible bold titles: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+        "evidence": "Each of the five nodes displays a bold neo-grotesque name: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category headings and bold node names remain sharp and highly legible on the pale light-gray card fills."
+        "evidence": "Near-black category headings and bold service names sit on pale cool-grey node fills with crisp high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold black geometric sans title text, dark RTO/RPO subline copy, and dark-gray East US 2 and West US 2 headers with medium-dark status notes stand cleanly on white."
+        "evidence": "The bold black headline and dark-charcoal RTO/RPO line sit directly on pure white with very high contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar or area chart with a separate legend appears here; the bottom key defines directional normal and failover arrows plus dashed Region boundaries."
+        "evidence": "No stacked chart segments with a separate key: the bottom key describes route arrows and region boundaries for a cloud architecture slide."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The footer legend sits centered directly on the bare white canvas without any box, card, or decorative frame enclosing it."
+        "evidence": "The bottom legend lays out its three swatches and labels across the open white canvas without any surrounding box or shaded container."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Beyond color, dashed borders identify Region, while visibly heavier strokes, larger arrowheads, standby positioning in West US 2, and the direct 'On failover' label identify Failover route links."
+        "evidence": "Beyond colour, failover paths use heavier lines and bigger arrowheads alongside 'On failover' text in the Passive standby column, normal links use slimmer lines with 'Shop traffic' and 'Copies writes', and regions use a dashed box outline."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Crisp black legend text including bold 'protocol or delay' contrasts strongly against pure white across all three entries."
+        "evidence": "Legend labels are set in crisp black neo-grotesque type on pure white, well above WCAG AA requirements."
       }
     },
     "technical": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "Two dashed region containers spell out steady-state roles clearly: East US 2 is labelled 'Active until 3 failed probes' and West US 2 is labelled 'Passive standby'."
+        "evidence": "The two dashed slate boxes name 'East US 2' with role 'Active until 3 failed probes' on the left and 'West US 2' with role 'Passive standby' on the right."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A standalone horizontal slate-gray arrow marked 'Copies writes / delayed' carries replication straight from Azure SQL East to Azure SQL West independently of Front Door client routes."
+        "evidence": "Between the two database cards, a dedicated horizontal slate arrow points right from Azure SQL East to Azure SQL West labelled 'Copies writes' / 'delayed', independent of client HTTPS traffic."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "East US 2 is named in both the headline ('when East US 2 fails') and the left region container directly above its probe-failure rule: 'Active until 3 failed probes'."
+        "evidence": "The headline identifies East US 2 as the region that fails, the East US 2 boundary specifies the failure condition 'Active until 3 failed probes', and the sapphire failover arrow carries 'On failover'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Slate-gray normal arrows route traffic into Shop East and Azure SQL East, while thicker deep-blue failover arrows ('On failover / HTTPS' and 'SQL') serve Shop West and Azure SQL West, both defined in the key."
+        "evidence": "Both normal and failover traffic paths are fully traced and keyed: slate arrows route 'Shop traffic / HTTPS' through Shop East to Azure SQL East, while deep sapphire arrows route 'On failover / HTTPS' through Shop West and 'SQL' to Azure SQL West."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Both recovery commitments for the Shop workload appear in the subtitle with duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+        "evidence": "The subtitle beneath the heading states 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s', displaying both objectives with explicit units."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Five evenly abstracted service cards—Front Door load balancer, Shop East and West clusters, and Azure SQL East and West databases—keep the regional failover narrative clean and central."
+        "evidence": "Only global steering (Front Door), compute endpoints (Shop East, Shop West), and databases (Azure SQL East, Azure SQL West) appear in five uniform cards, keeping the failover narrative clear and consistent."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "The bottom key documents every diagram style—slate normal links with bold protocol/delay labels, deep-blue failover arrows, and dashed Region outlines—without repeating icons already named inside cards."
+        "evidence": "Every mark outside the named service cards is explained by the bottom key—slate arrow ('Normal route or link: when protocol or delay'), sapphire arrow ('Failover route'), and dashed box ('Region')—with no redundant entries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each two-line connector label interrupts its own arrow cleanly with generous space around surrounding tiles, and region titles sit clearly inside their respective dashed borders."
+        "evidence": "Connector labels sit squarely inside breaks along their own arrows, region titles and subtitles sit inside the upper-left corner of each dashed border, and node labels sit beside their icons inside each tinted tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain language aligns across headline, key, and diagram: 'Shop traffic' and region names mirror the title, 'On failover' matches 'Failover route', and 'delayed' matches the key's 'protocol or delay'."
+        "evidence": "The diagram keeps exact term alignment with the title ('Shop traffic', 'East US 2', 'West US 2') and matches the key's 'Failover route' and 'protocol or delay' wording through 'On failover' and 'delayed'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Category labels beside horizontal bars do not exist here; this pale blue-white technical slide connects a Front Door load balancer to two dashed Azure region frames containing two cards each."
+        "evidence": "No category labels beside horizontal bars: the technical-theme slide displays an infrastructure failover diagram with five pale-slate cards and orthogonal arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are expanded right in the subtitle, min and s denote standard durations, US appears inside official Azure region names, and HTTPS and SQL are established technical acronyms."
+        "evidence": "RTO and RPO are defined in full within the subtitle, card headers spell out LOAD BALANCER, KUBERNETES, and DATABASE completely, and only standard technical or region abbreviations (HTTPS, SQL, US) appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy-black normal route captions, deep steel-blue 'On failover / HTTPS' and 'SQL' text, and dark slate region role lines stand out sharply against the pale ice-white canvas."
+        "evidence": "Dark navy-charcoal normal captions, deep sapphire-blue failover captions ('On failover / HTTPS', 'SQL'), and cool dark-slate region subtitles read crisply on the faint cool-white canvas."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All five architecture tiles show unmistakable bold titles: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+        "evidence": "All five nodes carry bold visible titles next to their icons: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-black service categories and bold node titles read crisply against the soft cool-tinted card fills across all five nodes."
+        "evidence": "Deep navy-charcoal uppercase types and bold names stand out sharply over the light cool-slate card fills across all five service nodes."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark-navy headline type, dark RTO/RPO subtitle copy, and dark slate East US 2 and West US 2 titles with dark slate status lines contrast strongly on the pale blue-white surface."
+        "evidence": "The bold dark-navy headline and dark slate-charcoal RTO/RPO subtitle have strong contrast against the pale cool-white background."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart segments or separate stack key appear; the footer explains normal and failover directional arrows plus dashed Region frames on a failover diagram."
+        "evidence": "No stacked chart segments with a separate key: the legend below the diagram maps arrow styles and dashed region borders rather than stacked chart categories."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The centered bottom legend sits directly on the open pale ice-white background with no enclosing frame or decorative box."
+        "evidence": "The three legend items sit directly on the open cool-white canvas with no outer border or background box wrapping the key."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Even without hue, dashed outlines mark Region, while noticeably thicker lines, larger arrowheads, West US 2 standby placement, and the explicit 'On failover' caption distinguish Failover route arrows."
+        "evidence": "Failover connectors combine a visibly thicker line and bigger arrowhead with 'On failover' text on the Passive standby side, while normal routes use thinner lines with 'Shop traffic' and 'Copies writes' and Region uses a dashed rectangular border."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue-black legend copy including bold 'protocol or delay' maintains high contrast directly on the pale cool-white slide surface."
+        "evidence": "The legend copy sits in dark navy-charcoal directly on the pale cool-white canvas, comfortably exceeding WCAG AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:92b65ae61190057aa6570c7df52893298630d98bae7be39516e12b54e591ff5e",
+      "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+      "images": {
+        "clinical": "sha256:d90f15ad2a139b4270a36b2857eb6d7a98bc5cb563889dc0cb06fa2218417dd7",
+        "consulting": "sha256:8c25686ba24fc5f6a0e97dcce951e4d00b58b00eb09838dd56d4f9502622fcde",
+        "editorial": "sha256:89d9f71bb7987bdb7fb1d4eb3ceefc4a8e2cd5e5557d0085cd091a796800918b",
+        "midnight": "sha256:cdaead9e5c04ac60b3117c718343744bd8cc59238fb90b1890b4ce5590455213",
+        "neutral": "sha256:76ee8830135c33168936ea31da90cf98feb08a1217a13bd99ac2b3222ebca237",
+        "technical": "sha256:c0f312f8e93d26150b0514cfad3cbd39ae33e065253220132ceb7b431d9d4f03"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "Two dashed region frames clearly assign steady-state roles: East US 2 states 'Active until 3 failed probes' while West US 2 states 'Passive standby'."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A separate horizontal gray arrow labelled 'Copies writes / delayed' runs directly from Azure SQL East to Azure SQL West, fully distinct from Front Door client traffic."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "East US 2 is named in both the headline ('when East US 2 fails') and the left dashed box, which states the exact failover trigger: 'Active until 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Gray normal routing enters Shop East and Azure SQL East while thicker azure-blue failover routing ('On failover / HTTPS') enters Shop West and continues via SQL to Azure SQL West, with both styles named in the legend."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Directly beneath the Shop headline, both workload recovery commitments appear with units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Only five service-level nodes appear—Front Door load balancer, Shop East and West Kubernetes clusters, and Azure SQL East and West databases—keeping the failover path uncluttered and central."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "The footer explains the gray normal arrow with bold protocol/delay convention, the azure failover arrow, and the dashed Region box while skipping icons already named inside their cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every stacked connector label ('Shop traffic / HTTPS', 'On failover / HTTPS', 'Copies writes / delayed', 'SQL') sits squarely in a break along its own arrow, and region headings sit inside their dashed boundaries."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms match directly across title, legend, and labels: 'Shop traffic', 'East US 2', and 'West US 2' match the headline, 'On failover' aligns with 'Failover route', and 'delayed' reflects the key's 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or side category labels are present: this slide centers a compact five-card cloud failover diagram with two dashed region frames on a white background."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are spelled out where introduced in the subtitle, min and s are standard SI units, US belongs to Azure region names, and HTTPS and SQL are established protocol and database terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black normal connector copy, deep azure-blue 'On failover / HTTPS' and 'SQL' failover labels, and dark slate region role captions all maintain clear contrast against pure white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five architecture nodes display clear bold names: Front Door at top, Shop East and Azure SQL East on the left, and Shop West and Azure SQL West on the right."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal service categories ('LOAD BALANCER', 'KUBERNETES', 'DATABASE') and bold node titles read crisply against the pale cool-gray card rectangles."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark-slate title, crisp RTO/RPO subline, East US 2 and West US 2 labels, and dark slate status subheaders stand out clearly over the white background."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar or area chart with a separate legend appears; the bottom key defines normal versus failover arrows and the dashed Region boundary for a two-region failover diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three-item legend rests cleanly on the open white canvas below the two dashed region rectangles without any enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Beyond color, Region uses a dashed outline, and Failover route arrows carry a thicker shaft and larger arrowhead plus the explicit 'On failover' label directing traffic into West US 2 ('Passive standby')."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal legend copy including bold 'protocol or delay' contrasts strongly against the pure white slide surface."
+          }
+        },
+        "consulting": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "East US 2 is clearly identified as active production ('Active until 3 failed probes') while West US 2 is labelled 'Passive standby' inside its companion dashed rectangle."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "Steady-state database replication runs independently from Azure SQL East to Azure SQL West via a dedicated bottom horizontal arrow labelled 'Copies writes / delayed'."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "The affected region East US 2 is named in both the headline ('when East US 2 fails') and the left dashed outline directly above the switchover trigger 'Active until 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Normal traffic travels along the gray path to Shop East and Azure SQL East while failover traffic travels along the cobalt-blue 'On failover / HTTPS' path through Shop West to Azure SQL West, both named in the bottom key."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Both workload objectives sit beneath the headline as explicit durations with units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "A focused five-node topology—Front Door load balancer, two Shop Kubernetes endpoints, and two Azure SQL databases—maintains uniform service granularity so regional failover tells the whole story."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Every visual convention used—gray normal arrows with bold protocol/delay styling, blue failover arrows, and dashed Region outlines—is defined at bottom with zero duplication of named card icons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Connector labels sit squarely on their corresponding lines with clear spacing from cards, while region titles and card labels sit cleanly inside their own containers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Everyday wording stays unified between prose and labels: 'Shop traffic' echoes the title, 'On failover' echoes the key's 'Failover route', and 'Copies writes / delayed' matches 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category labels beside horizontal bars are absent; the figure arranges five warm-gray service cards across a Front Door load balancer and two dashed Azure region frames."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are expanded right in the subtitle, min and s are standard time units, US is part of Azure's region names, and HTTPS and SQL are established industry acronyms with no ad-hoc shortenings."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black normal route labels, saturated cobalt-blue failover annotations, and medium-dark gray region role lines remain sharp and high contrast over pure white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the five nodes displays a bold visible name beside its service icon: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black category headings and bold component names read effortlessly against the light warm-gray card backgrounds on all five tiles."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Heavy dark-navy headline type, dark RTO/RPO subline text, and dark-gray East US 2 and West US 2 titles with medium-dark role captions stand clearly against the white slide."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stacked bar or area chart using a separate key; the centered bottom legend documents normal arrows, failover arrows, and dashed regional containers."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "All three key entries float freely on the bare white background underneath the dashed region outlines without any surrounding box or border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Non-color cues pair every legend item to the diagram: dashed borders identify Region, while heavier shafts, enlarged arrowheads, standby placement, and 'On failover' text identify Failover route links."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black legend text including bold 'protocol or delay' delivers high readability directly over pure white."
+          }
+        },
+        "editorial": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "Inside its dashed outline, East US 2 reads 'Active until 3 failed probes' to indicate steady-state production, while West US 2 reads 'Passive standby' on the right."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A standalone warm-gray arrow marked 'Copies writes / delayed' connects Azure SQL East rightward to Azure SQL West along the bottom, independent of client routing."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "East US 2 is explicitly identified as the region that fails in the headline and carries the exact probe threshold directly inside its frame: 'Active until 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Warm-gray normal links trace traffic through Shop East to Azure SQL East while heavier rust-colored failover links trace 'On failover / HTTPS' through Shop West to Azure SQL West, with both paths keyed below."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "The subtitle states both recovery targets for the Shop workload with duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Keeping the figure to five matching service-level cards—Front Door, Shop East, Shop West, Azure SQL East, and Azure SQL West—keeps regional failover unmistakably the primary focus."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "All three visual marks used—normal warm-gray arrows with bold protocol/delay labels, burnt-sienna failover arrows, and dashed Region frames—are explained in the key without duplicating card-labelled icons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every arrow caption interrupts its own connector cleanly ('Shop traffic / HTTPS', 'On failover / HTTPS', 'SQL', 'Copies writes / delayed'), and region headings anchor the upper-left inside their dashed boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Label terms align cleanly with the accompanying slide text: 'Shop traffic' and region names echo the headline, 'On failover' matches 'Failover route', and 'delayed' fits the key's 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar categories exist here; this warm cream slide illustrates five sand-beige service cards linked across two dashed Azure regions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are defined verbatim in the subtitle, min and s follow standard duration notation, US belongs to Azure region names, and HTTPS and SQL are standard technical acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Deep charcoal normal labels, rich burnt-sienna failover labels, and dark warm-taupe region status notes all stand out clearly over the light cream canvas."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five cards bear bold readable names next to their icons: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal categories and bold service titles contrast crisply against the pale beige card rectangles across all five nodes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark-charcoal title typography, dark RTO/RPO subtitle text, and dark warm-gray East US 2 and West US 2 headings with muted-dark status lines read cleanly on warm cream."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart segments or separate stack legend appear; the footer maps arrow styles and dashed regional boundaries for an architecture failover diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The legend sits open and unframed on the warm cream canvas below the dashed region boxes with no decorative border enclosing it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Even in monochrome, dashed outlines identify Region, while visibly thicker strokes, larger arrowheads, West US 2 standby positioning, and the 'On failover' label separate Failover route links from normal links."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black legend text including bold 'protocol or delay' contrasts strongly against the pale cream canvas."
+          }
+        },
+        "midnight": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "The left dashed enclosure names East US 2 as 'Active until 3 failed probes' while the right dashed enclosure names West US 2 as 'Passive standby', separating production from standby at a glance."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A dedicated horizontal light-gray arrow labelled 'Copies writes / delayed' connects Azure SQL East to Azure SQL West along the bottom without crossing client request paths."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "Both the white headline ('when East US 2 fails') and the East US 2 box subline ('Active until 3 failed probes') identify the failing region and state the probe-failure switching trigger."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Light-gray normal links route traffic from Front Door to Shop East and Azure SQL East, while thicker sky-blue failover links ('On failover / HTTPS' and 'SQL') serve Shop West and Azure SQL West, with both named in the footer."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Below the Shop title, both recovery targets are printed with explicit duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Five evenly scoped service tiles—Front Door load balancer, Shop East and West clusters, and Azure SQL East and West databases—keep the luminous failover flow front and center."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Three bottom entries explain light-gray normal arrows with bold protocol/delay text, sky-blue failover arrows, and dashed Region frames while leaving card-labelled icons unrepeated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Stacked route captions sit centered inside clean gaps along their respective connectors, region headers sit top-left inside their dashed boxes, and card copy stays contained inside each dark tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms match consistently across title, key, and diagram: 'Shop traffic' and region names mirror the title, 'On failover' mirrors 'Failover route', and 'delayed' aligns with the key's 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar labels appear on this midnight-navy slide; it lays out five dark slate architecture cards across a Front Door load balancer and two dashed Azure regions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are expanded in full inside the subtitle, min and s follow standard duration units, US belongs to Azure's region names, and HTTPS and SQL are established technical acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Crisp white normal route captions, bright sky-blue 'On failover / HTTPS' and 'SQL' text, and light cool-slate region role notes stand out sharply against the deep midnight-navy background."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card prints a bold white name beside its icon: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Crisp white node titles and bright off-white service categories ('LOAD BALANCER', 'KUBERNETES', 'DATABASE') contrast cleanly over the dark slate-navy card surfaces."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bright white display headline text, crisp off-white RTO/RPO subline copy, silver-white East US 2 and West US 2 headers, and light slate role text all contrast cleanly against deep navy."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Absent a stacked bar or area chart with a separate legend; the footer explains normal and failover connector arrows plus dashed Region frames on a dark failover topology."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The centered key rests directly on the open midnight-navy background below the region frames with no surrounding box or border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Without relying on hue, Region uses a dashed outline, while Failover route connectors feature visibly thicker lines, larger arrowheads, standby-side placement in West US 2, and direct 'On failover' wording."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Bright white legend copy—including bold 'protocol or delay'—reads cleanly with high contrast directly against the dark midnight-navy canvas."
+          }
+        },
+        "neutral": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "East US 2 is marked 'Active until 3 failed probes' for steady-state serving, whereas West US 2 on the right is explicitly designated 'Passive standby'."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "Steady-state data copying is shown by an independent bottom gray arrow labelled 'Copies writes / delayed' running directly from Azure SQL East to Azure SQL West."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "East US 2 is named in the top headline ('when East US 2 fails') and paired inside its dashed border with the exact probe trigger: 'Active until 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Gray normal links carry Shop traffic into Shop East and Azure SQL East while royal-blue failover links ('On failover / HTTPS' and 'SQL') carry traffic into Shop West and Azure SQL West, with both paths keyed below."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Right under the Shop headline, both objectives appear with explicit time units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Limiting the architecture to five uniform cloud-service nodes—Front Door, Shop East, Shop West, Azure SQL East, and Azure SQL West—keeps regional failover unmistakably the lead story."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "All diagram graphics—gray normal arrows with bold protocol/delay typography, royal-blue failover arrows, and dashed Region outlines—are defined below without duplicating named card icons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every stacked link caption breaks only its own connector cleanly, region titles and status notes anchor inside their respective dashed frames, and card labels stay tightly inside each tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording stays consistent throughout: 'Shop traffic' and both region names match the headline verbatim, 'On failover' aligns with 'Failover route', and 'delayed' fits the key's 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or adjacent category labels exist here; the pure white canvas displays a compact five-card Azure failover diagram divided into two dashed region rectangles."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are introduced with full expansions in the subtitle, min and s are standard duration units, US belongs to Azure region names, and HTTPS and SQL are established industry acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Crisp black normal link captions, deep royal-blue failover labels, and dark neutral-gray region role notes maintain strong contrast against pure white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five architecture cards present visible bold titles: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black category headings and bold node names remain sharp and highly legible on the pale light-gray card fills."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black geometric sans title text, dark RTO/RPO subline copy, and dark-gray East US 2 and West US 2 headers with medium-dark status notes stand cleanly on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar or area chart with a separate legend appears here; the bottom key defines directional normal and failover arrows plus dashed Region boundaries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The footer legend sits centered directly on the bare white canvas without any box, card, or decorative frame enclosing it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Beyond color, dashed borders identify Region, while visibly heavier strokes, larger arrowheads, standby positioning in West US 2, and the direct 'On failover' label identify Failover route links."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Crisp black legend text including bold 'protocol or delay' contrasts strongly against pure white across all three entries."
+          }
+        },
+        "technical": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "Two dashed region containers spell out steady-state roles clearly: East US 2 is labelled 'Active until 3 failed probes' and West US 2 is labelled 'Passive standby'."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A standalone horizontal slate-gray arrow marked 'Copies writes / delayed' carries replication straight from Azure SQL East to Azure SQL West independently of Front Door client routes."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "East US 2 is named in both the headline ('when East US 2 fails') and the left region container directly above its probe-failure rule: 'Active until 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Slate-gray normal arrows route traffic into Shop East and Azure SQL East, while thicker deep-blue failover arrows ('On failover / HTTPS' and 'SQL') serve Shop West and Azure SQL West, both defined in the key."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Both recovery commitments for the Shop workload appear in the subtitle with duration units: Recovery time objective (RTO) 5 min and Recovery point objective (RPO) 5 s."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Five evenly abstracted service cards—Front Door load balancer, Shop East and West clusters, and Azure SQL East and West databases—keep the regional failover narrative clean and central."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "The bottom key documents every diagram style—slate normal links with bold protocol/delay labels, deep-blue failover arrows, and dashed Region outlines—without repeating icons already named inside cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each two-line connector label interrupts its own arrow cleanly with generous space around surrounding tiles, and region titles sit clearly inside their respective dashed borders."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain language aligns across headline, key, and diagram: 'Shop traffic' and region names mirror the title, 'On failover' matches 'Failover route', and 'delayed' matches the key's 'protocol or delay'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Category labels beside horizontal bars do not exist here; this pale blue-white technical slide connects a Front Door load balancer to two dashed Azure region frames containing two cards each."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are expanded right in the subtitle, min and s denote standard durations, US appears inside official Azure region names, and HTTPS and SQL are established technical acronyms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy-black normal route captions, deep steel-blue 'On failover / HTTPS' and 'SQL' text, and dark slate region role lines stand out sharply against the pale ice-white canvas."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five architecture tiles show unmistakable bold titles: Front Door, Shop East, Azure SQL East, Shop West, and Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue-black service categories and bold node titles read crisply against the soft cool-tinted card fills across all five nodes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark-navy headline type, dark RTO/RPO subtitle copy, and dark slate East US 2 and West US 2 titles with dark slate status lines contrast strongly on the pale blue-white surface."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart segments or separate stack key appear; the footer explains normal and failover directional arrows plus dashed Region frames on a failover diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The centered bottom legend sits directly on the open pale ice-white background with no enclosing frame or decorative box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Even without hue, dashed outlines mark Region, while noticeably thicker lines, larger arrowheads, West US 2 standby placement, and the explicit 'On failover' caption distinguish Failover route arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue-black legend copy including bold 'protocol or delay' maintains high contrast directly on the pale cool-white slide surface."
+          }
+        }
+      }
+    }
+  ]
 }
