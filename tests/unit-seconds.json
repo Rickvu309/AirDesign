@@ -1005,6 +1005,8 @@
   "packages/taste/src/roadmap-block.test.ts": 1.2,
   "packages/taste/src/role-contrast.test.ts": 0.7,
   "packages/taste/src/rollout-map-block.test.ts": 1.3,
+  "packages/taste/src/saved-decks/full.test.ts": 55.2,
+  "packages/taste/src/saved-decks/sample.test.ts": 9.2,
   "packages/taste/src/scale-bar.test.ts": 0.7,
   "packages/taste/src/scales-blocks.test.ts": 1.4,
   "packages/taste/src/scatter-block.test.ts": 1,
