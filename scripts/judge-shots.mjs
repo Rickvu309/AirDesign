@@ -236,7 +236,13 @@ export default async function drive(kit) {
       for (const { slide, image, specimens, part } of slides) {
         await thumbs.nth(order.indexOf(slide)).click()
         await canvas.focus()
+        await page.keyboard.press("Shift+Digit1")
+        await expect(canvas).toHaveAttribute("data-canvas-fit", "true")
+        await paint.evaluate(
+          () => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))),
+        )
         await page.keyboard.press("Shift+Digit0")
+        await expect(canvas).toHaveAttribute("data-canvas-fit", "false")
         await page.mouse.move(5, 5)
         await expect(page.locator("[data-fonts-pending], [data-font-pending]")).toHaveCount(0, { timeout: 30_000 })
         await expect(paint.locator('[data-paint="image"]')).toHaveCount(picturesOn(doom, fold, slide), {
