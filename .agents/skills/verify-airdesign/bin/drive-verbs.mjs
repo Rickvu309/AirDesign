@@ -1,18 +1,17 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
-import path from "node:path"
 import { settle } from "./browser.mjs"
-import { ariaNames, clickable, describeControl, nearest, regions } from "./drive-steps.mjs"
+import { ariaNames, clickable, describeControl, fullNames, nearest, regions } from "./drive-steps.mjs"
 import { connectOutsideAgent } from "../journeys/aira-panel.mjs"
 import { readDoom } from "../look/doom-deck.mjs"
 
 const proofAccount = "drive@example.com"
-const openWait = 30_000
 
 class Miss extends Error {
-  constructor(looked, instead) {
+  constructor(looked, instead, meant = []) {
     super(`looked for ${looked}`)
     this.looked = looked
     this.instead = instead
+    this.meant = meant
   }
 }
 
@@ -26,10 +25,7 @@ const control = (page, { role, name }) => {
     .or(page.getByLabel(name, { exact: true }))
 }
 
-async function onPage(page, role) {
-  const names = ariaNames(await page.locator("body").ariaSnapshot())
-  return names.filter((each) => role === undefined || each.role === role).map((each) => `${each.role} "${each.name}"`)
-}
+const said = (each) => `${each.role} "${each.name}"`
 
 async function visible(page, wanted, timeout) {
   const found = control(page, wanted).filter({ visible: true }).first()
@@ -38,8 +34,14 @@ async function visible(page, wanted, timeout) {
     () => false,
   )
   if (shown) return found
-  const instead = await onPage(page, wanted.role)
-  throw new Miss(describeControl(wanted), nearest(wanted.name, instead))
+  const names = ariaNames(await page.locator("body").ariaSnapshot()).filter(
+    (each) => wanted.role === undefined || each.role === wanted.role,
+  )
+  throw new Miss(
+    describeControl(wanted),
+    nearest(wanted.name, names.map(said)),
+    fullNames(wanted.name, names).map(said),
+  )
 }
 
 async function saved(ctx) {
@@ -135,31 +137,33 @@ async function signedIn(ctx, email = proofAccount) {
 
 async function openEditor(ctx, address) {
   const { page } = ctx
-  await page.goto(address, { timeout: openWait })
-  if (address === "/s") await page.waitForURL((url) => /^\/s\/[^/]+/.test(url.pathname), { timeout: openWait })
+  await page.goto(address, { timeout: ctx.openTimeout })
+  if (address === "/s") await page.waitForURL((url) => /^\/s\/[^/]+/.test(url.pathname), { timeout: ctx.openTimeout })
   const deck = /^\/s\/([^/?#]+)/.exec(new URL(page.url()).pathname)?.[1]
   if (deck === undefined) return `at ${new URL(page.url()).pathname}`
   await deckShown(ctx, deck)
-  await settleWithin(ctx, openWait)
+  await settleWithin(ctx, ctx.openTimeout)
   ctx.deck = deck
   remember(ctx, { last: { deck, email: ctx.email } })
   return `deck ${deck}`
 }
 
 async function deckShown(ctx, deck) {
-  const shown = ctx.page.locator(`[data-editor-ready="${deck}"], [data-mobile-deck]`).first()
-  const ready = await shown.waitFor({ timeout: openWait }).then(
+  const { page } = ctx
+  const shown = page.locator(`[data-editor-ready="${deck}"], [data-mobile-deck], [data-not-found]`).first()
+  const ready = await shown.waitFor({ timeout: ctx.openTimeout }).then(
     () => true,
     () => false,
   )
-  if (!ready)
-    throw new Miss(`deck ${deck} in the editor or the phone view`, [
-      (await ctx.page
-        .locator("h1")
-        .first()
-        .textContent({ timeout: 1000 })
-        .catch(() => undefined)) ?? "a page with no heading",
-    ])
+  const missing = ready && (await shown.getAttribute("data-not-found")) !== null
+  if (ready && !missing) return
+  const heading = await page
+    .locator("h1")
+    .first()
+    .textContent({ timeout: 1000 })
+    .catch(() => undefined)
+  const waited = missing ? "" : ` after ${String(ctx.openTimeout)} ms`
+  throw new Miss(`deck ${deck} in the editor or the phone view`, [`${heading ?? "a page with no heading"}${waited}`])
 }
 
 async function settleWithin(ctx, timeout) {
@@ -171,23 +175,21 @@ async function settleWithin(ctx, timeout) {
   }
 }
 
-async function picture(ctx, step) {
+async function shotOf(ctx, step) {
   const { page } = ctx
-  ctx.shots += 1
+  if (step.clip) return { clip: step.clip }
+  if (step.layer) return { of: (await layer(ctx, step.layer)).at }
+  if (step.control) return { of: await visible(page, step.control, ctx.timeout) }
+  if (regions[step.region] === null) return {}
+  const region = page.locator(regions[step.region]).first()
+  if ((await region.count()) === 0) throw new Miss(`the ${step.region} (${regions[step.region]})`, ["not on this page"])
+  return { of: region }
+}
+
+async function picture(ctx, step) {
   const label = step.label ?? step.region ?? (step.layer ? "layer" : step.control ? step.control.role : "region")
-  const file = path.join(ctx.out, `${String(ctx.shots).padStart(2, "0")}-${label}.png`)
-  await settleWithin(ctx, ctx.timeout)
-  if (step.clip) await page.screenshot({ path: file, clip: step.clip, animations: "disabled" })
-  else if (step.layer) await (await layer(ctx, step.layer)).at.screenshot({ path: file, animations: "disabled" })
-  else if (step.control) await (await visible(page, step.control, ctx.timeout)).screenshot({ path: file })
-  else if (regions[step.region] === null) await page.screenshot({ path: file, animations: "disabled" })
-  else {
-    const region = page.locator(regions[step.region]).first()
-    if ((await region.count()) === 0)
-      throw new Miss(`the ${step.region} (${regions[step.region]})`, ["not on this page"])
-    await region.screenshot({ path: file, animations: "disabled" })
-  }
-  return file
+  const shot = await shotOf(ctx, step)
+  return `${await ctx.kit.capture(label, shot)}.png`
 }
 
 async function agent(ctx, given) {
@@ -226,9 +228,13 @@ const verbs = {
     await signedIn(ctx, step.email)
     return ctx.email
   },
-  "new-deck": async (ctx) => {
+  "new-deck": async (ctx, step) => {
     await signedIn(ctx, ctx.email ?? proofAccount)
-    return openEditor(ctx, "/s")
+    if (step.style === undefined && step.format === undefined) return openEditor(ctx, "/s")
+    ctx.deck = undefined
+    const fields = JSON.stringify({ style: step.style, format: step.format })
+    await agent(ctx, `createDeck(${fields})`)
+    return openEditor(ctx, `/s/${ctx.deck}`)
   },
   open: async (ctx, step) => {
     if (step.to === "last") {
@@ -310,7 +316,7 @@ const verbs = {
     return undefined
   },
   reload: async (ctx) => {
-    await ctx.page.reload({ timeout: openWait })
+    await ctx.page.reload({ timeout: ctx.openTimeout })
     if (ctx.deck !== undefined && new URL(ctx.page.url()).pathname.startsWith("/s/")) await deckShown(ctx, ctx.deck)
     return undefined
   },
@@ -328,28 +334,19 @@ export async function runSteps(ctx, steps) {
       results.push({ n, step: step.said, ok: true, ms: Math.round(performance.now() - started), picture, value })
     } catch (error) {
       const ms = Math.round(performance.now() - started)
-      const file = path.join(ctx.out, `${String(n).padStart(2, "0")}-failed.png`)
-      const shotTaken = await ctx.page.screenshot({ path: file }).then(
-        () => file,
-        () => undefined,
-      )
-      const aria = path.join(ctx.out, `${String(n).padStart(2, "0")}-failed.aria.txt`)
-      const ariaSaved = await ctx.page
-        .locator("body")
-        .ariaSnapshot()
-        .then((text) => (writeFileSync(aria, text), aria))
-        .catch(() => undefined)
+      const stem = await ctx.kit.capture("failed").catch(() => undefined)
       const missed = error instanceof Miss
       results.push({
         n,
         step: step.said,
         ok: false,
         ms,
-        picture: shotTaken,
+        picture: stem && `${stem}.png`,
         error: {
           looked: missed ? error.looked : step.said,
           instead: missed ? error.instead : [String(error?.message ?? error).split("\n")[0]],
-          page: ariaSaved,
+          meant: missed ? error.meant : [],
+          page: stem && `${stem}.aria.txt`,
         },
       })
       for (const rest of steps.slice(index + 1)) results.push({ n: results.length + 1, step: rest.said, skipped: true })

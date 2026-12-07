@@ -5,7 +5,7 @@ export const usage = [
   "verify-airdesign sign-in <run> [--email e]  sign in through the real email code; prints the cookie",
   "verify-airdesign api <run> <route> [json] [--cookie c]  POST a deckRoutes entry; saves the answer",
   "verify-airdesign journey <run> <name|file>  run journeys/<name>.mjs, or a scratch .mjs by its path; saves screenshots",
-  "verify-airdesign drive <run> <step>... [--steps file] [--json] [--timeout ms] [--out dir]",
+  "verify-airdesign drive <run> <step>... [--steps file] [--json] [--timeout ms] [--help]",
   "                                            drive the app with short steps; prints each picture; 1 a step failed, 2 setup",
   "verify-airdesign drive <step>... [--base ref] [--before-run run] [--after-run run] [--keep]",
   "                                            the same steps on the base and on this change; paired pictures",

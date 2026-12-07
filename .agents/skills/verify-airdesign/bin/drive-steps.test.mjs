@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { ariaNames, nearest, parseStep, parseSteps } from "./drive-steps.mjs"
+import { ariaNames, fullNames, grammar, nearest, parseStep, parseSteps } from "./drive-steps.mjs"
 
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
 const step = (text) => {
@@ -16,6 +16,13 @@ const step = (text) => {
 describe("drive steps", () => {
   it("reads a person's steps as a few words each", () => {
     expect(step("new deck")).toEqual({ verb: "new-deck" })
+    expect(step("new deck style consulting format standard")).toEqual({
+      verb: "new-deck",
+      style: "consulting",
+      format: "standard",
+    })
+    expect(step("new deck format wide")).toEqual({ verb: "new-deck", format: "wide" })
+    expect(parseStep("new deck format square").ok).toBe(false)
     expect(step("sign in as ada@example.com")).toEqual({ verb: "sign-in", email: "ada@example.com" })
     expect(step("click Add slide")).toMatchObject({ target: { kind: "control", name: "Add slide" }, count: 1 })
     expect(step("click tab Export")).toMatchObject({ target: { kind: "control", role: "tab", name: "Export" } })
@@ -72,7 +79,10 @@ describe("drive steps", () => {
     expect(read.ok).toBe(false)
     expect(read.message).toContain('cannot read step "jump to slide 3"')
     expect(read.message).toContain("press <chord>")
-    expect(parseSteps(["", " "])).toEqual({ ok: false, message: "name at least one step" })
+    const none = parseSteps(["", " "])
+    expect(none.ok).toBe(false)
+    expect(none.message).toMatch(/^name at least one step\./)
+    expect(none.message).toContain("press <chord>")
   })
 })
 
@@ -90,6 +100,18 @@ describe("what a failed step shows instead", () => {
     expect(names).toContainEqual({ role: "button", name: 'Say "hi"' })
     const shown = names.map((each) => `${each.role} "${each.name}"`)
     expect(nearest("Add slides", shown, 2)).toEqual(['button "Add slide"', 'button "Present"'])
+  })
+})
+
+describe("a name that holds the words but is not them", () => {
+  it("is offered as what the step may have meant, never matched", () => {
+    const shown = [
+      { role: "button", name: "Slide 2 of 2" },
+      { role: "button", name: "Slide 1 of 2" },
+      { role: "button", name: "Slide 2" },
+    ]
+    expect(fullNames("Slide 2", shown)).toEqual([{ role: "button", name: "Slide 2 of 2" }])
+    expect(fullNames("slide", shown)).toHaveLength(3)
   })
 })
 
@@ -117,6 +139,25 @@ describe("verify-airdesign drive", () => {
     const answer = run(["gone-run", "new deck"])
     expect(answer.status).toBe(2)
     expect(answer.stderr).toContain("no running instance for run gone-run; start one with verify-airdesign launch")
+  })
+
+  const everyStep = (text) => {
+    for (const line of grammar.filter((each) => !each.startsWith(" "))) expect(text).toContain(line.split(/\s{2,}/)[0])
+    expect(text).toContain("verify-airdesign drive <run> 'new deck'")
+  }
+
+  it("prints every step and an example for --help, and exits 0", () => {
+    const answer = run(["--help"])
+    expect(answer.status).toBe(0)
+    everyStep(answer.stdout)
+    expect(answer.stdout).toContain("Names match in full")
+  })
+
+  it("prints every step and an example when no step is named, and exits 2", () => {
+    const answer = run(["some-run"])
+    expect(answer.status).toBe(2)
+    expect(answer.stderr).toContain("name at least one step")
+    everyStep(answer.stderr)
   })
 
   it("exits 2 for a flag it does not know", () => {

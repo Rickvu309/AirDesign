@@ -301,11 +301,11 @@ export async function journeyKit({ run, name, page, context }) {
       )
       return answer
     },
-    async capture(label) {
+    async capture(label, { of = page, clip } = {}) {
       step += 1
       const stem = path.join(out, `${String(step).padStart(2, "0")}-${label}`)
       await settle(page)
-      await page.screenshot({ path: `${stem}.png`, animations: "disabled" })
+      await of.screenshot({ path: `${stem}.png`, animations: "disabled", ...(clip === undefined ? {} : { clip }) })
       writeFileSync(`${stem}.aria.txt`, await page.locator("body").ariaSnapshot())
       return stem
     },
