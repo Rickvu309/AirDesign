@@ -1,5 +1,7 @@
 # Export a PDF
 
+After: slide-size
+
 `tests/browser/export-pdf.spec.ts` holds the dialog and printed pages; `pnpm check:pdf` checks the sample deck.
 
 ## Gotchas

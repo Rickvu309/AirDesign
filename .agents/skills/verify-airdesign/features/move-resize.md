@@ -1,5 +1,7 @@
 # Move and resize an element
 
+After: navigate-zoom-pan
+
 `tests/browser/editor.spec.ts`, `editor-transform.spec.ts`, `editor-arrange.spec.ts` and `editor-arrange-keys.spec.ts` hold select, move, resize, rotate, snap, duplicate, paste and nudge.
 
 ## Gotchas

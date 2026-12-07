@@ -1,5 +1,7 @@
 # Add a picture
 
+After: element-edits
+
 `tests/browser/editor-picture.spec.ts` holds drop, paste, refusal, upload and undo; `editor-crop.spec.ts` holds crop.
 
 ## Gotchas

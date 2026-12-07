@@ -1,5 +1,7 @@
 # Grid view
 
+After: deck-view
+
 `tests/browser/editor-slide-grid.spec.ts` and the `tests/browser/grid-*.spec.ts` specs hold the behaviour.
 
 ## Gotchas

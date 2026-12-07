@@ -1,5 +1,7 @@
 # Bring an element forward or send it backward
 
+After: shape-insert
+
 `tests/browser/editor-arrange.spec.ts` and `editor-arrange-keys.spec.ts` hold the bracket keys.
 
 ## Gotchas

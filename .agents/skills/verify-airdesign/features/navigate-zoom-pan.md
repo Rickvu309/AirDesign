@@ -1,5 +1,7 @@
 # Zoom and pan the slide
 
+After: keep-typed-text
+
 `tests/browser/editor-view.spec.ts` holds the zoom keys, wheel zoom and panning; `editor-page.spec.ts` holds the zoom menu.
 
 ## Gotchas

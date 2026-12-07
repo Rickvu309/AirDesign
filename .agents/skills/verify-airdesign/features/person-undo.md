@@ -1,6 +1,8 @@
 # Undo and redo the person's edits
 
-`packages/live/src/doom-deck.test.ts`, `doom-undo-chain.test.ts` and `doom-undo-run.test.ts` hold undo steps; browser specs such as `tests/browser/editor.spec.ts` undo through the keys; journey `calendar-undo` runs two undo and redo cycles on a calendar deck.
+After: slide-commands
+
+`packages/live/src/doom-deck.test.ts`, `doom-undo-chain.test.ts` and `doom-undo-run.test.ts` hold undo steps; browser specs such as `tests/browser/editor.spec.ts` undo through the keys; journey `calendar-undo` undoes and redoes an agent's calendar insert, which is a run, not a person's edit.
 
 ## Gotchas
 

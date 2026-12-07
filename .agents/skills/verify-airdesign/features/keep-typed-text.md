@@ -1,5 +1,7 @@
 # Keep edits on the device and paint from it
 
+After: deck-names
+
 `packages/live/src/doom-deck.test.ts`, `device-account.test.ts` and `tests/browser/editor-offline-tabs.spec.ts` hold the queue, replay and account scoping.
 
 ## Gotchas

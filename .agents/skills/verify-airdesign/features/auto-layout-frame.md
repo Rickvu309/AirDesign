@@ -1,5 +1,7 @@
 # Auto layout frames
 
+After: group-elements
+
 `tests/browser/editor-design.spec.ts`, `tests/browser/editor-remove-auto-layout.spec.ts` and `packages/doom/src/intent-layout.test.ts` hold the behaviour; look states `frame-*` open `autoRow` or `nestedFrames` from `../look/doom-canvas.mjs`.
 
 ## Gotchas
