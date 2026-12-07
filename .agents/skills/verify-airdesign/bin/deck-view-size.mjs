@@ -3,11 +3,16 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSyn
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { createHash } from "node:crypto"
 import { gzipSync } from "node:zlib"
 import { baseTree, installIn } from "./proof.mjs"
 
 const cacheFile = path.join(os.homedir(), ".cache", "airdesign", "deck-view-size.json")
 const entry = "deck-view.html"
+export const probeVersion = createHash("sha256")
+  .update(readFileSync(fileURLToPath(import.meta.url)))
+  .digest("hex")
+  .slice(0, 12)
 
 export function deckViewFiles(manifest) {
   const start = manifest[entry]
@@ -64,15 +69,16 @@ export function measure(repo, scratch) {
 
 const readCache = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {})
 
-export function baseSize(repo, commit, scratch, { cache = cacheFile, measureAt = measure } = {}) {
-  const known = readCache(cache)[commit]
+export function baseSize(repo, commit, scratch, { cache = cacheFile, measureAt = measure, probe = probeVersion } = {}) {
+  const key = `${commit} ${probe}`
+  const known = readCache(cache)[key]
   if (known !== undefined) return { ...known, cached: true }
   const dir = baseTree(repo, commit, [], path.join(scratch, "trees"))
   try {
     installIn(dir)
     const size = measureAt(dir, path.join(scratch, `base-${commit.slice(0, 12)}`))
     mkdirSync(path.dirname(cache), { recursive: true })
-    writeFileSync(cache, `${JSON.stringify({ ...readCache(cache), [commit]: size }, null, 2)}\n`)
+    writeFileSync(cache, `${JSON.stringify({ ...readCache(cache), [key]: size }, null, 2)}\n`)
     return { ...size, cached: false }
   } finally {
     execFileSync("git", ["worktree", "remove", "--force", dir], { cwd: repo, stdio: "ignore" })

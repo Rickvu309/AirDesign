@@ -33,16 +33,22 @@ describe("the deck view bundle", () => {
     expect(growth({ bytes: 1000 }, { bytes: 1020 })).toBeCloseTo(0.02)
   })
 
-  it("reads the base's size from the cache by commit without building", () => {
+  it("reads the base's size from the cache by commit and probe version without building", () => {
     const folder = mkdtempSync(path.join(os.tmpdir(), "deck-view-size-"))
     try {
       const cache = path.join(folder, "cache.json")
-      writeFileSync(cache, JSON.stringify({ abc: { bytes: 10, gzip: 5, files: 1 } }))
+      writeFileSync(cache, JSON.stringify({ "abc v1": { bytes: 10, gzip: 5, files: 1 } }))
       const measureAt = () => {
         throw new Error("built the base")
       }
-      expect(baseSize(".", "abc", folder, { cache, measureAt })).toEqual({ bytes: 10, gzip: 5, files: 1, cached: true })
-      expect(JSON.parse(readFileSync(cache, "utf8"))).toHaveProperty("abc")
+      expect(baseSize(".", "abc", folder, { cache, measureAt, probe: "v1" })).toEqual({
+        bytes: 10,
+        gzip: 5,
+        files: 1,
+        cached: true,
+      })
+      expect(JSON.parse(readFileSync(cache, "utf8"))).toHaveProperty(["abc v1"])
+      expect(() => baseSize(".", "abc", folder, { cache, measureAt, probe: "v2" })).toThrow()
     } finally {
       rmSync(folder, { recursive: true, force: true })
     }

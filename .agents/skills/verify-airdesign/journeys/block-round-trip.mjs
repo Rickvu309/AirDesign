@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { writeFile } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { runPoppler } from "../bin/browser.mjs"
 import { colorCopy, exportCopy, fillCopy, fillWords, templateCopy } from "../bin/product-copy.mjs"
@@ -10,6 +10,12 @@ const first = "Germany brings in the most revenue"
 const second = "Germany leads European revenue"
 const navy = "1F4E79"
 const savedNavy = colorCopy.hexName(navy.toLowerCase())
+const navyChannels = [0, 2, 4].map((at) => Number.parseInt(navy.slice(at, at + 2), 16))
+
+const fillsIn = (svg) =>
+  [...svg.matchAll(/fill="rgb\(([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)%\)"/g)].map((match) =>
+    match.slice(1).map((percent) => Math.round(Number(percent) * 2.55)),
+  )
 
 export default async function drive(kit) {
   const { page, capture, note } = kit
@@ -94,6 +100,13 @@ export default async function drive(kit) {
   const text = runPoppler("pdftotext", [pdfPath, "-"], { encoding: "utf8" })
   expect(text).toContain(first)
   expect(text).not.toContain(second)
+  const svgPath = join(dirname(pdfPath), "round-trip-slide.svg")
+  runPoppler("pdftocairo", ["-svg", "-f", "2", "-l", "2", pdfPath, svgPath])
+  const fills = fillsIn(await readFile(svgPath, "utf8"))
+  const near = (fill) => fill.every((channel, at) => Math.abs(channel - navyChannels[at]) <= 1)
+  expect(fills.some(near), `the PDF's slide paints the person's ${navy}; its fills: ${JSON.stringify(fills)}`).toBe(
+    true,
+  )
   await page.evaluate(() => dispatchEvent(new Event("afterprint")))
-  note(`The PDF export holds the title after the agent's undo, "${first}".`)
+  note(`The PDF export holds the title after the agent's undo, "${first}", and paints the recoloured bar ${navy}.`)
 }
