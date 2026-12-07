@@ -142,18 +142,6 @@ export async function partCatalog(repo, wanted = []) {
           undefined,
           hard,
         )
-    if (wanted.includes("value-axis") && block === "column")
-      draw(
-        {
-          rows: [
-            ["Q1", 65],
-            ["Q2", 42],
-          ],
-          focus: "",
-        },
-        undefined,
-        "Empty text",
-      )
     if (!wanted.some((name) => usedBy.get(name)?.has(block))) continue
     for (const [title, replacement, figure = replacement] of textCases) {
       for (const props of blockTextChanges(definition.props, sample, replacement, figure)) {
@@ -227,7 +215,7 @@ function collect(root, { specimens, calls, direct, partNamesOf, block, hard, raw
   const visit = (node, plot) => {
     for (const name of partNamesOf(node)) {
       const samples = specimens.get(name)
-      if (!samples || (hard && name === "value-axis" && !["pareto", "column"].includes(block))) continue
+      if (!samples || (hard && name === "value-axis" && block !== "pareto")) continue
       const call = direct.get(node)
       const named = calls.get(name)
       const props = call?.name === name ? call.props : (named?.get(node.name) ?? named?.get("") ?? {})

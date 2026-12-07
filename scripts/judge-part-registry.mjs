@@ -10,6 +10,7 @@ import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { pointSpecimens } from "./judge-point-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
 import { gridlineSpecimens } from "./judge-gridline-specimens.mjs"
+import { valueAxisSpecimens } from "./judge-value-axis-specimens.mjs"
 
 import { bubbleSpecimens } from "./judge-bubble-specimens.mjs"
 import { calloutSpecimens } from "./judge-callout-specimens.mjs"
@@ -139,6 +140,7 @@ export const specimenRegistry = {
   swimlane: swimlaneSpecimens,
   swatch: swatchSpecimens,
   "step-line": stepLineSpecimens,
+  "value-axis": valueAxisSpecimens,
   slice: sliceSpecimens,
   "range-bar": rangeBarSpecimens,
   "reference-line": referenceLineSpecimens,

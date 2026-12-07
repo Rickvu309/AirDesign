@@ -466,7 +466,7 @@ const layouts = new Map([
   ["titled-box", { ...captionSizes, emptyHeight: 96, rowExtras: { "Long text": 30 }, specimenScales: [1, 1, 0.97] }],
   ["time-axis", { ...byColumn, explicitHardCases: true, emptyTitle: "No dates", emptyHeight: 64 }],
   ["track", { ...byColumn, explicitHardCases: true, emptyHeight: 112, ink: { top: 56 } }],
-  ["value-axis", { plotAxis: true, emptyHeight: 104 }],
+  ["value-axis", { plotAxis: true, emptyHeight: 168 }],
   ["value-label", { ...byColumn, explicitHardCases: true }],
   ["whisker", { ...byColumn, ...equalColumns, explicitHardCases: true }],
 ])
