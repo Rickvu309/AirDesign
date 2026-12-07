@@ -6,12 +6,12 @@ import { pathToFileURL } from "node:url"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
 import {
-  exitCode,
   lastJson,
   notStarted,
   readBundle,
   readJourney,
   readStale,
+  says,
   readVitest,
   tail,
   why,
@@ -143,11 +143,18 @@ const checks = {
     needs: "packs",
     run: touches,
   },
-  boundaries: { shows: () => "pnpm check:boundaries", ...command(() => ["pnpm", ["check:boundaries"]], exitCode) },
-  regen: { shows: () => "pnpm regen --check", ...command(() => ["pnpm", ["regen", "--check"]], exitCode) },
+  boundaries: {
+    shows: () => "pnpm check:boundaries",
+    ...command(() => ["pnpm", ["check:boundaries"]], says(/verdict failingPairs ceiling \d+/)),
+  },
+  regen: {
+    shows: () => "pnpm regen --check",
+    ...command(() => ["pnpm", ["regen", "--check"]], says(/regen --check: \d+ fresh/)),
+  },
   drawings: {
     shows: () => "node scripts/verdict-ceiling.mjs --report",
     standIn: "skiair check",
+    misses: "slide starts and paint",
     ...command(() => ["node", ["scripts/verdict-ceiling.mjs", "--report"]], readStale),
   },
   reached: {
@@ -178,7 +185,10 @@ const checks = {
       readVitest,
     ),
   },
-  storm: { shows: () => "pnpm storm", ...command(() => ["pnpm", ["storm"]], exitCode) },
+  storm: {
+    shows: () => "pnpm storm",
+    ...command(() => ["pnpm", ["storm"]], says(/storm: \d+ seeds .*: 0 broke a rule/)),
+  },
   editCost: {
     shows: () => "vitest run packages/doom/src/edit-cost.test.ts apps/api/src/doom-edit-cost.test.ts",
     ...command(
@@ -287,7 +297,7 @@ export function listSets() {
     `${set}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
     ...rowsOf(set).map((row) => {
       const how = row.waitsFor ? `waits for ${row.waitsFor}` : row.shows({})
-      return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.standIn ? ` [stand-in for ${row.standIn}]` : ""}`
+      return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.standIn ? ` [stand-in for ${row.standIn}${row.misses ? `; misses ${row.misses}` : ""}]` : ""}`
     }),
   ])
 }
@@ -348,6 +358,10 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     err.write(`prove: cannot find the base ${flags.base ?? "merge base with origin/main"}\n`)
     return 2
   }
+  if (git(["status", "--porcelain"]) !== "") {
+    err.write("prove: commit or remove your changes first; prove proves HEAD, and git status shows more\n")
+    return 2
+  }
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
   const ctx = { ...flags, repo, base, git, scratch, exec: exec(repo) }
@@ -381,7 +395,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
       }
       results.push(result)
       say(
-        `${result.status.padEnd(7)} ${row.box.padEnd(9)} ${row.what.padEnd(42)} ${String(result.seconds).padStart(6)} s  load ${String(before.oneMinute)}  ${result.evidence}${row.standIn ? `  [stand-in for ${row.standIn}: ${shown}]` : ""}`,
+        `${result.status.padEnd(7)} ${row.box.padEnd(9)} ${row.what.padEnd(42)} ${String(result.seconds).padStart(6)} s  load ${String(before.oneMinute)}  ${result.evidence}${row.standIn ? `  [stand-in for ${row.standIn}${row.misses ? `; misses ${row.misses}` : ""}: ${shown}]` : ""}`,
       )
       if (flags.failFast && result.status === "FAIL") break
     }
