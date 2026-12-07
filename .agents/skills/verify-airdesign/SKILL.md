@@ -23,13 +23,15 @@ Other agents share the machine. Run one journey at a time, never beside your own
 
 Read `features/README.md` before driving. It maps each user feature to its journeys and steps.
 
-To prove what no journey covers, drive it with short steps before you write a script:
+To prove what no journey covers, drive it with short steps before you write a script. Here an agent adds words, a person deletes them and takes the delete back, and the drive ends in a picture:
 
 ```sh
-$V drive <run> "new deck" "agent insert({ parent: get().slides[0], kind: \"text\", text: \"Churn fell\" })" "select Churn fell" "press Mod+z" "see no Churn fell" "shot canvas"
+$V drive <run> "new deck" "agent insert({ parent: get().slides[0], kind: \"text\", text: \"Churn fell\" })" "select Churn fell" "press Delete" "see no Churn fell" "press Mod+z" "see Churn fell" "shot canvas"
 ```
 
-Each step is a few words; `$V drive <run> x` lists them. It prints each picture's path; `--json` gives every step's result, `--steps <file>` reads one step per line. A failed step names what it looked for, the closest controls on the page, and a picture, and exits 1; a setup error exits 2. Steps sign in as one proof account per run, so `open last` picks up the deck the previous drive left: look at a picture, then drive the next steps. `agent` runs `airdesign_execute` as a connected agent and waits until the open editor shows the run, and `{result}` passes the id it gave to the next step. Leave out the run and add `--base <ref>` (or `--before-run`, `--after-run`) to drive the same steps on the base and on this change and get paired pictures.
+Mod+z takes back only a person's own edits. An agent's run is taken back by that agent's `airdesign_undo_run`, which no step calls; write a journey for it.
+
+Each step is a few words; `$V drive --help` lists them. `new deck style consulting format standard` makes the deck through the agent's `createDeck`, because Home's New deck makes only a blank wide one. A name matches in full: `see Slide 2` does not match a button named `Slide 2 of 2`, and the failure names it. It prints each picture's path; `--json` gives every step's result, `--steps <file>` reads one step per line, `--timeout <ms>` sets each step's wait (5000) and opening a deck (30000 unless given). A failed step names what it looked for, the closest controls on the page, and a picture, and exits 1; a setup error exits 2. Steps sign in as one proof account per run, so `open last` picks up the deck the previous drive left: look at a picture, then drive the next steps. `agent` runs `airdesign_execute` as a connected agent and waits until the open editor shows the run, and `{result}` passes the id it gave to the next step. Leave out the run and add `--base <ref>` (or `--before-run`, `--after-run`) to drive the same steps on the base and on this change and get paired pictures.
 
 When the steps cannot say it (held or failed replies, two tabs, offline, files, downloads), write a file that exports `default async function drive(kit)`, and run it by its path. The kit gives you these:
 
@@ -45,7 +47,7 @@ When the steps cannot say it (held or failed replies, two tabs, offline, files, 
 - `origin`: the run's app origin, for a plain `fetch`.
 - `siteOrigin`, `useSite()`: the site's origin, and the call that sends the sign-in redirect there.
 - `countryHeader`: the visitor-country header name.
-- `capture(label)`: a screenshot and an ARIA snapshot.
+- `capture(label, { of, clip }?)`: a screenshot and an ARIA snapshot; `of` is a locator to shoot, `clip` a page region.
 - `note(line)`: a line in `proof.md`.
 - `expect`: Playwright's, for a scratch journey outside the repo.
 - `repo`: the checkout root.

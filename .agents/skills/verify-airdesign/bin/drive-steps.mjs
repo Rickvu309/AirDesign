@@ -38,17 +38,18 @@ const keyNames = { mod: "ControlOrMeta", cmd: "ControlOrMeta", ctrl: "Control", 
 
 export const grammar = [
   "sign in [as <email>]           the proof account drive@example.com unless named; steps that need it sign in first",
-  "new deck                       a new deck from Home, opened in the editor",
+  "new deck [style <id>] [format wide|standard]",
+  "                               a blank deck from Home's New deck; with a style or format, the agent's createDeck makes it",
   "open last|<deck>|/<path>       reopen this run's last deck, a deck by id, or an app path ({deck} is the open deck)",
   "slide <n>                      show slide n",
-  "click [<role>] <name>          a control by its accessible name; also click slide <n>, click layer <name>",
+  "click [<role>] <name>          a control by its full accessible name or its exact words; also click slide <n>, click layer <name>",
   "double-click, right-click      the same targets as click",
   "select <layer>                 select a layer on the canvas by its name or its words",
   "drag <layer> by <dx> <dy>      drag a layer by slide pixels",
   "fill [<role>] <name> with <text>  replace a field's value",
   "type <text>                    type into what has focus",
   "press <chord> [<chord>...]     keys such as Mod+z, Shift+Enter, Escape",
-  "see [no] <words>               wait until the words or a control with that name show, or are gone",
+  "see [no] <words>               wait until those exact words or a control with that full name show, or are gone",
   "wait saved                     wait for the save status to read saved",
   "shot [page|canvas|slides|panel|design|layer <name>|<role> <name>|region <x> <y> <w> <h>] [as <label>]",
   "read layers|layer <name>|[<role>] <name>  the saved layers, one saved layer, or a field's value",
@@ -57,6 +58,29 @@ export const grammar = [
   "size <w>x<h>                   resize the page",
   "reload                         reload the page",
 ]
+
+export const example = [
+  "new deck",
+  'agent insert({ parent: get().slides[0], kind: "text", text: "Churn fell" })',
+  "select Churn fell",
+  "press Delete",
+  "see no Churn fell",
+  "press Mod+z",
+  "see Churn fell",
+  "shot canvas",
+]
+
+export function stepHelp() {
+  const quoted = example.map((each) => `'${each}'`).join(" ")
+  return [
+    "Steps:",
+    ...grammar.map((line) => `  ${line}`),
+    "Names match in full: see Slide 2 does not match a button named Slide 2 of 2.",
+    "Mod+z takes back a person's own edit; an agent's run is taken back by its airdesign_undo_run, not by a step.",
+    "Example, an agent's insert and a person's delete and undo, ending in a picture:",
+    `  verify-airdesign drive <run> ${quoted}`,
+  ].join("\n")
+}
 
 const unquote = (text) => text.replace(/^"(.*)"$/s, "$1").replace(/^'(.*)'$/s, "$1")
 
@@ -104,7 +128,10 @@ function readOf(words) {
 
 const parsers = [
   [/^sign in(?: as (\S+@\S+))?$/, (m) => ({ verb: "sign-in", ...(m[1] ? { email: m[1] } : {}) })],
-  [/^new deck$/, () => ({ verb: "new-deck" })],
+  [
+    /^new deck(?: style (\S+))?(?: format (wide|standard))?$/,
+    (m) => ({ verb: "new-deck", ...(m[1] ? { style: m[1] } : {}), ...(m[2] ? { format: m[2] } : {}) }),
+  ],
   [/^open (\S+)$/, (m) => ({ verb: "open", to: m[1] })],
   [/^slide (\d+)$/, (m) => ({ verb: "click", target: { kind: "slide", n: Number(m[1]) }, button: "left", count: 1 })],
   [
@@ -145,7 +172,7 @@ export function parseStep(text) {
     const step = make(found)
     if (step !== undefined) return { ok: true, step: { ...step, said } }
   }
-  return { ok: false, message: `cannot read step "${said}". Steps:\n  ${grammar.join("\n  ")}` }
+  return { ok: false, message: `cannot read step "${said}".\n${stepHelp()}` }
 }
 
 export function parseSteps(texts) {
@@ -156,7 +183,7 @@ export function parseSteps(texts) {
     if (!read.ok) return read
     steps.push(read.step)
   }
-  if (steps.length === 0) return { ok: false, message: "name at least one step" }
+  if (steps.length === 0) return { ok: false, message: `name at least one step.\n${stepHelp()}` }
   return { ok: true, steps }
 }
 
@@ -186,6 +213,11 @@ export function nearest(wanted, names, limit = 8) {
     .toSorted((a, b) => b.score - a.score || a.at - b.at)
     .slice(0, limit)
     .map(({ name }) => name)
+}
+
+export function fullNames(wanted, shown) {
+  const lower = wanted.toLowerCase()
+  return shown.filter((each) => each.name.toLowerCase().includes(lower) && each.name !== wanted)
 }
 
 export function describeControl({ role, name }) {

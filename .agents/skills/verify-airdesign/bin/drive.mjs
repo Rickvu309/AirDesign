@@ -1,17 +1,26 @@
-import { existsSync, mkdirSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { designContext, openBrowser } from "./browser.mjs"
-import { parseSteps } from "./drive-steps.mjs"
+import { parseSteps, stepHelp } from "./drive-steps.mjs"
 import { runSteps } from "./drive-verbs.mjs"
 import { loadLine } from "./load.mjs"
+import { usage } from "./usage.mjs"
+
+const usageLines = usage
+  .split("\n")
+  .filter((line, at, all) => line.includes(" drive ") || all[at - 1]?.includes(" drive "))
+
+const stepWait = 5000
+const openWait = 30_000
 
 function read(args) {
-  const flags = { timeout: 5000, json: false, keep: false }
+  const flags = { json: false, keep: false, help: false }
   const values = []
-  const valued = ["--steps", "--timeout", "--base", "--before-run", "--after-run", "--out"]
+  const valued = ["--steps", "--timeout", "--base", "--before-run", "--after-run"]
   for (let at = 0; at < args.length; at += 1) {
     const word = args[at]
-    if (word === "--json") flags.json = true
+    if (word === "--help" || word === "-h") flags.help = true
+    else if (word === "--json") flags.json = true
     else if (word === "--keep") flags.keep = true
     else if (valued.includes(word)) {
       if (args[at + 1] === undefined) throw new Error(`${word} needs a value`)
@@ -19,22 +28,23 @@ function read(args) {
     } else if (word.startsWith("--")) throw new Error(`unknown flag ${word}`)
     else values.push(word)
   }
-  flags.timeout = Number(flags.timeout)
+  const given = flags.timeout !== undefined
+  flags.timeout = given ? Number(flags.timeout) : stepWait
   if (!Number.isFinite(flags.timeout) || flags.timeout <= 0) throw new Error("--timeout takes milliseconds")
+  flags.openTimeout = given ? flags.timeout : openWait
   return { flags, values }
 }
 
-async function driveOn({ run, origin, steps, runtime, flags, out }) {
+async function driveOn({ run, origin, steps, runtime, flags }) {
   const browser = await openBrowser()
   try {
     const context = await browser.newContext({ ...designContext, baseURL: origin })
     const page = await context.newPage()
     page.setDefaultTimeout(flags.timeout)
-    const { kit } = await runtime.journeyKit({ run, name: "drive", page, context })
-    mkdirSync(out, { recursive: true })
+    const { kit, out } = await runtime.journeyKit({ run, name: "drive", page, context })
     const memory = path.join(runtime.scratchDir(run), "drive.json")
-    const ctx = { page, kit, out, memory, timeout: flags.timeout, shots: 0 }
-    return await runSteps(ctx, steps)
+    const ctx = { page, kit, memory, timeout: flags.timeout, openTimeout: flags.openTimeout }
+    return { out, results: await runSteps(ctx, steps) }
   } finally {
     await browser.close()
   }
@@ -50,6 +60,8 @@ function lines(results) {
     if (result.picture !== undefined) said.push(`        ${result.picture}`)
     if (result.error) {
       said.push(`        looked for ${result.error.looked}`)
+      if (result.error.meant?.length)
+        said.push(`        names match in full; did you mean ${result.error.meant.join(", ")}?`)
       said.push(`        on the page instead: ${result.error.instead.join(", ") || "nothing near it"}`)
       if (result.error.page) said.push(`        every control on the page: ${result.error.page}`)
     }
@@ -77,8 +89,7 @@ async function single(values, flags, runtime) {
   const [run, ...rest] = values
   const steps = stepsFrom(flags, rest)
   const state = runReady(runtime, run)
-  const out = path.resolve(flags.out ?? path.join(runtime.evidenceDir(run), `drive-${String(Date.now())}`))
-  const results = await driveOn({ run, origin: state.origin, steps, runtime, flags, out })
+  const { out, results } = await driveOn({ run, origin: state.origin, steps, runtime, flags })
   const ok = results.every((each) => each.ok)
   const fix = ok ? [] : [`next: open the picture, then rerun verify-airdesign drive ${run} with the step fixed`]
   return {
@@ -91,7 +102,6 @@ async function single(values, flags, runtime) {
 async function paired(values, flags, runtime) {
   const { cleaning, mergeBase, newCleanup, stackFor } = await import("./proof.mjs")
   const steps = stepsFrom(flags, values)
-  const out = path.resolve(flags.out ?? runtime.evidenceDir(`drive-before-after-${String(Date.now())}`))
   const cleanup = newCleanup()
   const base = flags.base ?? mergeBase(runtime)
   return cleaning({
@@ -106,15 +116,8 @@ async function paired(values, flags, runtime) {
       ]) {
         const at = await stackFor({ run, ref, runtime, cleanup })
         const state = runReady(runtime, at)
-        const results = await driveOn({
-          run: at,
-          origin: state.origin,
-          steps,
-          runtime,
-          flags,
-          out: path.join(out, key),
-        })
-        sides[key] = { run: at, commit: state.commit, steps: results }
+        const { out, results } = await driveOn({ run: at, origin: state.origin, steps, runtime, flags })
+        sides[key] = { run: at, commit: state.commit, out, steps: results }
       }
       const pairs = sides.after.steps
         .filter((each) => each.picture !== undefined && each.ok)
@@ -123,7 +126,7 @@ async function paired(values, flags, runtime) {
       const text = [`drive before ${base.slice(0, 12)} and after at ${loadLine()}`]
       for (const key of ["before", "after"]) text.push(`${key} (${sides[key].run}):`, ...lines(sides[key].steps))
       text.push("pairs:", ...pairs.map((pair) => `  ${pair.step}\n    before ${pair.before}\n    after  ${pair.after}`))
-      return { code: ok ? 0 : 1, json: { ok, out, base, load: loadLine(), sides, pairs }, text }
+      return { code: ok ? 0 : 1, json: { ok, base, load: loadLine(), sides, pairs }, text }
     },
   })
 }
@@ -133,6 +136,10 @@ export async function driveCommand(args, runtime) {
   try {
     const parsed = read(args)
     flags = parsed.flags
+    if (flags.help) {
+      process.stdout.write(`${usageLines.join("\n")}\n${stepHelp()}\n`)
+      return 0
+    }
     const answer =
       flags.base !== undefined || flags["before-run"] !== undefined || flags["after-run"] !== undefined
         ? await paired(parsed.values, flags, runtime)
