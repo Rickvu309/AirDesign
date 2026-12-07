@@ -12,7 +12,7 @@ export const tokensOf = (bytes) => Math.ceil(bytes / 4)
 const written = /\.(?:ts|tsx|mts|js|mjs|cjs|css|astro|md|sh|yml|tla)$/
 const drawn = /-art\.[a-z]+$/
 
-const generated = new Set(generators.flatMap(({ writes }) => writes))
+const generated = new Set(generators.filter(({ part }) => part !== true).flatMap(({ writes }) => writes))
 
 export const authored = (file) => written.test(file) && !drawn.test(file) && !generated.has(file)
 

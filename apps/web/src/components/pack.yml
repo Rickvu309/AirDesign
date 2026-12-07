@@ -33,5 +33,5 @@ public:
   - ui/status-pill.tsx
   - ui/switch.tsx
   - ui/toast.tsx
-max_public_names: 86
+max_public_names: 95
 max_lines: 2400

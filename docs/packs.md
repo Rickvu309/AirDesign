@@ -57,6 +57,7 @@ flowchart TD
     p_packages_theme["packages/theme"]
     p_packages_usage["packages/usage"]
   end
+  p__["."]
   p__agents[".agents"]
   p__claude[".claude"]
   p__github[".github"]
@@ -212,6 +213,7 @@ flowchart TD
 
 | Pack | Layer | Public | Dependencies | Tables | Visible to |
 | --- | --- | --- | --- | --- | --- |
+| `.` | none | none | none | none | every pack |
 | `.agents` | none | none | none | none | every pack |
 | `.claude` | none | none | none | none | every pack |
 | `.github` | none | none | none | none | every pack |

@@ -232,8 +232,8 @@ importers:
         specifier: 4.1.0
         version: 4.1.0
       ts-packwerk:
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.2.1
+        version: 0.2.1
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -5536,8 +5536,8 @@ packages:
   ts-morph@26.0.0:
     resolution: {integrity: sha512-ztMO++owQnz8c/gIENcM9XfCEzgoGphTv+nKpYNM1bgsdOVC/jRZuEBf6N+mLLDNg68Kl+GgUZfOySaRiG1/Ug==}
 
-  ts-packwerk@0.2.0:
-    resolution: {integrity: sha512-pCzIhFUnfPlsbe5AXoYQfTBixxSVPtK0rx8n3EqMIpUwnh3/cJvBhafCXF22kpuxJwQfsVhBpvP/vwEmDPcKCA==}
+  ts-packwerk@0.2.1:
+    resolution: {integrity: sha512-aXq6RR3gj54EhiLvUSE9HWpkN/WdNvrIEs8tl7r9hFKO5PWxZVY+T0eBWm8v5pboqQhArBgpcYvRIyxbkTbHwA==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -10756,7 +10756,7 @@ snapshots:
       '@ts-morph/common': 0.27.0
       code-block-writer: 13.0.3
 
-  ts-packwerk@0.2.0:
+  ts-packwerk@0.2.1:
     dependencies:
       oxc-parser: 0.157.0
       oxc-resolver: 11.24.2

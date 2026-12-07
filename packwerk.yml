@@ -25,7 +25,7 @@ cited:
   - "scripts/*.mjs"
   - "**/*.rule.md"
 metadata:
-  todo_ceiling: 21
+  todo_ceiling: 0
 layers:
   - app
   - feature

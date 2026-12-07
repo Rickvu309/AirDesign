@@ -12,14 +12,34 @@ const run = async (argv) => {
   return { status, out: out.join("\n"), err }
 }
 
+const rootAdvice =
+  "only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (scripts/packs-check.rule.md)"
+
+const rootMessage = (message) => {
+  const parts = message.split("; ")
+  return [parts[0], rootAdvice, ...parts.slice(1).filter((part) => !part.startsWith("add an entry"))].join("; ")
+}
+
+const budgetMessage = (item) =>
+  `${item.message}; or, when a feature needs the names, raise max_public_names in ${item.file} and say why in the pull request body (scripts/packs-check.rule.md)`
+
+const messageOf = (item) => {
+  if (item.rule === "layout" && item.fromPack === ".") return rootMessage(item.message)
+  if (item.rule === "door_budget") return budgetMessage(item)
+  return item.message
+}
+
+export const findingLine = (item) => {
+  const message = messageOf(item)
+  return `${item.file}:${String(item.line)}:${String(item.column)}  ${item.rule}  ${message}`
+}
+
 export const checkPacks = async (folder, { page = packsPage } = {}) => {
   const checked = await run(["check", "--json", "--root", folder])
   if (checked.status === 2) return { status: 2, lines: checked.err }
   const verdict = JSON.parse(checked.out)
   const lines = [
-    ...verdict.fresh.map(
-      (item) => `${item.file}:${String(item.line)}:${String(item.column)}  ${item.rule}  ${item.message}`,
-    ),
+    ...verdict.fresh.map(findingLine),
     ...verdict.stale.map((entry) =>
       entry.rule === "home"
         ? `${entry.file}  stale  packwerk_todo.yml lists ${entry.file}, which now has a home or is gone; run ts-packwerk update-todo`
