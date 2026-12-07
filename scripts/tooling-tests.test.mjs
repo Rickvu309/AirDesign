@@ -12,10 +12,14 @@ try {
   for (const name of ["zeta.test.mjs", "alpha.test.mjs", "alpha.mjs", "beta.test.ts"]) {
     fs.writeFileSync(path.join(root, "scripts", name), "")
   }
-  same("the lint rule tests, then every script test in name order", toolingTests(root), [
+  fs.mkdirSync(path.join(root, "tooling", "tool"), { recursive: true })
+  fs.writeFileSync(path.join(root, "tooling", "tool", "tool.test.mjs"), "")
+  fs.writeFileSync(path.join(root, "tooling", "tool", "tool.mjs"), "")
+  same("the lint rule tests, then every script test and every tool folder test in name order", toolingTests(root), [
     "tooling/oxlint-plugin-airdesign/run-tests.js",
     "scripts/alpha.test.mjs",
     "scripts/zeta.test.mjs",
+    "tooling/tool/tool.test.mjs",
   ])
   fs.writeFileSync(path.join(root, "scripts", "new.test.mjs"), "")
   same("a new script test runs with no list to edit", toolingTests(root).includes("scripts/new.test.mjs"), true)

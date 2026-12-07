@@ -11,6 +11,7 @@
     "land": "node scripts/land.mjs",
     "pr-body": "node scripts/pr-body-update.mjs",
     "gate": "node scripts/gate.mjs",
+    "regen": "node tooling/regen/regen.mjs",
     "rules": "node scripts/rules.mjs",
     "sweep": "node scripts/sweep.mjs",
     "dead-code": "node scripts/dead-code.mjs",

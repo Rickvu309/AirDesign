@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 export const toolingTests = (folder) => [
   "tooling/oxlint-plugin-airdesign/run-tests.js",
-  ...worktreeFiles(folder, [":(glob)scripts/*.test.mjs"]),
+  ...worktreeFiles(folder, [":(glob)scripts/*.test.mjs", ":(glob)tooling/*/*.test.mjs"]),
 ]
 
 export const ciSecondsLimit = 45
