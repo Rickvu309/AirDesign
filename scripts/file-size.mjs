@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { generators } from "../tooling/regen/generators.mjs"
 import { workingTree } from "./checked.mjs"
 import { changedFiles } from "./git-files.mjs"
 
@@ -11,7 +12,9 @@ export const tokensOf = (bytes) => Math.ceil(bytes / 4)
 const written = /\.(?:ts|tsx|mts|js|mjs|cjs|css|astro|md|sh|yml|tla)$/
 const drawn = /-art\.[a-z]+$/
 
-export const authored = (file) => written.test(file) && !drawn.test(file)
+const generated = new Set(generators.flatMap(({ writes }) => writes))
+
+export const authored = (file) => written.test(file) && !drawn.test(file) && !generated.has(file)
 
 const testFile = (file) => file.includes(".test.") || file.includes(".spec.")
 

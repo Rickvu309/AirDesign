@@ -22,23 +22,32 @@ export const todoEntries = (parsed) => {
   return count
 }
 
+export const homelessEntries = (parsed) => (Array.isArray(parsed?.homeless) ? parsed.homeless.length : 0)
+
+const homesFile = "packwerk_todo.yml"
+
 export const todoCount = (root) =>
-  worktreeFiles(root, ["pack_todo.yml", ":(glob)**/pack_todo.yml"])
+  worktreeFiles(root, ["pack_todo.yml", ":(glob)**/pack_todo.yml", homesFile])
     .filter((file) => !file.split("/").some((part) => skip.has(part)))
-    .reduce((sum, file) => sum + todoEntries(YAML.parse(readFileSync(path.join(root, file), "utf8"))), 0)
+    .reduce((sum, file) => {
+      const parsed = YAML.parse(readFileSync(path.join(root, file), "utf8"))
+      return sum + (file === homesFile ? homelessEntries(parsed) : todoEntries(parsed))
+    }, 0)
 
 export const readCeiling = (text) => {
   const raw = YAML.parse(text) ?? {}
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) throw new Error("packwerk.yml must hold a mapping")
-  const value = raw.todo_ceiling
+  const value = raw.metadata?.todo_ceiling
   if (value === undefined) return undefined
-  if (!Number.isInteger(value) || value < 0) throw new Error("packwerk.yml todo_ceiling must be a whole number")
+  if (!Number.isInteger(value) || value < 0)
+    throw new Error("packwerk.yml metadata.todo_ceiling must be a whole number")
   return value
 }
 
 export const ceilingFault = ({ count, ceiling, mainCeiling }) => {
-  if (ceiling === undefined) return "packwerk.yml needs todo_ceiling, the number of pack_todo.yml entries"
-  if (ceiling !== count) return `todo_ceiling is ${ceiling} but pack_todo.yml lists ${count}`
+  if (ceiling === undefined)
+    return "packwerk.yml needs metadata.todo_ceiling, the number of entries in pack_todo.yml and packwerk_todo.yml"
+  if (ceiling !== count) return `todo_ceiling is ${ceiling} but the todo files list ${count}`
   if (mainCeiling !== undefined && ceiling > mainCeiling)
     return `todo_ceiling ${ceiling} is above origin/main (${mainCeiling}); the baseline only shrinks`
   return undefined

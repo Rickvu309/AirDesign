@@ -1,1 +1,3 @@
 layer: core
+max_public_names: 5
+max_lines: 200

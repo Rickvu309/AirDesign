@@ -20,3 +20,5 @@ dependencies:
   - apps/web/src/samples
   - apps/web/src/settings
   - apps/web/src/templates
+max_public_names: 0
+max_lines: 400

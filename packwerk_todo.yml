@@ -1,0 +1,19 @@
+homeless:
+  - .gitignore
+  - .node-version
+  - .oxfmtrc.json
+  - .railway/railway.ts
+  - AGENTS.md
+  - CHECKS.md
+  - COMMANDS.md
+  - metrics.json
+  - package.json
+  - packwerk.yml
+  - playwright.config.ts
+  - playwright.journeys.config.mts
+  - playwright.production.config.ts
+  - pnpm-lock.yaml
+  - pnpm-workspace.yaml
+  - tsconfig.base.json
+  - tsconfig.json
+  - vitest.config.mts

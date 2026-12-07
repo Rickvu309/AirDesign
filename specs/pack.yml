@@ -1,0 +1,5 @@
+metadata:
+  purpose: TLA+ models of edit order, undo, saving and runs.
+public: []
+max_public_names: 0
+max_lines: 0

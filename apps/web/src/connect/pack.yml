@@ -2,7 +2,10 @@ layer: feature
 dependencies:
   - apps/web/src/components
   - apps/web/src/copy
+  - apps/web/public
 public:
   - connect-screens.tsx
   - oauth-authorize.tsx
   - oauth-consent-path.ts
+max_public_names: 3
+max_lines: 800

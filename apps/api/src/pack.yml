@@ -16,3 +16,5 @@ dependencies:
   - apps/api/src/usage
   - packages/agent#testing
 enforce_privacy: false
+max_public_names: 0
+max_lines: 1200

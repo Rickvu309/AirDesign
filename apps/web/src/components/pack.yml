@@ -2,6 +2,7 @@ layer: platform
 dependencies:
   - apps/web/src/copy
   - apps/web/src/lib
+  - apps/web/public
 public:
   - ai-elements/chain-of-thought.tsx
   - ai-elements/conversation-follow.ts
@@ -32,3 +33,5 @@ public:
   - ui/status-pill.tsx
   - ui/switch.tsx
   - ui/toast.tsx
+max_public_names: 86
+max_lines: 2400
