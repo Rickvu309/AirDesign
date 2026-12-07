@@ -14,12 +14,25 @@ const metricNoise = / is [\d.]+ and its limit is [\d.]+\. Make it faster\.$|^met
 
 export const repositoryOf = (url) => /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(url.trim())?.[1]
 
+const unreachable =
+  /dial tcp|no such host|i\/o timeout|connection (?:refused|reset)|TLS handshake|network is unreachable|timed out after/i
+const repositoryIn = (args) => args[args.indexOf("--repo") + 1]
+
 const read = (gh, args, what) => {
   const answer = gh(args)
   if (answer.status === 0) return answer.stdout
   const why = `${answer.stderr}${answer.stdout}`.trim().split("\n")[0] || `gh exited ${answer.status}`
   if (/gh auth login|not logged in|authentication|ENOENT/i.test(why))
     throw new SetupError(`gh is not signed in or not installed (${why}). Run: gh auth login`)
+  const missing = /Could not resolve to a PullRequest with the number of (\d+)/.exec(why)?.[1]
+  if (missing !== undefined)
+    throw new SetupError(
+      `no pull request ${missing} in ${repositoryIn(args)}. List the open ones: gh pr list --repo ${repositoryIn(args)}`,
+    )
+  if (unreachable.test(why))
+    throw new SetupError(
+      `could not read ${what} from GitHub: ${why}. GitHub could not be reached. Run pnpm where --local for this worktree, and pnpm where again once the network is back`,
+    )
   throw new SetupError(`could not read ${what} from GitHub: ${why}`)
 }
 
@@ -128,13 +141,14 @@ const errorOf = (text) => (metricNoise.test(text) ? "" : text.replace(/^##\[erro
 const errorLike = /error|fatal|out of memory|exceeded|failed|refused|cannot|missing/i
 
 const jobFailures = (job) => {
-  const tests = [...failedTests(job.log), ...failedScripts(job.log)]
+  const tests = [...failedTests(job.log, { evidence: true }), ...failedScripts(job.log)]
   if (tests.length > 0)
     return tests.map((test) => ({
       file: test.file,
       name: test.state === undefined ? test.name : `${test.name} (${test.state})`,
       ...(test.line === undefined ? {} : { line: test.line }),
       error: errorOf(test.error),
+      ...(test.evidence === undefined || test.evidence.length === 0 ? {} : { evidence: test.evidence }),
     }))
   const causes = failedCauses(job.log)
     .map((cause) => ({ step: cause.step, lines: cause.lines.map(errorOf).filter(Boolean) }))

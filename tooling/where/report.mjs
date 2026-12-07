@@ -1,7 +1,7 @@
 import { jobsReachedBy } from "../../scripts/change-map.mjs"
 import { pullFiles } from "../../scripts/fresh-run.mjs"
 import { failedJobLogs } from "../../scripts/job-logs.mjs"
-import { busy, localState } from "./local.mjs"
+import { busy, failedJob, localState } from "./local.mjs"
 import {
   failedJobsArgs,
   failuresOf,
@@ -43,6 +43,7 @@ const failureReport = async ({ gh, repository, run, files, now }) => {
 const strip = ({ jobs, ...rest }) => rest
 
 const remoteState = async ({ gh, repository, local, number, now }) => {
+  if (local?.branch === null) return {}
   await gh.warm([pullArgs({ repository, branch: local?.branch, number }), mainArgs(repository)])
   const pull = findPull({ gh, repository, branch: local?.branch, number })
   if (pull === undefined) return {}
@@ -86,6 +87,7 @@ const fixLine = (failure) =>
 
 export const verdict = ({ local, pull, ci, failures, fresh }) => {
   const own = local !== undefined
+  if (own && local.branch === null) return { exit: 1, next: "no branch is checked out. Make one: git switch -c <name>" }
   if (pull?.state === "MERGED") return { exit: 0, next: own ? "merged. Clean up: pnpm sweep --apply" : "merged" }
   if (pull?.state === "CLOSED") return { exit: 0, next: "closed without merging" }
   const conflicts = own ? local.conflicts.length > 0 : pull?.mergeable === "CONFLICTING"
@@ -104,8 +106,20 @@ export const verdict = ({ local, pull, ci, failures, fresh }) => {
     return { exit: 1, next: fixLine(firstOwned(listed)) }
   }
   if (own && busy(local)) return { exit: 0, next: "pnpm where --wait" }
+  const job = own ? failedJob(local) : undefined
+  if (job !== undefined)
+    return {
+      exit: 1,
+      next: `the detached job ${job.command} ${job.state === "died" ? "died with no exit code" : `ended exit ${job.code}`}. Read its output: tail -n 80 ${job.log}`,
+    }
   if (ci?.state === "running" || ci?.state === "queued") return { exit: 0, next: "pnpm where --wait" }
-  if (ci !== undefined && ci.state !== "green") return { exit: 1, next: `ci ended ${ci.state}. Push again: pnpm land` }
+  if (ci?.state === "cancelled" && pull?.state === "OPEN")
+    return {
+      exit: 1,
+      next: `ci was cancelled on this head and no run replaced it. Start one: gh pr close ${pull.number} && gh pr reopen ${pull.number}, then pnpm where --wait. Never gh run rerun`,
+    }
+  if (ci !== undefined && ci.state !== "green")
+    return { exit: 1, next: `ci ended ${ci.state} on this head. Read it: gh run view ${ci.id}` }
   if (pull?.state === "OPEN" && ci === undefined)
     return { exit: 0, next: "no ci run on this head yet: pnpm where --wait" }
   if (pull?.state === "OPEN") return { exit: 0, next: "ci is green. pnpm land merges it" }

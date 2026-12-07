@@ -1,0 +1,79 @@
+2026-12-06T03:12:06.4739081Z $ if [ "${AIRDESIGN_WEB_BUILT:-}" != 1 ]; then pnpm build:browser; fi && playwright test tests/browser/design-states.spec.ts tests/browser/every-screen.spec.ts
+2026-12-06T03:12:07.6625328Z [WebServer] (node:2938) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/AirDesign/AirDesign/tests/browser/preview-port.ts is not specified and it doesn't parse as CommonJS.
+2026-12-06T03:12:07.6628699Z [WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+2026-12-06T03:12:07.6630659Z [WebServer] To eliminate this warning, add "type": "module" to /home/runner/work/AirDesign/AirDesign/package.json.
+2026-12-06T03:12:07.6659067Z [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-06T03:12:07.6660031Z 
+2026-12-06T03:12:09.5002598Z [WebServer] airdesign preview port 4725
+2026-12-06T03:12:09.5003097Z 
+2026-12-06T03:12:13.9881168Z 
+2026-12-06T03:12:13.9882674Z Running 10 tests using 2 workers
+2026-12-06T03:12:13.9883470Z 
+2026-12-06T03:12:14.5673912Z [1/10] tests/browser/every-screen.spec.ts:43:1 › every registered screen opens with no error
+2026-12-06T03:12:14.5925188Z [2/10] tests/browser/design-states.spec.ts:64:1 › loads product copy through workspace exports under Playwright
+2026-12-06T03:12:23.5416896Z [3/10] tests/browser/design-states.spec.ts:74:1 › every named state of this design shard is reached and scanned in one stack
+2026-12-06T03:12:45.3151880Z   1) tests/browser/every-screen.spec.ts:43:1 › every registered screen opens with no error ─────────
+2026-12-06T03:12:45.3197113Z 
+2026-12-06T03:12:45.3229951Z     Error: 1 of 48 screens are broken
+2026-12-06T03:12:45.3258343Z 
+2026-12-06T03:12:45.3272887Z     expect(received).toEqual(expected) // deep equality
+2026-12-06T03:12:45.3324617Z 
+2026-12-06T03:12:45.3348634Z     - Expected  - 1
+2026-12-06T03:12:45.3401265Z     + Received  + 5
+2026-12-06T03:12:45.3434632Z 
+2026-12-06T03:12:45.3435138Z     - Object {}
+2026-12-06T03:12:45.3435901Z     + Object {
+2026-12-06T03:12:45.3440119Z     +   "/screens/s43-05-editor-tools-shapes-expanded": Array [
+2026-12-06T03:12:45.3441983Z     +     "Error: visible content",
+2026-12-06T03:12:45.3443028Z     +   ],
+2026-12-06T03:12:45.3443726Z     + }
+2026-12-06T03:12:45.3444185Z 
+2026-12-06T03:12:45.3445338Z       83 |   writeReport(root, "screens", shard, { rows, used: [...used], failures, seconds: scanning / 1000 / pageCount })
+2026-12-06T03:12:45.3446880Z       84 |
+2026-12-06T03:12:45.3448508Z     > 85 |   expect(faultsByScreen, `${Object.keys(faultsByScreen).length} of ${screenPaths.length} screens are broken`).toEqual(
+2026-12-06T03:12:45.3450503Z          |                                                                                                               ^
+2026-12-06T03:12:45.3451802Z       86 |     {},
+2026-12-06T03:12:45.3452450Z       87 |   )
+2026-12-06T03:12:45.3453103Z       88 | })
+2026-12-06T03:12:45.3454318Z         at /home/runner/work/AirDesign/AirDesign/tests/browser/every-screen.spec.ts:85:111
+2026-12-06T03:12:45.3455438Z 
+2026-12-06T03:12:45.3457029Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3459035Z     test-results/every-screen-every-registered-screen-opens-with-no-error/test-failed-2.png
+2026-12-06T03:12:45.3460898Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3461850Z 
+2026-12-06T03:12:45.3463147Z     attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3465074Z     test-results/every-screen-every-registered-screen-opens-with-no-error/test-failed-4.png
+2026-12-06T03:12:45.3467575Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3468566Z 
+2026-12-06T03:12:45.3469771Z     attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3472280Z     test-results/every-screen-every-registered-screen-opens-with-no-error/test-failed-1.png
+2026-12-06T03:12:45.3474101Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3474894Z 
+2026-12-06T03:12:45.3475847Z     attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3490618Z     test-results/every-screen-every-registered-screen-opens-with-no-error/test-failed-3.png
+2026-12-06T03:12:45.3492414Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3493579Z 
+2026-12-06T03:12:45.3494720Z     attachment #5: deck-state.json (application/json) ──────────────────────────────────────────────
+2026-12-06T03:12:45.3497119Z     test-results/every-screen-every-registered-screen-opens-with-no-error/attachments/deck-state-json-d66840cc371662667133ec32b682803633358948.json
+2026-12-06T03:12:45.3499633Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-06T03:12:45.3500406Z 
+2026-12-06T03:12:45.3501329Z     Error Context: test-results/every-screen-every-registered-screen-opens-with-no-error/error-context.md
+2026-12-06T03:12:45.3502283Z 
+2026-12-06T03:12:45.3502538Z 
+2026-12-06T03:14:36.3109468Z [4/10] tests/browser/design-states.spec.ts:158:1 › the Agent panel names a tool's work in plain words, never its internal name
+2026-12-06T03:14:36.3317595Z [5/10] tests/browser/design-states.spec.ts:165:1 › the Agent panel shows an empty state before the first ask
+2026-12-06T03:14:36.3504405Z [6/10] tests/browser/design-states.spec.ts:169:1 › a selected text box draws one frame, not two
+2026-12-06T03:14:36.3747620Z [7/10] tests/browser/design-states.spec.ts:173:1 › an empty placeholder on a blank slide shows that it is there
+2026-12-06T03:14:36.3930766Z [8/10] tests/browser/design-states.spec.ts:177:1 › text in the real app meets WCAG AA contrast
+2026-12-06T03:14:36.4118664Z [9/10] tests/browser/design-states.spec.ts:181:1 › the landing header keeps its name clear beside the product demo
+2026-12-06T03:14:36.4306915Z [10/10] tests/browser/design-states.spec.ts:189:1 › the Doom slide canvas paints no ring the theme does not draw while it holds focus
+2026-12-06T03:14:36.6104237Z   1 failed
+2026-12-06T03:14:36.6105798Z     tests/browser/every-screen.spec.ts:43:1 › every registered screen opens with no error ──────────
+2026-12-06T03:14:36.6106808Z   9 passed (2.5m)
+2026-12-06T03:14:36.6381171Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-06T03:14:36.6415111Z fail browser-tests 150.2s
+2026-12-06T03:14:36.6654843Z metric check-duration  now 175  limit 40
+2026-12-06T03:14:36.6656134Z check-duration is 175 and its limit is 40. Make it faster.
+2026-12-06T03:14:36.6657240Z failed: browser-tests
+2026-12-06T03:14:36.6735633Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-06T03:14:36.6784763Z ##[error]Process completed with exit code 1.

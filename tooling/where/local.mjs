@@ -113,8 +113,10 @@ const fetchedAt = (git, root) => {
 }
 
 export const localState = ({ git, root, machine, detachFolder, proc }) => {
-  const branch = currentBranch(git)
+  const named = currentBranch(git)
+  const branch = named === "HEAD" ? null : named
   const head = succeeds(git(["rev-parse", "HEAD"]), "could not read HEAD").trim()
+  const committed = new Date(succeeds(git(["log", "-1", "--format=%cI"]), "could not read HEAD").trim()).toISOString()
   const counted = git(["rev-list", "--left-right", "--count", "origin/main...HEAD"])
   const [behind, ahead] = counted.status === 0 ? counted.stdout.trim().split(/\s+/).map(Number) : [undefined, undefined]
   const packDirs = succeeds(git(["ls-files", "*pack.yml"]), "could not list packs")
@@ -128,6 +130,7 @@ export const localState = ({ git, root, machine, detachFolder, proc }) => {
     root,
     branch,
     head,
+    committed,
     ahead,
     behind,
     fetched: fetchedAt(git, root),
@@ -140,6 +143,12 @@ export const localState = ({ git, root, machine, detachFolder, proc }) => {
     ],
     detached,
   }
+}
+
+export const failedJob = (local) => {
+  const job = local?.detached
+  if (job === undefined || Date.parse(job.started) < Date.parse(local.committed)) return undefined
+  return job.state === "died" || (job.state === "ended" && job.code !== 0) ? job : undefined
 }
 
 export const busy = (local) => local !== undefined && (local.jobs.length > 0 || local.detached?.state === "running")

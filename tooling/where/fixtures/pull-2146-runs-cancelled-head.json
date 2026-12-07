@@ -1,0 +1,24 @@
+[
+  {
+    "attempt": 1,
+    "conclusion": "cancelled",
+    "createdAt": "2026-12-02T02:16:32Z",
+    "event": "pull_request",
+    "head": "11b94667ad22d031cf2bf8292aa409d323ca6e0f",
+    "id": 46793784913,
+    "startedAt": "2026-12-02T02:16:32Z",
+    "status": "completed",
+    "updatedAt": "2026-12-02T02:23:07Z"
+  },
+  {
+    "attempt": 2,
+    "conclusion": "failure",
+    "createdAt": "2026-12-02T00:35:07Z",
+    "event": "pull_request",
+    "head": "11b94667ad22d031cf2bf8292aa409d323ca6e0f",
+    "id": 46780129600,
+    "startedAt": "2026-12-02T02:11:55Z",
+    "status": "completed",
+    "updatedAt": "2026-12-02T02:15:40Z"
+  }
+]
