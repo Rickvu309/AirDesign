@@ -1,0 +1,112 @@
+import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { test } from "node:test"
+import { checkSteps } from "../../scripts/check-steps.mjs"
+import { orderGenerators } from "./engine.mjs"
+import { generators } from "./generators.mjs"
+
+const byName = (name) => generators.find((generator) => generator.name === name)
+
+test("the table is valid, and each generator pairs with a check that really exists", () => {
+  orderGenerators(generators)
+  for (const { name, check } of generators)
+    if (check !== undefined) assert.notEqual(checkSteps.kindOf(check), undefined, `${name} pairs with ${check}`)
+})
+
+test("no two generators write the same file", () => {
+  const files = generators.flatMap((generator) => generator.writes)
+  assert.equal(new Set(files).size, files.length)
+})
+
+test("the packs page, the lockfile and the feature index are safe, and the timing records need a decision", () => {
+  assert.deepEqual(
+    generators.map(({ name, safe }) => [name, safe]),
+    [
+      ["packs-page", true],
+      ["todo-ceiling", true],
+      ["feature-index", true],
+      ["lockfile", true],
+      ["timing-records", false],
+    ],
+  )
+})
+
+const repo = (ceiling, entries) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-todo-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
+  fs.writeFileSync(
+    path.join(root, "packwerk.yml"),
+    `include:\n  - "a/**"\ntodo_ceiling: ${ceiling}\nlayers:\n  - app\n`,
+  )
+  fs.mkdirSync(path.join(root, "a"))
+  const todo =
+    entries === 0
+      ? "{}\n"
+      : `a:\n  b:\n    violations:\n      - privacy\n    files:\n${"      - x.ts\n".repeat(entries)}`
+  fs.writeFileSync(path.join(root, "a", "pack_todo.yml"), todo)
+  return root
+}
+
+test("a ceiling above the entries is lowered to them, and a second run finds nothing", async () => {
+  const root = repo(5, 2)
+  try {
+    const todo = byName("todo-ceiling")
+    assert.deepEqual(
+      (await todo.stale({ root })).map(({ file, decision }) => [file, decision]),
+      [["packwerk.yml", undefined]],
+    )
+    todo.fix({ root })
+    assert.match(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"), /^todo_ceiling: 2$/m)
+    assert.match(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"), /layers:\n {2}- app\n$/)
+    assert.deepEqual(await todo.stale({ root }), [])
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("a ceiling below the entries is a decision, never a rewrite", async () => {
+  const root = repo(0, 2)
+  try {
+    const [item] = await byName("todo-ceiling").stale({ root })
+    assert.equal(item.file, "packwerk.yml")
+    assert.match(item.decision, /baseline only shrinks/)
+    assert.deepEqual(item.command, ["git", "checkout", "origin/main", "--", "packwerk.yml"])
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+const timing = (changed) =>
+  byName("timing-records").stale({
+    root: ".",
+    baseCommit: () => "base",
+    changed: () => changed,
+  })
+
+test("a timing record changed beside other files is listed with the command that puts it back", async () => {
+  assert.deepEqual(await timing(["scripts/a.mjs", "tests/browser/spec-seconds.json"]), [
+    {
+      file: "tests/browser/spec-seconds.json",
+      why: "changed beside other files",
+      command: ["git", "checkout", "origin/main", "--", "tests/browser/spec-seconds.json"],
+    },
+  ])
+})
+
+test("a timing record changed alone, or no record changed, is fine", async () => {
+  assert.deepEqual(await timing(["tests/browser/spec-seconds.json"]), [])
+  assert.deepEqual(await timing(["scripts/a.mjs"]), [])
+})
+
+test("the lockfile is stale only when pnpm says it is outdated, and any other failure is loud", () => {
+  const lockfile = byName("lockfile")
+  const ctx = (status, stderr) => ({ run: () => ({ status, stderr, stdout: "" }) })
+  assert.deepEqual(lockfile.stale(ctx(0, "")), [])
+  assert.deepEqual(lockfile.stale(ctx(1, "ERR_PNPM_OUTDATED_LOCKFILE")), [
+    { file: "pnpm-lock.yaml", why: "does not match the package.json files" },
+  ])
+  assert.throws(() => lockfile.stale(ctx(1, "ENOTFOUND registry")), /could not read the lockfile: ENOTFOUND registry/)
+})

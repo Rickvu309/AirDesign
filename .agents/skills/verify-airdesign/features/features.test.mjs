@@ -13,7 +13,9 @@ const sections = ["Sub-features", "How to get to it (user POV)", "Driving it wit
 describe("feature map", () => {
   it("lists every feature file once and links to no file that is gone", () => {
     const linked = [...index.matchAll(/\]\(\.\/([^)]+\.md)\)/g)].map((found) => found[1])
-    expect([...linked].sort()).toEqual([...features].sort())
+    expect([...linked].sort(), "features/README.md is generated. Fix: pnpm regen --only feature-index").toEqual(
+      [...features].sort(),
+    )
   })
 
   it("names every shipped journey, and the journeys suite drives each one", () => {
