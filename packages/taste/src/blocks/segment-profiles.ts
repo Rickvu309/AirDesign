@@ -86,7 +86,7 @@ export const segmentProfiles = defineBlock({
         who: "1 to 9 staff",
         customers: 58,
         value: 14,
-        needs: ["Set up in under an hour", "Under $10 a month"],
+        needs: ["Set-up in under an hour", "A price under $10 a month"],
       },
       {
         name: "Small",

@@ -95,7 +95,7 @@
     },
     {
       "id": "segment-profiles-one-focus",
-      "rule": "Is at most one segment emphasised, and is it the segment the slide title names, with every other segment drawn alike?",
+      "rule": "Is at most one segment emphasised, with a visible word such as Focus saying why, and every other segment drawn alike?",
       "source": {
         "id": "FEW-RICH-POOR",
         "section": "Techniques for Highlighting What Needs Attention"
