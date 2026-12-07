@@ -34,7 +34,7 @@ export const multiRegionFailoverPoster: Sample = {
     { from: "Shop West", to: "Orders West", says: "Promotes the copy", over: "SQL" },
     { from: "Orders East", to: "Backups East", over: "nightly" },
     { from: "Orders West", to: "Backups West", over: "nightly" },
-    { from: "Orders East", to: "Orders West", over: "async" },
+    { from: "Orders East", to: "Orders West", says: "Copies writes", over: "delayed" },
   ],
   path: ["Front Door", "Shop West", "Orders West"],
 }
