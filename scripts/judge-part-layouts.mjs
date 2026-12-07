@@ -410,10 +410,10 @@ const layouts = new Map([
   [
     "step-line",
     {
-      ...equalColumns,
       ...byColumn,
-      ...leftHeadings,
       explicitHardCases: true,
+      columns: [234, 666, 1210],
+      widths: [376, 488, 632],
       emptyTitle: "No labels",
       emptyHeight: 120,
       rowExtras: { "Long text": 40 },

@@ -1,7 +1,7 @@
 const sizes = [
-  { span: 176, drop: 36 },
-  { span: 272, drop: 48 },
-  { span: 396, drop: 64 },
+  { span: 220, drop: 36 },
+  { span: 320, drop: 48 },
+  { span: 460, drop: 64 },
 ]
 const height = 124
 const longLabelWidth = 280
@@ -27,10 +27,11 @@ function specimen(column, width, children, { emphasis = "default", hard, empty, 
 export function stepLineSpecimens(kit) {
   const weight = kit.number("{part.step-line.weight}")
   const step = (name, emphasis, x, y, w, h) => kit.part("step-line", { name, emphasis }, at(x, y, w, h))
-  const label = (text, x, y, width) =>
-    kit.part("label", { text, size: "caption" }, { ...at(x, y, width, 0), sizing: { w: "fixed", h: "hug" } })
+  const label = (text, x, y, width, emphasis = "default") =>
+    kit.part("label", { text, size: "caption", emphasis }, { ...at(x, y, width, 0), sizing: { w: "fixed", h: "hug" } })
 
   return sizes.flatMap(({ span, drop }, column) => {
+    const wide = span + 132
     const stairs = (emphasis, top) => {
       const first = Math.round(span * 0.29)
       const second = Math.round(span * 0.62)
@@ -62,19 +63,24 @@ export function stepLineSpecimens(kit) {
     }
     return [
       ...["default", "emphasised", "muted"].map((emphasis) =>
-        specimen(column, span, stairs(emphasis, top), { emphasis }),
+        specimen(
+          column,
+          wide,
+          [...stairs(emphasis, top), label("Control", span + 12, top + drop - 13, 120, emphasis)],
+          { emphasis },
+        ),
       ),
       specimen(
         column,
-        Math.max(span, longLabelWidth),
+        wide,
         [label("Relapse-free survival after second-line treatment", 0, 0, longLabelWidth), ...stairs("emphasised", 88)],
         { hard: "Long text", tall: 88 + drop },
       ),
-      specimen(column, span, rising("default", top + drop), {
+      specimen(column, wide, rising("default", top + drop), {
         hard: "Empty text",
         empty: true,
       }),
-      specimen(column, span + 80, [...stairs("emphasised", top), label("62.4%", span + 12, top + drop - 13, 68)], {
+      specimen(column, wide, [...stairs("emphasised", top), label("62.4%", span + 12, top + drop - 13, 68)], {
         hard: "Number text",
       }),
     ]
