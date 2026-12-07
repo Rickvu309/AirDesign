@@ -152,7 +152,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "A result and its measured or possible drivers",
-      blocks: ["driver-equation", "pareto", "cause-and-effect", "fishbone", "formula-breakdown"],
+      blocks: ["driver-equation", "pareto", "cause-and-effect", "fishbone", "iceberg", "formula-breakdown"],
     },
     { evidence: "Volumes that drop off or move between stages", blocks: ["funnel", "sankey"] },
     { evidence: "Parent goals, hypotheses or connected concepts", blocks: ["goal-tree", "issue-tree", "concept-map"] },

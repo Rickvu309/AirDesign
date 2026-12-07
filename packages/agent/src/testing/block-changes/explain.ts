@@ -86,6 +86,14 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     detail: "",
     items: [{ name: "Payroll" }, { name: "IT support", detail: "Fixes laptops in a day" }, { name: "Travel" }],
   },
+  iceberg: {
+    surface: "Incidents",
+    symptoms: [{ name: "Three outages in May" }, { name: "Pages up 60% since March" }],
+    levels: [
+      { name: "Patterns", cause: "Every outage follows a Friday release" },
+      { name: "Structures", cause: "Releases skip load tests to hit the sprint date" },
+    ],
+  },
   "issue-tree": {
     question: "Why did repeat orders fall in Q3?",
     branches: [

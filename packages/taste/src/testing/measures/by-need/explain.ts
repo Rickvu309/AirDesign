@@ -44,6 +44,7 @@ import { hpcCluster } from "../hpc-cluster.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
 import { hubAndSpokeNetwork } from "../hub-and-spoke-network.js"
 import { hybridConnectivity } from "../hybrid-connectivity.js"
+import { iceberg } from "../iceberg.js"
 import { iotEdge } from "../iot-edge.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
@@ -135,6 +136,7 @@ export const explain = {
   "hub-and-spoke": hubAndSpoke,
   "hub-and-spoke-network": hubAndSpokeNetwork,
   "hybrid-connectivity": hybridConnectivity,
+  iceberg,
   "iot-edge": iotEdge,
   "issue-tree": issueTree,
   "journey-map": journeyMap,

@@ -12,6 +12,7 @@ import { contextMapRow } from "./context-map-scenarios.js"
 import { dataMeshRow } from "./data-mesh-scenarios.js"
 import { deploymentBlockRows } from "./deployment-blocks-scenarios.js"
 import { gridRows } from "./grid-blocks-scenarios.js"
+import { icebergRow } from "./iceberg-scenario.js"
 import { landingZoneRow } from "./landing-zone-scenarios.js"
 import { edgeNetworkRow } from "./suite-edge-network.js"
 import { logoRows } from "./suite-logos.js"
@@ -527,6 +528,7 @@ export const suite: readonly SuiteRow[] = [
   contextMapRow,
   ...deploymentBlockRows,
   ...gridRows,
+  icebergRow,
   {
     task: {
       id: "board-brief",
