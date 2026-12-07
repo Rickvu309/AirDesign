@@ -32,6 +32,7 @@ import { nearFit, squeezed } from "./near-fit.js"
 import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
+import { grownTo, wasGrown } from "./block-spread.js"
 
 export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
@@ -356,9 +357,10 @@ function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck,
   })
 }
 
-function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode {
+function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean, kept = false): TreeNode {
   const choose = chooser(definition, drawing(definition, raw, deck), deck)
-  const { tree, laid } = choose(room)
+  const choice = choose(room)
+  const { tree, laid } = choice
   const width = (tree.props as Settable).sizing?.minW ?? 0
   const variables = variablesOf(deck.theme, deck.size)
   if ((room.w ?? Infinity) < width) {
@@ -400,16 +402,17 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
       `${definition.name}: at ${String(at)} px wide ${laid.fault}.${cheapest} ${fix}${own}`,
     )
   }
-  return tree
+  if (!kept || room.h === undefined || fillsOf(tree, definition) === "slide") return tree
+  return grownTo(choice, room.h, (next) => measured(next, room, deck, definition))
 }
 
 function advised(error: unknown, definition: Definition, raw: unknown, room: Room, deck: Deck): unknown {
   return routeNote(error, raw, (props) => fitsAs(definition, props, room, deck))
 }
 
-function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: Deck): TreeNode {
+function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: Deck, kept = false): TreeNode {
   try {
-    return fitted(definition, raw, room, deck, true)
+    return fitted(definition, raw, room, deck, true, kept)
   } catch (error) {
     throw advised(error, definition, raw, room, deck)
   }
@@ -466,6 +469,7 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const base = drawing(definition, origin.props, deck)(was, definition.fitWidth === true ? room.w : undefined)
-  const next = fittedAdvised(definition, given, room, deck)
+  const kept = wasGrown(base, room.h, (tree) => measured(tree, room, deck, definition))
+  const next = fittedAdvised(definition, given, room, deck, kept)
   return keepTableSlots(origin, base, next)
 }

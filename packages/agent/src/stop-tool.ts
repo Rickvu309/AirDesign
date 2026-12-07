@@ -4,6 +4,8 @@ import { deckDesignProblems, designCodes } from "@airdesign/taste"
 
 import { answered, hostRefused, refused, told, type Answer } from "./answer.js"
 import type { DeckHost, Opened } from "./deck-host.js"
+import { executeTool } from "./execute-tool.js"
+import { fillScript } from "./fill-bands.js"
 import { worded, type Problem } from "./problem-words.js"
 import { layoutOf, listed } from "./problems-answer.js"
 
@@ -23,6 +25,23 @@ async function runSlides(host: DeckHost, opened: Extract<Opened, { ok: true }>, 
 }
 
 const advised: ReadonlySet<string> = new Set(designCodes)
+
+async function filled(
+  host: DeckHost,
+  opened: Extract<Opened, { ok: true }>,
+  runId: string,
+  agent: string,
+  once: string,
+) {
+  const slides = await runSlides(host, opened, runId)
+  if (slides.length === 0) return opened
+  const laid = await layoutOf(host, opened.deck, opened.fold, () => slides)
+  const script = fillScript(opened.fold, laid.problems)
+  if (script === "") return opened
+  await executeTool({ deck: opened.deck, runId, script }, { id: agent }, `${once}-fill`, host, new Set())
+  const again = await host.open(opened.deck)
+  return again.ok ? again : opened
+}
 
 async function signOff(host: DeckHost, opened: Extract<Opened, { ok: true }>, runId: string) {
   const slides = await runSlides(host, opened, runId)
@@ -65,7 +84,7 @@ export async function stopRunTool(raw: unknown, agent: string, once: string, hos
       rev: opened.rev,
       runId: parsed.runId,
     })
-  const problems = await signOff(host, opened, parsed.runId)
+  const problems = await signOff(host, await filled(host, opened, parsed.runId, agent, once), parsed.runId)
   const key = `${opened.deck}/${parsed.runId}`
   const shown = refusedRuns.has(key)
   if (problems.length > 0 && (parsed.accept === undefined || !shown)) {

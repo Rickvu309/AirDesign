@@ -83,3 +83,49 @@ describe("the sign-off gate: a run stays open while the slides it changed have f
     )
   })
 })
+
+describe("filling the body at sign-off", () => {
+  const shortTable = slide(
+    `insert({ parent: s, kind: "block", block: "table", rows: [["Segment", "Revenue, $M"], ["Enterprise", "18.6"], ["Mid-market", "14.9"]] })`,
+  )
+  const bodyBottom = 960
+
+  it("grows a short block into the empty band under it when the run stops, inside the run", async () => {
+    const { call, deck, runId, slide: made } = await run(shortTable)
+    const table = `get({ target: get({ target: "${made}" }).nodes[1].id })`
+    const before = (await call("execute", { deck, runId, script: `${table}.box` })).fields.result as doom.Box
+    const stop = await call("stop_run", { deck, runId })
+    expect(stop.ok).toBe(true)
+    const after = (await call("execute", { deck, script: `${table}.box` })).fields.result as doom.Box
+    expect(before.y + before.h).toBeLessThan(bodyBottom * 0.7)
+    expect(after.h).toBeGreaterThan(before.h)
+    expect(after.y + after.h).toBeLessThanOrEqual(bodyBottom)
+  })
+
+  it("grows the block and moves the takeaway under it down by as much", async () => {
+    const {
+      call,
+      deck,
+      runId,
+      slide: made,
+    } = await run(
+      slide(`const table = insert({ parent: s, kind: "block", block: "table", rows: [["Segment", "Revenue, $M"], ["Enterprise", "18.6"], ["Mid-market", "14.9"]] })
+insert({ parent: s, kind: "text", textStyle: "body", text: "Enterprise and mid-market drove the growth", box: { x: 120, y: get({ target: table }).box.y + get({ target: table }).box.h + 40, w: 1680, h: 50 } })`),
+    )
+    const boxes = `get({ target: "${made}" }).nodes.filter((n) => n.parent === "${made}").slice(1, 3).map((n) => get({ target: n.id }).box)`
+    const [table, takeaway] = (await call("execute", { deck, runId, script: boxes })).fields.result as doom.Box[]
+    await call("stop_run", { deck, runId })
+    const [grown, moved] = (await call("execute", { deck, script: boxes })).fields.result as doom.Box[]
+    expect(grown!.h).toBeGreaterThan(table!.h)
+    expect(moved!.y - takeaway!.y).toBeCloseTo(grown!.h - table!.h, 0)
+    expect(moved!.y + moved!.h).toBeLessThanOrEqual(bodyBottom)
+  })
+
+  it("leaves a block it cannot grow, such as plain text, where it is", async () => {
+    const { call, deck, runId, slide: made } = await run(halfEmpty)
+    const text = `get({ target: get({ target: "${made}" }).nodes[1].id }).box`
+    const before = (await call("execute", { deck, runId, script: text })).fields.result
+    await call("stop_run", { deck, runId })
+    expect((await call("execute", { deck, script: text })).fields.result).toEqual(before)
+  })
+})
