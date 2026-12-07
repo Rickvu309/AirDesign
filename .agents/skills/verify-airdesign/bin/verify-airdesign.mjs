@@ -423,6 +423,9 @@ try {
     process.stdout.write(
       `${JSON.stringify(await proofCommand(command, rest, { repo, readState, evidenceDir, journeyKit }))}\n`,
     )
+  } else if (command === "drive") {
+    const { driveCommand } = await import("./drive.mjs")
+    process.exitCode = await driveCommand(rest, { repo, readState, evidenceDir, scratchDir, journeyKit })
   } else if (command === "bench") {
     const { benchCommand } = await import("./bench.mjs")
     process.stdout.write(`${JSON.stringify(await benchCommand(rest, { repo, readState, evidenceDir, journeyKit }))}\n`)
