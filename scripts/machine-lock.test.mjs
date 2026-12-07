@@ -136,6 +136,15 @@ await afterDead.until(started)
 afterDead.finish()
 await afterDead.closed
 
+const lone = fs.mkdtempSync(path.join(os.tmpdir(), "machine-lock-gone-"))
+const releaseGone = await takeMachineLock({ folder: lone, env: {}, poll: 50, load: () => 0, cores: 8, lane: "small" })
+const ownChildren = fs.readFileSync(`/proc/${process.pid}/task/${process.pid}/children`, "utf8").trim().split(/\s+/)
+for (const pid of ownChildren)
+  if (fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").includes(lone)) process.kill(Number(pid), "SIGINT")
+await settle()
+await within(releaseGone(), "a release waited for a holder a Ctrl-C had already ended")
+fs.rmSync(lone, { recursive: true, force: true })
+
 const log = fs
   .readFileSync(path.join(folder, queueLogName), "utf8")
   .trim()

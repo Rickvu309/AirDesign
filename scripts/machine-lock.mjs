@@ -35,6 +35,7 @@ const hold = (file, options = ["-n"]) =>
 
 const letGo = (holder) =>
   new Promise((freed) => {
+    if (holder.exitCode !== null || holder.signalCode !== null) return freed()
     holder.ref()
     holder.once("exit", freed)
     holder.stdin.end()
