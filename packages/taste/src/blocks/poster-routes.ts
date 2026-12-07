@@ -256,15 +256,17 @@ export function posterRouter(
       to,
       lanes,
       (route) => {
+        const total = route.segments.reduce((sum, segment) => sum + distance(segment), 0)
+        const least = total / lengthScale + route.segments.length / bendScale
+        if (best !== undefined && least >= best.cost) return
         if (route.segments.some((segment) => blocked.some((box) => hits(segment, box)))) return
         const ends = [route.segments[0]!, route.segments.at(-1)!]
         if (strict && route.segments.length > 1 && ends.some((end) => distance(end) < routing.endLeast)) return
-        const total = route.segments.reduce((sum, segment) => sum + distance(segment), 0)
         const crossings = route.segments.reduce(
           (sum, segment) => sum + used.reduce((more, other) => more + costOf(segment, other, routing), 0),
           0,
         )
-        const base = total / lengthScale + route.segments.length / bendScale + crossings
+        const base = least + crossings
         if (best !== undefined && base >= best.cost) return
         if (onLine) {
           const longest = Math.max(...route.segments.map(distance))
@@ -350,13 +352,11 @@ export function routeLinks<L extends PosterLink>(
     routeApart = false,
     numberOf,
     emphasised = [],
-    faded = [],
     labelsOnLine = false,
     unlabelled,
     keyFor,
     refuse,
   }: {
-    readonly faded?: readonly string[]
     readonly labelsOnLine?: boolean
     readonly unlabelled?: string
     readonly links: readonly L[]
@@ -438,7 +438,7 @@ export function routeLinks<L extends PosterLink>(
     let planned = plan(order, onLine)
     for (let attempt = 0; attempt < routeLimit.attempts; attempt += 1) {
       const failed = planned.find(({ routed }) => routed === undefined)
-      if (failed === undefined) break
+      if (failed === undefined || failed.link === order[0]) break
       order = [failed.link, ...order.filter((link) => link !== failed.link)]
       planned = plan(order, onLine)
     }
@@ -483,7 +483,6 @@ export function routeLinks<L extends PosterLink>(
     )
       throw new Error("A poster link needs attached line geometry")
     lanes.set(name, routed.channels)
-    const stroke = typeof arrow.props?.stroke === "object" ? arrow.props.stroke : undefined
     const node: TemplateNode = {
       type: arrow.type,
       name,
@@ -496,9 +495,6 @@ export function routeLinks<L extends PosterLink>(
           channels: routed.channels,
           ...(share === undefined ? {} : { labelAt: share }),
         },
-        ...(stroke !== undefined && (faded.includes(from) || faded.includes(to))
-          ? { stroke: { ...stroke, dash: "dash" } }
-          : {}),
       },
     }
     if (carried || silent) return [drawBlock(node)]

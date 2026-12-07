@@ -116,15 +116,20 @@ function keyOf(kit: Kit): Child {
 }
 
 function sizesOf(kit: Kit, onPoster: boolean): RegionSizes {
-  const form = onPoster ? "poster." : ""
   return {
-    card: kit.number(`{sizing.multiRegionFailover.${form}card.w}`),
+    card: onPoster
+      ? kit.number("{sizing.multiRegionFailover.poster.card.w}")
+      : kit.number("{sizing.multiRegionFailover.card.w}"),
     column: kit.number("{gap.group}"),
-    between: kit.number(`{sizing.multiRegionFailover.${form}between}`),
-    row: kit.number(`{sizing.multiRegionFailover.${form}row}`),
+    between: onPoster
+      ? kit.number("{sizing.multiRegionFailover.poster.between}")
+      : kit.number("{sizing.multiRegionFailover.between}"),
+    row: onPoster
+      ? kit.number("{sizing.multiRegionFailover.poster.row}")
+      : kit.number("{sizing.multiRegionFailover.row}"),
     spine: kit.number("{sizing.multiRegionFailover.spine}"),
     outer: kit.number("{sizing.multiRegionFailover.outer}"),
-    pad: kit.number("{part.boundary.zone.inset}"),
+    pad: 0,
   }
 }
 

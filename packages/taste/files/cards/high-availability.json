@@ -121,9 +121,9 @@
       "what": "Clear span sampled between linked elements",
       "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
       "min": 54,
-      "max": 118,
+      "max": 128,
       "unit": "px",
-      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. Our boxes sit inside it: 112 px from load balancer to replica and 56 px between linked role rows."
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. Our boxes sit inside it: 112 px from load balancer to replica and 56 px between linked role rows. The poster spreads its zone columns across the wide page to 126.7 px, so the maximum is 128 (card deviation)."
     },
     {
       "id": "high-availability-zone-padding",

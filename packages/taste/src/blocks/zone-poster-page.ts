@@ -69,7 +69,7 @@ function keyRow(kit: Kit, marks: readonly PosterMark[]): LayoutFrame {
                   geometry: { kind: "path", d: "M0 0 H1" },
                   strokes: [{ kind: "solid", color: { var: mark === "route" ? "accent1" : "text2" } }],
                   stroke: {
-                    weight: mark === "route" ? "{stroke.heavy}" : "{part.arrow.weight.default}",
+                    weight: mark === "route" ? "{stroke.heavy}" : "{stroke.regular}",
                     align: "center",
                     dash: "solid",
                   },
