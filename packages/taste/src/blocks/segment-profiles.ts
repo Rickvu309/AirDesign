@@ -33,14 +33,6 @@ const isSegment = (each: unknown): each is Segment => {
   )
 }
 
-function segmentList(fallback: readonly Segment[]): Property<readonly Segment[]> {
-  return {
-    type: `a list of ${String(rules.fewest)} to ${String(rules.most)} segments, each { name, who, customers, value, needs }: name and who in text, customers and value the segment's percent of all customers and of all value (0 to 100), needs a list of 1 to ${String(rules.needs)} short lines`,
-    default: fallback,
-    accepts: (value): value is readonly Segment[] => Array.isArray(value) && value.every(isSegment),
-  }
-}
-
 const column = (name: string, place: LayoutProps, outline: "accent1" | "text2", weight: `{${string}}`) =>
   drawBlock({
     type: "frame",
@@ -54,7 +46,7 @@ const column = (name: string, place: LayoutProps, outline: "accent1" | "text2", 
     children: [],
   })
 
-const percent = (n: number) => `${String(Math.round(n * 10) / 10)}%`
+const percent = (n: number) => `${String(n)}%`
 
 function shareRow(
   kit: Kit,
@@ -80,36 +72,40 @@ export const segmentProfiles = defineBlock({
   minimum: { w: "{sizing.segmentProfiles.minimum.w}" },
   props: {
     worth: filled("revenue", "what value is measured in, as in 41% of revenue"),
-    segments: segmentList([
-      {
-        name: "Micro",
-        who: "1 to 9 staff",
-        customers: 58,
-        value: 14,
-        needs: ["Set-up in under an hour", "A price under $10 a month"],
-      },
-      {
-        name: "Small",
-        who: "10 to 49 staff",
-        customers: 27,
-        value: 23,
-        needs: ["Tax filing done for them", "Phone help at month end"],
-      },
-      {
-        name: "Mid-market",
-        who: "50 to 499 staff",
-        customers: 12,
-        value: 41,
-        needs: ["Payroll across several states", "Links to their HR system", "A named account manager"],
-      },
-      {
-        name: "Enterprise",
-        who: "500 staff or more",
-        customers: 3,
-        value: 22,
-        needs: ["Custom approval steps", "Audit trail and single sign-on"],
-      },
-    ]),
+    segments: {
+      type: `a list of ${String(rules.fewest)} to ${String(rules.most)} segments, each { name, who, customers, value, needs }: name and who in text, customers and value the segment's percent of all customers and of all value (0 to 100), needs a list of 1 to ${String(rules.needs)} short lines`,
+      accepts: (value: unknown): value is readonly Segment[] => Array.isArray(value) && value.every(isSegment),
+      default: [
+        {
+          name: "Micro",
+          who: "1 to 9 staff",
+          customers: 58,
+          value: 14,
+          needs: ["Set-up in under an hour", "A price under $10 a month"],
+        },
+        {
+          name: "Small",
+          who: "10 to 49 staff",
+          customers: 27,
+          value: 23,
+          needs: ["Tax filing done for them", "Phone help at month end"],
+        },
+        {
+          name: "Mid-market",
+          who: "50 to 499 staff",
+          customers: 12,
+          value: 41,
+          needs: ["Payroll across several states", "Links to their HR system", "A named account manager"],
+        },
+        {
+          name: "Enterprise",
+          who: "500 staff or more",
+          customers: 3,
+          value: 22,
+          needs: ["Custom approval steps", "Audit trail and single sign-on"],
+        },
+      ] as readonly Segment[],
+    } satisfies Property<readonly Segment[]>,
     focus: text("Mid-market", 'the segment the title calls out, or "" for none'),
   },
   variants: [],
