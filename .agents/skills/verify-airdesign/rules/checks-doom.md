@@ -19,3 +19,7 @@ No model: `apps/web/src/editor/children-keep-place.property.test.ts` holds that 
 ## Read base
 
 A guarded edit lands only right after the fold revision it read, and a retried `once` adds no row.
+
+## follow-retry
+
+An edit the tab keeps is sent again by the follow loop after a refused or lost read and a lost send, with nothing more from the person and no other tab's edit. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
