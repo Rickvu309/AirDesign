@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 
+import { segmentProfiles } from "./segment-profiles-scenarios.js"
 import { diagramRow, looksOf, type Scenario } from "./suite-architecture.js"
 
 const insert = (block: string, slide: string, props: Readonly<Record<string, unknown>>) =>
@@ -119,4 +120,4 @@ const rack: Scenario = {
   reason: "tool",
 }
 
-export const gridRows = [subnetPlan, sharedResponsibility, rack].map(diagramRow)
+export const gridRows = [subnetPlan, sharedResponsibility, rack, segmentProfiles].map(diagramRow)

@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { diagramRow, looksOf, type Scenario } from "./suite-architecture.js"
+import { looksOf, type Scenario } from "./suite-architecture.js"
 
 const insert = (props: Readonly<Record<string, unknown>>, slide: string) =>
   `insert({ kind: "block", block: "segment-profiles", parent: "${slide}", ...${JSON.stringify(props)} })`
@@ -40,7 +40,7 @@ const segments = [
 
 const props = { worth: "fare revenue", segments, focus: "Commuters" }
 
-const segmentProfiles: Scenario = {
+export const segmentProfiles: Scenario = {
   id: "segment-profiles-rail-riders",
   prompt:
     "Profile our four rider segments for the board. Commuters (daily riders on a monthly pass) are 22% of riders and 51% of fare revenue, and need trains on time at peak and a seat on longer trips. Leisure riders (weekend and holiday trips) are 46% and 27%, and need cheap fares booked early and room for bags and bikes. Business riders (trips billed to an employer) are 9% and 16%, and need Wi-Fi that works, flexible tickets and receipts in one place. Occasional riders (fewer than four trips a year) are 23% and 6%, and need clear prices and help at the station. The slide is about commuters.",
@@ -59,5 +59,3 @@ const segmentProfiles: Scenario = {
     ),
   reason: "tool",
 }
-
-export const segmentProfilesRow = diagramRow(segmentProfiles)
