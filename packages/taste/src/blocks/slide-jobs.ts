@@ -122,6 +122,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Named risks with likelihood and impact", blocks: ["risk-matrix"] },
     { evidence: "Rates or shares by region", blocks: ["value-map"] },
     { evidence: "Predicted and actual class counts", blocks: ["confusion-matrix"] },
+    { evidence: "Suppliers' capacity and unit cost against demand", blocks: ["cost-curve"] },
   ],
   trend: [
     {

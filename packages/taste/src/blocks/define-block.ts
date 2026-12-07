@@ -33,7 +33,7 @@ function withDefaults(
   return preset === undefined ? given : { ...preset.props, ...given }
 }
 
-export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
+type Definition<S extends Schema, F extends string> = {
   readonly name: string
   readonly need: Need
   readonly family?: Family
@@ -59,7 +59,24 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
   readonly spacing?: Spacing
-}) {
+}
+
+export interface Block<S extends Schema, F extends string> extends Omit<Definition<S, F>, "build" | "forms"> {
+  readonly forms: readonly string[]
+  readonly variantProps: readonly VariantPreset[]
+  fillsOf(raw: unknown, kit: Kit): readonly Kit[]
+  minimumOf(form: string, kit: Kit, raw?: unknown): Minimum
+  build(
+    raw: unknown,
+    kit: Kit,
+    form?: string,
+    width?: number,
+  ): { readonly frame: TemplateNode; readonly props: Values<S>; readonly chosenForm: string | undefined }
+}
+
+export function defineBlock<const S extends Schema, const F extends string = "default">(
+  definition: Definition<S, F>,
+): Block<S, F> {
   const forms: readonly string[] = definition.forms ?? ["default"]
   const minimumFor = (form: string, props: Values<S>, kit: Kit): Minimum => {
     const { minimum } = definition

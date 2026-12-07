@@ -1,0 +1,134 @@
+{
+  "name": "cost-curve",
+  "kind": "block",
+  "exhibits": ["statistical-chart"],
+  "layout": "plot",
+  "job": "Bars sorted from cheapest to dearest unit cost, each as wide as its capacity, cut by the demand line that sets the clearing price. Use it to show where a supplier sits on an industry cost or supply curve.",
+  "references": [
+    {
+      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
+      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "page": 13,
+      "what was measured": "2030 electricity efficiency cost curve, societal view. Measures sorted from the lowest to the highest abatement cost, each bar as wide as its annual potential along a cumulative TWh axis from 0 to about 150, bars coloured by sector with direct measure names and a note of the key price assumptions."
+    },
+    {
+      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
+      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "page": 14,
+      "what was measured": "The same curve from a private sector view. Cost scale titled “Abatement cost, £/MWh, 2030”, width scale titled “Cumulative annual abatement potential, 2030”, one zero line, measures re-sorted by their new cost."
+    },
+    {
+      "title": "US Energy Information Administration, Electric generator dispatch depends on system demand and the relative cost of operation",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=7590",
+      "what was measured": "Hypothetical dispatch curve: generators ranked by variable operating cost with baseload on the left and peakers on the far right, and two vertical lines for two demand situations; units left of a line run."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cc-order",
+      "rule": "Are the bars sorted left to right from the lowest to the highest unit cost?",
+      "source": {
+        "id": "EIA-DISPATCH-2012",
+        "section": "“plants with the lowest variable operating costs are generally dispatched first”; baseload on the left, peakers on the far right. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cc-width",
+      "rule": "Is each bar as wide as its capacity, the bars set end to end from the left edge, with each capacity printed under its name?",
+      "source": {
+        "id": "REF-MCK-UKELEC",
+        "section": "PDF p. 13 and p. 14, bar widths add along “Cumulative annual abatement potential” from 0. Observed in 2 of 2 McKinsey curves."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cc-zero",
+      "rule": "Do all bars rise from one zero line on a cost scale that starts at zero?",
+      "source": {
+        "id": "ONS-BAR",
+        "section": "Bar charts page (“the axis on a bar chart should always start from zero”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cc-scale-titles",
+      "rule": "Does the cost scale carry a title with its unit, and does a line say that bar width is capacity, with the capacity unit?",
+      "source": {
+        "id": "REF-MCK-UKELEC",
+        "section": "PDF p. 14, “Abatement cost £/MWh, 2030” and “Cumulative annual abatement potential, 2030”. Observed in 2 of 2 McKinsey curves."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cc-demand",
+      "rule": "Is demand drawn as one vertical line across the curve and labelled with its amount, so the suppliers left of it are the ones that run?",
+      "source": {
+        "id": "EIA-DISPATCH-2012",
+        "section": "“The two vertical lines on the chart represent different electricity demand situations”; “generators falling to the left of the line for each situation would supply electricity at that time”."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cc-price",
+      "rule": "Is the clearing price marked at the cost of the bar the demand line cuts, and labelled with its value?",
+      "source": {
+        "id": "EIA-DISPATCH-2012",
+        "section": "Merit order: the last, highest-cost unit needed to meet demand sets the marginal cost. The article ranks by cost but does not draw a price line, so the price mark is convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cc-names",
+      "rule": "Is every bar named directly under it, with no legend to look up?",
+      "source": {
+        "id": "REF-MCK-UKELEC",
+        "section": "PDF p. 13, each measure named at its bar. Observed in 2 of 2 McKinsey curves."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cc-focus",
+      "rule": "Is the supplier the title is about picked out by colour and by a second cue, such as a bold name and its printed cost, with the other bars in one quiet colour?",
+      "when": "a supplier in focus",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 and Intent"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Three suppliers",
+      "expected": "Keep one cumulative scale from zero; the wide bars still touch end to end."
+    },
+    {
+      "case": "Twelve suppliers",
+      "expected": "Combine the smallest into a group with their capacity-weighted cost so that at most eight bars remain."
+    },
+    {
+      "case": "Demand above the total capacity",
+      "expected": "Refuse: there is no clearing price; ask for more supply or a lower demand."
+    },
+    {
+      "case": "Demand that lands exactly on a bar edge",
+      "expected": "The bar that ends at the demand line sets the price."
+    },
+    {
+      "case": "A very narrow bar",
+      "expected": "Keep it at its true width and name it; combine it with a neighbour if the name cannot fit."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cc-rising",
+      "what": "Share of neighbouring bars whose cost does not fall from left to right",
+      "how": "Sort the bars by their left edge. For each neighbouring pair, check that the right bar is at least as tall as the left one. Divide the passing pairs by all pairs. Multiply by 100.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "Measured, no published source. Every bar in the 3 cited curves rises from left to right; sorting by cost is what makes it a cost curve."
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "block": "cost-curve",
+  "definition": "sha256:15e56ade8814e4382ee39c182b94335a6f447090fe2a8131e49a2cce90a0f2bf",
+  "checklist": "sha256:51e99c52b4b44385a6a7b342e899c48fc1dc49765d1ecf668ec588e0ac9fdc40",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:f3cd8e368ef192fc1dfb500fc591b65ffa1ed921641add87bf161ad59001b50b",
+    "consulting": "sha256:ee425e87f11c1f340157658cc3bb65b63ab917033e9aa91e1eab6e8280fd9250",
+    "editorial": "sha256:476b0b495be7a8a358667379810f7633b44a45c102ec6b327360c3c0ef4f7395",
+    "midnight": "sha256:7aa1e830bacc22b5281687570d4af0883ef43399d146af8d9e363479aba07568",
+    "neutral": "sha256:a3f21cdb2e0cfd2d17b042790e538a07fadda776ce61b625a91b787907df4550",
+    "technical": "sha256:8487885f787a29d341f0ead4fc175a9ed315488f296baf41e9ea5e4b586b9263"
+  },
+  "answers": {
+    "clinical": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "Grey bars climb from Pilbara majors (about $19) through Kestrel $21, Carajas, Pilbara juniors up to China domestic at $92 on the right, white background."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Pilbara majors (300) is the widest bar and Kestrel (80) the narrowest; bars sit end to end from the axis start, capacities 300, 80, 190 and so on printed under each name."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "All bars stand on one grey baseline at the $0 tick, and the axis ticks run $0, $25, $50, $75, $100 with even spacing."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "Top-left reads 'Cash cost, $/t' above the axis and the footer reads 'Bar width: capacity, Mt a year'."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "One thin blue vertical line near the right labelled 'Demand 2027: 1,020 Mt' crosses the curve inside the China domestic bar, so every bar to its left runs."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "A blue horizontal line at the $92 height meets the top of the China domestic bar that the demand line cuts, labelled 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "Each of the eight bars has its name directly beneath (Pilbara majors, Kestrel, Carajas ... China domestic) and there is no legend."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is the only saturated blue bar with a bold name and a printed '$21/t' above it; all other bars are one pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name and capacity sits centered under its own bar and 'Clearing price' and 'Demand' labels sit by their lines, so each target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis title 'Cash cost, $/t' uses the same words as the subtitle's 'cash cost delivered to China', and 'capacity' matches the width note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names, axis ticks and the demand and price labels are set horizontally, none rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest, 'Canada and Sweden', is short and simply wraps onto two lines under its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bars are vertical columns with names centered below them, not horizontal bars with labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate and grey category names and tick labels on the white slide are well above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark '$21/t', 'Clearing price $92/t' and 'Demand 2027: 1,020 Mt' on white read clearly above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline 'Kestrel sits in the cheapest third of supply, $71/t below the clearing price' sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding: Kestrel at $21/t is in the cheapest third and $71/t under the $92/t clearing price, which the chart shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (cash cost, $ per tonne), coverage (seaborne iron ore, delivered to China) and period (2027 forecast)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and mid slate subtitle on white have strong contrast, over 4.5:1."
+      }
+    },
+    "consulting": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "Grey bars rise left to right from the low Pilbara majors bar to China domestic at the $92 level, steps ascending in the cobalt-blue consulting look."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Bar widths vary with capacity (Pilbara majors 300 widest, Kestrel 80 narrow), bars touch end to end from the axis, capacities printed in the second line under names."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "Every bar rises from one grey baseline aligned with the $0 label; ticks $0 to $100 in even $25 steps."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' titles the scale at top left and 'Bar width: capacity, Mt a year' sits bottom left."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "A vertical royal-blue line labelled bold 'Demand 2027: 1,020 Mt' runs down through the China domestic bar near its left edge, with six suppliers to its left plus most of China."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "Horizontal blue line at $92 level ends at the China domestic bar top and is labelled 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "All eight bars carry a name below them in grey text; there is no legend box."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is a bright electric blue bar, name in bold with '$21/t' printed above, while the other seven bars share one light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names with capacity numbers are centered under their bars, and line labels sit at the ends of the demand and price lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' matches the subtitle phrase 'cash cost delivered to China' and 'Mt a year' matches the capacity numbers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Names, ticks and callouts are all upright horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; 'Canada and Sweden' wraps onto two lines and the rest are one or two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Columns are vertical with centered labels beneath; no horizontal bars with labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey names and ticks on the white slide are readable, roughly 5:1 or more."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black bold value labels ('$21/t', 'Clearing price $92/t') on white are very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Large bold dark-navy headline at the top of the slide names the chart's point."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says Kestrel is in the cheapest third, $71/t below the clearing price, matching the $21 vs $92 shown."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (cash cost, $ per tonne), seaborne iron ore delivered to China, and the 2027 forecast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy headline and mid-grey subtitle on white clear 4.5:1."
+      }
+    },
+    "editorial": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "On the cream background the warm-grey bars step up from Pilbara majors to China domestic, the tallest at $92, with no out-of-order bar."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Pilbara majors is the broadest bar and Kestrel narrow, bars set end to end from the left axis, capacity numbers (300, 80, 190...) printed under the names."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "All bars share one baseline at the $0 tick and the scale labels run $0 up to $100 evenly."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' sits above the scale and 'Bar width: capacity, Mt a year' is the footer line."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "A thin rust-brown vertical line labelled 'Demand 2027: 1,020 Mt' cuts the China domestic bar, leaving the other suppliers to its left."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "A rust horizontal line at the $92 height reaches the China domestic bar's top and carries the label 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "Each bar is named directly below it, from Pilbara majors to China domestic, with no legend."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is the one rust-orange bar with bold name and '$21/t' above it; every other bar is a quiet warm grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Name and capacity centered under each bar, line callouts placed beside their lines, so what each label points to is plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis title 'Cash cost' repeats the subtitle's 'cash cost delivered', and 'capacity' appears in the footer for the widths."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, tick and callout runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names here; 'Canada and Sweden' is the longest and wraps in two lines under its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The bars are vertical and the names are below them, not beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey names and ticks on the cream slide look well over 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black '$21/t' and callouts on cream have very strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black headline in a grotesque face at top-left identifies the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline gives the finding that Kestrel is among the cheapest third and $71/t below the clearing price, visible in the chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle includes measure (cash cost, $ per tonne), place (delivered to China), and period (2027 forecast)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and warm mid-grey subtitle on cream pass 4.5:1."
+      }
+    },
+    "midnight": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "Dark slate bars on the navy slide rise steadily from the short Pilbara majors bar to the tallest China domestic bar at $92."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Bar widths track capacity (wide for 300, narrow for 80), bars adjoin from the axis edge, and numbers like 300 and 80 sit under each name."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "Bars rise from a single light baseline at the $0 mark; ticks $0, $25, $50, $75, $100 evenly spaced."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' in light grey top-left and 'Bar width: capacity, Mt a year' bottom-left."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "A thin periwinkle vertical line labelled in white bold 'Demand 2027: 1,020 Mt' cuts the China domestic bar, so bars on its left run."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "Horizontal light-blue line at $92 touches the top of the China domestic bar and is labelled 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "Names in light grey sit directly under each of the eight bars; no legend anywhere."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is a bright sky-blue bar, bold white name, '$21/t' above; all other bars are the same dull slate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Light text names are centered below their bars and callouts sit at their lines, so the targets are unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Scale title 'Cash cost' matches the subtitle's 'cash cost delivered to China'; width note uses 'capacity'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the dark slide, names, ticks and callouts, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: 'Canada and Sweden' wraps on two lines, the other names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Columns are vertical with names beneath, no horizontal bars with labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey names and ticks on dark navy give high contrast, well above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold '$21/t', 'Clearing price' and 'Demand' labels on navy read at very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline at top-left of the navy slide names the chart's point."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says Kestrel is in the cheapest third and $71/t under the clearing price, which the bars and $92 line show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle says cash cost in $ per tonne, seaborne iron ore delivered to China, 2027 forecast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light grey subtitle on deep navy have strong contrast."
+      }
+    },
+    "neutral": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "Light grey bars ascend from Pilbara majors to China domestic at $92 on the right, no bar out of cost order."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Bar widths differ by capacity, Pilbara majors widest, Kestrel narrow, bars end to end from left edge, capacity under each name."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "All bars start on the same grey baseline at the $0 tick, scale ticks $0 to $100."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' sits above the axis and 'Bar width: capacity, Mt a year' at the bottom."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "A thin blue vertical line labelled 'Demand 2027: 1,020 Mt' runs through the China domestic bar near its left, marking the running suppliers on the left."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "Blue horizontal line at $92 meets the China domestic bar top and is labelled 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "Every bar has its own name directly beneath it and no legend is present."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is a mid-royal-blue bar with bold name and '$21/t' printed over it, others uniform light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and capacity numbers are centered under bars; the price and demand labels sit by their lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' echoes the subtitle's 'cash cost delivered to China', and 'capacity' labels the widths."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart text, including wrapped names, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long names; 'Canada and Sweden' just wraps to two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bars are vertical columns with names centered under them, not horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey names and ticks on white are comfortably above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold '$21/t' and callouts on white are strongly contrasted."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black headline at upper left identifies the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Kestrel sits in the cheapest third, $71/t below the clearing price, as the picture shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers the measure (cash cost per tonne), delivery to China, and 2027 forecast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and grey subtitle on white exceed 4.5:1."
+      }
+    },
+    "technical": {
+      "cc-order": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide the grey-blue bars rise from Pilbara majors to China domestic as the tallest."
+      },
+      "cc-width": {
+        "answer": "yes",
+        "evidence": "Widths follow capacity (300 widest, 80 narrow), bars set end to end from the axis, each capacity under its name, 'West Africa 90' wrapped to three lines."
+      },
+      "cc-zero": {
+        "answer": "yes",
+        "evidence": "The bars share one baseline at the $0 tick, scale from $0 to $100 in $25 steps."
+      },
+      "cc-scale-titles": {
+        "answer": "yes",
+        "evidence": "'Cash cost, $/t' at top-left and 'Bar width: capacity, Mt a year' in the footer."
+      },
+      "cc-demand": {
+        "answer": "yes",
+        "evidence": "A navy vertical line labelled 'Demand 2027: 1,020 Mt' crosses the China domestic bar close to its left edge, suppliers left of it are the ones that run."
+      },
+      "cc-price": {
+        "answer": "yes",
+        "evidence": "Navy horizontal line at the $92 height arrives at the China domestic bar's top, labelled 'Clearing price $92/t'."
+      },
+      "cc-names": {
+        "answer": "yes",
+        "evidence": "Names sit right under each of the eight bars and there is no legend."
+      },
+      "cc-focus": {
+        "answer": "yes",
+        "evidence": "Kestrel is a deep navy-blue bar with bold name and '$21/t' above, the other bars are one pale blue-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name plus capacity is centered under its bar and line labels sit by their lines, so what they name is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Cash cost' in the axis title matches 'cash cost delivered' in the subtitle; 'capacity' used for width."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, ticks and callouts are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long name; 'Canada and Sweden' and 'West Africa' only wrap across two or three short lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns with names under them, not horizontal bars with labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey names and ticks on the near-white slide pass 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold '$21/t' and callouts on the near-white background are high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy headline at top-left names the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says Kestrel is in the cheapest third and $71/t below the clearing price, which the $21 vs $92 shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives cash cost in $ per tonne, delivered to China, 2027 forecast, for seaborne iron ore."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate subtitle on pale background exceed 4.5:1."
+      }
+    }
+  }
+}

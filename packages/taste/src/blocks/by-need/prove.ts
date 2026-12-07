@@ -13,6 +13,7 @@ import { columnWithLine } from "../column-with-line.js"
 import { compositionBar } from "../composition-bar.js"
 import { confusionMatrix } from "../confusion-matrix.js"
 import { controlChart } from "../control-chart.js"
+import { costCurve } from "../cost-curve.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
 import { errorBarChart } from "../error-bar-chart.js"
@@ -70,6 +71,7 @@ export const prove = [
   compositionBar,
   confusionMatrix,
   controlChart,
+  costCurve,
   divergingBar,
   dotPlot,
   errorBarChart,
