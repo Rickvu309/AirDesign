@@ -5,12 +5,12 @@ const sizes = [
 ]
 
 const cases = [
-  { mark: "path", words: "Highlighted path" },
+  { mark: "square", words: "Highlighted path" },
   { mark: "highlighted-node", words: "Critical path", emphasis: "emphasised" },
   { mark: "group", words: "Trust boundary", emphasis: "muted" },
   { mark: "near-critical-node", words: "Near-critical · Up to 4 working days of total float", hard: "Long text" },
-  { mark: "square", color: "accent2", words: "", hard: "Empty text" },
-  { mark: "square", color: "accent1", words: "1,248.75", hard: "Number text" },
+  { mark: "square", words: "", hard: "Empty text" },
+  { mark: "square", words: "1,248.75", hard: "Number text" },
 ]
 
 const box = (w, h, x = 0, y = 0) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
