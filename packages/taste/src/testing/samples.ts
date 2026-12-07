@@ -1,5 +1,6 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { blocks } from "../blocks/index.js"
+import { paletteSample } from "../blocks/palette-art.js"
 import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
 import { compareSamples } from "./compare-samples.js"
 import { fixtureVariants, type Sample } from "./fixture-variants.js"
@@ -207,6 +208,7 @@ const samples: Readonly<Record<string, Sample>> = {
       { picture: samplePictures["airdesign-present.jpg"], label: "Present the deck" },
     ],
   },
+  palette: { colours: paletteSample },
   "logo-wall": {
     logos: [
       { company: "React", picture: samplePictures["logo-react.png"], ratio: "3.333" },

@@ -302,6 +302,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "A clip or a sequence of scenes", blocks: ["video", "storyboard"] },
     { evidence: "Places on a map", blocks: ["location-map", "bubble-map"] },
     { evidence: "Customer, partner or investor logos", blocks: ["logo-wall"] },
+    { evidence: "A brand or product colour palette", blocks: ["palette"] },
     { evidence: "Code, an API exchange or command output", blocks: ["code-block", "api-example", "terminal-output"] },
     {
       evidence: "Scientific or clinical images with comparable views",

@@ -10,6 +10,11 @@ const estimate = doom.measureWith({})
 export const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =>
   problems.filter(({ code }) => code !== "missing-image")
 
+const contentColours: ReadonlySet<string> = new Set(["palette"])
+
+export const ignoringContentColours = (block: string, problems: readonly { readonly code: string }[]) =>
+  contentColours.has(block) ? problems.filter(({ code }) => code !== "off-palette") : problems
+
 export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, doom.Doom>) {
   const decks = memoryDecks(
     () => doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
@@ -122,7 +127,10 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
             expect(h, at).toBeLessThanOrEqual(room.h)
             expect(w, at).toBeLessThanOrEqual(room.w)
           }
-          expect(ignoringEmptyPictures(answer.fields.problems ?? []), `${block} in ${label} / ${format}`).toEqual([])
+          expect(
+            ignoringContentColours(block, ignoringEmptyPictures(answer.fields.problems ?? [])),
+            `${block} in ${label} / ${format}`,
+          ).toEqual([])
           expect(answer.fields.note).toContain("Layout clear:")
         },
       )

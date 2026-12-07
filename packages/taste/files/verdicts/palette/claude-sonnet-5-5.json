@@ -1,0 +1,320 @@
+{
+  "block": "palette",
+  "definition": "sha256:44c44ebb603275199ae37231958ac3a585118ac75812267677997d08f1facfda",
+  "checklist": "sha256:230ade4ef5664a905468098f96d82fd7e26c69dfe6255bf06e1037b7864c4d26",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-07",
+  "images": {
+    "clinical": "sha256:e6423b3d298813a5609fd571647c318d2ff83299bd0829c9ab146882b9349759",
+    "consulting": "sha256:fa166c459e84ebe50e5f3f18f3dd78791f5925fe6d084eb425a289a804660152",
+    "editorial": "sha256:12a76d95fa853cd1dc5ddda934cf0100c4058969fca62cf3b913d50dc838d07d",
+    "midnight": "sha256:986b85d93656d2505f428ee960118f299bc8fe5905834e1feb138ef15cdf0ca3",
+    "neutral": "sha256:d741790ab7292a95788d43fc53823e719487689cb5a17e548a2200580fc51259",
+    "technical": "sha256:fd87c0f85eb19c4b2917bda700247a9b62806272387d982156f192e8aec64350"
+  },
+  "answers": {
+    "clinical": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five identical square-cornered rectangles about 317 by 280 px on a white slide, Harbour navy through Mist, so no colour gets more area."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "Under each swatch sit HEX and RGB lines, for example Harbour navy HEX #0B2545 and RGB 11 37 69, left-aligned with that swatch's own column."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Bold names under the swatches read Harbour navy, Signal blue, Lagoon teal, Slate and Mist."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Role word is set inside each swatch (Primary, Secondary, Accent, Text, Background) and a usage line sits below, such as Lagoon teal 'One highlight per slide'."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White role words on navy, blue and slate swatches, black role words on teal and pale Mist; every in-swatch word is crisp and high contrast."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "The pale Mist swatch (#E9EEF3) has a thin grey hairline outline, so it stays visible on the white slide."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each swatch has a name, role word and usage line in text, so Slate and Harbour navy can be told apart without hue."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "One even row of five equal columns with equal gaps, Primary navy first, then Secondary, Accent, Text, Background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name, hex and RGB sits directly beneath its own swatch, left-aligned to the swatch edge, so each label clearly belongs to one colour."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role word in the swatch (Text) matches the usage line below (Body copy, labels and axes); names and roles use plain terms like Primary and Accent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a row of five colour swatches with captions beneath each, not a bar chart."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-grey caption text on the white slide and white or black role words on solid swatches all clear 4.5:1; the grey usage lines are still dark enough on white."
+      }
+    },
+    "consulting": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five matching rectangles of the same width and height in a row on white, so navy, blue, teal, slate and mist take equal area."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "Each caption block lists HEX and RGB in a bold-value style, e.g. Signal blue HEX #1F6FD1 and RGB 31 111 209, placed under its own swatch."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Large bold names under each swatch in a dark navy serif-free face: Harbour navy, Signal blue, Lagoon teal, Slate, Mist."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Primary, Secondary, Accent, Text and Background are printed inside the swatches, with uses like 'Panels, table bands and fills' for Mist below."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White Primary, Secondary and Text words on dark swatches, black Accent and Background words on teal and pale Mist, all clear."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "Mist swatch carries a thin grey border line around its pale fill, distinguishing it from the white background."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Every colour is named and given a role plus a usage phrase in words, so no swatch depends on hue to be understood."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "A single row with five equal columns and even spacing; Primary Harbour navy leads on the left and Background Mist ends the row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and values are stacked directly below each swatch with matching left edges, so it is clear which colour each caption describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The in-swatch role Accent matches usage 'One highlight per slide' and the name Lagoon teal; wording is plain and consistent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; this slide shows five vertical-caption swatches in one row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold names and values on white, and a mid-grey usage line that is still above 4.5:1; swatch words are white or black on their fills."
+      }
+    },
+    "editorial": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five same-sized rectangles on a warm cream slide, each roughly 317 by 280 px, so none is bigger than another."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "Each swatch has HEX and RGB lines beneath in a grotesque sans, e.g. Lagoon teal HEX #14A39A and RGB 20 163 154, inside its own column."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Bold names Harbour navy, Signal blue, Lagoon teal, Slate and Mist set beneath each swatch in a heavy sans."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Role words appear in the swatches and usage lines wrap in two lines under several, such as Slate 'Body copy, labels and axes'."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White Primary, Secondary and Text on dark fills, black Accent on teal and black Background on Mist; each is sharp and legible."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "Mist has a visible thin hairline outline against the cream slide background, keeping its edge defined."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Names, roles and usage text accompany every swatch, so Primary versus Text can be told apart in words."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "One row of five equal columns with consistent gutters; Primary navy first and Background Mist last."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caption stacks start at each swatch's left edge, directly below it, making the swatch each belongs to unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role word and usage text agree, for instance Primary with 'Titles, headers and key figures'; terms are plain."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is five colour swatches in a row on a cream slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal captions on cream and brown-grey usage lines read well above 4.5:1; swatch words are white or black on their fills."
+      }
+    },
+    "midnight": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five identically sized rectangles in a row on a near-black navy slide, so no colour is emphasised by size."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "White HEX and RGB lines sit under each swatch, e.g. Mist HEX #E9EEF3 and RGB 233 238 243, directly below its own swatch."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Bold white names Harbour navy, Signal blue, Lagoon teal, Slate and Mist appear under each swatch."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Role words are in the swatches and grey usage lines below, such as Signal blue 'Lead chart series and links'."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White words on the navy, blue and slate swatches and black words on teal and Mist; the grey usage text on the dark slide is light enough to read."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "The pale Mist swatch contrasts strongly with the dark slide so its edge is clear without a hairline; the dark Primary navy swatch also stays distinguishable."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Names, roles and use lines in light text accompany all five swatches, so meaning does not rest on hue."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "A single even row of five equal columns with Primary navy first and Background Mist last."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each caption block lines up under its swatch's left edge, so the name and values clearly refer to that colour."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Text role pairs with 'Body copy, labels and axes' and Accent with 'One highlight per slide'; plain consistent terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five swatches in a row on a dark navy slide with captions underneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and values on the near-black slide give very high contrast, and the lighter-grey usage lines still exceed 4.5:1 against it."
+      }
+    },
+    "neutral": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five same-width, same-height rectangles in a row on a plain white slide, all equal in area."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "HEX and RGB lines beneath each swatch, e.g. Slate HEX #4A5763 and RGB 74 87 99, kept in that swatch's column."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Bold black names under each swatch: Harbour navy, Signal blue, Lagoon teal, Slate, Mist."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Primary through Background labels inside swatches plus usage lines like Harbour navy 'Titles, headers and key figures'."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White role words on navy, blue and slate; black on teal and Mist; all clearly legible at the label size."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "Mist swatch is outlined with a thin grey hairline so it stands out from the white slide."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Each swatch is identified by name, role and usage in text, independent of its colour."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "One row, five equal columns, even gutters, ordered Primary first and Background last."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and values sit tight under each swatch and share its left edge, so each label's target is obvious."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Secondary pairs with 'Lead chart series and links' and Background with 'Panels, table bands and fills'; plain wording matches."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with category labels; it shows five swatches in one row on white."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and values on white, grey usage lines dark enough for 4.5:1, and white or black words on the solid swatches."
+      }
+    },
+    "technical": {
+      "palette-equal-swatches": {
+        "answer": "yes",
+        "evidence": "Five equal rectangles in one row on a very pale blue-white slide, no swatch larger than the rest."
+      },
+      "palette-values": {
+        "answer": "yes",
+        "evidence": "Each swatch has HEX and RGB lines in a clean sans beneath it, e.g. Signal blue HEX #1F6FD1 and RGB 31 111 209."
+      },
+      "palette-named": {
+        "answer": "yes",
+        "evidence": "Names Harbour navy, Signal blue, Lagoon teal, Slate and Mist appear in bold directly beneath each swatch."
+      },
+      "palette-role-and-use": {
+        "answer": "yes",
+        "evidence": "Role words print inside the swatches and slate-blue usage lines follow below, such as Lagoon teal 'One highlight per slide'."
+      },
+      "palette-readable-labels": {
+        "answer": "yes",
+        "evidence": "White role words on the dark navy, blue and slate fills, black on teal and pale Mist; none is faint."
+      },
+      "palette-pale-edge": {
+        "answer": "yes",
+        "evidence": "Mist has a thin grey outline that separates it from the pale blue-white slide background."
+      },
+      "palette-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Name, role and usage text accompany every swatch, so hue is never the only cue."
+      },
+      "palette-even-grid": {
+        "answer": "yes",
+        "evidence": "Single row of five equal columns with even spacing, Primary Harbour navy first, Mist last."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Caption stacks align to each swatch's left edge right below it, so name and values clearly belong to that colour."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Text role matches usage 'Body copy, labels and axes'; Primary matches 'Titles, headers and key figures'; wording is plain."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows a row of five colour swatches with captions below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy captions on the near-white slide and blue-slate usage lines both exceed 4.5:1; swatch words are white or black on their fills."
+      }
+    }
+  }
+}

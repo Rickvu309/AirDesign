@@ -1,0 +1,126 @@
+{
+  "name": "palette",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show the few colours a brand, product or deck uses as equal swatches, each with its name, its hex and RGB values, its role and where it is used, so a reader can apply each colour correctly. Use it for a brand or deck colour system, not for a data ramp or a logo set.",
+  "references": [
+    {
+      "title": "GOV.UK Design System, Styles: Colour",
+      "url": "https://design-system.service.gov.uk/styles/colour/",
+      "what was measured": "Functional colours: 20 tokens in 10 role groups (Text, Link, Border, Background, Focus state, Error state, Success state, Hover state, Brand colour, Surface). Every token is an equal swatch beside its name and hex value; some carry a usage line such as 'Use this colour for error messages'. Contrast guidance: text and interactive elements must meet WCAG 2.2 SC 1.4.3 level AA. Measured palette-swatch-balance=100 (all swatches one size)."
+    },
+    {
+      "title": "U.S. Web Design System, Theme color tokens",
+      "url": "https://designsystem.digital.gov/design-tokens/color/theme-tokens/",
+      "what was measured": "Five role families (base, primary, secondary, accent-warm, accent-cool), each a row of equal swatches with the token name and hex value. Roles carry usage: base is the neutral text colour, and primary, secondary and accent follow a 60/30/10 proportion. Measured palette-swatch-balance=100 (all swatches one size)."
+    },
+    {
+      "title": "NHS digital service manual, Styles: Colour",
+      "url": "https://service-manual.nhs.uk/design-system/styles/colour",
+      "what was measured": "Main colours: 14 in 7 purpose groups (Text, Links, Focus state, Border, Error state, Success state, Button), each an equal swatch with its name and hex value; usage for the page background tint and secondary text is given in prose. Guidance: contrast must meet WCAG 2.2 AA (4.5:1 small text, 3:1 graphics), and 'make sure that what the colour is saying is available in other ways'. Measured palette-swatch-balance=100 (all swatches one size)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "palette-equal-swatches",
+      "rule": "Is every colour shown as a swatch of the same size and shape, so no colour looks more important than another by its area?",
+      "source": {
+        "id": "USWDS-THEME-COLOR",
+        "section": "Theme color tokens table: every role family shown as a row of same-size swatches"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-values",
+      "rule": "Does every swatch carry its exact values, a hex code and its RGB values, set beside or under it where they cannot be mistaken for another swatch's?",
+      "source": {
+        "id": "GOVUK-COLOUR",
+        "section": "Functional colours and GOV.UK web palette: each swatch is listed with its name and hex value"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-named",
+      "rule": "Does every swatch have a name in words, so the colour can be referred to without its code?",
+      "source": {
+        "id": "NHS-COLOUR",
+        "section": "Main colours and colour palette tables: each colour has a name (variable or palette name) beside its hex value"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-role-and-use",
+      "rule": "Does every swatch say its role (such as primary, accent, text or background) and where it is used, so the reader knows how to apply it?",
+      "source": {
+        "id": "USWDS-THEME-COLOR",
+        "section": "Role-based color families: base is the text colour; primary, secondary and accent follow a 60/30/10 relationship"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-readable-labels",
+      "rule": "Is every word set on a swatch clearly readable against that swatch's colour, light ink on dark swatches and dark ink on light ones, never faint?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "SC 1.4.3 Contrast (Minimum): text has a contrast ratio of at least 4.5:1 against its background"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-pale-edge",
+      "rule": "Does a very pale swatch keep a visible edge, such as a hairline, so it does not dissolve into the slide background?",
+      "source": {
+        "id": "NHS-COLOUR",
+        "section": "Contrast: graphic elements must meet WCAG 2.2 AA, 3:1 for components and graphics"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-not-colour-alone",
+      "rule": "Is each colour's meaning carried in words too (name and role), so a reader who cannot tell two swatches apart by hue still knows which is which?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "SC 1.4.1 Use of Color: colour is not the only visual means of conveying information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "palette-even-grid",
+      "rule": "Do the swatches sit in one even row, or in rows of equal columns, in a deliberate order with the most used colour first?",
+      "source": {
+        "id": "USWDS-THEME-COLOR",
+        "section": "Theme color tokens table: families ordered base, primary, secondary, accent, each running light to dark"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 960 px wide: five swatches of about 173 px with 24 px gaps, each long enough for a one-word role at label size and a HEX and RGB line. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Three colours and eight colours",
+      "expected": "Fewer than three is refused: name one or two colours in the text. Three to five sit in one row; six to eight sit in two rows of equal columns with shorter swatches. More than eight is refused: keep the colours a deck uses, or split core and extended colours over two slides."
+    },
+    {
+      "case": "A very light or very dark colour",
+      "expected": "Set the role in ink that passes 4.5:1 against the swatch: light ink on a dark swatch, dark ink on a light one. Give a very pale swatch a hairline so it keeps its edge on a white slide."
+    },
+    {
+      "case": "A value that is not a hex colour",
+      "expected": "Refuse it and ask for a six-digit hex value; derive RGB from the hex so the two can never disagree."
+    }
+  ],
+  "measures": [
+    {
+      "id": "palette-swatch-balance",
+      "what": "Smallest swatch area relative to the largest",
+      "how": "Divide the area of the smallest swatch layer by the area of the largest. Multiply by 100.",
+      "min": 98,
+      "max": 100,
+      "unit": "%",
+      "basis": "All 3 references show every swatch at one size (100); min rounded down for layout rounding."
+    }
+  ]
+}

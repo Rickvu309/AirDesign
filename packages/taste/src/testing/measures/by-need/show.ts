@@ -14,6 +14,7 @@ import { iconGrid } from "../icon-grid.js"
 import { locationMap } from "../location-map.js"
 import { logoWall } from "../logo-wall.js"
 import { medicalImagePanel } from "../medical-image-panel.js"
+import { palette } from "../palette.js"
 import { persona } from "../persona.js"
 import { pictureAndText } from "../picture-and-text.js"
 import { pictureGrid } from "../picture-grid.js"
@@ -44,6 +45,7 @@ export const show = {
   "location-map": locationMap,
   "logo-wall": logoWall,
   "medical-image-panel": medicalImagePanel,
+  palette,
   persona,
   "picture-and-text": pictureAndText,
   "picture-grid": pictureGrid,

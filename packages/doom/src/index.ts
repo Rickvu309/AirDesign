@@ -70,7 +70,7 @@ export { paragraphAligns, textLimits } from "./text.js"
 export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
 export type { Theme } from "./theme.js"
 export { onTop, viewOf } from "./view-of.js"
-export { namedColor, readColor, resolveColor, sameColor, tinted } from "./color.js"
+export { channels, contrastRatio, namedColor, readColor, resolveColor, sameColor, tinted } from "./color.js"
 export {
   type Measure,
   type MeasureLayout,
