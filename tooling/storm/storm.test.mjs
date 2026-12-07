@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 import { commitVariable } from "../../scripts/property-seed.mjs"
-import { commitOf, firstSeed, main, parseArguments, readReplay, UsageError } from "./storm.mjs"
+import { commitOf, failureLine, firstSeed, main, parseArguments, readReplay, UsageError } from "./storm.mjs"
 
 const entry = path.join(import.meta.dirname, "storm.mjs")
 const out = fs.mkdtempSync(path.join(os.homedir(), ".cache", "storm-test-"))
@@ -31,10 +31,13 @@ test("reads each option and refuses what cannot be run", () => {
   })
   assert.equal(parseArguments(["--seed", "12", "--trace"]).seed, 12)
   assert.equal(parseArguments(["--minutes", "10", "--seeds", "5"]).minutes, 10)
+  assert.equal(parseArguments(["--minutes", "0.5"]).minutes, 0.5)
   for (const wrong of [
     ["--seeds"],
     ["--seeds", "many"],
     ["--seeds", "0"],
+    ["--minutes", "0"],
+    ["--minutes", "-1"],
     ["--seed", "1", "--replay", "x.json"],
     ["--seed", "1", "--minutes", "2"],
     ["--from", "3", "--seed", "4"],
@@ -57,6 +60,18 @@ test("answers a usage mistake with one line and exit 2, as text or JSON", async 
   const help = await captured(["--help"])
   assert.equal(help.status, 0)
   assert.match(help.text, /pnpm storm --replay <file>/)
+})
+
+test("a failure line names the check for a fault already on main", () => {
+  const line = failureLine({
+    rule: "undo-restores",
+    seed: 42,
+    step: 200,
+    detail: "undo of a1-1 left w:4/fills",
+    shrunk: { draws: 15, steps: 7, actors: ["a"] },
+    file: "f.json",
+  })
+  assert.match(line, /fault already on main: pnpm storm --seed 42 in a checkout of origin\/main/)
 })
 
 test("picks its first seed from the commit, the way property tests do", () => {
@@ -91,6 +106,8 @@ test("runs seeds on the real edit path and gives the same trace for one seed twi
   assert.equal(result.seeds, 8)
   assert.equal(result.from, 1)
   assert.deepEqual(result.failures, [])
+  assert.equal(result.picked, false)
+  assert.doesNotMatch(storm("--seeds", "1", "--from", "1").stdout, /picked by commit/)
   const once = JSON.parse(storm("--seed", "5", "--json").stdout)
   const again = JSON.parse(storm("--seed", "5", "--json").stdout)
   assert.match(once.hash, /^[0-9a-f]{12}$/)

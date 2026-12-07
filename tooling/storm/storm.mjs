@@ -18,13 +18,19 @@ export class UsageError extends Error {}
 
 const usage = `pnpm storm                  run ${String(ciSeeds)} seeds from the one this commit picks, as ci does
 pnpm storm --seeds <n>      run n seeds
-pnpm storm --minutes <n>    run seeds for n minutes
+pnpm storm --minutes <n>    run seeds for n minutes, a fraction allowed
 pnpm storm --from <seed>    start at this seed instead of the commit's
 pnpm storm --seed <n>       replay one seed
 pnpm storm --replay <file>  replay a saved list of draws
 pnpm storm --trace          with --seed or --replay, print every event
 pnpm storm --out <dir>      save failures here instead of ${defaultOut}
 pnpm storm --json           the same answer as one JSON document`
+
+const minutes = (flag, value) => {
+  if (value === undefined || !/^\d+(?:\.\d+)?$/.test(value) || Number(value) === 0)
+    throw new UsageError(`${flag} takes a number of minutes above 0`)
+  return Number(value)
+}
 
 const whole = (flag, value) => {
   if (value === undefined || !/^\d+$/.test(value)) throw new UsageError(`${flag} takes a whole number`)
@@ -43,7 +49,7 @@ export function parseArguments(argv) {
     else if (flag === "--trace") parsed.trace = true
     else if (flag === "--help") parsed.help = true
     else if (flag === "--seeds") parsed.seeds = whole(flag, value())
-    else if (flag === "--minutes") parsed.minutes = whole(flag, value())
+    else if (flag === "--minutes") parsed.minutes = minutes(flag, value())
     else if (flag === "--from") parsed.from = whole(flag, value())
     else if (flag === "--seed") parsed.seed = whole(flag, value())
     else if (flag === "--out") parsed.out = value() ?? ""
@@ -176,14 +182,23 @@ async function runSeeds(sim, options, env, clock) {
     failures.push({ ...failure, shrunk: { draws: small.draws.length, steps: small.steps, actors: small.actors }, file })
   }
   const seconds = (clock() - started) / 1000
-  return { commit, from, seeds, seconds, msPerSeed: (seconds * 1000) / Math.max(1, seeds), failures }
+  return {
+    commit,
+    picked: options.from === undefined,
+    from,
+    seeds,
+    seconds,
+    msPerSeed: (seconds * 1000) / Math.max(1, seeds),
+    failures,
+  }
 }
 
-function failureLine(failure) {
+export function failureLine(failure) {
   const head = `fail ${failure.rule} seed ${String(failure.seed)} step ${String(failure.step)}: ${short(failure.detail)}`
   if (failure.sameAs !== undefined)
     return `${head} (not shrunk: the same rule as seed ${String(failure.sameAs)}; pnpm storm --seed ${String(failure.seed)})`
-  return `${head}\n  shrunk to ${String(failure.shrunk.draws)} draws over ${String(failure.shrunk.steps)} steps with ${failure.shrunk.actors.join(", ")}: pnpm storm --replay ${failure.file}, or the whole seed anywhere: pnpm storm --seed ${String(failure.seed)}`
+  const onMain = `  a seed can hit a fault already on main: pnpm storm --seed ${String(failure.seed)} in a checkout of origin/main checks it`
+  return `${head}\n${onMain}\n  shrunk to ${String(failure.shrunk.draws)} draws over ${String(failure.shrunk.steps)} steps with ${failure.shrunk.actors.join(", ")}: pnpm storm --replay ${failure.file}, or the whole seed anywhere: pnpm storm --seed ${String(failure.seed)}`
 }
 
 export async function main(
@@ -230,7 +245,7 @@ export async function main(
       return done.finding === undefined ? 0 : 1
     }
     const result = await runSeeds(sim, options, env, clock)
-    const summary = `storm: ${String(result.seeds)} seeds from ${String(result.from)}${result.commit === "" ? "" : ` (picked by commit ${result.commit.slice(0, 10)})`} in ${result.seconds.toFixed(1)} s, ${result.msPerSeed.toFixed(1)} ms per seed: ${String(result.failures.length)} broke a rule`
+    const summary = `storm: ${String(result.seeds)} seeds from ${String(result.from)}${result.commit === "" || !result.picked ? "" : ` (picked by commit ${result.commit.slice(0, 10)})`} in ${result.seconds.toFixed(1)} s, ${result.msPerSeed.toFixed(1)} ms per seed: ${String(result.failures.length)} broke a rule`
     say([...result.failures.map(failureLine), summary].join("\n"), result)
     return result.failures.length > 0 ? 1 : 0
   } catch (error) {

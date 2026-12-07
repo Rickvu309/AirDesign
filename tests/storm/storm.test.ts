@@ -15,7 +15,7 @@ it("replays a saved list of draws exactly as the seed that drew it", async () =>
   expect(replayed.trace).toEqual(seeded.trace)
 })
 
-it("sends every kept edit on seed 11821, which left three unsent behind a held long poll before the follow loop's pause ended in a short poll", async () => {
-  const outcome = await storm({ source: { seed: 11821 } })
+it("sends every kept edit on seed 6829, which left ten unsent behind a held long poll before the follow loop's pause ended in a short poll", async () => {
+  const outcome = await storm({ source: { seed: 6829 } })
   expect(outcome.finding).toBeUndefined()
 })
