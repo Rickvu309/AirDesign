@@ -229,8 +229,8 @@ importers:
         specifier: 3.16.0
         version: 3.16.0
       skiair:
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       svgo:
         specifier: 4.1.0
         version: 4.1.0
@@ -5361,8 +5361,8 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  skiair@0.2.0:
-    resolution: {integrity: sha512-iv77WWs/zUV+Hin3qpFA0Akp20mRehrIEMVYFpkGNXQsZ8aus6dvN4txLv4eKTEPeKUAaVNocv8OcNlUBPIJ2Q==}
+  skiair@0.3.0:
+    resolution: {integrity: sha512-o99jjXyuEaowpQdvOK7r0vsdAtKG4JBdBn38GNtuUDZcgX7yhpVV3wPA0UpmU9zkcOkZV6KLuOFuxJSfAR/Vtg==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -10619,7 +10619,7 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  skiair@0.2.0: {}
+  skiair@0.3.0: {}
 
   smart-buffer@4.2.0: {}
 
