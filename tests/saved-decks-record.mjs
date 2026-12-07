@@ -5,7 +5,7 @@ import path from "node:path"
 import { gzipSync } from "node:zlib"
 
 const repo = path.resolve(import.meta.dirname, "..")
-const corpus = path.join(repo, "tests/fixtures/saved-decks")
+const corpus = path.join(repo, "packages/taste/src/saved-decks/fixtures")
 const recorderTest = path.join("packages", "taste", "src", "testing", "record-saved-deck.test.ts")
 const slidesPerDeck = 40
 const layersPerDeck = 4000

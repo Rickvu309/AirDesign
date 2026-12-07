@@ -1,0 +1,530 @@
+{
+  "data change: agenda, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Agenda/Item: Nordic pilot results/Words/Detail shows 20 min · Ana · Information, expected \"New words\""
+  ],
+  "data change: agenda, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Agenda/Item: Nordic pilot results/Words/Detail shows 20 min · Ana · Information, expected \"New words\""
+  ],
+  "data change: architecture, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
+  ],
+  "data change: architecture, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
+  ],
+  "data change: architecture, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
+  ],
+  "data change: architecture, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
+  ],
+  "data change: before-and-after, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Before and after/Rows/First visits/First visits change/Amount shows +24 pts, expected \"New words\""
+  ],
+  "data change: before-and-after, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Before and after/Rows/First visits/First visits change/Amount shows +24 pts, expected \"New words\""
+  ],
+  "data change: calendar, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: New words shows Donor tour 10 am, expected \"New words\""
+  ],
+  "data change: calendar-heat-map, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"Mon\",\"Fri\",\"Mon\",\"Fri\"], gained [\"Sun\",\"Sat\",\"Sun\",\"Sat\"]"
+  ],
+  "data change: calendar-heat-map, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"Mon\",\"Fri\",\"Mon\",\"Fri\"], gained [\"Sun\",\"Sat\",\"Sun\",\"Sat\"]"
+  ],
+  "data change: cause-and-effect, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Cause and effect/Causes/New words shows Storms closed roads Highways agency: main routes shut on 12 days in September, expected \"New words\""
+  ],
+  "data change: cause-and-effect, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Cause and effect/Causes/New words shows Storms closed roads Highways agency: main routes shut on 12 days in September, expected \"New words\""
+  ],
+  "data change: code-block, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Code block/Introduction shows In queue.js, the function returns ready jobs in ascending priority order., expected \"New words\""
+  ],
+  "data change: code-block, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Code block/Introduction shows In queue.js, the function returns ready jobs in ascending priority order., expected \"New words\""
+  ],
+  "data change: comparison, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Comparison/Title shows Building saves $2.7M over three years, expected \"New words\""
+  ],
+  "data change: comparison, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Comparison/Title shows Building saves $2.7M over three years, expected \"New words\""
+  ],
+  "data change: confusion-matrix, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"Count\",\"0–199\",\"200–399\",\"400–599\",\"600–780\"], gained []"
+  ],
+  "data change: confusion-matrix, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"Count\",\"0–199\",\"200–399\",\"400–599\",\"600–780\"], gained []"
+  ],
+  "data change: confusion-matrix, saved 2026-12-07-ce84cfeece, standard": [
+    "other words changed: lost [\"Count\",\"0–199\",\"600–780\"], gained []"
+  ],
+  "data change: confusion-matrix, saved 2026-12-07-ce84cfeece, wide": [
+    "other words changed: lost [\"Count\",\"0–199\",\"600–780\"], gained []"
+  ],
+  "data change: contact, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [], gained [\"Contact the team\"]"
+  ],
+  "data change: contact, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [], gained [\"Contact the team\"]"
+  ],
+  "data change: contact, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Contact the team\"]"
+  ],
+  "data change: contact, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Contact the team\"]"
+  ],
+  "data change: customer-quote, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [\"Northwind\"], gained []"
+  ],
+  "data change: customer-quote, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [\"Northwind\"], gained []"
+  ],
+  "data change: decision-tree, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Decision tree/New words? shows ISO 27001 within 90 days?, expected \"New words\""
+  ],
+  "data change: decision-tree, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Decision tree/New words? shows ISO 27001 within 90 days?, expected \"New words\""
+  ],
+  "data change: dot-plot, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+  ],
+  "data change: dot-plot, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+  ],
+  "data change: driver-equation, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Driver equation/Result/Name shows Revenue, expected \"New words\""
+  ],
+  "data change: driver-equation, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Driver equation/Result/Name shows Revenue, expected \"New words\""
+  ],
+  "data change: driver-equation, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Driver equation/Result/Name shows Revenue, expected \"New words\""
+  ],
+  "data change: driver-equation, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Driver equation/Result/Name shows Revenue, expected \"New words\""
+  ],
+  "data change: framework, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Framework/Model shows PESTLE: what drives UK heat pump demand to 2028, expected \"New words\""
+  ],
+  "data change: framework, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Framework/Model shows PESTLE: what drives UK heat pump demand to 2028, expected \"New words\""
+  ],
+  "data change: framework, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Framework/Model shows PESTLE: what drives UK heat pump demand to 2028, expected \"New words\""
+  ],
+  "data change: framework, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Framework/Model shows PESTLE: what drives UK heat pump demand to 2028, expected \"New words\""
+  ],
+  "data change: gap-analysis, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"Current\",\"Target\"], gained []"
+  ],
+  "data change: gap-analysis, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"Current\",\"Target\"], gained []"
+  ],
+  "data change: goal-tree, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Goal tree/Goals/New words shows Cut operating costs by 2027 Target €12M, now €4.6M, expected \"New words\""
+  ],
+  "data change: goal-tree, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Goal tree/Goals/New words shows Cut operating costs by 2027 Target €12M, now €4.6M, expected \"New words\""
+  ],
+  "data change: goal-tree, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Goal tree/Goals/New words shows Reduce cost of loaded trips Loaded trips: target €11M, now €13M (truck fill 80% vs 62%), expected \"New words\""
+  ],
+  "data change: goals-and-measures, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [], gained [\"3 of 5 measures need attention\"]"
+  ],
+  "data change: goals-and-measures, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [], gained [\"3 of 5 measures need attention\"]"
+  ],
+  "data change: goals-and-measures, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"3 of 5 measures need attention\"]"
+  ],
+  "data change: goals-and-measures, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"3 of 5 measures need attention\"]"
+  ],
+  "data change: head-to-head, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Percentage rows share a scale. Compare other bars within their row.\"]"
+  ],
+  "data change: head-to-head, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Percentage rows share a scale. Compare other bars within their row.\"]"
+  ],
+  "data change: hero-picture, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Hero/Band/Kicker shows Hamburg terminal visit, expected \"New words\""
+  ],
+  "data change: hero-picture, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Hero/Band/Kicker shows Hamburg terminal visit, expected \"New words\""
+  ],
+  "data change: hero-picture, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Hero/Band/Kicker shows Hamburg terminal visit, expected \"New words\""
+  ],
+  "data change: hero-picture, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Hero/Band/Kicker shows Hamburg terminal visit, expected \"New words\""
+  ],
+  "data change: hub-and-spoke, saved 2026-12-04-a47bd72236, standard": [
+    "fill changed: Hub and spoke/Spokes/Hub was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.3}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}]"
+  ],
+  "data change: hub-and-spoke, saved 2026-12-04-a47bd72236, wide": [
+    "fill changed: Hub and spoke/Spokes/Hub was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.3}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}]"
+  ],
+  "data change: hypothesis, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [\"What would prove it\"], gained [\"Test or result\"]"
+  ],
+  "data change: hypothesis, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [\"What would prove it\"], gained [\"Test or result\"]"
+  ],
+  "data change: kpi, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: KPI/Reference shows +6 pts vs 35% target, +12 pts vs FY25, expected \"New words\""
+  ],
+  "data change: kpi, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: KPI/Reference shows +6 pts vs 35% target, +12 pts vs FY25, expected \"New words\""
+  ],
+  "data change: line, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Line chart/Header/Title shows Pilot stores convert 1.2 points more than control since the pilot, expected \"New words\""
+  ],
+  "data change: line, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Line chart/Header/Title shows Pilot stores convert 1.2 points more than control since the pilot, expected \"New words\""
+  ],
+  "data change: location-map, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Location map/Map exhibit/Map views/Main map/Pins/Name: New words shows Birmingham depot, expected \"New words\""
+  ],
+  "data change: location-map, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Location map/Map exhibit/Map views/Main map/Pins/Name: New words shows Birmingham depot, expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Maturity assessment/Finding shows Release checks have the farthest to go, expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Maturity assessment/Finding shows Release checks have the farthest to go, expected \"New words\""
+  ],
+  "data change: mekko, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"100%\"], gained [\"Share of the total\"]"
+  ],
+  "data change: mekko, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"100%\"], gained [\"Share of the total\"]"
+  ],
+  "data change: milestones, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Milestones/Timeline/Above/Words: New words/Name: New words shows Plan approved, expected \"New words\""
+  ],
+  "data change: milestones, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Milestones/Timeline/Above/Words: New words/Name: New words shows Plan approved, expected \"New words\""
+  ],
+  "data change: milestones, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Milestones/Timeline/Above/Words: New words/Name: New words shows Plan approved, expected \"New words\""
+  ],
+  "data change: milestones, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Milestones/Timeline/Above/Words: New words/Name: New words shows Plan approved, expected \"New words\""
+  ],
+  "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard": [
+    "old words kept: Multi-region failover/System/Front Door to Shop West shows On failover HTTPS, expected \"New words\"",
+    "other words changed: lost [\"Global routing\",\"Web tier\",\"Data tier\",\"East US 2 · active until 3 failed probes\",\"West US 2 · passive standby\",\"Co..., gained [\"East US 2\",\"Active until 3 failed probes\",\"West US 2\",\"Passive standby\",\"Normal route or link: when protocol or del..."
+  ],
+  "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, wide": [
+    "old words kept: Multi-region failover/System/Front Door to Shop West shows On failover HTTPS, expected \"New words\"",
+    "other words changed: lost [\"Global routing\",\"Web tier\",\"Data tier\",\"East US 2 · active until 3 failed probes\",\"West US 2 · passive standby\",\"Co..., gained [\"East US 2\",\"Active until 3 failed probes\",\"West US 2\",\"Passive standby\",\"Normal route or link: when protocol or del..."
+  ],
+  "data change: org-chart, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Org chart/Source shows Source: Finance structure approved by the Halden Foods board, 12 November 2026, expected \"New words\""
+  ],
+  "data change: org-chart, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Org chart/Source shows Source: Finance structure approved by the Halden Foods board, 12 November 2026, expected \"New words\""
+  ],
+  "data change: participant-flow, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Participant flow/Trial flow/Allocation: New words shows Usual care · Allocated (n = 54) Received (n = 54) Did not receive (n = 0) Completed treatment (n = 54), expected \"New words\""
+  ],
+  "data change: participant-flow, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Participant flow/Trial flow/Allocation: New words shows Usual care · Allocated (n = 54) Received (n = 54) Did not receive (n = 0) Completed treatment (n = 54), expected \"New words\""
+  ],
+  "data change: peer-strip, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Peer strip/Finding shows North hub leads in on-time dispatch, expected \"New words\"",
+    "other words changed: lost [], gained [\"80\",\"100\"]"
+  ],
+  "data change: peer-strip, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Peer strip/Finding shows North hub leads in on-time dispatch, expected \"New words\"",
+    "other words changed: lost [], gained [\"80\",\"100\"]"
+  ],
+  "data change: principles, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Principles/Meaning: Pay bonuses on profit, not sales/Explanation: Pay bonuses on profit, not sales shows Bonuses follow store profit after rent and staff. Sales targets pushed managers to discount, which cost us 2 points o..., expected \"New words\""
+  ],
+  "data change: principles, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Principles/Meaning: Pay bonuses on profit, not sales/Explanation: Pay bonuses on profit, not sales shows Bonuses follow store profit after rent and staff. Sales targets pushed managers to discount, which cost us 2 points o..., expected \"New words\""
+  ],
+  "data change: problem-and-solution, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Problem and solution/Pair: New words/Problem: New words/Point shows Callers wait 14 minutes at peak hours, expected \"New words\""
+  ],
+  "data change: problem-and-solution, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Problem and solution/Pair: New words/Problem: New words/Point shows Callers wait 14 minutes at peak hours, expected \"New words\""
+  ],
+  "data change: process-flow, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [], gained [\"Done\",\"Current\",\"Upcoming\",\"Upcoming\"]"
+  ],
+  "data change: process-flow, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [], gained [\"Done\",\"Current\",\"Upcoming\",\"Upcoming\"]"
+  ],
+  "data change: process-flow, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Done\",\"Current\",\"Upcoming\",\"Upcoming\"]"
+  ],
+  "data change: process-flow, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Done\",\"Current\",\"Upcoming\",\"Upcoming\"]"
+  ],
+  "data change: profile, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Profile/About/Facts/Facts 1/Fact: New words shows Longest single flight: 328 days, expected \"New words\""
+  ],
+  "data change: profile, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Profile/About/Facts/Facts 1/Fact: New words shows Longest single flight: 328 days, expected \"New words\""
+  ],
+  "data change: progress-bars, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [], gained [\"Share of target\",\"Actual\"]"
+  ],
+  "data change: progress-bars, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [], gained [\"Share of target\",\"Actual\"]"
+  ],
+  "data change: progress-bars, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Share of target\",\"Actual\"]"
+  ],
+  "data change: progress-bars, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Share of target\",\"Actual\"]"
+  ],
+  "data change: pros-and-cons, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Pros and cons/Subject shows Moving every service to one cloud provider, expected \"New words\""
+  ],
+  "data change: pros-and-cons, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Pros and cons/Subject shows Moving every service to one cloud provider, expected \"New words\""
+  ],
+  "data change: pros-and-cons, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Pros and cons/Subject shows Moving every service to one cloud provider, expected \"New words\""
+  ],
+  "data change: pros-and-cons, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Pros and cons/Subject shows Moving every service to one cloud provider, expected \"New words\""
+  ],
+  "data change: radar, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"50\",\"100\"]"
+  ],
+  "data change: radar, saved 2026-12-04-a47bd72236, wide": ["other words changed: lost [], gained [\"50\",\"100\"]"],
+  "data change: range-chart, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Range chart/Rows/Plot/Reference label shows Current share price: 46, expected \"New words\""
+  ],
+  "data change: range-chart, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Range chart/Rows/Plot/Reference label shows Current share price: 46, expected \"New words\""
+  ],
+  "data change: range-chart, saved 2026-12-07-ce84cfeece, standard": [
+    "old words kept: Range chart/Rows/Plot/Reference label shows Current share price: 46, expected \"New words\""
+  ],
+  "data change: range-chart, saved 2026-12-07-ce84cfeece, wide": [
+    "old words kept: Range chart/Rows/Plot/Reference label shows Current share price: 46, expected \"New words\""
+  ],
+  "data change: recommendation, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Recommendation/Rationale/Reason: New words shows Pays back the $9.5M move in 27 months, expected \"New words\""
+  ],
+  "data change: recommendation, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Recommendation/Rationale/Reason: New words shows Pays back the $9.5M move in 27 months, expected \"New words\""
+  ],
+  "data change: scenario-comparison, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Scenarios/Figure in Downside/Figure shows $31m, expected \"New words\""
+  ],
+  "data change: scenario-comparison, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Scenarios/Figure in Downside/Figure shows $31m, expected \"New words\""
+  ],
+  "data change: stat-strip, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [\"Finance close pack, Q4 2026\",\"CRM extract, December 2026\",\"Customer survey, November 2026 (n=1,240)\"], gained [\"Source: Finance close pack, Q4 2026\",\"Source: CRM extract, December 2026\",\"Source: Customer survey, November 2026 (..."
+  ],
+  "data change: stat-strip, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [\"Finance close pack, Q4 2026\",\"CRM extract, December 2026\",\"Customer survey, November 2026 (n=1,240)\"], gained [\"Source: Finance close pack, Q4 2026\",\"Source: CRM extract, December 2026\",\"Source: Customer survey, November 2026 (..."
+  ],
+  "data change: statement, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Statement/Kicker shows The ask, expected \"New words\""
+  ],
+  "data change: statement, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Statement/Kicker shows The ask, expected \"New words\""
+  ],
+  "data change: statement, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Statement/Kicker shows The ask, expected \"New words\""
+  ],
+  "data change: statement, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Statement/Kicker shows The ask, expected \"New words\""
+  ],
+  "data change: swot, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: SWOT/Subject shows Westport Haulage, FY26, expected \"New words\""
+  ],
+  "data change: swot, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: SWOT/Subject shows Westport Haulage, FY26, expected \"New words\""
+  ],
+  "data change: swot, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: SWOT/Subject shows Westport Haulage, FY26, expected \"New words\""
+  ],
+  "data change: swot, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: SWOT/Subject shows Westport Haulage, FY26, expected \"New words\""
+  ],
+  "data change: takeaways, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Takeaways/Title shows Four findings support opening 40 stores in Benelux, expected \"New words\""
+  ],
+  "data change: takeaways, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Takeaways/Title shows Four findings support opening 40 stores in Benelux, expected \"New words\""
+  ],
+  "data change: target-against-actual, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [\"Actual\"], gained [\"2.6\",\"19.0\"]"
+  ],
+  "data change: target-against-actual, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [\"Actual\"], gained [\"2.6\",\"19.0\"]"
+  ],
+  "data change: target-against-actual, saved 2026-12-07-ce84cfeece, standard": [
+    "other words changed: lost [\"Actual\"], gained [\"2.6\",\"19.0\"]"
+  ],
+  "data change: target-against-actual, saved 2026-12-07-ce84cfeece, wide": [
+    "other words changed: lost [\"Actual\"], gained [\"2.6\",\"19.0\"]"
+  ],
+  "data change: team-grid, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Team grid/People/Person: Victor Glover/Person: Victor Glover words/Person: Victor Glover detail shows Pilot of SpaceX Crew-1, 168 days in space, expected \"New words\""
+  ],
+  "data change: team-grid, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Team grid/People/Person: Victor Glover/Person: Victor Glover words/Person: Victor Glover detail shows Pilot of SpaceX Crew-1, 168 days in space, expected \"New words\""
+  ],
+  "data change: test-result, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
+  ],
+  "data change: test-result, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
+  ],
+  "data change: text-columns, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Text columns/Text cell: Delivery gets cheaper with volume/Text: Delivery gets cheaper with volume shows Every extra 1,000 orders a week cuts the cost of a drop by about 4%. At today's growth, delivery covers its own costs..., expected \"New words\""
+  ],
+  "data change: text-columns, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Text columns/Text cell: Delivery gets cheaper with volume/Text: Delivery gets cheaper with volume shows Every extra 1,000 orders a week cuts the cost of a drop by about 4%. At today's growth, delivery covers its own costs..., expected \"New words\""
+  ],
+  "data change: the-ask, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: The ask/Uses/Use: Fit-out of 40 stores at $210K each/Amount shows $8.4M, expected \"New words\""
+  ],
+  "data change: the-ask, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: The ask/Uses/Use: Fit-out of 40 stores at $210K each/Amount shows $8.4M, expected \"New words\""
+  ],
+  "data change: then-and-now, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Then and now/Aspect: New words in Sensor 1/Words shows 7 days of wear, expected \"New words\""
+  ],
+  "data change: then-and-now, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Then and now/Aspect: New words in Sensor 1/Words shows 7 days of wear, expected \"New words\""
+  ],
+  "data change: tiers, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Tiers/Price in Starter/Price shows $0, expected \"New words\""
+  ],
+  "data change: tiers, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Tiers/Price in Starter/Price shows $0, expected \"New words\""
+  ],
+  "data change: trade-off-scale, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Trade-off scale/Choice shows Shared dispatch with local exceptions, expected \"New words\""
+  ],
+  "data change: trade-off-scale, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Trade-off scale/Choice shows Shared dispatch with local exceptions, expected \"New words\""
+  ],
+  "data change: value-chain, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Value chain/Chain/Stage header: New words/Stage: New words shows Growing, expected \"New words\"",
+    "other words changed: lost [], gained [\"\",\"1\",\"\",\"2\",\"\",\"3\",\"\",\"4\"]"
+  ],
+  "data change: value-chain, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Value chain/Chain/Stage header: New words/Stage: New words shows Growing, expected \"New words\"",
+    "other words changed: lost [], gained [\"\",\"1\",\"\",\"2\",\"\",\"3\",\"\",\"4\"]"
+  ],
+  "data change: value-map, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+  ],
+  "data change: value-map, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+  ],
+  "data change: venn, saved 2026-11-30-427ca49077, standard": [
+    "old words kept: Venn/Sets/Zone: Buy online + Buy in store shows 41% buy both, expected \"New words\"",
+    "fill changed: Venn/Sets/Set: Buy online was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]",
+    "fill changed: Venn/Sets/Set: Buy in store was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]"
+  ],
+  "data change: venn, saved 2026-11-30-427ca49077, wide": [
+    "old words kept: Venn/Sets/Zone: Buy online + Buy in store shows 41% buy both, expected \"New words\"",
+    "fill changed: Venn/Sets/Set: Buy online was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]",
+    "fill changed: Venn/Sets/Set: Buy in store was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]"
+  ],
+  "data change: venn, saved 2026-12-04-a47bd72236, standard": [
+    "old words kept: Venn/Sets/Zone: Buy online + Buy in store shows 41% buy both, expected \"New words\"",
+    "fill changed: Venn/Sets/Set: Buy online was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]",
+    "fill changed: Venn/Sets/Set: Buy in store was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]"
+  ],
+  "data change: venn, saved 2026-12-04-a47bd72236, wide": [
+    "old words kept: Venn/Sets/Zone: Buy online + Buy in store shows 41% buy both, expected \"New words\"",
+    "fill changed: Venn/Sets/Set: Buy online was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]",
+    "fill changed: Venn/Sets/Set: Buy in store was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]"
+  ],
+  "data change: waffle, saved 2026-12-04-a47bd72236, standard": [
+    "refused rebuild: waffle: the title names the only category, so no key is drawn to hold rest. Set rest to \"\", or retitle without the category name to draw the key"
+  ],
+  "data change: waffle, saved 2026-12-04-a47bd72236, wide": [
+    "refused rebuild: waffle: the title names the only category, so no key is drawn to hold rest. Set rest to \"\", or retitle without the category name to draw the key"
+  ],
+  "data change: weighted-scoring, saved 2026-11-30-427ca49077, standard": [
+    "other words changed: lost [], gained [\"Weighted scores by option\"]"
+  ],
+  "data change: weighted-scoring, saved 2026-11-30-427ca49077, wide": [
+    "other words changed: lost [], gained [\"Weighted scores by option\"]"
+  ],
+  "data change: weighted-scoring, saved 2026-12-04-a47bd72236, standard": [
+    "other words changed: lost [], gained [\"Weighted scores by option\"]"
+  ],
+  "data change: weighted-scoring, saved 2026-12-04-a47bd72236, wide": [
+    "other words changed: lost [], gained [\"Weighted scores by option\"]"
+  ],
+  "style switch: api-example, saved 2026-12-04-a47bd72236, wide": [
+    "switch made worse: API example/Request and response/Request/Request header rule/Request code/Request code line 1/Request code line 1 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Request/Request header rule/Request code/Request code line 2/Request code line 2 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Request/Request header rule/Request code/Request code line 3/Request code line 3 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Request/Request header rule/Request code/Request code line 4/Request code line 4 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 1/Response code line 1 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 2/Response code line 2 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 3/Response code line 3 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 4/Response code line 4 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 5/Response code line 5 text text.style is \"body2\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: API example/Request and response/Response/Response header rule/Response code/Response code line 6/Response code line 6 text text.style is \"body2\", before \"caption\", the new style draws \"caption\""
+  ],
+  "style switch: bar, saved 2026-11-30-427ca49077, standard": [
+    "switch made worse: Bar chart/Plot/Name: Germany text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: France text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: United Kingdom text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Spain text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Italy text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Other text.style is \"body\", before \"caption\", the new style draws \"caption\""
+  ],
+  "style switch: bar, saved 2026-11-30-427ca49077, wide": [
+    "off style: Bar chart/Plot/Name: Germany sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Germany box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: France sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: France box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: United Kingdom sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: United Kingdom box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Spain sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Spain box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Italy sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Italy box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Other sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Other box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\""
+  ],
+  "style switch: bar, saved 2026-12-04-a47bd72236, standard": [
+    "switch made worse: Bar chart/Plot/Name: North Carolina text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Florida text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Maryland text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: Arizona text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: New Mexico text.style is \"body\", before \"caption\", the new style draws \"caption\"",
+    "switch made worse: Bar chart/Plot/Name: South Carolina text.style is \"body\", before \"caption\", the new style draws \"caption\""
+  ],
+  "style switch: bar, saved 2026-12-04-a47bd72236, wide": [
+    "off style: Bar chart/Plot/Name: North Carolina sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: North Carolina box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Florida sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Florida box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Maryland sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Maryland box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: Arizona sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: Arizona box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: New Mexico sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: New Mexico box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\"",
+    "off style: Bar chart/Plot/Name: South Carolina sizing.maxW no longer follows layout.region.barNames.w, expected it to follow layout.region.barNames.w",
+    "switch made worse: Bar chart/Plot/Name: South Carolina box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 0, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 336, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.maxW is unset, before 274, the new style draws 274; sizing.w is \"fixed\", before \"hug\", the new style draws \"hug\""
+  ],
+  "style switch: test-result, saved 2026-12-04-a47bd72236, wide": [
+    "switch made worse: Test result/Outcome/Precision box.w is 768, before 384, the new style draws 549.1612903225807",
+    "switch made worse: Test result/Outcome/Precision/Effect plot box.w is 768, before 384, the new style draws 549.1612903225807"
+  ]
+}
