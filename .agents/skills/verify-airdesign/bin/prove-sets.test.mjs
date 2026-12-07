@@ -198,7 +198,11 @@ describe("the reached tests", () => {
 
   it("runs six files at a time and passes only when every batch passed", async () => {
     const ran = []
-    const ctx = { base: "abc", exec: async ([, args]) => (ran.push(args.slice(2)), passing) }
+    const ctx = {
+      base: "abc",
+      scratch: os.tmpdir(),
+      exec: async ([, args]) => (ran.push(args.filter((arg) => arg.endsWith(".test.ts"))), passing),
+    }
     const files = Array.from({ length: 8 }, (_, at) => `a${String(at)}.test.ts`)
     expect(await reachedTests(ctx, { find: found(files) })).toMatchObject({ status: "PASS" })
     expect(ran.map((batch) => batch.length)).toEqual([6, 2])
@@ -206,7 +210,7 @@ describe("the reached tests", () => {
 
   it("is not run when the cap cuts it short, with the count left", async () => {
     let now = 0
-    const ctx = { base: "abc", exec: async () => ((now += 200_000), passing) }
+    const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => ((now += 200_000), passing) }
     const files = Array.from({ length: 20 }, (_, at) => `a${String(at)}.test.ts`)
     const result = await reachedTests(ctx, { find: found(files), cap: 240, clock: () => now })
     expect(result).toEqual({
@@ -216,7 +220,7 @@ describe("the reached tests", () => {
   })
 
   it("is not run when a reached file has no local runner", async () => {
-    const ctx = { base: "abc", exec: async () => passing }
+    const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
     const result = await reachedTests(ctx, { find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }) })
     expect(result.status).toBe("NOT RUN")
   })
