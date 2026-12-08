@@ -12,7 +12,7 @@ export const judgeFolders = [
   "tooling/where",
   "tooling/storm",
 ]
-const ciChecks = ["scripts/bar.mjs"]
+const ciChecks = ["tooling/bar/bar.mjs"]
 const pinned = ["ts-packwerk", "skiair"]
 const lockfile = "pnpm-lock.yaml"
 

@@ -1,4 +1,4 @@
-import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../../scripts/before-after.mjs"
+import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../bar/before-after.mjs"
 import { plainLog } from "../../scripts/failed-tests.mjs"
 import { failureExcerpt } from "../fresh-run/race-issue.mjs"
 import { titleFaults } from "../../scripts/title.mjs"

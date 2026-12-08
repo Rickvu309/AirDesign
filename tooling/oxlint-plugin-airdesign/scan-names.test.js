@@ -54,7 +54,7 @@ expectWords("scripts/check.mjs", `${oldMetric}s and ${oldMetric}`, [
 expectWords("apps/api/src/deleted.test.ts", `function ${oldCi}(match) {\n  const ${oldCi} = held\n}`, [])
 expectWords("apps/web/src/gated.ts", `export const ${oldCi}d = ${oldMetric}y + investigate + oldMetricsFile`, [])
 const barLine = glossary.allowed[0].text
-expectWords("scripts/bar.mjs", `  ${barLine}`, [])
+expectWords("tooling/bar/bar.mjs", `  ${barLine}`, [])
 expectWords("scripts/check.mjs", barLine, [instead("scripts/check.mjs", 1, "metric", oldMetric)])
 expectWords("tooling/oxlint-plugin-airdesign/glossary.json", `"${oldMetric}": "metric"`, [])
 const pastPath = expectHits(`scripts/${oldMetric}s.mjs`, 1)
@@ -70,8 +70,8 @@ expectWords("scripts/seeded.mjs", seeded, [instead("scripts/seeded.mjs", 201, "m
 const sameHits = (name, hits, said) => {
   if (hits.join("\n") !== said.join("\n")) throw new Error(`${name} gave\n${hits.join("\n")}`)
 }
-const where = "tooling/oxlint-plugin-airdesign/glossary.json: The allowed line in scripts/bar.mjs"
-const entry = { file: "scripts/bar.mjs", text: "x", reason: "compatibility" }
+const where = "tooling/oxlint-plugin-airdesign/glossary.json: The allowed line in tooling/bar/bar.mjs"
+const entry = { file: "tooling/bar/bar.mjs", text: "x", reason: "compatibility" }
 sameHits("an entry with a reason passes", glossaryFindings([entry]), [])
 sameHits("an entry needs a reason", glossaryFindings([{ ...entry, reason: "" }]), [`${where} needs a reason.`])
 

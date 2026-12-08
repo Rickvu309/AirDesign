@@ -14,7 +14,7 @@ same(
 )
 same(
   "and prints the brief that starts a verifier with the pull request number only",
-  waiting.said.some((line) => line.startsWith("next") && line.includes("node scripts/countersign.mjs 394")),
+  waiting.said.some((line) => line.startsWith("next") && line.includes("node tooling/bar/countersign.mjs 394")),
   true,
 )
 same("it does not follow to merged", waiting.swept, [])

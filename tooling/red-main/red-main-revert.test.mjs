@@ -2,7 +2,7 @@ import { attributionLine } from "../gate/commit-authors.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { parse } from "yaml"
-import { bodyFaults } from "../../scripts/pr-body.mjs"
+import { bodyFaults } from "../bar/pr-body.mjs"
 import {
   culpritBody,
   culpritNumber,

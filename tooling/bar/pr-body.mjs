@@ -1,8 +1,8 @@
 import fs from "node:fs"
 import { beforeAfterNeed, noVisibleChange, proofImage, seen } from "./before-after.mjs"
-import { changedOnBranch } from "./land-git.mjs"
+import { changedOnBranch } from "../../scripts/land-git.mjs"
 
-const templateFile = new URL("../.github/pull_request_template.md", import.meta.url)
+const templateFile = new URL("../../.github/pull_request_template.md", import.meta.url)
 
 export const templateSentences = (template = fs.readFileSync(templateFile, "utf8")) =>
   template

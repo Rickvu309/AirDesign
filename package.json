@@ -9,7 +9,7 @@
     "prepare": "node tooling/gate/install-hooks.mjs",
     "check": "node tooling/check/check.mjs",
     "land": "node scripts/land.mjs",
-    "pr-body": "node scripts/pr-body-update.mjs",
+    "pr-body": "node tooling/bar/pr-body-update.mjs",
     "gate": "node tooling/gate/gate.mjs",
     "regen": "node tooling/regen/regen.mjs",
     "storm": "node tooling/storm/storm.mjs",

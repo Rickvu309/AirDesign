@@ -19,8 +19,8 @@ import {
   labelsFor,
   verdict,
 } from "./bar.mjs"
-import { workingTree } from "../tooling/gate/checked.mjs"
-import { same } from "./same.mjs"
+import { workingTree } from "../gate/checked.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const metrics = {
   "known-failures": { goal: 0 },
@@ -310,7 +310,7 @@ same(
 )
 
 const speedBudgetFile = "tests/browser/editor-speed-budget.ts"
-const speedBudget = fs.readFileSync(new URL(`../${speedBudgetFile}`, import.meta.url), "utf8")
+const speedBudget = fs.readFileSync(new URL(`../../${speedBudgetFile}`, import.meta.url), "utf8")
 const speedBudgetLabels = (headBudget) =>
   labelsFor(
     verdict({

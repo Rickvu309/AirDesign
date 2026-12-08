@@ -46,8 +46,8 @@ const tree = {
   "scripts/gate.mjs": gate(),
   "scripts/timings.mjs": `export const timings = 1\n${body}`,
   "scripts/check-boundaries.mjs": "export const boundaries = 1\n",
-  "scripts/bar.mjs": 'import "./bar-files.mjs"\n',
-  "scripts/bar-files.mjs": "export const files = 1\n",
+  "tooling/bar/bar.mjs": 'import "./bar-files.mjs"\n',
+  "tooling/bar/bar-files.mjs": "export const files = 1\n",
   "scripts/land.mjs": "export const land = 1\n",
   "scripts/other.mjs": "export const other = 1\n",
   "apps/web/src/a.tsx": "export const a = 1\n",
@@ -143,13 +143,13 @@ describe("a change to what judges it", () => {
     changed(() => {})
     expect([...judgingCode(repo, JSON.parse(tree["package.json"]).scripts)].sort()).toEqual([
       ".agents/skills/verify-airdesign/bin/prove.mjs",
-      "scripts/bar-files.mjs",
-      "scripts/bar.mjs",
       "scripts/check-boundaries.mjs",
       "scripts/gate.mjs",
       "scripts/land-git.mjs",
       "scripts/land-pull.mjs",
       "scripts/timings.mjs",
+      "tooling/bar/bar-files.mjs",
+      "tooling/bar/bar.mjs",
       "tooling/regen/regen.mjs",
       "tooling/skiair/adapter.mjs",
       "tooling/storm/storm.mjs",
@@ -180,8 +180,8 @@ describe("a change to what judges it", () => {
     ],
     [
       "the bar check",
-      () => write("scripts/bar-files.mjs", "export const files = 0\n"),
-      "scripts/bar-files.mjs is part of the code that judges this change",
+      () => write("tooling/bar/bar-files.mjs", "export const files = 0\n"),
+      "tooling/bar/bar-files.mjs is part of the code that judges this change",
     ],
     [
       "a tool folder",

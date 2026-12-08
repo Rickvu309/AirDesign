@@ -38,7 +38,7 @@ export const postFault = ({ head, current, verdict, reason }) => {
 
 export const verifierSteps = (number) => [
   `start a verifier that did not write pull request ${number}, with delegate_task or a fresh agent, and give it only this brief:`,
-  `  Countersign pull request ${number}. Run node scripts/countersign.mjs ${number} for the bar's list and the head. Read the diff with gh pr diff ${number} and judge the diff and its effects. Do not read the pull request's body or comments. Then run node scripts/countersign.mjs ${number} <head> right "<one line: why lowering the bar here is right>", or the same with wrong "<one line: what is wrong>".`,
+  `  Countersign pull request ${number}. Run node tooling/bar/countersign.mjs ${number} for the bar's list and the head. Read the diff with gh pr diff ${number} and judge the diff and its effects. Do not read the pull request's body or comments. Then run node tooling/bar/countersign.mjs ${number} <head> right "<one line: why lowering the bar here is right>", or the same with wrong "<one line: what is wrong>".`,
   "that command posts the comment countersign <head> right: <reason>, and a new push makes it stale",
   "the comment starts the bar check again. Then run pnpm land --watch: it rechecks the head on the newest main and merges it",
 ]
@@ -61,7 +61,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const gh = (args) => execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim()
   const [number, head, verdict, reason] = process.argv.slice(2)
   if (!/^\d+$/.test(number ?? "")) {
-    console.error('usage: node scripts/countersign.mjs <pr> [<head> right|wrong "<one-line reason>"]')
+    console.error('usage: node tooling/bar/countersign.mjs <pr> [<head> right|wrong "<one-line reason>"]')
     process.exit(1)
   }
   const repository = gh(["repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner"])

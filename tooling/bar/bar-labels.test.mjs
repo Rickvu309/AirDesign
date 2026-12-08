@@ -1,5 +1,5 @@
 import { labelChanges, longTitleLabel } from "./bar.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const quiet = { listed: false, lowers: false }
 const hidden = { needed: false }

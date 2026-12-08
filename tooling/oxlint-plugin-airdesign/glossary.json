@@ -130,12 +130,12 @@
   },
   "allowed": [
     {
-      "file": "scripts/bar.mjs",
+      "file": "tooling/bar/bar.mjs",
       "text": "export const oldMetricsFile = \"sticks.json\"",
       "reason": "bar reads the metrics file of a main that still has the old name"
     },
     {
-      "file": "scripts/bar.mjs",
+      "file": "tooling/bar/bar.mjs",
       "text": "\"known faults\": \"known-failures\",",
       "reason": "bar maps the old metric name to the new one"
     }

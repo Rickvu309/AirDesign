@@ -1,5 +1,5 @@
 import { barSigned, countersignBody, countersignFor, postFault, verifierSteps } from "./countersign.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const head = "a".repeat(40)
 const older = "b".repeat(40)
@@ -88,7 +88,7 @@ same(
   ["delegate_task", "fresh agent"].every((word) => steps[0].includes(word)),
   true,
 )
-same("the verifier gets the pull request number only", steps[1].includes("node scripts/countersign.mjs 776"), true)
+same("the verifier gets the pull request number only", steps[1].includes("node tooling/bar/countersign.mjs 776"), true)
 same(
   "the verifier never reads the author's argument",
   steps[1].includes("Do not read the pull request's body or comments"),

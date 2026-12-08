@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { runner } from "./land-git.mjs"
+import { runner } from "../../scripts/land-git.mjs"
 import {
   bodyFaults,
   branchBodyFaults,

@@ -5,7 +5,7 @@ const same = (name, actual, expected) => {
     throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
   }
 }
-const read = (file) => fs.readFileSync(new URL(`../.github/workflows/${file}`, import.meta.url), "utf8")
+const read = (file) => fs.readFileSync(new URL(`../../.github/workflows/${file}`, import.meta.url), "utf8")
 const bar = read("bar.yml")
 const countersign = read("countersign.yml")
 
