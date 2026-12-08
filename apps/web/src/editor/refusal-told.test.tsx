@@ -27,7 +27,7 @@ for (const [name, value] of Object.entries({
 
 const { createRoot } = await import("react-dom/client")
 const { useDoomDeck } = await import("./use-deck")
-const { arranged } = await import("./arrange-keys")
+const { arranged } = await import("./canvas-gestures/arrange-keys")
 const { refusalCopy } = await import("@/copy/editor-copy")
 
 afterAll(() => {

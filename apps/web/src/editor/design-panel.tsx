@@ -27,12 +27,12 @@ import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
 import { panelTitle } from "./panel-title"
 import { ThemePicker } from "./design-theme-picker"
-import type { Selection } from "./selection"
+import type { Selection } from "./deck-session/selection"
 import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
-import type { CaretWords } from "./canvas"
+import type { CaretWords } from "./text-edit"
 
 type Props = {
   readonly deck: string

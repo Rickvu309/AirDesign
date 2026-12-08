@@ -2,7 +2,7 @@ import fc from "fast-check"
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
-import { kept } from "./selection"
+import { kept } from "./deck-session/selection"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
 
 const built = grow([

@@ -6,7 +6,7 @@ import { editorCopy } from "@/copy/editor-copy"
 import { hitChain } from "@/editing/hit-test"
 import { intentWrites } from "./editor-intents"
 import { togglable, toggleIntents } from "./toggle-intents"
-import { picked, unitOf, type Selection } from "./selection"
+import { picked, unitOf, type Selection } from "./deck-session/selection"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
 

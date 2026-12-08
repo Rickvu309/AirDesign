@@ -5,7 +5,7 @@ import { PresentLayer } from "@/present/present-layer"
 import { showsOf } from "@/present/slide-arrival"
 import { usePresent } from "@/present/use-present"
 import { followLink, linkAt } from "./present-links"
-import { Thumb } from "./thumb"
+import { Thumb } from "./deck-session/thumb"
 import { notesOf } from "./notes"
 
 export function useDeckPresent(

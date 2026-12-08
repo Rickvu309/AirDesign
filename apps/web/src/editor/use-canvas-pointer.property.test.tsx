@@ -3,10 +3,10 @@ import fc from "fast-check"
 import { act, useRef, type PointerEvent as ReactPointerEvent } from "react"
 import type { Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
-import type { CanvasPan } from "./use-canvas-pan"
+import type { CanvasPan } from "./canvas-gestures/use-canvas-pan"
 import type { EditorClient } from "./use-deck"
 import { grow, paint, spot } from "./testing/doom-fixtures"
-import { noSelection } from "./selection"
+import { noSelection } from "./deck-session/selection"
 import { useCanvasPointer } from "./use-canvas-pointer"
 
 type Pointer = ReturnType<typeof useCanvasPointer>

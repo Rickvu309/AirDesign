@@ -9,7 +9,7 @@ import { ColorField, fieldLook } from "@/design/controls/color"
 import { colorRows, idsWithColor, replaceColorWrites } from "./design-selection-colors"
 import { namedColorRows } from "./design-selection-names"
 import { DesignSection } from "./design-sections"
-import type { Selection } from "./selection"
+import type { Selection } from "./deck-session/selection"
 import type { EditorClient } from "./use-deck"
 
 export function SelectionColors({

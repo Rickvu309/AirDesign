@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { pickAll, pickedSlides, pickRange, pickToggle, prunedPick, toggledCurrent } from "@/editor/grid-selection"
+import {
+  pickAll,
+  pickedSlides,
+  pickRange,
+  pickToggle,
+  prunedPick,
+  toggledCurrent,
+} from "@/editor/slide-list/grid-selection"
 
 const order = ["a", "b", "c", "d", "e", "f"]
 

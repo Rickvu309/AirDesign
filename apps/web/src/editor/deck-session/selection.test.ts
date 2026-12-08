@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it, vi } from "vitest"
 import { hitChain } from "@/editing/hit-test"
-import { grow, paint, spot } from "./testing/doom-fixtures"
+import { grow, paint, spot } from "../testing/doom-fixtures"
 import { allIn, kept, marqueeSelection, noSelection, picked, rectBetween, steppedIn, steppedOut } from "./selection"
 
 const tree = [

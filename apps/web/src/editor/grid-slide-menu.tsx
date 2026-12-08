@@ -2,7 +2,7 @@ import { limits } from "@airdesign/doom"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { SlideMenu } from "@/editor/slide-menu"
-import type { EditorStrip } from "@/editor/use-slide-strip"
+import type { EditorStrip } from "@/editor/slide-list/use-slide-strip"
 import type { GridMenu, useGridSlideActions } from "@/editor/use-grid-slide-actions"
 
 export function GridSlideMenu({

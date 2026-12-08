@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { DeckTitleEdit } from "@/editor/deck-title-edit"
-import { LiveSaveStatus } from "@/editor/save-status"
+import { LiveSaveStatus } from "@/editor/slide-list/save-status"
 import type { SaveSource } from "@/editing/save-shown"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
@@ -9,7 +9,7 @@ import { cn } from "@/lib/class-names"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { pillClear } from "@/editor/template-pill"
+import { pillClear } from "@/editor/slide-list/template-pill"
 
 export function DeckTitle({
   title,

@@ -4,7 +4,7 @@ import { DeckTitleEdit } from "./deck-title-edit"
 import { productCopy } from "@/copy/product-copy"
 import type { ReactNode } from "react"
 
-vi.mock("./editor-menu", () => ({
+vi.mock("./deck-session/editor-menu", () => ({
   EditorMenuContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }))
 
@@ -16,7 +16,7 @@ it("offers separate rename and deck action buttons", () => {
 })
 
 it("keeps a title without rename plain", async () => {
-  const { DeckTitle } = await import("./editor-chrome")
+  const { DeckTitle } = await import("./slide-list/editor-chrome")
   expect(renderToStaticMarkup(<DeckTitle title="Plan" />)).not.toContain("<button")
 })
 
@@ -34,7 +34,7 @@ it("offers Trash when its handler is available", () => {
 })
 
 it("puts a normal deck name on its own row, still able to ellipsize", async () => {
-  const { SidebarHead } = await import("./editor-chrome")
+  const { SidebarHead } = await import("./slide-list/editor-chrome")
   const title = "Annual strategy review"
   const markup = renderToStaticMarkup(<SidebarHead title={title} homeHref="/" onRename={() => undefined} />)
   expect(markup).not.toContain("minmax(0,1fr)")
@@ -57,7 +57,7 @@ it("offers Make template when its handler is available", async () => {
 })
 
 it("marks a template deck with a pill that names its access", async () => {
-  const { TemplateModePill } = await import("./template-pill")
+  const { TemplateModePill } = await import("./slide-list/template-pill")
   const { templateCopy } = await import("@/copy/template-copy")
   for (const access of ["restricted", "everyone", "community"] as const) {
     const markup = renderToStaticMarkup(<TemplateModePill access={access} onClick={() => undefined} />)

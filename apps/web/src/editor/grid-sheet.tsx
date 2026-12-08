@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { useSlideViews } from "@airdesign/render"
 import { useMemo, type PointerEvent, type ReactNode } from "react"
-import type { CanvasCard } from "@/editor/canvas"
+import type { CanvasCard } from "@/editor/canvas-gestures/canvas-card"
 import type { GridCarry } from "@/editor/canvas-carry"
 import { GridCard } from "@/editor/grid-card"
 import { GridDropBar } from "@/editor/grid-drag-marks"

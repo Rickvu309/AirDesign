@@ -5,8 +5,8 @@ import { slideNumberLabel } from "@/lib/slide-numbering"
 import { GridGapAdd } from "@/editor/grid-gap-add"
 import type { GridNumberPlacement } from "@/editor/grid-number"
 import type { GridCard as Placed } from "@/editing/grid-layout"
-import { SkippedSlide } from "@/editor/skipped-slide"
-import { Thumb } from "./thumb"
+import { SkippedSlide } from "@/editor/slide-list/skipped-slide"
+import { Thumb } from "./deck-session/thumb"
 
 export const GridCard = memo(function GridCard({
   card,

@@ -2,7 +2,7 @@ import { limits } from "@airdesign/doom"
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { droppedAt, slideMoveMessage } from "@/editor/slide-drop"
-import { pickedSlides, type GridPick } from "@/editor/grid-selection"
+import { pickedSlides, type GridPick } from "@/editor/slide-list/grid-selection"
 import {
   heldOf,
   livePick,

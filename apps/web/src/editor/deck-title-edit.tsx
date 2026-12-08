@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { EditorMenuContent } from "@/editor/editor-menu"
+import { EditorMenuContent } from "@/editor/deck-session/editor-menu"
 import { deckActionsOf, productCopy } from "@/copy/product-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { nameReading } from "@/editor/deck-name-edit"

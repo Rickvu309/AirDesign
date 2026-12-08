@@ -1,19 +1,10 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { deckLocale, useDoomSlide } from "@airdesign/render"
-import {
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type MouseEvent,
-  type PointerEvent,
-  type RefObject,
-} from "react"
-import type { Flight, GridCarry } from "./canvas-carry"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import type { Flight } from "./canvas-carry"
 import type { Preview } from "./canvas-overlay"
-import type { ThinNotice } from "./thin-notice"
+import type { ThinNotice } from "./deck-session/thin-notice"
 import { CanvasStage } from "./canvas-stage"
 import type { AssetUrls } from "@/editing/use-asset-urls"
 import { useDoomPictures } from "./use-pictures"
@@ -24,18 +15,19 @@ import { useCanvasPinch } from "./canvas-pinch"
 import { useLatestCallback } from "./use-latest-callback"
 import { useCanvasWheel } from "./use-canvas-wheel"
 import { useTextAboveKeyboard } from "./keyboard-lift"
-import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "./canvas-view"
-import { kept, type Rect, type Selection } from "./selection"
+import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "./canvas-gestures/canvas-view"
+import { kept, type Rect, type Selection } from "./deck-session/selection"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
-import { linkedWords, type LinkedWords } from "./text-edit"
+import { linkedWords, type CaretWords } from "./text-edit"
 import { useTextSession } from "./use-text-session"
 import type { Watched } from "./watched"
 import { propOf } from "@airdesign/doom"
 import { useCanvasKeys } from "./use-canvas-keys"
-import { unpanned, useCanvasPan } from "./use-canvas-pan"
+import { unpanned, useCanvasPan } from "./canvas-gestures/use-canvas-pan"
 import { useCanvasPointer, type DrawRequest, type Tool } from "./use-canvas-pointer"
-import { idleRun, type ActionRun, type StoredLogo } from "./actions-popover"
-import { drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "./create-intents"
+import { idleRun } from "./actions-popover"
+import type { CanvasCard, StoredLogo } from "./canvas-gestures/canvas-card"
+import { drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "./canvas-gestures/create-intents"
 import { intentWrites } from "./editor-intents"
 import type { RightPanel } from "./editor-toolbar"
 import type { ShapesShown } from "@/editor/shape-tool"
@@ -51,23 +43,6 @@ export type CanvasCommands = {
   zoomTo: (zoom: Zoom) => void
   zoomSelection: (() => void) | null
   linkWords: (link: string | null) => void
-}
-
-export type CaretWords = LinkedWords & { readonly node: doom.NodeId }
-
-export type CanvasHandoff = {
-  down: (event: PointerEvent<HTMLDivElement>) => void
-  editAt: (event: MouseEvent<HTMLDivElement>) => void
-  cancel: () => boolean
-}
-
-export type CanvasCard = {
-  readonly handoff: RefObject<CanvasHandoff | null>
-  readonly onBlank: () => void
-  readonly onMode: (mode: "elements" | "text") => void
-  readonly onRun: (run: ActionRun) => void
-  readonly pointAt?: (client: { readonly x: number; readonly y: number }) => { readonly x: number; readonly y: number }
-  readonly carry?: GridCarry
 }
 
 export type CanvasProps = {

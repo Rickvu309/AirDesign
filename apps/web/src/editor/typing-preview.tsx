@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { deckLocale } from "@airdesign/render"
 import { useMemo, useSyncExternalStore } from "react"
-import { Thumb } from "./thumb"
+import { Thumb } from "./deck-session/thumb"
 
 export type TypingPreview = {
   readonly writesOn: (slide: doom.NodeId) => readonly doom.Write[]
