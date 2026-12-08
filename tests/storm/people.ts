@@ -101,6 +101,7 @@ export function crowdOf(
       online: () => person.online,
       alive: () => page.alive,
       held: (change) => (page.held += change),
+      serverRev: () => ledger.landings.reduce((most, landing) => Math.max(most, landing.rev), 1),
     })
     const never = new Promise<void>(() => undefined)
     openDoomDeck(remote, deckName, {

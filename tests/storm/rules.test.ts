@@ -353,3 +353,72 @@ it("expects a binding whose value someone else wrote since to stay as they left 
   ])
   expect(unrestored(made, theirs, over)?.field).toBe("bound.radius")
 })
+
+it("lets an undo leave a block unlinked when someone else has since changed a layer in it in a way that detaches it", () => {
+  const origin = { block: "kpi", props: {} }
+  const linked = landed(first, "place", [
+    { node: frame, prop: "origin", value: origin },
+    { node: card, prop: "parent", value: under(frame) },
+  ])
+  const writes = [{ node: frame, prop: "origin" as const, value: null }]
+  const made: Made = { once: "mine", before: linked, seen: linked.rev, writes }
+  const after = landed(linked, "mine", writes)
+  const resized = landed(after, "theirs", [{ node: card, prop: "box", value: placed(30) }], "b")
+  expect(unrestored(made, resized, resized)).toBeUndefined()
+  const recoloured = landed(after, "theirs", [{ node: card, prop: "fills", value: red }], "b")
+  expect(unrestored(made, recoloured, recoloured)?.detail).toContain(`${frame}/origin`)
+  const run = [
+    {
+      once: "run",
+      author: { kind: "agent", id: "aira", run: "run1" },
+      rev: after.rev,
+      writes,
+      replaced: [{ node: frame, key: "origin", value: origin, rev: linked.rev }],
+    },
+  ] as const satisfies doom.RunEdit[]
+  const stays = { kept: [], left: [], waiting: [] }
+  const later = (prop: "box" | "fills", value: unknown) =>
+    ({
+      once: "b",
+      author: { kind: "person", id: "b" },
+      rev: doom.rev(after.rev + 1),
+      writes: [{ node: card, prop, value }],
+    }) as const satisfies doom.Landed
+  expect(runUnrestored(run, stays, [later("box", placed(30))], resized, resized)).toBeUndefined()
+  expect(runUnrestored(run, stays, [later("fills", red)], recoloured, recoloured)?.detail).toContain(`${frame}/origin`)
+})
+
+it("takes a move to a new place in the same frame as a person setting where the layer sits", () => {
+  const was = doom.parentOf(first.nodes.get(card))!
+  const ahead = { ...was, at: doom.orderKeyBetween(was.at, null) }
+  expect(handOf(first, { node: card, prop: "parent", value: was })).toBeUndefined()
+  expect(handOf(first, { node: card, prop: "parent", value: ahead })).toEqual({
+    node: card,
+    prop: "parent",
+    value: ahead,
+  })
+})
+
+it("lets an undo keep a layer a block the edit made holds when someone else has since changed the frame holding it", () => {
+  const made: Made = {
+    once: "mine",
+    before: first,
+    seen: first.rev,
+    writes: [
+      { node: frame, prop: "origin", value: { block: "kpi", props: {} } },
+      { node: card, prop: "parent", value: under(frame) },
+    ],
+  }
+  const gone = { ...first, nodes: new Map([...first.nodes].filter(([node]) => node !== frame && node !== card)) }
+  const placed = landed(first, "mine", made.writes)
+  const mine = { ...made, before: gone, seen: placed.rev - 1 }
+  expect(unrestored(mine, placed, placed)?.detail).toBe(`${frame} made by the edit still shows`)
+  const detached = landed(placed, "theirs", [{ node: frame, prop: "origin", value: null }], "b")
+  expect(unrestored({ ...mine, seen: placed.rev }, detached, detached)?.detail).toContain(
+    "made by the edit still shows",
+  )
+  const redrawn = landed(placed, "theirs", [{ node: frame, prop: "opacity", value: 0.5 }], "b")
+  const left = landed(redrawn, "undo", [{ node: frame, prop: "parent", value: null }])
+  expect(unrestored({ ...mine, seen: placed.rev }, redrawn, redrawn)).toBeUndefined()
+  expect(unrestored({ ...mine, seen: placed.rev }, redrawn, left)).toBeUndefined()
+})

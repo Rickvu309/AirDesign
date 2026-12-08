@@ -224,6 +224,7 @@ export {
   definitionLimits,
   descendantsOf,
   detachingWrites,
+  keptByHand,
   doomFaces,
   emptyDoom,
   familyOf,

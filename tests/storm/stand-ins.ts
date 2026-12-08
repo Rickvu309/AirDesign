@@ -8,6 +8,7 @@ export type Line = {
   readonly online: () => boolean
   readonly alive: () => boolean
   readonly held: (change: number) => void
+  readonly serverRev: () => number
 }
 
 type Saved = NonNullable<Awaited<ReturnType<DoomStorage["read"]>>>
@@ -66,7 +67,7 @@ export function wireTo(schedule: Schedule, server: DoomRemote, line: Line): Doom
             schedule.count("server-error")
             return answer("500", () => reject(new FailedAnswer("AirDesign did not answer: 500", 500)))
           }
-          if (method === "since" && schedule.fault(faults.cursor)) {
+          if (method === "since" && schedule.fault(faults.cursor) && (what.rev ?? 0) > line.serverRev()) {
             schedule.count("cursor")
             return answer("cursor", () => resolve(refused("cursor") as Answer))
           }
