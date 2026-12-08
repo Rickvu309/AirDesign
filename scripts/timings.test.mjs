@@ -127,3 +127,52 @@ try {
 console.log(
   "timings: local runs measure beside the records, pnpm timings folds them in, and a record changed beside other files is refused",
 )
+
+const moving = fs.mkdtempSync(path.join(os.tmpdir(), "timings-move-"))
+try {
+  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const origin = path.join(moving, "origin")
+  const clone = path.join(moving, "clone")
+  const record = "tests/unit-seconds.json"
+  const [from, to, kept] = ["tests/old/move.test.ts", "tests/new/move.test.ts", "tests/kept.test.ts"]
+  fs.mkdirSync(path.join(origin, "tests/old"), { recursive: true })
+  git(origin, "init", "-q", "-b", "main")
+  fs.writeFileSync(path.join(origin, from), "export {}\n")
+  fs.writeFileSync(path.join(origin, kept), "export {}\n")
+  fs.writeFileSync(path.join(origin, record), JSON.stringify({ [from]: 4.2, [kept]: 1, "tests/old/fast.test.ts": 0 }))
+  fs.writeFileSync(path.join(origin, "tests/old/fast.test.ts"), "export {}\n")
+  git(origin, "add", "-A")
+  git(origin, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-q", "-m", "start")
+  git(moving, "clone", "-q", origin, clone)
+  git(clone, "checkout", "-q", "-b", "move")
+  fs.mkdirSync(path.join(clone, "tests/new"))
+  git(clone, "mv", from, to)
+  git(clone, "mv", "tests/old/fast.test.ts", "tests/new/fast.test.ts")
+  const base = git(clone, "merge-base", "origin/main", "HEAD").trim()
+  const write = (seconds) => {
+    fs.writeFileSync(path.join(clone, record), JSON.stringify(seconds))
+    git(clone, "add", "-A")
+  }
+
+  const fast = { "tests/new/fast.test.ts": 0 }
+  write({ [to]: 4.2, [kept]: 1, ...fast })
+  const moved = firstUnitTimings(clone, base)
+  assert.deepEqual(
+    moved,
+    { [to]: 4.2, ...fast },
+    "a moved test's key carrying its old seconds, even 0, is not a timing change",
+  )
+  assert.deepEqual(timingRefusals(changedPaths(clone, base), moved), [])
+
+  write({ [to]: 9, [kept]: 1, ...fast })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a moved test's key with new seconds is a timing change")
+  write({ [to]: 4.2, [kept]: 1, ...fast, "tests/new/other.test.ts": 4.2 })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "an extra key beside the move is not a test's first timing")
+  write({ [to]: 4.2, ...fast })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a move cannot also drop a timing whose test stays")
+  git(clone, "mv", to, from)
+  write({ [to]: 4.2, [kept]: 1, ...fast })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a renamed key for a test that did not move is refused")
+} finally {
+  fs.rmSync(moving, { recursive: true, force: true })
+}
