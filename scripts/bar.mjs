@@ -3,6 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { areasOf } from "./areas.mjs"
 import { judges, lowerings, netLines, patchLines } from "./bar-files.mjs"
+import { goldLowerings } from "./bar-gold.mjs"
 import { beforeAfterLabel, beforeAfterLine, beforeAfterNeed, seen } from "./before-after.mjs"
 import { workingTree } from "./checked.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./countersign.mjs"
@@ -103,7 +104,9 @@ export const ownerReasons = ({ baseMetrics, headMetrics, changedFiles, changedSc
     const text = metricReason(name, baseMetrics[name], headMetrics[name])
     if (text !== undefined) reasons.push({ about: `metric ${name}`, text, lowers: true })
   }
-  for (const { file, text } of lowered) reasons.push({ about: `file ${file}`, text, lowers: true })
+  for (const { file, text, refused = false } of lowered) {
+    reasons.push({ about: `file ${file}`, text, lowers: true, refused })
+  }
   for (const file of changedFiles.filter(judges)) {
     reasons.push({ about: `file ${file}`, text: `${file} decides what ci checks.`, lowers: false })
   }
@@ -118,13 +121,16 @@ export const ownerReasons = ({ baseMetrics, headMetrics, changedFiles, changedSc
 }
 
 export const verdict = ({ reasons }) => {
-  if (reasons.length === 0) return { listed: false, lowers: false, lines: ["Nothing here touches the bar."] }
+  if (reasons.length === 0) {
+    return { listed: false, lowers: false, refused: false, lines: ["Nothing here touches the bar."] }
+  }
   const lowering = reasons.filter((reason) => reason.lowers)
   return {
     listed: true,
     lowers: lowering.length > 0,
+    refused: lowering.some((reason) => reason.refused),
     lines: [
-      ...lowering.map((reason) => `Lowers the bar: ${reason.text}`),
+      ...lowering.map((reason) => `${reason.refused ? "Refused" : "Lowers the bar"}: ${reason.text}`),
       ...reasons.filter((reason) => !reason.lowers).map((reason) => `Listed for the owner: ${reason.text}`),
     ],
   }
@@ -228,9 +234,10 @@ export const readReasons = ({ text, fork, head, listed }) => {
     baseMetrics,
     headMetrics: metricsAt(json, head) ?? {},
     changedFiles: changedFiles.filter((file) => !generated.has(file)),
-    lowered: listed.flatMap((file) =>
-      lowerings(file, reader(text, fork, head), moves).map((said) => ({ file: file.name, text: said })),
-    ),
+    lowered: listed.flatMap((file) => [
+      ...lowerings(file, reader(text, fork, head), moves).map((said) => ({ file: file.name, text: said })),
+      ...goldLowerings(file.name, reader(text, fork, head)(file)).map((said) => ({ file: file.name, ...said })),
+    ]),
     changedScripts: changedFiles
       .filter(packageFile)
       .filter((file) => !generated.has(file))
@@ -374,6 +381,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     })
     if (signed.line !== undefined) console.log(signed.line)
     if (!signed.pass) process.exitCode = 1
+    if (result.refused) {
+      console.log(`Refused at ${read.head}: a countersign cannot pass a refusal. Fix each one above and push.`)
+      process.exitCode = 1
+    }
     if (read.wrongBase !== undefined) {
       console.log(`Wrong base: ${read.wrongBase}`)
       process.exitCode = 1
