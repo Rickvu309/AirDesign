@@ -32,6 +32,14 @@ describe("a path rewrite outside the named packs", () => {
     expect(rewritten(text, "apps/web/.oxlintrc.json", moves)).toBe(text)
   })
 
+  it("rewrites a path that ends a sentence, and leaves one that only starts a longer name", () => {
+    expect(rewritten("Add it in apps/web/src/editor/editor-chrome.tsx.", "AGENTS.md", moves)).toBe(
+      "Add it in apps/web/src/editor/slide-list/editor-chrome.tsx.",
+    )
+    const longer = "apps/web/src/editor/editor-chrome.tsx.snap apps/web/src/editor/editor-chrome.tsx./x"
+    expect(rewritten(longer, "AGENTS.md", moves)).toBe(longer)
+  })
+
   it("explains a cited file whose every change is a moved path", () => {
     const file = "apps/web/.oxlintrc.json"
     const base = lint("src/editor/editor-chrome.tsx")

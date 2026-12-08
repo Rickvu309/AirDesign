@@ -38,7 +38,7 @@ export const rewritten = (text, file, moves) => {
   }
   if (forms.size === 0) return text
   const olds = [...forms.keys()].sort((left, right) => right.length - left.length)
-  const pattern = new RegExp(`(?<![\\w./-])(?:${olds.map(escaped).join("|")})(?![\\w.-])`, "g")
+  const pattern = new RegExp(`(?<![\\w./-])(?:${olds.map(escaped).join("|")})(?![\\w-]|\\.[\\w/])`, "g")
   return text.replace(pattern, (old) => forms.get(old))
 }
 
