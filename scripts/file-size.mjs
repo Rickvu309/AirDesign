@@ -60,7 +60,9 @@ export const grownFiles = (root) => {
     return []
   }
   const head = workingTree(root)
-  const was = new Map([...renamedFiles(root, fork, head)].map(([from, to]) => [to, from]))
+  const was = new Map(
+    [...renamedFiles(root, fork, head)].filter(([from]) => authored(from)).map(([from, to]) => [to, from]),
+  )
   return changedFiles(root, fork, { to: head, only: "AM" })
     .map((file) => ({ file, old: was.get(file) ?? file }))
     .map(({ file, old }) => ({ file, old, before: sizeAt(root, fork, old), after: sizeAt(root, head, file) }))
