@@ -42,8 +42,8 @@ same(
   judged({
     listed: [
       modified("tooling/ci/ci-failure-report.mjs"),
-      modified("scripts/failed-tests.mjs"),
-      added("scripts/job-logs.mjs"),
+      modified("tooling/shared/failed-tests.mjs"),
+      added("tooling/shared/job-logs.mjs"),
       modified("tooling/land-follow/land-follow.mjs"),
       modified("tooling/land-follow/land-report.mjs"),
       modified("tooling/land/land.mjs"),

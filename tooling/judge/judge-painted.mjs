@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { packageBuild, packageFolder } from "../../scripts/package-build.mjs"
+import { packageBuild, packageFolder } from "../shared/package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const [checkout, selection, ...names] = process.argv.slice(2)

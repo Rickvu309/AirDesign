@@ -13,7 +13,7 @@ import {
   repoIndex,
 } from "./cited-paths.mjs"
 import { drifted } from "../specs/spec-sync.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const tracked = execFileSync("git", ["-C", root, "ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean)

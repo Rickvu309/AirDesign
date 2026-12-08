@@ -179,7 +179,7 @@ test("the lint rule runner ignores generated tests", () =>
     const generated = `${plugin}/rules/generated.test.js`
     const runner = `${plugin}/run-tests.js`
     copied(root, runner)
-    copied(root, "scripts/git-files.mjs")
+    copied(root, "tooling/shared/git-files.mjs")
     put(".gitignore", `/${generated}\n`)
     put(generated, "process.exitCode = 42\n")
     assert.equal(cli(root, runner).status, 0)
@@ -193,7 +193,7 @@ test("the boundary fixture runner ignores generated fixtures", () =>
     const generated = "tooling/boundary-fixtures/generated/expect.json"
     const runner = "tooling/boundaries/check-boundaries.mjs"
     copied(root, runner)
-    copied(root, "scripts/git-files.mjs")
+    copied(root, "tooling/shared/git-files.mjs")
     fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")
     put(".gitignore", `/${generated}\n/node_modules/\n`)
     put(`${fixture}/expect.json`, '{"code":"TS2322"}')
@@ -213,7 +213,7 @@ test("workflow lint ignores generated workflows", () =>
     const generated = ".github/workflows/generated.yml"
     const runner = "tooling/ci/actionlint.mjs"
     copied(root, runner)
-    copied(root, "scripts/git-files.mjs")
+    copied(root, "tooling/shared/git-files.mjs")
     fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")
     put(".gitignore", `/${generated}\n/node_modules/\n`)
     put(

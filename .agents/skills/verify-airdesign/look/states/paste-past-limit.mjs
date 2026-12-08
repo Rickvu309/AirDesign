@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { packageBuild } from "../../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../../tooling/shared/package-build.mjs"
 import { editor } from "../editor-screen.mjs"
 import { accent, node, openDoomDeck, readDoom, spot } from "../doom-deck.mjs"
 

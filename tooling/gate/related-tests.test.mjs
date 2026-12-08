@@ -1,5 +1,5 @@
 import { configScopes, importsOf, relatedTestsOf } from "./related-tests.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const sources = {
   "vitest.config.mts": [

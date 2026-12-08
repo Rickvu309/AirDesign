@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { packageBuild } from "../../../scripts/package-build.mjs"
+import { packageBuild } from "../../shared/package-build.mjs"
 import { readJson } from "./files.mjs"
 
 const digest = (data) => createHash("sha256").update(data, "base64").digest("hex")

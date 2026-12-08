@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 const roots = ["apps", "packages", "tests"]
 const skipDirs = new Set(["node_modules", "dist", "fixtures", "boundary-fixtures", "test-results"])

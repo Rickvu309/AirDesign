@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { testsFor } from "../gate/gate.mjs"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 import { unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")

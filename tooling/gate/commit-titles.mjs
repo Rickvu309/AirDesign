@@ -2,7 +2,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { knowsMain } from "./checked.mjs"
 import { commitsIn } from "./commit-authors.mjs"
-import { titleAdvice, titleVerdict } from "../../scripts/title.mjs"
+import { titleAdvice, titleVerdict } from "../shared/title.mjs"
 
 export const commitTitle = (message) => message.trim().split(/\n[ \t]*\n/)[0]
 

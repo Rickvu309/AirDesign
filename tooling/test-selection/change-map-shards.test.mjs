@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { checkJobsFor } from "./change-map.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const timedRepo = (seconds) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "change-map-shards-"))

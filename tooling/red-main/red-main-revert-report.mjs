@@ -1,7 +1,7 @@
 import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../bar/before-after.mjs"
-import { plainLog } from "../../scripts/failed-tests.mjs"
+import { plainLog } from "../shared/failed-tests.mjs"
 import { failureExcerpt } from "../fresh-run/race-issue.mjs"
-import { titleFaults } from "../../scripts/title.mjs"
+import { titleFaults } from "../shared/title.mjs"
 
 const runnerPath = /\/home\/runner\/work\/[^/\s]+\/[^/\s]+\//g
 const excerptLimit = 2

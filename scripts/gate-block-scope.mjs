@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../tooling/shared/git-files.mjs"
 
 const taste = "packages/taste/"
 const sources = `${taste}src/`

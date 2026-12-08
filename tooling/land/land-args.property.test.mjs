@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { parseArgs } from "./land.mjs"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
-import { same } from "../../scripts/same.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
+import { same } from "../shared/same.mjs"
 
 const test = "reads each word of a land command once, as a switch, a flag's value or an unknown word"
 const parameters = propertyParameters({

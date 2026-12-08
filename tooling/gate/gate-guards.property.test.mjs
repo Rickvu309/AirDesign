@@ -6,7 +6,7 @@ import fc from "fast-check"
 import { pushedRefs } from "./checked.mjs"
 import { checkSteps } from "../check/check-steps.mjs"
 import { runGate } from "./gate.mjs"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 import { usedByAProcess } from "../worktrees/worktrees.mjs"
 
 const parameters = (test, index, numRuns) =>

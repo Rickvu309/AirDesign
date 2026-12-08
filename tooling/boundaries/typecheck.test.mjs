@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 import { leftOut, typecheckProjects } from "./typecheck.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-typecheck-"))
 execFileSync("git", ["init", "-q"], { cwd: root })

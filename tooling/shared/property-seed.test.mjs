@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import path from "node:path"
 import fc from "fast-check"
 import { commitVariable, propertyParameters, propertyReplay, propertySeed, replayVariable } from "./property-seed.mjs"
-import { root } from "../tooling/red-main/red-main-replay.mjs"
+import { root } from "../red-main/red-main-replay.mjs"
 
 const file = path.join(root, "packages/document/src/connector.property.test.ts")
 const test = "puts every bound end on its site, whatever the shapes' places, turns, flips and presets"

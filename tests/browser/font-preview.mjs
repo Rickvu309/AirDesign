@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url"
 import { fontShelf, offShelf, shelfFolder, shelveFonts } from "../../tooling/pdf/font-shelf.mjs"
 import { previewPortLine } from "./preview-port.ts"
 import { startPreview } from "./preview-server.mjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../../tooling/shared/package-build.mjs"
 
 const { FontSource, fontMiddleware } = await packageBuild(
   fileURLToPath(new URL("../..", import.meta.url)),

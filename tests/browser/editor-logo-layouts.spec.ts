@@ -18,7 +18,7 @@ for (const [layout, style] of Object.entries(layouts) as [keyof typeof layouts, 
     stack,
   }) => {
     const { logoScripts } = await import("../../packages/agent/src/testing/logo-scripts.ts")
-    const { packageBuild } = await import("../../scripts/package-build.mjs")
+    const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
     const taste: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
       process.cwd(),
       "@airdesign/taste",

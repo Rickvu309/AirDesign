@@ -1,4 +1,4 @@
-import { replayVariable } from "../../scripts/property-seed.mjs"
+import { replayVariable } from "../shared/property-seed.mjs"
 import { keepIssue, output, testId } from "../fresh-run/race-issue.mjs"
 
 const titleLimit = 256

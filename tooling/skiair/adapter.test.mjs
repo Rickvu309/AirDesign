@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 import adapter, { goldFolder } from "./adapter.mjs"
 import config from "../../skiair.config.mjs"
 

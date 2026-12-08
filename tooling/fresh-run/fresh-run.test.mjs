@@ -1,5 +1,5 @@
 import { attributionLine } from "../gate/commit-authors.mjs"
-import { failedTests } from "../../scripts/failed-tests.mjs"
+import { failedTests } from "../shared/failed-tests.mjs"
 import { history, logs } from "../red-main/red-main-replay.mjs"
 import { freshRunMark, outsideTheDiff } from "./fresh-run.mjs"
 import { followPull } from "../land-follow/land-follow.mjs"

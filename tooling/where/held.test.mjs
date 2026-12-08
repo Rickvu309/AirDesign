@@ -1,4 +1,4 @@
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 import { heldPull, unlessHeld } from "./held.mjs"
 import { findPull } from "./remote.mjs"
 import { verdict } from "./report.mjs"

@@ -287,7 +287,7 @@ for (const interleave of [false, true]) {
   test(`guarded offline replay ${interleave ? "refuses a gap" : "saves consecutive edits after a lost reply"}`, async ({
     stack,
   }) => {
-    const { packageBuild } = await import("../../scripts/package-build.mjs")
+    const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
     const repo = process.cwd()
     const catalog: typeof import("../../packages/catalog/src/index.ts") = await packageBuild(repo, "@airdesign/catalog")
     const { doomRoutes } = catalog

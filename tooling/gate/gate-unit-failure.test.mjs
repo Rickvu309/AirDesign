@@ -1,6 +1,6 @@
 import { checkSteps } from "../check/check-steps.mjs"
 import { runGate } from "./gate.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const slowly = (failing) => {
   const finished = []

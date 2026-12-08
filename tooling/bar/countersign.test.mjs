@@ -1,5 +1,5 @@
 import { barSigned, countersignBody, countersignFor, postFault, verifierSteps } from "./countersign.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const head = "a".repeat(40)
 const older = "b".repeat(40)

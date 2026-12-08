@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { changedSources, holdsNoCode, linkedPaths, survivorLines, totalLine } from "./check-mutation.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 same("a changed package source is chosen", changedSources("M\tpackages/document/src/limits.ts\n"), [
   "packages/document/src/limits.ts",

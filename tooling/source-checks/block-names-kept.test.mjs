@@ -1,5 +1,5 @@
 import { droppedNames, namesFault } from "./block-names-kept.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const main = { agenda: "agenda", kpi: "kpi", roadmap: "roadmap" }
 

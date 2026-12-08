@@ -2,7 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { same } from "./same.mjs"
+import { same } from "../tooling/shared/same.mjs"
 
 const source = path.resolve(import.meta.dirname, "..")
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "hook-forwarders-"))

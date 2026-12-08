@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 import { refusedCommand } from "./refused-commands.mjs"
 
 const file = fileURLToPath(import.meta.url)

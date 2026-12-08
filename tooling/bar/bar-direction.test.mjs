@@ -1,5 +1,5 @@
 import { ownerReasons } from "./bar.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const withMetricNamed = (name, base, head) =>
   ownerReasons({

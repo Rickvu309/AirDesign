@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { behindMain, changedOnBranch, conflictsWithMain, dirtyFiles, runner } from "./land-git.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "land-git-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))

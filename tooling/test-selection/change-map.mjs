@@ -7,7 +7,7 @@ import { readersOf, testReads } from "../gate/test-reads.mjs"
 import { readSpecSeconds, weightedShares } from "../timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
 export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]

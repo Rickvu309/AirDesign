@@ -1,4 +1,4 @@
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 import { gatePlan, gateUnitLimit } from "./gate.mjs"
 
 const many = Array.from({ length: gateUnitLimit + 1 }, (_, at) => `block/b${String(at)}`)

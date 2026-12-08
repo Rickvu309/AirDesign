@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, checkSteps, onCi, partOf, shardOf } from "./check-steps.mjs"
-import { failedTests } from "../../scripts/failed-tests.mjs"
+import { failedTests } from "../shared/failed-tests.mjs"
 import { takeMachineLock } from "./machine-lock.mjs"
 import { timeMetric } from "./metrics.mjs"
 

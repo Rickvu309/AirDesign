@@ -2,7 +2,7 @@ import { execFileSync, spawn } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-import { changedFiles as changedSince } from "../../../../scripts/git-files.mjs"
+import { changedFiles as changedSince } from "../../../../tooling/shared/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load, loadLine } from "./load.mjs"
 

@@ -7,11 +7,11 @@ import { goldLowerings } from "./bar-gold.mjs"
 import { beforeAfterLabel, beforeAfterLine, beforeAfterNeed, seen } from "./before-after.mjs"
 import { workingTree } from "../gate/checked.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./countersign.mjs"
-import { ghApi, readWithRetry } from "../../scripts/github-read.mjs"
+import { ghApi, readWithRetry } from "../shared/github-read.mjs"
 import { bodyFaults, githubOffBranch } from "./pr-body.mjs"
 import { baseFault } from "../land-pull/pull-base.mjs"
 import { measuredLive } from "../check/metrics.mjs"
-import { titleVerdict } from "../../scripts/title.mjs"
+import { titleVerdict } from "../shared/title.mjs"
 
 const withoutReferences = (tsconfig) => JSON.stringify({ ...tsconfig, references: undefined })
 

@@ -92,7 +92,7 @@ const repo = path.resolve(here, "..", "..")
 for (const file of [
   "tooling/gate/checked.mjs",
   "tooling/gate/commit-authors.mjs",
-  "scripts/git-files.mjs",
+  "tooling/shared/git-files.mjs",
   "tooling/land-pull/land-git.mjs",
   "tooling/land-pull/linear-branch.mjs",
   "tooling/gate/pre-push.mjs",

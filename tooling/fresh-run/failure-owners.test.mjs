@@ -1,4 +1,4 @@
-import { failedTests } from "../../scripts/failed-tests.mjs"
+import { failedTests } from "../shared/failed-tests.mjs"
 import { outsideTheDiff } from "./fresh-run.mjs"
 import { journeysSpec } from "./failure-owners.mjs"
 import { fixture, same } from "../land/land-harness.mjs"

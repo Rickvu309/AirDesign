@@ -28,7 +28,7 @@ import { call } from "./api-call.mjs"
 import { builtSite, fakeOrigins } from "./site.mjs"
 import { replyRoutes } from "./reply-routes.mjs"
 import { usage } from "./usage.mjs"
-import { packageBuild, packageEntry } from "../../../../scripts/package-build.mjs"
+import { packageBuild, packageEntry } from "../../../../tooling/shared/package-build.mjs"
 
 const skill = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const toolRepo = realpathSync(path.resolve(skill, "../../.."))

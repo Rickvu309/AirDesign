@@ -16,7 +16,7 @@ const faults = () =>
   browserModuleSystemFaults(root).map(({ file, line, chain }) => `${file}:${line} ${chain.join(" -> ")}`)
 try {
   write("tests/browser/deck-test.ts", 'export { test } from "@playwright/test"')
-  write("scripts/package-build.mjs", "export const packageBuild = () => 1")
+  write("tooling/shared/package-build.mjs", "export const packageBuild = () => 1")
   write("apps/web/src/copy/plain-copy.ts", 'export const plainCopy = { title: "Plain" }')
   write("apps/web/src/copy/limit-copy.ts", 'import { limits } from "@airdesign/doom"\nexport const limitCopy = limits')
   write(
@@ -31,9 +31,9 @@ try {
       'import { test } from "./deck-test"',
       'import { plainCopy } from "../../apps/web/src/copy/plain-copy"',
       'import { typed } from "../../apps/web/src/copy/typed-copy"',
-      'import type { Build } from "../../scripts/package-build.mjs"',
+      'import type { Build } from "../../tooling/shared/package-build.mjs"',
       'import * as doom from "../../packages/doom/src/index.ts"',
-      'test("loads lazily", async () => (await import("../../scripts/package-build.mjs")).packageBuild())',
+      'test("loads lazily", async () => (await import("../../tooling/shared/package-build.mjs")).packageBuild())',
       "export const all = [plainCopy, typed, doom]",
     ].join("\n"),
   )
@@ -45,9 +45,11 @@ try {
 
   write(
     "tests/browser/layout-agreement.spec.ts",
-    'import { test } from "./deck-test"\nimport { packageBuild } from "../../scripts/package-build.mjs"',
+    'import { test } from "./deck-test"\nimport { packageBuild } from "../../tooling/shared/package-build.mjs"',
   )
-  assert.deepEqual(faults(), ["tests/browser/layout-agreement.spec.ts:2 scripts/package-build.mjs (an ES module)"])
+  assert.deepEqual(faults(), [
+    "tests/browser/layout-agreement.spec.ts:2 tooling/shared/package-build.mjs (an ES module)",
+  ])
   rmSync(path.join(root, "tests/browser/layout-agreement.spec.ts"))
 
   write("tests/browser/picture.spec.ts", 'import { limitCopy } from "../../apps/web/src/copy/via-copy"')

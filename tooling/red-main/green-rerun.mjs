@@ -2,11 +2,11 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { failedScripts, failedTests } from "../../scripts/failed-tests.mjs"
-import { replayVariable } from "../../scripts/property-seed.mjs"
+import { failedScripts, failedTests } from "../shared/failed-tests.mjs"
+import { replayVariable } from "../shared/property-seed.mjs"
 import { cleanEnvironment } from "../vitest/test-environment.mjs"
 
-const harness = ["tooling/vitest/property-count.mjs", "scripts/property-seed.mjs"]
+const harness = ["tooling/vitest/property-count.mjs", "tooling/shared/property-seed.mjs"]
 const toolingTest = /^(?:(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs|tooling\/.+\.js)$/
 const browserSpec = /^tests\/browser\//
 const journeySpec = /^tests\/journeys\//

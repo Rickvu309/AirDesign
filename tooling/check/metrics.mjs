@@ -4,9 +4,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, unitShardVariable } from "./check-steps.mjs"
 import { knowsMain } from "../gate/checked.mjs"
-import { titleLimit } from "../../scripts/title.mjs"
+import { titleLimit } from "../shared/title.mjs"
 import { readRun } from "../timings/vitest-metrics.mjs"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 export const browserFaults = (root) =>
   worktreeFiles(root, [":(glob)tests/**/*.spec.ts"]).reduce(

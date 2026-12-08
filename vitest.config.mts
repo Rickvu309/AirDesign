@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { defineConfig } from "vitest/config"
-import { commitVariable } from "./scripts/property-seed.mjs"
+import { commitVariable } from "./tooling/shared/property-seed.mjs"
 import { requirePinnedNode } from "./tooling/gate/node-version.cjs"
 import { sourceOnly } from "./tooling/vitest/source-only.mjs"
 import LongestFirst from "./tooling/timings/vitest-longest-first.mjs"

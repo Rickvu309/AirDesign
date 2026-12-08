@@ -1,6 +1,6 @@
 import { quantile } from "../bin/bench-verdict.mjs"
 import { openBoardDeck, openFullDeck, ready } from "./doom-deck.mjs"
-import { packageBuild } from "../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
 
 const slideCount = 40
 const editable = "[data-text-editor]"

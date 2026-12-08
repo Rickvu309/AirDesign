@@ -1,5 +1,5 @@
 import { checkSteps } from "../check/check-steps.mjs"
-import { failedSteps, failedTests } from "../../scripts/failed-tests.mjs"
+import { failedSteps, failedTests } from "../shared/failed-tests.mjs"
 import { failureExcerpt, forceTheGap } from "../fresh-run/race-issue.mjs"
 
 const filesOf = (tests) => [...new Set(tests.map((test) => test.file))]

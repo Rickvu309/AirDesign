@@ -1,6 +1,6 @@
 import { browserSpec, deckStateNote } from "../fresh-run/deck-state-file.mjs"
-import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../../scripts/failed-tests.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../shared/failed-tests.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 
 export const mainWhenRunStarted = ({ repository, run, gh }) => {
   const found = gh([

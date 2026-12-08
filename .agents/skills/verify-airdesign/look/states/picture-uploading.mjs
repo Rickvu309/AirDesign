@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test"
 import { editor } from "../editor-screen.mjs"
-import { packageBuild } from "../../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../../tooling/shared/package-build.mjs"
 
 async function drive(kit) {
   const { page, post, doomRoutes } = kit
