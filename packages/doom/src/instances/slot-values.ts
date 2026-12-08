@@ -1,4 +1,4 @@
-import { bytesOf, limits } from "../model/index.js"
+import { bytesOf, definitionLimits, limits } from "../model/index.js"
 
 import {
   type Definition,
@@ -8,35 +8,50 @@ import {
   type Slot,
   type TextSlot,
 } from "./definition.js"
-import { at, oneOf, recordOf, refuse } from "./refused.js"
+import { mapped, oneOf, recordOf, refuse } from "./refused.js"
 
 export const lineBreak = /[\n\r\u2028\u2029]/u
 const wordCount = (text: string): number => text.split(/\s+/u).filter(Boolean).length
 
-function readText(slot: TextSlot, raw: unknown, field: string): string {
+type Spent = { bytes: number; readonly each: number }
+
+function spentOn(raw: string, field: string, spent: Spent | undefined): void {
+  const bytes = raw.length === 0 || raw.length > limits.valueBytes ? raw.length : bytesOf(raw)
+  if (bytes > limits.valueBytes) refuse("props", field, { code: "bytes", most: limits.valueBytes })
+  if (spent !== undefined && (spent.bytes += bytes + spent.each) >= definitionLimits.bytes)
+    refuse("props", field, { code: "bytes", most: definitionLimits.bytes - 1 })
+}
+
+function readString(raw: unknown, field: string, spent: Spent | undefined): string {
   if (typeof raw !== "string") return refuse("props", field, { code: "text" })
-  if (slot.required === true && raw.trim() === "") return refuse("props", field, { code: "filled" })
-  if (slot.lines === 1 && lineBreak.test(raw)) return refuse("props", field, { code: "one-line" })
-  if (slot.words !== undefined && wordCount(raw) > slot.words)
-    return refuse("props", field, { code: "words", most: slot.words })
+  spentOn(raw, field, spent)
   return raw
 }
 
-export function slotValue(slot: Slot, raw: unknown, field: string): unknown {
+function readText(slot: TextSlot, raw: unknown, field: string, spent: Spent | undefined): string {
+  const text = readString(raw, field, spent)
+  if (slot.required === true && text.trim() === "") return refuse("props", field, { code: "filled" })
+  if (slot.lines === 1 && lineBreak.test(text)) return refuse("props", field, { code: "one-line" })
+  if (slot.words !== undefined && wordCount(text) > slot.words)
+    return refuse("props", field, { code: "words", most: slot.words })
+  return text
+}
+
+export function slotValue(slot: Slot, raw: unknown, field: string, spent?: Spent): unknown {
   switch (slot.type) {
     case "text":
-      return readText(slot, raw, field)
+      return readText(slot, raw, field, spent)
     case "icon":
     case "picture":
-      return typeof raw === "string" ? raw : refuse("props", field, { code: "text" })
+      return readString(raw, field, spent)
     case "choice":
       return slot.options.includes(raw as string) ? raw : refuse("props", field, oneOf(slot.options))
     case "list": {
       const least = slot.least ?? 0
       if (!Array.isArray(raw) || raw.length < least || raw.length > slot.most)
         return refuse("props", field, { code: "list", least, most: slot.most })
-      if (isRecordList(slot)) return readItems(slot, raw, field)
-      return raw.map((item: unknown, index) => readText(slot.of, item, at(field, index)))
+      if (isRecordList(slot)) return readItems(slot, raw, field, spent)
+      return mapped(raw, field, (item) => readText(slot.of, item, "", spent))
     }
   }
 }
@@ -46,37 +61,52 @@ const marks = /\p{M}/gu
 const keyOf = (key: string): string =>
   ascii.test(key) ? key.toLowerCase() : key.replace(marks, "").normalize("NFD").replace(marks, "").toLowerCase()
 
-function readItem(slot: RecordListSlot, raw: unknown, field: string, spent: { bytes: number }): Item {
-  const given = recordOf(raw) ?? refuse("props", field, { code: "object" })
-  const names = Object.keys(slot.of)
+type Fallback = { readonly value: string; readonly bytes: number }
+
+function readItem(
+  slot: RecordListSlot,
+  fallbacks: Readonly<Record<string, Fallback>>,
+  overhead: number,
+  raw: unknown,
+  spent: Spent | undefined,
+): Item {
+  const given = recordOf(raw) ?? refuse("props", "", { code: "object" })
   for (const name of Object.keys(given))
-    if (!Object.hasOwn(slot.of, name)) refuse("props", at(field, name), oneOf(names))
-  if (!Object.hasOwn(given, slot.key)) refuse("props", at(field, slot.key), { code: "present" })
-  let bytes = 0
-  const item = Object.fromEntries(
-    names.map((name) => {
-      const each = slot.of[name]!
-      const value = slotValue(each, Object.hasOwn(given, name) ? given[name] : defaultOf(each), at(field, name))
-      bytes += bytesOf(value as string)
-      return [name, value as string]
-    }),
-  )
-  if (bytes > limits.valueBytes) refuse("props", field, { code: "bytes", most: limits.valueBytes })
-  if ((spent.bytes += bytes) > limits.body) refuse("props", field, { code: "bytes", most: limits.body })
+    if (!Object.hasOwn(slot.of, name)) refuse("props", name, oneOf(Object.keys(slot.of)))
+  if (!Object.hasOwn(given, slot.key)) refuse("props", slot.key, { code: "present" })
+  const own = { bytes: 0, each: 0 }
+  const item: Record<string, string> = {}
+  for (const name in fallbacks) {
+    const fallback = fallbacks[name]!
+    if (Object.hasOwn(given, name)) item[name] = slotValue(slot.of[name]!, given[name], name, own) as string
+    else {
+      item[name] = fallback.value
+      own.bytes += fallback.bytes
+    }
+  }
+  if (own.bytes > limits.valueBytes) refuse("props", "", { code: "bytes", most: limits.valueBytes })
+  if (spent !== undefined && (spent.bytes += own.bytes + overhead) >= definitionLimits.bytes)
+    refuse("props", "", { code: "bytes", most: definitionLimits.bytes - 1 })
   return item
 }
 
-function readItems(slot: RecordListSlot, raw: readonly unknown[], field: string): readonly Item[] {
+function readItems(slot: RecordListSlot, raw: readonly unknown[], field: string, spent: Spent | undefined) {
+  const fallbacks: Record<string, Fallback> = {}
+  let overhead = 3
+  for (const name of Object.keys(slot.of)) {
+    const value = defaultOf(slot.of[name]!) as string
+    fallbacks[name] = { value, bytes: bytesOf(value) }
+    overhead += bytesOf(name) + 6
+  }
   const seen = new Set<string>()
-  const spent = { bytes: 0 }
-  return raw.map((each, index) => {
-    const item = readItem(slot, each, at(field, index), spent)
+  return mapped(raw, field, (each) => {
+    const item = readItem(slot, fallbacks, overhead, each, spent)
     const key = item[slot.key]!
-    const keyField = at(at(field, index), slot.key)
-    if (key.trim() === "") refuse("props", keyField, { code: "filled" })
-    if (key.length > limits.name) refuse("props", keyField, { code: "name", most: limits.name })
-    if (seen.has(keyOf(key))) refuse("props", keyField, { code: "distinct" })
-    seen.add(keyOf(key))
+    if (key.trim() === "") refuse("props", slot.key, { code: "filled" })
+    if (key.length > limits.name) refuse("props", slot.key, { code: "name", most: limits.name })
+    const folded = keyOf(key)
+    if (seen.has(folded)) refuse("props", slot.key, { code: "distinct" })
+    seen.add(folded)
     return item
   })
 }
@@ -97,10 +127,11 @@ export function slotValues(definition: Definition, raw: unknown): Readonly<Recor
   const names = Object.keys(definition.props)
   for (const key of Object.keys(given)) if (!Object.hasOwn(definition.props, key)) refuse("props", key, oneOf(names))
   const merged = { ...presetsFor(definition, given), ...given }
+  const spent = { bytes: 0, each: 3 }
   const values: Record<string, unknown> = {}
   for (const name of names) {
     const slot = definition.props[name]!
-    values[name] = slotValue(slot, Object.hasOwn(merged, name) ? merged[name] : defaultOf(slot), name)
+    values[name] = Object.hasOwn(merged, name) ? slotValue(slot, merged[name], name, spent) : defaultOf(slot)
   }
   return values
 }

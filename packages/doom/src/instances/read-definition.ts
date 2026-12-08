@@ -1,4 +1,4 @@
-import { bytesOf, limits } from "../model/index.js"
+import { bytesOf, definitionBytes, definitionLimits, limits } from "../model/index.js"
 
 import {
   type Definition,
@@ -20,8 +20,8 @@ type Context = {
   readonly slots: Readonly<Record<string, Slot>>
   readonly parts: Parts | undefined
   readonly repeat: ListSlot | undefined
-  readonly count: { nodes: number }
   readonly done: Set<string>
+  readonly repeated: Set<string>
 }
 
 const slotName = /^[a-z][A-Za-z0-9]*$/
@@ -269,8 +269,6 @@ function readPart(name: string, field: string, context: Context): void {
 
 function readNode(raw: unknown, field: string, context: Context, depth: number, root = false): void {
   if (depth > instanceLimits.depth) return refuse("definition", field, { code: "depth", most: instanceLimits.depth })
-  if ((context.count.nodes += 1) > limits.elements)
-    return refuse("definition", "root", { code: "size", most: limits.elements })
   const record = recordOf(raw) ?? refuse("definition", field, { code: "object" })
   if (Object.hasOwn(record, "$repeat")) {
     if (root) return refuse("definition", at(field, "$repeat"), { code: "one-root" })
@@ -279,6 +277,8 @@ function readNode(raw: unknown, field: string, context: Context, depth: number, 
     if (record.key !== ".") refuse("definition", at(field, "key"), oneOf(["."]))
     const list = slotNamed(context, record.$repeat, at(field, "$repeat"))
     if (list.type !== "list") return refuse("definition", at(field, "$repeat"), oneOf(slotsOf(context.slots, "list")))
+    if (context.repeated.has(record.$repeat as string)) refuse("definition", at(field, "$repeat"), { code: "distinct" })
+    context.repeated.add(record.$repeat as string)
     if (Object.hasOwn(recordOf(record.node) ?? {}, "$repeat"))
       refuse("definition", at(at(field, "node"), "$repeat"), { code: "one-root" })
     return readNode(record.node, at(field, "node"), { ...context, repeat: list }, depth + 1)
@@ -324,9 +324,13 @@ function readVariants(raw: unknown, slots: Readonly<Record<string, Slot>>): void
   }
 }
 
+const accepted = new WeakSet<object>()
+
 export function readDefinition(raw: unknown, parts?: Parts): Definition | InstanceFault {
   return caught(() => {
     const record = fields(raw, "", ["definition", "kind", "v", "props", "root"], ["variants", "block"])
+    if (definitionBytes(record) >= definitionLimits.bytes)
+      refuse("definition", "", { code: "bytes", most: definitionLimits.bytes - 1 })
     const name = text(record.definition, "definition")
     if (name !== name.trim() || name.length > limits.name)
       refuse("definition", "definition", { code: "name", most: limits.name })
@@ -335,9 +339,13 @@ export function readDefinition(raw: unknown, parts?: Parts): Definition | Instan
     whole(record.v, "v", 1)
     const slots = readSlots(record.props, "props")
     if (record.variants !== undefined) readVariants(record.variants, slots)
-    const context = { name, slots, parts, repeat: undefined, count: { nodes: 0 }, done: new Set<string>() }
+    const context = { name, slots, parts, repeat: undefined, done: new Set<string>(), repeated: new Set<string>() }
     if (record.block !== undefined) readRecordOfValues(record.block, "block", context, 0)
     readNode(record.root, "root", context, 1, true)
+    accepted.add(record)
     return raw as Definition
   })
 }
+
+export const readOnce = (raw: Definition, parts?: Parts): Definition | InstanceFault =>
+  accepted.has(raw) ? raw : readDefinition(raw, parts)

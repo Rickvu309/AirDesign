@@ -130,6 +130,33 @@ describe("a block written as data with a list of records", () => {
     )
   })
 
+  it("refuses a title whose card would carry a layer name past Doom's 200 characters, naming the record", () => {
+    expect(() => treeOf({ cards: [fast, shared, { ...safe, title: "k".repeat(189) }] })).not.toThrow()
+    for (const length of [190, 195, 196, 200])
+      expect(() => treeOf({ cards: [fast, shared, { ...safe, title: "k".repeat(length) }] })).toThrow(
+        expect.objectContaining({
+          field: "cards[2].title",
+          message: "feature-cards: cards[2].title is refused (name)",
+        }),
+      )
+  })
+
+  it("keeps a list of text's least in taste's own words", () => {
+    const listed = dataBlock({
+      definition: "listed",
+      kind: "block",
+      v: 1,
+      block: definition.block,
+      props: {
+        points: { type: "list", of: { type: "text", default: "" }, default: ["One", "Two"], least: 2, most: 4 },
+      },
+      root: { type: "frame", name: "Points" },
+    })
+    expect(listed.props.points!.type).toBe("a list of 2 to 4 items, each text")
+    expect(listed.props.points!.accepts(["One"])).toBe(false)
+    expect(listed.props.points!.accepts(["One", "Two"])).toBe(true)
+  })
+
   it("draws one keyed card per record and gives the same tree twice", () => {
     const drawn = cardsOf([fast, shared, safe])
     expect(drawn.map((card) => [card.key, card.name])).toEqual([

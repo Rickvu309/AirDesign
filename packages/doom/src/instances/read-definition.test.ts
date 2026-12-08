@@ -1,4 +1,4 @@
-import { limits } from "../model/index.js"
+import { definitionLimits, limits } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
 import { type Definition, instanceLimits } from "./definition.js"
@@ -208,13 +208,13 @@ describe("readDefinition", () => {
       { code: "depth", most: instanceLimits.depth },
     ],
     [
-      `a tree of more than ${limits.elements} nodes`,
+      `a tree of more than ${limits.elements} nodes, which is past ${definitionLimits.bytes} bytes`,
       withRoot({
         ...base.root,
         children: Array.from({ length: limits.elements }, () => ({ type: "shape", name: "Dot" })),
       }),
-      "root",
-      { code: "size", most: limits.elements },
+      "",
+      { code: "bytes", most: definitionLimits.bytes - 1 },
     ],
   ])("refuses %s", (_, raw, field, wanted) => {
     expect(readDefinition(raw, parts)).toEqual({ refused: "definition", field, expect: wanted })

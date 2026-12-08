@@ -100,10 +100,9 @@ describe("a tree drawn from data goes through Doom's readers before it is used",
   it.each([
     ["an empty title, whose span would end at 0", ""],
     ["a title with a line break, which would draw two lines in one paragraph", "Two\nlines"],
-  ])("reports %s as a fault of the block, naming the layer and field", (_, title) => {
-    expect(() => built(title)).toThrow(ourFault)
-    expect(() => built(title)).toThrow(/Title\.text/u)
-    expect(() => built(title)).toThrow(expect.objectContaining({ field: "block" }))
+  ])("refuses %s as the title the caller gave, naming the layer prop it breaks", (_, title) => {
+    expect(() => built(title)).toThrow("spanned: title is refused (layer text)")
+    expect(() => built(title)).toThrow(expect.objectContaining({ field: "title" }))
   })
 })
 

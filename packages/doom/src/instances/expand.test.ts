@@ -5,10 +5,10 @@ import { type Definition, instanceLimits, type Layer } from "./definition.js"
 import { type Expanded, expand } from "./expand.js"
 import { readDefinition } from "./read-definition.js"
 import { isInstanceFault } from "./refused.js"
-import { definitions, parts, partsWith, prototypeTrees } from "./testing/definitions.js"
+import { definitions, parts, partsWith, prototypeTrees, resolve } from "./testing/definitions.js"
 
 function expanded(definition: Definition, given: object = {}, lookup = parts): Expanded {
-  const result = expand(definition, given, lookup)
+  const result = expand(definition, given, lookup, resolve)
   if (isInstanceFault(result)) throw new Error(JSON.stringify(result))
   return result
 }
@@ -64,7 +64,7 @@ describe("slot values", () => {
     ["kit-logo-strip", { logos: ["Acme", "Globex", "Acme"] }, "logos[2]", { code: "distinct" }],
     ["picture-with-caption", { caption: "" }, "caption", { code: "filled" }],
   ])("refuses %s given %j", (name, given, field, wanted) => {
-    expect(expand(definitions[name]!, given, parts)).toEqual({ refused: "props", field, expect: wanted })
+    expect(expand(definitions[name]!, given, parts, resolve)).toEqual({ refused: "props", field, expect: wanted })
   })
 
   const limited: Definition = {
@@ -117,8 +117,7 @@ describe("parts drawn from definitions", () => {
     props: { label: { type: "text", default: "New" } },
     root: {
       type: "frame",
-      name: "Badge",
-      props: { text: { $slot: "label" } },
+      name: { $slot: "label" },
       children: [{ type: "shape", name: "Dot" }],
     },
   }
@@ -134,7 +133,7 @@ describe("parts drawn from definitions", () => {
         {
           $part: "badge",
           props: { label: { $slot: "label" } },
-          place: { sizing: { w: "hug" } },
+          place: { sizing: { w: "hug", h: "hug" } },
           children: [{ type: "shape", name: "Tail" }],
         },
       ],
@@ -150,8 +149,8 @@ describe("parts drawn from definitions", () => {
       children: [
         {
           type: "frame",
-          name: "Badge",
-          props: { text: "Beta", sizing: { w: "hug" } },
+          name: "Beta",
+          props: { sizing: { w: "hug", h: "hug" } },
           children: [
             { type: "shape", name: "Dot" },
             { type: "shape", name: "Tail" },
@@ -164,7 +163,7 @@ describe("parts drawn from definitions", () => {
   it("refuses a part the lookup no longer holds when it expands", () => {
     expect(expand(card, {}, parts)).toEqual({
       refused: "definition",
-      field: "badge",
+      field: "root.children[0].$part",
       expect: { code: "known-part" },
     })
   })
@@ -191,9 +190,9 @@ describe("hostile definitions", () => {
   })
 
   it(`refuses a repeat that would copy more than ${String(limits.body)} bytes of props`, () => {
-    const definition = listed({ type: "shape", name: { $item: true }, props: { note: "x".repeat(1_000) } })
-    expect(readDefinition(definition)).toBe(definition)
-    expect(expand(definition, { items: items(1_000) })).toEqual({
+    const definition = listed({ $part: "card", props: { name: { $item: true }, note: "x".repeat(1_000) } })
+    expect(readDefinition(definition, parts)).toBe(definition)
+    expect(expand(definition, { items: items(1_000) }, parts)).toEqual({
       refused: "definition",
       field: "root",
       expect: { code: "bytes", most: limits.body },
@@ -232,7 +231,7 @@ describe("hostile definitions", () => {
     })
     expect(expand(link(0), {}, (name) => link(Number(name.slice(1))))).toEqual({
       refused: "definition",
-      field: `c${String(instanceLimits.depth)}`,
+      field: "root.$part",
       expect: { code: "depth", most: instanceLimits.depth },
     })
   })

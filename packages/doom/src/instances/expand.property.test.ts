@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import type { Definition, DefinitionNode, Layer, Slot } from "./definition.js"
 import { type Expanded, expand } from "./expand.js"
 import { isInstanceFault } from "./refused.js"
-import { definitions, parts } from "./testing/definitions.js"
+import { definitions, parts, resolve } from "./testing/definitions.js"
 
 const words = fc.stringMatching(/^[A-Z][a-z]{0,8}( [a-z]{1,8}){0,2}$/u)
 const hash = "a".repeat(64)
@@ -28,7 +28,7 @@ const propsOf = (definition: Definition) =>
   fc.record(Object.fromEntries(Object.entries(definition.props).map(([name, slot]) => [name, slotArbitrary(slot)])))
 
 function expanded(definition: Definition, given: object): Expanded {
-  const result = expand(definition, given, parts)
+  const result = expand(definition, given, parts, resolve)
   if (isInstanceFault(result)) throw new Error(JSON.stringify(result))
   return result
 }

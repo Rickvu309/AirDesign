@@ -8,6 +8,7 @@ import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { defineOperation } from "../operation.js"
 
 const looks: readonly string[] = doom.lookNames
+const givenAsObject = 'Give props as an object of the block\'s props, such as { title: "Q4" }.'
 
 export const update = defineOperation({
   name: "update",
@@ -27,6 +28,8 @@ export const update = defineOperation({
     const origin = doom.propOf(node, "origin")
     if (origin === undefined) return at.refuse(refused("field", { field: "target", note: at.detached(node.id) }))
     if (drawnFromDeck(origin)) {
+      if (typeof props !== "object" || props === null || Array.isArray(props))
+        return at.refuse(refused("field", { field: "props", note: givenAsObject }))
       const redraw = deckRedraw(at.view, origin, props)
       if ("note" in redraw) return at.refuse(refused("field", { field: "target", note: redraw.note }))
       await at.step({ op: "rebuild", target: node.id, base: redraw.base, next: redraw.next })
