@@ -48,6 +48,7 @@ export function healerOf(by: HealBy) {
   }
   return {
     due: () => due,
+    wanted: () => due && by.edits() && healWrites(by.server()).length > 0,
     folded: (before: doom.Doom, edit: doom.Edit) => (restyling(before, edit) ? owe() : undefined),
     reopened: (before: doom.Doom, after: doom.Doom) => (restyled(before, after) ? owe() : undefined),
     async heal(): Promise<Synced | undefined> {

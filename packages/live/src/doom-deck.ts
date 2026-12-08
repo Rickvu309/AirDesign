@@ -159,7 +159,7 @@ export function connected(
     watched.clear()
     healer.reopened(server, answer.fold)
     adopt(answer.fold)
-    if (healer.due()) void sync()
+    if (healer.wanted()) void sync()
     return true
   }
 
@@ -179,7 +179,7 @@ export function connected(
     rebuildNotice = droppedAt
     ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
     if (next !== server) adopt(next)
-    if (healer.due()) void sync()
+    if (healer.wanted()) void sync()
     return true
   }
 
