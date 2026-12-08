@@ -11,7 +11,7 @@ import { geometryCopy } from "@/copy/geometry-copy"
 import { linkCopy } from "@/copy/link-copy"
 import { shownShape } from "./design-shape-values"
 import { propOf } from "@airdesign/doom"
-import type { LinkedWords } from "./text-edit"
+import type { LinkedWords } from "./text/index"
 
 export type ModelInput = {
   readonly view: doom.Doom

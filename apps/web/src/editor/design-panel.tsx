@@ -32,7 +32,7 @@ import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
 import type { EditorClient } from "./deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
-import type { CaretWords } from "./text-edit"
+import type { CaretWords } from "./text/index"
 
 type Props = {
   readonly deck: string

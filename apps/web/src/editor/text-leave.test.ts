@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { blankTextFor, blankTextOf, holdsPaint, leaveEmptyWrites } from "./text-leave"
+import { blankTextFor, blankTextOf, holdsPaint, leaveEmptyWrites } from "./text/index"
 import { grow, paint, spot } from "./testing/doom-fixtures"
 
 const blank = doom.textFromMarkdown("", "body")
