@@ -87,7 +87,10 @@ type Stored = {
 
 const wire = (raw: unknown): unknown => JSON.parse(JSON.stringify(raw))
 
-export function memoryDoomRemote(start: doom.Edit): DoomRemote {
+export function memoryDoomRemote(
+  start: doom.Edit,
+  landFirst: (fold: doom.Doom, first: doom.Landed) => doom.Doom | doom.Refusal = doom.applyEdit,
+): DoomRemote {
   const decks = new Map<string, Stored>()
   const refusal = (name: "deck" | "cursor" | "payload") => ({ ok: false, refusal: name }) as const
 
@@ -136,7 +139,7 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
       if (!id.ok) return refusal("deck")
       if (!decks.has(id.deck)) {
         const first = { ...(wire(start) as doom.Edit), rev: doom.rev(1) }
-        const next = doom.applyEdit(doom.emptyDoom, first)
+        const next = landFirst(doom.emptyDoom, first)
         if (doom.isRefusal(next)) return refusal("payload")
         decks.set(id.deck, { fold: next, log: [first], replaced: new Map(), waiting: [] })
       }
