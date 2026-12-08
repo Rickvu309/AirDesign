@@ -74,7 +74,7 @@ const listed = [
   "scripts/red-main-drill.mjs",
   "scripts/gate-block-scope.mjs",
   "scripts/check-steps.mjs",
-  "scripts/spec-halves.test.mjs",
+  "tooling/specs/spec-halves.test.mjs",
 ]
 same(
   "every file this test names is tracked, so a move updates it here",
@@ -96,7 +96,7 @@ for (const fixtures of [
 for (const reference of [
   "scripts/gate-block-scope.mjs",
   "scripts/check-steps.mjs",
-  "scripts/spec-halves.test.mjs",
+  "tooling/specs/spec-halves.test.mjs",
   ...configs.flatMap((glob) => files.filter((file) => path.posix.matchesGlob(file, glob))),
 ]) {
   same(`${reference} names real paths and follows a move`, cited(reference), true)

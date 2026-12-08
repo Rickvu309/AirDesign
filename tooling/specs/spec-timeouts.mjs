@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const roots = ["apps", "packages", "tests", ".agents/skills"]
 const skipDirs = new Set(["node_modules", "dist", "fixtures", "boundary-fixtures", "test-results"])
@@ -454,7 +454,7 @@ export const specTimeoutFaults = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."))
   const faults = specTimeoutFaults(root)
   for (const fault of faults) console.error(fault)
   if (faults.length > 0) process.exit(1)

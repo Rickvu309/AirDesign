@@ -42,7 +42,7 @@ const sharedTestSetup = ["vitest.config.mts"]
 const inert = [/^\.claude\//]
 
 const readByChecks = [/\.md$/, /^metrics\.json$/]
-const readByChecksScripts = ["scripts/spec-sync.mjs"]
+const readByChecksScripts = ["tooling/specs/spec-sync.mjs"]
 
 const sourceOnly = [/^\.gitignore$/, /^\.oxfmtrc\.json$/, /^\.railway\//]
 
@@ -69,7 +69,7 @@ const partsOfFile = (file) => {
   if (browserSpec(file)) return ["browser"]
   if (inBrowser(file)) return ["browser", "design"]
   if (file.startsWith("tests/")) return [unitNode("tests")]
-  if (file === "scripts/check-specs.mjs") return ["scripts", "model-check"]
+  if (file === "tooling/specs/check-specs.mjs") return ["scripts", "model-check"]
   const tool = /^tooling\/[^/]+(?=\/(?:src|tasks)\/)/.exec(file)?.[0]
   if (tool !== undefined) return ["scripts", unitNode(tool)]
   if (file.startsWith("scripts/") || file.startsWith("tooling/")) return ["scripts"]
@@ -186,7 +186,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
         turnOn(owner ? unitNode(owner.dir) : unitNode(replay.split("/")[0]), file)
       }
     }
-    if (file === "scripts/check-specs.mjs") allModels = true
+    if (file === "tooling/specs/check-specs.mjs") allModels = true
     const shared = browser.setup.has(file) || browser.setup.has(gone)
     const specs = [...browser.specs].filter(([, needs]) => needs.has(file) || needs.has(gone)).map(([spec]) => spec)
     if (shared || specs.some((spec) => pdfSpecs.includes(spec))) turnOn("pdf", file)

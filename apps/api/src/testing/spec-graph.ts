@@ -42,7 +42,7 @@ function parseDot(dot: string): Graph {
 }
 
 export function specGraph(name: string, module: string): Promise<Graph> {
-  const specifier = new URL(`file://${path.join(process.cwd(), "scripts/check-specs.mjs")}`).href
+  const specifier = new URL(`file://${path.join(process.cwd(), "tooling/specs/check-specs.mjs")}`).href
   const topic = path.join(process.cwd(), "specs", name)
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ["--input-type=module"], { stdio: ["pipe", "pipe", "pipe"] })

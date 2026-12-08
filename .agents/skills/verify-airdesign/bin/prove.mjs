@@ -41,8 +41,11 @@ const copyReaders = (repo, files) => {
 }
 
 const movedSpecs = (repo, base) => {
-  if (!existsSync(path.join(repo, "scripts/spec-sync.mjs"))) return []
-  return execFileSync(process.execPath, ["scripts/spec-sync.mjs", "--since", base], { cwd: repo, encoding: "utf8" })
+  if (!existsSync(path.join(repo, "tooling/specs/spec-sync.mjs"))) return []
+  return execFileSync(process.execPath, ["tooling/specs/spec-sync.mjs", "--since", base], {
+    cwd: repo,
+    encoding: "utf8",
+  })
     .split("\n")
     .filter(Boolean)
 }
@@ -200,7 +203,12 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
       lane: "small",
       what: `${step.topics.join(", ")}: TLC, then ${step.replays.join(", ") || "no replay"}`,
       go: async () => {
-        const tlc = await exec(repo, run("small", "node", ["scripts/check-specs.mjs", ...step.topics]), specEnv, log)
+        const tlc = await exec(
+          repo,
+          run("small", "node", ["tooling/specs/check-specs.mjs", ...step.topics]),
+          specEnv,
+          log,
+        )
         if (tlc.status !== 0)
           return { passed: false, result: "FAILED in TLC", rerun: `pnpm check:specs ${step.topics.join(" ")}` }
         if (step.replays.length === 0) return { passed: true, result: "PASSED TLC" }

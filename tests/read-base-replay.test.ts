@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { createDoomDeck, memoryDoomRemote, memoryStorage, type DoomRemote } from "@airdesign/live"
 import { expect, it } from "vitest"
-import { topics } from "../scripts/check-specs.mjs"
+import { topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/read-base/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { parseDot, type Graph } from "./spec-graph.js"

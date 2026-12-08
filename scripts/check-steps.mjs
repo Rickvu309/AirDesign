@@ -298,7 +298,7 @@ const rows = [
     name: "spec-timeouts",
     kind: "rule",
     command: "node",
-    args: ["scripts/spec-timeouts.mjs"],
+    args: ["tooling/specs/spec-timeouts.mjs"],
     preflight: true,
     gate: { order: 12 },
   },
@@ -332,7 +332,7 @@ const rows = [
     showOnSuccess: true,
   },
   { name: "spec-coverage", kind: "rule", command: "node", args: ["scripts/spec-replays.mjs"], verdict: "warn" },
-  { name: "spec-drift", kind: "rule", command: "node", args: ["scripts/spec-sync.mjs"], verdict: "warn" },
+  { name: "spec-drift", kind: "rule", command: "node", args: ["tooling/specs/spec-sync.mjs"], verdict: "warn" },
   {
     name: "doom-never-knows",
     kind: "rule",

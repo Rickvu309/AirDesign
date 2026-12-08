@@ -24,7 +24,7 @@
     "lint": "node tooling/oxlint-plugin-airdesign/lint-tree.js",
     "typecheck": "node scripts/typecheck.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs && node scripts/packs-check.mjs && node scripts/todo-ceiling.mjs && node scripts/verdict-ceiling.mjs",
-    "check:specs": "node scripts/check-specs.mjs",
+    "check:specs": "node tooling/specs/check-specs.mjs",
     "check:pdf": "node scripts/pdf-check.mjs",
     "check:pdf-parity": "node scripts/pdf-parity.mjs",
     "check:mutation": "node scripts/check-mutation.mjs",

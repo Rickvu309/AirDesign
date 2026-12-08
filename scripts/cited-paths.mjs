@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { drifted } from "./spec-sync.mjs"
+import { drifted } from "../tooling/specs/spec-sync.mjs"
 import { timingRecords } from "./timings.mjs"
 
 export const glossaryFile = "tooling/oxlint-plugin-airdesign/glossary.json"
