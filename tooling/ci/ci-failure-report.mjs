@@ -2,9 +2,9 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { failedScripts, failedSteps, failedTests } from "./failed-tests.mjs"
-import { failedJobLogs } from "./job-logs.mjs"
-import { overLimit } from "./metrics.mjs"
+import { failedScripts, failedSteps, failedTests } from "../../scripts/failed-tests.mjs"
+import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { overLimit } from "../../scripts/metrics.mjs"
 
 const pullListLimit = 100
 
@@ -303,7 +303,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
         return names.map((name) => ({ name, minutes: lostMinutes(run, pull.timeline), runId: attemptId(run) }))
       }),
   )
-  const limits = JSON.parse(fs.readFileSync(path.join(path.dirname(self), "..", "metrics.json"), "utf8"))
+  const limits = JSON.parse(fs.readFileSync(path.join(path.dirname(self), "..", "..", "metrics.json"), "utf8"))
   const merge = formatMetric("time-to-merge", median(mergeMinutes(pulls)), limits["time-to-merge"].limit)
   const line = falseStopLine(result)
   const lines = [

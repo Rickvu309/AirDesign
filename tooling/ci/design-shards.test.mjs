@@ -2,10 +2,16 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { stepsOf } from "./check.mjs"
-import { checkSteps, designShardCount, designShardVariable, shardOf, statesPerDesignShard } from "./check-steps.mjs"
+import { stepsOf } from "../../scripts/check.mjs"
+import {
+  checkSteps,
+  designShardCount,
+  designShardVariable,
+  shardOf,
+  statesPerDesignShard,
+} from "../../scripts/check-steps.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 let failures = 0
 const same = (name, actual, expected) => {

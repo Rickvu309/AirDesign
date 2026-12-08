@@ -105,4 +105,4 @@ export const describeFault = ({ file, line, specifier, chain }) =>
   `${file}:${String(line)}: the static import of "${specifier}" loads ${chain.join(" -> ")}. ` +
   "Playwright loads browser specs and their helpers as CommonJS, and a file loaded both as CommonJS and as an ES module in one worker loses its exports. " +
   `Load it where it is used: const { name } = await import("${specifier}"), or write import type when only types are used. ` +
-  "See scripts/browser-module-systems.rule.md"
+  "See tooling/ci/browser-module-systems.rule.md"

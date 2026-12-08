@@ -5,7 +5,7 @@ import { alarmAction, attemptId, countIn, falseStopBudget, falseStopLine } from 
 import { falseStops, lastMerged, lostMinutes, median, mergeMinutes, mergedLimit } from "./ci-failure-report.mjs"
 import { rankLosses, repeatRebaseLines, repeatRebases, stopLine } from "./ci-failure-report.mjs"
 import { runClasses } from "./ci-failure-report.mjs"
-import { failedJobLogs } from "./job-logs.mjs"
+import { failedJobLogs } from "../../scripts/job-logs.mjs"
 
 const same = (name, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -191,12 +191,18 @@ same(
   undefined,
 )
 
-const browserLog = fs.readFileSync(new URL("./land-fixtures/job-playwright-failed.log", import.meta.url), "utf8")
+const browserLog = fs.readFileSync(
+  new URL("../../scripts/land-fixtures/job-playwright-failed.log", import.meta.url),
+  "utf8",
+)
 const saveStatus =
   "tests/browser/save-status.spec.ts:206 › an added slide reads Saving while its commit waits and Saved once the server takes it"
 same("a browser failure is its file, line and name", classesIn(browserLog), [saveStatus])
 same("a step with no named test stays the step", classesIn("failed: typecheck\n"), ["pnpm check: typecheck"])
-const scriptLog = fs.readFileSync(new URL("./land-fixtures/job-script-test-failed.log", import.meta.url), "utf8")
+const scriptLog = fs.readFileSync(
+  new URL("../../scripts/land-fixtures/job-script-test-failed.log", import.meta.url),
+  "utf8",
+)
 same("a script test file that threw is a class of its own, not the step", classesIn(scriptLog), [
   "scripts/rule-table.test.mjs › (the whole file)",
 ])
@@ -268,7 +274,7 @@ const late = formatMetric("time-to-merge", 50.04, 45)
 same("the metric line prints its limit", late.line, "metric time-to-merge  now 50.0  limit 45")
 same("over the limit warns with both numbers", late.over, "time-to-merge is 50 and its limit is 45. Make it faster.")
 same("at the limit does not warn", formatMetric("time-to-merge", 45, 45).over, undefined)
-const recorded = JSON.parse(fs.readFileSync(new URL("../metrics.json", import.meta.url), "utf8"))
+const recorded = JSON.parse(fs.readFileSync(new URL("../../metrics.json", import.meta.url), "utf8"))
 same("the median has a limit", recorded["time-to-merge"].limit, 45)
 
 const calls = []
@@ -288,7 +294,10 @@ same(
   true,
 )
 
-const deckStatusLog = fs.readFileSync(new URL("./land-fixtures/job-deck-status-failed.log", import.meta.url), "utf8")
+const deckStatusLog = fs.readFileSync(
+  new URL("../../scripts/land-fixtures/job-deck-status-failed.log", import.meta.url),
+  "utf8",
+)
 const failedRun = { id: 44487565178, attempt: 1 }
 const ghAnswering = (logAnswer) => (args) => {
   if (args[1].endsWith("/jobs?per_page=100"))
@@ -350,7 +359,7 @@ same(
 )
 
 const reportWorkflow = parse(
-  fs.readFileSync(new URL("../.github/workflows/ci-failure-report.yml", import.meta.url), "utf8"),
+  fs.readFileSync(new URL("../../.github/workflows/ci-failure-report.yml", import.meta.url), "utf8"),
 )
 same(
   "a crash of the failure report shows red, never green",

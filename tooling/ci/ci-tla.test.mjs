@@ -2,12 +2,12 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { stepsOf } from "./check.mjs"
-import { checkSteps } from "./check-steps.mjs"
-import { tlaHash } from "../tooling/specs/check-specs.mjs"
-import { same } from "./same.mjs"
+import { stepsOf } from "../../scripts/check.mjs"
+import { checkSteps } from "../../scripts/check-steps.mjs"
+import { tlaHash } from "../specs/check-specs.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const folder = path.join(root, ".github/workflows")
 const jobs = fs

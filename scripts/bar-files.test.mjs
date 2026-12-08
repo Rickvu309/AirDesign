@@ -41,7 +41,7 @@ same(
   "PR 933 changes the failure report, the land tools, their tests and a log fixture",
   judged({
     listed: [
-      modified("scripts/ci-failure-report.mjs"),
+      modified("tooling/ci/ci-failure-report.mjs"),
       modified("scripts/failed-tests.mjs"),
       added("scripts/job-logs.mjs"),
       modified("scripts/land-follow.mjs"),

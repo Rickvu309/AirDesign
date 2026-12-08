@@ -4,7 +4,7 @@ import { chmod, mkdir, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const version = "1.7.12"
 const checksums = {
@@ -19,7 +19,7 @@ if (expected === undefined) {
   process.exit(1)
 }
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const workflows = worktreeFiles(root, [":(glob).github/workflows/*.yml", ":(glob).github/workflows/*.yaml"])
 if (workflows.length === 0) process.exit(0)
 const assetArch = process.arch === "x64" ? "amd64" : "arm64"

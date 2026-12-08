@@ -4,13 +4,13 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { browserModuleSystemFaults, describeFault } from "./browser-module-systems.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const root = path.resolve(process.argv[2] ?? ".")
 const temporary = mkdtempSync(path.join(os.tmpdir(), "browser-imports-config-"))
 const tree = path.join(temporary, "tree")
 const config = path.join(temporary, "tsconfig.json")
-const compiler = fileURLToPath(new URL("../node_modules/typescript/bin/tsc", import.meta.url))
+const compiler = fileURLToPath(new URL("../../node_modules/typescript/bin/tsc", import.meta.url))
 const importErrors = new Set([1192, 2305, 2306, 2307, 2459, 2498, 2613, 2614, 2724])
 const checkedFolders = ["tests/browser/", ".agents/skills/verify-airdesign/"]
 const code = /\.(?:[cm]?[jt]s|[jt]sx)$/
