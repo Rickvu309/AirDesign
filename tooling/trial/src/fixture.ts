@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process"
-import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach } from "vitest"
@@ -19,7 +19,7 @@ const env = process.env
 const print = (line) => console.log(JSON.stringify(line))
 const login = env.CLAUDE_CONFIG_DIR + "/.credentials.json"
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((each) => each.isDirectory() ? walk(dir + "/" + each.name) : [(dir + "/" + each.name).slice(env.HOME.length + 1)])
-writeFileSync("seen.json", JSON.stringify({ pid: process.pid, args: process.argv.slice(2), env: Object.keys(env).sort(), home: env.HOME, homeMode: (statSync(env.HOME + "/..").mode & 0o777).toString(8), inHome: walk(env.HOME).sort(), config: env.CLAUDE_CONFIG_DIR, login: existsSync(login) ? { link: lstatSync(login).isSymbolicLink(), mode: (lstatSync(login).mode & 0o777).toString(8), text: readFileSync(login, "utf8") } : null }))
+writeFileSync("seen.json", JSON.stringify({ pid: process.pid, args: process.argv.slice(2), env: Object.keys(env).sort(), home: env.HOME, vars: { connectors: env.ENABLE_CLAUDEAI_MCP_SERVERS, addedRules: env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD, commit: env.TRIAL_COMMIT }, homeMode: (statSync(env.HOME + "/..").mode & 0o777).toString(8), inHome: walk(env.HOME).sort(), config: env.CLAUDE_CONFIG_DIR, login: existsSync(login) ? { link: lstatSync(login).isSymbolicLink(), mode: (lstatSync(login).mode & 0o777).toString(8), text: readFileSync(login, "utf8") } : null }))
 if (env.FAKE_REFRESH !== undefined) writeFileSync(login, env.FAKE_REFRESH)
 if (env.FAKE_CRASH === "1") rmSync("../transcript.jsonl")
 print({ type: "system", subtype: "init", model: "fake-model", tools: ["Bash"] })
@@ -68,8 +68,20 @@ export type TaskShape = {
   readonly agent?: Readonly<Record<string, unknown>>
 }
 
+const made: string[] = []
+
+export const scratchDir = (prefix: string): string => {
+  const dir = mkdtempSync(path.join(tmpdir(), prefix))
+  made.push(dir)
+  return dir
+}
+
+afterEach(() => {
+  for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
+
 export const project = (shape: TaskShape): string => {
-  const dir = mkdtempSync(path.join(tmpdir(), "trial-"))
+  const dir = scratchDir("trial-")
   mkdirSync(path.join(dir, "fixture"))
   writeFileSync(path.join(dir, "fixture", "start.txt"), "start\n")
   const agent = path.join(dir, "fake-agent.mjs")
@@ -109,7 +121,7 @@ export const run = async (cwd: string, ...args: string[]): Promise<Run> => {
   const code = await runCli(
     args,
     { out: (line) => out.push(line), err: (line) => err.push(line) },
-    { cwd, now: () => (tick += 1000) },
+    { cwd, now: () => (tick += 1000), wiped: [] },
   )
   return { code, out: out.join("\n"), err: err.join("\n") }
 }
@@ -138,6 +150,7 @@ export const seen = (dir: string, slot: string) =>
     args: string[]
     env: string[]
     home: string
+    vars: { connectors?: string; addedRules?: string; commit?: string }
     inHome: string[]
     config: string
     login: { link: boolean; mode: string; text: string } | null
@@ -161,9 +174,9 @@ export const alive = (pid: number) => {
 }
 
 export const login = (text: string) => {
-  const config = mkdtempSync(path.join(tmpdir(), "trial-login-"))
+  const config = scratchDir("trial-login-")
   writeFileSync(path.join(config, ".credentials.json"), text, { mode: 0o600 })
-  const scratch = mkdtempSync(path.join(tmpdir(), "trial-tmp-"))
+  const scratch = scratchDir("trial-tmp-")
   process.env["CLAUDE_CONFIG_DIR"] = config
   process.env["TMPDIR"] = scratch
   return { file: path.join(config, ".credentials.json"), scratch }
@@ -197,7 +210,7 @@ export const refreshedLogin = JSON.stringify({
 })
 
 export const bin = (dir: string, args: string[]) => {
-  const child = spawn(process.execPath, [path.join(import.meta.dirname, "main.ts"), ...args], {
+  const child = spawn(process.execPath, [path.join(import.meta.dirname, "test-main.ts"), ...args], {
     cwd: dir,
     env: process.env,
     stdio: ["ignore", "pipe", "pipe"],

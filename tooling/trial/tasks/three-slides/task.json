@@ -22,7 +22,7 @@
     "args": ["--max-budget-usd", "1", "--max-turns", "40"]
   },
   "arms": {
-    "main": { "env": { "AIRDESIGN_REF": "origin/main", "ENABLE_CLAUDEAI_MCP_SERVERS": "false" } },
-    "change": { "env": { "ENABLE_CLAUDEAI_MCP_SERVERS": "false" } }
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
   }
 }

@@ -1,8 +1,8 @@
 import "./test-home.ts"
-import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
-import { keepEnvironment, project, record, trial } from "./fixture.ts"
+import { keepEnvironment, project, record, run, seen, trial } from "./fixture.ts"
 
 vi.setConfig({ testTimeout: 30_000 })
 
@@ -93,5 +93,48 @@ describe("void and cut-off runs", () => {
     expect(done.code).toBe(0)
     expect(done.out).toMatch(/^passed +1 +0$/m)
     expect(done.out).toMatch(/^ {2}tool errors +- +1 \(1-1\)$/m)
+  })
+})
+
+describe("the commit each arm measures", () => {
+  const recordAt = (dir: string, slot: string) => path.join(dir, "out", "runs", slot, "1", "record.json")
+  const headOf = (dir: string, slot: string) =>
+    (JSON.parse(readFileSync(recordAt(dir, slot), "utf8")) as { head?: string }).head
+  const halfway = async (setup: string) => {
+    process.env["BUILD"] = "c1"
+    const dir = project({ arms: { a: { setup } } })
+    expect((await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1")).code).toBe(0)
+    rmSync(path.join(dir, "out", "runs", "02-a-2"), { recursive: true })
+    process.env["BUILD"] = "c2"
+    return dir
+  }
+
+  it("pins each arm to the commit its first run was built from and rebuilds there on resume", async () => {
+    const dir = await halfway('echo "${TRIAL_COMMIT:-$BUILD}" > "$TRIAL_HEAD_FILE"')
+    expect(JSON.parse(readFileSync(path.join(dir, "out", "plan.json"), "utf8")).heads).toEqual({ a: "c1" })
+    expect(seen(dir, "01-a-1").vars.commit).toBeUndefined()
+    expect((await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1")).code).toBe(0)
+    expect(seen(dir, "02-a-2").vars.commit).toBe("c1")
+    expect([headOf(dir, "01-a-1"), headOf(dir, "02-a-2")]).toEqual(["c1", "c1"])
+  })
+
+  it("refuses a run whose setup built another commit than the trial pinned", async () => {
+    const dir = await halfway('echo "$BUILD" > "$TRIAL_HEAD_FILE"')
+    const refused = await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1")
+    expect(refused.code).toBe(2)
+    expect(refused.err).toContain("setup built c2 for arm a, but this trial pinned it to c1")
+    expect(existsSync(recordAt(dir, "02-a-2"))).toBe(false)
+  })
+
+  it("will not tally one arm's runs from different commits, and names them", async () => {
+    const dir = await halfway('echo "${TRIAL_COMMIT:-$BUILD}" > "$TRIAL_HEAD_FILE"')
+    await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1")
+    const file = recordAt(dir, "02-a-2")
+    writeFileSync(file, readFileSync(file, "utf8").replace('"head": "c1"', '"head": "c9"'))
+    const shown = await run(dir, "show", "out")
+    expect(shown.code).toBe(2)
+    expect(shown.err).toBe(
+      "arm a ran on 2 commits: c1 (01-a-1), c9 (02-a-2); a trial measures one commit per arm, so start a new --out",
+    )
   })
 })

@@ -4,6 +4,7 @@ import { parseArgs } from "node:util"
 import type { Clock } from "./attempt.ts"
 import { stopLeftScopes } from "./exec.ts"
 import { formatTally } from "./format.ts"
+import { physical } from "./runner.ts"
 import { removeLeftFolders } from "./scratch.ts"
 import { tally, type Tally } from "./tally.ts"
 import { loadTask, pickArms, SetupError } from "./task.ts"
@@ -11,6 +12,7 @@ import {
   checkFolder,
   lockFolder,
   makePlan,
+  mixedHeads,
   readPlan,
   readRecords,
   runTrial,
@@ -21,7 +23,9 @@ import {
 
 export type Io = { readonly out: (text: string) => void; readonly err: (text: string) => void }
 
-export type CliOptions = { readonly cwd?: string; readonly now?: Clock }
+export type CliOptions = { readonly cwd?: string; readonly now?: Clock; readonly wiped?: readonly string[] }
+
+const wipedOnReboot = ["/tmp", "/var/tmp", "/dev/shm"]
 
 const usage = `usage: trial <command> [options]
 
@@ -69,6 +73,22 @@ const stamp = () => new Date().toISOString().replace(/[-:]/g, "").replace("T", "
 
 type Values = ReturnType<typeof parse>["values"]
 
+const tallied = (folder: string, plan: Plan): Tally => {
+  const records = readRecords(folder)
+  const mixed = mixedHeads(records)
+  if (mixed !== undefined) throw new SetupError(mixed)
+  return tally(plan, records, plan.primary)
+}
+
+const refuseWiped = (folder: string, task: string, wiped: readonly string[]): void => {
+  const at = physical(folder)
+  const root = wiped.find((each) => at === each || at.startsWith(`${each}/`))
+  if (root !== undefined)
+    throw new SetupError(
+      `--out ${folder} sits under ${root}, which a reboot wipes; pass a folder that lasts, such as ~/trials/${task}`,
+    )
+}
+
 const report = (
   io: Io,
   json: boolean,
@@ -92,6 +112,7 @@ const start = async (
   io: Io,
   cwd: string,
   now: Clock,
+  wiped: readonly string[],
 ): Promise<number> => {
   const task = loadTask(path.resolve(cwd, target))
   const runs = count(values.runs, "--runs", 1)
@@ -118,6 +139,7 @@ const start = async (
     runs,
     `trial ${command} ${task.file} ${flag} --runs ${runs} --out ${folder}`,
   )
+  refuseWiped(folder, task.name, wiped)
   checkFolder(task, folder)
   if (values["dry-run"]) {
     if (values.json) io.out(JSON.stringify({ folder, plan }, null, 2))
@@ -141,12 +163,13 @@ const start = async (
   } finally {
     release()
   }
-  const result = tally(plan, readRecords(folder), plan.primary)
+  const result = tallied(folder, plan)
   const stopped =
     outcome.stopped === undefined
       ? []
       : [
           `stopped: ${outcome.stopped.reason} on ${outcome.stopped.slot} after every retry; finished runs are kept. Once the limit resets, run: ${plan.command}`,
+          `To give this trial up instead, run: touch ${path.join(folder, "abandoned")}; then pnpm sweep lists its checkouts.`,
         ]
   report(
     io,
@@ -163,7 +186,7 @@ const start = async (
 const show = (target: string, values: Values, io: Io, cwd: string): number => {
   const folder = path.resolve(cwd, target)
   const plan = readPlan(folder)
-  const result = tally(plan, readRecords(folder), plan.primary)
+  const result = tallied(folder, plan)
   report(io, values.json, folder, plan, result, {}, [])
   return exitFor(result, false)
 }
@@ -204,7 +227,15 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
   if (left.length > 0) io.err(`trial: removed ${left.length} run folder(s) a killed trial left: ${left.join(", ")}`)
   try {
     if (command === "show") return show(target, values, io, cwd)
-    return await start(command as "run" | "noise", target, values, io, cwd, options.now ?? Date.now)
+    return await start(
+      command as "run" | "noise",
+      target,
+      values,
+      io,
+      cwd,
+      options.now ?? Date.now,
+      options.wiped ?? wipedOnReboot,
+    )
   } catch (error) {
     return fail(io, json, error instanceof Error ? error.message : String(error), false)
   }

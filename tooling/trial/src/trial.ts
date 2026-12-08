@@ -19,6 +19,7 @@ export type Plan = {
   readonly slots: readonly Slot[]
   readonly primary?: Primary
   readonly command: string
+  readonly heads?: Readonly<Record<string, string>>
 }
 
 export type Progress = (line: string) => void
@@ -134,6 +135,26 @@ export const lockFolder = (folder: string): (() => void) => {
   }
 }
 
+const pinHead = (folder: string, arm: string, head: string): void => {
+  const plan = readPlan(folder)
+  if (plan.heads?.[arm] !== undefined) return
+  writeFileSync(planFile(folder), `${JSON.stringify({ ...plan, heads: { ...plan.heads, [arm]: head } }, null, 2)}\n`)
+}
+
+export const mixedHeads = (records: readonly RunRecord[]): string | undefined => {
+  const arms = new Map<string, Map<string, string[]>>()
+  for (const record of records) {
+    if (record.head === undefined) continue
+    const heads = arms.get(record.arm) ?? new Map<string, string[]>()
+    heads.set(record.head, [...(heads.get(record.head) ?? []), record.id])
+    arms.set(record.arm, heads)
+  }
+  for (const [arm, heads] of arms)
+    if (heads.size > 1)
+      return `arm ${arm} ran on ${heads.size} commits: ${[...heads].map(([head, ids]) => `${head} (${[...new Set(ids)].join(", ")})`).join(", ")}; a trial measures one commit per arm, so start a new --out`
+  return undefined
+}
+
 const slotDir = (folder: string, slot: string) => path.join(folder, "runs", slot)
 
 export const readRecords = (folder: string): RunRecord[] => {
@@ -179,6 +200,7 @@ export const runTrial = async (task: Task, plan: Plan, folder: string, options: 
         options.progress(
           `warning: ${slot.id} runs with permissions skipped: the agent can run any command and change any file you can, with no check`,
         )
+      const pin = readPlan(folder).heads?.[arm.name]
       const record = await runAttempt({
         task,
         arm,
@@ -186,10 +208,12 @@ export const runTrial = async (task: Task, plan: Plan, folder: string, options: 
         attempt,
         folder: at,
         runner,
+        ...(pin === undefined ? {} : { pin }),
         now: options.now,
         say: options.progress,
       })
       ran++
+      if (record.head !== undefined) pinHead(folder, arm.name, record.head)
       if (record.leftRunning !== undefined)
         options.progress(`warning: ${slot.id} left ${record.leftRunning} process(es) that would not stop`)
       if (record.outcome.kind === "done") {

@@ -10,6 +10,7 @@ type Env = Readonly<Record<string, string>>
 export type Launch = { readonly file: string; readonly args: readonly string[]; readonly env: Env }
 
 export type Place = {
+  readonly workspace: string
   readonly state: string
   readonly home: string
   readonly tmp: string
@@ -65,7 +66,7 @@ const chain = (from: string): string[] => {
   }
 }
 
-const physical = (from: string): string => {
+export const physical = (from: string): string => {
   const missing: string[] = []
   let at = path.resolve(from)
   while (!existsSync(at)) {
@@ -206,12 +207,23 @@ const claude: Runner = {
         "stream-json",
         "--verbose",
         "--no-session-persistence",
+        "--setting-sources",
+        "local",
+        "--add-dir",
+        ".",
+        "--strict-mcp-config",
+        ...(existsSync(path.join(place.workspace, ".mcp.json")) ? ["--mcp-config", ".mcp.json"] : []),
         ...(task.agent.permissions === "skip" ? ["--dangerously-skip-permissions"] : ["--permission-mode", "dontAsk"]),
         ...toolArgs(task.agent.tools),
         ...(task.agent.model === undefined ? [] : ["--model", task.agent.model]),
         ...task.agent.args,
       ],
-      env: { ...agentEnv(task, place), CLAUDE_CONFIG_DIR: place.state },
+      env: {
+        ...agentEnv(task, place),
+        CLAUDE_CONFIG_DIR: place.state,
+        CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD: "1",
+        ENABLE_CLAUDEAI_MCP_SERVERS: "false",
+      },
     }
   },
   read: readClaudeTranscript,

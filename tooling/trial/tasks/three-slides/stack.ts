@@ -61,7 +61,7 @@ const makeCheckout = async (repo: string, checkout: string, ref: string): Promis
 const up = async (): Promise<void> => {
   const workspace = need("TRIAL_WORKSPACE")
   const arm = need("TRIAL_ARM")
-  const ref = process.env["AIRDESIGN_REF"] ?? ""
+  const ref = process.env["TRIAL_COMMIT"] ?? process.env["AIRDESIGN_REF"] ?? ""
   if (ref === "")
     throw new Error(
       "the change arm measures the commit AIRDESIGN_REF names; run it as AIRDESIGN_REF=<branch or commit> pnpm trial run ...",
@@ -89,7 +89,9 @@ const up = async (): Promise<void> => {
   writeFileSync(path.join(workspace, ".mcp.json"), mcpConfig(origin, cookie), { mode: 0o600 })
   mkdirSync(path.join(workspace, ".claude"), { recursive: true })
   writeFileSync(path.join(workspace, ".claude", "settings.local.json"), projectSettings)
-  console.log(`stack ${stack} at ${origin} for arm ${arm}, head ${run("git", ["rev-parse", "HEAD"], checkout).trim()}`)
+  const head = run("git", ["rev-parse", "HEAD"], checkout).trim()
+  writeFileSync(need("TRIAL_HEAD_FILE"), `${head}\n`)
+  console.log(`stack ${stack} at ${origin} for arm ${arm}, head ${head}`)
 }
 
 export const down = (workspace: string, stop: (stack: string, checkout: string) => void): void => {
