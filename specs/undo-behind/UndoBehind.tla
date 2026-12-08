@@ -6,35 +6,38 @@
 \* just before its step landed, so an undo puts that back and not what the tab showed. Another tab may restore a
 \* layer this tab never had; an edit the tab cannot fold makes it reopen the deck, and it still learns that from the
 \* layers it holds. A queued undo is worked out again from it as soon as its step lands; the person may touch the
-\* deck while that runs, and then it runs again.
+\* deck while that runs, and then it runs again, at most three times: the fourth run takes no turns, so nothing can
+\* come between and the undo is sent.
 \* name is the layer's name on the server: 0 the file's, 1 the other writer's, 2 the person's. by is its last writer:
 \* 0 the file, 1 the other writer, 2 the person's rename, 3 their undo. held is the name the server held just before
 \* the rename landed, 3 until it lands. vName and vBy are what the tab shows. vBefore is the name the rename's step
 \* records it replaced: what the tab showed, until the tab learns what the server held. queue holds the person's
 \* steps not yet landed, oldest first: 1 the rename, 2 the undo. undoTo is the name the queued undo writes. behind is
 \* TRUE while the server has edits the tab has not caught up with, and unfolded while one of them restores a layer the
-\* tab never had. otherAfter is TRUE when the other writer's rename landed after the person's.
+\* tab never had. otherAfter is TRUE when the other writer's rename landed after the person's. reruns counts the times
+\* the queued undo was worked out again because an edit landed while it ran.
 \* Out of scope: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and
 \* a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
 EXTENDS Naturals, Sequences
 
-VARIABLES name, by, held, vName, vBy, vBefore, queue, made, undoTo, behind, unfolded, otherAfter, other, restored
+VARIABLES name, by, held, vName, vBy, vBefore, queue, made, undoTo, behind, unfolded, otherAfter, other, restored, reruns
 
-vars == <<name, by, held, vName, vBy, vBefore, queue, made, undoTo, behind, unfolded, otherAfter, other, restored>>
+vars ==
+  <<name, by, held, vName, vBy, vBefore, queue, made, undoTo, behind, unfolded, otherAfter, other, restored, reruns>>
 
 TypeOK ==
   /\ name \in 0..2 /\ by \in 0..3 /\ held \in 0..3 /\ vName \in 0..2 /\ vBy \in 0..3 /\ vBefore \in 0..2
-  /\ made \in 0..2 /\ undoTo \in 0..2 /\ Len(queue) <= 2
+  /\ made \in 0..2 /\ undoTo \in 0..2 /\ Len(queue) <= 2 /\ reruns \in 0..3
   /\ {behind, unfolded, otherAfter, other, restored} \subseteq BOOLEAN
 
 Init ==
   /\ name = 0 /\ by = 0 /\ held = 3 /\ vName = 0 /\ vBy = 0 /\ vBefore = 0 /\ queue = <<>> /\ made = 0
   /\ undoTo = 0 /\ behind = FALSE /\ unfolded = FALSE /\ otherAfter = FALSE /\ other = FALSE
-  /\ restored = FALSE
+  /\ restored = FALSE /\ reruns = 0
 
 Rename ==
   /\ made = 0 /\ made' = 1 /\ queue' = Append(queue, 1) /\ vBefore' = vName /\ vName' = 2 /\ vBy' = 2
-  /\ UNCHANGED <<name, by, held, undoTo, behind, unfolded, otherAfter, other, restored>>
+  /\ UNCHANGED <<name, by, held, undoTo, behind, unfolded, otherAfter, other, restored, reruns>>
 
 \* The tab works the undo out from what it shows: with the person's rename no longer the last writer it shows,
 \* there is nothing to undo.
@@ -43,19 +46,19 @@ Undo ==
   /\ IF vBy = 2
        THEN queue' = Append(queue, 2) /\ undoTo' = vBefore /\ vName' = vBefore /\ vBy' = 3
        ELSE UNCHANGED <<queue, undoTo, vName, vBy>>
-  /\ UNCHANGED <<name, by, held, vBefore, behind, unfolded, otherAfter, other, restored>>
+  /\ UNCHANGED <<name, by, held, vBefore, behind, unfolded, otherAfter, other, restored, reruns>>
 
 OtherRenames ==
   /\ ~other /\ other' = TRUE /\ name' = 1 /\ by' = 1 /\ behind' = TRUE /\ otherAfter' = (held # 3)
-  /\ UNCHANGED <<held, vName, vBy, vBefore, queue, made, undoTo, unfolded, restored>>
+  /\ UNCHANGED <<held, vName, vBy, vBefore, queue, made, undoTo, unfolded, restored, reruns>>
 
 Restore ==
   /\ ~restored /\ restored' = TRUE /\ behind' = TRUE /\ unfolded' = TRUE
-  /\ UNCHANGED <<name, by, held, vName, vBy, vBefore, queue, made, undoTo, otherAfter, other>>
+  /\ UNCHANGED <<name, by, held, vName, vBy, vBefore, queue, made, undoTo, otherAfter, other, reruns>>
 
 Follow ==
   /\ behind /\ queue = <<>> /\ behind' = FALSE /\ unfolded' = FALSE /\ vName' = name /\ vBy' = by
-  /\ UNCHANGED <<name, by, held, vBefore, queue, made, undoTo, otherAfter, other, restored>>
+  /\ UNCHANGED <<name, by, held, vBefore, queue, made, undoTo, otherAfter, other, restored, reruns>>
 
 \* The rename lands and the tab catches up: it learns the name the server held just before it, by folding what it
 \* caught up with, or, when it must reopen, by folding the layers it holds. A queued undo now puts that name back.
@@ -77,13 +80,16 @@ Landed ==
   /\ queue' = Tail(queue) /\ behind' = FALSE /\ unfolded' = FALSE
   /\ UNCHANGED <<made, otherAfter, other, restored>>
 
-Send == queue # <<>> /\ Landed
+Send == queue # <<>> /\ Landed /\ UNCHANGED reruns
 
-\* The rename lands with the undo queued behind it, and the person makes another edit while the tab works that undo
-\* out again.
-SendTouched == queue = <<1, 2>> /\ Landed
+\* The rename lands with the undo queued behind it, and an agent lands touches edits while the tab works that undo out
+\* again. When the server held what the tab showed there is nothing to work out. Otherwise each landed edit makes it
+\* run again, until the third rerun, after which it runs without a break.
+SendTouched(touches) ==
+  /\ queue = <<1, 2>> /\ Landed
+  /\ reruns' = IF name = vBefore THEN 0 ELSE IF touches > 3 THEN 3 ELSE touches
 
-Next == Rename \/ Undo \/ OtherRenames \/ Restore \/ Follow \/ Send \/ SendTouched
+Next == Rename \/ Undo \/ OtherRenames \/ Restore \/ Follow \/ Send \/ \E touches \in 1..4 : SendTouched(touches)
 
 Spec == Init /\ [][Next]_vars
 
@@ -95,6 +101,9 @@ UndoPutsServerBack == Settled /\ made = 2 => name = (IF otherAfter THEN 1 ELSE h
 
 \* The rename lands unless the other writer renamed after it.
 RenameLands == Settled /\ made = 1 => name = (IF otherAfter THEN 1 ELSE 2)
+
+\* However often an agent lands an edit, the queued undo runs again at most three times.
+ReworkEnds == reruns <= 3
 
 \* The tab shows what the server holds once it has caught up with an empty queue.
 Agreed == Settled => vName = name /\ vBy = by

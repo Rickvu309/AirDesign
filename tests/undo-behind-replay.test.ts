@@ -38,9 +38,9 @@ const start: doom.Edit = {
 }
 const names = [undefined, "Theirs", "Mine"]
 
-async function replay(route: readonly Edge[]) {
+async function replay(route: readonly Edge[], states: ListGraph["states"]) {
   const remote = memoryDoomRemote(start)
-  const gate = { quota: 0, touch: false }
+  const gate = { quota: 0, touches: 0 }
   const touches = new Set<string>()
   const typed: { deck?: DoomDeck } = {}
   const through: DoomRemote = {
@@ -63,10 +63,14 @@ async function replay(route: readonly Edge[]) {
       slices: {
         now: () => (clock += 100),
         nextTask: async () => {
-          if (!gate.touch || typed.deck === undefined) return
-          gate.touch = false
-          const touched = typed.deck.push([{ node: slide, prop: "name", value: "Touched" }])
-          if (touched.ok && "once" in touched) touches.add(touched.once)
+          if (gate.touches === 0 || typed.deck === undefined) return
+          gate.touches -= 1
+          const once = `agent-touch-${String(touches.size)}`
+          const writes = [{ node: slide, prop: "name" as const, value: once }]
+          const edit: doom.Edit = { once, author: { kind: "person", id: "agent" }, writes }
+          expect(await remote.edit({ deck: typed.deck.deck, edit })).toMatchObject({ ok: true })
+          await typed.deck.catchUp()
+          touches.add(once)
         },
       },
     })
@@ -83,7 +87,7 @@ async function replay(route: readonly Edge[]) {
   let renamed = false
   let restored = false
 
-  for (const { action } of route) {
+  for (const { action, to } of route) {
     if (action === "Rename") {
       const pushed = person.push([{ node: card, prop: "name", value: "Mine" }])
       expect(pushed.ok).toBe(true)
@@ -107,10 +111,11 @@ async function replay(route: readonly Edge[]) {
       restored = true
     } else if (action === "Follow") await person.catchUp()
     else if (action === "Send" || action === "SendTouched") {
+      const reruns = Number(states.get(to)!.reruns)
       gate.quota = 1
-      gate.touch = action === "SendTouched"
+      gate.touches = action === "SendTouched" ? (reruns === 3 ? 10 : reruns) : 0
       await person.sync()
-      gate.touch = false
+      gate.touches = 0
     } else throw new Error(`no step for ${action}`)
   }
 
@@ -134,6 +139,7 @@ async function replay(route: readonly Edge[]) {
     unfolded: restored && !person.server().nodes.has(title),
     other: renamed,
     restored,
+    reruns: touches.size,
   }
 }
 
@@ -152,7 +158,10 @@ it("replays every edge of the undo-behind model through a tab that is behind and
       const target = graph.states.get(edge.to)!
       const route = [...path, edge]
       const { held: _held, vBefore: _vBefore, undoTo: _undoTo, otherAfter: _after, queue, ...wanted } = target
-      expect(await replay(route), `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`).toEqual({
+      expect(
+        await replay(route, graph.states),
+        `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`,
+      ).toEqual({
         ...wanted,
         queue: (queue as readonly unknown[]).length,
       })

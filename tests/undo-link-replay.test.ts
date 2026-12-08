@@ -88,8 +88,10 @@ async function replay(route: readonly Edge[]) {
   const other = await join("b", "open", remote)
   const root = doom.childrenOf(person.view(), slide).at(-1)!.id
   const value = doom.childrenOf(person.view(), root).find((child) => doom.propOf(child, "name") === "Value")!.id
+  const label = doom.childrenOf(person.view(), root).find((child) => doom.propOf(child, "name") === "Label")!.id
   const writers = new Map<string, number>([[placed.once, 0]])
   let wentOff = false
+  let resized = false
   let made = 0
 
   const settles = () => !gate.cut && person.pending().length === 0
@@ -129,6 +131,12 @@ async function replay(route: readonly Edge[]) {
       if ("once" in unlinked) writers.set(unlinked.once, 4)
       expect(await other.sync()).toEqual({ ok: true })
       if (settles()) await person.catchUp()
+    } else if (action === "OtherReshapes") {
+      const third = await join("c", "open", remote)
+      expect(third.push([{ node: label, prop: "box", value: box(0, 140) }]).ok).toBe(true)
+      expect(await third.sync()).toEqual({ ok: true })
+      resized = true
+      if (settles()) await person.catchUp()
     } else throw new Error(`no step for ${action}`)
   }
 
@@ -159,6 +167,7 @@ async function replay(route: readonly Edge[]) {
     other: [...writers.values()].includes(4),
     changed,
     told: refused.some((once) => writers.get(once) === 3),
+    resized,
   }
 }
 
@@ -176,7 +185,7 @@ it("replays every edge of the block link model through two tabs", async () => {
     for (const edge of graph.edges.filter((each) => each.from === from)) {
       const target = graph.states.get(edge.to)!
       const route = [...path, edge]
-      const { before: _before, vBefore: _vBefore, queue, ...wanted } = target
+      const { before: _before, vBefore: _vBefore, knew: _knew, vReshaped: _vReshaped, queue, ...wanted } = target
       expect(await replay(route), `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`).toEqual({
         ...wanted,
         queue: (queue as readonly unknown[]).length,

@@ -4,20 +4,20 @@
     {
       "file": "packages/doom/src/history/definition-rules.ts",
       "names": ["definitionWriteRefusal", "definitionsRefusal", "pinnedSince"],
-      "digest": "bc18850b4378",
-      "blob": "8ec05b787de6e3a922270c65eeb98d3457cf7e30"
+      "digest": "6f34681df370",
+      "blob": "61bbe87244f134d558c088a88eef4140e6a9e024"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["settleDefinitions"],
       "digest": "69b765e517eb",
-      "blob": "ac86519a813470c8054876c7dc72b782e624316f"
+      "blob": "76c504267c1ab8d884341bdabd0f9225c56d87d7"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "514a2d1a89d2",
-      "blob": "5c08be7cba4182f8438085a01482bed49b2f9842"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     }
   ]
 }

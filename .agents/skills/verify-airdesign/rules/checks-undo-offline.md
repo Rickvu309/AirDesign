@@ -17,12 +17,15 @@ Leaves out: frames and moves (`turn-replay.test.ts`, `turn-replay-queued.test.ts
 Run `pnpm check:specs undo-link`, then `tests/undo-link-replay.test.ts`, which walks every edge through two tabs.
 
 - `NoLinkBack`: once everything has landed, a block another tab unlinked stays unlinked; no undo or data change of the person's links it again.
+- `NoLinkOverSeenReshape`: an undo worked out after the tab saw another tab resize a layer inside the block it unlinked leaves the block unlinked, so no later redraw takes that resize away.
 - `UndoTakesBack`: with no other tab in the way, the undo links the block again and puts the layer back.
-- `DataLands`: with no other tab in the way, the data change lands.
+- `DataLands`: with no other tab in the way and no such resize seen, the data change lands.
 - `ToldWhenRefused`: a data change that did not land was refused with a notice.
 - `Agreed`: once the queue is empty, the tab shows what the server holds.
 
-An undo sent after its step landed is worked out again from what the server held just before that step (`relayLanded` in `packages/live/src/turn-replay.ts`), and a queued edit that read the undo keeps its base only while the undo still writes the value it read (`releasedBases`).
+An undo sent after its step landed is worked out again from what the server held just before that step (`relayLanded` in `packages/live/src/turn-replay.ts`), and a queued edit that read the undo keeps its base only while the undo still writes the value it read (`releasedBases`). An undo links a block again only when nobody has since changed it in a way that detaches it (`linkKeptOff` in `packages/doom/src/history/link-back.ts`). The tab shows a queued edit with the base it will be sent with (`appliedOn`), so a data change the server will refuse does not show on top.
+
+`UndoLink.known.cfg` holds the case the tab cannot see: another tab's resize lands after the tab last caught up and before its undo lands, for example while the tab is offline, and the undo links the block again.
 
 Leaves out: redo, the other tab's look and its other writes inside the block (`tests/block-links-tabs.test.ts`), and refusals other than a stale link.
 
@@ -32,9 +35,10 @@ Run `pnpm check:specs undo-behind`, then `tests/undo-behind-replay.test.ts`, whi
 
 - `UndoPutsServerBack`: once everything has landed, the undo has put back the name the server held just before the rename landed, unless the other writer renamed after it.
 - `RenameLands`: the rename lands unless the other writer renamed after it.
+- `ReworkEnds`: however often an edit lands while the queued undo is worked out again, it reruns at most three times.
 - `Agreed`: once the tab has caught up with an empty queue, it shows what the server holds.
 
-A tab learns what the server held before its step from the edits it catches up with (`relayLanded`), and when it cannot fold them and must reopen, from the layers it holds (`landedOnHeld`). A queued undo is worked out again as soon as its step lands; when the person edits while that runs, it runs again (`standOnly`).
+A tab learns what the server held before its step from the edits it catches up with (`relayLanded`), and when it cannot fold them and must reopen, from the layers it holds (`landedOnHeld`). A queued undo is worked out again as soon as its step lands; when an edit lands while that runs, it runs again (`standOnly`), and after three reruns it runs once without a break.
 
 Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
 
