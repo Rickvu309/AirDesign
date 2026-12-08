@@ -20,7 +20,7 @@ const repoPath = new RegExp(
 )
 const globs = YAML.parse(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8")).cited
 const cited = (file) => globs.some((glob) => path.posix.matchesGlob(file, glob))
-const scripts = files.filter((file) => /^scripts\/[^/]+\.mjs$/.test(file))
+const scripts = files.filter((file) => /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/.test(file))
 
 const unreal = (text, known = new Set(files)) =>
   [...new Set([...text.matchAll(repoPath)].map(([, cites]) => cites))].filter(

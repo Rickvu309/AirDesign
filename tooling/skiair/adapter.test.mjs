@@ -41,7 +41,7 @@ same(
   "a test, a card or a gold file reaches no unit",
   adapter.reach([
     "packages/taste/src/blocks/plan/agenda/block.test.ts",
-    "packages/doom/src/edit-cost.test.ts",
+    "packages/doom/src/tests/edit-cost.test.ts",
     "packages/taste/files/cards/bar.json",
     `${goldFolder}/block/bar.gold.json`,
   ]),
