@@ -209,9 +209,9 @@ const shown = (state: State) => ({
 })
 
 it("replays every edge of the deck values model through Doom and the tab's heal", async () => {
-  const topic = topics(process.cwd()).find((each: { name: string }) => each.name === "deck-values")
-  if (topic === undefined) throw new Error("no deck-values spec")
-  const [dump] = await dumpTopics([topic])
+  const spec = topics(process.cwd()).find((topic: { name: string }) => topic.name === "deck-values")
+  if (spec === undefined) throw new Error("no deck-values spec")
+  const [dump] = await dumpTopics([spec])
   if (dump === undefined) throw new Error("no graph")
   const graph = parseListDot(dump.graph)
   const first = [...graph.states].find(

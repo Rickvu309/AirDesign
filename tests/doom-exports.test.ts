@@ -18,7 +18,7 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies DeckDefinitions DeckLook
+    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies DeckDefinitions DeckLook DeckValues
     Defaults Definition Direction Doom Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths
     Geometry Grown Hex ImageCrop ImagePaint InstanceFault Intent IntentEdit IntentRefusal IntentSession IntentWrites
     LandBy Landed Layer LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType
@@ -40,8 +40,8 @@ it("hands other packs only the Doom names they import", () => {
     oldVariableNames onDeck onTop orderKeyBetween outlineOf ownsArt paintedFace paletteColorVars paraWrite paragraphAligns
     parentOf parseTheme pasteWrites pathFadeSteps pathSegments pictureFit pictureProblems placeArrowheads placeBox
     presetHolds presetOutline propOf props readColor readDefinition readEdit readFold readIntent readLanded
-    readLinkAddress readNodeId readRunEdit readRuns readStoredNode redactDeck redactable refitBox refusalKinds
-    reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots rev revsToJson
+    readLinkAddress readNodeId readRunEdit readRuns readStoredNode reboundWrites redactDeck redactable refitBox refusalKinds
+    reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables restyles returningRoots rev revsToJson
     roundedRectPath routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot
     slideBackground slideClone slideGroups slideKeyText slideLayoutProblems slideOf slidesOf solveLayout spotAlong
     staleBindings storedFace storedShape strokeDash styleWrite svgToInk textArea textFont textFromMarkdown textLimits
@@ -52,7 +52,7 @@ it("hands other packs only the Doom names they import", () => {
 
 it("hands tests and the bench the Doom names only they import, behind @airdesign/doom/testing", () => {
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
-    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply applyDefining board
+    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply applyDefining applyValuing board
     boardDeckIntents boxMatrix build colorVars compileIntent compileIntents compiled content corpus defaults
     elementsOnDeck foldToJson freeLineEnds ids invert invertRun logoCorpus minter nameFromTitleWrites notesText placeSlide
     placement privacyCorpus seededDraw sharedFoldJson slideOf starts testTheme textHeight themeProblems variableCategories`.split(
