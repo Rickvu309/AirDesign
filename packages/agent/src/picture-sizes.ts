@@ -15,16 +15,23 @@ export function imageAssets(fold: doom.Doom, slides: readonly doom.NodeId[]): re
   return [...new Set(assets)]
 }
 
+export type Pictures = {
+  readonly sizes: ReadonlyMap<string, Natural>
+  readonly unread: ReadonlySet<string>
+  readonly unchecked: boolean
+}
+
 export async function pictureSizes(
   host: DeckHost,
   deck: DeckId,
   fold: doom.Doom,
   slides: readonly doom.NodeId[],
-): Promise<ReadonlyMap<string, Natural>> {
+): Promise<Pictures> {
   const assets = imageAssets(fold, slides)
-  if (assets.length === 0 || host.images === undefined) return new Map()
+  if (assets.length === 0 || host.images === undefined)
+    return { sizes: new Map(), unread: new Set(), unchecked: assets.length > 0 }
   const found = await host.images(deck, assets)
-  return new Map(
+  const sizes = new Map(
     [...found.values()].flatMap((image) =>
       image.ok && image.width !== undefined && image.height !== undefined
         ? [
@@ -36,4 +43,6 @@ export async function pictureSizes(
         : [],
     ),
   )
+  const unread = new Set(assets.filter((asset) => found.get(asset)?.ok !== true))
+  return { sizes, unread, unchecked: false }
 }

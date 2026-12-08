@@ -21,6 +21,53 @@ function named(fold: doom.Doom, id: doom.NodeId): string {
   return label ? `${label} (${id})` : id
 }
 
+const ruleGap = 16
+
+const holder = (fold: doom.Doom, id: doom.NodeId) => doom.parentOf(fold.nodes.get(id))?.id
+
+function ruleNote(fold: doom.Doom, text: doom.NodeId, rule: doom.NodeId): string {
+  const said = `${named(fold, text)}: the thin rule ${named(fold, rule)} runs through its words;`
+  const [words, line] = [text, rule].map((id) => doom.propOf(fold.nodes.get(id), "box"))
+  const shared = holder(fold, text) === holder(fold, rule)
+  if (words === undefined || line === undefined || !shared || words.rotation !== 0 || line.rotation !== 0)
+    return `${said} move the rule or the words so the rule passes beside them.`
+  const across = line.w >= line.h
+  const [at, start, size, weight] = across
+    ? (["y", words.y, words.h, line.h] as const)
+    : (["x", words.x, words.w, line.w] as const)
+  const now = across ? line.y : line.x
+  const sides = [start - ruleGap - weight, start + size + ruleGap].filter((to) => to >= 0)
+  const to = sides.toSorted((a, b) => Math.abs(a - now) - Math.abs(b - now))[0] ?? start + size + ruleGap
+  return `${said} move the rule to ${at} ${String(Math.round(to))} to clear them.`
+}
+
+type Line = Extract<doom.Geometry, { kind: "line" }>
+
+const lineOf = (fold: doom.Doom, id: doom.NodeId): Line | undefined => {
+  const geometry = doom.propOf(fold.nodes.get(id), "geometry")
+  return geometry?.kind === "line" ? geometry : undefined
+}
+
+const spot = (end: doom.End) =>
+  "node" in end || typeof end.x !== "number" || typeof end.y !== "number"
+    ? undefined
+    : `{ x: ${String(end.x)}, y: ${String(end.y)} }`
+
+function crossingFix(fold: doom.Doom, one: doom.NodeId, other: doom.NodeId): string {
+  const [a, b] = [lineOf(fold, one), lineOf(fold, other)]
+  const look = "no single move is sure to clear it. Look at where the boxes they join sit."
+  if (a === undefined || b === undefined || a.route !== "straight" || b.route !== "straight") return look
+  const [from, to] = [a.end, b.end]
+  if ("node" in from && "node" in to)
+    return from.node !== to.node && holder(fold, from.node) === holder(fold, to.node)
+      ? `swap the places of ${named(fold, from.node)} and ${named(fold, to.node)} so they clear.`
+      : look
+  const [there, here] = [spot(to), spot(from)]
+  return there === undefined || here === undefined
+    ? look
+    : `swap their ends: end it at ${there} and the other at ${here}.`
+}
+
 function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overflow" }>): string {
   const { node, need, room, ellipsis, side, lines } = problem
   if (lines !== undefined)
@@ -55,11 +102,11 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
         return `The arrowhead on ${named(fold, node)} crowds its own label. Move the label along the line or shorten it.`
       return `Move ${named(fold, problem.with)} so it no longer crosses ${named(fold, node)}.`
     case "rule-crosses-text":
-      return `${named(fold, node)}: the thin rule ${named(fold, problem.with)} runs through its words; use fewer words or a wider box so they clear the rule.`
+      return ruleNote(fold, node, problem.with)
     case "line-behind-box":
       return `${named(fold, node)} runs through ${named(fold, problem.with)}. Route the line around that box or move the box clear.`
     case "line-crossing":
-      return `${named(fold, node)} crosses ${named(fold, problem.with)} ${problem.count === 1 ? "once" : `${String(problem.count)} times`}. Reroute one line or reorder the boxes so the lines clear each other.`
+      return `${named(fold, node)} crosses ${named(fold, problem.with)} ${problem.count === 1 ? "once" : `${String(problem.count)} times`}; ${crossingFix(fold, node, problem.with)}`
     case "line-bends":
       return `${named(fold, node)} bends ${String(problem.count)} times. Move the boxes or reroute the line so it bends at most twice.`
     case "line-corner":
@@ -85,6 +132,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "off-font":
       return `${node}: ${problem.font} is not the deck's heading or body font (${problem.to.join(", ")}).`
     case "missing-image":
+      if (problem.unreadable === true)
+        return `${named(fold, node)}: its picture file cannot be read, so it shows empty; give it the picture again, or remove it.`
       return `${named(fold, node)}: it is a place for a picture and holds none; give it a picture, or remove it.`
     case "low-resolution":
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`

@@ -13,6 +13,7 @@ export type Problems = {
   readonly problems: readonly Problem[]
   readonly layout: Layout
   readonly unread?: readonly doom.NodeId[]
+  readonly pictures?: "unchecked"
 }
 export type Laid = Problems & { readonly boxes?: ReadonlyMap<doom.NodeId, doom.Box> }
 
@@ -174,6 +175,7 @@ export async function layoutOf(
       keep(key, check)
     }
     const fresh = slides.filter((slide) => !found.has(slide))
+    let blind = false
     if (fresh.length > 0) {
       const measured = await host.measure(
         [fold],
@@ -184,6 +186,7 @@ export async function layoutOf(
       if (typeof measured === "string") return { problems: offStyle, layout: measured }
       const { measure, missing } = measured
       const pictures = await pictureSizes(host, deck, fold, fresh)
+      if (pictures.unchecked) blind = true
       for (const slide of fresh) {
         const boxes = doom.solveLayout(fold, slide, measure)
         const isSlide = fold.nodes.get(slide)?.type === "slide"
@@ -200,11 +203,17 @@ export async function layoutOf(
                   ...lineProblems(fold, layers),
                 ],
           pictured:
-            layers === undefined ? [] : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures, problemRules),
+            layers === undefined
+              ? []
+              : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
           unread: doom.unmeasuredTexts(fold, [slide], missing),
         }
         found.set(slide, check)
-        if (isSlide && !reachesOut(check.held) && imageAssets(fold, [slide]).every((asset) => pictures.has(asset)))
+        if (
+          isSlide &&
+          !reachesOut(check.held) &&
+          imageAssets(fold, [slide]).every((asset) => pictures.sizes.has(asset))
+        )
           keep(`${deck}/${slide}`, check)
       }
     }
@@ -217,6 +226,7 @@ export async function layoutOf(
       layout: "measured",
       boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
       unread: each.flatMap(({ unread }) => unread),
+      ...(blind ? { pictures: "unchecked" as const } : {}),
     }
   } catch {
     return { problems: [], layout: "fault" }
