@@ -40,7 +40,7 @@ export const namesFaultAt = (root) => {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const fault = namesFaultAt(path.resolve(path.dirname(self), ".."))
+  const fault = namesFaultAt(path.resolve(path.dirname(self), "../.."))
   if (fault !== undefined) {
     console.error(fault)
     process.exit(1)

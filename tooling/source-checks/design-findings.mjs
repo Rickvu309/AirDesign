@@ -67,7 +67,7 @@ export function judge({ reports, entries, recorded }) {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "../..")
   try {
     const folder = path.join(root, "test-results")
     const { files, problems } = gather(fs.existsSync(folder) ? fs.readdirSync(folder) : [])

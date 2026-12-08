@@ -84,7 +84,7 @@ export const reportedMetrics = {
 
 const judgedBy = {
   "eval-coverage": "tests/eval-coverage.test.ts",
-  "design-findings": "scripts/design-findings.mjs",
+  "design-findings": "tooling/source-checks/design-findings.mjs",
 }
 
 const directions = new Set(["higher", "lower"])

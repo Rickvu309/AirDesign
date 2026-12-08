@@ -2,9 +2,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { knownFile, screenFaultReads, screenFaults, webSources } from "./screen-pages.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 
 const beforeDoomScreens = new Map([
   [

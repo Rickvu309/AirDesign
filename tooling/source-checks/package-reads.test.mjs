@@ -1,10 +1,10 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { buildPathFaults, packageExports, packageReadFaults, readFaults } from "./package-reads.mjs"
-import { packageBuild } from "./package-build.mjs"
-import { same } from "./same.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const exportsOf = packageExports(root)
 
 same(

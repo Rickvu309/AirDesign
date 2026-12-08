@@ -138,7 +138,7 @@ test("every named state of this design shard is reached and scanned in one stack
     await contexts.close()
     const failures = failed.map((failure) => ({ page: failure.state, error: failure.error }))
     rows.sort((a, b) => a.page.localeCompare(b.page))
-    const { writeReport } = await load<Reports>(join(root, "scripts/design-findings.mjs"))
+    const { writeReport } = await load<Reports>(join(root, "tooling/source-checks/design-findings.mjs"))
     writeReport(root, "states", shard, {
       rows,
       used: [...used],

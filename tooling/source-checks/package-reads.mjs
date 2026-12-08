@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { packageFolder } from "./package-build.mjs"
+import { packageFolder } from "../../scripts/package-build.mjs"
 
 export const loader = "scripts/package-build.mjs"
 const loaderName = "packageBuild"
@@ -131,7 +131,7 @@ export const packageReadFaults = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../.."))
   const faults = packageReadFaults(root)
   for (const fault of faults) console.error(fault)
   if (faults.length > 0) process.exit(1)

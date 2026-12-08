@@ -43,7 +43,7 @@ The agent operations are derived from the files in `packages/agent/src/operation
 
 ## What it leaves
 
-Verdict stamps under `packages/taste/files/verdicts` need a judge. `metrics.json` numbers and the other ceilings (`verdict-ceiling.json`, `scripts/doom-never-knows.json`, `scripts/screen-pages-known.json`) are held by their own checks, which refuse a rise. The font, icon and logo sets are rebuilt from the network by their own scripts.
+Verdict stamps under `packages/taste/files/verdicts` need a judge. `metrics.json` numbers and the other ceilings (`verdict-ceiling.json`, `scripts/doom-never-knows.json`, `tooling/source-checks/screen-pages-known.json`) are held by their own checks, which refuse a rise. The font, icon and logo sets are rebuilt from the network by their own scripts.
 
 ## Add a generator
 

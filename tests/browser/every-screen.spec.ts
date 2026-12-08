@@ -54,7 +54,9 @@ test("every registered screen opens with no error", async ({ context, page }) =>
   const { scan } = (await import(
     pathToFileURL(join(root, ".agents/skills/verify-airdesign/look/scan.mjs")).href
   )) as Scanner
-  const { writeReport } = (await import(pathToFileURL(join(root, "scripts/design-findings.mjs")).href)) as Reports
+  const { writeReport } = (await import(
+    pathToFileURL(join(root, "tooling/source-checks/design-findings.mjs")).href
+  )) as Reports
   const rows: { page: string; findings: unknown[] }[] = []
   const used = new Set<number>()
   const failures: { page: string; error: string }[] = []

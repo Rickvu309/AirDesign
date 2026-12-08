@@ -38,7 +38,7 @@ export function appendFrozenMigrations(
       throw new Error(
         `Migration ${String(entry.id)} sql differs from its recorded sha256 in apps/api/src/platform/frozen-migrations.json. ` +
           `A shipped migration must not be edited, including whitespace or formatting, because the exact sql string is hashed; ` +
-          `add a new migration with the next id (${String(nextId)}) instead, then run node scripts/frozen-migrations.mjs to record it.`,
+          `add a new migration with the next id (${String(nextId)}) instead, then run node tooling/source-checks/frozen-migrations.mjs to record it.`,
       )
     }
   }
@@ -63,7 +63,7 @@ export function checkFrozenMigrations(
   if (current.length > recorded.length) {
     throw new Error(
       `Migration ${String(recorded.length + 1)} is not recorded in apps/api/src/platform/frozen-migrations.json yet. ` +
-        `Run node scripts/frozen-migrations.mjs to append it.`,
+        `Run node tooling/source-checks/frozen-migrations.mjs to append it.`,
     )
   }
 }
