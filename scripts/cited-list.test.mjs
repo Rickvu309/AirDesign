@@ -50,6 +50,38 @@ same(
   [],
 )
 
+const named = globs.flatMap((glob) => /\{([\w.,-]+)\}\.test\.mjs$/.exec(glob)?.[1].split(",") ?? [])
+same(
+  "every test the cited list names by name is a tracked test in scripts or a tooling folder, so a moved test stays cited",
+  named.filter(
+    (name) =>
+      !files.some(
+        (file) =>
+          new RegExp(`^(?:scripts|tooling/[^/]+)/${name.replaceAll(".", "\\.")}\\.test\\.mjs$`).test(file) &&
+          cited(file),
+      ),
+  ),
+  [],
+)
+
+const listed = [
+  "scripts/failed-tests.test.mjs",
+  "scripts/land-report.test.mjs",
+  "scripts/doom-never-knows.test.mjs",
+  "scripts/git-source-checks.test.mjs",
+  "scripts/premerge-recheck.test.mjs",
+  "scripts/verdict-guard.test.mjs",
+  "scripts/red-main-drill.mjs",
+  "scripts/gate-block-scope.mjs",
+  "scripts/check-steps.mjs",
+  "scripts/spec-halves.test.mjs",
+]
+same(
+  "every file this test names is tracked, so a move updates it here",
+  listed.filter((file) => !files.includes(file)),
+  [],
+)
+
 for (const fixtures of [
   "scripts/failed-tests.test.mjs",
   "scripts/land-report.test.mjs",
