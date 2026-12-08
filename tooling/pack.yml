@@ -1,5 +1,6 @@
 metadata:
-  purpose: Lint rules, regen, where and the other developer tools.
+  purpose: Every developer tool and check, one folder per tool, with its tests and rules.
 public: []
 max_public_names: 0
 max_lines: 0
+max_files: 45
