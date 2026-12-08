@@ -358,4 +358,18 @@ describe("what expand accepts, Doom places and redraws: the five the review foun
     )
     expect(expand(raw)).toMatchObject({ props: { cards: [{ title: "Fast", line: "" }] } })
   })
+
+  it("takes back the props it expanded, so a placed block can always redraw", () => {
+    const definition = block(
+      {
+        note: { type: "text", default: "" },
+        rows: { type: "list", of: { k: { type: "text", default: "" } }, key: "k", default: [], most: 5_000 },
+      },
+      { type: "frame", name: "Card" },
+    )
+    const rows = Array.from({ length: 4_681 }, (_, at) => ({ k: String(at).padStart(4, "0") }))
+    const drawn = expand(definition, { rows })
+    if (isInstanceFault(drawn)) throw new Error(JSON.stringify(drawn))
+    expect(expand(definition, drawn.props)).not.toHaveProperty("refused")
+  })
 })
