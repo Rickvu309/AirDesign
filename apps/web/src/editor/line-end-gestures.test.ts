@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { describe, expect, it } from "vitest"
-import { ungrouped } from "./canvas-gestures/index"
+import { ungrouped } from "./arrange-intents"
 import { intentWrites, removeIntents } from "./deck-session/index"
 import { geometryOf } from "@/editing/slide-geometry"
 import { deleteSlides } from "./deck-session/index"

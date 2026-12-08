@@ -11,7 +11,7 @@ import { stepHighlight, type HighlightKey } from "./actions-highlight"
 import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-results"
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "./picture-picker"
-import type { ActionRun, StoredLogo } from "./canvas-gestures/index"
+import type { ActionRun, StoredLogo } from "./canvas-gestures/canvas-card"
 
 export const idleRun: ActionRun = {
   icon: () => undefined,

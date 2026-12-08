@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { useLayoutEffect, useState } from "react"
-import type { GridCarry } from "./canvas-gestures/index"
+import type { GridCarry } from "@/editor/canvas-carry"
 import { carryOver } from "@/editor/grid-carry"
 import type { GridLayout } from "@/editing/grid-layout"
 import { edgePan } from "@/editor/grid-marquee"

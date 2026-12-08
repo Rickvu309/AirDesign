@@ -7,7 +7,7 @@ import type { ShapesShown } from "@/editor/shape-tool"
 import type { ExportStart } from "@/export/export-flow"
 import type { ShareState } from "@/export/share-state"
 import type { GridStart } from "./editor-grid"
-import type { Tool } from "./canvas-gestures/index"
+import type { Tool } from "./use-canvas-pointer"
 
 export type EditorStart = {
   readonly panel?: ShownPanel

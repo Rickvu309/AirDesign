@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { keepMedia, readMedia } from "@airdesign/live"
 import type { GestureId } from "@/lib/gestures"
-import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
+import { flipIntents, ungrouped, wrapped } from "../arrange-intents"
 import { intentWrites, removeIntents } from "../deck-session/index"
 import { toggleIntents } from "../deck-session/index"
 import { noSelection, type Selection } from "../deck-session/index"

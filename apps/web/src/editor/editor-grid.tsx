@@ -35,7 +35,7 @@ import {
 import { gridEntryOf } from "@/editor/grid-hit"
 import type { Selection } from "./deck-session/index"
 import { useGridEditing } from "@/editor/use-grid-editing"
-import type { ActionRun, CanvasCard } from "./canvas-gestures/index"
+import type { ActionRun, CanvasCard } from "@/editor/canvas-gestures/canvas-card"
 import { gridLayout, gridMove, gridSpacing } from "@/editing/grid-layout"
 import { gridZoomPlacement } from "@/editor/grid-number"
 import { marqueeStep, type MarqueeDeck } from "@/editor/grid-marquee"

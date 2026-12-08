@@ -3,8 +3,8 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
-import { transformedBy, type TransformInput } from "./canvas-gestures/index"
-import type { TransformGrip } from "./canvas-gestures/index"
+import { transformedBy, type TransformInput } from "./transform-drag"
+import type { TransformGrip } from "./transform-math"
 
 const grips: readonly TransformGrip[] = [
   "top-left",

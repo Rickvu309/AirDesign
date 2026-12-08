@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { readStyleName } from "@airdesign/fonts"
 import type { PanelControl } from "@/design/panel"
-import { fitWrites } from "./canvas-gestures/index"
+import { fitWrites } from "./crop-drag"
 import { alignWrites, distributeWrites, type AlignTo, type DistributeAcross } from "./design-align"
 import { defaultStroke, fillWrite, strokePaintWrite } from "./design-values"
 import { sizeFromHundredths, textWithWeight } from "./design-text-values"

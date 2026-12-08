@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import type { CarryOver } from "./canvas-gestures/index"
+import type { CarryOver } from "@/editor/canvas-carry"
 import type { GridCard } from "@/editing/grid-layout"
 import type { Point, SlideGeometry } from "@/editing/slide-geometry"
 

@@ -4,7 +4,7 @@ import { keepMedia, readMedia } from "@airdesign/live"
 import { afterEach, expect, it, vi } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { grow, landed, spot } from "./testing/doom-fixtures"
-import { arranged } from "./canvas-gestures/index"
+import { arranged } from "./canvas-gestures/arrange-keys"
 import { noSelection } from "./deck-session/index"
 
 const held = new Map<string, Set<string>>()

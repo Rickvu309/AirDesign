@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { compileIntent, placeSlide, placement, starts } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
-import { ungrouped, wrapped } from "./canvas-gestures/index"
+import { ungrouped, wrapped } from "./arrange-intents"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 
 const freeLine = (start: doom.Point, end: doom.Point) => ({

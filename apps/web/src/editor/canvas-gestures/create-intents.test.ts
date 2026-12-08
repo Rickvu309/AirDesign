@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { drawIntent, iconIntent, iconSwapIntents, type Drawing } from "./canvas-gestures/index"
-import { intentWrites } from "./deck-session/index"
-import { darkTheme } from "./testing/create-intents-art"
-import { grow, landed } from "./testing/doom-fixtures"
+import { drawIntent, iconIntent, iconSwapIntents, type Drawing } from "./create-intents"
+import { intentWrites } from "../deck-session/index"
+import { darkTheme } from "../testing/create-intents-art"
+import { grow, landed } from "../testing/doom-fixtures"
 import { defaults, starts, testTheme } from "@airdesign/doom/testing"
 
 const quiet = { var: "background2", tint: -0.06 }

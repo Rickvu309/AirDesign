@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy"
-import { sizeLabelGap } from "../../apps/web/src/editor/canvas-gestures/size-label-place"
+import { sizeLabelGap } from "../../apps/web/src/editor/size-label-place"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
 import { accent, clickSlide, landNodes, openEditor, savedNode, selectedIds, slidePoint, spot } from "./editor-deck"
