@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
+import { followsMoves, importingCode, resolverAt } from "./prove-imports.mjs"
 import { tail } from "./prove-readers.mjs"
 
 const toolCited = ["packwerk.yml", "**/pack.yml", "**/pack_todo.yml"]
@@ -85,7 +86,7 @@ export const importClosure = (repo, entries, follow = relativeImports) => {
 export const generatorSources = (repo) => new Set([...importClosure(repo, [regenEntry]), ...regenTools])
 
 export const unexplained = (ctx, files, made = noneMade) => {
-  if (files.length === 0) return { explained: [], generated: [], left: [] }
+  if (files.length === 0) return { explained: [], generated: [], followed: [], left: [] }
   const git = (args) =>
     execFileSync("git", args, {
       cwd: ctx.repo,
@@ -122,21 +123,52 @@ export const unexplained = (ctx, files, made = noneMade) => {
     if (edit !== undefined) return `${file} is generated, and this change edits the generator in ${edit}`
     return made.fresh ? undefined : `${file} is generated, and regen --check did not pass`
   }
+  const resolvers = new Map()
+  const resolverOf = (commit) => {
+    if (!resolvers.has(commit)) {
+      const tracked = new Set(
+        git(["ls-tree", "-r", "-z", commit])
+          .split("\0")
+          .map((row) => row.slice(row.indexOf("\t") + 1)),
+      )
+      resolvers.set(
+        commit,
+        resolverAt(tracked, (file) => at(commit, file)),
+      )
+    }
+    return resolvers.get(commit)
+  }
+  const rewriteWhy = (file) => {
+    const [base, head] = [at(ctx.base, file), at("HEAD", file)]
+    const why = onlyRewrites({ file, base, head, moves, globs })
+    if (why === undefined || isCited(file, globs) || !importingCode.test(file)) return { why }
+    const follows = followsMoves({
+      file,
+      base,
+      head,
+      moves,
+      resolveBase: resolverOf(ctx.base),
+      resolveHead: resolverOf("HEAD"),
+    })
+    return { why: follows === undefined ? undefined : `${why}, and ${follows}`, imports: true }
+  }
   const explained = []
   const generated = []
+  const followed = []
   const left = []
   for (const file of files) {
     const isMade = made.whole.has(file)
-    const why = modes.has(file)
-      ? `${file} changes its file mode`
+    const { why, imports } = modes.has(file)
+      ? { why: `${file} changes its file mode` }
       : isMade
-        ? madeWhy(file)
-        : onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
+        ? { why: madeWhy(file) }
+        : rewriteWhy(file)
     if (why !== undefined) left.push({ file, why })
     else if (isMade) generated.push(file)
+    else if (imports) followed.push(file)
     else explained.push(file)
   }
-  return { explained, generated, left }
+  return { explained, generated, followed, left }
 }
 
 export const madeFiles = async (ctx, strays) => {
@@ -164,7 +196,7 @@ export const touches = async (ctx) => {
   const extra = packs.filter(({ pack }) => !named.has(pack))
   const strays = [...outside, ...extra.flatMap(filesOf)]
   const made = await madeFiles(ctx, strays)
-  const { explained, generated, left } = unexplained({ ...ctx, base: fork }, strays, made)
+  const { explained, generated, followed, left } = unexplained({ ...ctx, base: fork }, strays, made)
   const leftOver = new Set(left.map(({ file }) => file))
   const stillOutside = outside.filter((file) => leftOver.has(file))
   const stillExtra = extra.filter((pack) => filesOf(pack).some((file) => leftOver.has(file)))
@@ -177,9 +209,10 @@ export const touches = async (ctx) => {
     }
   const inNamed = packs.filter(({ pack }) => named.has(pack))
   const rewrites = explained.length > 0 ? `; path rewrites only in ${explained.join(", ")}` : ""
+  const imports = followed.length > 0 ? `; imports that follow a moved file only in ${followed.join(", ")}` : ""
   const regenerated = generated.length > 0 ? `; generated, with regen --check clean: ${generated.join(", ")}` : ""
   return {
     status: "PASS",
-    evidence: `${String(inNamed.flatMap(filesOf).length)} files in ${inNamed.map(({ pack }) => pack).join(", ") || "no pack"}${rewrites}${regenerated}`,
+    evidence: `${String(inNamed.flatMap(filesOf).length)} files in ${inNamed.map(({ pack }) => pack).join(", ") || "no pack"}${rewrites}${imports}${regenerated}`,
   }
 }
