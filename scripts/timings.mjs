@@ -119,11 +119,12 @@ const bare = (file) => file.replace(/\.(?:d\.ts|[cm]?[jt]sx?|json)$/, "").replac
 const relative = (spec) => spec === "." || spec === ".." || spec.startsWith("./") || spec.startsWith("../")
 
 const resolvedText = (text, file, follow) =>
-  text.replace(specifiers, (whole, word, gap, quote, spec) =>
-    relative(spec)
-      ? `${word}${gap}${quote}@${follow(bare(path.posix.join(path.posix.dirname(file), spec)))}${quote}`
-      : whole,
-  )
+  text.replace(specifiers, (whole, word, gap, quote, spec) => {
+    if (!relative(spec)) return whole
+    const reached = path.posix.join(path.posix.dirname(file), spec)
+    const stem = bare(reached)
+    return `${word}${gap}${quote}@${follow(stem)}${reached.slice(stem.length)}${quote}`
+  })
 
 const rewrittenMoves = (git, base, gone, added, renames) => {
   const after = new Map([...renames].map(([from, to]) => [bare(from), bare(to)]))
@@ -166,6 +167,7 @@ export const firstUnitTimings = (root, base) => {
   if (first.length === 0) return {}
   const gone = Object.keys(before).filter((file) => !Object.hasOwn(after, file))
   const added = new Set(changedFiles(root, base, { only: "A" }))
+  const deleted = new Set(changedFiles(root, base, { only: "D" }))
   const tests = new Set(unitTestFiles(root))
   const renames = renamedFiles(root, base)
   const targets = new Set(renames.values())
@@ -175,7 +177,7 @@ export const firstUnitTimings = (root, base) => {
   const rewritten = rewrittenMoves(
     git,
     base,
-    gone.filter((file) => !renames.has(file)),
+    gone.filter((file) => deleted.has(file) && !renames.has(file)),
     unpaired,
     renames,
   )

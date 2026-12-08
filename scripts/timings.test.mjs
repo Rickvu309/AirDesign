@@ -257,6 +257,20 @@ try {
     "a new test whose import reaches a different module is not paired",
   )
 
+  for (const reach of ["./deep/lib/index", "./deep/lib.json"]) {
+    move({ "tests/new/tiny.test.ts": test(reach) })
+    write(keyed)
+    assert.deepEqual(
+      firstUnitTimings(clone, base),
+      {},
+      `a new test whose import reaches ${reach}, not the moved module, is not paired`,
+    )
+  }
+
+  move({ "tests/new/tiny.test.ts": test("./deep/lib"), "tests/new/zero.test.ts": test("../old/other") })
+  write({ "tests/new/tiny.test.ts": 0.4, "tests/new/zero.test.ts": 0 })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a test that stays cannot hand its key to an equal copy of it")
+
   move({ "tests/new/tiny.test.ts": test("./deep/lib"), "tests/other/tiny.test.ts": test("../new/deep/lib") })
   write({ ...keyed, "tests/other/tiny.test.ts": 0.4 })
   assert.deepEqual(firstUnitTimings(clone, base), {}, "two equal new tests cannot both take one deleted test's key")
