@@ -12,7 +12,6 @@ describe("the taste entry", () => {
       "block",
       "blockOf",
       "blocks",
-      "closeOf",
       "findKinds",
       "formats",
       "guide",
@@ -29,6 +28,7 @@ describe("the taste entry", () => {
       "placementRules",
       "problemRules",
       "rebuildOf",
+      "shownOf",
       "startContent",
       "startRules",
       "style",
@@ -39,6 +39,7 @@ describe("the taste entry", () => {
       "tokensOf",
       "variableLayersOf",
       "variablesOf",
+      "weakOf",
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
       taste.guide("air-mode"),
