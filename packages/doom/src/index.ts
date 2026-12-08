@@ -54,6 +54,15 @@ export {
   viewOf,
 } from "./history/index.js"
 export {
+  type Definition,
+  type InstanceFault,
+  type Layer,
+  type Parts,
+  expand,
+  isInstanceFault,
+  readDefinition,
+} from "./instances/index.js"
+export {
   type Bake,
   type Direction,
   type Intent,

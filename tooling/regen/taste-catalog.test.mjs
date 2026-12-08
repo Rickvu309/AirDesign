@@ -101,3 +101,35 @@ test("a block that writes its own need line is refused, because its folder names
       (error) => error instanceof RegenError && /remove the line/.test(error.message),
     )
   }))
+
+const definition = (name, block = { purpose: "" }) =>
+  `${JSON.stringify({ definition: name, kind: "block", v: 1, block, props: {}, root: { type: "frame", name } })}\n`
+
+test("a block written as a definition file is listed through the data block adapter, its name kept", () =>
+  inScratch(({ root, write, read }) => {
+    write(`${blockFolder}/plan/roadmap/block.json`, definition("roadmap"))
+    writeCatalog(root)
+    assert.equal(
+      read(`packages/taste/src/catalog/by-need/plan.ts`),
+      'import { dataBlock } from "../../families/kit/data-block.js"\nimport { inNeed } from "../../families/kit/define-block.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\nimport roadmap from "../../blocks/plan/roadmap/block.json" with { type: "json" }\n\nexport const plan = inNeed("plan", [agenda, dataBlock(roadmap)])\n',
+    )
+    assert.equal(read(blockNames), `{\n  "agenda": "agenda",\n  "roadmap": "roadmap",\n  "zz-old": null\n}\n`)
+    assert.deepEqual(catalogStale(root), [])
+  }))
+
+test("a definition file that writes its own need, or sits beside a block file, is refused with the fix", () => {
+  inScratch(({ root, write }) => {
+    write(`${blockFolder}/plan/roadmap/block.json`, definition("roadmap", { need: "plan" }))
+    assert.throws(
+      () => writeCatalog(root),
+      (error) => error instanceof RegenError && /remove it/.test(error.message),
+    )
+  })
+  inScratch(({ root, write }) => {
+    write(`${blockFolder}/plan/agenda/block.json`, definition("agenda"))
+    assert.throws(
+      () => writeCatalog(root),
+      (error) => error instanceof RegenError && /keep one/.test(error.message),
+    )
+  })
+})

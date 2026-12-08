@@ -86,6 +86,7 @@ function value(raw: Value, scope: Scope): unknown {
 function holds(when: When | undefined, scope: Scope): boolean {
   if (when === undefined) return true
   if ("present" in when) return !empty(slotOf(scope, when.present))
+  if ("isNot" in when) return slotOf(scope, when.slot) !== when.isNot
   return slotOf(scope, when.slot) === when.is
 }
 

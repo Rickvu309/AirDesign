@@ -29,6 +29,7 @@ export const catalogWrites = [
 ]
 export const catalogInputs = [
   `${blockFolder}/*/*/block.ts`,
+  `${blockFolder}/*/*/block.json`,
   `${blockFolder}/*/*/testing/*.ts`,
   `${partFolder}/*/part.ts`,
   `${partVariableFolder}/*.json`,
@@ -59,6 +60,25 @@ const blockOf = (root, need, stem) => {
   return { stem, ident, name, need }
 }
 
+const dataBlockOf = (root, need, stem) => {
+  const file = `${blockFolder}/${need}/${stem}/block.json`
+  const definition = JSON.parse(read(root, file))
+  const name = definition?.definition
+  if (definition?.kind !== "block" || typeof name !== "string")
+    throw new RegenError(`${file} defines a block, so it writes "kind": "block" and its "definition" name`)
+  if (typeof definition.block === "object" && Object.hasOwn(definition.block ?? {}, "need"))
+    throw new RegenError(`${file} writes a need, but its folder names its need; remove it`)
+  return { stem, ident: camelCase(stem), name, need, data: true }
+}
+
+const blockIn = (root, need, stem) => {
+  const has = (file) => fs.existsSync(path.join(root, blockFolder, need, stem, file))
+  if (has("block.ts") && has("block.json"))
+    throw new RegenError(`${blockFolder}/${need}/${stem} holds block.ts and block.json; keep one`)
+  if (has("block.ts")) return [blockOf(root, need, stem)]
+  return has("block.json") ? [dataBlockOf(root, need, stem)] : []
+}
+
 const foldersIn = (root, folder) =>
   fs.existsSync(path.join(root, folder))
     ? fs
@@ -69,11 +89,7 @@ const foldersIn = (root, folder) =>
     : []
 
 export const blocksIn = (root) =>
-  needs.flatMap((need) =>
-    foldersIn(root, `${blockFolder}/${need}`)
-      .filter((stem) => fs.existsSync(path.join(root, blockFolder, need, stem, "block.ts")))
-      .map((stem) => blockOf(root, need, stem)),
-  )
+  needs.flatMap((need) => foldersIn(root, `${blockFolder}/${need}`).flatMap((stem) => blockIn(root, need, stem)))
 
 export const partsIn = (root) =>
   foldersIn(root, partFolder).filter(
@@ -85,7 +101,11 @@ export const partsIn = (root) =>
   )
 
 const imports = (items, from) => items.map((item) => `import { ${item.ident} } from "${from(item)}"`).join("\n")
-const listPath = ({ need, stem }) => `../../blocks/${need}/${stem}/block.js`
+const listImport = ({ need, stem, ident, data }) =>
+  data
+    ? `import ${ident} from "../../blocks/${need}/${stem}/block.json" with { type: "json" }`
+    : `import { ${ident} } from "../../blocks/${need}/${stem}/block.js"`
+const listEntry = ({ ident, data }) => (data ? `dataBlock(${ident})` : ident)
 const ownPath =
   (folder) =>
   ({ need, stem }) =>
@@ -125,9 +145,9 @@ export const catalog = (root) => {
     const own = blocks.filter((block) => block.need === need)
     files.set(
       blockList(need),
-      `import { inNeed } from "../../families/kit/define-block.js"\n${imports(own, listPath)}\n\n${array(
+      `${own.some(({ data }) => data) ? 'import { dataBlock } from "../../families/kit/data-block.js"\n' : ""}import { inNeed } from "../../families/kit/define-block.js"\n${own.map(listImport).join("\n")}\n\n${array(
         `export const ${need} = inNeed("${need}", `,
-        own.map(({ ident }) => ident),
+        own.map(listEntry),
       )})\n`,
     )
     for (const folder of perBlockFolders) {

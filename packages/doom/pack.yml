@@ -314,6 +314,7 @@ door:
         redactDeck,
         redactable,
       ]
+    src/instances/index.ts: [Definition, InstanceFault, Layer, Parts, expand, isInstanceFault, readDefinition]
 dependencies:
   [
     packages/doom/src/model,
@@ -324,4 +325,5 @@ dependencies:
     packages/doom/src/starts,
     packages/doom/src/media,
     packages/doom/src/redact,
+    packages/doom/src/instances,
   ]

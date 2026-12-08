@@ -1,3 +1,4 @@
+import { dataBlock } from "../../families/kit/data-block.js"
 import { inNeed } from "../../families/kit/define-block.js"
 import { assumptions } from "../../blocks/state/assumptions/block.js"
 import { calloutBox } from "../../blocks/state/callout-box/block.js"
@@ -17,7 +18,7 @@ import { quizQuestion } from "../../blocks/state/quiz-question/block.js"
 import { recommendation } from "../../blocks/state/recommendation/block.js"
 import { references } from "../../blocks/state/references/block.js"
 import { situationComplicationResolution } from "../../blocks/state/situation-complication-resolution/block.js"
-import { statement } from "../../blocks/state/statement/block.js"
+import statement from "../../blocks/state/statement/block.json" with { type: "json" }
 import { summaryBox } from "../../blocks/state/summary-box/block.js"
 import { takeaways } from "../../blocks/state/takeaways/block.js"
 import { textColumns } from "../../blocks/state/text-columns/block.js"
@@ -43,7 +44,7 @@ export const state = inNeed("state", [
   recommendation,
   references,
   situationComplicationResolution,
-  statement,
+  dataBlock(statement),
   summaryBox,
   takeaways,
   textColumns,
