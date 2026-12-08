@@ -11,31 +11,31 @@
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
       "digest": "fbe6f374f6b1",
-      "blob": "b87ed62844f28718b07ee7b690ef245e274b5585"
+      "blob": "8dce30b900d2f99837b8b18c0740b8bdd104ee85"
     },
     {
       "file": "packages/doom/src/history/standing-layers.ts",
       "names": ["onStandingLayers", "landingMoves", "shows", "heldFrames", "boxLeftInPlace", "lineLeftInPlace"],
       "digest": "f7ee7285c148",
-      "blob": "c1a10b7a0d145647bd0a3c9029ac9041531b68c8"
+      "blob": "caa6711cb834ec19a3e9c64343ea7539a5d34431"
     },
     {
       "file": "packages/doom/src/model/changing-writes.ts",
       "names": ["changingWrites"],
-      "digest": "306fce7a8acc",
-      "blob": "5643e0478bb395bda98e86f03f9eb34e3a2ee364"
+      "digest": "d57f2d92baf9",
+      "blob": "2c712fd4f75d9119098e76a1dbbd30b30b2ac0e5"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "2a7ff678ff9a",
-      "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
+      "blob": "2b468f04630c3bf0a91aa190d252c861262e8c89"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
       "digest": "b0d988f4838a",
-      "blob": "037f11417bb47de8ffc10eca02a1c1052243d240"
+      "blob": "ccd7ecad0e401844a69e394fc610e8af265e52a9"
     }
   ]
 }
