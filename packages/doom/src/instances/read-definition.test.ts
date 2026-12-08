@@ -22,6 +22,8 @@ const withChild = (child: unknown) => withRoot({ ...base.root, children: [child]
 const nested = (depth: number): unknown =>
   depth === 0 ? { type: "shape", name: "Leaf" } : { type: "frame", name: "Level", children: [nested(depth - 1)] }
 
+const nestedList = (depth: number): unknown => (depth === 0 ? 1 : [nestedList(depth - 1)])
+
 const loop = (from: string, to: string): Definition => ({
   definition: from,
   kind: "part",
@@ -103,10 +105,28 @@ describe("readDefinition", () => {
       { code: "filled" },
     ],
     [
-      "a pattern that is not a regular expression",
-      { ...base, props: { title: { type: "text", default: "", pattern: "(" } } },
+      "a pattern, which has no matcher safe from slow expressions yet",
+      { ...base, props: { title: { type: "text", default: "", pattern: "((a*)*)*b" } } },
       "props.title.pattern",
-      { code: "pattern-source", most: instanceLimits.patternLength },
+      { code: "one-of", options: ["type", "default", "required", "lines", "words"] },
+    ],
+    [
+      "a __proto__ key in a layer's props",
+      withRoot({ ...base.root, props: JSON.parse('{"__proto__": {"fill": "red"}}') }),
+      "root.props.__proto__",
+      { code: "plain-key" },
+    ],
+    [
+      "a __proto__ key deep in a value",
+      withRoot({ ...base.root, props: { box: JSON.parse('{"__proto__": 1}') } }),
+      "root.props.box.__proto__",
+      { code: "plain-key" },
+    ],
+    [
+      `block metadata deeper than ${instanceLimits.depth} levels`,
+      { ...base, block: { deep: nestedList(instanceLimits.depth + 1) } },
+      `block.deep${"[0]".repeat(instanceLimits.depth)}`,
+      { code: "depth", most: instanceLimits.depth },
     ],
     [
       "a root that may not be drawn",
@@ -158,6 +178,44 @@ describe("readDefinition", () => {
       refused: "definition",
       field: "root.children[0].$part",
       expect: { code: "no-cycle", loop: ["a", "b", "a"] },
+    })
+  })
+
+  const fanOut = (count: number, depth: number): Readonly<Record<string, Definition>> =>
+    Object.fromEntries(
+      Array.from({ length: depth + 1 }, (_, level) => [
+        `d${String(level)}`,
+        {
+          definition: `d${String(level)}`,
+          kind: "part",
+          v: 1,
+          props: {},
+          root: {
+            type: "frame",
+            name: "Level",
+            children: level === depth ? [] : Array.from({ length: count }, () => ({ $part: `d${String(level + 1)}` })),
+          },
+        } satisfies Definition,
+      ]),
+    )
+
+  it("walks each part once, so a part graph that fans out reads in time linear in its size", () => {
+    const held = fanOut(60, 12)
+    expect(readDefinition(held.d0, partsWith(held))).toBe(held.d0)
+  })
+
+  it(`refuses a chain of parts longer than ${instanceLimits.depth} without overflowing the stack`, () => {
+    const held = Object.fromEntries(
+      Array.from({ length: 20_001 }, (_, at) => [
+        `c${String(at)}`,
+        { definition: `c${String(at)}`, kind: "part", v: 1, props: {}, root: { $part: `c${String(at + 1)}` } },
+      ]),
+    ) as Record<string, Definition>
+    held["c20000"] = { ...held["c20000"]!, root: { type: "frame", name: "End" } }
+    expect(readDefinition(held.c0, partsWith(held))).toEqual({
+      refused: "definition",
+      field: "root.$part",
+      expect: { code: "depth", most: instanceLimits.depth },
     })
   })
 })

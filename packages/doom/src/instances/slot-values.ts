@@ -4,16 +4,12 @@ import { at, oneOf, recordOf, refuse } from "./refused.js"
 const lineBreak = /[\n\r\u2028\u2029]/u
 const wordCount = (text: string): number => text.split(/\s+/u).filter(Boolean).length
 
-export const patternOf = (pattern: string): RegExp => new RegExp(`^(?:${pattern})$`, "u")
-
 function readText(slot: TextSlot, raw: unknown, field: string): string {
   if (typeof raw !== "string") return refuse("props", field, { code: "text" })
   if (slot.required === true && raw.trim() === "") return refuse("props", field, { code: "filled" })
   if (slot.lines === 1 && lineBreak.test(raw)) return refuse("props", field, { code: "one-line" })
   if (slot.words !== undefined && wordCount(raw) > slot.words)
     return refuse("props", field, { code: "words", most: slot.words })
-  if (slot.pattern !== undefined && raw !== "" && !patternOf(slot.pattern).test(raw))
-    return refuse("props", field, { code: "pattern", pattern: slot.pattern })
   return raw
 }
 
