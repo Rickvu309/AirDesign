@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { down, mcpConfig, sessionFileOf, trialFolderOf } from "./stack.ts"
+import { down, forgetSessions, mcpConfig, sessionFileOf, trialFolderOf } from "./stack.ts"
 
 const made: string[] = []
 
@@ -35,6 +35,14 @@ describe("the three-slide stack", () => {
     down(at, (stack, checkout) => stopped.push(`${stack} ${checkout}`))
     expect([existsSync(path.join(at, ".mcp.json")), existsSync(sessionFileOf(at))]).toEqual([false, false])
     expect(stopped).toEqual(["run-1 /checkout"])
+  })
+
+  it("removes the session cookies a killed trial left before a run starts its own", () => {
+    const killed = workspace()
+    writeFileSync(path.join(killed, ".mcp.json"), mcpConfig("http://127.0.0.1:1", "airdesign.session=secret"))
+    writeFileSync(sessionFileOf(killed), JSON.stringify({ cookie: "airdesign.session=secret" }))
+    forgetSessions(trialFolderOf(killed))
+    expect([existsSync(path.join(killed, ".mcp.json")), existsSync(sessionFileOf(killed))]).toEqual([false, false])
   })
 
   it("does nothing more when setup never started a stack", () => {

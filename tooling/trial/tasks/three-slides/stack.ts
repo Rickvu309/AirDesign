@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const verify = ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs"
@@ -34,6 +34,17 @@ export const mcpConfig = (origin: string, cookie: string): string =>
 
 export const projectSettings = `${JSON.stringify({ enableAllProjectMcpServers: true, enabledMcpjsonServers: ["airdesign"] }, null, 2)}\n`
 
+export const forgetSessions = (trialFolder: string): void => {
+  const runs = path.join(trialFolder, "runs")
+  if (!existsSync(runs)) return
+  for (const slot of readdirSync(runs))
+    for (const attempt of readdirSync(path.join(runs, slot))) {
+      const at = path.join(runs, slot, attempt)
+      for (const file of [path.join(at, "session.json"), path.join(at, "workspace", ".mcp.json")])
+        rmSync(file, { force: true })
+    }
+}
+
 const makeCheckout = async (repo: string, checkout: string, ref: string): Promise<void> => {
   const commit = run("git", ["rev-parse", "--verify", `${ref}^{commit}`], repo).trim()
   mkdirSync(path.dirname(checkout), { recursive: true })
@@ -58,6 +69,7 @@ const up = async (): Promise<void> => {
   const repo = run("git", ["rev-parse", "--show-toplevel"], need("TRIAL_TASK_DIR")).trim()
   const trialFolder = trialFolderOf(workspace)
   if (!existsSync(path.join(trialFolder, "plan.json"))) throw new Error(`${trialFolder} is not a trial folder`)
+  forgetSessions(trialFolder)
   const checkout = checkoutOf(trialFolder, arm)
   if (!existsSync(checkout)) await makeCheckout(repo, checkout, ref)
   const built = existsSync(path.join(checkout, "apps", "web", "dist"))

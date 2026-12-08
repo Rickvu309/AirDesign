@@ -29,19 +29,21 @@ describe("processes", () => {
   })
 
   it("stops a child that left both the group and the environment when the run has a control group, and cannot without one", async () => {
-    const child = async () => {
+    const children = async () => {
       const dir = project({ arms: { a: { env: { FAKE_CHILD: "vanish" } } } })
       await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1")
-      const file = path.join(dir, "out", "runs", "01-a-1", "1", "workspace", "child.pid")
-      await until(() => existsSync(file) && readFileSync(file, "utf8").trim() !== "")
-      return Number(readFileSync(file, "utf8"))
+      const files = ["01-a-1", "02-a-2"].map((slot) =>
+        path.join(dir, "out", "runs", slot, "1", "workspace", "child.pid"),
+      )
+      await until(() => files.every((file) => existsSync(file) && readFileSync(file, "utf8").trim() !== ""))
+      return files.map((file) => Number(readFileSync(file, "utf8")))
     }
-    if (scopes() !== null) expect(alive(await child())).toBe(false)
+    if (scopes() !== null) expect((await children()).map(alive)).toEqual([false, false])
     useScopes(false)
     try {
-      const pid = await child()
-      expect(alive(pid)).toBe(true)
-      process.kill(pid, "SIGKILL")
+      const pids = await children()
+      expect(pids.map(alive)).toEqual([true, true])
+      for (const pid of pids) process.kill(pid, "SIGKILL")
     } finally {
       useScopes(true)
     }
