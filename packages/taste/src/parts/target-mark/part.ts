@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, fraction, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
-import { pointOn } from "../slice/part.js"
+import { pointOn } from "../wedge.js"
 import { originBox } from "../../block-tree.js"
 
 export const targetMark = definePart({

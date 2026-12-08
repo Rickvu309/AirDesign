@@ -1,40 +1,7 @@
-import { type ColorVar, textFromMarkdown } from "@airdesign/doom"
-
-import type { TemplateNode } from "../../block-tree.js"
-import { BlockPropertyError, type Emphasis, choice, emphasis, emphases, text } from "../../block-props.js"
+import { BlockPropertyError, choice, emphasis, emphases, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
 import { aligns, textLayer } from "../text-layer.js"
-
-type TagLook = {
-  readonly fills: Readonly<Record<Emphasis, ColorVar>>
-  readonly inks: Readonly<Record<Emphasis, ColorVar>>
-  readonly across: `{${string}}`
-  readonly down: `{${string}}`
-  readonly radius: `{${string}}`
-}
-
-export function tagBadge(
-  { name, words, emphasis }: { name: string; words: string; emphasis: Emphasis },
-  { fills, inks, across, down, radius }: TagLook,
-): TemplateNode {
-  const written = textFromMarkdown(words, "label")
-  return {
-    type: "shape",
-    name,
-    props: {
-      geometry: { kind: "rect" },
-      sizing: { w: "hug", h: "hug" },
-      radius,
-      fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
-      text: {
-        ...written,
-        spans: [{ end: written.chars.length, color: { var: inks[emphasis] } }],
-        resize: "widthAndHeight",
-        padding: { t: down, r: across, b: down, l: across },
-      },
-    },
-  }
-}
+import { tagBadge } from "../tag-badge.js"
 
 export const tag = definePart({
   name: "tag",

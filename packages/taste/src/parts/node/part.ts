@@ -2,22 +2,19 @@ import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { type TemplateNode, noPadding, originBox } from "../../block-tree.js"
 import { definePart } from "../define-part.js"
 import { aligns, textAfter, textLayer } from "../text-layer.js"
-import { cardLayer } from "../card/part.js"
+import { cardLayer } from "../card-layer.js"
 import { iconLayer } from "../icon-layer.js"
-import { panelLayer } from "../panel/part.js"
-import { nodeDetailText } from "../value-label/part.js"
+import { panelLayer } from "../panel-layer.js"
+import { nodeDetailText } from "../node-detail-text.js"
+import { tones, nodeWords } from "../node-words.js"
 
 export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
 
-export const tones = ["quiet", "light"] as const
 export const kinds = ["step", "decision", "start", "end"] as const
+
 export const outlines = ["solid", "dashed"] as const
 
 export const lightNode = { color: "accent1", opacity: "{part.node.done}", weight: "{part.node.weight}" } as const
-
-export function nodeWords({ text, context, detail }: { text: string; context: string; detail: readonly string[] }) {
-  return [context, `**${text}**`, ...detail].filter((each) => each !== "").join("\n")
-}
 
 export const node = definePart({
   name: "node",

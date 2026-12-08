@@ -1,8 +1,7 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
 import { originBox } from "../../block-tree.js"
-
-export const orientation = choice(["horizontal", "vertical"], "horizontal")
+import { orientation } from "../orientation.js"
 
 export const bar = definePart({
   name: "bar",

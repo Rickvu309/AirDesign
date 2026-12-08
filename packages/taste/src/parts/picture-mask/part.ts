@@ -1,23 +1,8 @@
-import type { ColorVar } from "@airdesign/doom"
-
 import { choice, emphasis, emphases, picture, text } from "../../block-props.js"
-import type { TemplateProps } from "../../block-tree.js"
 import { definePart } from "../define-part.js"
+import { pictureFill } from "../picture-fill.js"
 
 export const maskShapes = ["rectangle", "rounded", "circle"] as const
-
-export function pictureFill(
-  picture: string,
-  empty: ColorVar,
-  fit: "fill" | "fit",
-  muted: boolean,
-): NonNullable<TemplateProps["fills"]> {
-  return [
-    picture === ""
-      ? { kind: "solid", color: { var: empty } }
-      : { kind: "image", asset: picture, fit, ...(muted ? { filters: { saturation: -1 } } : {}) },
-  ]
-}
 
 export const pictureMask = definePart({
   name: "picture-mask",

@@ -1,7 +1,7 @@
 import { choice, emphases, filled, fraction, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
-import { equationTerms } from "../equation/part.js"
-import { leaderProps } from "../leader-line/part.js"
+import { equationTerms } from "../equation-terms.js"
+import { leaderProps } from "../leader-props.js"
 import { noPadding, plotFrame, rowFrame } from "../../block-tree.js"
 
 const unit = { kind: "linear", min: 0, max: 1 } as const

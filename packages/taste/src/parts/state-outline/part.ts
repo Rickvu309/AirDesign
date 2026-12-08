@@ -1,5 +1,5 @@
 import { emphasis, emphases, text } from "../../block-props.js"
-import { cardLayer } from "../card/part.js"
+import { cardLayer } from "../card-layer.js"
 import { definePart } from "../define-part.js"
 
 export const stateOutline = definePart({

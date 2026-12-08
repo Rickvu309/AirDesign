@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, fraction, text } from "../../block-props.js"
-import { wedge } from "../slice/part.js"
+import { wedge } from "../wedge.js"
 import { definePart } from "../define-part.js"
-import { stepInks } from "../status-mark/part.js"
+import { stepInks } from "../step-inks.js"
 import { originBox } from "../../block-tree.js"
 
 export const track = definePart({

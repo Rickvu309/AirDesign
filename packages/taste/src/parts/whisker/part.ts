@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { orientation } from "../bar/part.js"
+import { orientation } from "../orientation.js"
 import { definePart } from "../define-part.js"
 import { originBox } from "../../block-tree.js"
 

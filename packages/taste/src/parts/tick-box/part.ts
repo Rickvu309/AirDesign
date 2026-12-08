@@ -83,5 +83,3 @@ export const tickBox = definePart({
     )
   },
 })
-
-export const tickPath = tickBox.settings.tickPath

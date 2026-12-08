@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { fixedFacts } from "../../fixed-facts.js"
 import { definePart } from "../define-part.js"
-import { tones } from "../node/part.js"
+import { tones } from "../node-words.js"
 import { textLayer } from "../text-layer.js"
 import { originBox } from "../../block-tree.js"
 

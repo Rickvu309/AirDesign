@@ -1,20 +1,16 @@
 import { choice, level, emphasis, emphases, text } from "../../block-props.js"
 import { type TemplateNode, noPadding, originBox } from "../../block-tree.js"
 import { definePart } from "../define-part.js"
-import { ratingGlyph, ratingLevels } from "../rating/part.js"
+import { ratingGlyph, ratingLevels } from "../rating-glyph.js"
 import { textLayer } from "../text-layer.js"
-import { tickPath } from "../tick-box/part.js"
+import { stepInks } from "../step-inks.js"
 
 export const states = ["positive", "caution", "negative", "neutral"] as const
+
 export const markSizes = ["regular", "large"] as const
 
 export const stepStates = ["done", "current", "later"] as const
-export const stepInks = {
-  done: { default: "text", emphasised: "accent1", muted: "text2" },
-  current: { default: "accent1", emphasised: "accent1", muted: "text2" },
-  later: { default: "text2", emphasised: "text2", muted: "text2" },
-  number: { default: "text", emphasised: "text", muted: "text2" },
-} as const
+
 type Named = `{${string}}`
 
 const stroke = (name: string, w: Named | number, h: Named | number, ink: Named, round = false): TemplateNode => ({
@@ -44,6 +40,7 @@ export const statusMark = definePart({
   variants: emphases,
   settings: {
     step: {
+      tickPath: "M0.06 0.5 L0.22 0.34 L0.4 0.52 L0.78 0.14 L0.94 0.3 L0.4 0.84 Z",
       dot: "{part.status-mark.step.dot}",
       current: "{part.status-mark.step.current}",
       number: "{part.status-mark.step.number}",
@@ -93,7 +90,7 @@ export const statusMark = definePart({
       return ratingGlyph({ name, level: ratingValues[state], side, emphasis }, rating)
     }
     if (treatment === "step-number" || treatment === "step-dot") {
-      const { dot, current, tick, weight, radius, words, onInk } = settings.step
+      const { tickPath, dot, current, tick, weight, radius, words, onInk } = settings.step
       const number = size === "regular" ? settings.step.number : settings.sizes[size]
       const sized = (w: Named, h: Named) => ({
         box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },

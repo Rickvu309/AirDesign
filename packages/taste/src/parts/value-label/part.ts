@@ -1,12 +1,9 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { beside, sides } from "../beside.js"
-import { cellRoles, cellText, cellWeights } from "../cell/part.js"
+import { cellRoles, cellText, cellWeights } from "../cell-text.js"
 import { definePart } from "../define-part.js"
 import { aligns, textBeside, textLayer } from "../text-layer.js"
-
-export function nodeDetailText(words: Parameters<typeof textLayer>[0], inset: `{${string}}`) {
-  return textLayer(words, { style: "caption", alignV: "center", inset })
-}
+import { nodeDetailText } from "../node-detail-text.js"
 
 export const valueLabel = definePart({
   name: "value-label",
