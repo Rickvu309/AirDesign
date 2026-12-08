@@ -108,13 +108,12 @@ it("refuses every definition write, so nothing in the product adds one", async (
     email,
   )
   expect(refused).toMatchObject({ ok: false, refused: "shape", prop: "definitions.deck/card@3" })
-  const fresh = (await createDoom(pool, { deck: `defs${randomBytes(6).toString("hex")}` as never }, email)) as {
-    readonly deck: never
-  }
+  const fresh = `defs${randomBytes(6).toString("hex")}` as never
+  await createDoom(pool, { deck: fresh }, email)
   const plain = await editDoom(
     pool,
     {
-      deck: fresh.deck,
+      deck: fresh,
       edit: {
         once: "define",
         author: person,
