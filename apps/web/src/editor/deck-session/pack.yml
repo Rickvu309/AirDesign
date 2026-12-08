@@ -8,7 +8,6 @@ door:
     deck-title-edit.tsx: [DeckTitleEdit]
     design-media.ts: [storePicture, useShownPicture]
     editor-intents.ts: [intentWrites, madeOf, removeIntents]
-    editor-menu.tsx: [EditorMenuAction, EditorMenuContent, EditorMenuRow, EditorMenuRule]
     editor-toast.tsx: [EditorToaster]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
     layer-menu.tsx: [LayerMenu]
@@ -29,5 +28,5 @@ door:
     use-media-flush.ts: [flushPictures, useMediaFlush]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
-max_public_names: 65
+max_public_names: 60
 max_lines: 1900

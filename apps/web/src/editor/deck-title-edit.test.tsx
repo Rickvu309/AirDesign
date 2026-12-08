@@ -4,7 +4,7 @@ import { DeckTitleEdit } from "./deck-session/index"
 import { productCopy } from "@/copy/product-copy"
 import type { ReactNode } from "react"
 
-vi.mock("./deck-session/editor-menu", () => ({
+vi.mock("@/components/ui/editor-menu", () => ({
   EditorMenuContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }))
 
