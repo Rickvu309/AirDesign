@@ -1,0 +1,9 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
+  - apps/api/src/platform
+public:
+  - server-pictures.ts
+max_public_names: 6
+max_lines: 600

@@ -159,6 +159,7 @@ async function screenshots(plan: Plan, host: DeckHost) {
       images.push(shot)
       shown.push(slide)
     } else if (shot === undefined) waiting.push(slide)
+    else if (shot.failure === "refused") notes.push(shot.note)
     else notes.push(`A font could not load for ${slide}, so it has no screenshot.`)
   }
   if (waiting.length > 0)

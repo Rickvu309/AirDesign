@@ -1,0 +1,125 @@
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import { parentPort } from "node:worker_threads"
+
+import * as doom from "@airdesign/doom"
+import { loadSubsetter, writePdf } from "@airdesign/pdf"
+import { createCanvas } from "@napi-rs/canvas"
+
+import { loadMeasure } from "../platform/bake-measure.js"
+import { decodePicture } from "./picture-decode.js"
+import type { Asked, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
+
+const port = parentPort!
+const require = createRequire(import.meta.url)
+const asked = new Map<number, { readonly resolve: (value: unknown) => void; readonly reject: (error: Error) => void }>()
+let nextAsk = 0
+
+function ask<Value>(question: Asked): Promise<Value> {
+  const id = nextAsk++
+  return new Promise((resolve, reject) => {
+    asked.set(id, { resolve: resolve as (value: unknown) => void, reject })
+    port.postMessage({ ask: id, question } satisfies FromPainter)
+  })
+}
+
+const fonts = {
+  family: (name: string) =>
+    ask<Awaited<ReturnType<Parameters<typeof loadMeasure>[0]["family"]>>>({ kind: "family", name }),
+  file: async (name: string, file: string) => {
+    const bytes = await ask<Uint8Array | undefined>({ kind: "file", name, file })
+    return bytes === undefined ? undefined : Buffer.from(bytes)
+  },
+}
+
+const fontFiles = new Map<string, Promise<Uint8Array>>()
+
+function fontBytes(face: doom.ResolvedFace): Promise<Uint8Array> {
+  const url = decodeURIComponent(face.family.slice("airdesign-face-".length))
+  let held = fontFiles.get(url)
+  if (held === undefined) {
+    const query = new URL(url, "http://served.invalid").searchParams
+    held = fonts.file(query.get("family") ?? "", query.get("file") ?? "").then((bytes) => {
+      if (bytes === undefined) throw new Error("font")
+      return new Uint8Array(bytes)
+    })
+    fontFiles.set(url, held)
+  }
+  return held
+}
+
+type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs")
+let tools: Promise<{ readonly pdfjs: PdfJs; readonly subsetter: Awaited<ReturnType<typeof loadSubsetter>> }> | undefined
+
+function loaded() {
+  tools ??= (async () => ({
+    pdfjs: await import("pdfjs-dist/legacy/build/pdf.mjs"),
+    subsetter: await loadSubsetter(readFileSync(require.resolve("harfbuzzjs/dist/harfbuzz-subset.wasm"))),
+  }))()
+  return tools
+}
+
+const qualities = [85, 60] as const
+
+async function paint(job: PaintJob): Promise<Made> {
+  const { pdfjs, subsetter } = await loaded()
+  const fold = doom.readFold(job.fold)
+  if (fold === undefined) throw new Error("fold")
+  const slide = job.slide as doom.NodeId
+  let nodes: readonly doom.Resolved[] = []
+  const measured = await loadMeasure(
+    fonts,
+    fold,
+    (measure) => {
+      nodes = doom.resolveSlide(fold, slide, measure) ?? []
+    },
+    () => false,
+  )
+  if (measured === "fonts") return { failure: "fonts" }
+  const { size } = doom.deckOf(fold)
+  const pdf = await writePdf({
+    title: "",
+    size,
+    slides: [{ id: slide, name: "", nodes, background: doom.slideBackground(fold, slide) }],
+    asset: (name) => ask<Uint8Array | undefined>({ kind: "asset", name }),
+    icon: (name, tint) => ask({ kind: "icon", name, tint }),
+    decode: decodePicture,
+    font: fontBytes,
+    subsetter,
+    link: () => undefined,
+  })
+  const task = pdfjs.getDocument({ data: pdf, verbosity: 0, useSystemFonts: false })
+  try {
+    const page = await (await task.promise).getPage(1)
+    const { width, height } = job
+    const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
+    const canvas = createCanvas(width, height)
+    const context = canvas.getContext("2d")
+    context.fillStyle = "white"
+    context.fillRect(0, 0, width, height)
+    await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background: "white" })
+      .promise
+    for (const quality of qualities) {
+      const data = canvas.toBuffer("image/jpeg", quality).toString("base64")
+      if (data.length <= job.bytes) return { data }
+    }
+    return { failure: "bytes" }
+  } finally {
+    await task.destroy()
+  }
+}
+
+port.on("message", (message: ToPainter) => {
+  if ("answer" in message) {
+    const waiting = asked.get(message.answer)
+    asked.delete(message.answer)
+    if ("failed" in message) waiting?.reject(new Error("asked"))
+    else waiting?.resolve(message.value)
+    return
+  }
+  const { id } = message.job
+  paint(message.job).then(
+    (made) => port.postMessage({ done: id, made } satisfies FromPainter),
+    () => port.postMessage({ done: id, made: { failure: "failed" } } satisfies FromPainter),
+  )
+})

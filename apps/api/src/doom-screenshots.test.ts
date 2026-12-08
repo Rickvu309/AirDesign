@@ -3,8 +3,11 @@ import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import * as doom from "@airdesign/doom"
+import sharp from "sharp"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { fontShelf, shelfFolder } from "../../../scripts/font-shelf.mjs"
+import { FontSource } from "./platform/font-source.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 
@@ -32,6 +35,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       deck: pool,
       listen,
       screenshotWait: 150,
+      fonts: new FontSource(fontShelf(shelfFolder)),
       send: async (mail) => void mails.push(mail),
     })
     base = api.base
@@ -223,13 +227,17 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
     }
   })
 
-  it("answers at once that no tab is open when no tab follows the deck, and asks no tab for a screenshot", async () => {
+  it("paints the slide on the server when no tab follows the deck, at the tab's size, and asks no tab for a screenshot", async () => {
     const { cookie, client, made } = await opened()
     try {
       const { rev, slides } = await keysOf(made.deck, cookie)
       const answer = await read(client, made.deck, { slide: slides[0] })
-      expect((answer.structuredContent as { note: string }).note).toContain("none is open")
-      expect((answer.content as readonly Block[]).some((block) => block.type === "image")).toBe(false)
+      expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slides[0]] })
+      expect(answer.structuredContent).not.toHaveProperty("screenshotStatus")
+      const images = (answer.content as readonly Block[]).filter((block) => block.type === "image")
+      expect(images).toHaveLength(1)
+      const picture = await sharp(Buffer.from(images[0]!.data!, "base64")).metadata()
+      expect([picture.format, picture.width, picture.height]).toEqual(["jpeg", 1280, 720])
       const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
       expect(told.json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
     } finally {

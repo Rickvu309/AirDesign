@@ -6,6 +6,7 @@ dependencies:
   - packages/agent#runtime
   - packages/agent#testing
   - apps/api/src/platform
+  - apps/api/src/picture
 public:
   - agent-host.ts
   - brand-logo.ts

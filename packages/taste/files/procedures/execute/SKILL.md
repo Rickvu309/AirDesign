@@ -87,7 +87,7 @@ get({ target: s }).problems
   - `get()` returns the deck as `{ name, slides, style, theme, pictures, layers, problems }`, with `next` when more slides are left. Continue with `get({ cursor: next })`. `style` is the name matching the theme values, or `null` for a custom theme, with `variant` when one is applied. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` returns every layer whose line holds the words.
   - `layers` has one line per layer: its id, kind, `@x,y` and size, then its look.
-- `screenshot({ target })` adds a screenshot of the slide holding `target`, taken by the person's open AirDesign tab once the edit lands, up to 4 slides a call. With no tab open the answer says so: do not ask again.
+- `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
 
 ## Look fields
 
