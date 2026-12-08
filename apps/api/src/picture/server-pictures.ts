@@ -1,5 +1,5 @@
 import { type ChildProcess, fork } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { readFileSync, realpathSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -176,6 +176,7 @@ export class ServerPictures {
         `--max-old-space-size=${String(this.limits.heapMb)}`,
         "--permission",
         `--allow-fs-read=${appFolder}`,
+        `--allow-fs-read=${realpathSync(appFolder)}`,
         "--allow-addons",
       ],
       env: {},
