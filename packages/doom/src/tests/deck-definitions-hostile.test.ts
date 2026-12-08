@@ -29,7 +29,13 @@ export function fanOut(count: number, depth: number): Record<string, Entry> {
         type: "frame",
         name: "Level",
         children:
-          level === depth ? [] : Array.from({ length: count }, () => ({ $part: `deck/d${String(level + 1)}@1` })),
+          level === depth
+            ? []
+            : Array.from({ length: count }, (_, at) => ({
+                type: "frame",
+                name: `F${String(at)}`,
+                children: [{ $part: `deck/d${String(level + 1)}@1` }],
+              })),
       }),
     ]),
   )

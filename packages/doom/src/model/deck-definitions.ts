@@ -43,7 +43,7 @@ function jsonSize(raw: unknown, depth: number, size: number, strict: boolean): n
     return strict && unsafe.test(raw) ? reject() : size + bytesOf(raw) + 2
   }
   if (typeof raw !== "object") return strict ? reject() : size + 1
-  if (depth >= definitionLimits.depth) return strict ? reject("limit") : definitionLimits.bytes
+  if (depth >= definitionLimits.depth) return strict ? reject("limit") : size
   size += 2
   if (Array.isArray(raw)) {
     for (const each of raw as unknown[]) {

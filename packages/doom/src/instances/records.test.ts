@@ -459,7 +459,7 @@ describe("work that draws nothing", () => {
     const hidden = {
       $repeat: "cards",
       key: ".",
-      node: { type: "shape", name: "Row", $when: { slot: "shown", is: "yes" } },
+      node: { type: "shape", name: { $format: "Row {key}" }, $when: { slot: "shown", is: "yes" } },
     }
     const rows = (count: number) =>
       readDefinition(

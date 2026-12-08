@@ -109,6 +109,9 @@ export type InstanceExpect =
   | { readonly code: "distinct" | "slot-name" | "inside-repeat" | "repeat-key" | "one-root" | "known-part" }
   | { readonly code: "no-nesting" }
   | { readonly code: "layer"; readonly prop: string }
+  | { readonly code: "safe-text" | "token" | "key-in-name" }
+  | { readonly code: "same-name"; readonly same: string }
+  | { readonly code: "stored"; readonly most: number; readonly size: number }
   | { readonly code: "words" | "depth" | "size" | "bytes" | "name"; readonly most: number }
   | { readonly code: "whole-number"; readonly least: number; readonly most?: number }
   | { readonly code: "list"; readonly least: number; readonly most: number }

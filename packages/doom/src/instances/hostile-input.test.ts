@@ -62,12 +62,12 @@ describe("an expansion Doom's readers would refuse is refused as it expands", ()
     }
   })
 
-  it("leaves a binding to the host that resolves it, and refuses it where none does", () => {
+  it("leaves a token to the host that resolves it, and refuses it as a token where none does", () => {
     const definition = block({}, { type: "frame", name: "Card", props: { opacity: "{fade.half}" } })
     expect(expand(definition)).toEqual({
       refused: "definition",
       field: "root.props.opacity",
-      expect: { code: "layer", prop: "opacity" },
+      expect: { code: "token" },
     })
     const drawn = expand(definition, {}, undefined, (value) => (value === "{fade.half}" ? 0.5 : value))
     expect(drawn).toMatchObject({ layer: { props: { opacity: "{fade.half}" } } })
@@ -189,8 +189,9 @@ describe("every repeated row keeps a key of its own", () => {
   const parts: Parts = (name) => (name === "list" ? list : undefined)
 
   it("keys a part's rows by where the part sits, so a part placed twice or in every row keeps them apart", () => {
-    const twice = block({}, { type: "frame", name: "Two", children: [{ $part: "list" }, { $part: "list" }] })
-    const nested = cardRows({ $part: "list" })
+    const wrapped = (name: string) => ({ type: "frame", name, children: [{ $part: "list" }] })
+    const twice = block({}, { type: "frame", name: "Two", children: [wrapped("A"), wrapped("B")] })
+    const nested = cardRows({ type: "frame", name: { $format: "Card {key}" }, children: [{ $part: "list" }] })
     for (const [definition, count] of [
       [twice, 4],
       [nested, 6],
@@ -204,7 +205,7 @@ describe("every repeated row keeps a key of its own", () => {
   })
 
   it("keeps a row's key when the rows around it change", () => {
-    const nested = cardRows({ $part: "list" })
+    const nested = cardRows({ type: "frame", name: { $format: "Card {key}" }, children: [{ $part: "list" }] })
     const keyOfShared = (titles: readonly string[]) => {
       const drawn = expand(nested, { cards: titles.map((title) => ({ title })) }, parts)
       if (isInstanceFault(drawn)) throw new Error(JSON.stringify(drawn))
@@ -214,5 +215,147 @@ describe("every repeated row keeps a key of its own", () => {
     expect(keyOfShared(["New", "Fast", "Shared"])).toEqual(before)
     expect(keyOfShared(["Shared", "Fast"])).toEqual(before)
     expect(keyOfShared(["Shared"])).toEqual(before)
+  })
+})
+
+describe("what expand accepts, Doom places and redraws: the five the review found", () => {
+  const box = { x: 0, y: 0, w: 400, h: 200, rotation: 0, flipH: false, flipV: false }
+  const card = (children: readonly object[], slots: object = {}) =>
+    block(slots, { type: "frame", name: "Card", props: { box }, children }, "deck/card")
+
+  it("refuses a shape holding children as the definition's, at read", () => {
+    const raw = card([{ type: "shape", name: "S", children: [{ type: "shape", name: "In" }] }])
+    expect(readDefinition(raw)).toEqual({
+      refused: "definition",
+      field: "root.children[0].type",
+      expect: { code: "one-of", options: ["frame"] },
+    })
+    const dot = block({}, { type: "shape", name: "Dot" }, "dot", "part")
+    const holding = card([{ $part: "dot", children: [{ type: "shape", name: "Tail" }] }])
+    expect(readDefinition(holding, (name) => (name === "dot" ? dot : undefined))).toEqual({
+      refused: "definition",
+      field: "dot.root.type",
+      expect: { code: "one-of", options: ["frame"] },
+    })
+  })
+
+  it("refuses sibling layers that share a name, blaming whoever chose the name", () => {
+    expect(
+      readDefinition(
+        card([
+          { type: "shape", name: "A" },
+          { type: "shape", name: "A" },
+        ]),
+      ),
+    ).toEqual({
+      refused: "definition",
+      field: "root.children[1].name",
+      expect: { code: "same-name", same: "root.children[0].name" },
+    })
+    const row = (name: unknown) => card([{ $repeat: "cards", key: ".", node: { type: "shape", name } }], cards)
+    expect(readDefinition(row("Row"))).toEqual({
+      refused: "definition",
+      field: "root.children[0].node.name",
+      expect: { code: "key-in-name" },
+    })
+    expect(
+      expand(row({ $item: "line" }), {
+        cards: [
+          { title: "A", line: "Same" },
+          { title: "B", line: "Same" },
+        ],
+      }),
+    ).toEqual({
+      refused: "props",
+      field: "cards[1].line",
+      expect: { code: "same-name", same: "cards[0].line" },
+    })
+    expect(
+      expand(row({ $item: "line" }), {
+        cards: [
+          { title: "A", line: "One" },
+          { title: "B", line: "Two" },
+        ],
+      }),
+    ).not.toHaveProperty("refused")
+  })
+
+  it("refuses a block whose root is not a frame, since only a frame holds the block's origin", () => {
+    const raw = block({}, { type: "shape", name: "Dot", props: { box } }, "deck/rs")
+    expect(readDefinition(raw)).toEqual({
+      refused: "definition",
+      field: "root.type",
+      expect: { code: "one-of", options: ["frame"] },
+    })
+  })
+
+  it("refuses a control character or lone surrogate wherever the caller or the definition puts it", () => {
+    const extra = card([], { extra: { type: "text", default: "x" }, ...cards })
+    for (const bad of ["a\u0001b", "a\ud800b"])
+      expect(expand(extra, { extra: bad })).toEqual({ refused: "props", field: "extra", expect: { code: "safe-text" } })
+    expect(expand(extra, { cards: [{ title: "a\ud800b" }] })).toEqual({
+      refused: "props",
+      field: "cards[0].title",
+      expect: { code: "safe-text" },
+    })
+    expect(readDefinition(card([], { extra: { type: "text", default: "a\u0001b" } }))).toEqual({
+      refused: "definition",
+      field: "props.extra.default",
+      expect: { code: "safe-text" },
+    })
+  })
+
+  it(`refuses props whose stored origin would reach ${String(limits.row)} bytes, counting what the deck stores`, () => {
+    const seven = Object.fromEntries(
+      Array.from({ length: 7 }, (_, at) => [`t${String(at)}`, { type: "text", default: "d".repeat(7_800) }]),
+    )
+    const raw = card([], { ...seven, l: { type: "list", of: { type: "text", default: "" }, default: [], most: 5_000 } })
+    const items = Array.from({ length: 4_999 }, (_, at) => `item ${String(at).padStart(4, "0")}`)
+    const stored = {
+      block: "deck/card",
+      v: 1,
+      props: { ...Object.fromEntries(Object.keys(seven).map((key) => [key, "d".repeat(7_800)])), l: items },
+    }
+    const size = JSON.stringify(stored).length
+    expect(expand(raw, { l: items })).toEqual({
+      refused: "props",
+      field: "",
+      expect: { code: "stored", most: limits.row - 1, size },
+    })
+    expect(expand(raw, { l: items.slice(0, 500) })).not.toHaveProperty("refused")
+    const quoted = card(
+      [],
+      Object.fromEntries(
+        Array.from({ length: 5 }, (_, at) => [`q${String(at)}`, { type: "text", default: '"'.repeat(7_000) }]),
+      ),
+    )
+    expect(readDefinition(quoted)).toMatchObject({ refused: "definition", field: "props", expect: { code: "stored" } })
+  })
+
+  it("fills a default record's missing fields before a row reads them", () => {
+    const raw = card(
+      [
+        {
+          $repeat: "cards",
+          key: ".",
+          node: {
+            type: "shape",
+            name: { $format: "{key} {n}" },
+            props: {
+              text: {
+                chars: { $item: "line" },
+                spans: [],
+                paras: [{}],
+                style: "body",
+                resize: "height",
+                alignV: "top",
+              },
+            },
+          },
+        },
+      ],
+      cards,
+    )
+    expect(expand(raw)).toMatchObject({ props: { cards: [{ title: "Fast", line: "" }] } })
   })
 })

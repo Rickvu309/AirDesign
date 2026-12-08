@@ -22,9 +22,16 @@ import {
 } from "./definition.js"
 import { readOnce } from "./read-definition.js"
 import { at, caught, isInstanceFault, oneOf, refuse } from "./refused.js"
-import { slotValues } from "./slot-values.js"
+import { slotValues, storedBytes } from "./slot-values.js"
 
 type Fed = readonly string[]
+type Drawn = {
+  readonly layer: Layer
+  readonly named: () => Fed
+  readonly at: string
+  readonly row?: true
+  readonly host?: true
+}
 type Resolve = (value: unknown) => unknown
 type Count = { layers: number; bytes: number; reads?: string[] | undefined }
 type Row = { readonly list: string; readonly index: number; readonly item: unknown; readonly key: string }
@@ -54,6 +61,13 @@ const settable = Object.fromEntries(
     accepts[type].filter((prop) => !["type", "parent", "name", "origin"].includes(prop)) as readonly string[],
   ]),
 ) as Readonly<Record<Layer["type"], readonly string[]>>
+
+const asGiven: Resolve = (found) => found
+
+const holdsToken = (found: unknown): boolean =>
+  typeof found === "string"
+    ? found.length > 2 && found.startsWith("{") && found.endsWith("}")
+    : typeof found === "object" && found !== null && Object.values(found).some(holdsToken)
 
 function blame(fed: Fed, field: string, expect: InstanceExpect): never {
   return fed.length > 0 ? refuse("props", fed[0]!, expect) : refuse("definition", field, expect)
@@ -108,9 +122,12 @@ function rowFed(scope: Scope, row: Row, field: true | string): Fed {
 const subjectOf = (scope: Scope, subject: Subject): unknown =>
   typeof subject === "string" ? slotOf(scope, subject) : itemOf(scope, subject.$item)
 
+function charged(scope: Scope, units: number): void {
+  if ((scope.count.bytes += units) > limits.body) refuse("definition", "root", { code: "bytes", most: limits.body })
+}
+
 function spent<T>(scope: Scope, found: T): T {
-  if ((scope.count.bytes += sizeOf(found)) > limits.body)
-    refuse("definition", "root", { code: "bytes", most: limits.body })
+  charged(scope, sizeOf(found))
   return found
 }
 
@@ -131,6 +148,7 @@ function picked(expr: Extract<Expr, { $match: unknown }>, scope: Scope): string 
 }
 
 function evaluate(expr: Expr, scope: Scope): unknown {
+  charged(scope, instanceLimits.value)
   if ("$slot" in expr)
     return orElse(spent(scope, slotOf(scope, expr.$slot)), expr.else, scope, () => scope.fedOf(expr.$slot))
   if ("$item" in expr)
@@ -208,15 +226,31 @@ function checkedProps(
   for (const prop of Object.keys(props)) {
     const where = at(field, prop)
     if (!settable[type].includes(prop)) refuse("definition", where, oneOf(settable[type]))
-    if (isRefusal(doomProps[prop as PropName].read(scope.resolve(props[prop]))))
-      blame(fedOfValue(raw, prop, scope), where, { code: "layer", prop })
+    if (!isRefusal(doomProps[prop as PropName].read(scope.resolve(props[prop])))) continue
+    const token = scope.resolve === asGiven && holdsToken(props[prop])
+    blame(fedOfValue(raw, prop, scope), where, token ? { code: "token" } : { code: "layer", prop })
   }
 }
 
-const childrenOf = (nodes: readonly DefinitionNode[], scope: Scope, field: string): readonly Layer[] =>
+function distinct(drawn: readonly Drawn[], before: readonly Drawn[] = []): readonly Layer[] {
+  const seen = new Map<string, Drawn>(before.map((each) => [each.layer.name, each]))
+  for (const each of drawn) {
+    if (each.host === true) continue
+    const same = seen.get(each.layer.name)
+    seen.set(each.layer.name, each)
+    if (same === undefined) continue
+    const [fed, was] = [each.named(), same.named()]
+    if (fed.length === 0 && each.row === true && each.at === same.at)
+      refuse("definition", each.at, { code: "key-in-name" })
+    blame(fed, each.at, { code: "same-name", same: was[0] ?? same.at })
+  }
+  return drawn.map((each) => each.layer)
+}
+
+const childrenOf = (nodes: readonly DefinitionNode[], scope: Scope, field: string): readonly Drawn[] =>
   nodes.flatMap((child, index) => expandNode(child, scope, at(at(field, "children"), index)))
 
-function layer(node: LayerNode, scope: Scope, field: string): Layer {
+function layer(node: LayerNode, scope: Scope, field: string): Drawn {
   counted(scope)
   const name = String(value(node.name, scope))
   if (isRefusal(doomProps.name.read(name)))
@@ -227,12 +261,13 @@ function layer(node: LayerNode, scope: Scope, field: string): Layer {
     )
   const props = values(node.props, scope)
   checkedProps(node.type, props, node.props, at(field, "props"), scope)
-  return {
+  const drawn: Layer = {
     type: node.type,
     name,
     ...(node.props === undefined ? {} : { props }),
-    ...(node.children === undefined ? {} : { children: childrenOf(node.children, scope, field) }),
+    ...(node.children === undefined ? {} : { children: distinct(childrenOf(node.children, scope, field)) }),
   }
+  return { layer: drawn, named: () => traced(scope, (quiet) => value(node.name, quiet)), at: at(field, "name") }
 }
 
 function dataPart(
@@ -241,7 +276,7 @@ function dataPart(
   given: Readonly<Record<string, unknown>>,
   scope: Scope,
   field: string,
-): Layer {
+): Drawn {
   if (scope.chain.includes(definition.definition))
     return refuse("definition", definition.definition, {
       code: "no-cycle",
@@ -273,15 +308,18 @@ function dataPart(
   )[0]!
 }
 
-function part(node: PartNode, scope: Scope, field: string): Layer {
+function part(node: PartNode, scope: Scope, field: string): Drawn {
   counted(scope)
   const found = scope.parts?.(node.$part) ?? refuse("definition", at(field, "$part"), { code: "known-part" })
   const props = values(node.props, scope)
   const place = values(node.place, scope)
-  const children = node.children === undefined ? undefined : childrenOf(node.children, scope, field)
+  const held = node.children === undefined ? undefined : childrenOf(node.children, scope, field)
   if (typeof found === "function") {
+    const children = held === undefined ? undefined : distinct(held)
     const drawn = found(props, children === undefined ? place : { ...place, children })
-    if (!isInstanceFault(drawn)) return drawnLayers(drawn, scope)
+    const named = () => fedOfValue(node.props, "name", scope)
+    if (!isInstanceFault(drawn))
+      return { layer: drawnLayers(drawn, scope), named, at: at(field, "props.name"), host: true }
     const where = node.props !== undefined && Object.hasOwn(node.props, drawn.field) ? "props" : "place"
     return blame(fedOfValue(node[where], drawn.field, scope), at(at(field, where), drawn.field), drawn.expect)
   }
@@ -292,17 +330,22 @@ function part(node: PartNode, scope: Scope, field: string): Layer {
       definition.field === "" ? node.$part : at(node.$part, definition.field),
       definition.expect,
     )
-  const drawn = dataPart(node, definition, props, scope, field)
-  if (node.place === undefined && children === undefined) return drawn
+  const root = dataPart(node, definition, props, scope, field)
+  const drawn = root.layer
+  if (node.place === undefined && held === undefined) return root
+  if (held !== undefined && drawn.type !== "frame") refuse("definition", at(node.$part, "root.type"), oneOf(["frame"]))
   checkedProps(drawn.type, place, node.place, at(field, "place"), scope)
-  return {
+  const own = (drawn.children ?? []).map((layer) => ({ layer, named: () => [], at: at(node.$part, "root.children") }))
+  const children = held === undefined ? undefined : distinct(held, own)
+  const placed = {
     ...drawn,
     props: { ...drawn.props, ...place },
     ...(children === undefined ? {} : { children: [...(drawn.children ?? []), ...children] }),
   }
+  return { ...root, layer: placed }
 }
 
-function rows(node: RepeatNode, scope: Scope, field: string): readonly Layer[] {
+function rows(node: RepeatNode, scope: Scope, field: string): readonly Drawn[] {
   const items = slotOf(scope, node.$repeat) as readonly unknown[]
   const slot = scope.slots[node.$repeat] as ListSlot
   const seen = new Set<string>()
@@ -314,11 +357,11 @@ function rows(node: RepeatNode, scope: Scope, field: string): readonly Layer[] {
     const keyed = `${scope.site}${node.$repeat}:${key}`
     const drawn = expandNode(node.node, { ...scope, row, site: `${keyed}/` }, at(field, "node"))
     if (drawn.length === 0) counted(scope)
-    return drawn.map((each) => ({ ...each, key: keyed }))
+    return drawn.map((each): Drawn => ({ ...each, layer: { ...each.layer, key: keyed }, row: true }))
   })
 }
 
-function expandNode(node: DefinitionNode, scope: Scope, field: string): readonly Layer[] {
+function expandNode(node: DefinitionNode, scope: Scope, field: string): readonly Drawn[] {
   if ("$repeat" in node) return rows(node, scope, field)
   if (!holds(node.$when, scope)) return []
   return ["$part" in node ? part(node, scope, field) : layer(node, scope, field)]
@@ -328,7 +371,7 @@ export function expand(
   definition: Definition,
   props?: unknown,
   parts?: Parts,
-  resolve: Resolve = (found) => found,
+  resolve: Resolve = asGiven,
 ): Expanded | InstanceFault {
   return caught(() => {
     const read = readOnce(definition, parts)
@@ -345,6 +388,10 @@ export function expand(
       count: { layers: 0, bytes: 0 },
       site: "",
     }
-    return { layer: expandNode(read.root, scope, "root")[0]!, props: values }
+    const layer = expandNode(read.root, scope, "root")[0]!.layer
+    if (read.kind === "block" && layer.type !== "frame") refuse("definition", "root.type", oneOf(["frame"]))
+    const size = storedBytes(read.definition, read.v, values)
+    if (size >= limits.row) refuse("props", "", { code: "stored", most: limits.row - 1, size })
+    return { layer, props: values }
   })
 }

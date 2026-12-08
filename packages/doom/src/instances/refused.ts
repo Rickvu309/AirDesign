@@ -31,18 +31,7 @@ export const recordOf = (raw: unknown): Readonly<Record<string, unknown>> | unde
 export const at = (field: string, key: string | number): string =>
   typeof key === "number" ? `${field}[${String(key)}]` : field === "" ? key : `${field}.${key}`
 
-const under = (field: string, inner: string): string =>
-  inner === "" ? field : inner.startsWith("[") ? `${field}${inner}` : `${field}.${inner}`
+const control =
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/
 
-export function mapped<T>(list: readonly unknown[], field: string, read: (each: unknown) => T): T[] {
-  const out: T[] = []
-  let index = 0
-  try {
-    for (; index < list.length; index += 1) out.push(read(list[index]))
-  } catch (thrown) {
-    if (thrown instanceof Refused)
-      throw new Refused({ ...thrown.fault, field: under(at(field, index), thrown.fault.field) })
-    throw thrown
-  }
-  return out
-}
+export const unsafe = (raw: string): boolean => control.test(raw)

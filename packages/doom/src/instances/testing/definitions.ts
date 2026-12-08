@@ -52,11 +52,5 @@ export const partsWith =
   (name) =>
     Object.hasOwn(held, name) ? held[name] : parts(name)
 
-const isAlias = (value: string): boolean => value.length > 2 && value.startsWith("{") && value.endsWith("}")
-
-export const resolve = (value: unknown): unknown => {
-  if (typeof value === "string") return isAlias(value) ? 8 : value
-  if (Array.isArray(value)) return value.map(resolve)
-  if (typeof value !== "object" || value === null) return value
-  return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, resolve(each)]))
-}
+export const resolve = (value: unknown): unknown =>
+  JSON.parse(JSON.stringify(value), (_, each: unknown) => (typeof each === "string" && each.startsWith("{") ? 8 : each))
