@@ -3,7 +3,7 @@ import path from "node:path"
 
 import { layoutFor } from "./judge-part-layouts.mjs"
 import { partCatalog, partPage } from "./judge-parts.mjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 
 const picturesOn = (doom, fold, slide) =>
   doom

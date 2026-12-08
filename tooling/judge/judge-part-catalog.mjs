@@ -1,6 +1,6 @@
-import explainValues from "../packages/taste/files/variables/by-need/explain.json" with { type: "json" }
-import showValues from "../packages/taste/files/variables/by-need/show.json" with { type: "json" }
-import { packageBuild } from "./package-build.mjs"
+import explainValues from "../../packages/taste/files/variables/by-need/explain.json" with { type: "json" }
+import showValues from "../../packages/taste/files/variables/by-need/show.json" with { type: "json" }
+import { packageBuild } from "../../scripts/package-build.mjs"
 import { widths } from "./judge-part-layouts.mjs"
 
 export { widths }

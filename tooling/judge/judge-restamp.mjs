@@ -5,9 +5,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { paintedProofs, spaceChange } from "./judge-spaces.mjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const verdictsDir = "packages/taste/files/verdicts"
 
 const run = (command, args, cwd) =>
@@ -368,7 +368,7 @@ export async function restamp(judgedAt) {
       try {
         then = JSON.parse(
           run(process.execPath, [
-            path.join(repo, "scripts/judge-blocks.mjs"),
+            path.join(repo, "tooling/judge/judge-blocks.mjs"),
             "drawings",
             scratch,
             ...blocks,

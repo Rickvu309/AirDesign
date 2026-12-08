@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { restamped } from "./judge-restamp.mjs"
-import { propertyParameters } from "./property-seed.mjs"
+import { propertyParameters } from "../../scripts/property-seed.mjs"
 
 const parameters = (test, index, numRuns) =>
   propertyParameters({ env: process.env, parameters: { numRuns }, file: fileURLToPath(import.meta.url), test, index })
