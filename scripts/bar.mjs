@@ -169,14 +169,29 @@ const missing = (error) => String(error.stderr ?? error.message).includes("HTTP 
 export const contents = (repository, sha, file) =>
   `repos/${repository}/contents/${file.split("/").map(encodeURIComponent).join("/")}?ref=${sha}`
 
-const githubText = (repository) => (sha, file) => {
-  try {
-    return github([contents(repository, sha, file), "-H", "Accept: application/vnd.github.raw"])
-  } catch (error) {
-    if (missing(error)) return undefined
-    throw error
+const escapeFlag = "--allow-escape-sequences"
+
+export const rawFlags = (help) => (help.includes(escapeFlag) ? [escapeFlag] : [])
+
+let flagsRead
+const ghRawFlags = () => (flagsRead ??= rawFlags(ghApi(["--help"])))
+
+export const githubText =
+  (repository, api = github, flags = ghRawFlags) =>
+  (sha, file) => {
+    try {
+      return api([contents(repository, sha, file), "-H", "Accept: application/vnd.github.raw", ...flags()])
+    } catch (error) {
+      if (missing(error)) return undefined
+      throw error
+    }
   }
-}
+
+export const printable = (line) =>
+  line.replace(
+    /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g,
+    (mark) => `\\u${mark.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  )
 
 const jsonFrom = (text) => (sha, file) => {
   try {
@@ -204,7 +219,17 @@ const reader = (text, fork, head) => (file) => ({
 
 const metricsAt = (json, sha) => metricsFrom((file) => json(sha, file))
 
-export const readReasons = ({ text, fork, head, listed }) => {
+const remembered = (text) => {
+  const seen = new Map()
+  return (sha, file) => {
+    const key = `${sha}:${file}`
+    if (!seen.has(key)) seen.set(key, text(sha, file))
+    return seen.get(key)
+  }
+}
+
+export const readReasons = ({ text: read, fork, head, listed }) => {
+  const text = remembered(read)
   const json = jsonFrom(text)
   const changedFiles = listed.flatMap((file) => [file.name, file.before].filter((name) => name != null))
   const baseMetrics = metricsAt(json, fork)
@@ -361,16 +386,17 @@ export const readLocal = (root) => {
 const areasLine = (files) => `Areas: ${areasOf(files).join(", ") || "none"}.`
 
 const self = fileURLToPath(import.meta.url)
+const say = (line) => console.log(printable(line))
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const [repository, number] = process.argv.slice(2)
   try {
     const read = readPull(repository, number)
     const result = verdict(read)
-    for (const line of result.lines) console.log(line)
-    if (beforeAfterLine(read.shown) && !read.shown.needed) console.log(beforeAfterLine(read.shown))
-    for (const fault of read.body) console.log(`Body: ${fault}`)
+    for (const line of result.lines) say(line)
+    if (beforeAfterLine(read.shown) && !read.shown.needed) say(beforeAfterLine(read.shown))
+    for (const fault of read.body) say(`Body: ${fault}`)
     if (read.body.length > 0) {
-      console.log(`Set the fixed body with pnpm pr-body ${number} <file>. It runs these checks before it writes.`)
+      say(`Set the fixed body with pnpm pr-body ${number} <file>. It runs these checks before it writes.`)
       process.exitCode = 1
     }
     const comments = result.lowers ? commentsFrom(github(commentsArgs(repository, number))) : []
@@ -379,18 +405,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       head: read.head,
       countersign: countersignFor(comments, read.head),
     })
-    if (signed.line !== undefined) console.log(signed.line)
+    if (signed.line !== undefined) say(signed.line)
     if (!signed.pass) process.exitCode = 1
     if (result.refused) {
-      console.log(`Refused at ${read.head}: a countersign cannot pass a refusal. Fix each one above and push.`)
+      say(`Refused at ${read.head}: a countersign cannot pass a refusal. Fix each one above and push.`)
       process.exitCode = 1
     }
     if (read.wrongBase !== undefined) {
-      console.log(`Wrong base: ${read.wrongBase}`)
+      say(`Wrong base: ${read.wrongBase}`)
       process.exitCode = 1
     }
-    console.log(areasLine(read.changedFiles))
-    if (titleVerdict(read.title) !== undefined) console.log(`Long title: ${titleVerdict(read.title)}.`)
+    say(areasLine(read.changedFiles))
+    if (titleVerdict(read.title) !== undefined) say(`Long title: ${titleVerdict(read.title)}.`)
     const { add, remove } = labelChanges({ result, ...read })
     const issue = `repos/${repository}/issues/${number}/labels`
     for (const label of process.argv.includes("--label") ? remove : []) {
@@ -398,18 +424,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
         github(["-X", "DELETE", `${issue}/${label}`])
       } catch (error) {
         if (!missing(error))
-          console.log(`The label ${label} could not be removed: ${String(error.stderr ?? error.message).trim()}`)
+          say(`The label ${label} could not be removed: ${String(error.stderr ?? error.message).trim()}`)
       }
     }
     for (const label of process.argv.includes("--label") ? add : []) {
       try {
         github(["-X", "POST", issue, "-f", `labels[]=${label}`])
       } catch (error) {
-        console.log(`The label ${label} could not be added: ${String(error.stderr ?? error.message).trim()}`)
+        say(`The label ${label} could not be added: ${String(error.stderr ?? error.message).trim()}`)
       }
     }
   } catch (error) {
-    console.error(error.message)
+    console.error(printable(error.message))
     process.exit(1)
   }
 }

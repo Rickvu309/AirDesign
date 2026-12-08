@@ -40,8 +40,10 @@ const summary = (looks) => {
   return `${listed(looks.map(({ look }) => look))}: ${listed(findings)}`
 }
 
-export const goldLowerings = (file, { base, head }) => {
-  if (!goldFile.test(file) || head === undefined) return []
+export const goldLowerings = (file, read) => {
+  if (!goldFile.test(file)) return []
+  const { base, head } = read
+  if (head === undefined) return []
   const before = parsed(base)
   const after = parsed(head)
   if (before === undefined || after === undefined) {
