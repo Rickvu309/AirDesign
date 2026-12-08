@@ -21,7 +21,7 @@ export const iconKind = {
     const styled = lineIcon(name)
       ? { ...look, stroke: look.stroke ?? "accent1", strokeWidth: look.strokeWidth ?? weight }
       : look
-    kit.place(styled, box, { name })
+    return { look: styled, box, geometry: { name } }
   },
   update: (geometry, look) => {
     if (look.icon === undefined) return {}

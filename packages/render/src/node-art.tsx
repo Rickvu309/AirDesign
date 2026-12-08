@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { memo, useId, type CSSProperties, type ReactNode } from "react"
-import { IconArt } from "./icon-art.js"
-import { iconNodes } from "./icon-nodes.js"
+import { kindArt } from "./kind-paint.js"
 import { InnerShadowFilter } from "./inner-shadow.js"
 import { effectLook, type ShadowFrom } from "./node-effects.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
@@ -70,14 +69,13 @@ export const NodeArt = memo(function NodeArt({
   const onlyFill = node.fills.length === 1 ? node.fills[0] : undefined
   const pathFill = geometry?.kind === "path" && onlyFill?.kind === "solid" ? onlyFill : undefined
   const seamStroke = geometry?.kind === "path" && geometry.fillStroke && node.opacity === 1 && pathFill?.opacity === 1
-  const painted = node.fills.length > 0 && geometry?.kind !== "line" && geometry?.kind !== "icon"
+  const painted = node.fills.length > 0 && geometry?.kind !== "line" && !doom.ownsArt(geometry)
   const typing = host?.id === node.id && node.text !== null
   const from: ShadowFrom = painted ? (boxy ? "box" : "outline") : typing ? "typing" : "contents"
   const filterId = useId()
   const look = effectLook(node.effects, from, `inner-shadow${filterId.replace(/[^\w-]/g, "-")}`)
   const round = geometry?.kind === "ellipse" ? "50%" : node.radius.map((corner) => `${String(corner)}px`).join(" ")
   const clipped = !boxy && outline.fill !== null ? `path("${outline.fill}")` : undefined
-  const icon = geometry?.kind === "icon" ? iconNodes(geometry.name) : undefined
   const missing =
     waiting !== undefined && node.fills.some((paint) => paint.kind === "image" && assetUrl(paint.asset) === undefined)
   const unshown = missing && box.w >= labelWidth && box.h >= labelHeight
@@ -139,13 +137,7 @@ export const NodeArt = memo(function NodeArt({
             )}
           </div>
         ) : null}
-        {geometry?.kind === "icon" ? (
-          icon === undefined ? null : (
-            <IconArt node={node} artwork={icon} />
-          )
-        ) : (
-          <NodeStrokes node={node} outline={outline} />
-        )}
+        {doom.inKindTable(geometry) ? kindArt(node, geometry) : <NodeStrokes node={node} outline={outline} />}
       </div>
       {unshown ? <WaitingLabel text={waiting} /> : null}
       {(host?.id === node.id ? host.render(node) : null) ??

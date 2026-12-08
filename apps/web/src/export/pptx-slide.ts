@@ -11,6 +11,7 @@ import {
   type Frame,
   type Outline,
 } from "@/export/pptx-draw"
+import { kindXml } from "@/export/pptx-kinds"
 import { textBodyXml, type TextKit } from "@/export/pptx-text"
 
 export type Picture = {
@@ -289,7 +290,7 @@ function groupXml(kit: SlideKit, id: string, frame: Frame, child: Frame, inner: 
   )
 }
 
-function iconXml(node: Resolved, alpha: number, kit: SlideKit): string {
+export function iconXml(node: Resolved, alpha: number, kit: SlideKit): string {
   const embedded = kit.picture(iconKey(node.id))
   if (embedded === undefined) return ""
   const paint: Image = { kind: "image", asset: node.id, fit: "fill", opacity: 1 }
@@ -416,7 +417,8 @@ export function nodeXml(node: Resolved, alpha: number, kit: SlideKit): string {
   if (node.mask) return ""
   const opacity = alpha * node.opacity
   if (node.geometry?.kind === "line") return lineXml(node, opacity, kit)
-  if (node.geometry?.kind === "icon") return iconXml(node, opacity, kit)
+  const own = kindXml(node)
+  if (own !== undefined) return own.xml(node, opacity, kit)
   if (node.type !== "frame" || node.children.length === 0) return shapeXml(node, opacity, kit)
   const { box } = node
   const painted = node.fills.length > 0 || node.strokes.length > 0 || node.effects.length > 0

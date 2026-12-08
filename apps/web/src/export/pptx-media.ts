@@ -1,5 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { exportBaseName } from "@/export/export-file-name"
+import { kindXml } from "@/export/pptx-kinds"
 import { writePptx, type PptxSlide } from "@/export/pptx-package"
 import { assetKey, iconKey, type Picture } from "@/export/pptx-slide"
 
@@ -61,15 +62,6 @@ async function iconPicture(svg: string, w: number, h: number): Promise<Picture> 
   return { bytes, type: "png", w: w * scale, h: h * scale, svg: new TextEncoder().encode(svg) }
 }
 
-function iconSvg(page: Element, node: doom.Resolved): string | undefined {
-  const art = page.querySelector(`[data-node="${CSS.escape(node.id)}"] svg`)
-  if (art === null) return undefined
-  const copy = art.cloneNode(true) as SVGElement
-  copy.removeAttribute("style")
-  copy.setAttribute("xmlns", "http://www.w3.org/2000/svg")
-  return new XMLSerializer().serializeToString(copy)
-}
-
 export async function pptxFile(
   view: doom.Doom,
   slides: readonly PptxSlide[],
@@ -94,8 +86,9 @@ export async function pptxFile(
     want(slide.background)
     const walk = (node: doom.Resolved): void => {
       want(node.fills)
-      if (node.geometry?.kind === "icon") {
-        const svg = iconSvg(page, node)
+      const own = kindXml(node)
+      if (own !== undefined) {
+        const svg = own.svg(page, node)
         if (svg !== undefined) {
           const key = `${svg}|${node.box.w}|${node.box.h}`
           let load = icons.get(key)

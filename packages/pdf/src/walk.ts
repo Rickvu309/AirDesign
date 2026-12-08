@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import type { Content, Matrix } from "./content.js"
 import { paintBody } from "./fills.js"
 import type { EmbeddedFont } from "./fonts.js"
-import { paintIcon } from "./icons.js"
+import { paintKind } from "./kind-paint.js"
 import { paintBodyWithShadows } from "./shadows.js"
 import { paintStrokes } from "./strokes.js"
 import { pathOps } from "./svg-path.js"
@@ -45,7 +45,7 @@ function paintNode(walk: Walk, node: Resolved): void {
       const outline = doom.outlineOf(node)
       paintBodyWithShadows(into, node, () => paintBody(into, node, outline))
       paintStrokes(into, node, outline)
-      paintIcon(into, node)
+      paintKind(into, node)
     })
     paintText(into, node, walk.fonts)
     if (node.children.length === 0) return

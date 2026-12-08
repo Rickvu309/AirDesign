@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import type { PdfIcon, PdfInput } from "./input.js"
 import { isJpeg, type Jpeg, readJpeg } from "./jpeg.js"
+import { kindIcons } from "./kind-paint.js"
 import { type PdfObjects, type Ref, refText } from "./objects.js"
 import { decodePng, filtered, isPng, type Pixels } from "./pixels.js"
 import type { SvgArt } from "./svg-art.js"
@@ -19,11 +20,6 @@ export const rasterScale = 4
 
 type Need = { w: number; h: number; filtered: boolean }
 
-export function iconTint(node: doom.Resolved): doom.Hex | undefined {
-  const paint = node.strokes[0]
-  return paint?.kind === "solid" ? paint.color : undefined
-}
-
 const iconKey = (name: string, tint: doom.Hex | undefined) => `${name} ${tint ?? ""}`
 
 function gather(
@@ -33,10 +29,7 @@ function gather(
 ) {
   for (const node of nodes) {
     noteFills(node.fills, node.box, needs)
-    if (node.geometry?.kind === "icon") {
-      const tint = iconTint(node)
-      icons.set(iconKey(node.geometry.name, tint), [node.geometry.name, tint])
-    }
+    for (const [name, tint] of kindIcons(node)) icons.set(iconKey(name, tint), [name, tint])
     gather(node.children, needs, icons)
   }
 }

@@ -4,7 +4,7 @@ import { kindOf } from "../model/index.js"
 import type { NodeKind } from "../model/index.js"
 import { insertLinkedRun } from "../model/index.js"
 import { askedArrow, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
-import { inKindTable, kindRecord, ownsArt } from "../model/index.js"
+import { inKindTable, kindGeometry, kindRecord, ownsArt } from "../model/index.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "../model/index.js"
@@ -65,7 +65,11 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
   const geometry = propOf(node, "geometry")
   if (inKindTable(geometry)) {
     const shape = kindRecord(geometry.kind).update(geometry, intent).geometry
-    return shape === undefined ? undefined : ({ kind: geometry.kind, ...shape } as Geometry)
+    if (shape === undefined) return undefined
+    return (
+      kindGeometry(geometry.kind, shape) ??
+      stop("shape", node.id, "kind", "form", { code: "one-of", options: [geometry.kind] })
+    )
   }
   if (geometry?.kind === "path" && (intent.d !== undefined || intent.fillStroke !== undefined)) {
     return {

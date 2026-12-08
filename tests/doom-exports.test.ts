@@ -25,18 +25,18 @@ it("hands other packs only the Doom names they import", () => {
     NodeKind NodeType OrderKey Outline Paint Para Paragraphs Parts PictureProblem PixelSize PlacedBox PlaceholderVocabulary
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
     Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
-    Site SlideContent SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme
+    Site SlideContent SlideStart Span StartRules StrokeStyle TableGeometry TableKind Text TextPatch TextStyleName Theme
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
     copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckPictures deckTexts descendantsOf
     doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom expand familyOf fitShift flows foldToJson fontFace fontSamples
-    freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
+    freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
-    numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace
+    numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf ownsArt paintedFace
     paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pathFadeSteps pathSegments pictureFit pictureProblems
     placeArrowheads placeBox presetHolds presetOutline propOf props readColor readDefinition readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
