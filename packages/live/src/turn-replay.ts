@@ -211,7 +211,7 @@ export async function onStanding(
     if (made !== each) steps.set(name, { before: view, writes: made.edit.writes })
     next.push(made)
     prefix.set(name, { before: view, edit: made.edit })
-    const folded = shownAfter(view, made)
+    const folded = shownAfter(view, made, (name) => turned.has(name) || again.has(name))
     if (folded !== view) {
       provisional.set(folded.rev, name)
       if (turned.has(name)) mine.add(folded.rev)

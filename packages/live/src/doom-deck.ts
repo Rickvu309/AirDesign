@@ -84,7 +84,8 @@ export function connected(
   let kept = true
   let shownStatus: DeckStatus = { kind: "saved" }
   const watched = watchedRunsOf(clock)
-  const projection = queueProjection()
+  const reworks = (once: string) => turned.has(once)
+  const projection = queueProjection(reworks)
   let running: Promise<Synced> | undefined
   let wanted = false
   const listeners = new Set<() => void>()
@@ -317,12 +318,11 @@ export function connected(
         continue
       }
       const { refusal } = answer
-      const pressed = turned.get(once)
       if (
         refusal === "edit" &&
         head.edit.readBase === undefined &&
         catchingUpResolves(answer.refused) &&
-        pressed !== undefined
+        reworks(once)
       ) {
         if (!(await catchUp().catch(() => ({ ok: false }))).ok) return offline
         if (queue[0] !== head || (await standOnly(once))) {
