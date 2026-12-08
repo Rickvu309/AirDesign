@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 import { runToolingTests } from "./tooling-tests.mjs"
 import { cleanEnvironment, isInherited, stripInherited } from "./test-environment.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const fail = (message) => {
   throw new Error(message)
 }
@@ -105,7 +105,7 @@ execFileSync(
 )
 
 const config = (await import(pathToFileURL(path.join(root, "vitest.config.mts")).href)).default
-const cleaner = "scripts/vitest-clean-environment.mjs"
+const cleaner = "tooling/vitest/vitest-clean-environment.mjs"
 if (!config.test.setupFiles.includes(cleaner)) fail("vitest.config.mts does not strip the inherited environment")
 for (const project of config.test.projects) {
   if (project.extends !== true && !project.test.setupFiles?.includes(cleaner))

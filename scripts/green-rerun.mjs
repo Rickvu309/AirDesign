@@ -4,9 +4,9 @@ import os from "node:os"
 import path from "node:path"
 import { failedScripts, failedTests } from "./failed-tests.mjs"
 import { replayVariable } from "./property-seed.mjs"
-import { cleanEnvironment } from "./test-environment.mjs"
+import { cleanEnvironment } from "../tooling/vitest/test-environment.mjs"
 
-const harness = ["scripts/property-count.mjs", "scripts/property-seed.mjs"]
+const harness = ["tooling/vitest/property-count.mjs", "scripts/property-seed.mjs"]
 const toolingTest = /^(?:(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs|tooling\/.+\.js)$/
 const browserSpec = /^tests\/browser\//
 const journeySpec = /^tests\/journeys\//
@@ -24,7 +24,7 @@ const namePattern = (name) =>
 export const rerunCommand = (test) => {
   const env = test.replay === undefined ? {} : { [replayVariable]: JSON.stringify(test.replay) }
   if (toolingTest.test(test.file) && test.name === wholeFile)
-    return { browser: false, command: "node", args: ["scripts/tooling-tests.mjs", test.file], env }
+    return { browser: false, command: "node", args: ["tooling/vitest/tooling-tests.mjs", test.file], env }
   if (browserSpec.test(test.file) || journeySpec.test(test.file))
     return {
       browser: true,
@@ -94,7 +94,10 @@ export const greenRerun = ({ root, run, now = Date.now, say = () => {}, home = o
         return failed
       }
       if (args[0] === "worktree" && args[1] === "add")
-        for (const file of harness) fs.copyFileSync(path.join(root, file), path.join(dir, file))
+        for (const file of harness) {
+          fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true })
+          fs.copyFileSync(path.join(root, file), path.join(dir, file))
+        }
     }
     const ready = { dir, browser: browser || known?.browser === true }
     trees.set(at, ready)

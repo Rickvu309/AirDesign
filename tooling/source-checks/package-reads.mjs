@@ -7,7 +7,7 @@ import { packageFolder } from "../../scripts/package-build.mjs"
 
 export const loader = "scripts/package-build.mjs"
 const loaderName = "packageBuild"
-const kept = new Set([loader, "scripts/source-only.mjs", ".railway/railway.ts"])
+const kept = new Set([loader, "tooling/vitest/source-only.mjs", ".railway/railway.ts"])
 const code = /\.(?:[cm]?[jt]sx?)$/
 const testCode = /\.test\.[cm]?[jt]sx?$|(^|\/)[\w-]*fixtures\//
 const buildPath = /(?:apps|packages)\/[\w-]+\/dist\/[\w./-]*\.js\b|["'`]dist\/[\w./-]*\.js["'`]/

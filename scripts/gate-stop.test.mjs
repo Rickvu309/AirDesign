@@ -43,7 +43,11 @@ for (const [signal, code] of [
   })
 }
 
-fs.cpSync(path.join(source, "scripts"), path.join(root, "scripts"), { recursive: true })
+for (const folder of ["scripts", "tooling"])
+  fs.cpSync(path.join(source, folder), path.join(root, folder), {
+    recursive: true,
+    filter: (file) => !file.includes("node_modules"),
+  })
 fs.symlinkSync(path.join(source, "node_modules"), path.join(root, "node_modules"), "dir")
 put(".node-version", "24\n")
 put("pnpm-workspace.yaml", "packages: []\n")

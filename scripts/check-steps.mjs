@@ -97,7 +97,7 @@ const gateTests = ({ tests }, [name, command, , env]) =>
     : undefined
 
 const gateTooling = ({ tooling }, [name]) =>
-  tooling?.length ? [name, "node", ["scripts/tooling-tests.mjs", ...tooling]] : undefined
+  tooling?.length ? [name, "node", ["tooling/vitest/tooling-tests.mjs", ...tooling]] : undefined
 
 const stormReaches = ["packages/doom", "packages/live"]
 

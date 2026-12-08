@@ -40,12 +40,12 @@ same(
 same(
   "a script test reruns through the tooling runner",
   rerunCommand({ file: "scripts/land.test.mjs", name: "(the whole file)", error: "" }).args,
-  ["scripts/tooling-tests.mjs", "scripts/land.test.mjs"],
+  ["tooling/vitest/tooling-tests.mjs", "scripts/land.test.mjs"],
 )
 same(
   "a script test in a tooling folder reruns through the tooling runner",
   rerunCommand({ file: "tooling/land/land.test.mjs", name: "(the whole file)", error: "" }).args,
-  ["scripts/tooling-tests.mjs", "tooling/land/land.test.mjs"],
+  ["tooling/vitest/tooling-tests.mjs", "tooling/land/land.test.mjs"],
 )
 same(
   "a Vitest file that failed whole reruns whole",
