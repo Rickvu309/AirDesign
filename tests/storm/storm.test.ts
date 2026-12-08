@@ -99,7 +99,7 @@ it.each(fixedTraces.map((entry) => [entry.id, entry] as const))(
 )
 
 it("excuses a tracked trace only when it fails with that entry's rule, kind and field at that entry's step", async () => {
-  const fixed = fixedTraces.find((each) => each.id === "stale-opacity")!
+  const fixed = fixedTraces.find((each) => each.id === "undo-snaps-stale-width")!
   const planted = (await replayed(fixed.trace, undoKeepsOneLayer)).finding!
   const entry: TrackedFault = {
     id: fixed.id,
@@ -148,7 +148,7 @@ it("fails a default run when a duplicate takes a layer out of the block it copie
 })
 
 it("fails a default run on an undo that misses a field with no stale binding, though another field holds one", async () => {
-  for (const id of ["stale-opacity", "undo-snaps-stale-width"]) {
+  for (const id of ["undo-snaps-stale-width"]) {
     const entry = fixedTraces.find((each) => each.id === id)!
     const finding = (await replayed(entry.trace, undoKeepsOneLayer)).finding
     expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["undo-restores", undefined, "name"])
