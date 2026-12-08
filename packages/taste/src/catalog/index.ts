@@ -22,8 +22,8 @@ import { newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthThatFits } from "./width-that-fits.js"
-import { definitions } from "./block-list.js"
-import { definitionNamed, isRetired } from "./block-names.js"
+import type { definitions } from "./block-list.js"
+import { blockDefinitions, definitionNamed, isRetired } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
@@ -34,7 +34,7 @@ import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
-export { blockDefinitions, definitionNamed, isRetired } from "./block-names.js"
+export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 
 let defaultVariables: Variables | undefined
 const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
@@ -89,7 +89,7 @@ function listed(definition: Definition, variables: Variables, theme: Theme): Lis
 
 export function blocks(variables: Variables = defaults(), theme = newDeckTheme) {
   const cache = listedCacheFor(variables, theme)
-  cache.all ??= definitions.map((definition) => listed(definition, variables, theme))
+  cache.all ??= [...blockDefinitions.values()].map((definition) => listed(definition, variables, theme))
   return [...cache.all]
 }
 
@@ -195,7 +195,7 @@ function spellingDistance(from: string, to: string): number {
 }
 
 function closestBlocks(name: string): readonly string[] {
-  const ranked = definitions
+  const ranked = [...blockDefinitions.values()]
     .map((each) => ({ name: each.name, distance: spellingDistance(name, each.name) }))
     .sort((left, right) => left.distance - right.distance || (left.name < right.name ? -1 : 1))
   const best = ranked[0]!.distance

@@ -1,0 +1,59 @@
+import type * as doom from "@airdesign/doom"
+import { blocksOnDeck, loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
+import { useEffect, useState } from "react"
+import { designCopy } from "@/copy/design-copy"
+import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
+import { tellRefusal } from "./refusal-told"
+
+const named = new WeakMap<doom.Doom, readonly string[]>()
+
+function blocksOf(view: doom.Doom): readonly string[] {
+  const held = named.get(view)
+  if (held !== undefined) return held
+  const names = blocksOnDeck(view)
+  named.set(view, names)
+  return names
+}
+
+const namesOf = (view: doom.Doom): string => blocksOf(view).join(" ")
+
+export const loadDeckBlocks = (view: doom.Doom): Promise<void> => loadBlocks(blocksOf(view))
+
+export function useDeckBlocks(client: LiveView): { readonly loading: boolean; readonly held: () => boolean } {
+  const names = useDoomSlice(client, namesOf)
+  const missing = names === "" ? "" : unloadedBlocks(names.split(" ")).join(" ")
+  const [failed, setFailed] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (missing === "") return
+    let live = true
+    loadBlocks(missing.split(" ")).then(
+      () => {
+        if (live) setAttempt((count) => count + 1)
+      },
+      () => {
+        if (live) setFailed(missing)
+      },
+    )
+    return () => {
+      live = false
+    }
+  }, [missing, attempt])
+  const stuck = failed !== null && failed === missing
+  const retry = () => {
+    setFailed(null)
+    setAttempt((count) => count + 1)
+  }
+  useEffect(() => {
+    if (!stuck) return
+    window.addEventListener("online", retry)
+    return () => window.removeEventListener("online", retry)
+  }, [stuck])
+  const held = () => {
+    if (unloadedBlocks(blocksOf(client.view())).length === 0) return false
+    tellRefusal(designCopy.themeBlocksFailed)
+    retry()
+    return true
+  }
+  return { loading: missing !== "" && !stuck, held }
+}

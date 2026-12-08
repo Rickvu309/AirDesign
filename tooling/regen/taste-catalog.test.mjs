@@ -63,6 +63,7 @@ test("a new block folder is listed under its folder's need, its name kept, and a
         `packages/taste/src/catalog/by-need/plan.ts`,
         `${measureFolder}/by-need/plan.ts`,
         `${fixtureFolder}/by-need/plan.ts`,
+        `packages/taste/src/catalog/block-loaders.ts`,
         blockNames,
       ],
     )
@@ -80,8 +81,24 @@ test("a new block folder is listed under its folder's need, its name kept, and a
       read(`${fixtureFolder}/by-need/plan.ts`),
       /^import \{ thirtySixtyNinety \} from "\.\.\/\.\.\/\.\.\/blocks\/plan\/thirty-sixty-ninety\/testing\/fixture\.js"$/m,
     )
+    assert.match(
+      read(`packages/taste/src/catalog/block-loaders.ts`),
+      /^ {2}plan: \{\n {4}"30-60-90": \(\) => import\("\.\.\/blocks\/plan\/thirty-sixty-ninety\/block\.js"\),\n {4}agenda: /m,
+    )
     assert.equal(read(blockNames), `{\n  "30-60-90": "30-60-90",\n  "agenda": "agenda",\n  "zz-old": null\n}\n`)
     assert.deepEqual(catalogStale(root), [])
+  }))
+
+test("a block the slide starts draw is bundled with the browser's catalog instead of loaded on demand", () =>
+  inScratch(({ root, write, read }) => {
+    write(`${blockFolder}/prove/table/block.ts`, block("table", "table"))
+    writeCatalog(root)
+    const loaders = read(`packages/taste/src/catalog/block-loaders.ts`)
+    assert.match(
+      loaders,
+      /^import \{ table \} from "\.\.\/blocks\/prove\/table\/block\.js"\n\nexport const bundledBlocks = \{\n {2}table: \["prove", table\] as const,\n\}\n/,
+    )
+    assert.match(loaders, /^ {2}prove: \{\},$/m)
   }))
 
 test("a block file that does not export its own name is refused with the fix", () =>
@@ -112,6 +129,10 @@ test("a block written as a definition file is listed through the data block adap
     assert.equal(
       read(`packages/taste/src/catalog/by-need/plan.ts`),
       'import { dataBlock, inNeed } from "../../families/kit/index.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\nimport roadmap from "../../blocks/plan/roadmap/block.json" with { type: "json" }\n\nexport const plan = inNeed("plan", [agenda, dataBlock(roadmap)])\n',
+    )
+    assert.match(
+      read(`packages/taste/src/catalog/block-loaders.ts`),
+      /^ {4}roadmap: \(\) => import\("\.\.\/blocks\/plan\/roadmap\/block\.json", \{ with: \{ type: "json" \} \}\),$/m,
     )
     assert.equal(read(blockNames), `{\n  "agenda": "agenda",\n  "roadmap": "roadmap",\n  "zz-old": null\n}\n`)
     assert.deepEqual(catalogStale(root), [])

@@ -1,5 +1,6 @@
 import {
   deckOf,
+  type Doom,
   type Node,
   onDeck,
   type PlacementRules,
@@ -42,6 +43,15 @@ function withoutMonoBindings(tree: TreeNode): TreeNode {
       : { props: { ...props, bound: Object.fromEntries(kept) } }),
     ...(children === undefined ? {} : { children }),
   }
+}
+
+export function blocksOnDeck(fold: Doom): readonly string[] {
+  const names = new Set<string>()
+  for (const node of fold.nodes.values()) {
+    const origin = propOf(node, "origin")
+    if (origin !== undefined && onDeck(fold.nodes, node.id)) names.add(origin.block)
+  }
+  return [...names]
 }
 
 export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, { theme, size }) {

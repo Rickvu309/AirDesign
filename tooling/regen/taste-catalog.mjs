@@ -19,9 +19,11 @@ export const blockNames = `${taste}/files/blocks/names.json`
 export const needs = ["compare", "explain", "plan", "prove", "show", "state"]
 export const blockList = (need) => `${taste}/src/catalog/by-need/${need}.ts`
 export const perBlockList = (folder, need) => `${folder}/by-need/${need}.ts`
+export const blockLoaders = `${taste}/src/catalog/block-loaders.ts`
 
 export const catalogWrites = [
   ...needs.map(blockList),
+  blockLoaders,
   ...perBlockFolders.flatMap((folder) => needs.map((need) => perBlockList(folder, need))),
   partList,
   partVariables,
@@ -106,6 +108,38 @@ const listImport = ({ need, stem, ident, data }) =>
     ? `import ${ident} from "../../blocks/${need}/${stem}/block.json" with { type: "json" }`
     : `import { ${ident} } from "../../blocks/${need}/${stem}/block.js"`
 const listEntry = ({ ident, data }) => (data ? `dataBlock(${ident})` : ident)
+export const bundledBlocks = new Set(["table"])
+const loaderEntry = ({ need, stem, name, data }) => {
+  const load = data
+    ? `import("../blocks/${need}/${stem}/block.json", { with: { type: "json" } }),`
+    : `import("../blocks/${need}/${stem}/block.js"),`
+  const line = `    ${keyOf(name)}: () => ${load}`
+  return line.length <= 120 ? line : `    ${keyOf(name)}: () =>\n      ${load}`
+}
+const loaders = (blocks) => {
+  const bundled = blocks.filter(({ name, data }) => bundledBlocks.has(name) && !data)
+  const loaded = blocks.filter((block) => !bundled.includes(block))
+  return [
+    ...(bundled.length === 0
+      ? []
+      : [
+          ...bundled.map(({ need, stem, ident }) => `import { ${ident} } from "../blocks/${need}/${stem}/block.js"`),
+          "",
+        ]),
+    record(
+      "export const bundledBlocks = ",
+      bundled.map(({ name, need, ident }) => [name, `["${need}", ${ident}] as const`]),
+    ),
+    "",
+    "export const blockLoaders = {",
+    ...needs.flatMap((need) => {
+      const own = loaded.filter((block) => block.need === need)
+      return own.length === 0 ? [`  ${need}: {},`] : [`  ${need}: {`, ...own.map(loaderEntry), "  },"]
+    }),
+    "}",
+    "",
+  ].join("\n")
+}
 const ownPath =
   (folder) =>
   ({ need, stem }) =>
@@ -162,6 +196,7 @@ export const catalog = (root) => {
       )
     }
   }
+  files.set(blockLoaders, loaders(blocks))
   const parts = partsIn(root).map((stem) => ({ stem, ident: camelCase(stem) }))
   files.set(
     partList,

@@ -13,6 +13,7 @@ import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
+import { loadDeckBlocks } from "./deck-blocks"
 import { toldDeck } from "./refusal-told"
 
 export type EditorClient = Pick<
@@ -106,6 +107,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       const view = opened.deck.view()
       const slides = doom.slidesOf(view).map((slide) => slide.id)
       await warmDoomFonts(document, view, slides, openingFontWait).catch(() => undefined)
+      void loadDeckBlocks(view).catch(() => undefined)
       if (!current || gone) return
       setOpening({ status: "ready", deck: toldDeck(opened.deck), id: deck })
     })
