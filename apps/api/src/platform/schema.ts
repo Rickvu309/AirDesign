@@ -5,7 +5,7 @@ import { migrations } from "./migrations.js"
 
 export const migrationLock = 720481136
 
-export type Applied = { readonly applied: number; readonly at: number }
+type Applied = { readonly applied: number; readonly at: number }
 
 async function underLock<T>(db: Client, work: () => Promise<T>): Promise<T> {
   await db.query("begin")

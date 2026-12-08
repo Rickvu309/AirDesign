@@ -6,13 +6,13 @@ export const pageNet = pinnedNet(
   "Mozilla/5.0 (compatible; AirDesign-logo-fetch/1)",
 )
 
-export const leastIconSide = 64
+const leastIconSide = 64
 
 const pageCap = 600_000
 const manifestCap = 100_000
 const iconTries = 3
 
-export type SiteIcon = {
+type SiteIcon = {
   readonly href: string
   readonly size: number
   readonly vector: boolean

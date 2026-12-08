@@ -4,7 +4,7 @@ import { BlockList, isIP } from "node:net"
 
 export type Resolved = { readonly address: string; readonly family: 4 | 6 }
 
-export type NetAnswer = {
+type NetAnswer = {
   readonly status: number
   readonly location: string | undefined
   readonly length: number | undefined

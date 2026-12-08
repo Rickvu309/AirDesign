@@ -1,6 +1,6 @@
 import { Client, type Notification } from "pg"
 
-export type Topic = "aira" | { readonly deck: string }
+type Topic = "aira" | { readonly deck: string }
 
 const deckOf = (payload: string | undefined) => payload?.slice(0, payload.lastIndexOf(":")) ?? ""
 

@@ -2,7 +2,7 @@ import { acceptedMedia, limits, mediaTypes, type MediaType } from "@airdesign/do
 import { cutToInk } from "./picture-ink.js"
 import { collected, pinnedAddress, pinnedNet, type PinnedNet } from "./pinned-net.js"
 
-export type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout"
+type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout"
 
 export type FetchedImage =
   | {
@@ -15,11 +15,11 @@ export type FetchedImage =
     }
   | { readonly ok: false; readonly refusal: FetchRefusal }
 
-export type FetchedBytes =
+type FetchedBytes =
   | { readonly ok: true; readonly bytes: Uint8Array; readonly url: URL; readonly status: number }
   | { readonly ok: false; readonly refusal: FetchRefusal }
 
-export const imageWait = 10_000
+const imageWait = 10_000
 
 export const nodeNet = pinnedNet(mediaTypes.join(", "), "AirDesign-image-fetch/1")
 
