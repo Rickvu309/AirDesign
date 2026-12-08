@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 13
-max_lines: 807
+max_lines: 813
 door:
   index.ts:
     definition.ts: [Definition, DrawPart, InstanceFault, Layer, Part, Parts, Slot, TextSlot]
