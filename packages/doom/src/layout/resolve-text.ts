@@ -1,9 +1,9 @@
 import { ellipsized } from "./text-ellipsis.js"
 import type { Measure, Measured } from "./measure.js"
 import type { Area } from "./preset-geometry.js"
-import type { ResolvedLine, ResolvedText } from "../resolved.js"
-import type { Text } from "../text.js"
-import type { Theme } from "../theme.js"
+import type { ResolvedLine, ResolvedText } from "../model/resolved.js"
+import type { Text } from "../model/text.js"
+import type { Theme } from "../model/theme.js"
 
 export function resolveText(text: Text, theme: Theme, area: Area, measure: Measure): ResolvedText {
   const natural = measure(text, theme, area.w)

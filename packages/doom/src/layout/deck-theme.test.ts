@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { deckOf } from "../deck-of.js"
-import { readTheme } from "../theme.js"
+import { deckOf } from "../model/deck-of.js"
+import { readTheme } from "../model/theme.js"
 import { measure } from "../testing/doom-fixtures-art.js"
 import { doomFromTree } from "../history/doom-tree.js"
 import { isRefusal } from "../index.js"
 import { resolveSlide } from "./resolve-slide.js"
 import { hex, ids, sampleDeck, tryLand } from "../testing/sample-deck.js"
-import { textFromMarkdown } from "../markdown.js"
+import { textFromMarkdown } from "../model/markdown.js"
 import { testTheme } from "../testing/theme.js"
 
 const keynote = {

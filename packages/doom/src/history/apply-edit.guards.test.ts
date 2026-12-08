@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { limits } from "../limits.js"
-import { orderKeyBetween } from "../order-key.js"
+import { limits } from "../model/limits.js"
+import { orderKeyBetween } from "../model/order-key.js"
 import { applyEdit, countsOf, emptyDoom, isRefusal, nodeId, rev, type Doom, type Write } from "../index.js"
 import { invert } from "./invert.js"
 import { elementsOnDeck } from "../testing/elements-on-deck.js"

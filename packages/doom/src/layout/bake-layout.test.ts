@@ -3,7 +3,7 @@ import { type Doom, type Layout, type NodeId, bakeLayout, solveLayout } from "..
 import { block, column, label, measure, padding, plainTheme, row, spot } from "../testing/doom-fixtures-art.js"
 import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import { land } from "../testing/sample-deck.js"
-import { propOf } from "../doom-walk.js"
+import { propOf } from "../model/doom-walk.js"
 
 function grown(children: readonly TreeNode[]) {
   const made = doomFromTree({ theme: plainTheme, slides: [{ children }] })

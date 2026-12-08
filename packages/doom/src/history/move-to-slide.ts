@@ -1,13 +1,23 @@
-import { wrapRotation } from "../angle.js"
-import type { Node, Doom, Write } from "../doom.js"
-import { boxOf, childrenOf, deckNode, descendantsOf, isLive, lockedIn, parentOf, propOf, upFrom } from "../doom-walk.js"
-import type { End, Geometry } from "../geometry.js"
-import type { NodeId } from "../ids.js"
-import { apply, contentMatrix, fitShift, identity } from "../matrix.js"
-import { type OrderKey, orderKeyBetween } from "../order-key.js"
+import { wrapRotation } from "../model/angle.js"
+import type { Node, Doom, Write } from "../model/doom.js"
+import {
+  boxOf,
+  childrenOf,
+  deckNode,
+  descendantsOf,
+  isLive,
+  lockedIn,
+  parentOf,
+  propOf,
+  upFrom,
+} from "../model/doom-walk.js"
+import type { End, Geometry } from "../model/geometry.js"
+import type { NodeId } from "../model/ids.js"
+import { apply, contentMatrix, fitShift, identity } from "../model/matrix.js"
+import { type OrderKey, orderKeyBetween } from "../model/order-key.js"
 import { type Landings, worldMatrix } from "./replant.js"
-import { isRefusal, type Refusal } from "../refusal.js"
-import type { Box, Point } from "../resolved.js"
+import { isRefusal, type Refusal } from "../model/refusal.js"
+import type { Box, Point } from "../model/resolved.js"
 
 type MoveToSlideOptions = {
   readonly boxes?: ReadonlyMap<NodeId, Box>

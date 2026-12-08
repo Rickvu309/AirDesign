@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { copiedMove, duplicateWrites } from "./copy-writes.js"
-import { childrenOf, parentOf, propOf } from "../doom-walk.js"
-import { nodeId } from "../ids.js"
-import { orderKeyBetween } from "../order-key.js"
+import { childrenOf, parentOf, propOf } from "../model/doom-walk.js"
+import { nodeId } from "../model/ids.js"
+import { orderKeyBetween } from "../model/order-key.js"
 import { box, create, ids, land, sampleDeck } from "../testing/sample-deck.js"
 
 const minted = () => {

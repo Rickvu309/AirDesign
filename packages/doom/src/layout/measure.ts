@@ -1,4 +1,4 @@
-import { graphemes } from "../graphemes.js"
+import { graphemes } from "../model/graphemes.js"
 import {
   type FontWidths,
   type Glyph,
@@ -9,12 +9,12 @@ import {
   spansOf,
   wordBoundary,
 } from "./line-breaks.js"
-import { paintedFace } from "../painted-face.js"
-import { listNumbers } from "../list-numbers.js"
-import { resolveColor } from "../color.js"
-import type { Px } from "../paint.js"
+import { paintedFace } from "../model/painted-face.js"
+import { listNumbers } from "../model/list-numbers.js"
+import { resolveColor } from "../model/color.js"
+import type { Px } from "../model/paint.js"
 import { lineBaseline } from "./line-baseline.js"
-import type { ResolvedLine } from "../resolved.js"
+import type { ResolvedLine } from "../model/resolved.js"
 import {
   type Cased,
   type CasedLook,
@@ -24,9 +24,9 @@ import {
   type Styled,
   shapedRuns,
 } from "./shaped-runs.js"
-import type { Para, Span, Text } from "../text.js"
+import type { Para, Span, Text } from "../model/text.js"
 import { estimateAdvance } from "./text-estimate.js"
-import { type Theme, textFont } from "../theme.js"
+import { type Theme, textFont } from "../model/theme.js"
 
 type WordFit = { readonly w: Px; readonly h: Px }
 export type Measured = {

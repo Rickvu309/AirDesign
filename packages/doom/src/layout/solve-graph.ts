@@ -1,6 +1,6 @@
-import type { NodeId } from "../ids.js"
-import type { GraphPlace, Track } from "../layout.js"
-import type { Node } from "../doom.js"
+import type { NodeId } from "../model/ids.js"
+import type { GraphPlace, Track } from "../model/layout.js"
+import type { Node } from "../model/doom.js"
 import {
   type Graph,
   type GraphEdge,

@@ -1,8 +1,8 @@
-import type { NodeId } from "../ids.js"
+import type { NodeId } from "../model/ids.js"
 import type { Measure } from "./measure.js"
-import type { Node } from "../doom.js"
-import type { GroupFit } from "../resolved.js"
-import type { Theme } from "../theme.js"
+import type { Node } from "../model/doom.js"
+import type { GroupFit } from "../model/resolved.js"
+import type { Theme } from "../model/theme.js"
 
 export type Size = { readonly w: number; readonly h: number; readonly fit?: GroupFit }
 

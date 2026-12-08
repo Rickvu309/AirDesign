@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { hex } from "./testing/sample-deck.js"
+import { hex } from "../testing/sample-deck.js"
 import { readText } from "./text.js"
 import { textFromMarkdown, textToMarkdown } from "./markdown.js"
 

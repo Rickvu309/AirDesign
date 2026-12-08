@@ -27,7 +27,7 @@ Leaves out: what undo-frames leaves out, and a first step that frames the card (
 
 Run `pnpm check:specs undo-deleted-frames`.
 
-Strict Figma would lose a card deleted from a frame whose parent another tab deletes; AirDesign puts the card back into its frame so their undo restores it, under the rule in `packages/doom/src/parent-landing.rule.md`.
+Strict Figma would lose a card deleted from a frame whose parent another tab deletes; AirDesign puts the card back into its frame so their undo restores it, under the rule in `packages/doom/src/model/parent-landing.rule.md`.
 
 - `NeverLosesALayer`: when the other tab brings back a frame, a card the person deleted comes back with it or a step still brings it back.
 - `NeverDropsAVisibleEdit`: a press puts back the card's colour, size or words whatever happens to its move, unless someone changed them since.
@@ -56,4 +56,4 @@ This copies Figma, where each Ctrl+Z takes back one step: the other tab deletes 
 - `OneStepAtATime`: an undo that brings P back shows K only when the delete of P hid it or an undo put K back since.
 - `NeverLosesALayer`: when P comes back, a K the person deleted still has the person's step that brings it back.
 
-Leaves out: an inverse delivered before the remote delete or after its undo, redo and frames above P (undo-deleted-frames), and agent runs; `packages/doom/src/parent-landing.test.ts` covers the landing cases.
+Leaves out: an inverse delivered before the remote delete or after its undo, redo and frames above P (undo-deleted-frames), and agent runs; `packages/doom/src/model/parent-landing.test.ts` covers the landing cases.

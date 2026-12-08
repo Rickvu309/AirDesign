@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { arrowhead } from "./arrowhead.js"
-import { readGeometry } from "../geometry.js"
+import { readGeometry } from "../model/geometry.js"
 import { placeArrowheads } from "./layout-arrowheads.js"
 
 it.each([

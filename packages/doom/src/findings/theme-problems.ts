@@ -1,10 +1,10 @@
-import { deckNode, propOf } from "../doom-walk.js"
-import type { Doom, Write } from "../doom.js"
-import type { NodeId } from "../ids.js"
-import { type Color, type ColorVar, type Hex, type Paint, colorVars, paletteColorVars } from "../paint.js"
-import { type Text, type TextStyleName, textStyleNames } from "../text.js"
-import { familyOf } from "../painted-face.js"
-import type { Theme } from "../theme.js"
+import { deckNode, propOf } from "../model/doom-walk.js"
+import type { Doom, Write } from "../model/doom.js"
+import type { NodeId } from "../model/ids.js"
+import { type Color, type ColorVar, type Hex, type Paint, colorVars, paletteColorVars } from "../model/paint.js"
+import { type Text, type TextStyleName, textStyleNames } from "../model/text.js"
+import { familyOf } from "../model/painted-face.js"
+import type { Theme } from "../model/theme.js"
 
 export type ThemeProblem = { readonly node: NodeId } & (
   | { readonly code: "off-scale"; readonly size: number; readonly style: TextStyleName; readonly to: number }

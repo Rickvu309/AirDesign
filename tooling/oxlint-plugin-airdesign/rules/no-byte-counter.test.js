@@ -122,7 +122,7 @@ expectRejects(
   message,
 )
 
-expectAccepts("the doom package keeps bytesOf", "packages/doom/src/limits.ts", widthLoop("bytesOf"), rule)
+expectAccepts("the doom package keeps bytesOf", "packages/doom/src/model/limits.ts", widthLoop("bytesOf"), rule)
 expectAccepts(
   "a test may check bytesOf against TextEncoder",
   "packages/live/src/live.test.ts",

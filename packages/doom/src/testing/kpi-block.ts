@@ -1,5 +1,5 @@
 import type { TreeNode } from "../history/doom-tree.js"
-import type { ColorVar } from "../paint.js"
+import type { ColorVar } from "../model/paint.js"
 import { spot, words } from "./doom-fixtures-art.js"
 
 export type KpiProps = { readonly value: string; readonly label: string; readonly delta?: string }

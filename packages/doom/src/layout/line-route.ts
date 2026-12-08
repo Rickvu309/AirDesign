@@ -1,6 +1,6 @@
-import type { Channel } from "../geometry.js"
+import type { Channel } from "../model/geometry.js"
 import { distanceToSegment } from "./preset-geometry.js"
-import type { Point } from "../resolved.js"
+import type { Point } from "../model/resolved.js"
 
 export type Side = "t" | "r" | "b" | "l"
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

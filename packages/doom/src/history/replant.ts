@@ -1,9 +1,9 @@
-import { wrapRotation } from "../angle.js"
-import type { Doom, Write } from "../doom.js"
-import type { End } from "../geometry.js"
-import type { NodeId } from "../ids.js"
-import { type Matrix, apply, boxMatrix, contentMatrix, identity, invert, multiply } from "../matrix.js"
-import type { Box, LayoutBox } from "../resolved.js"
+import { wrapRotation } from "../model/angle.js"
+import type { Doom, Write } from "../model/doom.js"
+import type { End } from "../model/geometry.js"
+import type { NodeId } from "../model/ids.js"
+import { type Matrix, apply, boxMatrix, contentMatrix, identity, invert, multiply } from "../model/matrix.js"
+import type { Box, LayoutBox } from "../model/resolved.js"
 
 type Landing = { readonly parent?: NodeId | null; readonly box?: LayoutBox }
 export type Landings = ReadonlyMap<NodeId, Landing>

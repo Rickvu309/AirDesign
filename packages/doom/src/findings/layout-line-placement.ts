@@ -1,13 +1,13 @@
-import type { Doom } from "../doom.js"
-import { descendantsOf, propOf } from "../doom-walk.js"
-import type { NodeId } from "../ids.js"
+import type { Doom } from "../model/doom.js"
+import { descendantsOf, propOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/ids.js"
 import { placeArrowheads, type PlacedArrowhead } from "../layout/layout-arrowheads.js"
 import { routeAxisAt, strokeRoute, type StrokeRoute } from "../layout/layout-line-crossing.js"
-import type { Rect } from "../geometry.js"
+import type { Rect } from "../model/geometry.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
 import { routeSpots } from "../layout/line-ends.js"
-import type { Point, Resolved } from "../resolved.js"
-import { strokeDash } from "../stroke-dash.js"
+import type { Point, Resolved } from "../model/resolved.js"
+import { strokeDash } from "../model/stroke-dash.js"
 
 export type LineLabel = { readonly box: Rect; readonly axis: ReturnType<typeof routeAxisAt> }
 

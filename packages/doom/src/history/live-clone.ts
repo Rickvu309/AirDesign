@@ -1,9 +1,9 @@
 import { copiesOf } from "./copy-writes.js"
-import type { Author, Doom, Edit, Node, Write } from "../doom.js"
-import { childrenOf, deckNode, descendantsOf, parentOf } from "../doom-walk.js"
-import type { NodeId } from "../ids.js"
-import type { Paint } from "../paint.js"
-import type { PropName } from "../props.js"
+import type { Author, Doom, Edit, Node, Write } from "../model/doom.js"
+import { childrenOf, deckNode, descendantsOf, parentOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/ids.js"
+import type { Paint } from "../model/paint.js"
+import type { PropName } from "../model/props.js"
 
 const cloneAuthor: Author = { kind: "person", id: "airdesign" }
 const unwritten = new Set(["id", "rev", "type", "parent"])

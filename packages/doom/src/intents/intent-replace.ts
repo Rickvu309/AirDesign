@@ -1,8 +1,8 @@
 import type { Intent, IntentBox } from "./intent-read.js"
 import { compileInsertLayer } from "./intent-add.js"
 import { type Draft, keysAfter, living, stop } from "./intent-draft.js"
-import type { NodeId } from "../ids.js"
-import { parentOf, propOf } from "../doom-walk.js"
+import type { NodeId } from "../model/ids.js"
+import { parentOf, propOf } from "../model/doom-walk.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 

@@ -1,5 +1,5 @@
-import { cardinalities, type Arrow } from "../geometry.js"
-import type { Point } from "../resolved.js"
+import { cardinalities, type Arrow } from "../model/geometry.js"
+import type { Point } from "../model/resolved.js"
 
 export type Arrowhead = Exclude<Arrow, "none">
 type Cardinality = (typeof cardinalities)[number]

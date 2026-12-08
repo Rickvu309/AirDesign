@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, applyMatrix, identityMatrix, solveLayout } from "../index.js"
-import { boxMatrix, contentMatrix } from "../matrix.js"
-import type { Track } from "../layout.js"
+import { boxMatrix, contentMatrix } from "../model/matrix.js"
+import type { Track } from "../model/layout.js"
 import {
   advance,
   block,

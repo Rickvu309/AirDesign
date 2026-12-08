@@ -1,5 +1,5 @@
 import type { InlineBox } from "./line-baseline.js"
-import type { ResolvedFace, ResolvedGlyph, ResolvedRun } from "../resolved.js"
+import type { ResolvedFace, ResolvedGlyph, ResolvedRun } from "../model/resolved.js"
 
 export type ProbedRun = Pick<ResolvedRun, "font" | "bold" | "italic" | "size" | "tracking" | "figures"> & {
   readonly range: { readonly start: number; readonly end: number }

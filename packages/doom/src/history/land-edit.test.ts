@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { orderKeyBetween } from "../order-key.js"
+import { orderKeyBetween } from "../model/order-key.js"
 import { countsOf, hasDeck, isRefusal, landEdit, leavingRoots, nodeId, returningRoots, rev } from "../index.js"
 import type { Counts, Landing } from "./apply-edit.js"
 import type { Landed, Node, NodeId, Refusal, Doom, Write } from "../index.js"

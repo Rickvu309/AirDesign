@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
-import { compileIntents } from "./intents/intent-edit.js"
-import { agentDeck, minter } from "./testing/agent-fixtures.js"
-import { readLinkAddress } from "./index.js"
+import { compileIntents } from "../intents/intent-edit.js"
+import { agentDeck, minter } from "../testing/agent-fixtures.js"
+import { readLinkAddress } from "../index.js"
 import { readWrite } from "./read-write.js"
-import { agent, ids, sampleDeck, textOf } from "./testing/sample-deck.js"
-import { placement } from "./testing/placement-rules.js"
-import { starts } from "./testing/start-rules.js"
+import { agent, ids, sampleDeck, textOf } from "../testing/sample-deck.js"
+import { placement } from "../testing/placement-rules.js"
+import { starts } from "../testing/start-rules.js"
 
 const doom = sampleDeck()
 const linked = (link: string) => ({ ...textOf("Revenue"), spans: [{ end: 7, link }] })

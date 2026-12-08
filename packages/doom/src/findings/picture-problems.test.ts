@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
 import { block, label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
 import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
-import type { ImagePaint, Paint } from "../paint.js"
+import type { ImagePaint, Paint } from "../model/paint.js"
 import { pictureProblems } from "./picture-problems.js"
-import type { NodeId } from "../ids.js"
-import type { Doom } from "../doom.js"
+import type { NodeId } from "../model/ids.js"
+import type { Doom } from "../model/doom.js"
 import { resolveSlide } from "../layout/resolve-slide.js"
 
 const laid = (doom: Doom, slides: readonly NodeId[]) =>

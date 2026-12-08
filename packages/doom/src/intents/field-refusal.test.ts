@@ -1,4 +1,4 @@
-import type { Expectation } from "../refusal.js"
+import type { Expectation } from "../model/refusal.js"
 import { describe, expect, it } from "vitest"
 import { type Intent, readIntent } from "./intent-read.js"
 import { compileIntent } from "./intent-compile.js"

@@ -11,10 +11,10 @@ import {
   type Doom,
   type Edit,
   type Write,
-} from "./index.js"
-import { invert } from "./history/invert.js"
+} from "../index.js"
+import { invert } from "../history/invert.js"
 import { parentLanding, type ParentFate } from "./parent-landing.js"
-import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "./testing/sample-deck.js"
+import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "../testing/sample-deck.js"
 
 const slide2 = nodeId("t:8")
 const made = nodeId("t:9")

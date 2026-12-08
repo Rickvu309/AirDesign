@@ -1,8 +1,8 @@
-import type { Node, Write } from "../doom.js"
-import type { Geometry } from "../geometry.js"
-import { type NodeId, readNodeId } from "../ids.js"
+import type { Node, Write } from "../model/doom.js"
+import type { Geometry } from "../model/geometry.js"
+import { type NodeId, readNodeId } from "../model/ids.js"
 import type { Draw } from "./placeholder-words.js"
-import type { Text } from "../text.js"
+import type { Text } from "../model/text.js"
 
 const idAlphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
 

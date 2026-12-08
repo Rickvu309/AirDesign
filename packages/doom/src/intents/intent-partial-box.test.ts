@@ -3,8 +3,8 @@ import { type Intent, readIntent } from "./intent-read.js"
 import { build } from "../testing/agent-fixtures.js"
 import { more, richDeck } from "../testing/rich-deck.js"
 import { ids } from "../testing/sample-deck.js"
-import { propOf } from "../doom-walk.js"
-import type { Doom } from "../doom.js"
+import { propOf } from "../model/doom-walk.js"
+import type { Doom } from "../model/doom.js"
 
 const read = (raw: Record<string, unknown>): Intent => {
   const change = readIntent(raw)

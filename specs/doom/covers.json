@@ -20,7 +20,7 @@
       "blob": "a52f0b8c33d536168c5373fbee0200870dc768d6"
     },
     {
-      "file": "packages/doom/src/read-write.ts",
+      "file": "packages/doom/src/model/read-write.ts",
       "names": ["readWrite", "readEdit"],
       "digest": "3326e59e7221",
       "blob": "4816ce217d6f9f81e971bebabdba02cd75d91319"

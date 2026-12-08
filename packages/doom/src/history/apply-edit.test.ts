@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { orderKeyBetween } from "../order-key.js"
+import { orderKeyBetween } from "../model/order-key.js"
 import { applyEdit, isRefusal, nodeId, rev, type Doom, type Rev } from "../index.js"
 import {
   box,

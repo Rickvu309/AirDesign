@@ -26,7 +26,7 @@ try {
   put("apps/site/.gitignore", ".astro/\n")
   for (const file of [
     "apps/site/src/plain.js",
-    "packages/doom/src/limits.ts",
+    "packages/doom/src/model/limits.ts",
     "scripts/sample.mjs",
     "tests/sample.ts",
     "tooling/sample.js",

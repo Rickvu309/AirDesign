@@ -20,7 +20,7 @@
       "blob": "c1a10b7a0d145647bd0a3c9029ac9041531b68c8"
     },
     {
-      "file": "packages/doom/src/changing-writes.ts",
+      "file": "packages/doom/src/model/changing-writes.ts",
       "names": ["changingWrites"],
       "digest": "306fce7a8acc",
       "blob": "5643e0478bb395bda98e86f03f9eb34e3a2ee364"

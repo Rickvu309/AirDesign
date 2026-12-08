@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 
-import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../doom-walk.js"
-import type { Doom } from "../doom.js"
-import { foldToJson, readFold } from "../fold-json.js"
-import type { NodeId } from "../ids.js"
+import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../model/doom-walk.js"
+import type { Doom } from "../model/doom.js"
+import { foldToJson, readFold } from "../model/fold-json.js"
+import type { NodeId } from "../model/ids.js"
 import { layoutProblems } from "../findings/layout-problems.js"
 import { placeholderMaker } from "./placeholder-words.js"
 import {
@@ -15,7 +15,7 @@ import {
   redactable,
   redactionRules,
 } from "./redact-deck.js"
-import { accepts, nodeTypes } from "../props.js"
+import { accepts, nodeTypes } from "../model/props.js"
 import { dataPath } from "./redact-chart.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
 import { doomFromTree } from "../history/doom-tree.js"

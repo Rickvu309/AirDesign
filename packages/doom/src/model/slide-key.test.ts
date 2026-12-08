@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { slideKeyText } from "./slide-key.js"
-import { box, create, ids, land, sampleDeck, theme } from "./testing/sample-deck.js"
-import { nodeId } from "./index.js"
+import { box, create, ids, land, sampleDeck, theme } from "../testing/sample-deck.js"
+import { nodeId } from "../index.js"
 import { type OrderKey, orderKeyBetween } from "./order-key.js"
 
 const second = nodeId("t:20")

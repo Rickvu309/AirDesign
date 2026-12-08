@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { textStyleNames } from "./text.js"
+import { textStyleNames } from "./model/text.js"
 import { testTheme } from "./testing/theme.js"
 
 const size = (name: (typeof textStyleNames)[number]) => testTheme.textStyles[name].size

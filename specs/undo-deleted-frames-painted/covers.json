@@ -38,7 +38,7 @@
       "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
     },
     {
-      "file": "packages/doom/src/parent-landing.ts",
+      "file": "packages/doom/src/model/parent-landing.ts",
       "names": ["parentLanding"],
       "digest": "f49d000cc1d6",
       "blob": "add2bcf5f4597ec8b4b3350607c7ecd308235c6b"

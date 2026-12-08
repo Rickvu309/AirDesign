@@ -2,7 +2,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const limitsFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../packages/doom/src/limits.ts")
+const limitsFile = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../packages/doom/src/model/limits.ts",
+)
 
 export const readLimits = (source) => {
   const body = /export const limits = \{([^}]*)\}/.exec(source)?.[1] ?? ""
