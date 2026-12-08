@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { gridElementPresses } from "@/editor/grid-number"
-import { gridRoute, type GridPart } from "@/editor/grid-hit"
+import { gridElementPresses } from "./grid-number"
+import { gridRoute, type GridPart } from "./grid-hit"
 
 const parts = ["number", "live", "picture"] as const satisfies readonly GridPart[]
 

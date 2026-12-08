@@ -5,9 +5,9 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { gestures, type Keys } from "@/lib/gestures"
 import type { EditorClient } from "./deck-session/index"
 import { grow, paint, spot } from "./testing/doom-fixtures"
-import { useCanvasKeys } from "./use-canvas-keys"
-import { useGridHistoryKeys } from "./use-grid-history-keys"
-import { useSlideStepKeys } from "./use-slide-step-keys"
+import { useCanvasKeys } from "./grid/index"
+import { useGridHistoryKeys } from "./grid/index"
+import { useSlideStepKeys } from "./grid/index"
 
 let createRoot: typeof import("react-dom/client").createRoot
 let close: () => void

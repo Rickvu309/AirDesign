@@ -2,11 +2,11 @@ import type * as doom from "@airdesign/doom"
 import { memo, useState, type CSSProperties, type ReactNode } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideNumberLabel } from "@/lib/slide-numbering"
-import { GridGapAdd } from "@/editor/grid-gap-add"
-import type { GridNumberPlacement } from "@/editor/grid-number"
+import { GridGapAdd } from "./grid-gap-add"
+import type { GridNumberPlacement } from "./grid-number"
 import type { GridCard as Placed } from "@/editing/grid-layout"
-import { SkippedSlide } from "./slide-list/index"
-import { Thumb } from "./deck-session/index"
+import { SkippedSlide } from "../slide-list/index"
+import { Thumb } from "../deck-session/index"
 
 export const GridCard = memo(function GridCard({
   card,

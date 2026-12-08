@@ -24,6 +24,7 @@ flowchart TD
     p_apps_web_src_editor_canvas_gestures["apps/web/src/editor/canvas-gestures"]
     p_apps_web_src_editor_deck_session["apps/web/src/editor/deck-session"]
     p_apps_web_src_editor_design_panel["apps/web/src/editor/design-panel"]
+    p_apps_web_src_editor_grid["apps/web/src/editor/grid"]
     p_apps_web_src_editor_slide_list["apps/web/src/editor/slide-list"]
     p_apps_web_src_editor_text["apps/web/src/editor/text"]
     p_apps_web_src_editor_viewer["apps/web/src/editor/viewer"]
@@ -197,6 +198,7 @@ flowchart TD
   p_apps_web_src_editor --> p_apps_web_src_editor_design_panel
   p_apps_web_src_editor --> p_apps_web_src_editor_slide_list
   p_apps_web_src_editor --> p_apps_web_src_editor_viewer
+  p_apps_web_src_editor --> p_apps_web_src_editor_grid
   p_apps_web_src_editor_canvas_gestures --> p_apps_web_src_design
   p_apps_web_src_editor_canvas_gestures --> p_apps_web_src_editing
   p_apps_web_src_editor_canvas_gestures --> p_apps_web_src_editor_deck_session
@@ -214,6 +216,13 @@ flowchart TD
   p_apps_web_src_editor_design_panel --> p_apps_web_src_editor_deck_session
   p_apps_web_src_editor_design_panel --> p_apps_web_src_editor_text
   p_apps_web_src_editor_design_panel --> p_apps_web_src_lib
+  p_apps_web_src_editor_grid --> p_apps_web_src_components
+  p_apps_web_src_editor_grid --> p_apps_web_src_copy
+  p_apps_web_src_editor_grid --> p_apps_web_src_editing
+  p_apps_web_src_editor_grid --> p_apps_web_src_editor_canvas_gestures
+  p_apps_web_src_editor_grid --> p_apps_web_src_editor_deck_session
+  p_apps_web_src_editor_grid --> p_apps_web_src_editor_slide_list
+  p_apps_web_src_editor_grid --> p_apps_web_src_lib
   p_apps_web_src_editor_slide_list --> p_apps_web_src_components
   p_apps_web_src_editor_slide_list --> p_apps_web_src_copy
   p_apps_web_src_editor_slide_list --> p_apps_web_src_editing
@@ -321,10 +330,11 @@ flowchart TD
 | `apps/web/src/decks` | feature | agent-logos.ts, agent-mark.tsx, aira-page.tsx, connect-agent.tsx, connected-agent.ts, danger-dialog.tsx, deck-glyph.tsx, deck-request.ts, deck-template.ts, decks-screens.tsx, decks-shell.tsx, delete-account.tsx, discard-opening.ts, home.tsx, not-found-page.tsx, shell-account.ts | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none | every pack |
 | `apps/web/src/design` | shared | color-choices.ts, color-names.ts, color-picker.tsx, control-desc.ts, control-views.ts, controls/color.tsx, controls/union.tsx, design-shown.ts, layer-kind.ts, panel-arrangement.ts, panel-folds.ts, panel-order.ts, panel.ts, preset-icons.ts, shape-grid.tsx, served-faces.ts, shape-marks.tsx | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none | every pack |
 | `apps/web/src/editing` | shared | agent-arrivals.ts, canvas-zoom.ts, grid-camera.ts, grid-layout.ts, hit-test.ts, painted-picture.ts, save-shown.ts, picture-file.ts, slide-capture.ts, slide-geometry.ts, slide-layout.ts, slide-screenshot-report.ts, slide-screenshots.ts, trace-spark.ts, use-asset-urls.ts, use-slide-screenshots.ts | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none | every pack |
-| `apps/web/src/editor` | feature | editor.tsx, editor-sample.tsx, editor-screens.tsx, guest-page.tsx, present-page.tsx, shared-deck-screens.tsx, template-mode-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples, apps/web/src/editor/deck-session, apps/web/src/editor/canvas-gestures, apps/web/src/editor/text, apps/web/src/editor/design-panel, apps/web/src/editor/slide-list, apps/web/src/editor/viewer | none | every pack |
+| `apps/web/src/editor` | feature | editor.tsx, editor-sample.tsx, editor-screens.tsx, guest-page.tsx, present-page.tsx, shared-deck-screens.tsx, template-mode-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples, apps/web/src/editor/deck-session, apps/web/src/editor/canvas-gestures, apps/web/src/editor/text, apps/web/src/editor/design-panel, apps/web/src/editor/slide-list, apps/web/src/editor/viewer, apps/web/src/editor/grid | none | every pack |
 | `apps/web/src/editor/canvas-gestures` | feature | index.ts | apps/web/src/design, apps/web/src/editing, apps/web/src/editor/deck-session, apps/web/src/lib | none | every pack; folder private |
 | `apps/web/src/editor/deck-session` | feature | index.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/editing, apps/web/src/lib | none | every pack; folder private |
 | `apps/web/src/editor/design-panel` | feature | index.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/design, apps/web/src/editing, apps/web/src/editor/canvas-gestures, apps/web/src/editor/deck-session, apps/web/src/editor/text, apps/web/src/lib | none | every pack; folder private |
+| `apps/web/src/editor/grid` | feature | index.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/editor/canvas-gestures, apps/web/src/editor/deck-session, apps/web/src/editor/slide-list, apps/web/src/lib | none | every pack; folder private |
 | `apps/web/src/editor/slide-list` | feature | index.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/editor/deck-session, apps/web/src/lib, packages/doom | none | every pack; folder private |
 | `apps/web/src/editor/text` | feature | index.ts | apps/web/src/editor/deck-session, apps/web/src/lib, packages/doom | none | every pack; folder private |
 | `apps/web/src/editor/viewer` | feature | index.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/editor/deck-session, apps/web/src/editor/slide-list, apps/web/src/lib, apps/web/src/present, packages/doom | none | every pack; folder private |

@@ -1,8 +1,8 @@
 import { useEffect, useState, type PointerEvent, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { gridGroupCommand } from "@/editor/editor-grid-keys"
-import type { GridBand } from "@/editor/grid-drop"
+import { gridGroupCommand } from "./editor-grid-keys"
+import type { GridBand } from "./grid-drop"
 import type { GridRect } from "@/editing/grid-layout"
 import { gridGrip } from "@/editing/grid-camera"
 

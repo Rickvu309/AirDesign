@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react"
 import { gestureFor } from "@/lib/gestures"
-import { editorOwnsKey } from "@/editor/editor-key-ownership"
-import type { GridInteraction, GridStep } from "@/editor/grid-interaction"
+import { editorOwnsKey } from "./editor-key-ownership"
+import type { GridInteraction, GridStep } from "./grid-interaction"
 import type { GridLayout } from "@/editing/grid-layout"
 import {
   edgePan,
@@ -11,8 +11,8 @@ import {
   marqueeStep,
   type MarqueeBox,
   type MarqueeDeck,
-} from "@/editor/grid-marquee"
-import { blankCanvas, type useGridCamera } from "@/editor/use-grid-camera"
+} from "./grid-marquee"
+import { blankCanvas, type useGridCamera } from "./use-grid-camera"
 
 type Point = { readonly x: number; readonly y: number }
 

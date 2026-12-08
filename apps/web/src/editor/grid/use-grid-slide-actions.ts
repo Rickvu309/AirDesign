@@ -1,15 +1,15 @@
 import { limits, type NodeId } from "@airdesign/doom"
 import { useLayoutEffect, useRef, useState, type RefObject } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import type { GridCommand } from "@/editor/editor-grid-keys"
-import { gridDrop, moveBelowPlace, type GridRange } from "@/editor/grid-drop"
-import type { GridStep } from "@/editor/grid-interaction"
+import type { GridCommand } from "./editor-grid-keys"
+import { gridDrop, moveBelowPlace, type GridRange } from "./grid-drop"
+import type { GridStep } from "./grid-interaction"
 import type { GridLayout } from "@/editing/grid-layout"
-import type { GridMoveSide } from "./deck-session/index"
-import { pickedSlides, type GridPick } from "./slide-list/index"
-import type { SlideMenuAnchor, SlideMenuSet } from "./slide-list/index"
-import { setMoveAt, slideSetAction } from "./slide-list/index"
-import type { EditorStrip } from "./slide-list/index"
+import type { GridMoveSide } from "../deck-session/index"
+import { pickedSlides, type GridPick } from "../slide-list/index"
+import type { SlideMenuAnchor, SlideMenuSet } from "../slide-list/index"
+import { setMoveAt, slideSetAction } from "../slide-list/index"
+import type { EditorStrip } from "../slide-list/index"
 
 export type GridMenu = { readonly index: number; readonly anchor: SlideMenuAnchor; readonly pointer: boolean }
 

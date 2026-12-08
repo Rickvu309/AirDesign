@@ -1,4 +1,4 @@
-import { pickedSlides, type GridPick } from "./slide-list/index"
+import { pickedSlides, type GridPick } from "../slide-list/index"
 
 export type GridInteraction =
   | { readonly kind: "none" }

@@ -1,11 +1,11 @@
 import type * as doom from "@airdesign/doom"
 import { useLayoutEffect, useState } from "react"
-import type { GridCarry } from "./canvas-gestures/index"
-import { carryOver } from "@/editor/grid-carry"
+import type { GridCarry } from "../canvas-gestures/index"
+import { carryOver } from "./grid-carry"
 import type { GridLayout } from "@/editing/grid-layout"
-import { edgePan } from "@/editor/grid-marquee"
+import { edgePan } from "./grid-marquee"
 import type { SlideGeometry } from "@/editing/slide-geometry"
-import type { useGridCamera } from "@/editor/use-grid-camera"
+import type { useGridCamera } from "./use-grid-camera"
 
 export type GridCarried = { readonly over: doom.NodeId | null }
 
