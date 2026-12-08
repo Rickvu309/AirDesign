@@ -3,7 +3,7 @@ import { onDeck, parentOf, propOf, upFrom, zeroBox } from "../doom-walk.js"
 import type { End, Geometry } from "../geometry.js"
 import type { NodeId } from "../ids.js"
 import { deltaOver } from "../delta-map.js"
-import { lineRoute } from "../line-ends.js"
+import { lineRoute } from "../layout/line-ends.js"
 import { refuse, type Refusal } from "../refusal.js"
 import type { Box } from "../resolved.js"
 

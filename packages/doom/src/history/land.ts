@@ -6,7 +6,7 @@ import type { Author, Doom, Edit, Write } from "../doom.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import { type Rev, rev } from "../ids.js"
 import { detachingWrites } from "../linked-block.js"
-import type { Measure } from "../measure.js"
+import type { Measure } from "../layout/measure.js"
 import { type Refusal, isRefusal } from "../refusal.js"
 import { onTop } from "./view-of.js"
 

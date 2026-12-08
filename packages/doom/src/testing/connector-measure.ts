@@ -1,10 +1,10 @@
 import type { Doom } from "../doom.js"
 import { propOf } from "../doom-walk.js"
 import type { NodeId } from "../ids.js"
-import { routeDistance, routeSpots } from "../line-ends.js"
-import { spotAlong } from "../line-label.js"
-import type { Measure } from "../measure.js"
-import { resolveSlide } from "../resolve-slide.js"
+import { routeDistance, routeSpots } from "../layout/line-ends.js"
+import { spotAlong } from "../layout/line-label.js"
+import type { Measure } from "../layout/measure.js"
+import { resolveSlide } from "../layout/resolve-slide.js"
 import type { Point, Resolved } from "../resolved.js"
 
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

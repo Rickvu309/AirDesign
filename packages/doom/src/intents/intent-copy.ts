@@ -9,7 +9,7 @@ import type { NodeId } from "../ids.js"
 import { deckOf as deckLookOf } from "../deck-of.js"
 import { sameValue } from "../changing-writes.js"
 import { compileRebuild } from "./intent-rebuild.js"
-import { refitBox } from "../refit-box.js"
+import { refitBox } from "../layout/refit-box.js"
 
 export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }>): void {
   for (const id of intent.targets) {

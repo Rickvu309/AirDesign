@@ -1,6 +1,6 @@
 import type { Intent, IntentLook } from "./intent-read.js"
 import type { LayerKind } from "../kind-fields.js"
-import { shapeGeometry } from "../preset-geometry.js"
+import { shapeGeometry } from "../layout/preset-geometry.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
 import {
   askedArrow,
@@ -25,7 +25,7 @@ import type { Geometry } from "../geometry.js"
 import { descendantsOf, isLaidOut, propOf, slideOf, zeroBox } from "../doom-walk.js"
 import type { Node } from "../doom.js"
 import type { Text } from "../text.js"
-import { textHeight } from "../text-estimate.js"
+import { textHeight } from "../layout/text-estimate.js"
 
 type Add = Extract<Intent, { op: "insert"; kind: LayerKind }>
 

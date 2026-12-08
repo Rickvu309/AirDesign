@@ -5,7 +5,7 @@ import { type Author, type Doom, type Node, type Write, emptyDoom } from "../doo
 import { type NodeId, readNodeId, rev } from "../ids.js"
 import { type LayoutProblem, type ProblemRules, layoutProblems } from "../findings/layout-problems.js"
 import { limits } from "../limits.js"
-import type { Measure } from "../measure.js"
+import type { Measure } from "../layout/measure.js"
 import type { Paint } from "../paint.js"
 import type { Geometry } from "../geometry.js"
 import type { Layout, PlotPlace } from "../layout.js"
@@ -22,7 +22,7 @@ import {
   placeholderMaker,
   shortened,
 } from "./placeholder-words.js"
-import { solveLayout } from "../solve-layout.js"
+import { solveLayout } from "../layout/solve-layout.js"
 import type { Text } from "../text.js"
 
 export type Paragraphs = readonly (readonly string[])[]

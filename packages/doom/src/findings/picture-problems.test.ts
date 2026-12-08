@@ -6,7 +6,7 @@ import type { ImagePaint, Paint } from "../paint.js"
 import { pictureProblems } from "./picture-problems.js"
 import type { NodeId } from "../ids.js"
 import type { Doom } from "../doom.js"
-import { resolveSlide } from "../resolve-slide.js"
+import { resolveSlide } from "../layout/resolve-slide.js"
 
 const laid = (doom: Doom, slides: readonly NodeId[]) =>
   new Map(slides.map((slide) => [slide, resolveSlide(doom, slide, measure)] as const))
