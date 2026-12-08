@@ -35,7 +35,7 @@ const reviewOnly = (heldBy) => /^review\b/.test(heldBy)
 
 const scriptOf = (token, commands) => {
   const command = commands[/^pnpm ([\w:-]+)$/.exec(token)?.[1] ?? ""] ?? ""
-  return command.match(/scripts\/[\w./-]+\.m?js/g)?.at(-1)
+  return command.match(/(?:scripts|tooling\/[\w-]+)\/[\w./-]+\.m?js/g)?.at(-1)
 }
 
 export const ruleFileFor = (heldBy, tracked, commands = {}) => {

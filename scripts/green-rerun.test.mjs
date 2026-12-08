@@ -43,6 +43,11 @@ same(
   ["scripts/tooling-tests.mjs", "scripts/land.test.mjs"],
 )
 same(
+  "a script test in a tooling folder reruns through the tooling runner",
+  rerunCommand({ file: "tooling/land/land.test.mjs", name: "(the whole file)", error: "" }).args,
+  ["scripts/tooling-tests.mjs", "tooling/land/land.test.mjs"],
+)
+same(
   "a Vitest file that failed whole reruns whole",
   rerunCommand({ file: "packages/live/src/sync.test.ts", name: "(the whole file)", error: "" }).args,
   ["node_modules/vitest/vitest.mjs", "run", "packages/live/src/sync.test.ts"],

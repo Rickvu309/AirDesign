@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { readersOf } from "./test-reads.mjs"
 
-const scriptTest = /^scripts\/[^/]+\.test\.mjs$/
+const scriptTest = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs$/
+const script = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/
 
 export const importersOf = (graph, targets) => {
   const found = new Set(targets)
@@ -16,6 +17,9 @@ export const importersOf = (graph, targets) => {
   }
   return [...found].sort()
 }
+
+export const scriptFolders = (files) =>
+  [...new Set([...files].filter((file) => script.test(file)).map((file) => path.posix.dirname(file)))].sort()
 
 export const importGraph = (repo, files, folder, pattern) => {
   const graph = {}
@@ -32,7 +36,7 @@ export const importGraph = (repo, files, folder, pattern) => {
 }
 
 export const scriptTestsReached = (changed, scripts, reads) => {
-  const touched = changed.filter((file) => /^scripts\/[^/]+\.mjs$/.test(file))
+  const touched = changed.filter((file) => script.test(file))
   const imported = importersOf(scripts, touched).filter((file) => file.endsWith(".test.mjs") && file in scripts)
   const readers = (file) => readersOf(reads, file).filter((test) => scriptTest.test(test))
   const read = changed.filter((file) => readers(file).length > 0)

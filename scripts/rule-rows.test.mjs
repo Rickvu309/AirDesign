@@ -94,6 +94,12 @@ same(
 )
 
 same(
+  "a row naming a pnpm script finds the rule beside the script it runs in a tooling folder",
+  ruleFileFor("`pnpm where`", tracked, { where: "node tooling/where/where.mjs" }),
+  "tooling/where/where.rule.md",
+)
+
+same(
   "a row naming no file still says where the rule goes",
   ruleFileFor("the `bar` check", tracked),
   "<name>.rule.md beside the check that holds it",

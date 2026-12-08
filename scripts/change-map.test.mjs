@@ -61,6 +61,16 @@ same(
   on(mapReading(["apps/web/src/thin-deck.tsx"])),
   ["source", "scripts", "design", "browser", "journeys", "pdf"],
 )
+same(
+  "a file a tooling script test reads runs the script tests, not a unit test",
+  [
+    changeMap([".railway/railway.ts"], {
+      ...toy,
+      reads: { "tooling/deploy/deploy.test.mjs": [".railway/railway.ts"] },
+    }),
+  ].map((result) => [on(result), result.unitTests]),
+  [[["source", "scripts"], []]],
+)
 const features = ".agents/skills/verify-airdesign/features/features.test.mjs"
 same(
   "a file a unit test reads names that test file among the unit tests and leaves the script tests off",
