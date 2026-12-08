@@ -4,6 +4,7 @@ import { rebuildOf } from "@airdesign/taste"
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockIconRefusal } from "../icon-names.js"
+import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { defineOperation } from "../operation.js"
 
 const looks: readonly string[] = doom.lookNames
@@ -25,6 +26,12 @@ export const update = defineOperation({
     const node = at.node(target, "target")
     const origin = doom.propOf(node, "origin")
     if (origin === undefined) return at.refuse(refused("field", { field: "target", note: at.detached(node.id) }))
+    if (drawnFromDeck(origin)) {
+      const redraw = deckRedraw(at.view, origin, props)
+      if ("note" in redraw) return at.refuse(refused("field", { field: "target", note: redraw.note }))
+      await at.step({ op: "rebuild", target: node.id, base: redraw.base, next: redraw.next })
+      return
+    }
     const given = await blockPictures(at, origin.block, props)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size }) =>
       rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),

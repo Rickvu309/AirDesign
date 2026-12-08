@@ -1,5 +1,5 @@
 import type { Doom, Write } from "../model/index.js"
-import { propOf } from "../model/index.js"
+import { deckNode, namedDefinition, propOf, sameValue } from "../model/index.js"
 import type { End, Geometry } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
@@ -147,5 +147,14 @@ export function pasteWrites(clipboard: Clipboard, into: Doom, parent: NodeId, mi
     after = orderKeyBetween(after, null)
     return { root, slot: { id: parent, at: after } }
   })
-  return copiesOf(clipboard.view, placements, mint)
+  const copies = copiesOf(clipboard.view, placements, mint)
+  const held = propOf(deckNode(into), "definitions")
+  const given = propOf(deckNode(clipboard.view), "definitions")
+  const travels = (write: Write) => {
+    const entry = write.prop === "origin" ? namedDefinition(write.value as Props["origin"]) : undefined
+    if (entry === undefined) return true
+    const there = held?.[entry]
+    return there !== undefined && (given?.[entry] === undefined || sameValue(given[entry], there))
+  }
+  return copies.writes.every(travels) ? copies : { ...copies, writes: copies.writes.filter(travels) }
 }

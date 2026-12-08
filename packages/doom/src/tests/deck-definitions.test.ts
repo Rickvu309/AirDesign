@@ -5,12 +5,20 @@ import {
   applyEdit,
   deckParts,
   definitionLimits,
+  duplicateWrites,
+  pasteWrites,
   isRefusal,
   nodeId,
   propOf,
+  measureWith,
   readFold,
+  resolveSlide,
   rev,
+  slidesOf,
 } from "../index.js"
+import { noPlaceholders, redactDeck } from "../redact/index.js"
+import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
+import { rules } from "../testing/problem-rules.js"
 import { changingWrites, foldToJson } from "../model/index.js"
 import { applyDefining, invert } from "../testing/index.js"
 import { box, create, ids, land, once, person, sampleDeck } from "../testing/sample-deck.js"
@@ -231,5 +239,69 @@ describe("the part lookup a deck hands the expander", () => {
     const fresh = deckParts(held({ ...chain }))
     expect(fresh.parts(`deck/c${String(definitionLimits.count - 2)}@1`)).toBeDefined()
     expect(fresh.parts("deck/c0@1")).toBeUndefined()
+  })
+})
+
+describe("copying a block drawn from a deck's definition", () => {
+  const holding = () => land(defining(sampleDeck(), [define("deck/card@1", card())]), placed(1))
+  let minted = 500
+  const mint = () => nodeId(`t:${String((minted += 1))}`)
+
+  it("keeps the link when the deck it lands in holds the same definition", () => {
+    const deck = holding()
+    const copies = duplicateWrites(deck, [block], mint)
+    const after = land(deck, copies.writes)
+    expect(propOf(after.nodes.get(copies.roots[0]!), "origin")).toMatchObject({ block: "deck/card", v: 1 })
+  })
+
+  it("pastes plain layers into a deck that lacks the definition or holds another under its name", () => {
+    const from = holding()
+    for (const into of [sampleDeck(), defining(sampleDeck(), [define("deck/card@1", card(1, "Other"))])]) {
+      const copies = pasteWrites({ view: from, roots: [block] }, into, ids.slide, mint)
+      const after = land(into, copies.writes)
+      const pasted = after.nodes.get(copies.roots[0]!)
+      expect(pasted).toBeDefined()
+      expect(propOf(pasted, "origin")).toBeUndefined()
+    }
+  })
+})
+
+describe("what a deck's definitions change in its views and templates", () => {
+  const holding = () =>
+    land(
+      defining(sampleDeck(), [
+        define("deck/card@1", { ...card(), props: { title: { type: "text", default: "Acme's secret plan" } } }),
+      ]),
+      placed(1),
+    )
+  const without = (fold: Doom): Doom => {
+    const deck = fold.nodes.get(ids.deck)!
+    const { definitions: _held, ...rest } = deck as typeof deck & { definitions?: unknown }
+    return { ...fold, nodes: new Map(fold.nodes).set(ids.deck, rest as never) }
+  }
+
+  it("paints every slide exactly as the same deck without them, so canvas, present, exports and the chat view agree", () => {
+    const fold = holding()
+    const measure = measureWith({})
+    for (const slide of slidesOf(fold))
+      expect(resolveSlide(fold, slide.id, measure)).toEqual(resolveSlide(without(fold), slide.id, measure))
+  })
+
+  it("leaves a template neither the definitions nor a link to them, so a definition's words never reach one", () => {
+    const { doom: redacted } = redactDeck(holding(), noPlaceholders, {
+      keepImages: false,
+      measure: measureWith({}),
+      rules,
+      once: "template",
+      author: { kind: "person", id: "template" },
+      vocabulary: testVocabulary,
+      draw: seededDraw(7),
+      variables: new Set<string>(),
+      fonts: { served: () => true, fallback: { heading: "Inter", body: "Inter" } },
+    })
+    const stored = JSON.stringify(foldToJson(redacted))
+    expect(stored).not.toContain("definitions")
+    expect(stored).not.toContain("deck/card")
+    expect(stored).not.toContain("secret plan")
   })
 })
