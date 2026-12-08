@@ -3,10 +3,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, unitShardVariable } from "./check-steps.mjs"
-import { knowsMain } from "./checked.mjs"
-import { titleLimit } from "./title.mjs"
-import { readRun } from "../tooling/timings/vitest-metrics.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { knowsMain } from "../../scripts/checked.mjs"
+import { titleLimit } from "../../scripts/title.mjs"
+import { readRun } from "../timings/vitest-metrics.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 export const browserFaults = (root) =>
   worktreeFiles(root, [":(glob)tests/**/*.spec.ts"]).reduce(
@@ -68,7 +68,7 @@ export const measuredHere = (env) => {
 }
 
 export const timedMetrics = {
-  "check-duration": "scripts/check.mjs",
+  "check-duration": "tooling/check/check.mjs",
   "gate-duration": "scripts/gate.mjs",
 }
 
@@ -152,7 +152,7 @@ export const metricLines = (rows) => {
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const measuring = measuredHere(process.env)
-  const { rows, drift } = await readMetrics(path.resolve(path.dirname(self), ".."), measuring).catch((error) => {
+  const { rows, drift } = await readMetrics(path.resolve(path.dirname(self), "..", ".."), measuring).catch((error) => {
     console.error(error.message)
     process.exit(1)
   })

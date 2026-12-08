@@ -4,11 +4,11 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, checkSteps, onCi, partOf, shardOf } from "./check-steps.mjs"
-import { failedTests } from "./failed-tests.mjs"
+import { failedTests } from "../../scripts/failed-tests.mjs"
 import { takeMachineLock } from "./machine-lock.mjs"
 import { timeMetric } from "./metrics.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const isLane = (entry) => Array.isArray(entry[0])
 

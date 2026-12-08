@@ -3,7 +3,7 @@ import path from "node:path"
 import { packOf } from "ts-packwerk"
 import { detachedRun } from "../worktrees/detach.mjs"
 import { changedOnBranch, conflictsWithMain, currentBranch, dirtyFiles, succeeds } from "../../scripts/land-git.mjs"
-import { checkSlots, machineLockFolder } from "../../scripts/machine-lock.mjs"
+import { checkSlots, machineLockFolder } from "../check/machine-lock.mjs"
 
 const watched = /(?:^|\/)scripts\/(check|gate|land)\.mjs$/
 const lanes = { queue: "check", "small-queue": "small job" }

@@ -59,7 +59,10 @@ fs.copyFileSync(
   path.join(source, "tests/journeys/journey-shards.mjs"),
   path.join(root, "tests/journeys/journey-shards.mjs"),
 )
-put("gate-fixture.mjs", 'import { checkSteps } from "./scripts/check-steps.mjs"; checkSteps.cheapGateStages = () => []')
+put(
+  "gate-fixture.mjs",
+  'import { checkSteps } from "./tooling/check/check-steps.mjs"; checkSteps.cheapGateStages = () => []',
+)
 git("init", "-q")
 git("add", "-A")
 git(

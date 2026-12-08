@@ -134,8 +134,8 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
   const only = flag("--only")?.split(",") ?? kinds
   const out = path.join(evidenceRoot, `prove-${new Date().toISOString().replace(/[:.]/g, "-")}`)
   mkdirSync(out, { recursive: true })
-  const { takeMachineLock, smallLaneCommand } = await fromRepo(repo, "scripts/machine-lock.mjs")
-  const { specCache } = await fromRepo(repo, "scripts/check-steps.mjs")
+  const { takeMachineLock, smallLaneCommand } = await fromRepo(repo, "tooling/check/machine-lock.mjs")
+  const { specCache } = await fromRepo(repo, "tooling/check/check-steps.mjs")
   const specEnv = { AIRDESIGN_SPEC_CACHE: specCache }
   const run = (lane, command, args) => (lane === "small" ? smallLaneCommand(command, args) : [command, args])
   const tests = (lane, files, json) =>

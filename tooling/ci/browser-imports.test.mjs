@@ -70,8 +70,8 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
-const { runCheck } = await import("../../scripts/check.mjs")
-const { checkSteps } = await import("../../scripts/check-steps.mjs")
+const { runCheck } = await import("../check/check.mjs")
+const { checkSteps } = await import("../check/check-steps.mjs")
 for (const chosen of [
   checkSteps.cheapGateStages(),
   ...checkSteps.parts().map((part) => checkSteps.stagesFor(part, true)),

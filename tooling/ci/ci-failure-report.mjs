@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { failedScripts, failedSteps, failedTests } from "../../scripts/failed-tests.mjs"
 import { failedJobLogs } from "../../scripts/job-logs.mjs"
-import { overLimit } from "../../scripts/metrics.mjs"
+import { overLimit } from "../check/metrics.mjs"
 
 const pullListLimit = 100
 

@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { shardOf } from "../../scripts/check-steps.mjs"
+import { shardOf } from "../../tooling/check/check-steps.mjs"
 import { weightedShares } from "../../tooling/timings/spec-seconds.mjs"
 
 export const journeyFolder = ".agents/skills/verify-airdesign/journeys/"

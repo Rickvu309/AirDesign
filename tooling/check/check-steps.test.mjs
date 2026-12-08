@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { stepsOf } from "./check.mjs"
 import { changesFrom, checkSteps, defineCheckSteps, everyChange } from "./check-steps.mjs"
-import { ruleFiles } from "../tooling/rules/rules.mjs"
-import { unitTestsIn } from "../tooling/test-selection/unit-test-files.mjs"
+import { ruleFiles } from "../rules/rules.mjs"
+import { unitTestsIn } from "../test-selection/unit-test-files.mjs"
 
 const row = { name: "planted", kind: "rule", command: "node" }
 const planted = defineCheckSteps([row])
@@ -102,13 +102,13 @@ assert.throws(
   { message: "other: give only one gate step a rerun." },
 )
 
-const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
+const read = (file) => fs.readFileSync(new URL(`../../${file}`, import.meta.url), "utf8")
 const workflow = parse(read(".github/workflows/ci.yml"))
 const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "map").with["check-jobs-file"]
 const checkJobs = JSON.parse(read(checkJobsFile))
 const matrixParts = [...new Set(checkJobs.map(({ part }) => part))]
 const calledParts = fs
-  .readdirSync(new URL("../.github/workflows/", import.meta.url))
+  .readdirSync(new URL("../../.github/workflows/", import.meta.url))
   .flatMap((file) => [...read(`.github/workflows/${file}`).matchAll(/pnpm check --part=([\w-]+)$/gm)])
   .map(([, part]) => part)
 const ranParts = [...matrixParts, ...calledParts]
@@ -122,7 +122,7 @@ assert.deepEqual(
   [],
   "ci.yml conditions and commands name declared parts",
 )
-for (const file of ["CHECKS.md", "COMMANDS.md", ...ruleFiles(fileURLToPath(new URL("..", import.meta.url)))]) {
+for (const file of ["CHECKS.md", "COMMANDS.md", ...ruleFiles(fileURLToPath(new URL("../..", import.meta.url)))]) {
   const docs = read(file)
   const steps = [...docs.matchAll(/step `([\w-]+)`|`([\w-]+)` step\b/g)].map(([, before, after]) => before ?? after)
   const parts = [...docs.matchAll(/part `([\w-]+)`|`([\w-]+)` part\b|--part=([\w-]+)/g)].map(

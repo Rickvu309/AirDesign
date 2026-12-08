@@ -87,7 +87,7 @@ test("every named state of this design shard is reached and scanned in one stack
   try {
     const { journeyKit } = await load<Helper>(helper)
     const { states, shardStates, sweep } = await load<Look>(join(skill, "look/states.mjs"))
-    const { designShardOf } = await load<Steps>(join(root, "scripts/check-steps.mjs"))
+    const { designShardOf } = await load<Steps>(join(root, "tooling/check/check-steps.mjs"))
     const shard = designShardOf(process.env)
     const selected = shardStates(states, shard)
     for (const state of selected) ours.add(state.name)

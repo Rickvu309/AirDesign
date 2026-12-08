@@ -10,7 +10,7 @@ import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./counter
 import { ghApi, readWithRetry } from "./github-read.mjs"
 import { bodyFaults, githubOffBranch } from "./pr-body.mjs"
 import { baseFault } from "./pull-base.mjs"
-import { measuredLive } from "./metrics.mjs"
+import { measuredLive } from "../tooling/check/metrics.mjs"
 import { titleVerdict } from "./title.mjs"
 
 const withoutReferences = (tsconfig) => JSON.stringify({ ...tsconfig, references: undefined })

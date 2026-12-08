@@ -22,8 +22,8 @@ const runsEverything = [
 ]
 
 const runsEverythingScripts = [
-  "scripts/check.mjs",
-  "scripts/check-steps.mjs",
+  "tooling/check/check.mjs",
+  "tooling/check/check-steps.mjs",
   "tooling/test-selection/change-map.mjs",
   "tooling/test-selection/browser-change-map.mjs",
   "tooling/timings/spec-seconds.mjs",

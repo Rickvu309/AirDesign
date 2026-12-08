@@ -46,7 +46,7 @@ test("every registered screen opens with no error", async ({ context, page }) =>
     .getByRole("link")
     .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""))
   expect(everyScreen.length).toBeGreaterThan(0)
-  const { designShardOf } = (await import(pathToFileURL(join(root, "scripts/check-steps.mjs")).href)) as Steps
+  const { designShardOf } = (await import(pathToFileURL(join(root, "tooling/check/check-steps.mjs")).href)) as Steps
   const shard = designShardOf(process.env)
   const screenPaths = everyScreen.filter((_, index) => index % shard.total === shard.current - 1)
 

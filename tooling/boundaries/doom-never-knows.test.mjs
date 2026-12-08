@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { checkSteps } from "../../scripts/check-steps.mjs"
+import { checkSteps } from "../check/check-steps.mjs"
 import { ceilingFaults, countsByFile, doomOffences, offences, readCeiling } from "./doom-never-knows.mjs"
 
 const hex = (digits) => `#${digits}`

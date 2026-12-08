@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { browserShares, designScans } from "../../scripts/check-steps.mjs"
+import { browserShares, designScans } from "../check/check-steps.mjs"
 import {
   foldedSeconds,
   measuredSeconds,
