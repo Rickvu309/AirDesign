@@ -1,7 +1,7 @@
 import type { AgentOp, EditRefusal } from "@airdesign/catalog"
 import { slideListCopy } from "./slide-list-copy.ts"
 
-export type StepWords = {
+type StepWords = {
   readonly working: string
   readonly done: string
   readonly refused: string

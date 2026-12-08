@@ -10,7 +10,7 @@ export function agentShownName(name: string): string {
   return name === "" ? agentRunsCopy.someone : name
 }
 
-export type EditingAt = { readonly here: boolean; readonly slide?: number | undefined }
+type EditingAt = { readonly here: boolean; readonly slide?: number | undefined }
 
 export function agentEditingMark(names: readonly string[], at: EditingAt): string {
   if (names.length > 1) return `${listed(names)} are editing`

@@ -10,7 +10,7 @@ export const storyIdeas = [
   { icon: "doc", words: "The year in review" },
 ] as const
 
-export const ideasPerRound = 3
+const ideasPerRound = 3
 
 export function storyIdeasAt(round: number): readonly (typeof storyIdeas)[number][] {
   const start = (round * ideasPerRound) % storyIdeas.length
