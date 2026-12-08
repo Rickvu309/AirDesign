@@ -1,15 +1,15 @@
 import path from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { createDoomDeck, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
 import { describe, expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
-import * as view from "../specs/undo-steps/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { parseDot, type Graph } from "./spec-graph.js"
 
 type Spec = Graph["states"] extends Map<string, infer State> ? State : never
+type View = { readonly group: (spec: Spec) => string; readonly state: (spec: Spec) => string }
 type Prop = "T" | "P" | "C"
 type Seen = {
   readonly xT: number
@@ -180,9 +180,8 @@ function differences(expected: Spec, found: Seen): string[] {
     .map((key) => `${key} is ${String(found[key])}, the model says ${String(expected[key])}`)
 }
 
-const said = (spec: Spec) => `${view.group(spec)}: ${view.state(spec)}`
-
-async function replayed(graph: Graph, failures: string[]) {
+async function replayed(name: string, view: View, graph: Graph, failures: string[]) {
+  const said = (spec: Spec) => `${view.group(spec)}: ${view.state(spec)}`
   const firsts = [...graph.states].filter(([, state]) => state.n === 0).map(([name]) => name)
   if (firsts.length === 0) throw new Error("no initial state")
   type Leg = { readonly action: string; readonly from: Spec; readonly to: Spec }
@@ -205,7 +204,7 @@ async function replayed(graph: Graph, failures: string[]) {
       )
       if (found.length > 0)
         failures.push(
-          `undo-steps ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
+          `${name} ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
         )
       if (target.xP === 0 && edge.action === "Undo" && target.told === "nothing to undo") seen.passedDeleted += 1
       if (source.xP === 1 && target.xP === 0 && edge.action === "Redo") seen.deletedAgain += 1
@@ -218,22 +217,34 @@ async function replayed(graph: Graph, failures: string[]) {
     }
   }
   for (const [state, spec] of graph.states)
-    if (!paths.has(state)) failures.push(`undo-steps ${said(spec)} was not reached`)
+    if (!paths.has(state)) failures.push(`${name} ${said(spec)} was not reached`)
+  return seen
+}
+
+async function replay(chosen: (topic: { name: string }) => boolean) {
+  assertJar(jarPath())
+  const spec = topics(root).find(chosen)
+  if (spec === undefined) throw new Error("no spec")
+  const view = (await import(pathToFileURL(path.join(spec.topic, "view.mjs")).href)) as View
+  const [dumped] = await dumpTopics([spec])
+  if (dumped === undefined) throw new Error("no graph")
+  const graph = parseDot(dumped.graph)
+  const failures: string[] = []
+  const seen = await replayed(spec.name, view, graph, failures)
+  expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
+  expect(seen.edges).toBe(graph.edges.length)
   return seen
 }
 
 describe("undo steps replay", () => {
   it("drives every edge of the person's steps, another tab's write and delete, undo and redo through the real device deck", async () => {
-    assertJar(jarPath())
-    const spec = topics(root).find((topic: { name: string }) => topic.name === "undo-steps")
-    if (spec === undefined) throw new Error("no undo-steps spec")
-    const [dumped] = await dumpTopics([spec])
-    if (dumped === undefined) throw new Error("no graph")
-    const graph = parseDot(dumped.graph)
-    const failures: string[] = []
-    const seen = await replayed(graph, failures)
-    expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
-    expect(seen.edges).toBe(graph.edges.length)
+    const seen = await replay((topic) => topic.name === "undo-steps")
+    expect(seen).toMatchObject({ starts: 1 })
+    expect(seen.passedDeleted).toBeGreaterThan(0)
+  }, 120_000)
+
+  it("drives every edge of a step that makes or deletes its own layer beside another tab through the real device deck", async () => {
+    const seen = await replay((topic) => topic.name === "undo-own-layer")
     expect(seen).toMatchObject({ starts: 2 })
     expect(seen.passedDeleted).toBeGreaterThan(0)
     expect(seen.deletedAgain).toBeGreaterThan(0)

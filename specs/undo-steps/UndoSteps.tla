@@ -1,15 +1,14 @@
 ---- MODULE UndoSteps ----
 \* One device's undo and redo stacks (`turn` in packages/live/src/doom-deck.ts) over three properties on two
 \* layers: the title's text T, the title's parent P and the card's box C. T and C start as 0. P is 1 while the
-\* title stands, 0 once it is deleted and 2 while it is not made yet.
-\* When the title is in the file, the person makes two steps before the first press: a nudge of the card to 1,
-\* then a step that writes 2 to T, C or both in one edit, or types 2 in the title and deletes it in the same
-\* edit, as leaving a text box emptied does. When it is not, the person makes one step: it makes the title with
-\* text 1 and nudges the card to 1. A push drops a write that would not change its property and makes no step
-\* when none is left (`changingWrites`). Once the person has a step and before the first press, another tab may
-\* write T or C once, to 1 or 2, so its value is free to equal one the person left. Once the person has a step,
-\* it may delete the title once, at any time the title stands. A deleted layer keeps its properties, but the
-\* deck refuses any write to them (`missing` in packages/doom/src/apply-edit.ts).
+\* title stands and 0 once it is deleted. The title is in the file, and the person makes two steps before the
+\* first press: a nudge of the card to 1, then a step that writes 2 to T, C or both in one edit. A step that makes
+\* or deletes its own layer runs over the same stacks in specs/undo-own-layer, so each model stays under its state
+\* limit. A push drops a write that would not change its property and makes no step when none is left
+\* (`changingWrites`). Once the person has a step and before the first press, another tab may write T or C once,
+\* to 1 or 2, so its value is free to equal one the person left. Once the person has a step, it may delete the
+\* title once, at any time the title stands. A deleted layer keeps its properties, but the deck refuses any write
+\* to them (`missing` in packages/doom/src/apply-edit.ts).
 \* Edits are numbered from 1 in the order they land. wT, wP and wC name the edit that wrote each property
 \* last, others is the set of the other tab's edits and turned the set of turns that landed, each as bits.
 \* An undo looks at the top step. It puts back the value the step replaced on each property the step wrote
@@ -66,7 +65,7 @@ TypeOK ==
   /\ told \in {"none", "undone", "redone", "nothing to undo", "nothing to redo", "undo refused", "redo refused"}
 
 Init ==
-  /\ xT = 0 /\ xP \in {1, 2} /\ xC = 0 /\ wT = 0 /\ wP = 0 /\ wC = 0 /\ n = 0 /\ us = 0 /\ rs = 0
+  /\ xT = 0 /\ xP = 1 /\ xC = 0 /\ wT = 0 /\ wP = 0 /\ wC = 0 /\ n = 0 /\ us = 0 /\ rs = 0
   /\ s1 = 0 /\ s2 = 0 /\ s3 = 0 /\ s4 = 0 /\ s5 = 0
   /\ turned = 0 /\ others = 0 /\ made = 0 /\ turns = 0 /\ wrote = FALSE /\ deleted = FALSE /\ presses = 0
   /\ told = "none"
@@ -80,7 +79,7 @@ Writes(ps, value(_), by) ==
   /\ wC' = IF "C" \in ps THEN by ELSE wC
 
 Steps ==
-  IF made = 0 THEN (IF xP = 2 THEN {{"T", "P", "C"}} ELSE {{"C"}}) ELSE {{"T"}, {"C"}, {"T", "C"}, {"T", "P"}}
+  IF made = 0 THEN {{"C"}} ELSE {{"T"}, {"C"}, {"T", "C"}}
 
 PersonStep ==
   \E ps \in Steps :

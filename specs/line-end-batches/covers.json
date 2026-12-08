@@ -4,14 +4,14 @@
     {
       "file": "packages/doom/src/lost-ends.ts",
       "names": ["*"],
-      "digest": "62fec66207ed",
-      "blob": "f885d594bf17a7463c5cfcce58a719945b2ead5a"
+      "digest": "3b7dd3d53d7e",
+      "blob": "4e0c6c6040df55cca1279149e5a5e1a2583d6d1d"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom"],
       "digest": "8c01009ae120",
-      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
     },
     {
       "file": "apps/api/src/doom/doom-edit-part.ts",

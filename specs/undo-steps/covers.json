@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "9092ff0593b5",
-      "blob": "8f2ec0a89d48a1092498599ee8078426b28521df"
+      "digest": "37d31f75a922",
+      "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
     },
     {
       "file": "packages/doom/src/invert.ts",
@@ -16,14 +16,14 @@
     {
       "file": "packages/doom/src/standing-layers.ts",
       "names": ["onStandingLayers", "landingMoves", "shows", "heldFrames", "boxLeftInPlace", "lineLeftInPlace"],
-      "digest": "8a01b4ae3516",
-      "blob": "c2373578639f63fa5d31cb6bc3a124460c2a0590"
+      "digest": "f7ee7285c148",
+      "blob": "c1a10b7a0d145647bd0a3c9029ac9041531b68c8"
     },
     {
       "file": "packages/doom/src/changing-writes.ts",
       "names": ["changingWrites"],
       "digest": "306fce7a8acc",
-      "blob": "2127aae43b4d4df621c5080f83399048f51f474d"
+      "blob": "5643e0478bb395bda98e86f03f9eb34e3a2ee364"
     },
     {
       "file": "packages/doom/src/undo.ts",
