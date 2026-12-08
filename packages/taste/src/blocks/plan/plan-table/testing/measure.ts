@@ -1,5 +1,5 @@
 import type { Layer } from "../../../../testing/layers.js"
-import { tableRows } from "../../../../testing/measures/table.js"
+import { tableRows } from "../../../prove/table/testing/measure.js"
 
 const shares = (layers: readonly Layer[]) => {
   const { header, cellsOf } = tableRows(layers)

@@ -147,7 +147,7 @@ same(
 )
 const root = fileURLToPath(new URL("..", import.meta.url))
 const taste = "packages/taste"
-const radar = `${taste}/src/blocks/radar.ts`
+const radar = `${taste}/src/blocks/prove/radar/block.ts`
 const agenda = `${taste}/src/blocks/plan/agenda/block.ts`
 const prove = `${taste}/src/quality-cards/prove.test.ts`
 const plan = `${taste}/src/quality-cards/plan.test.ts`
@@ -183,7 +183,7 @@ for (const shared of [
   `${taste}/files/cards/line.json`,
   `${taste}/src/parts/quote.ts`,
   `${taste}/src/blocks/by-need/prove.ts`,
-  `${taste}/src/blocks/calendar-heat-map.ts`,
+  `${taste}/src/blocks/plan/phases/block.ts`,
   `${taste}/src/blocks/deleted-block.ts`,
 ]) {
   same(`${shared} can select quality cards for every need`, cardTestsFor([radar, shared]).files, qualityCards)

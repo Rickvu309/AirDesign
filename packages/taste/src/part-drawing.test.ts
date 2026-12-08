@@ -250,11 +250,11 @@ function partSettingsOffenders(sources: readonly Source[]) {
 }
 
 const nonValueGridlines: Readonly<Record<string, string>> = {
-  "blocks/box-plot.ts": "Median: ",
-  "blocks/diverging-bar.ts": "Total rule",
-  "blocks/forest-plot.ts": "Pooled separator",
+  "blocks/prove/box-plot/block.ts": "Median: ",
+  "blocks/prove/diverging-bar/block.ts": "Total rule",
+  "blocks/prove/forest-plot/block.ts": "Pooled separator",
   "blocks/plan/gantt/block.ts": "Gridline ",
-  "blocks/radar.ts": "Grid: ",
+  "blocks/prove/radar/block.ts": "Grid: ",
   "blocks/plan/roadmap/block.ts": "Gridline ",
 }
 
@@ -294,7 +294,7 @@ function axisOffenders({ file, source }: Source): string[] {
         if (
           part.text === "tick" ||
           (part.text === "label" && /\btick\b/i.test(prefix)) ||
-          (part.text === "value-label" && file === "blocks/forest-plot.ts" && prefix === "Ratio: ")
+          (part.text === "value-label" && file === "blocks/prove/forest-plot/block.ts" && prefix === "Ratio: ")
         )
           found.push("tick")
       }
