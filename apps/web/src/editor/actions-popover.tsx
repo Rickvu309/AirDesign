@@ -131,7 +131,7 @@ export function ActionsPanel(props: {
   const field = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
   const [all, setAll] = useState(false)
-  const [active, setActive] = useState<number | null>(null)
+  const [active, setActive] = useState<string | number | null>(null)
   const [tab, setTab] = useState<PackTab>("all")
   const search = useIconSearch()
   const words = query.trim()
@@ -186,7 +186,15 @@ export function ActionsPanel(props: {
   const actionCount = rows.length + Number(feedback)
   const layout = { rows: actionCount, icons: icons.length, columns: iconColumns }
   const total = layout.rows + layout.icons
-  const highlighted = active !== null && active < total ? active : null
+  const keys = [
+    ...rows.map((row) => row.key),
+    ...(feedback ? ["feedback"] : []),
+    ...icons.map((icon) => `icon-${icon.name}`),
+  ]
+  const pinned = typeof active === "number" ? keys[active] : undefined
+  if (pinned !== undefined) setActive(pinned)
+  const at = typeof active === "string" ? keys.indexOf(active) : (active ?? -1)
+  const highlighted = at >= 0 && at < total ? at : null
   const optionId = (index: number) => `${id}-option-${index}`
   const listId = `${id}-results`
   const iconListId = `${id}-icon-results`
@@ -220,7 +228,7 @@ export function ActionsPanel(props: {
       const next = stepHighlight(layout, highlighted, event.key)
       if (next === null) return
       event.preventDefault()
-      setActive(next)
+      setActive(keys[next] ?? null)
     } else if (event.key === "Enter" && highlighted !== null) {
       event.preventDefault()
       choose(highlighted)
@@ -232,7 +240,7 @@ export function ActionsPanel(props: {
     role: "option",
     "aria-selected": index === highlighted,
     onMouseMove: () => {
-      if (index !== highlighted) setActive(index)
+      if (index !== highlighted) setActive(keys[index] ?? null)
     },
     onClick: () => choose(index),
   })
