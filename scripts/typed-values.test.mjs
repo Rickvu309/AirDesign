@@ -387,3 +387,18 @@ const part = () => {
     [4],
   )
 })
+
+it("reads a block folder's drawing and leaves its test, measure and fixture alone", (what) => {
+  const typed = "const box = { w: 294 }\n"
+  same(
+    what,
+    scanDefinitions({
+      "blocks/state/sample/block.ts": typed,
+      "blocks/state/sample/steps.ts": "const box = { w: 125 }\n",
+      "blocks/state/sample/block.test.ts": typed,
+      "blocks/state/sample/testing/measure.ts": typed,
+      "blocks/state/sample/testing/fixture.ts": typed,
+    }).toSorted(),
+    [125, 294],
+  )
+})

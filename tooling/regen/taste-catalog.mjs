@@ -7,6 +7,10 @@ export const blockFolder = `${taste}/src/blocks`
 export const measureFolder = `${taste}/src/testing/measures`
 export const fixtureFolder = `${taste}/src/testing/fixtures`
 export const perBlockFolders = [measureFolder, fixtureFolder]
+const ownFile = new Map([
+  [measureFolder, "measure"],
+  [fixtureFolder, "fixture"],
+])
 export const partFolder = `${taste}/src/parts`
 export const partVariableFolder = `${taste}/files/variables/by-part`
 export const partList = `${partFolder}/list.ts`
@@ -25,6 +29,8 @@ export const catalogWrites = [
 ]
 export const catalogInputs = [
   `${blockFolder}/*.ts`,
+  `${blockFolder}/*/*/*.ts`,
+  `${blockFolder}/*/*/testing/*.ts`,
   ...perBlockFolders.map((folder) => `${folder}/*.ts`),
   `${partFolder}/*.ts`,
   `${partVariableFolder}/*.json`,
@@ -43,28 +49,55 @@ const stems = (root, folder, extension) =>
 
 const read = (root, file) => fs.readFileSync(path.join(root, file), "utf8")
 
-export const blocksIn = (root) =>
-  stems(root, blockFolder, ".ts").flatMap((stem) => {
-    const file = `${blockFolder}/${stem}.ts`
-    const ident = camelCase(stem)
-    const text = read(root, file)
-    const need = /^ {2}need: "([a-z]+)",$/m.exec(text)?.[1]
-    if (need === undefined) return []
-    const name = /^ {2}name: "([^"]+)",$/m.exec(text)?.[1]
-    if (!new RegExp(`^export const ${ident}\\b`, "m").test(text) || name === undefined)
-      throw new RegenError(`${file} defines a block, so it exports ${ident} and writes its name: "..." line`)
-    if (!needs.includes(need))
-      throw new RegenError(`${file} gives need "${need}", which is not one of ${needs.join(", ")}`)
-    return [{ stem, ident, name, need }]
-  })
+const blockOf = (root, file, stem, folderNeed) => {
+  const ident = camelCase(stem)
+  const text = read(root, file)
+  const given = /^ {2}need: "([a-z]+)",$/m.exec(text)?.[1]
+  if (given === undefined && folderNeed === undefined) return []
+  const need = folderNeed ?? given
+  const name = /^ {2}name: "([^"]+)",$/m.exec(text)?.[1]
+  if (!new RegExp(`^export const ${ident}\\b`, "m").test(text) || name === undefined)
+    throw new RegenError(`${file} defines a block, so it exports ${ident} and writes its name: "..." line`)
+  if (!needs.includes(need))
+    throw new RegenError(`${file} gives need "${need}", which is not one of ${needs.join(", ")}`)
+  if (given !== undefined && given !== need)
+    throw new RegenError(`${file} gives need "${given}" but sits in the ${need} folder; move it to blocks/${given}/`)
+  return [{ stem, ident, name, need, folder: folderNeed === undefined ? undefined : `${need}/${stem}` }]
+}
+
+const foldersIn = (root, folder) =>
+  fs.existsSync(path.join(root, folder))
+    ? fs
+        .readdirSync(path.join(root, folder), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .sort(byText)
+    : []
+
+export const blocksIn = (root) => [
+  ...stems(root, blockFolder, ".ts").flatMap((stem) => blockOf(root, `${blockFolder}/${stem}.ts`, stem)),
+  ...needs.flatMap((need) =>
+    foldersIn(root, `${blockFolder}/${need}`)
+      .filter((stem) => fs.existsSync(path.join(root, blockFolder, need, stem, "block.ts")))
+      .flatMap((stem) => blockOf(root, `${blockFolder}/${need}/${stem}/block.ts`, stem, need)),
+  ),
+]
 
 export const partsIn = (root) =>
   stems(root, partFolder, ".ts").filter((stem) =>
     new RegExp(`^export const ${camelCase(stem)} = definePart\\b`, "m").test(read(root, `${partFolder}/${stem}.ts`)),
   )
 
-const imports = (items, from) =>
-  items.map(({ stem, ident }) => `import { ${ident} } from "${from}${stem}.js"`).join("\n")
+const imports = (items, from) => items.map((item) => `import { ${item.ident} } from "${from(item)}"`).join("\n")
+const listPath = ({ stem, folder }) => (folder === undefined ? `../${stem}.js` : `../${folder}/block.js`)
+const ownPath =
+  (folder) =>
+  ({ stem, folder: own }) =>
+    own === undefined ? `../${stem}.js` : `../../../blocks/${own}/testing/${ownFile.get(folder)}.js`
+const owns = (root, folder, { stem, folder: own }) =>
+  own === undefined
+    ? fs.existsSync(path.join(root, folder, `${stem}.ts`))
+    : fs.existsSync(path.join(root, blockFolder, own, "testing", `${ownFile.get(folder)}.ts`))
 
 const array = (head, idents) => {
   const line = `${head}[${idents.join(", ")}]`
@@ -93,20 +126,19 @@ const namesWith = (root, blocks) => {
 
 export const catalog = (root) => {
   const blocks = blocksIn(root).sort((a, b) => byText(a.name, b.name))
-  const owned = perBlockFolders.map((folder) => ({ folder, stems: new Set(stems(root, folder, ".ts")) }))
   const files = new Map()
   for (const need of needs) {
     const own = blocks.filter((block) => block.need === need)
     files.set(
       blockList(need),
-      `${imports(own, "../")}\n\n${array(
+      `${imports(own, listPath)}\n\n${array(
         `export const ${need} = `,
         own.map(({ ident }) => ident),
       )}\n`,
     )
-    for (const { folder, stems: present } of owned) {
-      const listed = own.filter(({ stem }) => present.has(stem))
-      const head = listed.length === 0 ? "" : `${imports(listed, "../")}\n\n`
+    for (const folder of perBlockFolders) {
+      const listed = own.filter((block) => owns(root, folder, block))
+      const head = listed.length === 0 ? "" : `${imports(listed, ownPath(folder))}\n\n`
       files.set(
         perBlockList(folder, need),
         `${head}${record(
@@ -119,7 +151,7 @@ export const catalog = (root) => {
   const parts = partsIn(root).map((stem) => ({ stem, ident: camelCase(stem) }))
   files.set(
     partList,
-    `import type { Part } from "./kit.js"\n${imports(parts, "./")}\n\n${array(
+    `import type { Part } from "./kit.js"\n${imports(parts, ({ stem }) => `./${stem}.js`)}\n\n${array(
       "export const parts: readonly Part[] = ",
       parts.map(({ ident }) => ident),
     )}\n`,
