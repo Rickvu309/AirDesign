@@ -185,7 +185,10 @@ function seen(fold: doom.Doom) {
       1: ownOne[1],
       2: ownOne[2],
     }),
-    f2: field(doom.propOf(node, "layout")?.gap, { 30: styled("gap.group")[0], 3: ownTwo }),
+    f2: field((doom.propOf(node, "layout") as { readonly gap?: unknown } | undefined)?.gap, {
+      30: styled("gap.group")[0],
+      3: ownTwo,
+    }),
     f3: field(doom.propOf(node, "box")?.w, {
       20: resolved(styles[0], sizes[0])["layout.region.body.w"],
       21: resolved(styles[0], sizes[1])["layout.region.body.w"],

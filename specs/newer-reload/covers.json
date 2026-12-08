@@ -5,7 +5,7 @@
       "file": "packages/catalog/src/deck-format.ts",
       "names": ["newerFormat"],
       "digest": "cc070062b292",
-      "blob": "cf5174359134dca102a6b57049d9b9cf69def2d2"
+      "blob": "23463dd02b54c4dd22627f400da4739e9f42d613"
     },
     {
       "file": "packages/catalog/src/doom-wire.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "b47262abc8ec",
-      "blob": "8e0375e969388a42a3aabd003b96a960bb28da45"
+      "digest": "43728bf18c54",
+      "blob": "a0545a504e094d741ee887c9b4516c4930acd3da"
     },
     {
       "file": "packages/live/src/doom-deck-open.ts",

@@ -62,7 +62,7 @@ const radiusUnder = (fold: doom.Doom, part: string) => {
 }
 
 const painted = (fold: doom.Doom) =>
-  doom.slidesOf(fold).map((slide) => JSON.stringify(doom.resolveSlide(fold, slide, estimate)))
+  doom.slidesOf(fold).map((slide) => JSON.stringify(doom.resolveSlide(fold, slide.id, estimate)))
 
 it("opens a deck holding its own values, resolves every bound radius and gap from them, and keeps them through a style switch", async () => {
   const by = agent()
@@ -74,7 +74,7 @@ it("opens a deck holding its own values, resolves every bound radius and gap fro
 
   by.decks.decks.set(deck as never, withOwnValues(fold(), own))
   const opened = doom.readFold(JSON.parse(JSON.stringify(foldToJson(fold()))))
-  if (doom.isRefusal(opened)) throw new Error(JSON.stringify(opened))
+  if (opened === undefined) throw new Error("the deck did not open")
   expect(doom.deckOf(opened).values).toEqual(own)
   expect(looked(opened).stale).toEqual([])
   expect(painted(opened)).toEqual(painted(fold()))
@@ -87,7 +87,8 @@ it("opens a deck holding its own values, resolves every bound radius and gap fro
   expect(corners.length).toBeGreaterThan(2)
   expect(gaps.length).toBeGreaterThan(0)
   for (const node of corners) expect(doom.propOf(node, "radius"), node.id).toBe(14)
-  for (const node of gaps) expect(doom.propOf(node, "layout")?.gap, node.id).toBe(32)
+  for (const node of gaps)
+    expect((doom.propOf(node, "layout") as { readonly gap?: unknown } | undefined)?.gap, node.id).toBe(32)
 
   const later = await by.call("execute", {
     deck,
@@ -104,9 +105,9 @@ it("opens a deck holding its own values, resolves every bound radius and gap fro
   for (const node of boundTo(fold(), "radius", ["radius.card", ...cardParts]))
     expect(doom.propOf(node, "radius"), node.id).toBe(14)
   for (const node of boundTo(fold(), "layout.gap", ["gap.group"]))
-    expect(doom.propOf(node, "layout")?.gap, node.id).toBe(32)
+    expect((doom.propOf(node, "layout") as { readonly gap?: unknown } | undefined)?.gap, node.id).toBe(32)
   const reopened = doom.readFold(JSON.parse(JSON.stringify(foldToJson(fold()))))
-  if (doom.isRefusal(reopened)) throw new Error(JSON.stringify(reopened))
+  if (reopened === undefined) throw new Error("the deck did not reopen")
   expect(painted(reopened)).toEqual(painted(fold()))
 })
 
