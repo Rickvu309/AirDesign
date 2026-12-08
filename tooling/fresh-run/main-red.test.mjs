@@ -1,4 +1,4 @@
-import { fixture, ok, same } from "./land-harness.mjs"
+import { fixture, ok, same } from "../../scripts/land-harness.mjs"
 import { jobKind, mainRedLine, mainsFault } from "./main-red.mjs"
 
 const repository = "Rickvu309/AirDesign"

@@ -1,5 +1,5 @@
 import { recordOldFault } from "./old-fault-issue.mjs"
-import { recordRace } from "../../scripts/race-issue.mjs"
+import { recordRace } from "../fresh-run/race-issue.mjs"
 import { runUrl, testExcerpt } from "./red-main-revert-report.mjs"
 
 const short = (sha) => sha.slice(0, 7)
