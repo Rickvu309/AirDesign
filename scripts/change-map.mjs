@@ -61,6 +61,8 @@ const partsOfFile = (file) => {
   if (inBrowser(file)) return ["browser", "design"]
   if (file.startsWith("tests/")) return [unitNode("tests")]
   if (file === "scripts/check-specs.mjs") return ["scripts", "model-check"]
+  const tool = /^tooling\/[^/]+(?=\/(?:src|tasks)\/)/.exec(file)?.[0]
+  if (tool !== undefined) return ["scripts", unitNode(tool)]
   if (file.startsWith("scripts/") || file.startsWith("tooling/")) return ["scripts"]
   if (file.startsWith(".agents/skills/")) return [unitNode(".agents/skills")]
   return []
