@@ -53,6 +53,17 @@ export const resolverAt = (files, read) => {
   }
 }
 
+const relativeRun = /"\.\.?(?:\/[^"\n]*)?"(?:\s*,\s*"\.\.?(?:\/[^"\n]*)?")*/g
+
+export const resolvedRelatives = (text, folder, moves = []) => {
+  const moved = new Map(moves)
+  return text.replace(relativeRun, (run) => {
+    const target = path.posix.join(folder, ...[...run.matchAll(/"([^"]*)"/g)].map((piece) => piece[1]))
+    if (target.startsWith("..")) return run
+    return `"<repo>/${moved.get(target) ?? target}"`
+  })
+}
+
 export const commitResolver = (git, at) => {
   const resolvers = new Map()
   return (commit) => {
