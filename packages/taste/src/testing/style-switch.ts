@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { blocksByNeed } from "../blocks/block-list.js"
-import type { Need } from "../blocks/needs.js"
+import { blocksByNeed } from "../catalog/block-list.js"
+import type { Need } from "../families/kit/needs.js"
 import { block, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
 import { sheetVariantsOf } from "./cards.js"
 import { sampleOf } from "./samples.js"

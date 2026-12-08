@@ -1,7 +1,7 @@
 import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, none, readTable, ruledRows, shared, stacked } from "../../../families/tables/table.js"
 
 const budgetRules = counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 })

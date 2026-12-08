@@ -16,7 +16,7 @@ import {
   titleMeaning,
   valueScale,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import {
   barSeries,
   preferredPlotWidth,

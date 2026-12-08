@@ -10,7 +10,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { calendarOf, type Day, dayOf, periodName, yearsOf } from "../../../families/time/gantt-calendar.js"
 import type { Column } from "../../../families/tables/table.js"
 import { type Places, type Span, timeColumns } from "../../../families/time/time-columns.js"

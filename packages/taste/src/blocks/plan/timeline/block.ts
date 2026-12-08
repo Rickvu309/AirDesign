@@ -1,5 +1,5 @@
 import { focusIn, items, text, keysOf } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 
 export const timeline = defineBlock({

@@ -1,6 +1,6 @@
 import { drawBlock, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import { address, BlockPropertyError, filled, picture, text } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 const clipLength = /^(\d{1,2}:)?\d{1,2}:\d{2}$/
 
 function clipFrame(poster: string, clip: string) {

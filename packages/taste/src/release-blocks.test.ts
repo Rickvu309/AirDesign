@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { styles } from "./styles.js"
 import { formats } from "./variables.js"
 

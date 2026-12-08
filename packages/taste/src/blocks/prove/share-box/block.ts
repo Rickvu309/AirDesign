@@ -1,5 +1,5 @@
 import { fraction, text } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
 
 export const shareBox = defineBlock({

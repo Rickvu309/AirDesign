@@ -11,7 +11,7 @@ export async function partCatalog(repo, wanted = []) {
     block: fitBlock,
     blockDefinitions,
     resolvedTree,
-  } = await packageBuild(repo, "@airdesign/taste", "blocks/index.js")
+  } = await packageBuild(repo, "@airdesign/taste", "catalog/index.js")
   const { childrenOf: templateChildren, partNamesOf } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
   const { BlockPropertyError } = await packageBuild(repo, "@airdesign/taste", "block-props.js")
   const { kitFor, parts } = await packageBuild(repo, "@airdesign/taste", "parts/index.js")

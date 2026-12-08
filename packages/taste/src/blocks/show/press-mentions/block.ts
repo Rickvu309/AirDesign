@@ -12,7 +12,7 @@ import {
 import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const pressRules = counts({ fewest: 3, oneColumn: 4, most: 8, mostWords: 23, listed: 17 })
 const pictureRatio = aspect(1)

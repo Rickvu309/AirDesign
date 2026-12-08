@@ -22,7 +22,7 @@ import {
   suffixMeaning,
   titleMeaning,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 import { heatScale } from "../../../families/plots/heat-scale.js"
 import { none as flat, tableGrid } from "../../../families/tables/table.js"

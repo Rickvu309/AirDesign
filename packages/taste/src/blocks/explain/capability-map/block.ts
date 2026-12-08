@@ -12,7 +12,7 @@ import {
 } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const slide = counts({ domains: 4, capabilities: 8, subcapabilities: 16, rows: 6 })
 const poster = counts({ domains: 4, capabilities: 12, subcapabilities: 24, rows: 9 })

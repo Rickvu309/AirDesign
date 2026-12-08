@@ -2,7 +2,7 @@ import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, key
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { reached } from "../../../parts/milestone.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "../../../families/time/time-rooms.js"
 const unknownDate = "Date to be confirmed"
 

@@ -4,7 +4,7 @@ import { worktreeFiles } from "./git-files.mjs"
 
 const taste = "packages/taste/"
 const sources = `${taste}src/`
-const registry = `${sources}blocks/by-need/`
+const registry = `${sources}catalog/by-need/`
 const measures = `${sources}testing/measures/`
 const fixtures = `${sources}testing/fixtures/`
 const card = /^packages\/taste\/files\/cards\/([\w-]+)\.json$/
@@ -37,7 +37,8 @@ export const blockScopeFor = (root, changed) => {
   for (const block of blocks) {
     const need = block.split("/")[0]
     const list = `${registry}${need}.ts`
-    if (!code.some(([file, source]) => file === list && source.includes(`"../${block}/block.js"`))) return undefined
+    if (!code.some(([file, source]) => file === list && source.includes(`"../../blocks/${block}/block.js"`)))
+      return undefined
     const reference = new RegExp(String.raw`["'\x60][^"'\x60\n]*/${block}/[^"'\x60\n]*["'\x60]`)
     const shared = code.some(
       ([file, source]) =>

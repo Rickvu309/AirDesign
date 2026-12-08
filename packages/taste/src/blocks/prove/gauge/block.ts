@@ -10,7 +10,7 @@ import {
   suffixMeaning,
   titleMeaning,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const block = "gauge"
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

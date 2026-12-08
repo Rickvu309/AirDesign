@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 export const iconGridRules = counts({ fewest: 3, oneRow: 7, most: 16, words: 5, narrowColumns: 3, rowsWhenMany: 2 })
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/

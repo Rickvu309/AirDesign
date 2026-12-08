@@ -14,7 +14,7 @@ import {
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../../families/tables/table.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 

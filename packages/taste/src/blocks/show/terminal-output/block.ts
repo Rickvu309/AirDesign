@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, text, counts } from "../../../block-props.js"
 import { codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat } from "../../../families/graphs/network.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 

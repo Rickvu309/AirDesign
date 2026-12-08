@@ -1,4 +1,4 @@
-import type { Need } from "../../blocks/needs.js"
+import type { Need } from "../../families/kit/needs.js"
 import type { Layer } from "../layers.js"
 import { compare } from "./by-need/compare.js"
 import { explain } from "./by-need/explain.js"

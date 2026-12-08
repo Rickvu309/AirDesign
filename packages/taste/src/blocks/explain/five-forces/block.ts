@@ -1,5 +1,5 @@
 import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, gridFrame, type LayoutProps, originBox } from "../../../block-tree.js"
 
 const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }

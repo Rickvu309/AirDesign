@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block } from "../../index.js"
+import { block } from "../../../catalog/index.js"
 import {
   haldenAccounts,
   haldenGroups,

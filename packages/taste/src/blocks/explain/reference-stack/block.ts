@@ -12,7 +12,7 @@ import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame, type P
 import type { Kit } from "../../../parts/define-part.js"
 import { besideHeight, iconBeside } from "../../../families/labels/card-labels.js"
 import { chartHeader, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const slide = counts({ bands: 5, rails: 3, chips: 15, across: 3 })
 const poster = counts({ bands: 8, rails: 4, chips: 24, across: 3, acrossBesideFour: 2 })

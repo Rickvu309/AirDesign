@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, noPadding, originBox } from "../../../block-tree.js"
 
 const rules = counts({ fewest: 4, regularStages: 5, stages: 6 })

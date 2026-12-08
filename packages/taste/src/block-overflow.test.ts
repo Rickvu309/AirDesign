@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, blockOf, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
-import { blockDefinitions } from "./blocks/index.js"
+import { blockDefinitions } from "./catalog/index.js"
 import { kitFor } from "./parts/index.js"
 
 type Value = unknown

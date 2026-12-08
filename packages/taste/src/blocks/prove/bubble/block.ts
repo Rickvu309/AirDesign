@@ -3,7 +3,7 @@ import { sized, type Sized } from "../../../plotted-property.js"
 import type { Child } from "../../../block-tree.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import { digitsOf, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { measuresChart, measuresPlot, type Placed } from "../../../families/plots/two-measures.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 

@@ -1,7 +1,7 @@
-import { familyGuide, needGuide, needMap } from "./blocks/catalog-guides.js"
-import { blockGuide } from "./blocks/index.js"
+import { familyGuide, needGuide, needMap } from "./catalog/catalog-guides.js"
+import { blockGuide } from "./catalog/index.js"
 import { jobGuide } from "./job-guides.js"
-import { jobMap } from "./blocks/slide-jobs.js"
+import { jobMap } from "./families/kit/slide-jobs.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
 
 type GuideFile = {

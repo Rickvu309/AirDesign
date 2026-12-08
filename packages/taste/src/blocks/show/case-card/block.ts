@@ -2,7 +2,7 @@ import { BlockPropertyError, type Entry, filled, keysOf, records, text, counts }
 import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 export const caseCardRules = counts({ most: 2, mostWords: 23, listed: 6 })
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const

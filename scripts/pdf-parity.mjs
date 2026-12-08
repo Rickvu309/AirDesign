@@ -131,7 +131,7 @@ export async function scenes(only, fonts) {
   const taste = await packageBuild(repo, "@airdesign/taste")
   const doom = await packageBuild(repo, "@airdesign/doom")
   const { sampleOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
-  const { laidOut } = await packageBuild(repo, "@airdesign/taste", "blocks/laid-out.js")
+  const { laidOut } = await packageBuild(repo, "@airdesign/taste", "catalog/laid-out.js")
   const { effectScenes } = await packageBuild(repo, "@airdesign/pdf", "testing/effect-scenes.js")
   const { loadMeasure } = await import("../apps/api/src/platform/bake-measure.ts")
   const { theme } = taste.styles[1]

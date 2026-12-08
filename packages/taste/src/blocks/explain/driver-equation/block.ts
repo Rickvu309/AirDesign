@@ -9,7 +9,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import { signs } from "../../../parts/operator.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const

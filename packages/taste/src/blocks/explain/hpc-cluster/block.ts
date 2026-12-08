@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, counts, items, text } from "../../../block-
 import { type Child, columnFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { bodyFrame, posterPage, stacked, trimmed, within } from "../../../families/services/host-frames.js"
 import {
   allocation,

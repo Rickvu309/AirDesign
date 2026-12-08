@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, items, names, counts } from "../../../block
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import {
   checkLinks,
   keysFor,

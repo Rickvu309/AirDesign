@@ -12,7 +12,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, originBox, plotFrame } from "../../../block-tree.js"
 import { digitsOf, shown } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/table.js"
 
 const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })

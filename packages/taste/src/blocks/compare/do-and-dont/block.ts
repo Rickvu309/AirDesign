@@ -1,6 +1,6 @@
 import { BlockPropertyError, items, names, text } from "../../../block-props.js"
 import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { pairedFrame } from "../../../families/tables/table.js"
 
 export const doAndDont = defineBlock({

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import core from "../files/variables/core.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
-import { definitions } from "./blocks/block-list.js"
+import { definitions } from "./catalog/block-list.js"
 import { blockVariablesByNeed } from "./variables.js"
 
 const blockNeeds = new Map<string, string>([

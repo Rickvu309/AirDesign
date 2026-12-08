@@ -12,7 +12,7 @@ import {
   titleMeaning,
   valueScale,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { barSeries, seriesBars, seriesCategories } from "../../../families/plots/series-bars.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { plotFrame } from "../../../block-tree.js"

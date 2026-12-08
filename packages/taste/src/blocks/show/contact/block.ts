@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Entry, filled, picture, records, text, keysOf, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 const faceSizes = ["large", "medium", "small"] as const

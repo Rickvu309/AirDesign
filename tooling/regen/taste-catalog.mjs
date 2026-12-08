@@ -17,7 +17,7 @@ export const partList = `${partFolder}/list.ts`
 export const partVariables = `${taste}/src/part-variables.ts`
 export const blockNames = `${taste}/files/blocks/names.json`
 export const needs = ["compare", "explain", "plan", "prove", "show", "state"]
-export const blockList = (need) => `${blockFolder}/by-need/${need}.ts`
+export const blockList = (need) => `${taste}/src/catalog/by-need/${need}.ts`
 export const perBlockList = (folder, need) => `${folder}/by-need/${need}.ts`
 
 export const catalogWrites = [
@@ -81,7 +81,7 @@ export const partsIn = (root) =>
   )
 
 const imports = (items, from) => items.map((item) => `import { ${item.ident} } from "${from(item)}"`).join("\n")
-const listPath = ({ need, stem }) => `../${need}/${stem}/block.js`
+const listPath = ({ need, stem }) => `../../blocks/${need}/${stem}/block.js`
 const ownPath =
   (folder) =>
   ({ need, stem }) =>
@@ -121,7 +121,7 @@ export const catalog = (root) => {
     const own = blocks.filter((block) => block.need === need)
     files.set(
       blockList(need),
-      `import { inNeed } from "../define-block.js"\n${imports(own, listPath)}\n\n${array(
+      `import { inNeed } from "../../families/kit/define-block.js"\n${imports(own, listPath)}\n\n${array(
         `export const ${need} = inNeed("${need}", `,
         own.map(({ ident }) => ident),
       )})\n`,

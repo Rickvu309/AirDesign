@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
 const sample = [
   { caption: "The quay crane lifts the container ashore" },

@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, counts, type Item, items, keysOf, text } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { partitionExample } from "./partition-example.js"
 import { partitionLayout } from "./partition-layout.js"
 import { checkLinks, keysFor, type ZonePart } from "../../../families/zones/zone-layout.js"

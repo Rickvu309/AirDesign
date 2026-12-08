@@ -1,6 +1,6 @@
 import { filled, items, text, counts } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/network.js"
 
 const limits = counts({ arms: 3, standard: 2, exclusions: 3, reasons: 2 })

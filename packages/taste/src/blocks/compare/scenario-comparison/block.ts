@@ -1,7 +1,7 @@
 import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../../../block-props.js"
 import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
 import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 2, most: 4, assumptions: 4 })
 const unmodelled = "Not modelled"

@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../../../block-props.js"
 import type { Child } from "../../../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { plainAccentIn } from "../../../families/labels/plain-accent.js"
 import {
   endpoint,

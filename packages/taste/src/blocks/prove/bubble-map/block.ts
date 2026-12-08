@@ -3,7 +3,7 @@ import { columnFrame, rowFrame } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { sized, type Sized } from "../../../plotted-property.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../../families/maps/map.js"
 

@@ -1,5 +1,5 @@
 import { BlockPropertyError, items, keysOf, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, noPadding, originBox } from "../../../block-tree.js"
 
 const limits = counts({ notices: 2, lines: 12 })

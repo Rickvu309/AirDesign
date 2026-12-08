@@ -5,7 +5,7 @@ import type { Kit } from "../../../parts/define-part.js"
 import { shades } from "../../../parts/segment.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../../../ramps.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { type Part, partOrder, wholeOf } from "../../../families/plots/whole.js"
 

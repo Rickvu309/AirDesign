@@ -9,7 +9,7 @@ import {
   counts,
 } from "../../../block-props.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, none, ruledRows } from "../../../families/tables/table.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 

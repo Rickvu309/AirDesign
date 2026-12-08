@@ -13,7 +13,7 @@ import {
 } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { type Control, poster, refuse, said, slide, type Scope, type Tree, treeOf } from "./landing-zone-tree.js"
 
 const sizes = ["auto", "slide", "poster"] as const

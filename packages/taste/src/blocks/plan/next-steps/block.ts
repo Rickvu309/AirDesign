@@ -12,7 +12,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../define-block.js"
+import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 

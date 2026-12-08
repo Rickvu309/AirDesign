@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { block } from "../../index.js"
+import { block } from "../../../catalog/index.js"
 import { azureLayers } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
 import { styles } from "../../../styles.js"

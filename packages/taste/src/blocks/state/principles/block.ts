@@ -10,7 +10,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 2, most: 9, nameWords: 6, points: 3 })
 type Principle = Item<"name" | "explanation">

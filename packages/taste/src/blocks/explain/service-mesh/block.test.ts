@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { blockDefinitions } from "../../index.js"
+import { blockDefinitions } from "../../../catalog/index.js"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { kitFor } from "../../../parts/index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"

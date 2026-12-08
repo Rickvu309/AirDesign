@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../../../block-props.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, readTable, ruledRows, underRule } from "../../../families/tables/table.js"
 
 const rules = counts({ fewest: 2, most: 5, fewestCriteria: 2, mostCriteria: 7 })

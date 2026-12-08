@@ -1,5 +1,5 @@
 import { counts, filled, items, type Item } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/step-route.js"
 import type { ZoneStep } from "../../../families/zones/zone-layout.js"
 

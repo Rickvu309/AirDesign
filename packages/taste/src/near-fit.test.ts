@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { block, blockDefinitions } from "./blocks/index.js"
-import { nearFit, nearMissHeight } from "./blocks/near-fit.js"
+import { block, blockDefinitions } from "./catalog/index.js"
+import { nearFit, nearMissHeight } from "./families/kit/near-fit.js"
 import { formats, newDeckTheme } from "./index.js"
 
 type Entry = Record<string, unknown> & { does: string }

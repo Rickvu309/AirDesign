@@ -1,6 +1,6 @@
 import { definitions } from "./block-list.js"
-import { type Family, families } from "./families.js"
-import { type Need, needs } from "./needs.js"
+import { type Family, families } from "../families/kit/families.js"
+import { type Need, needs } from "../families/kit/needs.js"
 
 const isNeed = (name: string): name is Need => Object.hasOwn(needs, name)
 const isFamily = (name: string): name is Family => Object.hasOwn(families, name)

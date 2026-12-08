@@ -1,7 +1,7 @@
 import { counts, filled, items, type Item } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { type Box, type Commit, type Placed, type Pointer, placeGraph } from "./git-graph-layout.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"
 

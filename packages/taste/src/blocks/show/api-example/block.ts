@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, filled, text, counts } from "../../../block-props.js"
 import { codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat } from "../../../families/graphs/network.js"
 import { columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"

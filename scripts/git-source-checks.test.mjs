@@ -111,7 +111,7 @@ test("block scoping ignores generated references", () =>
     const generated = "packages/taste/src/generated.ts"
     put(".gitignore", `/${generated}\n`)
     put(block, "")
-    put("packages/taste/src/blocks/by-need/state.ts", 'import "../state/example/block.js"')
+    put("packages/taste/src/catalog/by-need/state.ts", 'import "../../blocks/state/example/block.js"')
     put(generated, 'import "./blocks/state/example/block.js"')
     assert.deepEqual(blockScopeFor(root, [block])?.needs, new Set(["state"]))
     git("add", "-f", "--", generated)

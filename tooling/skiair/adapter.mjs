@@ -40,13 +40,13 @@ const registries = new Set(
     "index.ts",
     "testing/index.ts",
     "testing/units.ts",
-    "blocks/block-list.ts",
+    "catalog/block-list.ts",
     "parts/index.ts",
     "parts/list.ts",
     "testing/part-samples/index.ts",
-    ...readdirSync(path.join(repo, src, "blocks/by-need"))
+    ...readdirSync(path.join(repo, src, "catalog/by-need"))
       .filter((file) => file.endsWith(".ts") && !notDrawn.test(file))
-      .map((file) => `blocks/by-need/${file}`),
+      .map((file) => `catalog/by-need/${file}`),
   ].map((file) => src + file),
 )
 

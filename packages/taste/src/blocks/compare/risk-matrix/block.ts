@@ -4,7 +4,7 @@ import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "
 import { plotted } from "../../../plotted-property.js"
 import { rampFill, rampSteps } from "../../../ramps.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { none as flat, tableGrid } from "../../../families/tables/table.js"
 
 const rules = counts({ most: 12, perCell: 3, baseRows: 6 })

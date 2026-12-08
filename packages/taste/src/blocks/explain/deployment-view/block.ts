@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { deploymentKey, deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
 import { bodyFrame, posterPage } from "../../../families/services/host-frames.js"
 import { zoneLayout } from "../../../families/zones/zone-layout.js"

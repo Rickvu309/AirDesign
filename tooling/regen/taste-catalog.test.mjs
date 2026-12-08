@@ -60,7 +60,7 @@ test("a new block folder is listed under its folder's need, its name kept, and a
     assert.deepEqual(
       catalogStale(root).map(({ file }) => file),
       [
-        `${blockFolder}/by-need/plan.ts`,
+        `packages/taste/src/catalog/by-need/plan.ts`,
         `${measureFolder}/by-need/plan.ts`,
         `${fixtureFolder}/by-need/plan.ts`,
         blockNames,
@@ -68,8 +68,8 @@ test("a new block folder is listed under its folder's need, its name kept, and a
     )
     writeCatalog(root)
     assert.equal(
-      read(`${blockFolder}/by-need/plan.ts`),
-      'import { inNeed } from "../define-block.js"\nimport { thirtySixtyNinety } from "../plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../plan/agenda/block.js"\n\nexport const plan = inNeed("plan", [thirtySixtyNinety, agenda])\n',
+      read(`packages/taste/src/catalog/by-need/plan.ts`),
+      'import { inNeed } from "../../families/kit/define-block.js"\nimport { thirtySixtyNinety } from "../../blocks/plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\n\nexport const plan = inNeed("plan", [thirtySixtyNinety, agenda])\n',
     )
     assert.match(
       read(`${measureFolder}/by-need/plan.ts`),

@@ -27,7 +27,7 @@ import {
   subtitleMeaning,
   titleMeaning,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ guardrails: 2 })
 const arms = ["Control", "Treatment"] as const

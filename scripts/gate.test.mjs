@@ -182,7 +182,7 @@ for (const shared of [
   "apps/api/src/start.ts",
   `${taste}/files/cards/line.json`,
   `${taste}/src/parts/quote.ts`,
-  `${taste}/src/blocks/by-need/prove.ts`,
+  `${taste}/src/catalog/by-need/prove.ts`,
   `${taste}/src/blocks/plan/phases/block.ts`,
   `${taste}/src/blocks/deleted-block.ts`,
 ]) {

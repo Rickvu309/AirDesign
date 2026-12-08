@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { edgeNetwork } from "../blocks/explain/edge-network/block.js"
-import type { Need } from "../blocks/needs.js"
+import type { Need } from "../families/kit/needs.js"
 import {
   BlockPropertyError,
   block,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { formats, styles } from "./index.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }

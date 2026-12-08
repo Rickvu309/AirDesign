@@ -11,7 +11,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../define-block.js"
+import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 import { stateOf } from "../../../families/time/phase-state.js"
 const band = { mode: "row", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 const under = { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const

@@ -12,7 +12,7 @@ import {
 import { rowFrame, type Child, type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, listed: 40 })
 const pictureRatio = aspect(1)

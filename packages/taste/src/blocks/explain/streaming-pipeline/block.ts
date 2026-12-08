@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, items, text } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { stageLayout } from "../../../families/pipelines/stage-layout.js"
 import type { ZonePart } from "../../../families/zones/zone-layout.js"
 import type { ZoneLink } from "../../../families/zones/zone-links.js"

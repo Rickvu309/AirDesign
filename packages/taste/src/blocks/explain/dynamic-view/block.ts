@@ -1,5 +1,5 @@
 import { choice, counts, filled, items } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { posterFills } from "../../../families/zones/poster-fill.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/step-route.js"
 import { zoneLayout, type ZoneLink } from "../../../families/zones/zone-layout.js"

@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, type Item, items, keysOf, list, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ mostLines: 5 })
 const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const

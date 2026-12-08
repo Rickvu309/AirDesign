@@ -1,5 +1,5 @@
 import { itemOrder, choice, filled, list, picture, text } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 
 export const pictureAndText = defineBlock({

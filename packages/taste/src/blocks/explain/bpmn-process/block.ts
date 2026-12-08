@@ -2,7 +2,7 @@ import { type Child, type LayoutFrame, type Place, columnFrame } from "../../../
 import type { Kit } from "../../../parts/define-part.js"
 import { eventOf } from "../../../bpmn-kinds.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat } from "../../../families/graphs/network.js"
 
 const split =

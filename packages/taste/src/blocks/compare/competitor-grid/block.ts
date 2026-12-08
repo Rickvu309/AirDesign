@@ -11,7 +11,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import { type Answer, answerKey, answerMark, answerOf } from "../../../families/tables/answer-marks.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, readTable, ruledRows, shared, underRule } from "../../../families/tables/table.js"
 import { numberColumn } from "../../../families/tables/table-values.js"
 

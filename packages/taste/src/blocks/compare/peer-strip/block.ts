@@ -12,7 +12,7 @@ import {
 import { type Child, originBox } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { niceTicks } from "../../../nice-ticks.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/scale-track.js"
 
 const rules = counts({ least: 2, most: 8 })

@@ -1,7 +1,7 @@
 import { itemOrder, type ListMarker, BlockPropertyError, filled, text, counts } from "../../../block-props.js"
 import { type LayoutProps, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const limit = counts({ entries: 3 })
 const bays = counts({ partners: 0, activities: 1, value: 2, relationships: 3, customers: 4 })

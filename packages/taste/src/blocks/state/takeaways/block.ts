@@ -10,7 +10,7 @@ import {
   counts as itemCounts,
 } from "../../../block-props.js"
 import type { ListMarker, Property } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const counts = itemCounts({ fewest: 3, withSupport: 5, most: 9, leadWords: 20 })
 const order = itemOrder()

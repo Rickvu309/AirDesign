@@ -11,7 +11,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ denominator: 100, columns: 10 })
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."

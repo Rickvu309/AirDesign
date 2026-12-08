@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../../../block-props.js"
 import { fixedFacts } from "../../../fixed-facts.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 
 const rules = counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })

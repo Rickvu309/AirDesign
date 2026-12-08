@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { layersOf } from "./testing/layers.js"
 import { looks } from "./testing/drawn-part.js"
 

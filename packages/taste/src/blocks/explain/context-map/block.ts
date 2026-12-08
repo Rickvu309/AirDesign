@@ -6,7 +6,7 @@ import { roomOf } from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { drawMap, type Given, keyOf, widthOf } from "./context-map-draw.js"
 import { checkInput, mapOf, most, plainLinks, relationships } from "./context-map-model.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { rowBox } from "../../../families/services/service-row.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

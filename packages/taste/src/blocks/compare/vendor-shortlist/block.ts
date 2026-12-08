@@ -13,7 +13,7 @@ import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tre
 import { ratingLevels } from "../../../parts/rating.js"
 import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ most: 3, findings: 2 })
 

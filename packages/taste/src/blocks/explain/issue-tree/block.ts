@@ -2,7 +2,7 @@ import { BlockPropertyError, type Finding, keysOf, text, counts } from "../../..
 import { type Branch, branches } from "../../../tree-props.js"
 import { type Child, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 

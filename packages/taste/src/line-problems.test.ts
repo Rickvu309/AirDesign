@@ -10,8 +10,8 @@ import {
 import { corpus, slideOf, testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
-import { block } from "./blocks/index.js"
-import { slideLineProblems } from "./blocks/slide-line-problems.js"
+import { block } from "./catalog/index.js"
+import { slideLineProblems } from "./catalog/slide-line-problems.js"
 import { lineProblems } from "./line-problems.js"
 import { style } from "./styles.js"
 

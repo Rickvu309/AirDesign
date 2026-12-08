@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { block } from "../blocks/index.js"
+import { block } from "../catalog/index.js"
 import { problemRules } from "../problem-rules.js"
 import { looks } from "./drawn-part.js"
 

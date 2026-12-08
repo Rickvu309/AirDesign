@@ -1,5 +1,5 @@
 import { items, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 

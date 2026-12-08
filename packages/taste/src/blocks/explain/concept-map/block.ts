@@ -1,6 +1,6 @@
 import { items, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, networkRules, rankNames } from "../../../families/graphs/network.js"
 
 const rules = counts({ across: 3, most: 12, links: 16 })

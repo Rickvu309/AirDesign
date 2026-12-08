@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import type { TemplateNode } from "../block-tree.js"
-import { resolvedTree } from "../blocks/index.js"
+import { resolvedTree } from "../catalog/index.js"
 import { iconProblems } from "../icon-problems.js"
 import type { Kit } from "../parts/define-part.js"
 import { kitFor } from "../parts/index.js"

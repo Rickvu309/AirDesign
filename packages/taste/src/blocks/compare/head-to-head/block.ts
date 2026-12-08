@@ -13,7 +13,7 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, gridFrame, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ most: 7 })
 const sides = ["left", "right"] as const

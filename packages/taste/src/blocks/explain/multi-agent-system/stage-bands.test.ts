@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { resolvedTree } from "../../index.js"
+import { resolvedTree } from "../../../catalog/index.js"
 import { stageBands } from "./stage-bands.js"
 import { stageLayout } from "../../../families/pipelines/stage-layout.js"
 import type { ZoneLink } from "../../../families/zones/zone-links.js"

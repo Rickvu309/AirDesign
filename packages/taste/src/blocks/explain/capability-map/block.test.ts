@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block } from "../../index.js"
+import { block } from "../../../catalog/index.js"
 import { bankDomains, bankPoster } from "./sample.js"
 import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
