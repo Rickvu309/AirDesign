@@ -6,7 +6,7 @@ import path from "node:path"
 import { test } from "node:test"
 import { checkSteps } from "../../scripts/check-steps.mjs"
 import { RegenError, orderGenerators } from "./engine.mjs"
-import { declaredDoors, generators, wholeOutputs } from "./generators.mjs"
+import { declaredDoors, generators, ownDoors, wholeOutputs } from "./generators.mjs"
 
 const byName = (name) => generators.find((generator) => generator.name === name)
 
@@ -104,6 +104,26 @@ test("doors are read from the door entries of pack.yml files", () => {
     fs.mkdirSync(path.join(root, "plain"))
     fs.writeFileSync(path.join(root, "plain", "pack.yml"), "public: []\n")
     assert.deepEqual(declaredDoors(root), [{ folder: "kit", files: ["kit/src/index.ts"] }])
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("a door ts-packwerk would write into another pack is not counted as the declaring pack's own", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-own-doors-"))
+  const write = (file, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+    fs.writeFileSync(path.join(root, file), text)
+  }
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: root })
+    write("pack.yml", "public: []\n")
+    write("kit/pack.yml", "door:\n  index.ts: {}\n  ../other/a.ts: {}\n  inner/index.ts: {}\n  ../kit/b.ts: {}\n")
+    write("kit/inner/pack.yml", "public: []\n")
+    write("other/pack.yml", "public: []\n")
+    write("top.ts", "")
+    write("pack.yml", "door:\n  top.ts: {}\n  kit/c.ts: {}\n")
+    assert.deepEqual(ownDoors(root).toSorted(), ["kit/b.ts", "kit/index.ts", "top.ts"])
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }

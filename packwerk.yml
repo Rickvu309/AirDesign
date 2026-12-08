@@ -24,6 +24,8 @@ cited:
   - "apps/web/.oxlintrc.json"
   - "scripts/*.mjs"
   - "**/*.rule.md"
+  - "apps/web/src/gesture-keys.test.ts"
+  - "tooling/skiair/adapter.test.mjs"
 metadata:
   todo_ceiling: 0
 test_inputs:

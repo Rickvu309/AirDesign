@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
 import { tail } from "./prove-readers.mjs"
@@ -58,7 +58,28 @@ export const onlyRewrites = ({ file, base, head, moves, globs }) => {
   return undefined
 }
 
-const noneMade = { fresh: false, whole: new Set() }
+const noneMade = { fresh: false, whole: new Set(), doors: new Set(), sources: new Set() }
+
+const doorShape = /^(?:export (?:type )?(?:\*|\{[\w$\s,]*\}) from "[\w@./-]+"\n)+$/
+
+export const isDoorShaped = (text) => doorShape.test(text)
+
+const regenEntry = "tooling/regen/regen.mjs"
+const regenTools = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+const relativeImports = (text) =>
+  [...text.matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map((found) => found[1])
+
+export const generatorSources = (repo) => {
+  const seen = new Set()
+  const visit = (file) => {
+    if (seen.has(file) || !existsSync(path.join(repo, file))) return
+    seen.add(file)
+    for (const specifier of relativeImports(readFileSync(path.join(repo, file), "utf8")))
+      visit(path.posix.join(path.posix.dirname(file), specifier))
+  }
+  visit(regenEntry)
+  return new Set([...seen, ...regenTools])
+}
 
 export const unexplained = (ctx, files, made = noneMade) => {
   if (files.length === 0) return { explained: [], generated: [], left: [] }
@@ -79,6 +100,25 @@ export const unexplained = (ctx, files, made = noneMade) => {
       return undefined
     }
   }
+  let edit
+  const generatorEdit = () => {
+    edit ??= {
+      file: git(["diff", "--name-only", "-z", "--no-renames", ctx.base, "HEAD"])
+        .split("\0")
+        .filter((file) => made.sources.has(file) || file.startsWith("patches/"))
+        .find((file) => rewritten(at(ctx.base, file) ?? "", file, moves) !== at("HEAD", file)),
+    }
+    return edit.file
+  }
+  const madeWhy = (file) => {
+    const head = at("HEAD", file)
+    if (head === undefined) return `${file} was removed`
+    if (made.doors.has(file) && !isDoorShaped(head))
+      return `${file} holds more than the re-export lines ts-packwerk writes`
+    const edit = generatorEdit()
+    if (edit !== undefined) return `${file} is generated, and this change edits the generator in ${edit}`
+    return made.fresh ? undefined : `${file} is generated, and regen --check did not pass`
+  }
   const explained = []
   const generated = []
   const left = []
@@ -87,11 +127,7 @@ export const unexplained = (ctx, files, made = noneMade) => {
     const why = modes.has(file)
       ? `${file} changes its file mode`
       : isMade
-        ? at("HEAD", file) === undefined
-          ? `${file} was removed`
-          : made.fresh
-            ? undefined
-            : `${file} is generated, and regen --check did not pass`
+        ? madeWhy(file)
         : onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
     if (why !== undefined) left.push({ file, why })
     else if (isMade) generated.push(file)
@@ -101,10 +137,10 @@ export const unexplained = (ctx, files, made = noneMade) => {
 }
 
 export const madeFiles = async (ctx, strays) => {
-  const { wholeOutputs } = await import("../../../../tooling/regen/generators.mjs")
+  const { doorFiles, wholeOutputs } = await import("../../../../tooling/regen/generators.mjs")
   const whole = new Set(wholeOutputs)
   const fresh = strays.some((file) => whole.has(file)) && (await ctx.regen?.())?.status === "PASS"
-  return { fresh, whole }
+  return { fresh, whole, doors: new Set(doorFiles), sources: generatorSources(ctx.repo) }
 }
 
 const touchesCommand = (base) => ["pnpm", ["--silent", "exec", "ts-packwerk", "touches", "--base", base]]

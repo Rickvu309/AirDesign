@@ -31,7 +31,19 @@ export const declaredDoors = (root) =>
       : [{ folder, files: Object.keys(door).map((name) => path.posix.join(folder, name)) }]
   })
 
+const depth = (folder) => (folder === "." ? 0 : folder.length)
+const ownerOf = (folders, file) =>
+  folders
+    .filter((folder) => file.startsWith(`${folder}/`))
+    .reduce((deepest, folder) => (depth(folder) > depth(deepest) ? folder : deepest), ".")
+
+export const ownDoors = (root) => {
+  const folders = worktreeFiles(root, ["pack.yml", ":(glob)**/pack.yml"]).map((file) => path.posix.dirname(file))
+  return declaredDoors(root).flatMap(({ folder, files }) => files.filter((file) => ownerOf(folders, file) === folder))
+}
+
 const doors = declaredDoors(repoRoot)
+export const doorFiles = ownDoors(repoRoot)
 
 const packwerk = async (argv) => {
   const out = []
@@ -165,7 +177,7 @@ export const generators = [
     name: "doors",
     check: "package-boundaries",
     writes: doors.flatMap(({ files }) => files),
-    whole: doors.flatMap(({ files }) => files),
+    whole: doorFiles,
     inputs: ["**/pack.yml", ...doors.map(({ folder }) => `${folder}/**`)],
     command: ["pnpm", "exec", "ts-packwerk", "generate"],
     safe: true,

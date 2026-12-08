@@ -4,6 +4,8 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 import {
+  generatorSources,
+  isDoorShaped,
   madeFiles,
   modesChangedIn,
   onlyRewrites,
@@ -178,7 +180,7 @@ describe("a generated file outside the named packs", () => {
     git("commit", "-q", "-m", "move")
     return { repo, base }
   }
-  const made = (fresh) => ({ fresh, whole: new Set([page]) })
+  const made = (fresh, more = {}) => ({ fresh, whole: new Set([page]), doors: new Set(), sources: new Set(), ...more })
 
   it("passes a generated file when regen --check is clean", () => {
     const ctx = regenerated()
@@ -214,6 +216,78 @@ describe("a generated file outside the named packs", () => {
   })
 })
 
+describe("a generated file whose generator or shape this change also touched", () => {
+  let repo
+  afterEach(() => rmSync(repo, { recursive: true, force: true }))
+
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
+    writeFileSync(path.join(repo, file), text)
+  }
+  const door = "packs/kit/index.ts"
+  const lines = 'export { a } from "./a.js"\nexport { type B, b } from "./b.js"\n'
+
+  const changed = (change) => {
+    repo = mkdtempSync(path.join(os.tmpdir(), "prove-generator-"))
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    write("packwerk.yml", "cited: []\n")
+    write("tools/gen.mjs", 'export const page = "docs/packs.md"\n')
+    write("docs/packs.md", "# Packs\n")
+    write(door, lines)
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    const base = git("rev-parse", "HEAD")
+    write("docs/packs.md", "# Packs\n\n- kit\n")
+    change()
+    git("add", "-A")
+    git("commit", "-q", "-m", "change")
+    return { repo, base }
+  }
+  const made = {
+    fresh: true,
+    whole: new Set(["docs/packs.md", door]),
+    doors: new Set([door]),
+    sources: new Set(["tools/gen.mjs"]),
+  }
+
+  it("fails a fresh generated file when the same change edits its generator or patches a dependency", () => {
+    const edited = changed(() =>
+      write("tools/gen.mjs", 'export const page = "docs/packs.md"\nexport const loose = true\n'),
+    )
+    expect(unexplained(edited, ["docs/packs.md"], made).left).toEqual([
+      {
+        file: "docs/packs.md",
+        why: "docs/packs.md is generated, and this change edits the generator in tools/gen.mjs",
+      },
+    ])
+    rmSync(repo, { recursive: true, force: true })
+    const patched = changed(() => write("patches/ts-packwerk.patch", "diff\n"))
+    expect(unexplained(patched, ["docs/packs.md"], made).left[0]?.why).toBe(
+      "docs/packs.md is generated, and this change edits the generator in patches/ts-packwerk.patch",
+    )
+  })
+
+  it("passes a door with its lines reordered, and fails one with a comment or an import attribute", () => {
+    const reordered = changed(() => write(door, lines.split("\n").toReversed().join("\n").slice(1) + "\n"))
+    expect(unexplained(reordered, [door], made)).toEqual({ explained: [], generated: [door], left: [] })
+    for (const text of [
+      `// @ts-nocheck\n${lines}`,
+      `/// <reference types="node" />\n${lines}`,
+      lines.replace('"./a.js"', '"./a.js" with { type: "json" }'),
+      `${lines}export {}\n`,
+    ]) {
+      rmSync(repo, { recursive: true, force: true })
+      const odd = changed(() => write(door, text))
+      expect(unexplained(odd, [door], made).left).toEqual([
+        { file: door, why: `${door} holds more than the re-export lines ts-packwerk writes` },
+      ])
+    }
+  })
+})
+
 describe("what the box counts as generated in this repository", () => {
   const repoRoot = path.resolve(import.meta.dirname, "../../../..")
 
@@ -230,6 +304,25 @@ describe("what the box counts as generated in this repository", () => {
     expect(asked).toBe(1)
     const failed = await madeFiles({ repo: repoRoot, regen: async () => ({ status: "FAIL" }) }, ["docs/packs.md"])
     expect(failed.fresh).toBe(false)
+  })
+
+  it("reads regen's own code, the scripts it imports and the dependency files as the generator", () => {
+    const sources = generatorSources(repoRoot)
+    for (const file of [
+      "tooling/regen/regen.mjs",
+      "tooling/regen/engine.mjs",
+      "tooling/regen/generators.mjs",
+      "tooling/regen/taste-catalog.mjs",
+      "scripts/packs-check.mjs",
+      "package.json",
+      "pnpm-lock.yaml",
+    ])
+      expect(sources.has(file), file).toBe(true)
+  })
+
+  it("finds main's doom door in the shape ts-packwerk writes", async () => {
+    const { readFileSync } = await import("node:fs")
+    expect(isDoorShaped(readFileSync(path.join(repoRoot, "packages/doom/src/index.ts"), "utf8"))).toBe(true)
   })
 
   it("counts the packs page and each door as generated, and not names.json, which keeps hand renames", async () => {
