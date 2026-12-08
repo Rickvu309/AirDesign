@@ -91,8 +91,12 @@ vi.mock("../blocks/table.js", async (original) => {
       tableFrame(actual.pairedFrame(tableKit(kit), ...args)),
     tableBlock: (...args: Parameters<typeof actual.tableBlock>) => tableBuilt(actual.tableBlock(...args)),
     optionsBlock: (...args: Parameters<typeof actual.optionsBlock>) => tableBuilt(actual.optionsBlock(...args)),
-    table: tableBuilt(actual.table),
   }
+})
+
+vi.mock("../blocks/prove/table/block.js", async (original) => {
+  const actual = await original<typeof import("../blocks/prove/table/block.js")>()
+  return { ...actual, table: tableBuilt(actual.table) }
 })
 
 const { blocksByNeed } = await import("../blocks/block-list.js")

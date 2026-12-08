@@ -1,0 +1,110 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+
+const pointsOf = (d: string) =>
+  [...d.matchAll(/([ML])(-?[\d.e-]+) (-?[\d.e-]+)/g)].map(([, move, x, y]) => ({ move, x: Number(x), y: Number(y) }))
+
+describe("the line block", () => {
+  it("draws each series through its points on round ticks from zero, the focus in the accent and drawn last", () => {
+    const chart = drawn("line", {})
+    expect([1, 2, 3, 4].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual(["0", "2", "4", "6"])
+    expect(chart.has("Gridline 1")).toBe(false)
+    const area = chart.at("Series: Pilot stores")
+    expect(chart.at("Series: Control stores")).toEqual(area)
+    for (const at of [2, 3, 4]) {
+      const tick = (at - 1) / 3
+      expect(middle(chart.at(`Gridline ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
+      expect(middle(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
+      expect(right(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.x)
+    }
+    expect(chart.at("Zero line").y).toBeCloseTo(bottom(area) - chart.at("Zero line").h / 2)
+    const pilot = [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]
+    const points = pointsOf((doom.propOf(chart.node("Series: Pilot stores")!, "geometry") as { d: string }).d)
+    expect(points.map(({ x }) => x)).toEqual(pilot.map((_, i) => i / 7))
+    points.forEach(({ y }, i) => expect(y).toBeCloseTo(1 - pilot[i]! / 6))
+    expect(doom.propOf(chart.node("Series: Pilot stores")!, "strokes")).toEqual([accent])
+    expect(chart.opacity("Series: Pilot stores")).toBeUndefined()
+    expect(chart.opacity("Series: Control stores")).toBe(0.4)
+    expect(chart.order("Series: Pilot stores")).toBeGreaterThan(chart.order("Series: Control stores"))
+    expect(chart.problems()).toEqual([])
+  })
+
+  it("names each line at its end with its last value in bold, and labels the gap between two lines", () => {
+    const chart = drawn("line", {})
+    const area = chart.at("Series: Pilot stores")
+    expect(chart.text("Label: Pilot stores")).toMatchObject({
+      chars: "4.5 Pilot stores",
+      spans: [{ end: 3, bold: true }, { end: 16 }],
+    })
+    expect(chart.text("Label: Control stores").chars).toBe("3.3 Control stores")
+    for (const [label, value] of [
+      ["Label: Pilot stores", 4.5],
+      ["Label: Control stores", 3.3],
+    ] as const) {
+      expect(chart.at(label).x).toBeCloseTo(right(area))
+      expect(middle(chart.at(label))).toBeCloseTo(area.y + area.h * (1 - value / 6))
+    }
+    expect(chart.text("Gap label")).toMatchObject({
+      chars: "+1.2\u00a0pts",
+      spans: [{ bold: true, color: { var: "accent1" } }],
+    })
+    const gap = chart.at("Gap")
+    expect(centre(gap)).toBeCloseTo(right(area))
+    expect(gap.y).toBeCloseTo(area.y + area.h * (1 - 4.5 / 6))
+    expect(bottom(gap)).toBeCloseTo(area.y + area.h * (1 - 3.3 / 6))
+    expect(chart.has("End 1")).toBe(false)
+  })
+
+  it("marks the period a change began with a solid line over the plot and its name above", () => {
+    const chart = drawn("line", {})
+    const area = chart.at("Series: Pilot stores")
+    const at = area.x + (area.w * 3) / 7
+    expect(centre(chart.at("Marker"))).toBeCloseTo(at)
+    expect(chart.at("Marker")).toMatchObject({ y: area.y, h: area.h })
+    expect(doom.propOf(chart.node("Marker")!, "geometry")).toEqual({ kind: "rect" })
+    expect(chart.text("Marker label")).toMatchObject({ chars: "Pilot starts", spans: [{ color: { var: "text2" } }] })
+    expect(centre(chart.at("Marker label"))).toBeCloseTo(at)
+    expect(bottom(chart.at("Marker label"))).toBeLessThanOrEqual(area.y)
+    expect(drawn("line", { marker: "" }).has("Marker")).toBe(false)
+  })
+
+  it("breaks a line at a missing value and ends it at the last value it has", () => {
+    const chart = drawn("line", {
+      periods: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      series: [["Orders", [12, 14, null, 15, 18, null]]],
+      focus: "",
+      marker: "",
+    })
+    const points = pointsOf((doom.propOf(chart.node("Series: Orders")!, "geometry") as { d: string }).d)
+    expect(points.map(({ move, x }) => `${move}${String(x * 5)}`)).toEqual(["M0", "L1", "M3", "L4"])
+    expect(chart.text("Label: Orders").chars).toBe("18 Orders")
+    expect(chart.has("Gap")).toBe(false)
+    expect(chart.problems()).toEqual([])
+  })
+
+  it("names at most a dozen periods, always the first and the last", () => {
+    const periods = Array.from({ length: 36 }, (_, i) => `M${String(i + 1)}`)
+    const chart = drawn("line", {
+      periods,
+      series: [["Orders", periods.map((_, i) => 10 + (i % 5))]],
+      focus: "",
+      marker: "",
+    })
+    const named = periods.flatMap((period, i) => (chart.has(`Period: ${period}`) ? [i + 1] : []))
+    expect(named).toEqual([1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 36])
+    expect(chart.problems()).toEqual([])
+  })
+
+  it("refuses five periods, a series of another length and a marker that is not a period", () => {
+    expect(() => drawn("line", { periods: ["A", "B", "C", "D", "E"] })).toThrow(
+      /line: periods must be a list of 6 to 120/,
+    )
+    expect(() => drawn("line", { series: [["Pilot stores", [1, 2, 3]]] })).toThrow(
+      /line: give each series one value per period, 8 values/,
+    )
+    expect(() => drawn("line", { marker: "W9" })).toThrow(/line: marker must be "" or one of "W1"/)
+    expect(() => drawn("line", { focus: "Test" })).toThrow(/line: focus must be "" or one of "Pilot stores"/)
+  })
+})
