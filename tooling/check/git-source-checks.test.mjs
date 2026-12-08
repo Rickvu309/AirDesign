@@ -20,7 +20,7 @@ import { specTimeoutFaults } from "../specs/spec-timeouts.mjs"
 import { todoCount } from "../boundaries/todo-ceiling.mjs"
 import { toolingTests } from "../vitest/tooling-tests.mjs"
 import { typecheckProjects } from "../boundaries/typecheck.mjs"
-import { typedValues } from "../../scripts/typed-values.mjs"
+import { typedValues } from "../source-checks/typed-values.mjs"
 import { unitTestFiles } from "../test-selection/unit-test-files.mjs"
 
 const repo = async (run) => {

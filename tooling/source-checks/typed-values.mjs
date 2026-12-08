@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "../tooling/shared/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 import { definitionValues } from "./typed-definition-values.mjs"
 
-await import("../apps/api/src/source-hooks.ts")
-const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
+await import("../../apps/api/src/source-hooks.ts")
+const { bindingProblem } = await import("../../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/procedures/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
@@ -134,7 +134,7 @@ export function typedValues(root) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const found = typedValues(root)
   for (const each of found) console.error(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
   const count = (source) => found.filter((each) => each.source === source).length

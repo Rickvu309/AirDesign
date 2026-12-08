@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 
 import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
-import { same } from "../tooling/shared/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
 
