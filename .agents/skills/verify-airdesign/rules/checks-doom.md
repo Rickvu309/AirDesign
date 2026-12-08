@@ -20,6 +20,10 @@ A compact undo of an inserted block and another tab's edit inside it never leave
 
 A block drawn from a definition the deck carries is always drawn from the version its origin names, and the deck never loses a definition a layer names. One tab replaces the definition while another changes the block's props, each possibly offline: the later send against a moved origin is refused as stale. Undo of the replace restores the block and the map exactly, or keeps the block whole at the new version when another tab redrew it since. Leaves out a definition that names another definition and the server's partial deck load.
 
+## deck-values
+
+A deck's own values change only through a write of their own cell, and once every send has landed every bound field shows the look the server holds. A behind tab's style switch, a values write from what its writer saw and an agent's slide size or value change land in any order; undo puts back only its own cell while its edit is still the last writer. A tab heals after a look edit lands: it sends the rebound writes for the server's look, guarded by the revision it read. Leaves out the tab's heal trigger and its three tries (the two-tab tests in `packages/live/src/doom-deck-look-race.test.ts`), and old code, which refuses a deck holding values.
+
 ## Structure on Doom
 
 No model: `apps/web/src/editor/children-keep-place.property.test.ts` holds that wrap, ungroup, move, undo and redo leave every layer where it showed. Leaves out auto layout and a drag into or out of a group.

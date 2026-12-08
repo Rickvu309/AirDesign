@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#deck-values",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-heal.ts",
+      "names": ["healWrites", "restyled", "restyling"],
+      "digest": "013b12ccf3a7",
+      "blob": "951b7d177d45b9a13a0112250552a97f4b2413cf"
+    },
+    {
+      "file": "packages/doom/src/model/bound.ts",
+      "names": ["reboundAfter", "reboundWrites", "restyles"],
+      "digest": "ef900c9a0cb1",
+      "blob": "8024ef8f10f45f347df28cdbc6b7f4d1435f88d0"
+    },
+    {
+      "file": "packages/doom/src/model/deck-values.ts",
+      "names": ["readDeckValues", "withDeckValue"],
+      "digest": "aff4be1a82f0",
+      "blob": "c4d21b0bbed425d5231951d9626af5f22d0c4e96"
+    }
+  ]
+}
