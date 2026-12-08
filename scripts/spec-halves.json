@@ -1,0 +1,31 @@
+{
+  "undo-own-layer": {
+    "of": "undo-steps",
+    "swaps": [
+      ["/\\ xP = 1 /\\", "/\\ xP \\in {1, 2} /\\"],
+      [
+        "IF made = 0 THEN {{\"C\"}} ELSE {{\"T\"}, {\"C\"}, {\"T\", \"C\"}}",
+        "IF made = 0 THEN (IF xP = 2 THEN {{\"T\", \"P\", \"C\"}} ELSE {{\"C\"}}) ELSE {{\"T\", \"P\"}}"
+      ]
+    ]
+  },
+  "undo-frames-dragged": {
+    "of": "undo-frames",
+    "swaps": [
+      ["/\\ made = 1 /\\ presses = 0 /\\ Drop(3, t)", "/\\ made < 2 /\\ presses = 0 /\\ Drop(3, t)"],
+      ["/\\ made < 2 /\\ presses = 0 /\\ wX = 0", "/\\ made = 1 /\\ presses = 0 /\\ wX = 0"]
+    ]
+  },
+  "undo-turns-own": {
+    "of": "undo-turns",
+    "swaps": [["/\\ how = \"measured\"", "/\\ how # \"measured\""]]
+  },
+  "doom-runs-notes": {
+    "of": "doom-runs",
+    "swaps": [["\\/ WriteA(\"T\") \\/ WriteB", "\\/ WriteA(\"N\") \\/ WriteB"]]
+  },
+  "undo-deleted-frames-painted": {
+    "of": "undo-deleted-frames",
+    "swaps": [["/\\ (made = 0 => ~paints)", "/\\ (made = 0 => paints)"]]
+  }
+}
