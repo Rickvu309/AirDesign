@@ -1,0 +1,1 @@
+- `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group; `w` and `h` do not resize. A slide moves with `after` and `group`; a slide group moves `before` or `after` another.

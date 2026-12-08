@@ -1,0 +1,52 @@
+import * as doom from "@airdesign/doom"
+import { block } from "@airdesign/taste"
+
+import { blockPictures, expanded, roomOf } from "../block-edit.js"
+import { blockFreeBox } from "../block-free-box.js"
+import { belowMinimum } from "../box-minimum.js"
+import { blockIconRefusal } from "../icon-names.js"
+import { pasteBox } from "../kit-paste.js"
+import { defineOperation, roots, type OperationContext } from "../operation.js"
+
+async function insertBlock(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+  const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
+  const props = await blockPictures(at, name, asked)
+  const given = pasteBox(rawBox)
+  if ("fields" in given) at.refuse(given)
+  const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
+    expanded(at, "block", String(name), ({ theme, size }) =>
+      block(name, props, { theme, size, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
+    )
+  const into = at.node(parent, "parent")
+  const placed = given.box === undefined ? blockFreeBox(at.view, into.id, String(name), drawn()) : { box: given.box }
+  if ("fields" in placed) at.refuse(placed)
+  const { box } = placed
+  const piece = drawn(box, "free" in placed ? placed.free : undefined)
+  const unknownIcon = blockIconRefusal(piece, asked, [])
+  if (unknownIcon !== undefined) at.refuse(unknownIcon)
+  const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
+  if (short !== undefined) at.refuse(short)
+  return roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
+}
+
+async function inserted(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+  if (fields.kind === "block") return insertBlock(at, fields)
+  const added = await at.edit({ ...fields, op: "insert" })
+  if (fields.kind !== "slide") return roots(at, added)
+  return added.filter((id) => at.view.nodes.get(id)?.type === "slide")
+}
+
+const looks: readonly string[] = doom.lookNames
+
+export const insert = defineOperation({
+  name: "insert",
+  fields: ["parent", "kind", "block", "after", "group", ...looks],
+  writes: true,
+  open: { kind: "block" },
+  example: 'insert({ parent: slide, kind: "text", text: "Revenue grew 12%", box: { x: 120, y: 300, w: 900, h: 80 } })',
+  run: async (at, fields) => {
+    const ids = await inserted(at, fields)
+    at.named(fields.name, ids)
+    return ids[0]
+  },
+})

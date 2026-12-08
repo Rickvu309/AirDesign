@@ -185,3 +185,24 @@ test("keeps each of an operation's bullets where the guide has it", () => {
     )
   })
 })
+
+test("writes the list the way the formatter lays it out, one name a line once it passes 120 characters", () => {
+  inScratch(({ root, write, read }) => {
+    for (const name of [
+      "alpha",
+      "bravo",
+      "charlie",
+      "delta",
+      "echo",
+      "foxtrot",
+      "golf",
+      "hotel",
+      "india",
+      "juliet",
+      "kilo",
+    ])
+      write(`${operationFolder}/${name}.ts`, operation(name))
+    writeOperations(root)
+    assert.match(read(operationList), /\nexport const operations = \{\n {2}alpha,\n[\s\S]* {2}ping,\n\}\n$/)
+  })
+})

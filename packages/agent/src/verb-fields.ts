@@ -3,10 +3,8 @@ import * as doom from "@airdesign/doom"
 import { kindWords } from "./operation.js"
 import { operations } from "./operations/list.js"
 
-const builtIn = ["insert", "copy", "update", "replace", "move", "group", "ungroup", "balance"] as const
-type BuiltIn = (typeof builtIn)[number]
 type Registered = keyof typeof operations
-export type Verb = BuiltIn | Registered
+export type Verb = Registered
 
 const registered = Object.values(operations)
 export const operationOf = (verb: string) => registered.find((operation) => operation.name === verb)
@@ -28,31 +26,16 @@ const scriptOrder: readonly string[] = [
 ]
 const placeOf = (verb: string) => (scriptOrder.includes(verb) ? scriptOrder.indexOf(verb) : scriptOrder.length)
 
-export const verbs: readonly Verb[] = [...builtIn, ...registered.map((operation) => operation.name)].sort(
-  (a, b) => placeOf(a) - placeOf(b),
-)
+export const verbs: readonly Verb[] = registered
+  .map((operation) => operation.name)
+  .sort((a, b) => placeOf(a) - placeOf(b))
 
 const looks = doom.lookNames
 const lookSet: ReadonlySet<string> = new Set(looks)
 
-const builtInFields: Readonly<Record<BuiltIn, readonly string[]>> = {
-  insert: ["parent", "kind", "block", "after", "group", ...looks],
-  update: ["target", "props", ...looks],
-  replace: ["target", "kind", ...looks],
-  copy: ["target", "targets", "from", "parent", "box"],
-  move: ["target", "targets", "parent", "after", "before", "group", "box"],
-  group: ["target", "targets", ...looks],
-  ungroup: ["target"],
-  balance: ["targets"],
-}
-
-export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
-  ...builtInFields,
-  ...(Object.fromEntries(registered.map((operation) => [operation.name, operation.fields])) as Record<
-    Registered,
-    readonly string[]
-  >),
-}
+export const verbFields = Object.fromEntries(
+  registered.map((operation) => [operation.name, operation.fields]),
+) as Readonly<Record<Verb, readonly string[]>>
 
 const isKind = (kind: unknown): kind is doom.NodeKind => doom.nodeKinds.includes(kind as doom.NodeKind)
 const framed = new Set(doom.lookFieldsOf("update", "frame"))

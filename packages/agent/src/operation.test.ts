@@ -7,6 +7,7 @@ import { operations } from "./operations/list.js"
 import { scriptFunctions } from "./execute-tool.js"
 import type { OperationContext } from "./operation.js"
 import { verbs } from "./verb-fields.js"
+import { brandImages } from "./testing/brand-logos.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
 
 const answerBytes = 24_000
@@ -14,7 +15,11 @@ const estimate = doom.measureWith({})
 
 function agent() {
   const decks = memoryDecks(started)
-  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
+  const host: DeckHost = {
+    ...decks,
+    images: brandImages,
+    measure: async () => ({ measure: estimate, missing: new Map() }),
+  }
   let calls = 0
   const session: Session = { agent: "contract", mint: () => `minted${String(calls)}` }
   const call = async (name: string, args: unknown) => {
@@ -85,10 +90,14 @@ function stopping(): OperationContext {
     opened: { ok: true, deck: "deck" as DeckId, rev: view.rev, fold: view },
     node: stop,
     edit: stop,
+    step: stop,
     refuse: stop,
     screenshot: stop,
     laid: stop,
+    fetches: true,
     images: stop,
+    pictures: stop,
+    named: stop,
     read: stop,
   }
 }
@@ -120,8 +129,12 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
     expect(operation.name).toBe(key)
   })
 
-  it("is named in the execute guide's list of operations", () => {
-    expect(operationList).toContain(`\`${operation.name}(`)
+  it("is named in the execute guide's list of operations, or in the guide it names", () => {
+    const named =
+      operation.guide === undefined
+        ? operationList
+        : (guides().find((guide) => guide.name === operation.guide)?.markdown ?? "")
+    expect(named).toContain(`\`${operation.name}(`)
   })
 
   it("reads no field it does not list", async () => {
@@ -134,8 +147,15 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
     const { call, deck } = agent()
     const id = await deck()
     for (const field of operation.fields) {
-      const answer = await call("execute", { deck: id, script: `${operation.name}({ ${field}: "x" })` })
-      expect(answer.fields.fault === "unknown" && answer.fields.field === field, field).toBe(false)
+      const alone = await call("execute", { deck: id, script: `${operation.name}({ ${field}: "x" })` })
+      const opened = await call("execute", {
+        deck: id,
+        script: `${operation.name}(${JSON.stringify({ ...operation.open, [field]: "x" })})`,
+      })
+      const refused = [alone, opened].every(
+        (answer) => answer.fields.fault === "unknown" && answer.fields.field === field,
+      )
+      expect(refused, field).toBe(false)
     }
   })
 
