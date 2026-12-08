@@ -124,3 +124,18 @@ it("refuses every definition write, so nothing in the product adds one", async (
   )
   expect(plain).toMatchObject({ ok: false, refused: "shape" })
 })
+
+it("refuses a version on a block of ours and leaves the stored deck as it was", async () => {
+  const deck = `defs${randomBytes(6).toString("hex")}` as never
+  await createDoom(pool, { deck }, email)
+  const stored = async () =>
+    (await admin.query("select id, node from deck.doom_node where deck = $1 order by id", [deck])).rows
+  const before = await stored()
+  const node = doom.nodeId("t:910")
+  const writes = placing(node, 2).map((write) =>
+    write.prop === "origin" ? { ...write, value: { block: "statement", v: 2, props: { title: "Q3" } } } : write,
+  )
+  const refused = await editDoom(pool, { deck, edit: { once: "versioned", author: person, writes } }, email)
+  expect(refused).toMatchObject({ ok: false, refused: "shape", node, prop: "origin" })
+  expect(await stored()).toEqual(before)
+})

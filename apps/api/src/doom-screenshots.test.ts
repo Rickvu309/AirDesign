@@ -1,4 +1,4 @@
-import { stampFormat, deckFormat } from "@airdesign/catalog"
+import { stampFormat, stampedFormat } from "@airdesign/catalog"
 import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -147,7 +147,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       await new Promise((resolve) => setTimeout(resolve, 60))
       const reading = read(client, made.deck, { slide: slides[0] })
       expect((await following).json).toEqual({
-        format: deckFormat,
+        format: stampedFormat,
         ok: true,
         deck: made.deck,
         rev,

@@ -10,6 +10,7 @@ import {
   olderClient,
   presentRoutes,
   stampFormat,
+  stampedFormat,
 } from "./index.js"
 
 const deck = "d1"
@@ -45,8 +46,9 @@ it("reads an answer stamped with this code's format, an older one, or none", () 
   }
 })
 
-it("stamps an answer with this code's format", () => {
-  expect(stampFormat({ ok: true, deck, rev: 2 })).toEqual({ ok: true, deck, rev: 2, format: deckFormat })
+it("stamps an answer with the format the server serves, which this code already reads", () => {
+  expect(stampedFormat).toBeLessThanOrEqual(deckFormat)
+  expect(stampFormat({ ok: true, deck, rev: 2 })).toEqual({ ok: true, deck, rev: 2, format: stampedFormat })
   expect(doomRoutes.edit.result(stampFormat({ ok: true, deck, rev: 2 }))).toEqual({ ok: true, deck, rev: 2 })
 })
 

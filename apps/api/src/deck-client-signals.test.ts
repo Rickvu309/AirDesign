@@ -5,6 +5,7 @@ import {
   presentFoldPath,
   presentRoutes,
   shareRoutes,
+  stampedFormat,
   viewTools,
 } from "@airdesign/catalog"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -93,7 +94,7 @@ it("counts the chat deck view by the number it sends, and never an agent", async
     expect(deckClients()).toEqual([])
 
     const opened = await app.callTool({ name: viewTools.open, arguments: { deck, format: deckFormat } })
-    expect(opened.structuredContent).toMatchObject({ ok: true, format: deckFormat })
+    expect(opened.structuredContent).toMatchObject({ ok: true, format: stampedFormat })
     expect(deckClients()).toEqual([])
     const old = await app.callTool({ name: viewTools.open, arguments: { deck } })
     expect(old.structuredContent).toMatchObject({ ok: true })

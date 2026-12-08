@@ -115,7 +115,9 @@ export function fitsDefinitions(map: DeckDefinitions | undefined): boolean {
   )
 }
 
+export const isDeckBlock = (block: string): boolean => block.startsWith("deck/")
+
 export function namedDefinition(origin: { readonly block: string; readonly v?: number } | undefined) {
-  if (origin === undefined || !origin.block.startsWith("deck/")) return undefined
+  if (origin === undefined || !isDeckBlock(origin.block)) return undefined
   return definitionKey(origin.block, origin.v ?? 1)
 }
