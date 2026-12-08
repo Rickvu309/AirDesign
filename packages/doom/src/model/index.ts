@@ -14,6 +14,7 @@ export {
 } from "./color.js"
 export {
   type DeckDefinitions,
+  definitionBytes,
   definitionKey,
   definitionLimits,
   definitionWriteKey,

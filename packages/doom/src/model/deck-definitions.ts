@@ -34,22 +34,31 @@ export const definitionWriteKey = (entry: string): DefinitionWriteKey => `${writ
 
 const sizes = new WeakMap<object, number>()
 
-function jsonSize(raw: unknown, depth: number): number {
-  if (raw === null || typeof raw === "boolean") return 5
-  if (typeof raw === "number") return Number.isFinite(raw) ? String(raw).length : reject()
-  if (typeof raw === "string") return unsafe.test(raw) ? reject() : bytesOf(raw) + 2
-  if (typeof raw !== "object") return reject()
-  if (depth >= definitionLimits.depth) return reject("limit")
-  let size = 2
+function jsonSize(raw: unknown, depth: number, size: number, strict: boolean): number {
+  if (size >= definitionLimits.bytes) return size
+  if (raw === null || typeof raw === "boolean") return size + 5
+  if (typeof raw === "number") return Number.isFinite(raw) || !strict ? size + String(raw).length : reject()
+  if (typeof raw === "string") {
+    if (size + raw.length >= definitionLimits.bytes) return size + raw.length
+    return strict && unsafe.test(raw) ? reject() : size + bytesOf(raw) + 2
+  }
+  if (typeof raw !== "object") return strict ? reject() : size + 1
+  if (depth >= definitionLimits.depth) return strict ? reject("limit") : definitionLimits.bytes
+  size += 2
   if (Array.isArray(raw)) {
-    for (const each of raw as unknown[]) size += jsonSize(each, depth + 1) + 1
+    for (const each of raw as unknown[]) {
+      size = jsonSize(each, depth + 1, size, strict) + 1
+      if (size >= definitionLimits.bytes) return size
+    }
     return size
   }
   const prototype = Object.getPrototypeOf(raw) as unknown
-  if (prototype !== Object.prototype && prototype !== null) return reject()
+  if (strict && prototype !== Object.prototype && prototype !== null) return reject()
   for (const key of Object.keys(raw)) {
-    if (unsafe.test(key)) return reject()
-    size += bytesOf(key) + 4 + jsonSize((raw as Record<string, unknown>)[key], depth + 1)
+    if (size + key.length >= definitionLimits.bytes) return size + key.length
+    if (strict && unsafe.test(key)) return reject()
+    size = jsonSize((raw as Record<string, unknown>)[key], depth + 1, size + bytesOf(key) + 4, strict)
+    if (size >= definitionLimits.bytes) return size
   }
   return size
 }
@@ -57,10 +66,12 @@ function jsonSize(raw: unknown, depth: number): number {
 export function entryBytes(value: JsonObject): number {
   const known = sizes.get(value)
   if (known !== undefined) return known
-  const size = jsonSize(value, 0)
+  const size = jsonSize(value, 0, 0, true)
   sizes.set(value, size)
   return size
 }
+
+export const definitionBytes = (raw: unknown): number => jsonSize(raw, 0, 0, false)
 
 export function readDefinitionEntry(entry: string, raw: unknown): JsonObject {
   const key = readDefinitionKey(entry) ?? reject()
@@ -75,15 +86,16 @@ export const readDefinitions: Reader<DeckDefinitions> = describe(
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return reject()
     const entries = Object.keys(raw)
     if (entries.length === 0) return reject()
-    if (entries.length > definitionLimits.count) return reject("limit")
+    if (entries.length > definitionLimits.count) return naming(entries[definitionLimits.count]!, () => reject("limit"))
     const read: Record<string, JsonObject> = {}
     let total = 0
     for (const entry of entries) {
       const value = naming(entry, () => readDefinitionEntry(entry, (raw as Record<string, unknown>)[entry]))
       total += entryBytes(value)
+      if (total > definitionLimits.total) return naming(entry, () => reject("limit"))
       read[entry] = value
     }
-    return total > definitionLimits.total ? reject("limit") : read
+    return read
   },
   () => ({
     definitions: {

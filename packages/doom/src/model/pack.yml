@@ -12,6 +12,7 @@ door:
     deck-definitions.ts:
       [
         DeckDefinitions,
+        definitionBytes,
         definitionKey,
         definitionLimits,
         definitionWriteKey,

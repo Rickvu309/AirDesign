@@ -1,5 +1,5 @@
 import fc from "fast-check"
-import { limits } from "../model/index.js"
+import { definitionLimits, limits } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
 import { type Definition, instanceLimits, type Layer, type Parts } from "./definition.js"
@@ -153,17 +153,17 @@ describe("a list whose items are records", () => {
   })
 
   it(`counts the words of a copied list of records toward the ${String(limits.body)} bytes`, () => {
-    const line = "w".repeat(4_000)
+    const line = "w".repeat(3_000)
     const raw = withCards(
       {
         of: { title: { type: "text", default: "t" }, line: { type: "text", default: "" } },
         most: 300,
         default: [{ title: "t" }],
       },
-      { type: "shape", name: { $item: "title" }, props: { all: { $slot: "cards" } } },
+      { $part: "card", props: { name: { $item: "title" }, all: { $slot: "cards" } } },
     )
     const definition = readDefinition(raw, parts) as Definition
-    const given = Array.from({ length: 200 }, (_, at) => ({ title: `t${String(at)}`, line }))
+    const given = Array.from({ length: 20 }, (_, at) => ({ title: `t${String(at)}`, line }))
     expect(expand(definition, { cards: given }, parts)).toEqual({
       refused: "definition",
       field: "root",
@@ -405,18 +405,17 @@ describe("refusing a hostile list of records", () => {
     expect(expand(definition, { cards: given }, parts)).toEqual({ refused: "props", field: at, expect: wanted })
   })
 
-  it(`refuses a list of records over ${String(limits.body)} bytes as it reads it`, () => {
+  it(`refuses records whose values reach ${String(definitionLimits.bytes)} bytes as it reads them`, () => {
     const long = readDefinition(withCards({ most: 300 }), parts) as Definition
     const given = Array.from({ length: 300 }, (_, at) => ({ title: `t${String(at)}`, icon: "i".repeat(3_990) }))
     expect(expand(long, { cards: given }, parts)).toEqual({
       refused: "props",
-      field: "cards[250]",
-      expect: { code: "bytes", most: limits.body },
+      field: "cards[16]",
+      expect: { code: "bytes", most: definitionLimits.bytes - 1 },
     })
   })
 
-  it(`refuses a list at its most, each record at its ${String(limits.valueBytes)} bytes, before it copies past ${String(limits.body)} bytes`, () => {
-    const most = 120
+  it(`reads records at ${String(limits.valueBytes)} bytes each up to the cap on given values`, () => {
     const of = Object.fromEntries([
       ["title", { type: "text", default: "t" }],
       ...Array.from({ length: instanceLimits.fields - 1 }, (_, at) => [
@@ -424,22 +423,10 @@ describe("refusing a hostile list of records", () => {
         { type: "text", default: "" },
       ]),
     ])
-    const node = {
-      type: "frame",
-      name: { $item: "title" },
-      props: { front: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])) },
-      children: [
-        {
-          type: "shape",
-          name: "Back",
-          props: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])),
-        },
-      ],
-    }
-    const raw = withCards({ of, most, default: [{ title: "t" }] }, node)
-    const big = readDefinition(raw, parts) as Definition
+    const node = { $part: "card", props: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])) }
+    const big = readDefinition(withCards({ of, most: 9, default: [{ title: "t" }] }, node), parts) as Definition
     const filler = "w".repeat(Math.floor((limits.valueBytes - 8) / (instanceLimits.fields - 1)))
-    const given = Array.from({ length: most }, (_, at) => ({
+    const given = Array.from({ length: 9 }, (_, at) => ({
       title: `t${String(at)}`,
       ...Object.fromEntries(
         Object.keys(of)
@@ -447,10 +434,11 @@ describe("refusing a hostile list of records", () => {
           .map((name) => [name, filler]),
       ),
     }))
+    expect(isInstanceFault(expand(big, { cards: given.slice(0, 8) }, parts))).toBe(false)
     expect(expand(big, { cards: given }, parts)).toEqual({
-      refused: "definition",
-      field: "root",
-      expect: { code: "bytes", most: limits.body },
+      refused: "props",
+      field: "cards[8]",
+      expect: { code: "bytes", most: definitionLimits.bytes - 1 },
     })
   })
 })
@@ -473,23 +461,31 @@ describe("work that draws nothing", () => {
       key: ".",
       node: { type: "shape", name: "Row", $when: { slot: "shown", is: "yes" } },
     }
-    const raw = {
-      definition: "hidden-rows",
-      kind: "block",
-      v: 1,
-      props: {
-        cards: cardsOf(limits.elements),
-        shown: { type: "choice", options: ["no", "yes"], default: "no" },
-      },
-      root: { type: "frame", name: "Rows", children: [hidden, hidden] },
-    }
-    const definition = readDefinition(raw, parts) as Definition
-    expect(expand(definition, { cards: keys(limits.elements, "k") }, parts)).toEqual({
+    const rows = (count: number) =>
+      readDefinition(
+        {
+          definition: "hidden-rows",
+          kind: "block",
+          v: 1,
+          props: {
+            cards: {
+              type: "list",
+              of: { type: "text", default: "" },
+              default: Array.from({ length: count }, (_, at) => String(at)),
+              most: limits.elements,
+            },
+            shown: { type: "choice", options: ["no", "yes"], default: "no" },
+          },
+          root: { type: "frame", name: "Rows", children: [hidden] },
+        },
+        parts,
+      ) as Definition
+    expect(expand(rows(limits.elements), {}, parts)).toEqual({
       refused: "definition",
       field: "root",
       expect: { code: "size", most: limits.elements },
     })
-    expect(isInstanceFault(expand(definition, { cards: keys(limits.elements / 2 - 1, "k") }, parts))).toBe(false)
+    expect(isInstanceFault(expand(rows(limits.elements - 1), {}, parts))).toBe(false)
   })
 
   it(`counts the values a part made from data reads on each use toward the ${String(limits.body)} bytes`, () => {
@@ -497,7 +493,7 @@ describe("work that draws nothing", () => {
       definition: "inner",
       kind: "part",
       v: 1,
-      props: { cards: cardsOf(limits.elements, keys(limits.elements, "d")) },
+      props: { cards: cardsOf(limits.elements, keys(3_000, "d")) },
       root: { type: "frame", name: "Inner" },
     } as unknown as Definition
     const withInner: Parts = (name) => (name === "inner" ? inner : parts(name))

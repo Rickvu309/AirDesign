@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { type DeckDefinitions, deckParts, definitionLimits, expand, propOf, readFold } from "../index.js"
-import { foldToJson } from "../model/index.js"
+import { foldToJson, props } from "../model/index.js"
 import { ids, sampleDeck } from "../testing/sample-deck.js"
 
 type Entry = Readonly<Record<string, unknown>>
@@ -80,17 +80,14 @@ describe("hostile definitions a deck carries", () => {
   })
 
   it("refuses an expansion past the bytes a request may carry, inside the caps a deck holds", () => {
-    const literal = "x".repeat(20_000)
-    const many = Array.from({ length: 60 }, (_, at) => `item ${String(at)}`)
+    const text = { chars: "x".repeat(7_900), spans: [], paras: [{}], style: "body", resize: "height", alignV: "top" }
+    const many = Array.from({ length: 140 }, (_, at) => `item ${String(at)}`)
+    const row = { type: "shape", name: { $format: "Row {n}" }, props: { text } }
     const entries = {
       "deck/big@1": part(
         "deck/big",
-        {
-          type: "frame",
-          name: "Rows",
-          children: [{ $repeat: "rows", key: ".", node: { type: "shape", name: "Row", props: { note: literal } } }],
-        },
-        { rows: { type: "list", of: { type: "text", default: "" }, default: many, most: 60 } },
+        { type: "frame", name: "Rows", children: [{ $repeat: "rows", key: ".", node: row }] },
+        { rows: { type: "list", of: { type: "text", default: "" }, default: many, most: 140 } },
       ),
     }
     const { parts } = deckParts(stored(entries))
@@ -98,5 +95,29 @@ describe("hostile definitions a deck carries", () => {
       refused: "definition",
       expect: { code: "bytes", most: 1_000_000 },
     })
+  })
+
+  it("names the entry a stored map breaks on, and opens and refuses the same decks as before", () => {
+    const entry = (at: number, pad = 0) =>
+      [`deck/e${String(at)}@1`, part(`deck/e${String(at)}`, { type: "frame", name: "x".repeat(pad) || "E" })] as const
+    const big = (at: number) => {
+      const [key, value] = entry(at)
+      return [key, { ...value, block: { note: "x".repeat(65_000) } }] as const
+    }
+    for (const [map, field, refused] of [
+      [Object.fromEntries(Array.from({ length: 65 }, (_, at) => entry(at))), "deck/e64@1", "limit"],
+      [Object.fromEntries(Array.from({ length: 8 }, (_, at) => big(at))), "deck/e7@1", "limit"],
+      [
+        Object.fromEntries([entry(0), [entry(1)[0], { ...entry(1)[1], block: { note: "x".repeat(70_000) } }]]),
+        "deck/e1@1",
+        "limit",
+      ],
+      [{ ...Object.fromEntries([entry(0)]), "deck/Card@1": entry(1)[1] }, "deck/Card@1", "shape"],
+    ] as const) {
+      expect(props.definitions.read(map)).toEqual({ refused, field })
+      const fold = JSON.parse(JSON.stringify(foldToJson(sampleDeck()))) as { nodes: Record<string, Entry> }
+      fold.nodes[ids.deck] = { ...fold.nodes[ids.deck], definitions: map }
+      expect(readFold(fold)).toBeUndefined()
+    }
   })
 })

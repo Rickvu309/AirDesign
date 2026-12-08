@@ -122,3 +122,20 @@ it("lists the deck's own definitions in get, naming a refused one", async () => 
   const made = await plain.made()
   expect((await plain.execute("get()", made.deck)).fields.result).not.toHaveProperty("definitions")
 })
+
+it("refuses props that are not an object and a slot value past its bytes, naming each, and keeps the deck", async () => {
+  const { fold, root } = deckWith("deck/card", 1)
+  const by = agent(size, new Map([[deckId, fold]]))
+  for (const [given, field, says] of [
+    [`"Q4"`, "props", "Give props as an object"],
+    ["[1]", "props", "Give props as an object"],
+    ["null", "props", "Give props as an object"],
+    [`{ title: "x".repeat(9000) }`, "target", "title is refused (bytes)"],
+  ] as const) {
+    const updated = await by.execute(`update({ target: "${root}", props: ${given} })`, deckId)
+    expect(updated.ok).toBe(false)
+    expect(updated.fields).toMatchObject({ field })
+    expect(JSON.stringify(updated.fields)).toContain(says)
+    expect(doom.foldToJson(by.decks.get(deckId)!)).toEqual(doom.foldToJson(fold))
+  }
+})

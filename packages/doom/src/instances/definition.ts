@@ -97,7 +97,10 @@ export type Layer = {
   readonly children?: readonly Layer[]
 }
 
-export type DrawPart = (props: Readonly<Record<string, unknown>>, place: Readonly<Record<string, unknown>>) => Layer
+export type DrawPart = (
+  props: Readonly<Record<string, unknown>>,
+  place: Readonly<Record<string, unknown>>,
+) => Layer | InstanceFault
 export type Part = Definition | DrawPart
 export type Parts = (name: string) => Part | undefined
 
@@ -105,6 +108,7 @@ export type InstanceExpect =
   | { readonly code: "object" | "present" | "text" | "filled" | "one-line" | "finite-number" | "plain-key" }
   | { readonly code: "distinct" | "slot-name" | "inside-repeat" | "repeat-key" | "one-root" | "known-part" }
   | { readonly code: "no-nesting" }
+  | { readonly code: "layer"; readonly prop: string }
   | { readonly code: "words" | "depth" | "size" | "bytes" | "name"; readonly most: number }
   | { readonly code: "whole-number"; readonly least: number; readonly most?: number }
   | { readonly code: "list"; readonly least: number; readonly most: number }
@@ -118,4 +122,4 @@ export type InstanceFault = {
   readonly expect: InstanceExpect
 }
 
-export const instanceLimits = { depth: 32, fields: 16, description: 300 } as const
+export const instanceLimits = { depth: 32, fields: 16, description: 300, value: 16 } as const

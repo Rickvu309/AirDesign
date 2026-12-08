@@ -197,6 +197,17 @@ function spec<K extends PropName>(reader: Reader<Props[K]>, conflict: PropSpec<K
   return { read: shaped(refusing(reader), reader), conflict }
 }
 
+const refusingNamed =
+  <T>(reader: Reader<T>) =>
+  (raw: unknown): T | Refusal => {
+    try {
+      return reader(raw)
+    } catch (thrown) {
+      if (!(thrown instanceof Reject)) throw thrown
+      return thrown.field === undefined ? { refused: thrown.kind } : { refused: thrown.kind, field: thrown.field }
+    }
+  }
+
 const readOrder: Reader<OrderKey> = (raw) => readOrderKey(raw) ?? reject()
 const readId: Reader<NodeId> = (raw) => readNodeId(raw) ?? reject()
 const readParent = object({ id: readId, at: readOrder })
@@ -267,7 +278,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   language: spec(readLanguage),
   origin: spec(readOrigin),
   bound: spec(readBound),
-  definitions: spec(readDefinitions),
+  definitions: { read: shaped(refusingNamed(readDefinitions), readDefinitions), conflict: "last" },
 }
 
 export function storedShape(): ReadShape {

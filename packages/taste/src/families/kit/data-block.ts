@@ -5,6 +5,7 @@ import {
   isInstanceFault,
   isRefusal,
   type Layer,
+  limits,
   type PropName,
   type Parts,
   props as doomProps,
@@ -50,7 +51,13 @@ function propertyOf(name: string, field: string, slot: Slot): Property<Value> {
   const count = { min: slot.least ?? 0, max: slot.most }
   if (typeof slot.of.type === "string") {
     const item = propertyOf(name, `${field}.of`, slot.of as Slot) as Property<string>
-    return described(list(item, slot.default as readonly string[], slot.most), slot.description)
+    const all = list(item, slot.default as readonly string[], slot.most)
+    const least: Property<readonly string[]> = {
+      ...all,
+      type: `a list of ${String(count.min)} to ${String(count.max)} items, each ${item.type}`,
+      accepts: (value): value is readonly string[] => all.accepts(value) && value.length >= count.min,
+    }
+    return described(count.min > 0 ? least : all, slot.description)
   }
   const fields = Object.fromEntries(
     Object.entries(slot.of).map(([key, each]) => [
@@ -70,10 +77,12 @@ const ours = (name: string, where: string) =>
     `${name}: AirDesign cannot draw this block, a fault in the block itself at ${where}. Your props are fine; use another block.`,
   )
 
+const codeOf = ({ expect }: InstanceFault): string => (expect.code === "layer" ? `layer ${expect.prop}` : expect.code)
+
 const faultOf = (name: string, fault: InstanceFault) =>
   fault.refused === "props"
-    ? new BlockPropertyError(fault.field, `${name}: ${fault.field} is refused (${fault.expect.code})`)
-    : ours(name, `${fault.field} (${fault.expect.code})`)
+    ? new BlockPropertyError(fault.field, `${name}: ${fault.field} is refused (${codeOf(fault)})`)
+    : ours(name, `${fault.field} (${codeOf(fault)})`)
 
 function resolved(value: unknown, kit: Kit): unknown {
   if (typeof value === "string" && alias.test(value)) {
@@ -88,13 +97,35 @@ function resolved(value: unknown, kit: Kit): unknown {
   return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, resolved(each, kit)]))
 }
 
-function checked(name: string, layer: Layer, drawn: WeakSet<object>, kit: Kit): void {
-  if (drawn.has(layer)) return
-  for (const [prop, value] of [["name", layer.name], ...Object.entries(layer.props ?? {})] as const) {
-    const spec = Object.hasOwn(doomProps, prop) ? doomProps[prop as PropName] : undefined
-    if (spec === undefined || isRefusal(spec.read(resolved(value, kit)))) throw ours(name, `${layer.name}.${prop}`)
+const givenFault = (prop: string, value: unknown): InstanceFault => ({
+  refused: "props",
+  field: prop,
+  expect:
+    prop === "name" && typeof value === "string" && value.length > limits.name
+      ? { code: "name", most: limits.name }
+      : { code: "layer", prop },
+})
+
+function drawnFault(
+  name: string,
+  node: Layer,
+  given: Readonly<Record<string, unknown>>,
+  passed: ReadonlySet<unknown>,
+  kit: Kit,
+): InstanceFault | undefined {
+  const stack = [node]
+  for (let layer = stack.pop(); layer !== undefined; layer = stack.pop()) {
+    if (passed.has(layer)) continue
+    for (const [prop, value] of [["name", layer.name], ...Object.entries(layer.props ?? {})] as const) {
+      const spec = Object.hasOwn(doomProps, prop) ? doomProps[prop as PropName] : undefined
+      if (spec !== undefined && !isRefusal(spec.read(prop === "name" ? value : resolved(value, kit)))) continue
+      const named = typeof given.name === "string" && given.name !== "" && String(value).includes(given.name)
+      if (prop === "name" ? named : prop === "text" && typeof given.text === "string") return givenFault(prop, value)
+      throw ours(name, `${layer.name}.${prop}`)
+    }
+    stack.push(...(layer.children ?? []))
   }
-  for (const child of layer.children ?? []) checked(name, child, drawn, kit)
+  return undefined
 }
 
 export function dataBlock(raw: unknown): BlockDefinition<Words, "default"> {
@@ -116,20 +147,16 @@ export function dataBlock(raw: unknown): BlockDefinition<Words, "default"> {
     props,
     variants: [],
     build: (values, kit) => {
-      const drawn = new WeakSet<object>()
       const lookup: Parts = (part) =>
         knownParts().has(part)
           ? (given, place) => {
-              const { children } = place as { readonly children?: readonly Layer[] }
-              for (const child of children ?? []) checked(name, child, drawn, kit)
-              const node = kit.part(part, given, place as Place)
-              drawn.add(node)
-              return node as unknown as Layer
+              const passed = new Set<unknown>((place as { readonly children?: readonly Layer[] }).children ?? [])
+              const node = kit.part(part, given, place as Place) as unknown as Layer
+              return drawnFault(name, node, given, passed, kit) ?? node
             }
           : undefined
-      const expanded = expand(definition(), values, lookup)
+      const expanded = expand(definition(), values, lookup, (value) => resolved(value, kit))
       if (isInstanceFault(expanded)) throw faultOf(name, expanded)
-      checked(name, expanded.layer, drawn, kit)
       return expanded.layer as unknown as LayoutFrame | PartNode
     },
   })
