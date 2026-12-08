@@ -196,6 +196,7 @@ door:
         presetOutline,
         refitBox,
         resolveSlide,
+        resolveSlideChecked,
         roundedRectPath,
         routeDistance,
         routeSpots,
@@ -322,6 +323,7 @@ door:
         leaks,
         noPlaceholders,
         redactDeck,
+        redactDeckSteps,
         redactable,
       ]
     src/instances/index.ts:

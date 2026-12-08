@@ -15,6 +15,7 @@ export type Heavy = {
   readonly texts?: number
   readonly chars?: number
   readonly connectors?: number
+  readonly labels?: true
 }
 export type Problems = {
   readonly problems: readonly Problem[]
@@ -63,18 +64,20 @@ const words = {
   heavy: (slides: readonly Heavy[]) => {
     const why = slides
       .slice(0, namedIds)
-      .map(({ slide, texts, chars, connectors }) =>
+      .map(({ slide, texts, chars, connectors, labels }) =>
         texts !== undefined
           ? `${slide} has ${counted(texts)} text layers, more than the ${counted(layoutChecked.texts)} checked on one slide`
           : chars !== undefined
             ? `${slide} has ${counted(chars)} characters of text, more than the ${counted(layoutChecked.chars)} checked on one slide`
             : connectors !== undefined
               ? `${slide} has ${counted(connectors)} lines, more than the ${counted(layoutChecked.connectors)} checked on one slide`
-              : `${slide} has too many layers on and over its text to compare in time`,
+              : labels !== undefined
+                ? `${slide} has too many line labels crossing other lines to place in time`
+                : `${slide} has too many layers on and over its text to compare in time`,
       )
     const more = slides.length - why.length
     const one = slides.length === 1
-    return `The layout went unchecked on ${one ? "one slide" : `${String(slides.length)} slides`}: ${why.join("; ")}${more > 0 ? `; and ${String(more)} more` : ""}. Overflow and overlap there are unknown: split ${one ? "it" : "them"} across slides or remove layers.`
+    return `The layout went unchecked on ${one ? "one slide" : `${String(slides.length)} slides`}: ${why.join("; ")}${more > 0 ? `; and ${String(more)} more` : ""}. Overflow, overlap and picture problems there are unknown: split ${one ? "it" : "them"} across slides or remove layers.`
   },
   unchecked: {
     fonts: "the deck's fonts could not be read",
@@ -237,8 +240,9 @@ async function checkSlide(
   const held = heldOf(fold, slide)
   const unread = () => doom.unmeasuredTexts(fold, [slide], missing)
   if (fold.nodes.get(slide)?.type !== "slide") return { look, held, boxes, layout: [], pictured: [], unread: unread() }
-  const layers = doom.resolveSlide(fold, slide, measure, boxes)
   const dense = { look, held, boxes, layout: [], pictured: [], unread: [], heavy: { slide } }
+  const { layers } = doom.resolveSlideChecked(fold, slide, measure, boxes, layoutChecked.limit)
+  if (layers === "stopped") return { ...dense, heavy: { slide, labels: true } }
   turn.spend(held.length)
   await turn.give()
   const { limit } = layoutChecked

@@ -9,6 +9,7 @@ export {
   noPlaceholders,
   placeholderSurface,
   redactDeck,
+  redactDeckSteps,
   redactable,
   redactionRules,
 } from "./redact-deck.js"

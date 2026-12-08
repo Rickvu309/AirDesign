@@ -14,7 +14,7 @@ import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from ".
 import { mapRect, type Spin, turn } from "./layout-spins.js"
 import { judgeKids, type Placed } from "./layout-overlaps.js"
 import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
-import { spend, type Tally, wasStopped } from "./layout-tally.js"
+import { spend, type Tally, wasStopped } from "../layout/index.js"
 import type { Measure } from "../layout/index.js"
 import { boxAroundWords, textArea } from "../layout/index.js"
 import { resolveSlide, slideBackground } from "../layout/index.js"

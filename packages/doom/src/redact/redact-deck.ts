@@ -1,9 +1,8 @@
 import { applyEdit } from "../history/index.js"
-import { deckOf as deckLook } from "../model/index.js"
 import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../model/index.js"
 import { type Author, type Doom, type Node, type Write, emptyDoom } from "../model/index.js"
 import { type NodeId, readNodeId, rev } from "../model/index.js"
-import { type LayoutProblem, type ProblemRules, layoutProblems } from "../findings/index.js"
+import type { ProblemRules } from "../findings/index.js"
 import { limits } from "../model/index.js"
 import type { Measure } from "../layout/index.js"
 import type { Paint } from "../model/index.js"
@@ -11,6 +10,7 @@ import type { Geometry } from "../model/index.js"
 import type { Layout, PlotPlace } from "../model/index.js"
 import { type Axes, axisPlace, dataPath, rescaleOf } from "./redact-chart.js"
 import { freshIds } from "./fresh-ids.js"
+import { type Laid, grownTexts, laidOut } from "./redact-growth.js"
 import type { Bound, NodeType, PropName } from "../model/index.js"
 import type { Theme } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
@@ -22,7 +22,6 @@ import {
   placeholderMaker,
   shortened,
 } from "./placeholder-words.js"
-import { solveLayout } from "../layout/index.js"
 import type { Text } from "../model/index.js"
 
 export type Paragraphs = readonly (readonly string[])[]
@@ -78,7 +77,6 @@ export const placeholderSurface: Paint = { kind: "solid", color: { var: "backgro
 
 const shares = [1, 0.8, 0.6, 0.4, 0.2, 0]
 const redraws = 10
-const slack = 0.5
 
 function cutsOf(text: Text): readonly number[] {
   const cuts = new Set([0, text.chars.length])
@@ -435,61 +433,8 @@ function writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): readonly Wri
   return writes
 }
 
-const overflowNeeds = (problems: readonly LayoutProblem[]): ReadonlyMap<NodeId, number> =>
-  new Map(problems.flatMap((problem) => (problem.code === "overflow" ? [[problem.node, problem.need] as const] : [])))
-
 function liveSlides(doom: Doom): readonly NodeId[] {
   return liveTree(doom).flatMap((node) => (node.type === "slide" ? [node.id] : []))
-}
-
-type Laid = {
-  readonly boxes: ReadonlyMap<NodeId, { readonly w: number; readonly h: number }>
-  readonly needs: ReadonlyMap<NodeId, number>
-}
-
-function laidOut(doom: Doom, slide: NodeId, options: RedactOptions): Laid {
-  return {
-    boxes: new Map(solveLayout(doom, slide, options.measure)),
-    needs: overflowNeeds(layoutProblems(doom, [slide], options.measure, options.rules)),
-  }
-}
-
-function measuredGrowth(source: Text, redacted: Text, width: number, doom: Doom, measure: Measure): boolean {
-  const { theme } = deckLook(doom)
-  const pad = (source.padding?.l ?? 0) + (source.padding?.r ?? 0)
-  const room = source.resize === "widthAndHeight" || source.wrap === "none" ? null : Math.max(1, width - pad)
-  const was = measure(source, theme, room)
-  const now = measure(redacted, theme, room)
-  return now.w > was.w + slack || now.h > was.h + slack
-}
-
-function grownTexts(
-  source: Doom,
-  before: ReadonlyMap<NodeId, Laid>,
-  redacted: Doom,
-  options: RedactOptions,
-): ReadonlySet<NodeId> {
-  const grown = new Set<NodeId>()
-  for (const slide of liveSlides(redacted)) {
-    const was = before.get(slide)!
-    const now = laidOut(redacted, slide, options)
-    for (const node of descendantsOf(redacted, slide)) {
-      const text = propOf(node, "text")
-      const sourceText = propOf(source.nodes.get(node.id), "text")
-      if (text === undefined || sourceText === undefined) continue
-      const box = was.boxes.get(node.id) ?? propOf(node, "box") ?? { w: 0, h: 0 }
-      const after = now.boxes.get(node.id) ?? box
-      const need = now.needs.get(node.id)
-      if (
-        after.w > box.w + slack ||
-        after.h > box.h + slack ||
-        (need !== undefined && need > (was.needs.get(node.id) ?? 0) + slack) ||
-        measuredGrowth(sourceText, text, box.w, source, options.measure)
-      )
-        grown.add(node.id)
-    }
-  }
-  return grown
 }
 
 function landed(writes: readonly Write[], options: RedactOptions) {
@@ -503,6 +448,18 @@ function built(plan: Plan, stages: ReadonlyMap<NodeId, number>, options: RedactO
 }
 
 export function redactDeck(source: Doom, offered: Placeholders, options: RedactOptions): Redacted {
+  const steps = redactDeckSteps(source, offered, options)
+  for (;;) {
+    const step = steps.next()
+    if (step.done === true) return step.value
+  }
+}
+
+export function* redactDeckSteps(
+  source: Doom,
+  offered: Placeholders,
+  options: RedactOptions,
+): Generator<void, Redacted> {
   const redactabled = redactable(source)
   const secrets = redactSecrets(redactabled, offered.sensitive, options.vocabulary.common)
   const accepted = new Set(
@@ -514,10 +471,14 @@ export function redactDeck(source: Doom, offered: Placeholders, options: RedactO
   const stages = new Map<NodeId, number>(
     redactabled.texts.map(({ node }) => [node, accepted.has(node) ? 0 : 1] as const),
   )
-  const before = new Map(liveSlides(source).map((slide) => [slide, laidOut(source, slide, options)] as const))
+  const before = new Map<NodeId, Laid>()
+  for (const slide of liveSlides(source)) {
+    before.set(slide, laidOut(source, slide, options))
+    yield
+  }
   let result = built(plan, stages, options)
   for (let round = 0; round <= shares.length; round += 1) {
-    const grown = [...grownTexts(source, before, result.doom, options)].filter(
+    const grown = [...(yield* grownTexts(source, before, result.doom, liveSlides(result.doom), options))].filter(
       (node) => (stages.get(node) ?? 0) < shares.length,
     )
     if (grown.length === 0) break

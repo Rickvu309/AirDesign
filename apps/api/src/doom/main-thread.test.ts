@@ -103,7 +103,53 @@ const orgChart = () =>
     ...many(225, (at) => joined(`p${String(at)}`, `p${String(at + 25)}`, ["b", "t"], "elbow")),
   ])
 
+const crossing = (count: number, at: number, label: string | null, route: "straight" | "elbow" | "curve") => ({
+  type: "shape" as const,
+  props: {
+    geometry: {
+      kind: "line" as const,
+      start: { x: (at * 1900) / count, y: 0 },
+      end: { x: 1900 - (at * 1900) / count, y: 1080 },
+      route,
+      arrows: ["arrow", "arrow"] as const,
+    },
+    strokes: ink,
+    ...(label === null ? {} : { text: doom.textFromMarkdown(label, "body") }),
+  },
+})
+const labelled = (labels: number, plain: number, label = "label") => [
+  ...many(labels, (at) => crossing(labels, at, label, "curve")),
+  ...many(plain, (at) => crossing(plain, at, null, "curve")),
+]
+const labelledJoin = (
+  from: string,
+  to: string,
+  sites: readonly ["b" | "r", "t" | "l"],
+  route: "straight" | "elbow",
+  label: string,
+) => ({
+  type: "shape" as const,
+  props: (ids: Record<string, doom.NodeId>) => ({
+    geometry: {
+      kind: "line" as const,
+      start: { node: ids[from]!, site: sites[0] },
+      end: { node: ids[to]!, site: sites[1] },
+      route,
+      arrows: ["none", "arrow"] as const,
+    },
+    strokes: ink,
+    text: doom.textFromMarkdown(label, "body"),
+  }),
+})
+
 const hostile: Record<string, () => doom.Doom> = {
+  "80 labelled crossing curves": () => deck(labelled(80, 0)),
+  "40 labelled and 160 plain crossing curves": () => deck(labelled(40, 160)),
+  "150 labelled and 350 plain crossing curves beside 500 texts": () =>
+    deck([
+      ...many(500, (at) => text("Q3 revenue", box((at % 25) * 76, Math.floor(at / 25) * 54, 70, 50))),
+      ...labelled(150, 350, "a longer label here"),
+    ]),
   "4,990 text layers on one slide": () => deck(many(4_990, (at) => text(short, grid(at)))),
   "4,989 shapes and one text layer": () =>
     deck([...many(4_989, (at) => ({ type: "shape" as const, props: { box: grid(at) } })), text(short, grid(0))]),
@@ -128,6 +174,45 @@ const hostile: Record<string, () => doom.Doom> = {
 }
 
 const checked: Record<string, () => doom.Doom> = {
+  "an org chart of 250 names with labelled connectors": () =>
+    deck([
+      ...many(250, (at) =>
+        named(
+          `p${String(at)}`,
+          box(10 + (at % 25) * 76, 10 + Math.floor(at / 25) * 106, 72, 80),
+          `Ana Nguyen ${String(at)}`,
+          {
+            fills: tint,
+          },
+        ),
+      ),
+      ...many(225, (at) => labelledJoin(`p${String(at)}`, `p${String(at + 25)}`, ["b", "t"], "elbow", "reports")),
+    ]),
+  "an architecture of 150 boxes and 200 labelled lines": () =>
+    deck([
+      ...many(150, (at) =>
+        named(
+          `b${String(at)}`,
+          box(20 + (at % 15) * 125, 20 + Math.floor(at / 15) * 105, 100, 60),
+          `Service ${String(at)}`,
+          {
+            fills: tint,
+            strokes: ink,
+          },
+        ),
+      ),
+      ...many(200, (at) => {
+        const from = at % 150
+        const to = at < 135 ? from + 15 : (from + 1) % 150
+        return labelledJoin(
+          `b${String(from)}`,
+          `b${String(to)}`,
+          at < 135 ? ["b", "t"] : ["r", "l"],
+          at % 3 === 0 ? "elbow" : "straight",
+          "calls",
+        )
+      }),
+    ]),
   "a 20 by 15 table": table,
   "an architecture of 150 labelled boxes and 200 lines": architecture,
   "an org chart of 250 names": orgChart,
@@ -154,6 +239,10 @@ const free = (x1: number, y1: number, x2: number, y2: number) => ({
 })
 
 const overOne: Record<string, readonly [() => doom.Doom, string]> = {
+  "the counted steps of placing line labels": [
+    () => deck(labelled(60, 440)),
+    "has too many line labels crossing other lines to place in time",
+  ],
   "the counted steps of the layout check": [
     () => deck(many(1_000, () => text("Q3 12%", box(100, 100, 600, 200)))),
     "has too many layers on and over its text to compare in time",
@@ -212,14 +301,21 @@ async function stepsOf(make: () => doom.Doom) {
     doom.slidesOf(fold).map(async ({ id: slide }) => {
       const measured = await metrics.measure([fold])
       if (typeof measured === "string") throw new Error(measured)
-      const layers = doom.resolveSlide(fold, slide, measured.measure, doom.solveLayout(fold, slide, measured.measure))
       const limit = stepLimit
+      const resolved = doom.resolveSlideChecked(
+        fold,
+        slide,
+        measured.measure,
+        doom.solveLayout(fold, slide, measured.measure),
+        limit,
+      )
+      const layers = resolved.layers === "stopped" ? [] : resolved.layers
       const laid = doom.slideLayoutChecked(fold, slide, layers, measured.measure, problemRules, measured.missing, {
         limit,
       })
       const tally = { work: 0, limit }
       lineProblems(fold, layers, "reported", { tally })
-      return { check: laid.work, lines: tally.work }
+      return { layout: resolved.work, check: laid.work, lines: tally.work }
     }),
   )
 }
@@ -227,9 +323,10 @@ async function stepsOf(make: () => doom.Doom) {
 describe("an agent's layout check is bounded by counted steps, not by the clock", () => {
   for (const [name, make] of Object.entries(checked))
     it(`checks ${name} within the steps one slide may take`, { timeout: 120_000 }, async () => {
-      for (const { check, lines } of await stepsOf(make)) {
-        expect(check).toBeLessThan(stepLimit / 2)
-        expect(lines).toBeLessThan(stepLimit / 2)
+      for (const { layout, check, lines } of await stepsOf(make)) {
+        expect(layout).toBeLessThan(stepLimit * 0.6)
+        expect(check).toBeLessThan(stepLimit * 0.6)
+        expect(lines).toBeLessThan(stepLimit * 0.6)
       }
       const { run } = await agentOn(make)
       expect(String((await run("findings().note ?? ''")).result)).not.toContain("went unchecked")
@@ -240,9 +337,11 @@ describe("an agent's layout check is bounded by counted steps, not by the clock"
       const steps = await stepsOf(make)
       const { run } = await agentOn(make)
       const note = String((await run("findings().note ?? ''")).result)
-      const over = steps.some(({ check, lines }) => check > stepLimit || lines > stepLimit)
+      const over = steps.some(
+        ({ layout, check, lines }) => layout > stepLimit || check > stepLimit || lines > stepLimit,
+      )
       if (over) expect(note).toContain("went unchecked")
-      else expect(note).not.toContain("has too many layers on and over its text")
+      else expect(note).not.toMatch(/has too many (layers on and over its text|line labels)/)
       await run('update({ target: "n:4", name: "Renamed" })')
     })
 

@@ -43,7 +43,7 @@ describe("a slide too heavy to lay out in time", () => {
     const found = await run("findings()", deck)
     expect(found.result.clean).toBe(false)
     expect(found.result.note).toContain(
-      `The layout went unchecked on one slide: ${String(slides[0])} has 1,002 text layers, more than the 1,000 checked on one slide. Overflow and overlap there are unknown: split it across slides or remove layers.`,
+      `The layout went unchecked on one slide: ${String(slides[0])} has 1,002 text layers, more than the 1,000 checked on one slide. Overflow, overlap and picture problems there are unknown: split it across slides or remove layers.`,
     )
     const other = await run(`findings({ target: ${JSON.stringify(slides[1])} })`, deck)
     expect(other.result.checked).toContain("overflow, overlap")

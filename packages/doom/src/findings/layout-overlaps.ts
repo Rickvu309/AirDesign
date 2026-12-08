@@ -1,7 +1,7 @@
 import type { NodeId, Rect, Resolved } from "../model/index.js"
 import type { LayoutProblem } from "./layout-problems.js"
 import { apart, contains, meet, union } from "./layout-rects.js"
-import { spend, type Tally } from "./layout-tally.js"
+import { spend, type Tally } from "../layout/index.js"
 
 export type Placed = {
   readonly node: Resolved
