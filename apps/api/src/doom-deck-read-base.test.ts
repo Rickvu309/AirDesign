@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes, readDeckId, type DeckId } from "@airdesign/catalog"
+import { doomRoutes, readDeckId, type DeckId, stampFormat, deckFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { beforeAll, describe, expect, it } from "vitest"
 
@@ -72,10 +72,11 @@ describe("an edit with a read base", () => {
   it("checks the base of an empty edit without writing a row", async () => {
     const deck = await made()
     const command = { ...edit([]), readBase: 1 }
-    expect((await post("edit", { deck, edit: command })).json).toEqual({ ok: true, deck, rev: 1 })
+    expect((await post("edit", { deck, edit: command })).json).toEqual(stampFormat({ ok: true, deck, rev: 1 }))
     expect((await logOf(deck)).edits).toEqual([])
-    expect((await send(deck, rename("Later"))).json).toEqual({ ok: true, deck, rev: 2 })
+    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
     expect((await post("edit", { deck, edit: command })).json).toEqual({
+      format: deckFormat,
       ok: false,
       refusal: "edit",
       refused: "stale",
@@ -86,9 +87,10 @@ describe("an edit with a read base", () => {
     const deck = await made()
     const command = { ...edit(rename("Prepared")), readBase: 1 }
     const first = await post("edit", { deck, edit: command })
-    expect(first.json).toEqual({ ok: true, deck, rev: 2 })
-    expect((await send(deck, rename("Later"))).json).toEqual({ ok: true, deck, rev: 3 })
+    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
+    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 3 }))
     expect((await post("edit", { deck, edit: command }, stranger)).json).toEqual({
+      format: deckFormat,
       ok: false,
       refusal: "owner",
     })
@@ -111,6 +113,7 @@ describe("an edit with a read base", () => {
     expect(awaitingWrite).toBe(true)
     try {
       expect((await send(deck, [{ node: startIds.slide, prop: "name", value: "Other" }])).json).toEqual({
+        format: deckFormat,
         ok: true,
         deck,
         rev: 2,
@@ -130,15 +133,18 @@ describe("an edit with a read base", () => {
     const deck = await made()
     const first = { ...edit(rename("First")), readBase: 1 }
     const second = { ...edit(rename("Second")), readBase: 2 }
-    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: false, refusal: "edit", refused: "stale" })
+    expect((await post("edit", { deck, edit: second })).json).toEqual(
+      stampFormat({ ok: false, refusal: "edit", refused: "stale" }),
+    )
     expect((await post("edit", { deck, edit: { ...second, readBase: null } })).json).toEqual({
+      format: deckFormat,
       ok: false,
       refusal: "edit",
       refused: "shape",
     })
     const landed = await post("edit", { deck, edit: first })
-    expect(landed.json).toEqual({ ok: true, deck, rev: 2 })
-    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: true, deck, rev: 3 })
+    expect(landed.json).toEqual({ ok: true, deck, rev: 2, format: deckFormat })
+    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: true, deck, rev: 3, format: deckFormat })
     expect(doom.deckName(await foldOf(deck))).toBe("Second")
   })
 })

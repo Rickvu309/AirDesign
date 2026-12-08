@@ -35,7 +35,6 @@ export function useViewDeck<Deck extends DoomView>(
         }
         void opened.deck.follow(following).then((followed) => {
           if (!stop.signal.aborted && followed === "gone") setOpening({ status: "missing" })
-          if (!stop.signal.aborted && followed === "newer") newer?.()
         })
         setOpening({ status: "ready", deck: opened.deck })
       },

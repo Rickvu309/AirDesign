@@ -234,7 +234,7 @@ async function replay(route: readonly { readonly edge: Edge; readonly target: St
 }
 
 it("replays every newer-reload edge through the device deck and the reload rule", async () => {
-  const topic = topics(process.cwd()).find((each: { name: string }) => each.name === "newer-reload")
+  const topic = topics(process.cwd()).find((topic: { name: string }) => topic.name === "newer-reload")
   if (topic === undefined) throw new Error("no newer-reload spec")
   const [dump] = await dumpTopics([topic])
   if (dump === undefined) throw new Error("no graph")
