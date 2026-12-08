@@ -4,22 +4,43 @@ export type TextSlot = {
   readonly required?: true
   readonly lines?: 1
   readonly words?: number
+  readonly description?: string
 }
-export type IconSlot = { readonly type: "icon"; readonly default: string }
-export type PictureSlot = { readonly type: "picture" }
-export type ChoiceSlot = { readonly type: "choice"; readonly options: readonly string[]; readonly default: string }
-export type ListSlot = {
+export type IconSlot = { readonly type: "icon"; readonly default: string; readonly description?: string }
+export type PictureSlot = { readonly type: "picture"; readonly description?: string }
+export type ChoiceSlot = {
+  readonly type: "choice"
+  readonly options: readonly string[]
+  readonly default: string
+  readonly description?: string
+}
+export type FieldSlot = TextSlot | IconSlot | PictureSlot | ChoiceSlot
+export type Item = Readonly<Record<string, string>>
+export type TextListSlot = {
   readonly type: "list"
   readonly of: TextSlot
   readonly default: readonly string[]
   readonly least?: number
   readonly most: number
+  readonly description?: string
 }
-export type Slot = TextSlot | IconSlot | PictureSlot | ChoiceSlot | ListSlot
+export type RecordListSlot = {
+  readonly type: "list"
+  readonly of: Readonly<Record<string, FieldSlot>>
+  readonly key: string
+  readonly default: readonly Item[]
+  readonly least?: number
+  readonly most: number
+  readonly description?: string
+}
+export type ListSlot = TextListSlot | RecordListSlot
+export type Slot = FieldSlot | ListSlot
+
+export const isRecordList = (slot: ListSlot): slot is RecordListSlot => typeof slot.of.type !== "string"
 
 export type Expr =
   | { readonly $slot: string; readonly else?: Value }
-  | { readonly $item: true; readonly else?: Value }
+  | { readonly $item: true | string; readonly else?: Value }
   | { readonly $index: 0 | 1 }
   | { readonly $format: string }
   | { readonly $length: Value }
@@ -27,10 +48,13 @@ export type Expr =
 
 export type Value = string | number | boolean | null | Expr | readonly Value[] | { readonly [key: string]: Value }
 
+export type ItemField = { readonly $item: string }
+export type Subject = string | ItemField
+
 export type When =
-  | { readonly present: string }
-  | { readonly slot: string; readonly is: string }
-  | { readonly slot: string; readonly isNot: string }
+  | { readonly present: Subject }
+  | { readonly slot: Subject; readonly is: string }
+  | { readonly slot: Subject; readonly isNot: string }
 
 export type LayerNode = {
   readonly type: "frame" | "shape"
@@ -80,6 +104,7 @@ export type Parts = (name: string) => Part | undefined
 export type InstanceExpect =
   | { readonly code: "object" | "present" | "text" | "filled" | "one-line" | "finite-number" | "plain-key" }
   | { readonly code: "distinct" | "slot-name" | "inside-repeat" | "repeat-key" | "one-root" | "known-part" }
+  | { readonly code: "no-nesting" }
   | { readonly code: "words" | "depth" | "size" | "bytes" | "name"; readonly most: number }
   | { readonly code: "whole-number"; readonly least: number; readonly most?: number }
   | { readonly code: "list"; readonly least: number; readonly most: number }
@@ -93,4 +118,4 @@ export type InstanceFault = {
   readonly expect: InstanceExpect
 }
 
-export const instanceLimits = { depth: 32 } as const
+export const instanceLimits = { depth: 32, fields: 16, description: 300 } as const

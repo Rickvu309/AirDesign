@@ -1,0 +1,66 @@
+{
+  "definition": "feature-cards",
+  "kind": "block",
+  "v": 1,
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Why teams switch",
+      "description": "A short line over the cards, or empty for none"
+    },
+    "cards": {
+      "type": "list",
+      "description": "Three to six features, each named once",
+      "of": {
+        "icon": { "type": "icon", "default": "sparkles", "description": "A Lucide icon name" },
+        "title": { "type": "text", "default": "Feature", "required": true, "description": "Two to four words" },
+        "line": { "type": "text", "default": "", "description": "One sentence on what it does" }
+      },
+      "key": "title",
+      "default": [
+        { "icon": "zap", "title": "Fast", "line": "Opens a 50-slide deck in under a second" },
+        { "icon": "users", "title": "Shared", "line": "Two people edit one deck at once" },
+        { "icon": "shield", "title": "Safe", "line": "Every change can be undone for seven days" }
+      ],
+      "least": 3,
+      "most": 6
+    }
+  },
+  "root": {
+    "type": "frame",
+    "name": "Feature cards",
+    "children": [
+      {
+        "$part": "header",
+        "$when": { "present": "title" },
+        "props": { "name": "Title", "text": { "$slot": "title" } }
+      },
+      {
+        "type": "frame",
+        "name": "Cards",
+        "children": [
+          {
+            "$repeat": "cards",
+            "key": ".",
+            "node": {
+              "$part": "card",
+              "props": { "name": { "$format": "Card {key}" } },
+              "children": [
+                {
+                  "$part": "icon-badge",
+                  "props": { "name": { "$format": "Icon {key}" }, "icon": { "$item": "icon" } }
+                },
+                { "$part": "header", "props": { "name": { "$format": "Title {key}" }, "text": { "$item": "title" } } },
+                {
+                  "$part": "caption",
+                  "$when": { "present": { "$item": "line" } },
+                  "props": { "name": { "$format": "Line {key}" }, "text": { "$item": "line" } }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
