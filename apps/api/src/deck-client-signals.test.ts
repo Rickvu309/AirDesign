@@ -53,8 +53,9 @@ async function connected(): Promise<Client> {
   return client
 }
 
-it("counts nothing for a tab on this code, and each request from a tab with no number or a lower one", async () => {
+it("counts nothing for a tab on this code, and a tab with no number or a lower one once an hour", async () => {
   const deck = await stack.deckOf(owner)
+  expect(deckClients()).toEqual([older(owner.email, "none", "app")])
   seen.splice(0)
   const opened = await asTab(doomRoutes.open.path, { deck }, current)
   await asTab(doomRoutes.since.path, { deck, rev: opened.rev }, current)
@@ -64,11 +65,7 @@ it("counts nothing for a tab on this code, and each request from a tab with no n
   await asTab(doomRoutes.since.path, { deck, rev: opened.rev })
   await asTab(doomRoutes.open.path, { deck }, { "x-airdesign-format": String(deckFormat - 1) })
   await asTab(doomRoutes.open.path, { deck }, { "x-airdesign-format": String(deckFormat + 1) })
-  expect(deckClients()).toEqual([
-    older(owner.email, "none", "app"),
-    older(owner.email, "none", "app"),
-    older(owner.email, String(deckFormat - 1), "app"),
-  ])
+  expect(deckClients()).toEqual([older(owner.email, String(deckFormat - 1), "app")])
 })
 
 it("counts a visitor with no account on the present and guest links without naming anyone", async () => {
@@ -103,6 +100,37 @@ it("counts the chat deck view by the number it sends, and never an agent", async
     expect(deckClients()).toEqual([older(owner.email, "none", "chat")])
   } finally {
     await agent.close()
+    await app.close()
+  }
+})
+
+it("answers a tab with any format header, or none, exactly as it answers one with no header", async () => {
+  const deck = await stack.deckOf(owner)
+  const plain = await asTab(doomRoutes.open.path, { deck })
+  const plainSince = await asTab(doomRoutes.since.path, { deck, rev: plain.rev })
+  for (const format of ["", "0", "-1", "1.5", "99999999", "x".repeat(8000), "1, 1", String(deckFormat + 1)]) {
+    const header = { "x-airdesign-format": format }
+    expect(await asTab(doomRoutes.open.path, { deck }, header)).toEqual(plain)
+    expect(await asTab(doomRoutes.since.path, { deck, rev: plain.rev }, header)).toEqual(plainSince)
+  }
+})
+
+it("answers the chat deck view the same with its format field present, absent or wrong", async () => {
+  const app = await connected()
+  try {
+    const deck = await stack.deckOf(owner)
+    const plain = await app.callTool({ name: viewTools.open, arguments: { deck } })
+    expect(plain.structuredContent).toMatchObject({ ok: true })
+    for (const format of [deckFormat, deckFormat + 1, 0, "one", null, { nested: true }, [1]]) {
+      const opened = await app.callTool({ name: viewTools.open, arguments: { deck, format } })
+      expect(opened.structuredContent).toEqual(plain.structuredContent)
+      const since = await app.callTool({
+        name: viewTools.since,
+        arguments: { deck, rev: (plain.structuredContent as { rev: number }).rev, format },
+      })
+      expect(since.structuredContent).toMatchObject({ ok: true })
+    }
+  } finally {
     await app.close()
   }
 })

@@ -52,7 +52,10 @@ function wantingScreenshots() {
     ready: async () => undefined,
     wait: (signal: AbortSignal) => new Promise<void>((resolve) => signal.addEventListener("abort", () => resolve())),
   } as unknown as DeckListen
-  return { leases, options: { deck: stack.deck, listen, screenshots, track: () => undefined } }
+  return {
+    leases,
+    options: { deck: stack.deck, listen, screenshots, track: () => undefined, countClient: () => undefined },
+  }
 }
 
 it("asks only a tab that may edit to paint screenshots, held or not", async () => {

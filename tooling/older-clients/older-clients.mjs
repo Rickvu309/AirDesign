@@ -22,7 +22,7 @@ export function olderClientsQuery({ hours, format }) {
   return `SELECT
     properties.surface AS surface,
     properties.format AS client_format,
-    count() AS requests,
+    count() AS counted_hours,
     count(DISTINCT distinct_id) AS accounts,
     max(timestamp) AS last_request
 FROM events
@@ -40,7 +40,7 @@ export function report({ hours, format }) {
     olderClientsQuery({ hours, format }),
     "",
     `No rows means no tab, chat deck view, present or guest page asked for a deck with no format or a lower one in the last ${String(hours)} hours.`,
-    "Agents over MCP and Aira are never counted. accounts counts signed-in people; every visitor with no account is one account, airdesign-api.",
+    "The API counts each account, surface and format at most once an hour, so counted_hours is not a request count. Agents over MCP and Aira are never counted. accounts counts signed-in people; every visitor with no account is one account, airdesign-api.",
     "",
   ].join("\n")
 }

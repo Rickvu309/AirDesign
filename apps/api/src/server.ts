@@ -48,6 +48,7 @@ import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oa
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { presentRouteList } from "./doom/present-route.js"
+import { clientCounter, type CountClient } from "./doom/older-clients.js"
 import { imageUploadRoute } from "./doom/image-upload.js"
 import { healthRoutes } from "./health-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
@@ -73,6 +74,7 @@ type ServedOptions = ApiOptions & {
   readonly screenshots: DeckScreenshots
   readonly decks: DeckCache
   readonly track: Track
+  readonly countClient: CountClient
   readonly crash: ReportCrash
 }
 
@@ -514,6 +516,7 @@ export function createApi(given: ApiOptions): Server {
     screenshots: new DeckScreenshots(),
     decks: new DeckCache(),
     track,
+    countClient: clientCounter(track, given.now ?? Date.now),
     crash: given.crash ?? (() => undefined),
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)

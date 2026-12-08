@@ -1,15 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
-import {
-  clientFormat,
-  deckRoutes,
-  doomRoutes,
-  formatHeader,
-  olderClient,
-  stampFormat,
-  viewMedia,
-  type TabSelection,
-} from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, formatHeader, stampFormat, viewMedia, type TabSelection } from "@airdesign/catalog"
 
 import type { DeckScreenshots } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
@@ -21,6 +12,7 @@ import { canEditDeck } from "./deck-access.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
+import type { CountClient } from "./older-clients.js"
 
 type DoomVisit = {
   readonly options: {
@@ -28,23 +20,17 @@ type DoomVisit = {
     readonly listen: DeckListen
     readonly screenshots: DeckScreenshots
     readonly track: Track
+    readonly countClient: CountClient
     readonly originals?: OriginalStore | undefined
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
 }
 
-type Surface = "app" | "chat" | "present" | "guest"
-
-export function countClient(track: Track, email: string | undefined, raw: unknown, surface: Surface): void {
-  const format = clientFormat(raw)
-  if (olderClient(format)) track(email, { event: "deck_client", properties: { format: String(format), surface } })
-}
-
 function fromChat(options: DoomOptions, email: string, raw: unknown): unknown {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return raw
   const { format, ...body } = raw as Record<string, unknown>
-  countClient(options.track, email, format, "chat")
+  options.countClient(email, format, "chat")
   return body
 }
 
@@ -169,7 +155,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
   const route = http.jsonRoute
   const deckRoute: typeof route = (served, answer) =>
     route(served, async (visit, parsed, email) => {
-      countClient(visit.options.track, email, visit.req.headers[formatHeader], "app")
+      visit.options.countClient(email, visit.req.headers[formatHeader], "app")
       return stamped(await answer(visit, parsed, email))
     })
   return [
