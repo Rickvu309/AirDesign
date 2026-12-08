@@ -1,5 +1,5 @@
-import { sameValue } from "../model/changing-writes.js"
-import type { Geometry } from "../model/geometry.js"
+import { sameValue } from "../model/index.js"
+import type { Geometry } from "../model/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 

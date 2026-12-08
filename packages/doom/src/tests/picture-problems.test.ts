@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
 import { block, label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
-import type { ImagePaint, Paint } from "../model/paint.js"
-import { pictureProblems } from "../findings/picture-problems.js"
-import type { NodeId } from "../model/ids.js"
-import type { Doom } from "../model/doom.js"
-import { resolveSlide } from "../layout/resolve-slide.js"
+import { type TreeNode, doomFromTree } from "../history/index.js"
+import type { ImagePaint, Paint } from "../model/index.js"
+import { pictureProblems } from "../findings/index.js"
+import type { NodeId } from "../model/index.js"
+import type { Doom } from "../model/index.js"
+import { resolveSlide } from "../layout/index.js"
 
 const laid = (doom: Doom, slides: readonly NodeId[]) =>
   new Map(slides.map((slide) => [slide, resolveSlide(doom, slide, measure)] as const))

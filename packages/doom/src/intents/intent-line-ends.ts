@@ -1,12 +1,12 @@
 import type { Intent } from "./intent-read.js"
-import type { IntentEnd } from "../model/intent-end.js"
+import type { IntentEnd } from "../model/index.js"
 import { type Draft, living, stop } from "./intent-draft.js"
-import type { Node } from "../model/doom.js"
-import { boxOf } from "../model/doom-walk.js"
-import type { Channel, End, Geometry } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
-import { holdsLineEnd } from "../model/line-end-holder.js"
-import type { Point } from "../model/resolved.js"
+import type { Node } from "../model/index.js"
+import { boxOf } from "../model/index.js"
+import type { Channel, End, Geometry } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { holdsLineEnd } from "../model/index.js"
+import type { Point } from "../model/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 type Site = Extract<End, { node: NodeId }>["site"]

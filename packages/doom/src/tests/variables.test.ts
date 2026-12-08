@@ -8,7 +8,7 @@ import {
   resolveVariables,
   themeVariables,
   variableCategories,
-} from "../model/variables.js"
+} from "../model/index.js"
 
 describe("variables", () => {
   it("resolves a name through the names it points at", () => {

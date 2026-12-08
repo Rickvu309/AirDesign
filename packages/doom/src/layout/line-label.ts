@@ -1,11 +1,11 @@
-import type { Node } from "../model/doom.js"
-import { propOf } from "../model/doom-walk.js"
-import type { Channel } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
+import type { Node } from "../model/index.js"
+import { propOf } from "../model/index.js"
+import type { Channel } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
 import type { Measure } from "./measure.js"
-import type { Plate, Point, ResolvedText } from "../model/resolved.js"
-import type { Text, TextStyleName } from "../model/text.js"
-import type { Theme } from "../model/theme.js"
+import type { Plate, Point, ResolvedText } from "../model/index.js"
+import type { Text, TextStyleName } from "../model/index.js"
+import type { Theme } from "../model/index.js"
 
 export const labelPad = 4
 export const labelStyle: TextStyleName = "caption"

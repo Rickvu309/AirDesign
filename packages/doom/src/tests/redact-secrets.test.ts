@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { leaks, plainText, secretsOf } from "../redact/redact-secrets.js"
+import { leaks, plainText, secretsOf } from "../redact/index.js"
 import { testVocabulary } from "../testing/placeholder-vocabulary.js"
 
 describe("checking an offered placeholder", () => {

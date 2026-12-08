@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intents/intent-read.js"
+import type { Intent } from "../intents/index.js"
 import { agentDeck, build, compiled, lastChild } from "../testing/agent-fixtures.js"
 import { more, richDeck } from "../testing/rich-deck.js"
-import type { Doom } from "../model/doom.js"
+import type { Doom } from "../model/index.js"
 import { ids } from "../testing/sample-deck.js"
-import { propOf } from "../model/doom-walk.js"
-import { invert } from "../history/invert.js"
+import { propOf } from "../model/index.js"
+import { invert } from "../history/index.js"
 import { step } from "../testing/invert-edit.js"
 
 const slide = ids.slide

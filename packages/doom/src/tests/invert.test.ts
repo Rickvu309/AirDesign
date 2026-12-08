@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { isRefusal, nodeId, type Doom } from "../index.js"
-import { invert } from "../history/invert.js"
+import { invert } from "../history/index.js"
 import {
   box,
   create,

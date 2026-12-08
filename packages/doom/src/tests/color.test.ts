@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { readColor, resolveColor, sameColor, tinted } from "../model/color.js"
-import type { Hex } from "../model/paint.js"
+import { readColor, resolveColor, sameColor, tinted } from "../model/index.js"
+import type { Hex } from "../model/index.js"
 import { testTheme } from "../testing/theme.js"
 
 const hex = (digits: string): Hex => `#${digits}`

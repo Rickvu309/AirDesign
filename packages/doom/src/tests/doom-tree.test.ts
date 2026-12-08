@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { applyEdit } from "../history/apply-edit.js"
-import { deckName } from "../model/deck-of.js"
-import { doomFromTree } from "../history/doom-tree.js"
-import { emptyDoom } from "../model/doom.js"
-import { rev } from "../model/ids.js"
+import { applyEdit } from "../history/index.js"
+import { deckName } from "../model/index.js"
+import { doomFromTree } from "../history/index.js"
+import { emptyDoom } from "../model/index.js"
+import { rev } from "../model/index.js"
 import { testTheme } from "../testing/theme.js"
 
 describe("a deck grown from a tree", () => {

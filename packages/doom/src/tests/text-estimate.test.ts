@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { textFromMarkdown } from "../model/markdown.js"
+import { textFromMarkdown } from "../model/index.js"
 import { theme } from "../testing/sample-deck.js"
-import { textHeight, wrappedLines } from "../layout/text-estimate.js"
+import { textHeight, wrappedLines } from "../layout/index.js"
 
 const words = theme()
 const body = (markdown: string) => textFromMarkdown(markdown, "body")

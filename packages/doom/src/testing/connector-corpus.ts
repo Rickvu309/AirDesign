@@ -1,6 +1,6 @@
-import type { TreeNode, TreeSlide } from "../history/doom-tree.js"
-import type { End, Geometry } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
+import type { TreeNode, TreeSlide } from "../history/index.js"
+import type { End, Geometry } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
 import { spot, words } from "./doom-fixtures-art.js"
 
 type Line = Extract<Geometry, { kind: "line" }>

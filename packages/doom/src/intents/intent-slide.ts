@@ -1,9 +1,9 @@
 import type { Intent, SlideGroup } from "./intent-read.js"
 import { type Draft, fitKind, living, onwards, put, stop } from "./intent-draft.js"
 import { compileSet } from "./intent-set.js"
-import type { NodeId } from "../model/ids.js"
-import type { Node } from "../model/doom.js"
-import { childrenOf, deckNode, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/index.js"
+import type { Node } from "../model/index.js"
+import { childrenOf, deckNode, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "../model/index.js"
 import { slideGroups, slidePlacementWrites } from "./slide-placement.js"
 
 type InsertSlide = Extract<Intent, { op: "insert"; kind: "slide" }>

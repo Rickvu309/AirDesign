@@ -1,11 +1,11 @@
-import type { Doom, Node, Write } from "../model/doom.js"
-import { onDeck, parentOf, propOf, upFrom, zeroBox } from "../model/doom-walk.js"
-import type { End, Geometry } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
-import { deltaOver } from "../model/delta-map.js"
-import { lineRoute } from "../layout/line-ends.js"
-import { refuse, type Refusal } from "../model/refusal.js"
-import type { Box } from "../model/resolved.js"
+import type { Doom, Node, Write } from "../model/index.js"
+import { onDeck, parentOf, propOf, upFrom, zeroBox } from "../model/index.js"
+import type { End, Geometry } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { deltaOver } from "../model/index.js"
+import { lineRoute } from "../layout/index.js"
+import { refuse, type Refusal } from "../model/index.js"
+import type { Box } from "../model/index.js"
 
 type Nodes = ReadonlyMap<NodeId, Node>
 type Tree = Pick<Doom, "nodes" | "children">

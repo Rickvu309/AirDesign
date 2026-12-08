@@ -1,4 +1,4 @@
-import type { PlaceholderVocabulary } from "../redact/placeholder-words.js"
+import type { PlaceholderVocabulary } from "../redact/index.js"
 
 const wordsOf = (list: string): readonly string[] => list.split(/\s+/).filter((word) => word !== "")
 

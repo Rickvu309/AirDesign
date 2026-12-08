@@ -1,6 +1,6 @@
-import { channels, contrastRatio, over, type Rgb } from "../model/color.js"
-import type { Rect } from "../model/geometry.js"
-import type { ResolvedPaint, ResolvedRun } from "../model/resolved.js"
+import { channels, contrastRatio, over, type Rgb } from "../model/index.js"
+import type { Rect } from "../model/index.js"
+import type { ResolvedPaint, ResolvedRun } from "../model/index.js"
 
 export type Contrast = { readonly min: number; readonly large: { readonly size: number; readonly min: number } }
 

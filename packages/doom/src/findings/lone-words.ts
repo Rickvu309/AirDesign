@@ -1,7 +1,7 @@
-import type { Measure } from "../layout/measure.js"
-import type { ResolvedLine } from "../model/resolved.js"
-import type { Text } from "../model/text.js"
-import type { Theme } from "../model/theme.js"
+import type { Measure } from "../layout/index.js"
+import type { ResolvedLine } from "../model/index.js"
+import type { Text } from "../model/index.js"
+import type { Theme } from "../model/index.js"
 
 const words = new Intl.Segmenter(undefined, { granularity: "word" })
 

@@ -18,14 +18,14 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom
-    Draw Edit Effect End Expectation Face FaceNeeds FadeLevel FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
-    Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Landing LayerPositions Layout
-    LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs Natural Node NodeId
-    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PathSegment PictureProblem PixelSize PlacedBox PlaceholderVocabulary
+    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Direction Doom
+    Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
+    Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed LayerPositions Layout
+    LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType MissingGlyphs Natural Node NodeId
+    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
     Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
-    Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
+    Site SlideContent SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf

@@ -1,10 +1,10 @@
-import type { Doom, Write } from "../model/doom.js"
-import { propOf } from "../model/doom-walk.js"
-import type { End, Geometry } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
-import { type OrderKey, orderKeyBetween } from "../model/order-key.js"
-import type { PropName, Props } from "../model/props.js"
-import { type Keyed, siblingKeys } from "../model/sibling-keys.js"
+import type { Doom, Write } from "../model/index.js"
+import { propOf } from "../model/index.js"
+import type { End, Geometry } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { type OrderKey, orderKeyBetween } from "../model/index.js"
+import type { PropName, Props } from "../model/index.js"
+import { type Keyed, siblingKeys } from "../model/index.js"
 
 type Slot = NonNullable<Props["parent"]>
 type Mint = (source: NodeId) => NodeId

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intents/intent-read.js"
+import type { Intent } from "../intents/index.js"
 import { agentDeck, build, lastChild, minter } from "../testing/agent-fixtures.js"
-import { childrenOf, propOf } from "../model/doom-walk.js"
+import { childrenOf, propOf } from "../model/index.js"
 import { ids } from "../testing/sample-deck.js"
 import { measureWith, solveLayout } from "../index.js"
 

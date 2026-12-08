@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { compileIntent } from "../intents/intent-compile.js"
-import { readIntent } from "../intents/intent-read.js"
-import { propOf } from "../model/doom-walk.js"
+import { compileIntent } from "../intents/index.js"
+import { readIntent } from "../intents/index.js"
+import { propOf } from "../model/index.js"
 import {
   applyEdit,
   doomFromTree,

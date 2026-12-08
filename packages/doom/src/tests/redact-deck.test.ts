@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../model/doom-walk.js"
-import type { Doom } from "../model/doom.js"
-import { foldToJson, readFold } from "../model/fold-json.js"
-import type { NodeId } from "../model/ids.js"
-import { layoutProblems } from "../findings/layout-problems.js"
-import { placeholderMaker } from "../redact/placeholder-words.js"
+import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../model/index.js"
+import type { Doom } from "../model/index.js"
+import { foldToJson, readFold } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { layoutProblems } from "../findings/index.js"
+import { placeholderMaker } from "../redact/index.js"
 import {
   type Paragraphs,
   type Placeholders,
@@ -14,14 +14,14 @@ import {
   redactDeck,
   redactable,
   redactionRules,
-} from "../redact/redact-deck.js"
-import { accepts, nodeTypes } from "../model/props.js"
-import { dataPath } from "../redact/redact-chart.js"
+} from "../redact/index.js"
+import { accepts, nodeTypes } from "../model/index.js"
+import { dataPath } from "../redact/index.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
-import { doomFromTree } from "../history/doom-tree.js"
-import { measureWith } from "../layout/measure.js"
+import { doomFromTree } from "../history/index.js"
+import { measureWith } from "../layout/index.js"
 import { plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
-import { estimateAdvance } from "../layout/text-estimate.js"
+import { estimateAdvance } from "../layout/index.js"
 import { type CorpusDeck, privacyCorpus } from "../testing/privacy-corpus.js"
 import { rules } from "../testing/problem-rules.js"
 

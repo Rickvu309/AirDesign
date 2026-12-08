@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { FontWidths } from "../layout/line-breaks.js"
+import type { FontWidths } from "../layout/index.js"
 import { type Text, type Theme, measureWith, textFromMarkdown } from "../index.js"
 import { textOf, theme } from "../testing/sample-deck.js"
 import { strictMeasure } from "../testing/strict-layout.js"

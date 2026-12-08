@@ -1,4 +1,4 @@
-import { graphemes } from "../model/graphemes.js"
+import { graphemes } from "../model/index.js"
 
 export type PlaceholderVocabulary = {
   readonly latin: readonly string[]

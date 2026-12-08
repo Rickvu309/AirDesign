@@ -12,7 +12,7 @@ import {
   type Doom,
   type Write,
 } from "../index.js"
-import { runsOf } from "../model/live-runs.js"
+import { runsOf } from "../model/index.js"
 import { create, ids, land, once, person, sampleDeck } from "../testing/sample-deck.js"
 
 const claude = (run: string, name?: string): Author => ({

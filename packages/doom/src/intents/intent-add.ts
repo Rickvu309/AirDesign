@@ -1,6 +1,6 @@
 import type { Intent, IntentLook } from "./intent-read.js"
-import type { LayerKind } from "../model/kind-fields.js"
-import { shapeGeometry } from "../layout/preset-geometry.js"
+import type { LayerKind } from "../model/index.js"
+import { shapeGeometry } from "../layout/index.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
 import {
   askedArrow,
@@ -19,13 +19,13 @@ import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
 import { pictureFit } from "./picture-fit.js"
 import { needsCard } from "./picture-card.js"
-import type { StrokeStyle } from "../model/paint.js"
-import type { Box } from "../model/doom-walk.js"
-import type { Geometry } from "../model/geometry.js"
-import { descendantsOf, isLaidOut, propOf, slideOf, zeroBox } from "../model/doom-walk.js"
-import type { Node } from "../model/doom.js"
-import type { Text } from "../model/text.js"
-import { textHeight } from "../layout/text-estimate.js"
+import type { StrokeStyle } from "../model/index.js"
+import type { Box } from "../model/index.js"
+import type { Geometry } from "../model/index.js"
+import { descendantsOf, isLaidOut, propOf, slideOf, zeroBox } from "../model/index.js"
+import type { Node } from "../model/index.js"
+import type { Text } from "../model/index.js"
+import { textHeight } from "../layout/index.js"
 
 type Add = Extract<Intent, { op: "insert"; kind: LayerKind }>
 

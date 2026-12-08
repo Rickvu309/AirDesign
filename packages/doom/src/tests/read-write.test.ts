@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { limits } from "../model/limits.js"
+import { limits } from "../model/index.js"
 import { isRefusal, nodeId, props, readEdit, rev, type NodeType, type PropName } from "../index.js"
-import { accepts } from "../model/props.js"
-import { readWrite } from "../model/read-write.js"
+import { accepts } from "../model/index.js"
+import { readWrite } from "../model/index.js"
 import { box, hex, ids, person, place, sampleDeck, textOf, theme } from "../testing/sample-deck.js"
 
 const doom = sampleDeck()

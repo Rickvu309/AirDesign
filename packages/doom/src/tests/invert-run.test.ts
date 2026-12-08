@@ -14,7 +14,7 @@ import {
   replacedBy,
   rev,
 } from "../index.js"
-import { invertRun } from "../history/invert-run.js"
+import { invertRun } from "../history/index.js"
 import {
   box,
   create,

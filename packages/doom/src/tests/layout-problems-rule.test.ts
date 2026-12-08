@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
-import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
-import { layoutProblems, type ProblemRules } from "../findings/layout-problems.js"
+import { type TreeNode, doomFromTree } from "../history/index.js"
+import { layoutProblems, type ProblemRules } from "../findings/index.js"
 import { block, label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
 
 const ruled: ProblemRules = { ...rules, thinRule: 4 }

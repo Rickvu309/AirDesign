@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { changingWrites } from "../model/changing-writes.js"
+import { changingWrites } from "../model/index.js"
 import { nodeId, type Write } from "../index.js"
 import { box, create, ids, place, sampleDeck, textOf, theme } from "../testing/sample-deck.js"
 

@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { onDeck, upFrom } from "../model/doom-walk.js"
+import { onDeck, upFrom } from "../model/index.js"
 import { isRefusal, nodeId, type Doom, type NodeId, type Write } from "../index.js"
 import { create, ids, place, sampleDeck, tryLand } from "../testing/sample-deck.js"
 

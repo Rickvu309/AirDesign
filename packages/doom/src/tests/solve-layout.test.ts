@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, applyMatrix, identityMatrix, solveLayout } from "../index.js"
-import { boxMatrix, contentMatrix } from "../model/matrix.js"
-import type { Track } from "../model/layout.js"
+import { boxMatrix, contentMatrix } from "../model/index.js"
+import type { Track } from "../model/index.js"
 import {
   advance,
   block,
@@ -14,7 +14,7 @@ import {
   row,
   spot,
 } from "../testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/index.js"
 
 function solved(slide: readonly TreeNode[], slideProps = {}) {
   const grown = doomFromTree({ theme: plainTheme, slides: [{ children: slide, props: slideProps }] })

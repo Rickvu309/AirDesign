@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { applyEdit, isRefusal, nodeId, rev, type Landed, type Doom, type NodeId, type Write } from "../index.js"
-import { invert } from "../history/invert.js"
+import { invert } from "../history/index.js"
 import { box, create, ids, land, once, person, place, sampleDeck } from "../testing/sample-deck.js"
 
 function step(doom: Doom, writes: readonly Write[]) {

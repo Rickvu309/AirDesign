@@ -1,0 +1,26 @@
+export {
+  type Counts,
+  type Landing as LandingFromApplyEdit,
+  applyBeforeFreeing,
+  applyEdit,
+  applyStep,
+  countsOf,
+  hasDeck,
+  landEdit,
+} from "./apply-edit.js"
+export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites, remappedValue } from "./copy-writes.js"
+export { deckNameFollows, nameFromTitleWrites } from "./deck-name-from-title.js"
+export { type Grown, type Tree, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
+export { freeLineEnds, freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
+export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, replacedBy } from "./invert-run.js"
+export { invert } from "./invert.js"
+export { type LandBy, type Landing, land, landCompiled, landOn } from "./land.js"
+export { lineEndsBack } from "./line-ends-back.js"
+export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
+export { leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots } from "./lost-ends.js"
+export { moveToSlide, slidePlace } from "./move-to-slide.js"
+export { labelRenamed, renamedBy } from "./rebuild-renames.js"
+export { worldMatrix } from "./replant.js"
+export { type LayerPositions, heldFrames, onStandingLayers } from "./standing-layers.js"
+export { type Pressed, type UndoBy, type Undoable, type Undoing, undo } from "./undo.js"
+export { onTop, viewOf } from "./view-of.js"

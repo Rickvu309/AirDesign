@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { measureWithLayout, textFromMarkdown, type MeasureLayout } from "../index.js"
-import { lineBaseline } from "../layout/line-baseline.js"
+import { lineBaseline } from "../layout/index.js"
 import { testTheme } from "../testing/theme.js"
 
 const geist = { ascent: 1.005, descent: 0.295 }

@@ -1,4 +1,4 @@
-import { measureWithLayout } from "../layout/measure.js"
+import { measureWithLayout } from "../layout/index.js"
 
 const face = { family: "Inter", weight: 400, style: "normal", variations: "" } as const
 

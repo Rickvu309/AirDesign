@@ -1,5 +1,5 @@
 import { type Intent, type Doom, type NodeId, applyEdit, isRefusal, rev } from "../index.js"
-import { compileIntents } from "../intents/intent-edit.js"
+import { compileIntents } from "../intents/index.js"
 import { agent, ids } from "./sample-deck.js"
 import { agentDeck, minter, runName } from "./agent-fixtures.js"
 import { boardDeckIntents } from "./board-deck.js"

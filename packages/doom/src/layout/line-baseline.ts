@@ -1,4 +1,4 @@
-import type { Px } from "../model/paint.js"
+import type { Px } from "../model/index.js"
 
 export type InlineBox = { readonly size: Px; readonly ascent: number; readonly descent: number }
 

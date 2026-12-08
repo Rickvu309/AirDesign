@@ -1,13 +1,13 @@
 import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
-import { labelStyle } from "../layout/line-label.js"
-import type { Arrow } from "../model/geometry.js"
-import { shapeGeometry } from "../layout/preset-geometry.js"
-import { namedColor, sameColor as samePaint } from "../model/color.js"
+import { labelStyle } from "../layout/index.js"
+import type { Arrow } from "../model/index.js"
+import { shapeGeometry } from "../layout/index.js"
+import { namedColor, sameColor as samePaint } from "../model/index.js"
 import type { Values } from "./intent-draft.js"
-import type { Align9, Layout } from "../model/layout.js"
-import { withScheme } from "../model/link.js"
-import { textFromMarkdown } from "../model/markdown.js"
-import { cropWindow } from "../model/picture-crop.js"
+import type { Align9, Layout } from "../model/index.js"
+import { withScheme } from "../model/index.js"
+import { textFromMarkdown } from "../model/index.js"
+import { cropWindow } from "../model/index.js"
 import {
   type Color,
   type Effect,
@@ -17,14 +17,14 @@ import {
   type StrokeStyle,
   effectStyleNames,
   readHex,
-} from "../model/paint.js"
+} from "../model/index.js"
 import type { Defaults } from "./placement-rules.js"
-import { type Theme, textFont } from "../model/theme.js"
-import type { Box } from "../model/doom-walk.js"
-import { zeroBox } from "../model/doom-walk.js"
-import { familyOf, storedFace, type WeightName } from "../model/painted-face.js"
-import type { Para, Span, Text, TextStyleName } from "../model/text.js"
-import { type TextPatch, lookWrite, paraWrite, styleWrite } from "../model/text-writes.js"
+import { type Theme, textFont } from "../model/index.js"
+import type { Box } from "../model/index.js"
+import { zeroBox } from "../model/index.js"
+import { familyOf, storedFace, type WeightName } from "../model/index.js"
+import type { Para, Span, Text, TextStyleName } from "../model/index.js"
+import { type TextPatch, lookWrite, paraWrite, styleWrite } from "../model/index.js"
 
 export type Now = {
   readonly fills?: readonly Paint[] | undefined

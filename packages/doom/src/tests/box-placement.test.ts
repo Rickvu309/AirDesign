@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { insideMargins, largestFreeBox } from "../intents/box-placement.js"
+import { insideMargins, largestFreeBox } from "../intents/index.js"
 import { placement } from "../testing/placement-rules.js"
 
 const slide = { width: 1920, height: 1080 }

@@ -1,19 +1,19 @@
-import type { IntentBox, IntentFill, IntentLook } from "../model/intent-look-types.js"
-import { languageField } from "../model/language.js"
-import { readAngle, readRotation } from "../model/angle.js"
-import { arrowField, startArrowField } from "../model/intent-arrow.js"
-import { weightNames } from "../model/painted-face.js"
-import { endSchema, readEnd } from "../model/intent-end.js"
-import { insertField } from "../model/intent-insert.js"
-import { linkField } from "../model/intent-link.js"
-import { limits } from "../model/limits.js"
-import { type Field, choice, field, flag, number, string } from "../model/intent-fields.js"
-import { innerShadowFields } from "../model/intent-inner-shadow.js"
-import { slideLookFields } from "../model/intent-slide-look.js"
-import { idSchema, readAfter, readGroup, readId } from "../model/intent-ids.js"
-import { type LayerKind, type NodeKind, layerKinds, nodeKinds } from "../model/kind-fields.js"
-import type { NodeId } from "../model/ids.js"
-import type { TreeNode } from "../history/doom-tree.js"
+import type { IntentBox, IntentFill, IntentLook } from "../model/index.js"
+import { languageField } from "../model/index.js"
+import { readAngle, readRotation } from "../model/index.js"
+import { arrowField, startArrowField } from "../model/index.js"
+import { weightNames } from "../model/index.js"
+import { endSchema, readEnd } from "../model/index.js"
+import { insertField } from "../model/index.js"
+import { linkField } from "../model/index.js"
+import { limits } from "../model/index.js"
+import { type Field, choice, field, flag, number, string } from "../model/index.js"
+import { innerShadowFields } from "../model/index.js"
+import { slideLookFields } from "../model/index.js"
+import { idSchema, readAfter, readGroup, readId } from "../model/index.js"
+import { type LayerKind, type NodeKind, layerKinds, nodeKinds } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import type { TreeNode } from "../history/index.js"
 import {
   type ColorVar,
   type EffectStyleName,
@@ -26,7 +26,7 @@ import {
   px,
   readHex,
   size,
-} from "../model/paint.js"
+} from "../model/index.js"
 import {
   type Reader,
   colorMatching,
@@ -41,19 +41,19 @@ import {
   variant,
   words,
   wrongForm,
-} from "../model/read-kit.js"
-import type { Refusal } from "../model/refusal.js"
-import { textStyleNames } from "../model/text.js"
-import { type Theme, readTheme } from "../model/theme.js"
-import { pathLimit, readPathData } from "../model/geometry.js"
-import { shapeNames } from "../layout/preset-geometry.js"
-import { cropField } from "../model/intent-crop.js"
+} from "../model/index.js"
+import type { Refusal } from "../model/index.js"
+import { textStyleNames } from "../model/index.js"
+import { type Theme, readTheme } from "../model/index.js"
+import { pathLimit, readPathData } from "../model/index.js"
+import { shapeNames } from "../layout/index.js"
+import { cropField } from "../model/index.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
-import { readDeckSize, type Props } from "../model/props.js"
-import type { Variables } from "../model/variables.js"
+import { readDeckSize, type Props } from "../model/index.js"
+import type { Variables } from "../model/index.js"
 
-export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/intent-look-types.js"
-export type { IntentColor } from "../model/paint.js"
+export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/index.js"
+export type { IntentColor } from "../model/index.js"
 
 export type DeckLook = {
   readonly name?: string

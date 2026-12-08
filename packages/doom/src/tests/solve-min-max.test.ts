@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, type Theme, bakeLayout, props, solveLayout } from "../index.js"
-import type { Sizing } from "../model/layout.js"
-import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
+import type { Sizing } from "../model/index.js"
+import { type TreeNode, doomFromTree } from "../history/index.js"
 import {
   advance,
   block,

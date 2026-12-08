@@ -1,11 +1,11 @@
-import { channels, contrastRatio, resolveColor } from "../model/color.js"
-import { deckOf } from "../model/deck-of.js"
-import type { Doom, Node } from "../model/doom.js"
-import { parentOf, propOf } from "../model/doom-walk.js"
-import { slideBase } from "../findings/layout-contrast.js"
-import type { Color } from "../model/paint.js"
-import { resolvePaints } from "../layout/resolve-paint.js"
-import { slideBackground } from "../layout/resolve-slide.js"
+import { channels, contrastRatio, resolveColor } from "../model/index.js"
+import { deckOf } from "../model/index.js"
+import type { Doom, Node } from "../model/index.js"
+import { parentOf, propOf } from "../model/index.js"
+import { slideBase } from "../findings/index.js"
+import type { Color } from "../model/index.js"
+import { resolvePaints } from "../layout/index.js"
+import { slideBackground } from "../layout/index.js"
 
 const nearWhite = 1.2
 

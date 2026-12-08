@@ -1,0 +1,25 @@
+dependencies: [packages/doom/src/layout, packages/doom/src/model]
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 70
+max_lines: 2807
+door:
+  index.ts:
+    apply-edit.ts:
+      [Counts, Landing as LandingFromApplyEdit, applyBeforeFreeing, applyEdit, applyStep, countsOf, hasDeck, landEdit]
+    copy-writes.ts: [Clipboard, Copies, copiedMove, duplicateWrites, pasteWrites, remappedValue]
+    deck-name-from-title.ts: [deckNameFollows, nameFromTitleWrites]
+    doom-tree.ts: [Grown, Tree, TreeNode, TreeRefused, TreeSlide, doomFromTree]
+    freed-line-ends.ts: [freeLineEnds, freedEnds, lostBy, mayLeaveDeck]
+    invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
+    invert.ts: [invert]
+    land.ts: [LandBy, Landing, land, landCompiled, landOn]
+    line-ends-back.ts: [lineEndsBack]
+    live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
+    lost-ends.ts: [leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots]
+    move-to-slide.ts: [moveToSlide, slidePlace]
+    rebuild-renames.ts: [labelRenamed, renamedBy]
+    replant.ts: [worldMatrix]
+    standing-layers.ts: [LayerPositions, heldFrames, onStandingLayers]
+    undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
+    view-of.ts: [onTop, viewOf]

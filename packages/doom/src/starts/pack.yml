@@ -1,0 +1,10 @@
+dependencies: [packages/doom/src/history, packages/doom/src/intents, packages/doom/src/layout, packages/doom/src/model]
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 12
+max_lines: 308
+door:
+  index.ts:
+    brand-color.ts: [accentContrast, accentRatios, brandColor, readableAccent]
+    slide-placeholders.ts: [titleOnlyWrites, titleSlideWrites]
+    slide-starts.ts: [SlideStart, slideStartWrites, slideStarts]

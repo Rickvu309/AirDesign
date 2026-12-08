@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { readIntent } from "../intents/intent-read.js"
-import { readColor } from "../model/paint.js"
-import { detailOf, finite, object } from "../model/read-kit.js"
-import { readWrite } from "../model/read-write.js"
+import { readIntent } from "../intents/index.js"
+import { readColorFromPaint as readColor } from "../model/index.js"
+import { detailOf, finite, object } from "../model/index.js"
+import { readWrite } from "../model/index.js"
 import { ids, sampleDeck, textOf } from "../testing/sample-deck.js"
 
 const doom = sampleDeck()

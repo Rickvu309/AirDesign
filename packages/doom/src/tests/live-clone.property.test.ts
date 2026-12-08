@@ -17,7 +17,7 @@ import {
   type Doom,
   type NodeId,
 } from "../index.js"
-import { deckNode } from "../model/doom-walk.js"
+import { deckNode } from "../model/index.js"
 import { richDeck } from "../testing/rich-deck.js"
 import { tryLand } from "../testing/sample-deck.js"
 

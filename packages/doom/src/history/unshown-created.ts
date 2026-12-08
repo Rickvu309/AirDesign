@@ -1,6 +1,6 @@
-import type { Node, RevisionKey, Write } from "../model/doom.js"
-import { parentOf, propOf } from "../model/doom-walk.js"
-import type { NodeId, Rev } from "../model/ids.js"
+import type { Node, RevisionKey, Write } from "../model/index.js"
+import { parentOf, propOf } from "../model/index.js"
+import type { NodeId, Rev } from "../model/index.js"
 
 type Made = {
   readonly nodes: Map<NodeId, Node>

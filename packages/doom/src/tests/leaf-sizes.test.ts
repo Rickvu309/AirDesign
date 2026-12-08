@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { applyEdit, isRefusal, rev, solveLayout } from "../index.js"
 import { label, measure, plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
-import { doomFromTree } from "../history/doom-tree.js"
+import { doomFromTree } from "../history/index.js"
 
 describe("solveLayout from one solve to the next", () => {
   it("measures an untouched layer once, and again when its text changes", () => {

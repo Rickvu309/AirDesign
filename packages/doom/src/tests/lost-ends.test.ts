@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { doomFromTree } from "../history/doom-tree.js"
-import { freeLineEnds } from "../history/freed-line-ends.js"
+import { doomFromTree } from "../history/index.js"
+import { freeLineEnds } from "../history/index.js"
 import { nodeId, type Doom, type Write } from "../index.js"
-import { invert } from "../history/invert.js"
+import { invert } from "../history/index.js"
 import { measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
 import { attached, deck, detach, freePoint, lineOf, startOf, step } from "../testing/line-end-fixtures.js"
 

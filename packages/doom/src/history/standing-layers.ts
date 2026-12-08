@@ -1,11 +1,11 @@
-import { wrapRotation } from "../model/angle.js"
-import { sameValue } from "../model/changing-writes.js"
-import type { Doom, Write } from "../model/doom.js"
-import { parentOf, propOf, zeroBox } from "../model/doom-walk.js"
-import type { Geometry } from "../model/geometry.js"
-import type { NodeId, Rev } from "../model/ids.js"
+import { wrapRotation } from "../model/index.js"
+import { sameValue } from "../model/index.js"
+import type { Doom, Write } from "../model/index.js"
+import { parentOf, propOf, zeroBox } from "../model/index.js"
+import type { Geometry } from "../model/index.js"
+import type { NodeId, Rev } from "../model/index.js"
 import { landingsOf, replanted } from "./replant.js"
-import type { Box } from "../model/resolved.js"
+import type { Box } from "../model/index.js"
 
 const movesIn = (writes: readonly Write[]) =>
   new Map(
