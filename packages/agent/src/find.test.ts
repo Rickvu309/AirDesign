@@ -51,10 +51,27 @@ describe("find", () => {
       kind: "block",
       name: "funnel",
       for: "Show drop-off through stages.",
-      use: 'insert({ kind: "block", block: "funnel", parent })',
+      use: 'insert({ kind: "block", block: "funnel", parent, stages })',
       guide: "kit/funnel",
     })
     expect(Object.keys(hits[0]!.props as object)).toEqual(["stages"])
+  })
+
+  it("names each prop beside parent in the call to use, as insert takes them", async () => {
+    const { found: hits } = await found('find({ query: "rank countries by revenue", kind: "block" })')
+    expect(hits[0]!.use).toBe(
+      `insert({ kind: "block", block: "bar", parent, ${Object.keys(hits[0]!.props as object).join(", ")} })`,
+    )
+  })
+
+  it("searches a word that names a field every object has", async () => {
+    const answer = await found('find({ query: "constructor" })')
+    expect(Array.isArray(answer.found)).toBe(true)
+  })
+
+  it("keeps the found list itself under its byte cap", async () => {
+    const answer = await found('find({ query: "text-columns" })')
+    expect(Buffer.byteLength(JSON.stringify(answer.found))).toBeLessThanOrEqual(4_000)
   })
 
   it("places what it found in the same script", async () => {

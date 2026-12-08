@@ -32,11 +32,9 @@ export const find = defineOperation({
     if (kind !== undefined && !isKind(kind)) return { found: [], more: 0, next: otherKind(kind) }
     const units = findUnits(query, kind)
     if (units.length === 0) return { found: [], more: 0, next: kitNext }
-    const found = []
-    let bytes = 0
+    const found: (typeof units)[number][] = []
     for (const unit of units.slice(0, foundShown)) {
-      bytes += bytesOf(JSON.stringify(unit))
-      if (bytes > foundBytes) break
+      if (bytesOf(JSON.stringify([...found, unit])) > foundBytes) break
       found.push(unit)
     }
     return { found, more: units.length - found.length }
