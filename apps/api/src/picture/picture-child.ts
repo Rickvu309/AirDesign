@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
-import { parentPort } from "node:worker_threads"
 
 import * as doom from "@airdesign/doom"
 import { loadSubsetter, writePdf } from "@airdesign/pdf"
@@ -10,8 +9,8 @@ import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
 import type { Asked, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
 
-const port = parentPort!
 const require = createRequire(import.meta.url)
+const send = (message: FromPainter) => process.send?.(message)
 const asked = new Map<number, { readonly resolve: (value: unknown) => void; readonly reject: (error: Error) => void }>()
 let nextAsk = 0
 
@@ -19,7 +18,7 @@ function ask<Value>(question: Asked): Promise<Value> {
   const id = nextAsk++
   return new Promise((resolve, reject) => {
     asked.set(id, { resolve: resolve as (value: unknown) => void, reject })
-    port.postMessage({ ask: id, question } satisfies FromPainter)
+    send({ ask: id, question })
   })
 }
 
@@ -48,6 +47,17 @@ function fontBytes(face: doom.ResolvedFace): Promise<Uint8Array> {
   return held
 }
 
+type IconOf = Parameters<typeof writePdf>[0]["icon"]
+type Icons = { readonly paintedIcon: IconOf }
+let icons: Promise<Icons> | undefined
+
+const paintedIcon: IconOf = (name, tint) => {
+  icons ??= import(
+    import.meta.resolve("@airdesign/render").replace(/index\.(js|ts)$/, "icon-nodes.$1")
+  ) as Promise<Icons>
+  return icons.then((loaded) => loaded.paintedIcon(name, tint))
+}
+
 type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs")
 let tools: Promise<{ readonly pdfjs: PdfJs; readonly subsetter: Awaited<ReturnType<typeof loadSubsetter>> }> | undefined
 
@@ -60,10 +70,12 @@ function loaded() {
 }
 
 const qualities = [85, 60] as const
+let held: doom.Doom | undefined
 
 async function paint(job: PaintJob): Promise<Made> {
   const { pdfjs, subsetter } = await loaded()
-  const fold = doom.readFold(job.fold)
+  if (job.fold !== undefined) held = doom.readFold(job.fold)
+  const fold = held
   if (fold === undefined) throw new Error("fold")
   const slide = job.slide as doom.NodeId
   let nodes: readonly doom.Resolved[] = []
@@ -82,7 +94,7 @@ async function paint(job: PaintJob): Promise<Made> {
     size,
     slides: [{ id: slide, name: "", nodes, background: doom.slideBackground(fold, slide) }],
     asset: (name) => ask<Uint8Array | undefined>({ kind: "asset", name }),
-    icon: (name, tint) => ask({ kind: "icon", name, tint }),
+    icon: paintedIcon,
     decode: decodePicture,
     font: fontBytes,
     subsetter,
@@ -109,7 +121,9 @@ async function paint(job: PaintJob): Promise<Made> {
   }
 }
 
-port.on("message", (message: ToPainter) => {
+process.on("disconnect", () => process.exit(0))
+
+process.on("message", (message: ToPainter) => {
   if ("answer" in message) {
     const waiting = asked.get(message.answer)
     asked.delete(message.answer)
@@ -119,7 +133,7 @@ port.on("message", (message: ToPainter) => {
   }
   const { id } = message.job
   paint(message.job).then(
-    (made) => port.postMessage({ done: id, made } satisfies FromPainter),
-    () => port.postMessage({ done: id, made: { failure: "failed" } } satisfies FromPainter),
+    (made) => send({ done: id, made }),
+    () => send({ done: id, made: { failure: "failed" } }),
   )
 })

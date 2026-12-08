@@ -1,6 +1,7 @@
+import { type ChildProcess, fork } from "node:child_process"
+import { readFileSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
-import { Worker } from "node:worker_threads"
 
 import { screenshotBytes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
@@ -14,6 +15,7 @@ export const pictureLimits = {
   heapMb: 512,
   memoryMb: 1_024,
   waiting: 12,
+  waitingPerAccount: 2,
   waitMs: 15_000,
   idleMs: 60_000,
   heldBytes: 32_000_000,
@@ -30,10 +32,19 @@ export type PictureSources = {
 
 export type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
 
+export type PictureRequest = {
+  readonly account: string
+  readonly key: string
+  readonly fold: doom.Doom
+  readonly slide: doom.NodeId
+  readonly sources: PictureSources
+}
+
 type Job = {
   readonly id: number
+  readonly account: string
   readonly key: string
-  readonly fold: unknown
+  readonly fold: doom.Doom
   readonly slide: doom.NodeId
   readonly width: number
   readonly height: number
@@ -59,19 +70,28 @@ const unpainted = (slide: doom.NodeId): ServerShot => ({
 })
 
 const ownFile = fileURLToPath(import.meta.url)
-const workerFile = new URL(`./picture-worker${extname(ownFile)}`, import.meta.url)
+export const childFile = new URL(`./picture-child${extname(ownFile)}`, import.meta.url)
 const fromSource = extname(ownFile) === ".ts"
 const sourceHooks = new URL("../source-hooks.ts", import.meta.url).href
-
-type RenderIcons = { readonly paintedIcon: (name: string, tint: doom.Hex | undefined) => Promise<unknown> }
-let icons: Promise<RenderIcons> | undefined
+const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
 
 export function safeAsset(sources: PictureSources, name: string): Promise<Uint8Array | undefined> {
   return sha256.test(name) ? sources.asset(name) : Promise.resolve(undefined)
 }
 
+function residentMb(pid: number | undefined): number | undefined {
+  try {
+    const found = /VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${String(pid)}/status`, "utf8"))
+    return found === null ? undefined : Number(found[1]) / 1024
+  } catch {
+    return undefined
+  }
+}
+
 export class ServerPictures {
-  private worker: Worker | undefined
+  private child: ChildProcess | undefined
+  private replies: Promise<void> = Promise.resolve()
+  private sent: doom.Doom | undefined
   private running: { readonly job: Job; readonly stop: () => void } | undefined
   private readonly waiting: Job[] = []
   private readonly held = new Map<string, string>()
@@ -80,13 +100,15 @@ export class ServerPictures {
   private nextId = 0
   private readonly limits: PictureLimits
   private readonly now: () => number
+  private readonly file: URL
 
-  constructor(limits: PictureLimits = pictureLimits, now: () => number = Date.now) {
+  constructor(limits: PictureLimits = pictureLimits, now: () => number = Date.now, file: URL = childFile) {
     this.limits = limits
     this.now = now
+    this.file = file
   }
 
-  paint(key: string, fold: doom.Doom, slide: doom.NodeId, sources: PictureSources): Promise<ServerShot> {
+  paint({ account, key, fold, slide, sources }: PictureRequest): Promise<ServerShot> {
     const held = this.held.get(key)
     if (held !== undefined) {
       this.held.delete(key)
@@ -96,7 +118,9 @@ export class ServerPictures {
     const layers = doom.descendantsOf(fold, slide).length
     if (layers > this.limits.layers)
       return Promise.resolve(heavy(slide, `${counted(layers)} layers, at most ${counted(this.limits.layers)}`))
-    if (this.waiting.length >= this.limits.waiting) return Promise.resolve(busy(slide))
+    const mine = this.waiting.filter((job) => job.account === account).length
+    if (this.waiting.length >= this.limits.waiting || mine >= this.limits.waitingPerAccount)
+      return Promise.resolve(busy(slide))
     const { size } = doom.deckOf(fold)
     const scale = Math.min(1, this.limits.width / size.w, this.limits.height / size.h)
     const width = Math.max(1, Math.round(size.w * scale))
@@ -104,8 +128,9 @@ export class ServerPictures {
     return new Promise((resolve) => {
       this.waiting.push({
         id: this.nextId++,
+        account,
         key,
-        fold: doom.foldToJson(fold),
+        fold,
         slide,
         width,
         height,
@@ -125,8 +150,13 @@ export class ServerPictures {
     clearTimeout(this.idle)
     for (const job of this.waiting.splice(0)) job.resolve(busy(job.slide))
     this.running?.stop()
-    await this.worker?.terminate()
-    this.worker = undefined
+    this.stopChild()
+  }
+
+  private stopChild(): void {
+    this.child?.kill("SIGKILL")
+    this.child = undefined
+    this.sent = undefined
   }
 
   private keep(key: string, data: string): void {
@@ -139,46 +169,60 @@ export class ServerPictures {
     }
   }
 
-  private start(): Worker {
-    const worker = new Worker(workerFile, {
-      execArgv: fromSource ? ["--import", sourceHooks] : [],
-      resourceLimits: { maxOldGenerationSizeMb: this.limits.heapMb, maxYoungGenerationSizeMb: 32 },
+  private start(): ChildProcess {
+    const child = fork(fileURLToPath(this.file), [], {
+      execArgv: [
+        ...(fromSource ? ["--import", sourceHooks] : []),
+        `--max-old-space-size=${String(this.limits.heapMb)}`,
+        "--permission",
+        `--allow-fs-read=${appFolder}`,
+        "--allow-addons",
+      ],
+      env: {},
+      serialization: "advanced",
+      stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
-    worker.unref()
-    worker.on("message", (message: FromPainter) => {
+    child.unref()
+    child.channel?.unref()
+    child.on("message", (message: FromPainter) => {
       const running = this.running
-      if (running === undefined || this.worker !== worker) return
+      if (running === undefined || this.child !== child) return
       if ("done" in message) {
         if (message.done === running.job.id) this.finish(running.job, message.made)
         return
       }
-      void this.answer(worker, running.job, message.ask, message.question)
+      void this.answer(child, running.job, message.ask, message.question)
     })
-    const lost = (error?: Error) => {
-      if (this.worker !== worker) return
-      this.worker = undefined
+    const lost = (_code?: number | null, signal?: NodeJS.Signals | null) => {
+      if (this.child !== child) return
+      this.child = undefined
+      this.sent = undefined
       const running = this.running
       if (running === undefined) return
-      const memory = (error as { code?: string } | undefined)?.code === "ERR_WORKER_OUT_OF_MEMORY"
-      this.end(running.job, memory ? heavy(running.job.slide, this.memoryWhy()) : unpainted(running.job.slide))
+      const { slide } = running.job
+      this.end(running.job, signal === "SIGABRT" ? heavy(slide, this.memoryWhy()) : unpainted(slide))
     }
-    worker.on("error", lost)
-    worker.on("exit", () => lost())
-    return worker
+    child.on("error", () => lost())
+    child.on("exit", lost)
+    return child
   }
 
   private memoryWhy(): string {
     return `painting needed over ${counted(this.limits.memoryMb)} MB`
   }
 
-  private async answer(worker: Worker, job: Job, ask: number, question: Asked): Promise<void> {
+  private async answer(child: ChildProcess, job: Job, ask: number, question: Asked): Promise<void> {
     let reply: ToPainter
     try {
       reply = { answer: ask, value: await this.asked(job.sources, question) }
     } catch {
       reply = { answer: ask, failed: true }
     }
-    if (this.worker === worker && this.running?.job === job) worker.postMessage(reply)
+    this.replies = this.replies
+      .then(() => new Promise((resolve) => setImmediate(resolve)))
+      .then(() => {
+        if (this.child === child && this.running?.job === job) child.send(reply)
+      })
   }
 
   private async asked(sources: PictureSources, question: Asked): Promise<unknown> {
@@ -187,9 +231,7 @@ export class ServerPictures {
       const bytes = await sources.fonts.file(question.name, question.file)
       return bytes === undefined ? undefined : new Uint8Array(bytes)
     }
-    if (question.kind === "asset") return safeAsset(sources, question.name)
-    icons ??= import("@airdesign/render") as Promise<RenderIcons>
-    return (await icons).paintedIcon(question.name, question.tint)
+    return safeAsset(sources, question.name)
   }
 
   private pump(): void {
@@ -201,29 +243,23 @@ export class ServerPictures {
       job = this.waiting.shift()
     }
     if (job === undefined) {
-      this.idle = setTimeout(() => {
-        const worker = this.worker
-        this.worker = undefined
-        void worker?.terminate()
-      }, this.limits.idleMs)
+      this.idle = setTimeout(() => this.stopChild(), this.limits.idleMs)
       this.idle.unref()
       return
     }
-    let worker: Worker
+    let child: ChildProcess
     try {
-      worker = this.worker ?? this.start()
+      child = this.child ?? this.start()
     } catch {
       job.resolve(unpainted(job.slide))
       this.pump()
       return
     }
-    this.worker = worker
+    this.child = child
     const current = job
-    const baseline = process.memoryUsage.rss()
     const kill = (shot: ServerShot) => {
       if (this.running?.job !== current) return
-      this.worker = undefined
-      void worker.terminate()
+      this.stopChild()
       this.end(current, shot)
     }
     const deadline = setTimeout(
@@ -231,9 +267,8 @@ export class ServerPictures {
       this.limits.ms,
     )
     const watch = setInterval(() => {
-      if (process.memoryUsage.rss() - baseline > this.limits.memoryMb * 1_048_576)
-        kill(heavy(current.slide, this.memoryWhy()))
-    }, 20)
+      if ((residentMb(child.pid) ?? 0) > this.limits.memoryMb) kill(heavy(current.slide, this.memoryWhy()))
+    }, 25)
     this.running = {
       job: current,
       stop: () => {
@@ -241,10 +276,12 @@ export class ServerPictures {
         clearInterval(watch)
       },
     }
-    worker.postMessage({
+    const fold = this.sent === current.fold ? {} : { fold: doom.foldToJson(current.fold) }
+    this.sent = current.fold
+    child.send({
       job: {
         id: current.id,
-        fold: current.fold,
+        ...fold,
         slide: current.slide,
         width: current.width,
         height: current.height,

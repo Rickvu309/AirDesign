@@ -1,5 +1,5 @@
 import { createServer } from "node:http"
-import { mkdtempSync, writeFileSync } from "node:fs"
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -9,7 +9,13 @@ import sharp from "sharp"
 import { afterAll, describe, expect, it } from "vitest"
 
 import { FontSource } from "../platform/font-source.js"
-import { pictureLimits, ServerPictures, type PictureLimits, type PictureSources } from "./server-pictures.js"
+import {
+  pictureLimits,
+  ServerPictures,
+  type PictureLimits,
+  type PictureRequest,
+  type PictureSources,
+} from "./server-pictures.js"
 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const theme = { ...testTheme, fonts: { heading: "Geist", body: "Geist" } }
@@ -47,9 +53,17 @@ function sources(images: Readonly<Record<string, Uint8Array>> = {}): PictureSour
   }
 }
 
+const request = (
+  key: string,
+  fold: doom.Doom,
+  slide: doom.NodeId,
+  from: PictureSources,
+  account = "one@example.com",
+): PictureRequest => ({ account, key, fold, slide, sources: from })
+
 const painters: ServerPictures[] = []
-function painter(limits: Partial<PictureLimits> = {}) {
-  const made = new ServerPictures({ ...pictureLimits, ...limits })
+function painter(limits: Partial<PictureLimits> = {}, file?: URL) {
+  const made = new ServerPictures({ ...pictureLimits, ...limits }, Date.now, file)
   painters.push(made)
   return made
 }
@@ -57,6 +71,15 @@ function painter(limits: Partial<PictureLimits> = {}) {
 afterAll(async () => {
   await Promise.all(painters.map((each) => each.close()))
 })
+
+function childrenOf(pid: number): string[] {
+  return readdirSync(`/proc/${String(pid)}/task`).flatMap((task) =>
+    readFileSync(`/proc/${String(pid)}/task/${task}/children`, "utf8")
+      .trim()
+      .split(" ")
+      .filter(Boolean),
+  )
+}
 
 async function pixels(shot: unknown) {
   if (typeof shot !== "string") throw new Error(`no picture: ${JSON.stringify(shot)}`)
@@ -69,12 +92,12 @@ describe("the server paints a slide when no tab can", () => {
   it("paints a JPEG at the tab's size, and paints a slide it already painted from memory", async () => {
     const pictures = painter()
     const { fold, slide } = deckOf([titled("Revenue grew 12% in the third quarter")])
-    const first = await pictures.paint("deck:a", fold, slide, sources())
+    const first = await pictures.paint(request("deck:a", fold, slide, sources()))
     const { info, format } = await pixels(first)
     expect(format).toBe("jpeg")
     expect([info.width, info.height]).toEqual([1280, 720])
     const started = performance.now()
-    expect(await pictures.paint("deck:a", fold, slide, sources())).toBe(first)
+    expect(await pictures.paint(request("deck:a", fold, slide, sources()))).toBe(first)
     expect(performance.now() - started).toBeLessThan(50)
   })
 
@@ -87,7 +110,7 @@ describe("the server paints a slide when no tab can", () => {
       })),
     )
     const started = performance.now()
-    const shot = await pictures.paint("deck:layers", fold, slide, sources())
+    const shot = await pictures.paint(request("deck:layers", fold, slide, sources()))
     expect(performance.now() - started).toBeLessThan(500)
     expect(shot).toEqual({
       failure: "refused",
@@ -111,8 +134,8 @@ describe("the server paints a slide when no tab can", () => {
     const plain = deckOf([titled("After the slow slide")])
     const started = performance.now()
     const [stopped, next] = await Promise.all([
-      pictures.paint("deck:slow", slow.fold, slow.slide, sources()),
-      pictures.paint("deck:next", plain.fold, plain.slide, sources()),
+      pictures.paint(request("deck:slow", slow.fold, slow.slide, sources())),
+      pictures.paint(request("deck:next", plain.fold, plain.slide, sources())),
     ])
     expect(stopped).toMatchObject({ failure: "refused" })
     expect((stopped as { note: string }).note).toContain("(painting took over 5 s)")
@@ -135,23 +158,25 @@ describe("the server paints a slide when no tab can", () => {
       })),
     )
     const grown = await pictures.paint(
-      "deck:bomb",
-      bomb.fold,
-      bomb.slide,
-      sources(Object.fromEntries(names.map((name) => [name, new Uint8Array(huge)]))),
+      request(
+        "deck:bomb",
+        bomb.fold,
+        bomb.slide,
+        sources(Object.fromEntries(names.map((name) => [name, new Uint8Array(huge)]))),
+      ),
     )
     expect(grown).toMatchObject({ failure: "refused" })
     expect((grown as { note: string }).note).toContain("(painting needed over 1,024 MB)")
     const plain = deckOf([titled("Heap")])
-    const starved = await painter({ heapMb: 4 }).paint("deck:heap", plain.fold, plain.slide, sources())
-    expect((starved as { note: string }).note).toContain("(painting needed over 1,024 MB)")
+    const starved = await painter({ heapMb: 4 }).paint(request("deck:heap", plain.fold, plain.slide, sources()))
+    expect(starved).toMatchObject({ failure: "refused" })
   }, 60_000)
 
   it("refuses past its queue and paints every slide it took", async () => {
     const pictures = painter({ waiting: 2 })
     const decks = Array.from({ length: 5 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
     const shots = await Promise.all(
-      decks.map(({ fold, slide }, at) => pictures.paint(`deck:q${String(at)}`, fold, slide, sources())),
+      decks.map(({ fold, slide }, at) => pictures.paint(request(`deck:q${String(at)}`, fold, slide, sources()))),
     )
     const refused = shots.filter((shot) => typeof shot !== "string")
     expect(shots.filter((shot) => typeof shot === "string")).toHaveLength(3)
@@ -209,10 +234,7 @@ describe("the server paints a slide when no tab can", () => {
     })
     try {
       const shot = await painter().paint(
-        "deck:ssrf",
-        made.doom,
-        made.slides[0]!,
-        sources({ [svgHash]: new TextEncoder().encode(svg) }),
+        request("deck:ssrf", made.doom, made.slides[0]!, sources({ [svgHash]: new TextEncoder().encode(svg) })),
       )
       const { data, info } = await pixels(shot)
       let reddest = 0
@@ -245,11 +267,75 @@ describe("the server paints a slide when no tab can", () => {
         size,
       )
       const { info } = await pixels(
-        await pictures.paint(`deck:${String(size.w)}x${String(size.h)}`, fold, slide, sources()),
+        await pictures.paint(request(`deck:${String(size.w)}x${String(size.h)}`, fold, slide, sources())),
       )
       expect(info.width).toBeLessThanOrEqual(1_280)
       expect(info.height).toBeLessThanOrEqual(2_560)
       expect(Math.abs(info.width / info.height - size.w / size.h)).toBeLessThan(0.05 * (size.w / size.h) + 0.01)
     }
   })
+
+  it("keeps a place in the queue for a second account while the first keeps asking", async () => {
+    const pictures = painter({ waiting: 12, waitingPerAccount: 2 })
+    const decks = Array.from({ length: 7 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
+    const first = decks
+      .slice(0, 6)
+      .map(({ fold, slide }, at) =>
+        pictures.paint(request(`deck:one${String(at)}`, fold, slide, sources(), "one@example.com")),
+      )
+    const other = decks[6]!
+    const second = pictures.paint(request("deck:two", other.fold, other.slide, sources(), "two@example.com"))
+    const shots = await Promise.all(first)
+    expect(shots.filter((shot) => typeof shot === "string")).toHaveLength(3)
+    expect(shots.filter((shot) => typeof shot !== "string")).toHaveLength(3)
+    expect((await pixels(await second)).format).toBe("jpeg")
+  }, 30_000)
+
+  it("gives back every byte after each kill and leaves no painter running", async () => {
+    const pictures = painter({ ms: 1_000 })
+    const gradients = deckOf(
+      Array.from({ length: 1_000 }, (_, at) => ({
+        type: "shape",
+        props: {
+          box: box(0, 0, 1920, 1080),
+          opacity: 0.5,
+          fills: [
+            {
+              kind: "gradient",
+              shape: at % 2 === 0 ? "linear" : "radial",
+              angle: at,
+              stops: Array.from({ length: 16 }, (_, stop) => ({
+                at: stop / 15,
+                color: { var: stop % 2 === 0 ? "accent1" : "accent2" },
+              })),
+            },
+          ],
+        },
+      })),
+    )
+    const resident: number[] = []
+    for (let round = 0; round < 10; round += 1) {
+      const shot = await pictures.paint(request(`deck:g${String(round)}`, gradients.fold, gradients.slide, sources()))
+      expect((shot as { note: string }).note).toContain("(painting took over 1 s)")
+      resident.push(process.memoryUsage.rss())
+    }
+    expect(resident.at(-1)! - resident[0]!).toBeLessThan(60_000_000)
+    await Promise.all(painters.map((each) => each.close()))
+    await expect.poll(() => childrenOf(process.pid)).toEqual([])
+  }, 60_000)
+
+  it("refuses plainly when the painter cannot start or dies as it loads, and keeps answering", async () => {
+    const plain = deckOf([titled("Still answering")])
+    const missing = painter({}, new URL("./testing/no-such-child.ts", import.meta.url))
+    const broken = painter({}, new URL("./testing/no-canvas-child.ts", import.meta.url))
+    for (const pictures of [missing, broken]) {
+      const shot = await pictures.paint(request("deck:dead", plain.fold, plain.slide, sources()))
+      expect((shot as { note: string }).note).toContain("the server could not paint it without an open AirDesign tab")
+      const again = await pictures.paint(request("deck:dead-again", plain.fold, plain.slide, sources()))
+      expect(again).toMatchObject({ failure: "refused" })
+    }
+    expect(
+      (await pixels(await painter().paint(request("deck:alive", plain.fold, plain.slide, sources())))).format,
+    ).toBe("jpeg")
+  }, 30_000)
 })
