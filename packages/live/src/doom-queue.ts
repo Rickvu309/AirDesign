@@ -264,6 +264,27 @@ export function dropped(
   }
 }
 
+export function detachedAgain(server: doom.Doom, queue: readonly Queued[], gone: readonly Queued[]): readonly Queued[] {
+  const roots = new Set(
+    gone.flatMap(({ edit }) => edit.writes.flatMap((write) => (write.prop === "origin" ? [write.node] : []))),
+  )
+  if (roots.size === 0) return queue
+  let view = server
+  return queue.map((each) => {
+    const extra = doom.detachingWrites(view, each.edit.writes).filter((write) => roots.has(write.node))
+    const made =
+      extra.length === 0
+        ? each
+        : {
+            ...each,
+            edit: { ...each.edit, writes: [...each.edit.writes, ...extra] },
+            after: [...each.after, ...extra.map(() => null)],
+          }
+    view = shownAfter(view, made)
+    return made
+  })
+}
+
 export function ownedAt(view: doom.Doom, onces: Iterable<string>): Set<doom.Rev> {
   const owned = new Set<doom.Rev>()
   for (const once of onces) {

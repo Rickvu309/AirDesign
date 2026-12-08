@@ -11,6 +11,8 @@ import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
 import { entryOf, isDefinitionWriteKey } from "../model/index.js"
 import { pinnedSince } from "./definition-rules.js"
+import { runBoundBack } from "./bound-in-fold.js"
+import type { Bound } from "../model/index.js"
 
 export type Replaced = {
   readonly node: NodeId
@@ -201,6 +203,7 @@ export function invertRun(
     const edit = { ...source, writes: source.writes.filter(stays), replaced: source.replaced.filter(stays) }
     chosen.push(edit)
     for (const was of edit.replaced) {
+      if (was.key === "bound") continue
       const name = cellName(was)
       const other = currentWriter(was)
       if (other !== edit.rev) {
@@ -215,7 +218,19 @@ export function invertRun(
       writer.set(name, was.rev)
     }
   }
-  return settle(now, chosen.reverse(), kept, [...restored.values()], started)
+  chosen.reverse()
+  return settle(now, chosen, kept, [...restored.values(), ...boundsBack(now, chosen, mine)], started)
+}
+
+function boundsBack(now: Doom, edits: readonly RunEdit[], mine: ReadonlySet<Rev>): readonly Restore[] {
+  const first = new Map<NodeId, Replaced>()
+  for (const { replaced } of edits)
+    for (const was of replaced) if (was.key === "bound" && !first.has(was.node)) first.set(was.node, was)
+  return [...first.values()].flatMap((was) => {
+    const value = runBoundBack(now, was.node, edits, was.value as Bound | null, mine)
+    const base = now.revs.get(was.node)?.get("bound")
+    return value === undefined || base === undefined ? [] : [{ cell: was, value, base }]
+  })
 }
 
 export function readRunEdit(raw: unknown, rawReplaced: unknown, doom: Doom): RunEdit | Refusal {

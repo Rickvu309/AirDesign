@@ -82,6 +82,7 @@ door:
         definitionLimits,
         deckTexts,
         descendantsOf,
+        detachingWrites,
         doomFaces,
         emptyDoom,
         familyOf,

@@ -324,3 +324,45 @@ describe("undoing a run, edit by edit from the values each write replaced", () =
     expect(tryLand(world.doom, writes)).toMatchObject({ refused: "stale" })
   })
 })
+
+describe("undoing a run puts back each binding field by field, with the value it follows", () => {
+  const bound = (world: World) => nodeOf(world, ids.card).bound
+  const styled = by(opened(), person, [
+    { node: ids.card, prop: "radius", value: 12 },
+    { node: ids.card, prop: "opacity", value: 0.5 },
+    { node: ids.card, prop: "bound", value: { radius: "radius.card", opacity: "part.bar.faded" } },
+  ])
+
+  it("binds the run's field again when a person changed another field of the layer since", () => {
+    let world = run(styled, runA, [
+      { node: ids.card, prop: "radius", value: 4 },
+      { node: ids.card, prop: "bound", value: { opacity: "part.bar.faded" } },
+    ])
+    world = by(world, person, [
+      { node: ids.card, prop: "opacity", value: 0.9 },
+      { node: ids.card, prop: "bound", value: null },
+    ])
+    const { world: undone } = undo(world)
+    expect(nodeOf(undone, ids.card)).toMatchObject({ radius: 12, opacity: 0.9, bound: { radius: "radius.card" } })
+  })
+
+  it("leaves a field the run never wrote bound as this tab's later edit left it", () => {
+    let world = run(styled, runA, [
+      { node: ids.card, prop: "radius", value: 4 },
+      { node: ids.card, prop: "bound", value: { opacity: "part.bar.faded" } },
+    ])
+    world = by(world, person, [
+      { node: ids.card, prop: "opacity", value: 0.2 },
+      { node: ids.card, prop: "bound", value: { opacity: "opacity.300" } },
+    ])
+    const undone = invertRun(
+      world.doom,
+      world.log.filter((edit) => edit.author.run === "a"),
+      new Set([world.doom.rev]),
+      world.starts.get("a"),
+    )
+    const after = by(world, person, undone.writes)
+    expect(nodeOf(after, ids.card)).toMatchObject({ radius: 12, opacity: 0.2 })
+    expect(bound(after)).toEqual({ radius: "radius.card", opacity: "opacity.300" })
+  })
+})
