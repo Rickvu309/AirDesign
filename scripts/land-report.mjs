@@ -1,4 +1,4 @@
-import { browserSpec, deckStateNote } from "./deck-state-file.mjs"
+import { browserSpec, deckStateNote } from "../tooling/fresh-run/deck-state-file.mjs"
 import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "./failed-tests.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 

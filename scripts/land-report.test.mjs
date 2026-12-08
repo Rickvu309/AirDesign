@@ -1,5 +1,5 @@
 import fs from "node:fs"
-import { deckStateFile, deckStateNote } from "./deck-state-file.mjs"
+import { deckStateFile, deckStateNote } from "../tooling/fresh-run/deck-state-file.mjs"
 import { ciFailureLines } from "./land-report.mjs"
 
 const same = (what, actual, expected) => {

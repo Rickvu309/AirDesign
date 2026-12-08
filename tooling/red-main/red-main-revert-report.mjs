@@ -1,6 +1,6 @@
 import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../../scripts/before-after.mjs"
 import { plainLog } from "../../scripts/failed-tests.mjs"
-import { failureExcerpt } from "../../scripts/race-issue.mjs"
+import { failureExcerpt } from "../fresh-run/race-issue.mjs"
 import { titleFaults } from "../../scripts/title.mjs"
 
 const runnerPath = /\/home\/runner\/work\/[^/\s]+\/[^/\s]+\//g

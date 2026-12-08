@@ -1,9 +1,9 @@
-import { confirmFreshRaces, failedTwice, freshRunVerdict, takeFreshRun } from "./fresh-run.mjs"
+import { confirmFreshRaces, failedTwice, freshRunVerdict, takeFreshRun } from "../tooling/fresh-run/fresh-run.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 import { ciFailureLines } from "./land-report.mjs"
-import { mainGreenComment, mainRedLine, mainsFault } from "./main-red.mjs"
+import { mainGreenComment, mainRedLine, mainsFault } from "../tooling/fresh-run/main-red.mjs"
 import { queueLine, readPull, requiredState } from "./land-pull.mjs"
-import { forceTheGap } from "./race-issue.mjs"
+import { forceTheGap } from "../tooling/fresh-run/race-issue.mjs"
 
 const runsOf = ({ gh, repository, branch }) => {
   const fields =

@@ -123,7 +123,7 @@ export async function watchDeckState(context: BrowserContext, now: () => number 
       if (pages.length === 0 && loads.length === 0) return
       const reader = pages[0]
       const device = reader === undefined ? { error: "no page of the app was open" } : await reading(reader)
-      const { deckStateFile } = await import("../../scripts/deck-state-file.mjs")
+      const { deckStateFile } = await import("../../tooling/fresh-run/deck-state-file.mjs")
       const file = testInfo.outputPath(deckStateFile)
       await mkdir(dirname(file), { recursive: true })
       const state = { status: testInfo.status, pages: pages.map((page) => page.url()), device, loads }

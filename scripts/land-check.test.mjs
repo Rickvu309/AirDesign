@@ -3,7 +3,7 @@ import fs from "node:fs"
 import { checkSteps, specCache } from "./check-steps.mjs"
 import { failedTests } from "./failed-tests.mjs"
 import { judgeCheck } from "./land-check.mjs"
-import { failureExcerpt, forceTheGap, raceTitle, recordRace } from "./race-issue.mjs"
+import { failureExcerpt, forceTheGap, raceTitle, recordRace } from "../tooling/fresh-run/race-issue.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

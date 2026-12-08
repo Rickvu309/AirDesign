@@ -1,5 +1,5 @@
-import { failedCauses, failedScripts, failedSteps, failedTests, plainLog } from "./failed-tests.mjs"
-import { failedJobLogs } from "./job-logs.mjs"
+import { failedCauses, failedScripts, failedSteps, failedTests, plainLog } from "../../scripts/failed-tests.mjs"
+import { failedJobLogs } from "../../scripts/job-logs.mjs"
 
 const short = (sha) => sha.slice(0, 8)
 const streakRead = 3

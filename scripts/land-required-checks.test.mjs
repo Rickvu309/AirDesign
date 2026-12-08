@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import { parse } from "yaml"
-import { takeFreshRun } from "./fresh-run.mjs"
+import { takeFreshRun } from "../tooling/fresh-run/fresh-run.mjs"
 import { fixture, ok, pullAnswer, same } from "./land-harness.mjs"
 import { followPull } from "./land-follow.mjs"
 import { awaitChecks, parsePull } from "./land-pull.mjs"
