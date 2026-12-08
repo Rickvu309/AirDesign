@@ -42,6 +42,18 @@ A tab learns what the server held before its step from the edits it catches up w
 
 Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
 
+## queued-follow
+
+Run `pnpm check:specs queued-follow`, then `tests/queued-follow-replay.test.ts`, which walks every edge through a tab whose recolours wait and another tab.
+
+- `ShowsWhatLands`: once the tab has caught up, it shows the colour the server will hold when its waiting edits have landed.
+- `LastLands`: with no other tab in the way, the person's last colour lands and nobody is told of a refusal.
+- `Agreed`: once the queue is empty, the tab shows what the server holds.
+
+The tab shows each waiting edit with the base it is sent with (`appliedOn`). A base that names a waiting edit follows it to that edit's place in the view (`followedEdit`); without that, a second waiting colour leaves the screen whenever the tab catches up with an edit elsewhere. An undo or redo the tab works out again before it sends it shows on top instead (`reworks`).
+
+Leaves out: undo and redo (`undo-behind`, `line-ends`).
+
 ## bound-tabs
 
 Run `pnpm check:specs bound-tabs`, then `tests/bound-tabs-replay.test.ts`, which walks every edge through two tabs. The layer has two bound fields; the other tab may set or bind the first, or bind the second to another variable.
