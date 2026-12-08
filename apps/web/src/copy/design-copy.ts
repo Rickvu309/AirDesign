@@ -17,6 +17,7 @@ export const designCopy = {
   ...appearanceCopy,
   panels: {
     shape: "Shape",
+    path: "Vector",
     connector: "Line",
     group: "Group",
     frame: frameCopy.frame,
