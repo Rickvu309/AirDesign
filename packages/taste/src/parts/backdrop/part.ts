@@ -1,6 +1,6 @@
 import { emphasis, emphases, picture, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
-import { pictureFill } from "../picture-mask/part.js"
+import { pictureFill } from "../picture-fill.js"
 
 export const backdrop = definePart({
   name: "backdrop",

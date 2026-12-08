@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, points, text } from "../../block-props.js"
-import { orientation } from "../bar/part.js"
+import { orientation } from "../orientation.js"
 import { definePart } from "../define-part.js"
 import { filledLine } from "../filled-line.js"
 import { linePath } from "../line-path.js"

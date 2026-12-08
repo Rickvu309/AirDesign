@@ -1,23 +1,10 @@
 import type { Color } from "@airdesign/doom"
-
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { emphases } from "../../block-props.js"
 import type { TemplateNode } from "../../block-tree.js"
 import { definePart } from "../define-part.js"
+import { leaderProps } from "../leader-props.js"
 
-const sites = choice(["t", "r", "b", "l", "c"], "c")
 const layerNamed = (name: string) => name as never
-
-export const leaderProps = {
-  name: text("Leader"),
-  from: text(""),
-  to: text(""),
-  fromSite: sites,
-  toSite: sites,
-  start: choice(["none", "dot"], "none"),
-  end: choice(["none", "arrow"], "none"),
-  backing: choice(["none", "photo"], "none"),
-  emphasis,
-}
 
 export const leaderLine = definePart({
   name: "leader-line",

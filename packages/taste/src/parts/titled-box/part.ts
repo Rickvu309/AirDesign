@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, filled, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
-import { panelLayer } from "../panel/part.js"
+import { panelLayer } from "../panel-layer.js"
 import { textLayer } from "../text-layer.js"
 import { columnFrame, noPadding } from "../../block-tree.js"
 

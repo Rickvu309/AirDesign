@@ -3,14 +3,14 @@ import { beside } from "../beside.js"
 import { definePart } from "../define-part.js"
 import { textBeside, textLayer } from "../text-layer.js"
 import { noPadding, originBox } from "../../block-tree.js"
-
-export const axisSides = ["left", "right", "bottom", "top"] as const
-export const tickSpacing = ["outside", "close", "centered", "inside-edge"] as const
-export const tickMarks = ["none", "short", "long"] as const
+import { axisSides, tickSpacing, tickMarks } from "../tick-marks.js"
 
 const besideAxis = { left: "left", right: "right", bottom: "below", top: "above" } as const
+
 const ink = { default: "text", muted: "text2", emphasised: "accent1" } as const
+
 const hug = { w: "hug", h: "hug" } as const
+
 export const tick = definePart({
   name: "tick",
   group: "scale",

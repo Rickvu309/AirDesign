@@ -1,9 +1,9 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { definePart } from "../define-part.js"
-import { nodeWords } from "../node/part.js"
-import { solidPoint } from "../point/part.js"
+import { nodeWords } from "../node-words.js"
+import { solidPoint } from "../solid-point.js"
 import { textLayer } from "../text-layer.js"
-import { nodeDetailText } from "../value-label/part.js"
+import { nodeDetailText } from "../node-detail-text.js"
 
 export const highlight = definePart({
   name: "highlight",

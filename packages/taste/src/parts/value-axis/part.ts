@@ -2,7 +2,7 @@ import { choice, counts, emphasis, emphases, list, reference, text, type Propert
 import { plotPart, originBox } from "../../block-tree.js"
 import { number } from "../../number-property.js"
 import { definePart } from "../define-part.js"
-import { axisSides, tickMarks, tickSpacing } from "../tick/part.js"
+import { axisSides, tickMarks, tickSpacing } from "../tick-marks.js"
 
 type Tick = {
   readonly at: number

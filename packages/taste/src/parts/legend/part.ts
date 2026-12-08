@@ -22,7 +22,7 @@ import {
   rowFrame,
 } from "../../block-tree.js"
 import type { Side } from "../beside.js"
-import { scaleKey, scaleKeyProps } from "../color-scale/part.js"
+import { scaleKey, scaleKeyProps } from "../scale-key.js"
 import { definePart, type Kit } from "../define-part.js"
 import { aligns } from "../text-layer.js"
 

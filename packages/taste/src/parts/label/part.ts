@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, level, text } from "../../block-props.js"
 import { beside, sides } from "../beside.js"
-import { cellRoles, cellText, cellWeights } from "../cell/part.js"
+import { cellRoles, cellText, cellWeights } from "../cell-text.js"
 import { definePart } from "../define-part.js"
 import { aligns, byline, textBeside, textLayer } from "../text-layer.js"
 

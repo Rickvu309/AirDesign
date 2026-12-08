@@ -1,50 +1,7 @@
-import { choice, emphasis, emphases, type Emphasis, text } from "../../block-props.js"
-import { cardLayer } from "../card/part.js"
+import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { cardLayer } from "../card-layer.js"
 import { definePart } from "../define-part.js"
-import { textLayer } from "../text-layer.js"
-
-export const cellRoles = ["head", "body", "compact"] as const
-export const cellWeights = ["regular", "bold"] as const
-
-const settings = {
-  head: { style: "label", color: { var: "text2" }, alignV: "bottom" },
-  body: { style: "body2", alignV: "top" },
-  compact: { style: "caption", alignV: "top" },
-  missing: "—",
-} as const
-
-export function cellText({
-  name,
-  text,
-  emphasis,
-  role,
-  align,
-  weight,
-}: {
-  readonly name: string
-  readonly text: string
-  readonly emphasis: Emphasis
-  readonly role: (typeof cellRoles)[number]
-  readonly align: "start" | "end"
-  readonly weight: (typeof cellWeights)[number]
-}) {
-  const body = role !== "head"
-  const missing = body && text.trim() === ""
-  return textLayer(
-    {
-      name,
-      text: missing ? settings.missing : text,
-      emphasis: missing ? "muted" : emphasis,
-      align: align === "end" ? "right" : "left",
-    },
-    {
-      ...settings[role],
-      fill: true,
-      ...(weight === "bold" ? { bold: true } : {}),
-      ...(align === "end" && body ? { figures: "tabular" } : {}),
-    },
-  )
-}
+import { cellRoles, cellWeights, cellSettings, cellText } from "../cell-text.js"
 
 export const cell = definePart({
   name: "cell",
@@ -60,7 +17,7 @@ export const cell = definePart({
   },
   variants: emphases,
   settings: {
-    ...settings,
+    ...cellSettings,
     calendar: { fill: "background2", outline: "accent1", weight: "{part.cell.calendar.weight}" },
     quadrant: { fill: { var: "background2" }, outline: { var: "accent1" }, weight: "{part.cell.quadrant.weight}" },
   },

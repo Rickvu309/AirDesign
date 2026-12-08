@@ -1,8 +1,7 @@
 import { choice, emphasis, emphases, text } from "../../block-props.js"
 import { fillSettings, rampFills } from "../../ramps.js"
 import { definePart } from "../define-part.js"
-
-export const shades = ["darkest", "dark", "light", "lightest"] as const
+import { shades } from "../shades.js"
 
 export const segment = definePart({
   name: "segment",
