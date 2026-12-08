@@ -14,26 +14,37 @@ const camelCase = (text) => text.replace(/-([a-z0-9])/g, (_, letter) => letter.t
 const read = (root, file) => fs.readFileSync(path.join(root, file), "utf8")
 const exists = (root, file) => fs.existsSync(path.join(root, file))
 
-export const operationsIn = (root) =>
-  (exists(root, operationFolder) ? fs.readdirSync(path.join(root, operationFolder)) : [])
+const filesIn = (root) => (exists(root, operationFolder) ? fs.readdirSync(path.join(root, operationFolder)) : [])
+
+export const operationsIn = (root) => {
+  const files = filesIn(root)
+  const stems = files
     .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && file !== "list.ts")
     .map((file) => file.slice(0, -".ts".length))
     .sort(byText)
-    .map((stem) => {
-      const file = `${operationFolder}/${stem}.ts`
-      const name = camelCase(stem)
-      const text = read(root, file)
-      if (!new RegExp(`^export const ${name} = defineOperation\\(`, "m").test(text))
-        throw new RegenError(`${file} adds an operation, so it exports ${name} = defineOperation({ ... })`)
-      if (!new RegExp(`^ {2}name: "${name}",$`, "m").test(text))
-        throw new RegenError(`${file} adds the operation ${name}, so it writes its name: "${name}" line`)
-      const guideFile = `${operationFolder}/${stem}.md`
-      return {
-        stem,
-        name,
-        guide: exists(root, guideFile) ? bulletOf(guideFile, name, read(root, guideFile)) : undefined,
-      }
-    })
+  const alone = files
+    .filter((file) => file.endsWith(".md") && !stems.includes(file.slice(0, -".md".length)))
+    .sort(byText)
+  if (alone.length > 0)
+    throw new RegenError(
+      `${operationFolder}/${alone[0]} is a bullet with no operation, so add ${alone[0].slice(0, -".md".length)}.ts beside it or delete it`,
+    )
+  return stems.map((stem) => {
+    const file = `${operationFolder}/${stem}.ts`
+    const name = camelCase(stem)
+    const text = read(root, file)
+    if (!new RegExp(`^export const ${name} = defineOperation\\(`, "m").test(text))
+      throw new RegenError(`${file} adds an operation, so it exports ${name} = defineOperation({ ... })`)
+    if (!new RegExp(`^ {2}name: "${name}",$`, "m").test(text))
+      throw new RegenError(`${file} adds the operation ${name}, so it writes its name: "${name}" line`)
+    const guideFile = `${operationFolder}/${stem}.md`
+    return {
+      stem,
+      name,
+      guide: exists(root, guideFile) ? bulletOf(guideFile, name, read(root, guideFile)) : undefined,
+    }
+  })
+}
 
 function bulletOf(file, name, text) {
   const bullet = text.trimEnd()

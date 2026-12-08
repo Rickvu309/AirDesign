@@ -3,8 +3,11 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
+import { fileURLToPath } from "node:url"
 import { RegenError } from "./engine.mjs"
 import { executeGuide, operationFolder, operationList, operationsStale, writeOperations } from "./agent-operations.mjs"
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 
 const operation = (name) => `export const ${name} = defineOperation({\n  name: "${name}",\n})\n`
 
@@ -94,5 +97,19 @@ test("refuses a file that does not define its operation, and a bullet that does 
   inScratch(({ root, write }) => {
     write(`${operationFolder}/ping.md`, "Ping answers pong.\n")
     assert.throws(() => operationsStale(root), RegenError)
+  })
+})
+
+test("this repository's operation list and execute guide are what its operation files define", () => {
+  assert.deepEqual(operationsStale(repoRoot), [])
+})
+
+test("refuses a bullet file with no operation file beside it, naming it", () => {
+  inScratch(({ root, write }) => {
+    write(`${operationFolder}/ghost.md`, "- `ghost()` haunts.\n")
+    assert.throws(
+      () => operationsStale(root),
+      (error) => error instanceof RegenError && error.message.includes(`${operationFolder}/ghost.md`),
+    )
   })
 })

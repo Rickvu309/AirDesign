@@ -21,7 +21,26 @@ export type Verb = BuiltIn | Registered
 const registered = Object.values(operations)
 export const operationOf = (verb: string) => registered.find((operation) => operation.name === verb)
 
-export const verbs: readonly Verb[] = [...builtIn, ...registered.map((operation) => operation.name)]
+const scriptOrder: readonly string[] = [
+  "insert",
+  "copy",
+  "update",
+  "replace",
+  "move",
+  "remove",
+  "group",
+  "ungroup",
+  "balance",
+  "variables",
+  "get",
+  "icons",
+  "screenshot",
+]
+const placeOf = (verb: string) => (scriptOrder.includes(verb) ? scriptOrder.indexOf(verb) : scriptOrder.length)
+
+export const verbs: readonly Verb[] = [...builtIn, ...registered.map((operation) => operation.name)].sort(
+  (a, b) => placeOf(a) - placeOf(b),
+)
 
 const looks = doom.lookNames
 const lookSet: ReadonlySet<string> = new Set(looks)
