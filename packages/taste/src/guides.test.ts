@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { blocks, guide, guides, needs } from "./index.js"
-import { definitions } from "./blocks/block-list.js"
-import { families } from "./blocks/families.js"
-import { jobMap } from "./blocks/slide-jobs.js"
+import { definitions } from "./catalog/block-list.js"
+import { families } from "./families/kit/families.js"
+import { jobMap } from "./families/kit/slide-jobs.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()

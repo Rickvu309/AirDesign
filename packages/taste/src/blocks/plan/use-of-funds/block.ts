@@ -4,7 +4,7 @@ import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../../blo
 import { number } from "../../../number-property.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { numberedSliceSeries } from "../../../parts/slice.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const

@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
 import type { LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { dfdBox, dfdRoles, drawDfd, type DfdLink, type DfdPart } from "../../../families/flows/dfd-drawing.js"
 import type { ZonePart } from "../../../families/zones/zone-layout.js"
 import type { ZoneLink } from "../../../families/zones/zone-links.js"

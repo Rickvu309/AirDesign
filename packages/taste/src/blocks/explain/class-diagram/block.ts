@@ -2,7 +2,7 @@ import { counts, filled, items, text } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { ends, tips } from "../../../parts/uml-end.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const limits = counts({ classifiers: 6, links: 7, columns: 3, standard: 2, rows: 2, compactMembers: 4, members: 5 })

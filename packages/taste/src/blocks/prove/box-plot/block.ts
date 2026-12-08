@@ -3,7 +3,7 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { groupChart, groupPlot, groupTicks } from "../../../families/plots/group-plot.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 

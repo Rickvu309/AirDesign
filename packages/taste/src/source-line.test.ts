@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { partNamesOf, type TemplateNode } from "./block-tree.js"
-import { definitions } from "./blocks/block-list.js"
+import { definitions } from "./catalog/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
 import { cards, checklistOf } from "./testing/cards.js"
 import { proveChartSamples } from "./testing/prove-chart-samples.js"

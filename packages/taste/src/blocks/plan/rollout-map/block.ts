@@ -3,7 +3,7 @@ import type { LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
 import { rampFill, rampSteps } from "../../../ramps.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "../../../families/maps/map.js"
 
 const rules = counts({ least: 3, areas: 12, sites: 1 })

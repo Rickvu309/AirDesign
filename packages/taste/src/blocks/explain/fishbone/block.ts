@@ -10,7 +10,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 3, most: 6, causes: 4 })
 const minimumWidth = "{sizing.fishbone.minimum.w}"

@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../block-props.js"
 import { type Child, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 2, most: 4, words: 60 })
 type Column = Item<"heading" | "text">

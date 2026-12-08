@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { isSlideJob, jobEvidence } from "./blocks/slide-jobs.js"
+import { isSlideJob, jobEvidence } from "./families/kit/slide-jobs.js"
 import { block, blocks, formats, guide, picturesOf, styles } from "./index.js"
 import { blocksFor } from "./job-guides.js"
 

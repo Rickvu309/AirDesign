@@ -1,7 +1,7 @@
 import type { SlideContent, TreeNode } from "@airdesign/doom"
 
 import { BlockPropertyError } from "./block-props.js"
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { variablesOf } from "./variables.js"
 
 const rows = [

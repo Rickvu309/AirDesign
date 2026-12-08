@@ -10,7 +10,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 const rules = counts({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
 const notAssessed = "Not yet assessed"
 

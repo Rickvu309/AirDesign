@@ -4,7 +4,7 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { niceTickStep } from "../../../nice-ticks.js"
 import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../../../block-tree.js"
 import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const limits = counts({ most: 9, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })

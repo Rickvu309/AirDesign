@@ -1,5 +1,5 @@
 import { partNamesOf, type TemplateNode } from "../../block-tree.js"
-import { definitionNamed } from "../../blocks/index.js"
+import { definitionNamed } from "../../catalog/index.js"
 import { sampleOf } from "../samples.js"
 import type { PartSamples } from "./sample.js"
 

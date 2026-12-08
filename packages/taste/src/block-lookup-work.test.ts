@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { blockDefinitions } from "./blocks/index.js"
+import { blockDefinitions } from "./catalog/index.js"
 import { block, blockOf, blocks, formats, styles, variablesOf } from "./index.js"
 
 vi.mock("@airdesign/doom", async (original) => {

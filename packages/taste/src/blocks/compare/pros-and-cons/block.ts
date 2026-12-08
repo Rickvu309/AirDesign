@@ -1,6 +1,6 @@
 import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 
 const sideRules = counts({ most: 6 })

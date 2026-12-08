@@ -14,7 +14,7 @@ import {
 import { type Child, type LayoutFrame, columnFrame, noPadding, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ figures: 4, points: 3, run: 3 })
 const way = (from: number, to: number) => Math.sign(to - from)

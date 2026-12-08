@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { retailElements, retailPoster } from "./blocks/explain/data-mesh/sample.js"
 import { styles } from "./styles.js"
 import { sampleOf } from "./testing/samples.js"

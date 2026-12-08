@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
 import type { LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { rowsLayout, type RowsInput } from "../../../families/rows/rows-layout.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/rows-poster.js"
 import { keyLines, protocolKey, rowsView } from "../../../families/rows/rows-view.js"

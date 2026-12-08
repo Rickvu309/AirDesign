@@ -1,6 +1,6 @@
 import { itemOrder, BlockPropertyError, filled, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ words: 50, points: 3 })
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/u

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 
 import shipped from "../files/blocks/names.json" with { type: "json" }
-import { definitions } from "./blocks/block-list.js"
-import { definitionNamed, isRetired } from "./blocks/block-names.js"
+import { definitions } from "./catalog/block-list.js"
+import { definitionNamed, isRetired } from "./catalog/block-names.js"
 
 const ledger = "packages/taste/files/blocks/names.json"
 const names: Readonly<Record<string, string | null>> = shipped

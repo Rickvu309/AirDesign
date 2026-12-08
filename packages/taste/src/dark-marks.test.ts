@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { block } from "./blocks/index.js"
+import { block } from "./catalog/index.js"
 import { darkMarks } from "./families/rows/dark-marks.js"
 import { styles } from "./styles.js"
 import { formats } from "./variables.js"

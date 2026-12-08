@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import {
   monthOf,
   periodGrid,

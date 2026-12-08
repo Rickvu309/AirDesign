@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../block-props.js"
-import { defineBlock, type Laid } from "../../define-block.js"
+import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 import { sourceLine } from "../../../families/charts/source-line.js"
 import { none } from "../../../families/tables/table.js"
 import { columnFrame, originBox } from "../../../block-tree.js"

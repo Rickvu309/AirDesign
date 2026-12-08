@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/define-part.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../../families/plots/two-measures.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 

@@ -2,7 +2,7 @@ import { BlockPropertyError, filled, type Item, items, keysOf, counts, text } fr
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
 import type { states } from "../../../parts/status-mark.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { type Grid, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
 
 type Measure = Item<"goal" | "measure" | "baseline" | "target" | "progress" | "status">

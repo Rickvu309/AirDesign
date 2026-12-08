@@ -13,7 +13,7 @@ import {
   suffixMeaning,
   titleMeaning,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { plotFrame } from "../../../block-tree.js"
 

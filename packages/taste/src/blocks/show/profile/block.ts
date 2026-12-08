@@ -11,7 +11,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
 type Fact = Item<"label" | "value">

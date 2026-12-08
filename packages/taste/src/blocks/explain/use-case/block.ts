@@ -1,7 +1,7 @@
 import { counts, filled, items, type Item } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"
 import { type Association, type Relation, placeUseCases } from "./use-case-layout.js"
 

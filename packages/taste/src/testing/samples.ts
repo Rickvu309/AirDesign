@@ -1,4 +1,4 @@
-import { blocks } from "../blocks/index.js"
+import { blocks } from "../catalog/index.js"
 import { compareSamples } from "./compare-samples.js"
 import type { Sample } from "./fixture.js"
 import { fixtureField, fixtures } from "./fixtures/index.js"

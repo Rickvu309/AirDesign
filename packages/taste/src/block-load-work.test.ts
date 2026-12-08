@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it, vi } from "vitest"
 
 import * as blockProps from "./block-props.js"
-import { blockDefinitions, blockOf } from "./blocks/index.js"
+import { blockDefinitions, blockOf } from "./catalog/index.js"
 
 vi.mock("@airdesign/doom", async (original) => {
   const real = await original<typeof doom>()

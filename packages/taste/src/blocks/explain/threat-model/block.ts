@@ -1,7 +1,7 @@
 import { filled, items, keysOf } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import {
   dfdBox,
   dfdLinkName,

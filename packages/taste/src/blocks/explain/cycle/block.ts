@@ -1,6 +1,6 @@
 import { BlockPropertyError, keysOf, names, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
 

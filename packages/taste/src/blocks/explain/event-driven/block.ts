@@ -1,6 +1,6 @@
 import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import {
   buildStageBlock,
   stageFormOf,

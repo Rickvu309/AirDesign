@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Emphasis, type Item, items, keysOf, counts } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
 
 type Risk = Item<"risk" | "rating" | "owner" | "response">

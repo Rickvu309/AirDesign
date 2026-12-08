@@ -43,7 +43,7 @@ test("a block in a folder stays in its need until a file outside the folder read
     const folder = `${taste}/src/blocks/state/example`
     put(`${folder}/block.ts`, 'import "./steps.js"')
     put(`${folder}/steps.ts`, "")
-    put(`${taste}/src/blocks/by-need/state.ts`, 'import "../state/example/block.js"')
+    put(`${taste}/src/catalog/by-need/state.ts`, 'import "../../blocks/state/example/block.js"')
     assert.deepEqual(blockScopeFor(root, [`${folder}/steps.ts`])?.needs, new Set(["state"]))
     put(`${taste}/src/other.ts`, 'import "./blocks/state/example/steps.js"')
     assert.equal(blockScopeFor(root, [`${folder}/steps.ts`]), undefined)

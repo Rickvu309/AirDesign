@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../define-block.js"
+import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 import { gridOf, none, ruledHeading, tableRow } from "../../../families/tables/table.js"
 
 const limit = counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 })

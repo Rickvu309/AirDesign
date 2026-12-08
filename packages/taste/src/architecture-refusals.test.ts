@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { block, blockGuide } from "./blocks/index.js"
+import { block, blockGuide } from "./catalog/index.js"
 import { formats, newDeckTheme } from "./index.js"
 
 type Props = Record<string, unknown>

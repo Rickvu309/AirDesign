@@ -2,7 +2,7 @@ import { expect, it, vi } from "vitest"
 import type { TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { kitFor } from "../parts/index.js"
-import type { Need } from "../blocks/needs.js"
+import type { Need } from "../families/kit/needs.js"
 
 const fromTable = Symbol("assembled by table.ts")
 const partName = Symbol("part name")
@@ -99,7 +99,7 @@ vi.mock("../blocks/prove/table/block.js", async (original) => {
   return { ...actual, table: tableBuilt(actual.table) }
 })
 
-const { blocksByNeed } = await import("../blocks/block-list.js")
+const { blocksByNeed } = await import("../catalog/block-list.js")
 
 const cellParts = new Set([
   "cell",

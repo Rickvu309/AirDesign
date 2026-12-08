@@ -9,7 +9,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 2, most: 5, mostParts: 5, groups: 3 })
 

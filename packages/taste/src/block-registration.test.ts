@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
+import { blocksByNeed as listedBlocks, definitions } from "./catalog/block-list.js"
 import { partVariablesByName } from "./part-variables.js"
 import { parts } from "./parts/list.js"
 import { fixtures } from "./testing/fixtures/index.js"
@@ -42,16 +42,13 @@ const listedIn = new Map<unknown, string>(
 )
 
 describe("block registration", () => {
-  it.each([...moduleFiles("./blocks/"), ...blockFolderFiles("block.ts")])(
-    "lists the blocks in %s under their needs",
-    async (file) => {
-      const unlisted = (await exportsIn(file))
-        .flatMap(({ value }) => (isBlock(value) ? [value] : []))
-        .filter((block) => listedIn.get(block) !== block.need)
-        .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts; run pnpm regen`)
-      expect(unlisted).toEqual([])
-    },
-  )
+  it.each(blockFolderFiles("block.ts"))("lists the blocks in %s under their needs", async (file) => {
+    const unlisted = (await exportsIn(file))
+      .flatMap(({ value }) => (isBlock(value) ? [value] : []))
+      .filter((block) => listedIn.get(block) !== block.need)
+      .map(({ name, need }) => `${name} is not in src/catalog/by-need/${need}.ts; run pnpm regen`)
+    expect(unlisted).toEqual([])
+  })
 
   it.each(["block-hand-edits", "block-style-switch", "quality-cards"])(
     "gives every need its own files in %s, split files numbered 1 to their total",

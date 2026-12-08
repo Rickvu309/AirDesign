@@ -2,7 +2,7 @@ import type * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { blockDefinitions } from "./blocks/index.js"
+import { blockDefinitions } from "./catalog/index.js"
 import { BlockPropertyError, block, blocks, formats, style } from "./index.js"
 
 const { theme } = style("consulting")!

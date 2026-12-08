@@ -11,7 +11,7 @@ import {
   suffixMeaning,
   titleMeaning,
 } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ most: 6, baseRows: 2 })
 const minimumHeights = [

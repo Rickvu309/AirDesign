@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { mediaSize } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { definitions } from "../blocks/block-list.js"
+import { definitions } from "../catalog/block-list.js"
 import { addressed, samplePictures } from "./sample-pictures.js"
 import { sampleOf, variantsOf } from "./samples.js"
 

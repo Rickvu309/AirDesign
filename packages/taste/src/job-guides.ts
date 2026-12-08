@@ -1,5 +1,11 @@
-import { blockDefinitions } from "./blocks/index.js"
-import { type Evidence, isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
+import { blockDefinitions } from "./catalog/index.js"
+import {
+  type Evidence,
+  isSlideJob,
+  jobEvidence,
+  type SlideJob,
+  slideJobDescriptions,
+} from "./families/kit/slide-jobs.js"
 
 type Example = {
   readonly block: string

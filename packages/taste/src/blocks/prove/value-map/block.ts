@@ -3,7 +3,7 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import { rampFill } from "../../../ramps.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { heatScale } from "../../../families/plots/heat-scale.js"
 import {

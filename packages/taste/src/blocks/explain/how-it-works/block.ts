@@ -9,7 +9,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 3, most: 5 })
 const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/

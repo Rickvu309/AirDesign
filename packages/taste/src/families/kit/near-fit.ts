@@ -1,6 +1,6 @@
 import { numberVariable, type Variables } from "@airdesign/doom"
-import { counts } from "../block-props.js"
-import { fixedFacts } from "../fixed-facts.js"
+import { counts } from "../../block-props.js"
+import { fixedFacts } from "../../fixed-facts.js"
 
 export type Spacing = Readonly<Record<string, `{${string}}`>>
 

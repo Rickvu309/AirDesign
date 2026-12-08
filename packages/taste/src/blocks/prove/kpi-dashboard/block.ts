@@ -2,7 +2,7 @@ import { BlockPropertyError, names, text, counts } from "../../../block-props.js
 import { measures } from "../../../measure-property.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { attentionKey, type History, readHistories } from "../../../families/plots/measure-history.js"
 
 const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })

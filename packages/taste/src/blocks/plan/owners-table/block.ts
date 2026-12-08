@@ -1,7 +1,7 @@
 import { BlockPropertyError, gridMost, list, text, type Values, counts } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
 
 const ownersRules = counts({ fewestRoles: 2, mostRoles: 6, fewestTasks: 2, mostTasks: 10 })

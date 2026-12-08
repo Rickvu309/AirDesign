@@ -3,7 +3,7 @@ import type { Kit } from "../parts/define-part.js"
 import { styles } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import type { definitions } from "./block-list.js"
-import type { Minimum } from "./define-block.js"
+import type { Minimum } from "../families/kit/define-block.js"
 
 export function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
   const pixels = (value: Minimum["w"]) => {

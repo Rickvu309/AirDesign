@@ -2,7 +2,7 @@ import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from ".
 import type { Kit } from "../../../parts/define-part.js"
 import type { stepStates } from "../../../parts/status-mark.js"
 import { BlockPropertyError, filled, keysOf, names, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const trackerRules = counts({ fewest: 3, most: 7 })
 const stepName = filled("")

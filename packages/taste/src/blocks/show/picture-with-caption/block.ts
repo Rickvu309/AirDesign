@@ -1,5 +1,5 @@
 import { choice, filled, picture, text } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 
 export const pictureWithCaption = defineBlock({

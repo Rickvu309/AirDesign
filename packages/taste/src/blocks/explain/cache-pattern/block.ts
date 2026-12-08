@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, items, type Item, text } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/service-row.js"
 import { layersOf, type ZonePart } from "../../../families/zones/zone-layout.js"
 

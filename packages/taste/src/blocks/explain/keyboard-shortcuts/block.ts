@@ -2,7 +2,7 @@ import { textLayer } from "../../../parts/text-layer.js"
 import { BlockPropertyError, type Item, items, keysOf } from "../../../block-props.js"
 import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 type Shortcut = Item<"group" | "action" | "keys">
 

@@ -7,7 +7,7 @@ import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, drawBlock, partNamesOf, type LayoutFrame } from "./block-tree.js"
-import { definitions as blocks } from "./blocks/block-list.js"
+import { definitions as blocks } from "./catalog/block-list.js"
 import { definePart, type Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { emphasis, text } from "./block-props.js"
@@ -321,12 +321,9 @@ describe("layers come from parts or explicit block drawings", () => {
     expect(offenders.sort()).toEqual([])
   })
 
-  it.each(drawn.filter(({ file }) => file !== "blocks/index.ts"))(
-    "keeps drawing inside its boundary in $file",
-    async ({ file, source }) => {
-      expect(await blockDrawingOffenders({ file, source })).toEqual([])
-    },
-  )
+  it.each(drawn)("keeps drawing inside its boundary in $file", async ({ file, source }) => {
+    expect(await blockDrawingOffenders({ file, source })).toEqual([])
+  })
 
   it.each([
     ["a single-quoted shape", "const shape = { type: 'shape' }", "builds a shape"],

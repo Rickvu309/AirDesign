@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/define-part.js"
 import { type RouteTable, vpcName, vpcRange, vpcSubnets, vpcSubtitle, vpcTiers, vpcTitle, vpcZones } from "./sample.js"
 import { type Box, cellsFrame, heading, placed, roomOf } from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { rowBox, rowPlace } from "../../../families/services/service-row.js"
 import { type Plan, cellKey, checkInput, most, planOf, refuse, routeTables } from "./subnet-plan-model.js"
 

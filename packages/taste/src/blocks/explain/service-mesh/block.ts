@@ -4,7 +4,7 @@ import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
 import type { ZoneLink } from "../../../families/zones/zone-links.js"
 

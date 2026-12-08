@@ -10,7 +10,7 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import { codeExcerpt, codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const limits = counts({ lines: 12, columns: 80, notes: 2 })
 const sample = [

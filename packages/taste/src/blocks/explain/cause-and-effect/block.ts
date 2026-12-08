@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 
 const rules = counts({ causes: 5, listed: 9 })

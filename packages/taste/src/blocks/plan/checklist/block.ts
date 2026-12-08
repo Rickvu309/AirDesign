@@ -2,7 +2,7 @@ import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../b
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { answers } from "../../../parts/tick-box.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 type Check = Item<"group" | "check" | "state">
 

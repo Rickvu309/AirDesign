@@ -12,7 +12,7 @@ import {
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const tileRules = counts({ fewest: 2, most: 6, oneRow: 4, columnsInTwoRows: 3, listed: 12 })
 const terminalMachines: readonly Entry[] = [

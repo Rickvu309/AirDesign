@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import type * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { blockDefinitions } from "./blocks/index.js"
+import { blockDefinitions } from "./catalog/index.js"
 import { checkoutSample } from "./blocks/explain/request-path/sample.js"
 import { block, blocks, formats, style } from "./index.js"
 import { labelledWords } from "./families/labels/card-labels.js"

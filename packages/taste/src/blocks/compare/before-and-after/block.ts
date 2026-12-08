@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, type Item, items, keysOf } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridOf, ruledRows, shared } from "../../../families/tables/table.js"
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const unknown = "To be agreed"

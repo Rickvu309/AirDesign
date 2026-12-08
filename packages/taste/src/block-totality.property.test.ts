@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { expect, it } from "vitest"
 
 import { BlockPropertyError } from "./block-props.js"
-import { blockDefinitions } from "./blocks/index.js"
+import { blockDefinitions } from "./catalog/index.js"
 import { decimalPlaces } from "./decimal-places.js"
 import { block, formats, style } from "./index.js"
 

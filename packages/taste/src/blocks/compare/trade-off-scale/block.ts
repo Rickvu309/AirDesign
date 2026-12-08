@@ -10,7 +10,7 @@ import {
   counts,
 } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/scale-track.js"
 
 const rules = counts({ named: 5, points: 7 })

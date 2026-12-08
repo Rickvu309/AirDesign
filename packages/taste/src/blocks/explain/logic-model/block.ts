@@ -1,5 +1,5 @@
 import { itemOrder, filled, keysOf, list, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { gridFrame, originBox } from "../../../block-tree.js"
 
 const rules = counts({ entries: 4, assumptionsRow: 3 })

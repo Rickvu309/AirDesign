@@ -1,4 +1,4 @@
-import type { Room } from "./define-block.js"
+import type { Room } from "../families/kit/define-block.js"
 
 export function widthThatFits(
   choose: (room: Room) => { readonly laid?: { readonly fault: unknown } },

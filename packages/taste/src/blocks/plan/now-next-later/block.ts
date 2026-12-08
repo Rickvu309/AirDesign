@@ -10,7 +10,7 @@ import {
 } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 

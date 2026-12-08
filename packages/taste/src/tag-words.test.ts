@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { definitions } from "./blocks/block-list.js"
+import { definitions } from "./catalog/block-list.js"
 import { type Kit } from "./parts/define-part.js"
 import { kitFor } from "./parts/index.js"
 import { sampleOf, variantsOf } from "./testing/samples.js"

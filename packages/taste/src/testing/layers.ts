@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { block } from "../blocks/index.js"
+import { block } from "../catalog/index.js"
 import type { Format } from "../variables.js"
 import { sampleOf } from "./samples.js"
 

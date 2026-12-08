@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blockDefinitions } from "./blocks/index.js"
+import { block, blockDefinitions } from "./catalog/index.js"
 import { deck } from "./testing/laid-block.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block, partsOf } from "../blocks/index.js"
+import { block, partsOf } from "../catalog/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
 import { type Format, formats } from "../variables.js"

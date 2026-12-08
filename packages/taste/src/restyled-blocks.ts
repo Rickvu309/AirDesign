@@ -12,7 +12,7 @@ import {
 
 import { BlockPropertyError } from "./block-props.js"
 import { variablesOf } from "./variables.js"
-import { block, definitionNamed, filledKit, linkedTree } from "./blocks/index.js"
+import { block, definitionNamed, filledKit, linkedTree } from "./catalog/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 

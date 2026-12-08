@@ -2,7 +2,7 @@ import { BlockPropertyError, filled, list, type Property, text, counts } from ".
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { sourceProperty } from "../../../families/charts/source-line.js"
 import { groupChart, groupTicks } from "../../../families/plots/group-plot.js"
 

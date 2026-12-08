@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat } from "../../../families/graphs/network.js"
 
 const count = counts({ min: 2, max: 6 })

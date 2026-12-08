@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, counts, filled, items } from "../../../bloc
 import { type LayoutFrame, noPadding } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { place, posterSizes } from "../../../families/zones/poster-marks.js"
 import type { Rect as Box } from "../../../families/zones/poster-routes.js"
 import { stageLayout } from "../../../families/pipelines/stage-layout.js"

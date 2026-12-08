@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import type { Child } from "./block-tree.js"
-import { blockDefinitions, resolvedTree } from "./blocks/index.js"
+import { blockDefinitions, resolvedTree } from "./catalog/index.js"
 import { labelledWords } from "./families/labels/card-labels.js"
 import { rowsLayout } from "./families/rows/rows-layout.js"
 import { stagePoster } from "./families/pipelines/stage-poster.js"

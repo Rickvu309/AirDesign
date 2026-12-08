@@ -11,7 +11,7 @@ import {
 import { drawBlock, type Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ fewest: 2, most: 5 })
 const amount = /\d[\d,]*(?:\.\d+)?/u

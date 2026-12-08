@@ -1,6 +1,6 @@
 import { focusIn, items, text } from "../../../block-props.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]

@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, filled, items, type Item } from "../../../block-props.js"
 import type { Child, LayoutFrame, Place } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../define-block.js"
+import { defineBlock } from "../../../families/kit/define-block.js"
 import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
 
 const initial = "$initial"
