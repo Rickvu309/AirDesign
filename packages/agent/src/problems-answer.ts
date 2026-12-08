@@ -242,7 +242,10 @@ async function checkSlide(
   if (fold.nodes.get(slide)?.type !== "slide") return { look, held, boxes, layout: [], pictured: [], unread: unread() }
   const dense = { look, held, boxes, layout: [], pictured: [], unread: [], heavy: { slide } }
   const { layers } = doom.resolveSlideChecked(fold, slide, measure, boxes, layoutChecked.limit)
-  if (layers === "stopped") return { ...dense, heavy: { slide, labels: true } }
+  if (layers === "stopped") {
+    turn.spend(layoutChecked.turn)
+    return { ...dense, heavy: { slide, labels: true } }
+  }
   turn.spend(held.length)
   await turn.give()
   const { limit } = layoutChecked

@@ -381,6 +381,17 @@ describe("an agent's layout check is bounded by counted steps, not by the clock"
   )
 
   it(
+    "gives a turn back after each slide whose line labels stopped, however few its layers",
+    { timeout: 120_000 },
+    async () => {
+      const slides = 3
+      expect(await turnsDuring(() => deck(...many(slides, () => labelled(80, 0))))).toBeGreaterThanOrEqual(
+        2 * (slides - 1),
+      )
+    },
+  )
+
+  it(
     "gives no turn back for a few small slides, so an ordinary edit costs no more than before",
     { timeout: 120_000 },
     async () => {
