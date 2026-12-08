@@ -32,7 +32,7 @@ const families = metadata.familyMetadataList.flatMap((entry) => {
 })
 families.sort((a, b) => a.family.localeCompare(b.family, "en"))
 await fs.writeFile(
-  new URL("../packages/fonts/src/catalog.json", import.meta.url),
+  new URL("../../packages/fonts/src/catalog.json", import.meta.url),
   JSON.stringify({ revision, families }, null, 2) + "\n",
 )
 console.log(`${families.length} redistributable families at ${revision}`)

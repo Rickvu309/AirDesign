@@ -158,7 +158,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { LocalOriginalStore } = await import("../../apps/api/src/platform/local-original-store.js")
       const originals = new LocalOriginalStore(Date.now, "https://original.test")
       const { FontSource } = await import("../../apps/api/src/platform/font-source.js")
-      const { fontShelf, offShelf, shelfFolder } = await import("../../scripts/font-shelf.mjs")
+      const { fontShelf, offShelf, shelfFolder } = await import("../../tooling/pdf/font-shelf.mjs")
       const { allowance } = await import("../../packages/usage/src/index.ts")
       const cluster = await startEmptyCluster()
       const role = (name: string) =>

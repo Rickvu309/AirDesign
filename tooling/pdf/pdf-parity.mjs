@@ -5,9 +5,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { PNG } from "pngjs"
 import { fontShelf, shelfFolder } from "./font-shelf.mjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const pixelTolerance = 16
 export const blurTolerance = 48
 export const blockLimit = 24
@@ -114,7 +114,7 @@ export const servedFile = (face) => {
 }
 
 export async function fontSource() {
-  const { FontSource } = await import("../apps/api/src/platform/font-source.ts")
+  const { FontSource } = await import("../../apps/api/src/platform/font-source.ts")
   const fonts = new FontSource(fontShelf(shelfFolder))
   return {
     fonts,
@@ -133,7 +133,7 @@ export async function scenes(only, fonts) {
   const { sampleOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
   const { laidOut } = await packageBuild(repo, "@airdesign/taste", "catalog/laid-out.js")
   const { effectScenes } = await packageBuild(repo, "@airdesign/pdf", "testing/effect-scenes.js")
-  const { loadMeasure } = await import("../apps/api/src/platform/bake-measure.ts")
+  const { loadMeasure } = await import("../../apps/api/src/platform/bake-measure.ts")
   const { theme } = taste.styles[1]
   const size = taste.formats[0].size
   const list = []

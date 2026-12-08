@@ -1,4 +1,4 @@
-import { fontShelf, paintedFamilies, shelfFolder, shelveFonts } from "../../../../../scripts/font-shelf.mjs"
+import { fontShelf, paintedFamilies, shelfFolder, shelveFonts } from "../../../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "../font-source.js"
 
 export async function setup(): Promise<void> {

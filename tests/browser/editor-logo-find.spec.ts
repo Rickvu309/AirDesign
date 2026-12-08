@@ -116,7 +116,7 @@ test("a bundled SVG logo and a site icon found by brand export as a PDF for the 
   const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
   if (fold === undefined) throw new Error("no deck")
   const size = doom.deckOf(fold).size
-  const { foundLogoBoxes, foundLogoPdf } = await import("../../scripts/pdf-sample.mjs")
+  const { foundLogoBoxes, foundLogoPdf } = await import("../../tooling/pdf/pdf-sample.mjs")
   await writeFile(
     foundLogoBoxes,
     JSON.stringify(

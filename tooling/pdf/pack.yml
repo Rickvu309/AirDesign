@@ -1,0 +1,6 @@
+metadata:
+  purpose: The PDF checks and the font shelf the tests and the api's paint tests read fonts from.
+dependencies: []
+public: [font-shelf.mjs]
+max_public_names: 7
+max_lines: 0

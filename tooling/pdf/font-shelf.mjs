@@ -42,7 +42,7 @@ export const fontShelf = (folder) => ({
 
 export const offShelf = async (input) => {
   console.error(
-    `a browser test asked for ${String(input)}, a font the shelf does not hold. Add its family to shelvedFamilies in scripts/font-shelf.mjs.`,
+    `a browser test asked for ${String(input)}, a font the shelf does not hold. Add its family to shelvedFamilies in tooling/pdf/font-shelf.mjs.`,
   )
   return new Response(null, { status: 404 })
 }

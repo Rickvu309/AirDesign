@@ -387,7 +387,7 @@ test("the sample deck exports as a PDF for the poppler check @pdf", async ({ pag
   const lines = await printPages(page).evaluateAll((all) =>
     all.map((each) => each.querySelector("[data-line]")?.textContent?.trim() ?? ""),
   )
-  const { sampleDeckLines, sampleDeckPdf } = await import("../../scripts/pdf-sample.mjs")
+  const { sampleDeckLines, sampleDeckPdf } = await import("../../tooling/pdf/pdf-sample.mjs")
   await writeFile(sampleDeckLines, JSON.stringify({ pages: lines.length, lines }))
   await writeFile(sampleDeckPdf, await page.pdf({ preferCSSPageSize: true }))
 })

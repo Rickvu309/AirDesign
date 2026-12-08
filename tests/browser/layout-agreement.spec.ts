@@ -46,7 +46,7 @@ test("the server breaks and stacks every line where the canvas paints it, in eac
   const doom = await packageBuild(root, "@airdesign/doom")
   const { boardDeckIntents, testTheme } = await packageBuild(root, "@airdesign/doom", "testing/index.js")
   const { servedFontMetrics, FontSource } = await packageBuild(root, "@airdesign/api")
-  const { fontShelf, offShelf, shelfFolder } = await import("../../scripts/font-shelf.mjs")
+  const { fontShelf, offShelf, shelfFolder } = await import("../../tooling/pdf/font-shelf.mjs")
   const metrics = servedFontMetrics(new FontSource(fontShelf(shelfFolder), offShelf))
   const sample: readonly string[] = wordsOf(boardDeckIntents(["s:1", "s:2", "s:3", "s:4", "s:5"]))
   expect(sample.length).toBeGreaterThan(20)

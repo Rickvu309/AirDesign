@@ -40,13 +40,13 @@ for (const header of ["| Rule | Enforcement |", "| Rules | Held by |", "| rule |
         commands,
       ),
     ),
-    ["scripts/pdf-check.rule.md"],
+    ["tooling/pdf/pdf-check.rule.md"],
   )
 
 same(
   "a PDF check row names the rule file beside the PDF check script",
   faultFiles(ruleRowFaults(withRow(pdfRow), tracked, commands)),
-  ["scripts/pdf-check.rule.md"],
+  ["tooling/pdf/pdf-check.rule.md"],
 )
 
 same(

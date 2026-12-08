@@ -204,7 +204,7 @@ test("the 30 corpus icons export as PDF pages on a light and a dark style for th
 }) => {
   await recordPrints(page)
   const themes = await Promise.all(styles.map(themeOf))
-  const { iconPdf, iconPages } = await import("../../scripts/pdf-sample.mjs")
+  const { iconPdf, iconPages } = await import("../../tooling/pdf/pdf-sample.mjs")
   const opened = await openEditor(page, context, stack)
   const pages: IconPage[] = []
   for (const [at, style] of styles.entries()) {

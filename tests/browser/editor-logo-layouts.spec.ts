@@ -59,7 +59,7 @@ for (const [layout, style] of Object.entries(layouts) as [keyof typeof layouts, 
     await openExport(page)
     await dialog(page).getByRole("button", { name: exportCopy.action }).click()
     await expect.poll(async () => (await printTitles(page)).length).toBe(1)
-    const { logoLayoutPdf, logoLayoutSlide } = await import("../../scripts/pdf-sample.mjs")
+    const { logoLayoutPdf, logoLayoutSlide } = await import("../../tooling/pdf/pdf-sample.mjs")
     await writeFile(logoLayoutSlide(layout), JSON.stringify({ background: theme.colors.background, boxes }))
     await writeFile(logoLayoutPdf(layout), await page.pdf({ preferCSSPageSize: true, printBackground: true }))
   })

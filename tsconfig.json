@@ -29,6 +29,7 @@
     "scripts/**/*.mts",
     "tooling/source-checks/**/*.ts",
     "tooling/vitest/**/*.mts",
+    "tooling/pdf/**/*.mts",
     "tests",
     "*.ts",
     "*.mts"

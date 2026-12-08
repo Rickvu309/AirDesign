@@ -2,9 +2,9 @@ import { readFile, readdir, writeFile } from "node:fs/promises"
 import { spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import * as hb from "harfbuzzjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 
-const repo = fileURLToPath(new URL("../", import.meta.url))
+const repo = fileURLToPath(new URL("../../", import.meta.url))
 
 const build = spawnSync("pnpm", ["--filter", "@airdesign/fonts", "--filter", "@airdesign/doom", "build"], {
   cwd: repo,
@@ -12,7 +12,7 @@ const build = spawnSync("pnpm", ["--filter", "@airdesign/fonts", "--filter", "@a
 })
 if (build.status !== 0) throw new Error("Could not build fonts and doom", { cause: build.error })
 
-const { FontSource } = await import("../apps/api/src/platform/font-source.ts")
+const { FontSource } = await import("../../apps/api/src/platform/font-source.ts")
 const { storedFace, familyOf } = await packageBuild(repo, "@airdesign/doom")
 const { fontRevision, pickServedFace, regularWeight, boldWeight } = await packageBuild(repo, "@airdesign/fonts")
 
@@ -21,7 +21,7 @@ const source = new FontSource({
   read: async (key) => cache.get(key),
   write: async (key, bytes) => cache.set(key, bytes),
 })
-const styles = new URL("../packages/taste/files/procedures/choose-style/styles/", import.meta.url)
+const styles = new URL("../../packages/taste/files/procedures/choose-style/styles/", import.meta.url)
 const styleFiles = (await readdir(styles)).filter((file) => file.endsWith(".json"))
 const families = new Set()
 for (const file of styleFiles) {
@@ -105,7 +105,7 @@ const encodedRanges = codePoints.map((ranges) => {
   return lines
 })
 
-const destination = new URL("../packages/taste/src/testing/block-font-coverage.ts", import.meta.url)
+const destination = new URL("../../packages/taste/src/testing/block-font-coverage.ts", import.meta.url)
 await writeFile(destination, `export default ${JSON.stringify({ fontRevision, faces, codePoints: encodedRanges })}\n`)
 const format = spawnSync("pnpm", ["exec", "oxfmt", destination.pathname], {
   cwd: repo,

@@ -163,7 +163,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
     for (const reader of readersOf(graph.reads ?? {}, file))
       turnOn(scriptTest.test(reader) ? "scripts" : `unit:${reader}`, file)
     const gone = goneNode(file)
-    if (pdfSpecs.includes(file) || file === "scripts/pdf-check.mjs" || file === "scripts/pdf-sample.mjs")
+    if (pdfSpecs.includes(file) || file === "tooling/pdf/pdf-check.mjs" || file === "tooling/pdf/pdf-sample.mjs")
       turnOn("pdf", file)
     if (readByChecks.some((pattern) => pattern.test(file)) || readByChecksScripts.includes(file)) {
       turnOn("scripts", file)

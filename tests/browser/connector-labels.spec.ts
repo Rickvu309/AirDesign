@@ -148,7 +148,7 @@ test("a connector label stays on its connector and off every card through drags,
 })
 
 test("the six Corpus 2 diagrams export as PDF pages for the poppler check @pdf", async ({ page, context, stack }) => {
-  const { connectorLabelPdf, connectorLabelPages } = await import("../../scripts/pdf-sample.mjs")
+  const { connectorLabelPdf, connectorLabelPages } = await import("../../tooling/pdf/pdf-sample.mjs")
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)
   const shown = await savedNode(stack, opened, opened.slide)
