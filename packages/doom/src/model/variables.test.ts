@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { testTheme } from "./testing/theme.js"
+import { testTheme } from "../testing/theme.js"
 import {
   bindable,
   boundValue,

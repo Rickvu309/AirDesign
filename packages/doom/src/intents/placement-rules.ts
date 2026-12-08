@@ -1,9 +1,9 @@
-import type { VariablesOf } from "../bound.js"
-import type { DeckLook } from "../deck-of.js"
-import type { Doom } from "../doom.js"
+import type { VariablesOf } from "../model/bound.js"
+import type { DeckLook } from "../model/deck-of.js"
+import type { Doom } from "../model/doom.js"
 import type { Intent } from "./intent-read.js"
-import type { Color, Px } from "../paint.js"
-import type { Theme } from "../theme.js"
+import type { Color, Px } from "../model/paint.js"
+import type { Theme } from "../model/theme.js"
 
 export type Defaults = {
   readonly gap: Px

@@ -5,7 +5,7 @@ import { agentDeck, build, compiled, minter, started } from "../testing/agent-fi
 import { more, richDeck } from "../testing/rich-deck.js"
 import { type Doom, type Write, applyEdit, isRefusal, rev } from "../index.js"
 import { agent, ids, land, once, person, revOf, sampleDeck, textOf } from "../testing/sample-deck.js"
-import { propOf } from "../doom-walk.js"
+import { propOf } from "../model/doom-walk.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 

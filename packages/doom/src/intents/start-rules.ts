@@ -1,6 +1,6 @@
-import type { DeckLook } from "../deck-of.js"
+import type { DeckLook } from "../model/deck-of.js"
 import type { Intent } from "./intent-read.js"
-import type { LayerKind } from "../kind-fields.js"
+import type { LayerKind } from "../model/kind-fields.js"
 
 export type StartContent = Omit<
   Extract<Intent, { readonly op: "insert"; readonly kind: LayerKind } | { readonly op: "paste" }>,

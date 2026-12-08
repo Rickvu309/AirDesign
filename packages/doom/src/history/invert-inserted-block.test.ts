@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { applyEdit, isRefusal, land, measureWith, nodeId, onDeck, propOf, readFold, rev, undo } from "../index.js"
-import { foldToJson } from "../fold-json.js"
+import { foldToJson } from "../model/fold-json.js"
 import { invert } from "./invert.js"
 import { agent, create, ids, once, person, sampleDeck, textOf, tryLand } from "../testing/sample-deck.js"
 import { step } from "../testing/invert-edit.js"

@@ -20,7 +20,7 @@
       "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
     },
     {
-      "file": "packages/doom/src/linked-block.ts",
+      "file": "packages/doom/src/model/linked-block.ts",
       "names": ["detachingWrites"],
       "digest": "d6fa70a068ef",
       "blob": "122a8cefd6a2fe148735f8f49f46f01e492e8a2c"

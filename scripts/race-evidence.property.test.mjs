@@ -8,7 +8,7 @@ const parameters = (test, index, numRuns) =>
   propertyParameters({ env: process.env, parameters: { numRuns }, file: fileURLToPath(import.meta.url), test, index })
 
 const testFiles = ["apps/api/src/a.test.ts", "packages/doom/src/b.test.ts", "packages/taste/src/c.test.ts"]
-const otherFiles = ["apps/web/src/editor/save.ts", "packages/doom/src/layout.ts"]
+const otherFiles = ["apps/web/src/editor/save.ts", "packages/doom/src/model/layout.ts"]
 
 const gateFailure = fc
   .record({

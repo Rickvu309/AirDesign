@@ -1,4 +1,4 @@
-import { orderKeyBetween, type OrderKey } from "../order-key.js"
+import { orderKeyBetween, type OrderKey } from "../model/order-key.js"
 import {
   applyEdit,
   emptyDoom,
@@ -14,7 +14,7 @@ import {
   type Theme,
   type Write,
 } from "../index.js"
-import { type ColorVar, colorVars } from "../paint.js"
+import { type ColorVar, colorVars } from "../model/paint.js"
 
 export const ids = {
   deck: nodeId("t:1"),

@@ -17,7 +17,7 @@ registerHooks({
   },
 })
 
-const { limits } = await import(pathToFileURL(path.join(packages, "doom/src/limits.ts")).href)
+const { limits } = await import(pathToFileURL(path.join(packages, "doom/src/model/limits.ts")).href)
 
 const numbered = Object.fromEntries(Object.entries(limits).filter(([, value]) => typeof value === "number"))
 if (JSON.stringify(numbered) !== JSON.stringify(limitValues)) {

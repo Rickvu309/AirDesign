@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { measureWith, resolveSlide, doomFromTree, viewOf, type Resolved, type Doom, type TreeNode } from "./index.js"
-import type { Text } from "./text.js"
+import type { Text } from "./model/text.js"
 import { testTheme } from "./testing/theme.js"
 
 const spot = (x: number, y: number, w = 300, h = 100) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })

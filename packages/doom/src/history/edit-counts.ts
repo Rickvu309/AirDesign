@@ -1,6 +1,6 @@
-import type { Doom, Landed, Node } from "../doom.js"
-import { deckNode, onDeck, parentOf } from "../doom-walk.js"
-import type { NodeId } from "../ids.js"
+import type { Doom, Landed, Node } from "../model/doom.js"
+import { deckNode, onDeck, parentOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/ids.js"
 
 export type Counts = { readonly elements: number; readonly slides: number }
 

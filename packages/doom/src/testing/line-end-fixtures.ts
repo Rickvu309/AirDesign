@@ -1,10 +1,10 @@
 import { doomFromTree } from "../history/doom-tree.js"
-import type { Node } from "../doom.js"
-import { parentOf, propOf } from "../doom-walk.js"
-import type { End } from "../geometry.js"
-import type { NodeId } from "../ids.js"
+import type { Node } from "../model/doom.js"
+import { parentOf, propOf } from "../model/doom-walk.js"
+import type { End } from "../model/geometry.js"
+import type { NodeId } from "../model/ids.js"
 import { applyEdit, isRefusal, rev, resolveSlide, type Doom, type Landed, type Measure, type Write } from "../index.js"
-import type { Point, Resolved } from "../resolved.js"
+import type { Point, Resolved } from "../model/resolved.js"
 import { measure, plainTheme, spot } from "./doom-fixtures-art.js"
 
 export const person = { kind: "person" as const, id: "p" }

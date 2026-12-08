@@ -118,7 +118,7 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
     "packages/taste/src/blocks/rowed.ts",
     'import { targetRows } from "../target-rows-property.js"\nconst rows = targetRows([["North", 48, 45]])\nconst room = 16',
   )
-  write("packages/doom/src/painted-face.ts", "const boldWeight = 700\n")
+  write("packages/doom/src/model/painted-face.ts", "const boldWeight = 700\n")
   same(
     what,
     typedValues(root).map(({ source, value }) => [source, value]),

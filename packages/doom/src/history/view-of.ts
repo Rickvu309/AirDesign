@@ -1,9 +1,9 @@
 import { applyEdit } from "./apply-edit.js"
-import { parentOf } from "../doom-walk.js"
-import { rev } from "../ids.js"
-import { parentLanding } from "../parent-landing.js"
-import { isRefusal } from "../refusal.js"
-import type { Edit, Doom } from "../doom.js"
+import { parentOf } from "../model/doom-walk.js"
+import { rev } from "../model/ids.js"
+import { parentLanding } from "../model/parent-landing.js"
+import { isRefusal } from "../model/refusal.js"
+import type { Edit, Doom } from "../model/doom.js"
 
 export function onTop(view: Doom, edit: Edit): Edit {
   return {

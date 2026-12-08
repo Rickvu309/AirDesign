@@ -1,7 +1,7 @@
-import type { Doom, Write } from "../doom.js"
-import { childrenOf, deckNode, parentOf, slidesOf } from "../doom-walk.js"
-import type { NodeId } from "../ids.js"
-import { type Keyed, siblingKeys } from "../sibling-keys.js"
+import type { Doom, Write } from "../model/doom.js"
+import { childrenOf, deckNode, parentOf, slidesOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/ids.js"
+import { type Keyed, siblingKeys } from "../model/sibling-keys.js"
 
 export type SlideGroup = { readonly group: NodeId; readonly slides: readonly NodeId[] }
 

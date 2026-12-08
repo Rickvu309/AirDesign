@@ -1,5 +1,5 @@
-import type { Align9, AxisPlace, Layout, PlotPlace, Scale } from "../layout.js"
-import type { Node } from "../doom.js"
+import type { Align9, AxisPlace, Layout, PlotPlace, Scale } from "../model/layout.js"
+import type { Node } from "../model/doom.js"
 
 type Plot = Extract<Layout, { mode: "plot" }>
 type Size = { readonly w: number; readonly h: number }

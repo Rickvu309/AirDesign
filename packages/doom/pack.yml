@@ -7,19 +7,19 @@ max_public_names: 320
 max_lines: 22200
 door:
   src/index.ts:
-    src/angle.ts: [wrapDegrees, wrapRotation]
+    src/model/angle.ts: [wrapDegrees, wrapRotation]
     src/history/apply-edit.ts: [applyEdit, countsOf, hasDeck, landEdit]
     src/layout/arrowhead.ts: [Arrowhead, arrowhead, isCardinality]
     src/layout/bake-layout.ts: [bakeLayout, bakeTextLayers]
-    src/bound.ts: [StaleBinding, staleBindings]
+    src/model/bound.ts: [StaleBinding, staleBindings]
     src/starts/brand-color.ts: [accentContrast, accentRatios, brandColor, readableAccent]
-    src/changing-writes.ts: [sameValue]
-    src/color.ts: [namedColor, readColor, resolveColor, sameColor, tinted]
+    src/model/changing-writes.ts: [sameValue]
+    src/model/color.ts: [namedColor, readColor, resolveColor, sameColor, tinted]
     src/history/copy-writes.ts: [Clipboard, Copies, copiedMove, duplicateWrites, pasteWrites]
     src/history/deck-name-from-title.ts: [deckNameFollows]
-    src/deck-of.ts: [deckName, deckOf, deckTexts]
+    src/model/deck-of.ts: [deckName, deckOf, deckTexts]
     src/history/doom-tree.ts: [Grown, TreeNode, TreeRefused, TreeSlide, doomFromTree]
-    src/doom-walk.ts:
+    src/model/doom-walk.ts:
       [
         childrenOf,
         deckNode,
@@ -36,12 +36,12 @@ door:
         slideOf,
         slidesOf,
       ]
-    src/doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Write, emptyDoom]
-    src/fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
+    src/model/doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Write, emptyDoom]
+    src/model/fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
     src/history/freed-line-ends.ts: [freedEnds, lostBy, mayLeaveDeck]
-    src/geometry.ts: [End, Geometry, lineArrowheads]
-    src/graphemes.ts: [fontSamples, graphemes]
-    src/ids.ts: [NodeId, Rev, nodeId, readNodeId, rev]
+    src/model/geometry.ts: [End, Geometry, lineArrowheads]
+    src/model/graphemes.ts: [fontSamples, graphemes]
+    src/model/ids.ts: [NodeId, Rev, nodeId, readNodeId, rev]
     src/media/ink-box.ts: [inkBox, inkDrawSize]
     src/intents/intent-edit.ts: [Bake, IntentEdit, IntentSession, IntentWrites, intentSession, intentWrites]
     src/intents/intent-look.ts: [lineIcon, uniformAlign, uniformColor]
@@ -50,9 +50,9 @@ door:
     src/intents/intent-reorder.ts: [reorderWrites]
     src/intents/intent-set.ts: [resolveRoleTarget]
     src/history/invert-run.ts: [Replaced, RunEdit, Undone, readRunEdit, replacedBy]
-    src/kind-fields.ts: [NodeKind, lookFieldsOf, nodeKinds]
+    src/model/kind-fields.ts: [NodeKind, lookFieldsOf, nodeKinds]
     src/history/land.ts: [LandBy, Landing, land]
-    src/layer-kind.ts: [kindOf as layerKind]
+    src/model/layer-kind.ts: [kindOf as layerKind]
     src/layout/layout-arrowheads.ts: [placeArrowheads]
     src/findings/layout-problems.ts:
       [
@@ -65,18 +65,18 @@ door:
         touchedSlides,
         unmeasuredTexts,
       ]
-    src/layout.ts: [Align9, Layout]
-    src/limits.ts: [bytesOf, limits]
+    src/model/layout.ts: [Align9, Layout]
+    src/model/limits.ts: [bytesOf, limits]
     src/layout/line-breaks.ts: [FontFace, FontWidths, fontFace]
-    src/line-end-holder.ts: [holdsLineEnd]
+    src/model/line-end-holder.ts: [holdsLineEnd]
     src/layout/line-ends.ts: [routeDistance, routeSpots]
     src/layout/line-label.ts: [labelStyle, spotAlong]
-    src/link.ts: [readLinkAddress]
+    src/model/link.ts: [readLinkAddress]
     src/history/live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
-    src/live-runs.ts: [liveRuns]
+    src/model/live-runs.ts: [liveRuns]
     src/history/lost-ends.ts: [leavingRoots, returningRoots]
-    src/markdown.ts: [textFromMarkdown, textToMarkdown]
-    src/matrix.ts:
+    src/model/markdown.ts: [textFromMarkdown, textToMarkdown]
+    src/model/matrix.ts:
       [
         Matrix,
         apply as applyMatrix,
@@ -91,44 +91,45 @@ door:
     src/media/media-bytes.ts:
       [AcceptedMedia, MediaType, PixelSize, acceptedMedia, cleanedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes]
     src/history/move-to-slide.ts: [moveToSlide]
-    src/order-key.ts: [OrderKey, orderKeyBetween]
+    src/model/order-key.ts: [OrderKey, orderKeyBetween]
     src/layout/outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath]
-    src/paint.ts: [Color, ColorVar, Effect, Hex, ImagePaint, Paint, Sides, StrokeStyle, paletteColorVars]
-    src/painted-face.ts: [familyOf, paintedFace, storedFace]
+    src/model/paint.ts: [Color, ColorVar, Effect, Hex, ImagePaint, Paint, Sides, StrokeStyle, paletteColorVars]
+    src/model/painted-face.ts: [familyOf, paintedFace, storedFace]
     src/layout/path-fades.ts: [FadeLevel, FadeStep, pathFadeSteps]
     src/layout/path-segments.ts: [PathSegment, pathSegments]
-    src/picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides]
+    src/model/picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides]
     src/intents/picture-fit.ts: [pictureFit]
     src/findings/picture-problems.ts: [PictureProblem, pictureProblems]
     src/layout/place-slide.ts: [Bounds, Corners, PlacedBox, placeBox]
     src/redact/placeholder-words.ts: [Draw, PlaceholderVocabulary]
     src/intents/placement-rules.ts: [PlacementRules]
     src/layout/preset-geometry.ts: [Site, adjustDefaults, presetHolds, presetOutline, shapeNames, siteSpot, textArea]
-    src/props.ts: [NodeType, PropName, Props, WriteKey, props]
-    src/read-write.ts: [readEdit]
+    src/model/props.ts: [NodeType, PropName, Props, WriteKey, props]
+    src/model/read-write.ts: [readEdit]
     src/redact/redact-deck.ts:
       [Paragraphs, Placeholders, RedactName, RedactText, Redactable, noPlaceholders, redactDeck, redactable]
     src/redact/redact-secrets.ts: [Secrets, leaks]
     src/layout/refit-box.ts: [refitBox]
-    src/refusal.ts: [Expectation, Refusal, isRefusal, refusalKinds]
+    src/model/refusal.ts: [Expectation, Refusal, isRefusal, refusalKinds]
     src/layout/resolve-slide.ts: [resolveSlide, slideBackground]
-    src/resolved.ts: [Box, Point, Resolved, ResolvedEffect, ResolvedFace, ResolvedLine, ResolvedPaint, ResolvedRun]
-    src/slide-key.ts: [slideKeyText]
+    src/model/resolved.ts:
+      [Box, Point, Resolved, ResolvedEffect, ResolvedFace, ResolvedLine, ResolvedPaint, ResolvedRun]
+    src/model/slide-key.ts: [slideKeyText]
     src/starts/slide-placeholders.ts: [titleSlideWrites]
     src/intents/slide-placement.ts: [slideGroups]
     src/starts/slide-starts.ts: [SlideStart, slideStartWrites, slideStarts]
     src/layout/solve-layout.ts: [solveLayout]
     src/history/standing-layers.ts: [LayerPositions]
     src/intents/start-rules.ts: [SlideContent, StartRules]
-    src/stroke-dash.ts: [strokeDash]
+    src/model/stroke-dash.ts: [strokeDash]
     src/media/svg-clean.ts: [svgToInk]
-    src/text-faces.ts: [Face, FaceNeeds, doomFaces]
-    src/text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
-    src/text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, textLimits]
+    src/model/text-faces.ts: [Face, FaceNeeds, doomFaces]
+    src/model/text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
+    src/model/text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, textLimits]
     src/findings/theme-problems.ts: [ThemeProblem]
-    src/theme.ts: [Theme, parseTheme, textFont]
+    src/model/theme.ts: [Theme, parseTheme, textFont]
     src/history/undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
-    src/variables.ts:
+    src/model/variables.ts:
       [
         Misbinding,
         VariableLayer,

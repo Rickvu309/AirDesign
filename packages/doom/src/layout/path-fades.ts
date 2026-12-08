@@ -1,5 +1,5 @@
-import type { Hex } from "../paint.js"
-import type { Resolved } from "../resolved.js"
+import type { Hex } from "../model/paint.js"
+import type { Resolved } from "../model/resolved.js"
 import { type Point, type Polygon, convexPath, edgeTolerance, pathPoint, polygonPartition } from "./path-partitions.js"
 
 type Arc = { readonly radii: Point; readonly end: Point; readonly direction: 1 | -1; readonly large: boolean }

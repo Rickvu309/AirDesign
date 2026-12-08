@@ -1,4 +1,4 @@
-import type { Point } from "../resolved.js"
+import type { Point } from "../model/resolved.js"
 
 export type PathSegment =
   | { readonly kind: "move" | "line"; readonly to: Point }

@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { readText } from "./text.js"
+import { readText } from "./model/text.js"
 
 const character = fc.constantFrom("a", "Z", " ", "\n", "é", "字", "😀", "👍🏽", "𝔸")
 

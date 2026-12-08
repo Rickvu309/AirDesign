@@ -1,12 +1,12 @@
-import type { NodeId } from "../ids.js"
-import type { Sizing } from "../layout.js"
+import type { NodeId } from "../model/ids.js"
+import type { Sizing } from "../model/layout.js"
 import { measureWith, type Measure } from "./measure.js"
-import { unfittedBox } from "../matrix.js"
-import type { Doom, Node, Write } from "../doom.js"
-import { childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf } from "../doom-walk.js"
+import { unfittedBox } from "../model/matrix.js"
+import type { Doom, Node, Write } from "../model/doom.js"
+import { childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf } from "../model/doom-walk.js"
 import { graphLine, lineRoute, routeSpots } from "./line-ends.js"
 import { shareAlong } from "./line-label.js"
-import type { Box, LayoutBox } from "../resolved.js"
+import type { Box, LayoutBox } from "../model/resolved.js"
 import { solveLayout } from "./solve-layout.js"
 
 const sameBox = (left: Box | undefined, right: Box) =>

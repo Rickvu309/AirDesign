@@ -1,11 +1,11 @@
 import { applyEdit } from "../history/apply-edit.js"
 import { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "../history/doom-tree.js"
-import type { Doom, Write } from "../doom.js"
-import { type NodeId, rev } from "../ids.js"
-import type { Paint } from "../paint.js"
-import { isRefusal } from "../refusal.js"
+import type { Doom, Write } from "../model/doom.js"
+import { type NodeId, rev } from "../model/ids.js"
+import type { Paint } from "../model/paint.js"
+import { isRefusal } from "../model/refusal.js"
 import { textOf } from "./sample-deck.js"
-import type { Span, Text } from "../text.js"
+import type { Span, Text } from "../model/text.js"
 import { column, padding, plainTheme, row, spot } from "./doom-fixtures-art.js"
 
 export type CorpusDeck = {

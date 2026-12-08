@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { Doom, Node, Write } from "../doom.js"
-import { type NodeId, nodeId } from "../ids.js"
+import type { Doom, Node, Write } from "../model/doom.js"
+import { type NodeId, nodeId } from "../model/ids.js"
 import { land } from "./land.js"
 import { box, ids, land as landWrites, place, sampleDeck } from "../testing/sample-deck.js"
 import { measure } from "../testing/doom-fixtures-art.js"

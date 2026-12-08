@@ -1,12 +1,12 @@
-import { fieldValue } from "../bound.js"
-import { sameValue } from "../changing-writes.js"
-import { descendantsOf, propOf, slidesOf } from "../doom-walk.js"
-import type { Node, Write } from "../doom.js"
+import { fieldValue } from "../model/bound.js"
+import { sameValue } from "../model/changing-writes.js"
+import { descendantsOf, propOf, slidesOf } from "../model/doom-walk.js"
+import type { Node, Write } from "../model/doom.js"
 import { type Draft, onwards } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
-import type { Refusal } from "../refusal.js"
+import type { Refusal } from "../model/refusal.js"
 import { targetNode } from "./intent-set.js"
-import { bindingGroups, bindable, type Variables } from "../variables.js"
+import { bindingGroups, bindable, type Variables } from "../model/variables.js"
 
 export type NamedLook = Readonly<Record<string, string>>
 

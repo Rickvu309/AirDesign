@@ -12,7 +12,7 @@ const sources: Readonly<Record<string, string>> = import.meta.glob(
 )
 
 const guessesWeight = /\b(?:style|look)\.weight\s*(?:>=|<=|>|<)(?!=)/
-const readsPaintedFace = "packages/doom/src/painted-face.ts"
+const readsPaintedFace = "packages/doom/src/model/painted-face.ts"
 
 describe("a text's weight is read in one place", () => {
   it("compares a text style's weight only in paintedFace, which paint, measure, the panel, PDF and Ctrl+B all ask", () => {

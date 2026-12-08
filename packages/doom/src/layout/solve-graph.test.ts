@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, type Theme, bakeLayout, layoutProblems, propOf, resolveSlide, solveLayout } from "../index.js"
 import { land } from "../testing/sample-deck.js"
-import type { Doom } from "../doom.js"
+import type { Doom } from "../model/doom.js"
 import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
-import type { Geometry } from "../geometry.js"
-import type { NodeId } from "../ids.js"
-import type { Resolved } from "../resolved.js"
+import type { Geometry } from "../model/geometry.js"
+import type { NodeId } from "../model/ids.js"
+import type { Resolved } from "../model/resolved.js"
 import { laneRoom } from "./graph-routes.js"
 import {
   column,

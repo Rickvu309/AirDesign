@@ -1,8 +1,8 @@
 import { isCjk } from "./line-breaks.js"
-import { paintedWeight, weightOf } from "../painted-face.js"
-import type { Px } from "../paint.js"
-import type { Text } from "../text.js"
-import type { Theme } from "../theme.js"
+import { paintedWeight, weightOf } from "../model/painted-face.js"
+import type { Px } from "../model/paint.js"
+import type { Text } from "../model/text.js"
+import type { Theme } from "../model/theme.js"
 
 const letterWidths: readonly (readonly [RegExp, number])[] = [
   [/[ijl.,:;'!|]/, 0.24],

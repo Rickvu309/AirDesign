@@ -1,17 +1,17 @@
-import { orderKeyBetween, type OrderKey } from "../order-key.js"
+import { orderKeyBetween, type OrderKey } from "../model/order-key.js"
 import type { Intent } from "./intent-read.js"
 import { type Draft, Stop, add, fitKind, keysAfter, living, onwards, put, stop } from "./intent-draft.js"
 import { compileSet } from "./intent-set.js"
 import { moveSlides, removeSlide } from "./intent-slide.js"
 import { moveToSlide, slidePlace } from "../history/move-to-slide.js"
-import { isRefusal } from "../refusal.js"
+import { isRefusal } from "../model/refusal.js"
 import { sidesOf } from "./intent-look.js"
 import { defaultsOf } from "./intent-place.js"
-import type { NodeId } from "../ids.js"
-import type { Layout } from "../layout.js"
-import type { Node } from "../doom.js"
-import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../doom-walk.js"
-import type { End } from "../geometry.js"
+import type { NodeId } from "../model/ids.js"
+import type { Layout } from "../model/layout.js"
+import type { Node } from "../model/doom.js"
+import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../model/doom-walk.js"
+import type { End } from "../model/geometry.js"
 import { measureWith } from "../layout/measure.js"
 import {
   type Matrix,
@@ -23,10 +23,10 @@ import {
   invert,
   multiply,
   unfittedBox,
-} from "../matrix.js"
-import { wrapRotation } from "../angle.js"
+} from "../model/matrix.js"
+import { wrapRotation } from "../model/angle.js"
 import { boundsOf, cornersOf, placeBoxes } from "../layout/place-slide.js"
-import type { Box, LayoutBox, Point } from "../resolved.js"
+import type { Box, LayoutBox, Point } from "../model/resolved.js"
 import { solveLayout } from "../layout/solve-layout.js"
 
 type Op<K extends Intent["op"]> = Extract<Intent, { op: K }>

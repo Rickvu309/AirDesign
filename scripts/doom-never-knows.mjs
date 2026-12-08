@@ -92,7 +92,7 @@ export function offences(file, source) {
       text === undefined ||
       formulaFiles.test(path.basename(file)) ||
       thrown(parent) ||
-      (file === "painted-face.ts" && wholeFontFamilies.has(text))
+      (file === "model/painted-face.ts" && wholeFontFamilies.has(text))
     )
       return
     if (/^#[0-9a-fA-F]{6}$/.test(text)) add("taste", node.start, `colour ${text}`)

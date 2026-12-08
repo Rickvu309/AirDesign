@@ -1,4 +1,4 @@
-import type { Text } from "../text.js"
+import type { Text } from "../model/text.js"
 
 type Sized = { readonly w?: number | undefined; readonly h?: number | undefined }
 

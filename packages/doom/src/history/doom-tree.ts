@@ -1,10 +1,10 @@
-import { type OrderKey, orderKeyBetween } from "../order-key.js"
+import { type OrderKey, orderKeyBetween } from "../model/order-key.js"
 import { applyEdit } from "./apply-edit.js"
-import { type NodeId, nodeId, rev } from "../ids.js"
-import type { Props } from "../props.js"
-import { isRefusal, type Refusal } from "../refusal.js"
-import { type Doom, type Edit, type Write, emptyDoom } from "../doom.js"
-import type { Theme } from "../theme.js"
+import { type NodeId, nodeId, rev } from "../model/ids.js"
+import type { Props } from "../model/props.js"
+import { isRefusal, type Refusal } from "../model/refusal.js"
+import { type Doom, type Edit, type Write, emptyDoom } from "../model/doom.js"
+import type { Theme } from "../model/theme.js"
 
 type Settable = Partial<Omit<Props, "type" | "parent" | "theme" | "size" | "name">>
 type Ids = Readonly<Record<string, NodeId>>

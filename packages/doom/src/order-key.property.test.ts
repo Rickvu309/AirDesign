@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { orderKeyBetween, type OrderKey } from "./order-key.js"
+import { orderKeyBetween, type OrderKey } from "./model/order-key.js"
 
 function beforeKey(keys: OrderKey[], index: number): OrderKey | null {
   if (index === 0) {

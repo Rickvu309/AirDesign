@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { limits } from "../limits.js"
+import { limits } from "../model/limits.js"
 import { cleanSvg, svgToInk } from "./svg-clean.js"
-import { utf8Bytes, utf8Text } from "../utf8.js"
+import { utf8Bytes, utf8Text } from "../model/utf8.js"
 
 const bytes = utf8Bytes
 const open = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10">'

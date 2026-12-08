@@ -1,7 +1,7 @@
-import type { Node } from "../doom.js"
-import { propOf } from "../doom-walk.js"
-import type { Props } from "../props.js"
-import { boundValue, type Variables } from "../variables.js"
+import type { Node } from "../model/doom.js"
+import { propOf } from "../model/doom-walk.js"
+import type { Props } from "../model/props.js"
+import { boundValue, type Variables } from "../model/variables.js"
 
 export function refitBox(
   node: Node,

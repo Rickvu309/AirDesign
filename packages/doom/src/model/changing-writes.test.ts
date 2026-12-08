@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { changingWrites } from "./changing-writes.js"
-import { nodeId, type Write } from "./index.js"
-import { box, create, ids, place, sampleDeck, textOf, theme } from "./testing/sample-deck.js"
+import { nodeId, type Write } from "../index.js"
+import { box, create, ids, place, sampleDeck, textOf, theme } from "../testing/sample-deck.js"
 
 describe("changingWrites", () => {
   it("drops a write whose value the node already holds, by value and not by identity", () => {

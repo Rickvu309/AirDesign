@@ -1,9 +1,9 @@
-import { limits } from "../limits.js"
+import { limits } from "../model/limits.js"
 import { applyBeforeFreeing } from "./apply-edit.js"
-import type { Author, Doom, Node, Write } from "../doom.js"
-import { deckNode, descendantsOf, propOf, slidesOf } from "../doom-walk.js"
-import { rev, type NodeId } from "../ids.js"
-import { isRefusal } from "../refusal.js"
+import type { Author, Doom, Node, Write } from "../model/doom.js"
+import { deckNode, descendantsOf, propOf, slidesOf } from "../model/doom-walk.js"
+import { rev, type NodeId } from "../model/ids.js"
+import { isRefusal } from "../model/refusal.js"
 
 export type DeckNameRules = { readonly deckName: string; readonly title: { readonly chars: string } }
 

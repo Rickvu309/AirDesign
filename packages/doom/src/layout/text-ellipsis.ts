@@ -1,8 +1,8 @@
-import { graphemes } from "../graphemes.js"
+import { graphemes } from "../model/graphemes.js"
 import type { Measure, Measured } from "./measure.js"
-import type { ResolvedLine } from "../resolved.js"
-import type { Span, Text } from "../text.js"
-import type { Theme } from "../theme.js"
+import type { ResolvedLine } from "../model/resolved.js"
+import type { Span, Text } from "../model/text.js"
+import type { Theme } from "../model/theme.js"
 
 function ellipsize(line: ResolvedLine, text: Text, theme: Theme, measure: Measure): ResolvedLine {
   const source = text.chars.slice(line.start, line.end).trimEnd()

@@ -4,7 +4,7 @@ import { intentWrites } from "./intent-edit.js"
 import { agentDeck, minter } from "../testing/agent-fixtures.js"
 import { applyEdit, isRefusal, rev, type Doom, type Write } from "../index.js"
 import { ids, person } from "../testing/sample-deck.js"
-import { childrenOf, propOf } from "../doom-walk.js"
+import { childrenOf, propOf } from "../model/doom-walk.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 

@@ -1,4 +1,4 @@
-import type { VariablesOf } from "../bound.js"
+import type { VariablesOf } from "../model/bound.js"
 import type { Defaults, PlacementRules } from "../intents/placement-rules.js"
 import { slideColors } from "./picture-card-art.js"
 

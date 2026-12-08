@@ -1,13 +1,13 @@
 import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
 import { labelStyle } from "../layout/line-label.js"
-import type { Arrow } from "../geometry.js"
+import type { Arrow } from "../model/geometry.js"
 import { shapeGeometry } from "../layout/preset-geometry.js"
-import { namedColor, sameColor as samePaint } from "../color.js"
+import { namedColor, sameColor as samePaint } from "../model/color.js"
 import type { Values } from "./intent-draft.js"
-import type { Align9, Layout } from "../layout.js"
-import { withScheme } from "../link.js"
-import { textFromMarkdown } from "../markdown.js"
-import { cropWindow } from "../picture-crop.js"
+import type { Align9, Layout } from "../model/layout.js"
+import { withScheme } from "../model/link.js"
+import { textFromMarkdown } from "../model/markdown.js"
+import { cropWindow } from "../model/picture-crop.js"
 import {
   type Color,
   type Effect,
@@ -17,14 +17,14 @@ import {
   type StrokeStyle,
   effectStyleNames,
   readHex,
-} from "../paint.js"
+} from "../model/paint.js"
 import type { Defaults } from "./placement-rules.js"
-import { type Theme, textFont } from "../theme.js"
-import type { Box } from "../doom-walk.js"
-import { zeroBox } from "../doom-walk.js"
-import { familyOf, storedFace, type WeightName } from "../painted-face.js"
-import type { Para, Span, Text, TextStyleName } from "../text.js"
-import { type TextPatch, lookWrite, paraWrite, styleWrite } from "../text-writes.js"
+import { type Theme, textFont } from "../model/theme.js"
+import type { Box } from "../model/doom-walk.js"
+import { zeroBox } from "../model/doom-walk.js"
+import { familyOf, storedFace, type WeightName } from "../model/painted-face.js"
+import type { Para, Span, Text, TextStyleName } from "../model/text.js"
+import { type TextPatch, lookWrite, paraWrite, styleWrite } from "../model/text-writes.js"
 
 export type Now = {
   readonly fills?: readonly Paint[] | undefined
