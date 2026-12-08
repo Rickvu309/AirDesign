@@ -12,6 +12,7 @@ export {
   samplesOf,
   type Unit,
   type UnitKind,
+  unitDecks,
   units,
 } from "./units.js"
 export { unitUses, type Uses, variablesOfFile } from "./unit-reach.js"

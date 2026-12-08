@@ -172,26 +172,36 @@ export function partSamplesOf(name: string, look: Look): readonly PartSample[] {
   )
 }
 
+const partSlides = (name: string, look: Look, measure: doom.Measure) =>
+  partSamplesOf(name, look).map((sample) => ({
+    where: `${sample.hard ?? "sample"}${sample.column === undefined ? "" : `#${String(sample.column)}`}`,
+    drawn: onSlide(
+      doom,
+      look.theme,
+      look.format.size,
+      [resolvedTree("Sample", sampleFrame(sample), { theme: look.theme, size: look.format.size })],
+      measure,
+    ),
+  }))
+
 function drawPart(name: string, look: Look, measure: doom.Measure): Drawing {
-  const drawn = partSamplesOf(name, look).map((sample) => {
-    const tree = resolvedTree("Sample", sampleFrame(sample), { theme: look.theme, size: look.format.size })
-    const { data, findings } = drawingOf(onSlide(doom, look.theme, look.format.size, [tree], measure), measure)
-    const where = `${sample.hard ?? "sample"}${sample.column === undefined ? "" : `#${String(sample.column)}`}`
+  const drawn = partSlides(name, look, measure).map(({ where, drawn: each }) => {
+    const { data, findings } = drawingOf(each, measure)
     return {
       data: { case: where, ...(data as object) },
-      findings: findings.map((each) => ({ ...each, at: `${where}: ${each.at ?? ""}` })),
+      findings: findings.map((found) => ({ ...found, at: `${where}: ${found.at ?? ""}` })),
     }
   })
   return { data: drawn.map(({ data }) => data), findings: drawn.flatMap(({ findings }) => findings) }
 }
 
-function drawKit(name: string, look: Look, measure: doom.Measure): Drawing {
+function kitSlide(name: string, look: Look, measure: doom.Measure): Drawn {
   const found = piece(name, variablesOf(look.theme, look.format.size))
   if (found === undefined) throw new Error(`kit/${name} has no piece file`)
-  return drawingOf(onSlide(doom, look.theme, look.format.size, [found.tree], measure), measure)
+  return onSlide(doom, look.theme, look.format.size, [found.tree], measure)
 }
 
-function drawStart(start: doom.SlideStart, look: Look, measure: doom.Measure): Drawing {
+function startSlide(start: doom.SlideStart, look: Look, measure: doom.Measure): Drawn {
   const grown = doom.doomFromTree({ theme: look.theme, size: look.format.size, slides: [{ children: [] }] })
   const slide = grown.slides[0]!
   let next = 0
@@ -214,13 +224,22 @@ function drawStart(start: doom.SlideStart, look: Look, measure: doom.Measure): D
     rev: doom.rev(grown.doom.rev + 1),
   })
   if (doom.isRefusal(applied)) throw new Error(`start/${start} refused: ${JSON.stringify(applied)}`)
-  return drawingOf(drawnSlide(doom, applied, slide, measure), measure)
+  return drawnSlide(doom, applied, slide, measure)
 }
 
 export function drawUnit({ kind, name }: Unit, look: Look, sample?: string): Drawing {
   const measure = doom.measureWith({})
   if (kind === "block") return drawBlock(name, look, sample, measure)
   if (kind === "part") return drawPart(name, look, measure)
-  if (kind === "kit") return drawKit(name, look, measure)
-  return drawStart(name as doom.SlideStart, look, measure)
+  if (kind === "kit") return drawingOf(kitSlide(name, look, measure), measure)
+  return drawingOf(startSlide(name as doom.SlideStart, look, measure), measure)
+}
+
+export function unitDecks({ kind, name }: Unit, look: Look, sample?: string): readonly doom.Doom[] {
+  const measure = doom.measureWith({})
+  if (kind === "block")
+    return [blockOnSlide(name, sampleOf(name, sample), ownCode, look.theme, look.format, measure).fold]
+  if (kind === "part") return partSlides(name, look, measure).map(({ drawn }) => drawn.fold)
+  if (kind === "kit") return [kitSlide(name, look, measure).fold]
+  return [startSlide(name as doom.SlideStart, look, measure).fold]
 }

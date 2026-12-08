@@ -209,6 +209,7 @@ door:
         missingGlyphsIn,
         pictureProblems,
         slideLayoutProblems,
+        themeProblems,
         touchedSlides,
         unmeasuredTexts,
       ]

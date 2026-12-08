@@ -59,7 +59,7 @@ const words = {
 const unchecked = (layout: Exclude<Layout, "measured" | "untouched">) =>
   `The layout went unchecked: ${words.unchecked[layout]}. Overflow and overlap are unknown.`
 
-function layoutWords(problems: Problems): readonly string[] {
+export function layoutWords(problems: Problems): readonly string[] {
   if (problems.layout === "untouched") return []
   if (problems.layout !== "measured") return [unchecked(problems.layout)]
   const unread = problems.unread ?? []
