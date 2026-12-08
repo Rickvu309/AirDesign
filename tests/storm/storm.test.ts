@@ -138,7 +138,7 @@ it("fails a default run when an agent call that sets a fill and then changes the
 })
 
 it("fails a default run when a data change binds a width a person set back to the style", async () => {
-  const finding = await caught(redrawRebindsWidth, 187)
+  const finding = await caught(redrawRebindsWidth, 228)
   expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["write-kept", "later-redraw", "box.w"])
 })
 

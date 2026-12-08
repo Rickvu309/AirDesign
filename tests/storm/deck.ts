@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { orderKeyBetween } from "@airdesign/doom"
-import { style } from "@airdesign/taste"
+import { style, variablesOf } from "@airdesign/taste"
 
 export const deckName = "storm"
 
@@ -55,6 +55,8 @@ export const start: doom.Edit = {
     { node: card, prop: "box", value: placed(0) },
     { node: frame, prop: "type", value: "frame" },
     { node: frame, prop: "parent", value: under(slide) },
+    { node: frame, prop: "radius", value: variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })["radius.card"] },
+    { node: frame, prop: "bound", value: { radius: "radius.card" } },
   ],
 }
 
