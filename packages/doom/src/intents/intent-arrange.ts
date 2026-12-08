@@ -12,7 +12,7 @@ import type { Layout } from "../layout.js"
 import type { Node } from "../doom.js"
 import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../doom-walk.js"
 import type { End } from "../geometry.js"
-import { measureWith } from "../measure.js"
+import { measureWith } from "../layout/measure.js"
 import {
   type Matrix,
   apply,
@@ -25,9 +25,9 @@ import {
   unfittedBox,
 } from "../matrix.js"
 import { wrapRotation } from "../angle.js"
-import { boundsOf, cornersOf, placeBoxes } from "../place-slide.js"
+import { boundsOf, cornersOf, placeBoxes } from "../layout/place-slide.js"
 import type { Box, LayoutBox, Point } from "../resolved.js"
-import { solveLayout } from "../solve-layout.js"
+import { solveLayout } from "../layout/solve-layout.js"
 
 type Op<K extends Intent["op"]> = Extract<Intent, { op: K }>
 type Boxes = ReadonlyMap<NodeId, LayoutBox> | undefined

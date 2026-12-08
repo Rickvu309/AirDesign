@@ -1,4 +1,4 @@
-import type { Measure } from "../measure.js"
+import type { Measure } from "../layout/measure.js"
 import { type OrderKey, orderKeyBetween } from "../order-key.js"
 import type { IntentRefusal } from "./intent-read.js"
 import type { NodeId } from "../ids.js"

@@ -7,7 +7,7 @@ import { invert } from "./invert.js"
 import { type RunEdit, type Undone, invertRun } from "./invert-run.js"
 import { landOn } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
-import type { Measure } from "../measure.js"
+import type { Measure } from "../layout/measure.js"
 import { type Refusal, isRefusal } from "../refusal.js"
 import { type LayerPositions, onStandingLayers } from "./standing-layers.js"
 

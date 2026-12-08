@@ -96,7 +96,7 @@ export const doomForms = [
     form: /Math\.max\(\s*\d[^\n]*iconStrokeDivisor/,
     field: "a typed floor for the icon stroke",
   },
-  { file: "packages/doom/src/resolve-paint.ts", form: /Opacity\s*=\s*0?\.\d/, field: "a typed shadow opacity" },
+  { file: "packages/doom/src/layout/resolve-paint.ts", form: /Opacity\s*=\s*0?\.\d/, field: "a typed shadow opacity" },
   { file: "packages/doom/src/painted-face.ts", form: /Weight\s*=\s*\d{3}\b/, field: "a typed painted weight" },
 ]
 

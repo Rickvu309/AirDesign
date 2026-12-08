@@ -1,3 +1,0 @@
-# An elbow line between two shapes crosses neither, leaving and entering each on its own side, unless a site is wedged in a narrow gap
-
-`packages/doom/src/line-route-sweep.test.ts` fails on any leg inside either true outline, or a route that leaves or arrives off its side. Two groups still cross, each only where a site sits in a narrow diagonal wedge: shapes turned off the quarter, and a level diamond onto a triangle. The sweep pins their counts and caps; the caps only go down. Pairs the sweep does not cover can still cross when the outlines are close and no level route exists, and no bound is promised for them.

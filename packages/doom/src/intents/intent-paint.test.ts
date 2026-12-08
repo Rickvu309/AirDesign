@@ -8,7 +8,7 @@ import type { Doom } from "../doom.js"
 import { hex, ids, land, sampleDeck } from "../testing/sample-deck.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
-import { resolvePaints } from "../resolve-paint.js"
+import { resolvePaints } from "../layout/resolve-paint.js"
 import { readPaint } from "../paint.js"
 import { testTheme } from "../testing/theme.js"
 

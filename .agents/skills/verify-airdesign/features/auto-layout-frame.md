@@ -6,4 +6,4 @@ After: group-elements
 
 ## Gotchas
 
-- A frame's `box` is its own place in its parent. With auto layout its children's places come from the solve (`packages/doom/src/solve-layout.ts`), so read them from the canvas, not from their stored `box`.
+- A frame's `box` is its own place in its parent. With auto layout its children's places come from the solve (`packages/doom/src/layout/solve-layout.ts`), so read them from the canvas, not from their stored `box`.

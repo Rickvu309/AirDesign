@@ -178,7 +178,7 @@ same(
   qualityCards,
 )
 for (const shared of [
-  "packages/doom/src/measure.ts",
+  "packages/doom/src/layout/measure.ts",
   "apps/api/src/start.ts",
   `${taste}/files/cards/line.json`,
   `${taste}/src/parts/quote.ts`,

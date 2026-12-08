@@ -197,7 +197,7 @@ same(
 )
 same(
   "the quality cards tests hash drawings Doom lays out, which the fit slack of PR 2038 changed",
-  ["packages/doom/src/measure.ts", "packages/doom/src/line-breaks.ts"].map(readByEveryQualityCardTest),
+  ["packages/doom/src/layout/measure.ts", "packages/doom/src/layout/line-breaks.ts"].map(readByEveryQualityCardTest),
   [true, true],
 )
 same(

@@ -1,4 +1,4 @@
-import type { Measure } from "../measure.js"
+import type { Measure } from "../layout/measure.js"
 import type { ResolvedLine } from "../resolved.js"
 import type { Text } from "../text.js"
 import type { Theme } from "../theme.js"

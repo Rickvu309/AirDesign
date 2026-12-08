@@ -5,9 +5,9 @@ import type { Px } from "../paint.js"
 import type { LayoutBox } from "../resolved.js"
 import type { Doom, Node } from "../doom.js"
 import { boxOf, childrenOf, deckNode, descendantsOf, isLaidOut, propOf } from "../doom-walk.js"
-import { measureWith } from "../measure.js"
+import { measureWith } from "../layout/measure.js"
 import type { Defaults, PlacementRules } from "./placement-rules.js"
-import { solveLayout } from "../solve-layout.js"
+import { solveLayout } from "../layout/solve-layout.js"
 import type { Theme } from "../theme.js"
 
 export type Area = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }

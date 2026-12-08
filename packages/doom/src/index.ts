@@ -1,7 +1,7 @@
 export { wrapDegrees, wrapRotation } from "./angle.js"
 export { applyEdit, countsOf, hasDeck, landEdit } from "./history/apply-edit.js"
-export { type Arrowhead, arrowhead, isCardinality } from "./arrowhead.js"
-export { bakeLayout, bakeTextLayers } from "./bake-layout.js"
+export { type Arrowhead, arrowhead, isCardinality } from "./layout/arrowhead.js"
+export { bakeLayout, bakeTextLayers } from "./layout/bake-layout.js"
 export { type StaleBinding, staleBindings } from "./bound.js"
 export { accentContrast, accentRatios, brandColor, readableAccent } from "./starts/brand-color.js"
 export { sameValue } from "./changing-writes.js"
@@ -66,7 +66,7 @@ export { type Replaced, type RunEdit, type Undone, readRunEdit, replacedBy } fro
 export { type NodeKind, lookFieldsOf, nodeKinds } from "./kind-fields.js"
 export { type LandBy, type Landing, land } from "./history/land.js"
 export { kindOf as layerKind } from "./layer-kind.js"
-export { placeArrowheads } from "./layout-arrowheads.js"
+export { placeArrowheads } from "./layout/layout-arrowheads.js"
 export {
   type LayoutProblem,
   type MissingGlyphs,
@@ -79,10 +79,10 @@ export {
 } from "./findings/layout-problems.js"
 export { type Align9, type Layout } from "./layout.js"
 export { bytesOf, limits } from "./limits.js"
-export { type FontFace, type FontWidths, fontFace } from "./line-breaks.js"
+export { type FontFace, type FontWidths, fontFace } from "./layout/line-breaks.js"
 export { holdsLineEnd } from "./line-end-holder.js"
-export { routeDistance, routeSpots } from "./line-ends.js"
-export { labelStyle, spotAlong } from "./line-label.js"
+export { routeDistance, routeSpots } from "./layout/line-ends.js"
+export { labelStyle, spotAlong } from "./layout/line-label.js"
 export { readLinkAddress } from "./link.js"
 export { deckPictures, imageAssets, liveClone, slideClone } from "./history/live-clone.js"
 export { liveRuns } from "./live-runs.js"
@@ -105,7 +105,7 @@ export {
   measureWith,
   measureWithLayout,
   textLooks,
-} from "./measure.js"
+} from "./layout/measure.js"
 export {
   type AcceptedMedia,
   type MediaType,
@@ -119,7 +119,7 @@ export {
 } from "./media/media-bytes.js"
 export { moveToSlide } from "./history/move-to-slide.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"
-export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./outline.js"
+export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./layout/outline.js"
 export {
   type Color,
   type ColorVar,
@@ -132,12 +132,12 @@ export {
   paletteColorVars,
 } from "./paint.js"
 export { familyOf, paintedFace, storedFace } from "./painted-face.js"
-export { type FadeLevel, type FadeStep, pathFadeSteps } from "./path-fades.js"
-export { type PathSegment, pathSegments } from "./path-segments.js"
+export { type FadeLevel, type FadeStep, pathFadeSteps } from "./layout/path-fades.js"
+export { type PathSegment, pathSegments } from "./layout/path-segments.js"
 export { type ImageCrop, type Natural, coverCrop, cropSides } from "./picture-crop.js"
 export { pictureFit } from "./intents/picture-fit.js"
 export { type PictureProblem, pictureProblems } from "./findings/picture-problems.js"
-export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"
+export { type Bounds, type Corners, type PlacedBox, placeBox } from "./layout/place-slide.js"
 export { type Draw, type PlaceholderVocabulary } from "./redact/placeholder-words.js"
 export { type PlacementRules } from "./intents/placement-rules.js"
 export {
@@ -148,7 +148,7 @@ export {
   shapeNames,
   siteSpot,
   textArea,
-} from "./preset-geometry.js"
+} from "./layout/preset-geometry.js"
 export { type NodeType, type PropName, type Props, type WriteKey, props } from "./props.js"
 export { readEdit } from "./read-write.js"
 export {
@@ -162,9 +162,9 @@ export {
   redactable,
 } from "./redact/redact-deck.js"
 export { type Secrets, leaks } from "./redact/redact-secrets.js"
-export { refitBox } from "./refit-box.js"
+export { refitBox } from "./layout/refit-box.js"
 export { type Expectation, type Refusal, isRefusal, refusalKinds } from "./refusal.js"
-export { resolveSlide, slideBackground } from "./resolve-slide.js"
+export { resolveSlide, slideBackground } from "./layout/resolve-slide.js"
 export {
   type Box,
   type Point,
@@ -179,7 +179,7 @@ export { slideKeyText } from "./slide-key.js"
 export { titleSlideWrites } from "./starts/slide-placeholders.js"
 export { slideGroups } from "./intents/slide-placement.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./starts/slide-starts.js"
-export { solveLayout } from "./solve-layout.js"
+export { solveLayout } from "./layout/solve-layout.js"
 export { type LayerPositions } from "./history/standing-layers.js"
 export { type SlideContent, type StartRules } from "./intents/start-rules.js"
 export { strokeDash } from "./stroke-dash.js"

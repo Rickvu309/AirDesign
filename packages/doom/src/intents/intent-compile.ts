@@ -13,7 +13,7 @@ import type { Write } from "../doom.js"
 import type { Doom } from "../doom.js"
 import { freeLineEnds } from "../history/freed-line-ends.js"
 import { namedWrites } from "./intent-named.js"
-import { measureWith } from "../measure.js"
+import { measureWith } from "../layout/measure.js"
 import type { PlacementRules } from "./placement-rules.js"
 import type { StartRules } from "./start-rules.js"
 

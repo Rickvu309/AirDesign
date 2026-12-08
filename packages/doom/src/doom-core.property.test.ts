@@ -7,13 +7,13 @@ import { onDeck, propOf } from "./doom-walk.js"
 import { doomFromTree } from "./history/doom-tree.js"
 import { foldToJson } from "./fold-json.js"
 import { applyEdit, countsOf, isRefusal, nodeId, rev, type Doom, type Write } from "./index.js"
-import { measureWith } from "./measure.js"
+import { measureWith } from "./layout/measure.js"
 import { noPlaceholders, redactDeck } from "./redact/redact-deck.js"
 import { box, create, ids, land, once, person, place, sampleDeck, textOf } from "./testing/sample-deck.js"
 import { plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
 import { seededDraw, testVocabulary } from "./testing/placeholder-vocabulary.js"
 import { rules } from "./testing/problem-rules.js"
-import { estimateAdvance } from "./text-estimate.js"
+import { estimateAdvance } from "./layout/text-estimate.js"
 
 const layers = [ids.card, ids.side, ids.title, ids.caption] as const
 const frames = [ids.slide, ids.card, ids.side] as const

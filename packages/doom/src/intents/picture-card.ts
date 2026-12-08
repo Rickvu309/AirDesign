@@ -4,8 +4,8 @@ import type { Doom, Node } from "../doom.js"
 import { parentOf, propOf } from "../doom-walk.js"
 import { slideBase } from "../findings/layout-contrast.js"
 import type { Color } from "../paint.js"
-import { resolvePaints } from "../resolve-paint.js"
-import { slideBackground } from "../resolve-slide.js"
+import { resolvePaints } from "../layout/resolve-paint.js"
+import { slideBackground } from "../layout/resolve-slide.js"
 
 const nearWhite = 1.2
 
