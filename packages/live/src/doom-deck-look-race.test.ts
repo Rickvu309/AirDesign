@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { applyValuing, sharedFoldJson } from "@airdesign/doom/testing"
 import { placementRules, startRules, style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
-import { deckNode, frame, start, tabs } from "./testing/offline-tabs.js"
+import { card, deckNode, frame, start, tabs } from "./testing/offline-tabs.js"
 
 const wide = { w: 1920, h: 1080 }
 const standard = { w: 1440, h: 1080 }
@@ -206,4 +206,58 @@ it("refuses a deck's own value from a tab, and from the server's edit route, lea
   expect(whole).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
   const after = await remote.open({ deck: "replay" })
   expect(after).toEqual(before)
+})
+
+const raw: doom.Edit = { ...bound, writes: [...bound.writes, { node: card, prop: "radius", value: 8 }] }
+
+it("heals only bound fields, leaving a layer's own radius as it was", async () => {
+  const { cut, mine, theirs, remote } = await tabs(raw)
+  cut.off = true
+  look(mine, { op: "variables", theme: themeOf("consulting") })
+  look(theirs, { op: "variables", theme: themeOf("editorial") })
+  expect(await theirs.sync()).toEqual({ ok: true })
+  cut.off = false
+  await settle(mine, theirs)
+  const server = await remote.open({ deck: "replay" })
+  if (!server.ok) throw new Error("no deck")
+  expect(doom.propOf(server.fold.nodes.get(frame), "radius")).toBe(
+    variablesOf(themeOf("consulting"), wide)["radius.card"],
+  )
+  expect(doom.propOf(server.fold.nodes.get(card), "radius")).toBe(8)
+  expect(stale(server.fold)).toEqual([])
+})
+
+it("leaves a hand write that lands before the heal as it was", async () => {
+  const { cut, mine, theirs, remote, inFlight } = await tabs(raw)
+  cut.off = true
+  look(mine, { op: "variables", theme: themeOf("consulting") })
+  look(theirs, { op: "variables", theme: themeOf("editorial") })
+  expect(await theirs.sync()).toEqual({ ok: true })
+  inFlight.before = async () => {
+    inFlight.before = async () => {
+      const held = await remote.open({ deck: "replay" })
+      if (!held.ok) throw new Error("no deck")
+      const writes: readonly doom.Write[] = [
+        { node: frame, prop: "radius", value: 7 },
+        {
+          node: frame,
+          prop: "bound",
+          value: { "box.w": "layout.region.body.w" },
+          base: held.fold.revs.get(frame)?.get("bound"),
+        },
+      ]
+      const author = { kind: "person", id: "agent" } as const
+      expect(await remote.edit({ deck: "replay", edit: { once: "hand", author, writes } })).toMatchObject({ ok: true })
+    }
+  }
+  cut.off = false
+  await settle(mine, theirs)
+  const server = await remote.open({ deck: "replay" })
+  if (!server.ok) throw new Error("no deck")
+  expect(doom.propOf(server.fold.nodes.get(frame), "radius")).toBe(7)
+  expect(doom.propOf(server.fold.nodes.get(frame), "bound")).toEqual({ "box.w": "layout.region.body.w" })
+  expect(doom.propOf(server.fold.nodes.get(card), "radius")).toBe(8)
+  expect(stale(server.fold)).toEqual([])
+  expect(sharedFoldJson(mine.view())).toEqual(sharedFoldJson(server.fold))
+  expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(server.fold))
 })
