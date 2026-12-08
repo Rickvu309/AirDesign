@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
 
-import { descendantsOf, isLive, onDeck, parentOf, propOf } from "./doom-walk.js"
-import type { Doom } from "./doom.js"
-import { foldToJson, readFold } from "./fold-json.js"
-import type { NodeId } from "./ids.js"
-import { layoutProblems } from "./layout-problems.js"
+import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../doom-walk.js"
+import type { Doom } from "../doom.js"
+import { foldToJson, readFold } from "../fold-json.js"
+import type { NodeId } from "../ids.js"
+import { layoutProblems } from "../layout-problems.js"
 import { placeholderMaker } from "./placeholder-words.js"
 import {
   type Paragraphs,
@@ -15,15 +15,15 @@ import {
   redactable,
   redactionRules,
 } from "./redact-deck.js"
-import { accepts, nodeTypes } from "./props.js"
+import { accepts, nodeTypes } from "../props.js"
 import { dataPath } from "./redact-chart.js"
-import { seededDraw, testVocabulary } from "./testing/placeholder-vocabulary.js"
-import { doomFromTree } from "./doom-tree.js"
-import { measureWith } from "./measure.js"
-import { plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
-import { estimateAdvance } from "./text-estimate.js"
-import { type CorpusDeck, privacyCorpus } from "./testing/privacy-corpus.js"
-import { rules } from "./testing/problem-rules.js"
+import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
+import { doomFromTree } from "../doom-tree.js"
+import { measureWith } from "../measure.js"
+import { plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
+import { estimateAdvance } from "../text-estimate.js"
+import { type CorpusDeck, privacyCorpus } from "../testing/privacy-corpus.js"
+import { rules } from "../testing/problem-rules.js"
 
 const printable = Array.from({ length: 95 }, (_, at) => String.fromCharCode(32 + at))
 const advances = Object.fromEntries(printable.map((char) => [char, estimateAdvance(char)]))

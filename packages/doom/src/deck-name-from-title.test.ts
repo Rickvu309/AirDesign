@@ -4,7 +4,7 @@ import { agentDeck, apply, build, minter, runName } from "./testing/agent-fixtur
 import { compileIntents } from "./intent-edit.js"
 import { readIntent } from "./intent-read.js"
 import { agent, ids } from "./testing/sample-deck.js"
-import { titleSlideWrites } from "./slide-placeholders.js"
+import { titleSlideWrites } from "./starts/slide-placeholders.js"
 import { applyEdit, isRefusal, orderKeyBetween, rev, type Doom, type NodeId, type Write } from "./index.js"
 import { invert } from "./invert.js"
 import { childrenOf, propOf, slidesOf } from "./doom-walk.js"

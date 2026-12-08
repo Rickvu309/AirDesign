@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { graphemeCount, placeholderMaker } from "./placeholder-words.js"
-import { seededDraw, testVocabulary } from "./testing/placeholder-vocabulary.js"
+import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
 
 const placeholderWords = (chars: string, seed = 1) => placeholderMaker(testVocabulary, seededDraw(seed))(chars)
 

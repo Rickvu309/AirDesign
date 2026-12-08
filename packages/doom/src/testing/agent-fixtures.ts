@@ -5,7 +5,7 @@ import { type NodeId, type Doom, type Write, applyEdit, isRefusal, nodeId, rev }
 import { agent, once, sampleDeck } from "./sample-deck.js"
 import { childrenOf, slidesOf } from "../doom-walk.js"
 import { doomFromTree } from "../doom-tree.js"
-import { titleOnlyWrites } from "../slide-placeholders.js"
+import { titleOnlyWrites } from "../starts/slide-placeholders.js"
 import { defaults, placement } from "./placement-rules.js"
 import { starts } from "./start-rules.js"
 import { testTheme } from "./theme.js"

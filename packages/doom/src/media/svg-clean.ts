@@ -1,7 +1,7 @@
-import { limits } from "./limits.js"
+import { limits } from "../limits.js"
 import type { PixelSize } from "./media-bytes.js"
 import { readMarkup, writeMarkup, type MarkupElement, type MarkupNode, type MarkupRefusal } from "./svg-markup.js"
-import { utf8Bytes, utf8Text } from "./utf8.js"
+import { utf8Bytes, utf8Text } from "../utf8.js"
 
 export type CleanSvg =
   | { readonly ok: true; readonly bytes: Uint8Array; readonly size: PixelSize }

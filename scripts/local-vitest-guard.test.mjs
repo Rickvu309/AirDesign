@@ -24,7 +24,7 @@ const inventory = [
   "packages/agent/src/kit-copy.test.ts",
   "packages/agent/src/skill-tools.test.ts",
   "packages/agent/src/taste-fitness.test.ts",
-  "packages/doom/src/media-bytes.test.ts",
+  "packages/doom/src/media/media-bytes.test.ts",
   "packages/doom/src/undo.test.ts",
   "packages/taste/src/block-glyphs/a.test.ts",
   "packages/taste/src/block-glyphs/b.test.ts",
@@ -194,7 +194,7 @@ same("real vitest run with spoofed CI=true still exits non-zero locally", spoofe
 
 const listRun = spawnSync(
   process.execPath,
-  [vitestBin, "list", "--filesOnly", "packages/doom/src/media-bytes.test.ts"],
+  [vitestBin, "list", "--filesOnly", "packages/doom/src/media/media-bytes.test.ts"],
   {
     cwd: root,
     env: cleanEnv,

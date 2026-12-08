@@ -1,4 +1,4 @@
-import type { AxisPlace, Scale } from "./layout.js"
+import type { AxisPlace, Scale } from "../layout.js"
 import type { Draw } from "./placeholder-words.js"
 
 export type Axes = { readonly x?: Rescale; readonly y?: Rescale }

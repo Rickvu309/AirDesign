@@ -1,19 +1,19 @@
-import { applyEdit } from "./apply-edit.js"
-import { deckOf as deckLook } from "./deck-of.js"
-import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "./doom-walk.js"
-import { type Author, type Doom, type Node, type Write, emptyDoom } from "./doom.js"
-import { type NodeId, readNodeId, rev } from "./ids.js"
-import { type LayoutProblem, type ProblemRules, layoutProblems } from "./layout-problems.js"
-import { limits } from "./limits.js"
-import type { Measure } from "./measure.js"
-import type { Paint } from "./paint.js"
-import type { Geometry } from "./geometry.js"
-import type { Layout, PlotPlace } from "./layout.js"
+import { applyEdit } from "../apply-edit.js"
+import { deckOf as deckLook } from "../deck-of.js"
+import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../doom-walk.js"
+import { type Author, type Doom, type Node, type Write, emptyDoom } from "../doom.js"
+import { type NodeId, readNodeId, rev } from "../ids.js"
+import { type LayoutProblem, type ProblemRules, layoutProblems } from "../layout-problems.js"
+import { limits } from "../limits.js"
+import type { Measure } from "../measure.js"
+import type { Paint } from "../paint.js"
+import type { Geometry } from "../geometry.js"
+import type { Layout, PlotPlace } from "../layout.js"
 import { type Axes, axisPlace, dataPath, rescaleOf } from "./redact-chart.js"
 import { freshIds } from "./fresh-ids.js"
-import type { Bound, NodeType, PropName } from "./props.js"
-import type { Theme } from "./theme.js"
-import { isRefusal } from "./refusal.js"
+import type { Bound, NodeType, PropName } from "../props.js"
+import type { Theme } from "../theme.js"
+import { isRefusal } from "../refusal.js"
 import { type Secrets, fitsName, fitsPart, leaks, secretsOf } from "./redact-secrets.js"
 import {
   type Draw,
@@ -22,8 +22,8 @@ import {
   placeholderMaker,
   shortened,
 } from "./placeholder-words.js"
-import { solveLayout } from "./solve-layout.js"
-import type { Text } from "./text.js"
+import { solveLayout } from "../solve-layout.js"
+import type { Text } from "../text.js"
 
 export type Paragraphs = readonly (readonly string[])[]
 export type RedactText = { readonly node: NodeId; readonly slide: number | null; readonly paragraphs: Paragraphs }
