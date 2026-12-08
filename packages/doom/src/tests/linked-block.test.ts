@@ -204,7 +204,7 @@ describe("an undo links a block again only when nobody has since changed it in a
   })
 
   it("leaves a block detached when a person moved a layer in it after an agent run that detached it", () => {
-    const { doom, root, value, delta } = placedBlock()
+    const { doom, value, delta } = placedBlock()
     const removed = by(doom, agent(runName), [{ node: delta, prop: "parent", value: null }])
     const moved = by(removed.after, person, [{ node: value, prop: "box", value: spot(40, 24, 200, 96) }])
     const writes = runUndone(doom, moved.after, removed.edit)

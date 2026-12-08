@@ -67,7 +67,7 @@ it("lets an undo keep a layer a block the edit made holds when someone else has 
     ],
   }
   const gone = { ...first, nodes: new Map([...first.nodes].filter(([node]) => node !== frame && node !== card)) }
-  const placed = landed(first, "mine", made.writes)
+  const placed = landed(first, "mine", [...made.writes])
   const mine = { ...made, before: gone, seen: placed.rev - 1 }
   expect(unrestored(mine, placed, placed)?.detail).toBe(`${frame} made by the edit still shows`)
   const detached = landed(placed, "theirs", [{ node: frame, prop: "origin", value: null }], "b")
