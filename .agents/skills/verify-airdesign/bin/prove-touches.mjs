@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
 import { tail } from "./prove-readers.mjs"
@@ -66,20 +66,23 @@ export const isDoorShaped = (text) => doorShape.test(text)
 
 const regenEntry = "tooling/regen/regen.mjs"
 const regenTools = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
-const relativeImports = (text) =>
-  [...text.matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map((found) => found[1])
+const relativeImports = (text, file) =>
+  [...text.matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map((found) =>
+    path.posix.join(path.posix.dirname(file), found[1]),
+  )
 
-export const generatorSources = (repo) => {
+export const importClosure = (repo, entries, follow = relativeImports) => {
   const seen = new Set()
   const visit = (file) => {
-    if (seen.has(file) || !existsSync(path.join(repo, file))) return
+    if (seen.has(file) || !existsSync(path.join(repo, file)) || !statSync(path.join(repo, file)).isFile()) return
     seen.add(file)
-    for (const specifier of relativeImports(readFileSync(path.join(repo, file), "utf8")))
-      visit(path.posix.join(path.posix.dirname(file), specifier))
+    for (const next of follow(readFileSync(path.join(repo, file), "utf8"), file)) visit(next)
   }
-  visit(regenEntry)
-  return new Set([...seen, ...regenTools])
+  for (const entry of entries) visit(entry)
+  return seen
 }
+
+export const generatorSources = (repo) => new Set([...importClosure(repo, [regenEntry]), ...regenTools])
 
 export const unexplained = (ctx, files, made = noneMade) => {
   if (files.length === 0) return { explained: [], generated: [], left: [] }

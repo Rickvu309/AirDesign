@@ -7,6 +7,7 @@ import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
 import { heldPull, unlessHeld } from "../../../../tooling/where/held.mjs"
+import { refuseSelfEdit } from "./prove-judges.mjs"
 import { touches } from "./prove-touches.mjs"
 import { processGroup, withinTimeout } from "./prove-exec.mjs"
 import { batchSize, capSeconds, chunks, listCommand, reachedTests, shown } from "./prove-reached.mjs"
@@ -364,6 +365,8 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     err.write("prove: commit or remove your changes first; prove proves HEAD, and git status shows more\n")
     return 2
   }
+  const refused = refuseSelfEdit({ flags, repo, base, git, out })
+  if (refused !== undefined) return refused
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
   const ctx = { ...flags, repo, base, git, scratch, ran: {} }
