@@ -1,4 +1,5 @@
 import type { Definition, DrawPart, Layer, Parts } from "../definition.js"
+import featureCardsData from "./definitions/feature-cards.json" with { type: "json" }
 import heroPicture from "./definitions/hero-picture.json" with { type: "json" }
 import cloudZone from "./definitions/kit-cloud-zone.json" with { type: "json" }
 import coBrandHeader from "./definitions/kit-co-brand-header.json" with { type: "json" }
@@ -24,6 +25,8 @@ export const definitions: Readonly<Record<string, Definition>> = {
   statement: statement as unknown as Definition,
 }
 
+export const featureCards = featureCardsData as unknown as Definition
+
 export const prototypeTrees = expanded as unknown as Readonly<
   Record<string, readonly { readonly given: Readonly<Record<string, unknown>>; readonly tree: Layer }[]>
 >
@@ -40,7 +43,7 @@ const drawn =
     }
   }
 
-const codeParts = new Set(["caption", "card", "header", "kicker", "picture-mask"])
+const codeParts = new Set(["caption", "card", "header", "icon-badge", "kicker", "picture-mask"])
 
 export const parts: Parts = (name) => (codeParts.has(name) ? drawn(name) : undefined)
 

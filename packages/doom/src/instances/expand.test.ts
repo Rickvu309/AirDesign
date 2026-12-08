@@ -176,7 +176,7 @@ describe("hostile definitions", () => {
       definition: "listed",
       kind: "block",
       v: 1,
-      props: { items: { type: "list", of: { type: "text", default: "" }, default: [], most: 10_000 } },
+      props: { items: { type: "list", of: { type: "text", default: "" }, default: [], most: limits.elements } },
       root: { type: "frame", name: "List", children: [{ $repeat: "items", key: ".", node }] },
     }) as Definition
   const items = (count: number) => Array.from({ length: count }, (_, at) => `Item ${String(at)}`)

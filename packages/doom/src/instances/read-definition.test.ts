@@ -108,7 +108,7 @@ describe("readDefinition", () => {
       "a pattern, which has no matcher safe from slow expressions yet",
       { ...base, props: { title: { type: "text", default: "", pattern: "((a*)*)*b" } } },
       "props.title.pattern",
-      { code: "one-of", options: ["type", "default", "required", "lines", "words"] },
+      { code: "one-of", options: ["type", "default", "required", "lines", "words", "description"] },
     ],
     [
       "a __proto__ key in a layer's props",

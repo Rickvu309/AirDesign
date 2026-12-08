@@ -6,11 +6,16 @@ import {
   type Expr,
   type InstanceFault,
   instanceLimits,
+  isRecordList,
+  type Item,
   type Layer,
   type LayerNode,
+  type ListSlot,
   type PartNode,
   type Parts,
   type RepeatNode,
+  type Slot,
+  type Subject,
   type Value,
   type When,
 } from "./definition.js"
@@ -18,6 +23,7 @@ import { caught, oneOf, refuse } from "./refused.js"
 import { slotValues } from "./slot-values.js"
 
 type Scope = {
+  readonly slots: Readonly<Record<string, Slot>>
   readonly values: Readonly<Record<string, unknown>>
   readonly parts: Parts | undefined
   readonly chain: readonly string[]
@@ -40,12 +46,23 @@ function slotOf(scope: Scope, name: string): unknown {
     : refuse("definition", name, oneOf(Object.keys(scope.values)))
 }
 
-const sizeOf = (found: unknown): number =>
-  typeof found === "string"
-    ? bytesOf(found)
-    : Array.isArray(found)
-      ? found.reduce((sum: number, each: unknown) => sum + sizeOf(each), 1)
-      : 1
+function sizeOf(found: unknown): number {
+  if (typeof found === "string") return bytesOf(found)
+  if (Array.isArray(found)) return found.reduce((sum: number, each: unknown) => sum + sizeOf(each), 1)
+  if (typeof found !== "object" || found === null) return 1
+  const record = found as Readonly<Record<string, unknown>>
+  return Object.keys(record).reduce((sum, key) => sum + bytesOf(key) + sizeOf(record[key]), 1)
+}
+
+function itemOf(scope: Scope, field: true | string): unknown {
+  if (scope.item === undefined) return refuse("definition", String(field), { code: "inside-repeat" })
+  if (field === true) return scope.item
+  const item = scope.item as Item
+  return Object.hasOwn(item, field) ? item[field] : refuse("definition", field, oneOf(Object.keys(item)))
+}
+
+const subjectOf = (scope: Scope, subject: Subject): unknown =>
+  typeof subject === "string" ? slotOf(scope, subject) : itemOf(scope, subject.$item)
 
 function spent<T>(scope: Scope, found: T): T {
   if ((scope.count.bytes += sizeOf(found)) > limits.body)
@@ -58,7 +75,7 @@ const orElse = (found: unknown, fallback: Value | undefined, scope: Scope): unkn
 
 function evaluate(expr: Expr, scope: Scope): unknown {
   if ("$slot" in expr) return orElse(spent(scope, slotOf(scope, expr.$slot)), expr.else, scope)
-  if ("$item" in expr) return orElse(spent(scope, scope.item), expr.else, scope)
+  if ("$item" in expr) return orElse(spent(scope, itemOf(scope, expr.$item)), expr.else, scope)
   if ("$index" in expr) return (scope.index ?? 0) + expr.$index
   if ("$format" in expr) {
     const n = String((scope.index ?? 0) + 1)
@@ -85,9 +102,9 @@ function value(raw: Value, scope: Scope): unknown {
 
 function holds(when: When | undefined, scope: Scope): boolean {
   if (when === undefined) return true
-  if ("present" in when) return !empty(slotOf(scope, when.present))
-  if ("isNot" in when) return slotOf(scope, when.slot) !== when.isNot
-  return slotOf(scope, when.slot) === when.is
+  if ("present" in when) return !empty(subjectOf(scope, when.present))
+  if ("isNot" in when) return subjectOf(scope, when.slot) !== when.isNot
+  return subjectOf(scope, when.slot) === when.is
 }
 
 function counted(scope: Scope): void {
@@ -123,6 +140,7 @@ function dataPart(definition: Definition, given: unknown, scope: Scope): Layer {
     return refuse("definition", definition.definition, { code: "depth", most: instanceLimits.depth })
   const values = slotValues(definition, given)
   return expandNode(definition.root, {
+    slots: definition.props,
     values,
     parts: scope.parts,
     chain: [...scope.chain, definition.definition],
@@ -149,9 +167,10 @@ function part(node: PartNode, scope: Scope): Layer {
 
 function rows(node: RepeatNode, scope: Scope): readonly Layer[] {
   const items = slotOf(scope, node.$repeat) as readonly unknown[]
+  const slot = scope.slots[node.$repeat] as ListSlot
   const seen = new Set<string>()
   return items.flatMap((item, index) => {
-    const key = String(item)
+    const key = isRecordList(slot) ? (item as Item)[slot.key]! : String(item)
     if (seen.has(key)) refuse("props", `${node.$repeat}[${String(index)}]`, { code: "distinct" })
     seen.add(key)
     return expandNode(node.node, { ...scope, item, index, key }).map((each) => ({
@@ -170,7 +189,13 @@ function expandNode(node: DefinitionNode, scope: Scope): readonly Layer[] {
 export function expand(definition: Definition, props?: unknown, parts?: Parts): Expanded | InstanceFault {
   return caught(() => {
     const values = slotValues(definition, props)
-    const scope = { values, parts, chain: [definition.definition], count: { layers: 0, bytes: 0 } }
+    const scope = {
+      slots: definition.props,
+      values,
+      parts,
+      chain: [definition.definition],
+      count: { layers: 0, bytes: 0 },
+    }
     return { layer: expandNode(definition.root, scope)[0]!, props: values }
   })
 }
