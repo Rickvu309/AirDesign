@@ -103,6 +103,7 @@ git("config", "user.name", "a")
 write("src/big.ts", over)
 write("src/small.ts", 40)
 write("pnpm-lock.yaml", over)
+write("src/chart-art.ts", over)
 git("add", "-A")
 git("commit", "--quiet", "-m", "base")
 git("update-ref", "refs/remotes/origin/main", "HEAD")
@@ -179,6 +180,14 @@ same(
 )
 fs.rmSync(path.join(repo, "src/unrelated.ts"))
 write("src/big.ts", over)
+fs.renameSync(path.join(repo, "src/chart-art.ts"), path.join(repo, "src/chart.ts"))
+const unheld = run()
+same(
+  "a file the limit leaves out that moves to a held name counts as new",
+  [unheld.status, unheld.output.split(", and")[1]?.split(".")[0]],
+  [1, " this change adds 5001"],
+)
+fs.renameSync(path.join(repo, "src/chart.ts"), path.join(repo, "src/chart-art.ts"))
 git("update-ref", "-d", "refs/remotes/origin/main")
 same("a clone with no origin/main passes", run().status, 0)
 
