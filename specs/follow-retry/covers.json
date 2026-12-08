@@ -4,14 +4,14 @@
     {
       "file": "packages/live/src/doom-follow.ts",
       "names": ["followDoom"],
-      "digest": "20f1ad40ee1e",
-      "blob": "6477369a9803e70e5a952789e7db08606bad7adf"
+      "digest": "e64ce0887c56",
+      "blob": "1e070523ac3626102acac68cfbb3b2ce24061676"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "37d31f75a922",
-      "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
+      "digest": "53cc7b63a6f2",
+      "blob": "7b916553f9a3ec37598bc78888808fad8382b058"
     },
     {
       "file": "packages/live/src/doom-reach.ts",

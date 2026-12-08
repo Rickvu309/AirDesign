@@ -4,14 +4,14 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "37d31f75a922",
-      "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
+      "digest": "53cc7b63a6f2",
+      "blob": "7b916553f9a3ec37598bc78888808fad8382b058"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
       "names": ["catchDoom", "foldCaught"],
       "digest": "067a4545ad8e",
-      "blob": "6477369a9803e70e5a952789e7db08606bad7adf"
+      "blob": "1e070523ac3626102acac68cfbb3b2ce24061676"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
@@ -41,7 +41,7 @@
       "file": "packages/doom/src/history/land.ts",
       "names": ["landOn"],
       "digest": "da3592b45ea9",
-      "blob": "5370ffa0f8588645bc341692f068f11c4f08b97e"
+      "blob": "037f11417bb47de8ffc10eca02a1c1052243d240"
     }
   ]
 }

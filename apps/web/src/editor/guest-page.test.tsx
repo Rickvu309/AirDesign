@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
+import { productCopy } from "@/copy/product-copy"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { readGuestDeck, type GuestDeck } from "./guest-deck"
 import { GuestView } from "./guest-page"
@@ -59,6 +60,13 @@ describe("the page a signed-out guest sees", () => {
     expect(html).toContain(sharedDeckCopy.closedTitle)
     expect(html).toMatch(new RegExp(`href="${signIn.replace("?", "\\?")}"[^>]*>${sharedDeckCopy.signIn}</a>`))
     expect(html).not.toContain("Q3 board review")
+  })
+
+  it("offers Reload instead of sign in when newer code wrote the deck", () => {
+    const html = page({ ok: false, newer: true })
+    expect(html).toContain(productCopy.newerVersionPage)
+    expect(html).toMatch(new RegExp(`<button[^>]*>${productCopy.reload}</button>`))
+    expect(html).not.toContain(sharedDeckCopy.signIn)
   })
 
   it("shows a blank busy page while it loads", () => {

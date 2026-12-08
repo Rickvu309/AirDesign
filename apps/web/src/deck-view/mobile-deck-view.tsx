@@ -13,6 +13,7 @@ import {
 } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraTarget } from "@/aira/aira-target"
+import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -27,7 +28,7 @@ import { composing } from "@/lib/composing"
 import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
-import { reloadOnce } from "@/lib/newer-build"
+import { reloadOnce, useNewerReload } from "@/lib/newer-build"
 import { usePageMark } from "@/lib/page-mark"
 import { DeckSaveLine } from "./deck-save-line"
 import { GuestPage } from "@/editor/guest-page"
@@ -91,6 +92,8 @@ function AiraLayout({
   readonly focusOnOpen: boolean
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
+  const [working, setWorking] = useState(false)
+  const stuck = useNewerReload(client, working)
   const { assetUrl } = useAssetUrls(client.deck, view)
   useSlideScreenshots(client, assetUrl)
   const slides = useMemo(() => doom.slidesOf(view).map((slide) => slide.id), [view])
@@ -228,6 +231,7 @@ function AiraLayout({
               target={target}
               hasSlides={slides.length > 0}
               welcome="docked"
+              onWorking={setWorking}
               slides={slides}
               onSlide={(slide) => {
                 setGrid(false)
@@ -236,6 +240,15 @@ function AiraLayout({
             />
           </div>
         </div>
+        {stuck ? (
+          <div className={cn("absolute inset-x-0 top-3 z-10 flex justify-center", space)} data-phone-newer>
+            <ActionPill
+              text={productCopy.newerVersion}
+              action={productCopy.reload}
+              onAct={() => void client.saved().then(() => window.location.reload())}
+            />
+          </div>
+        ) : null}
         {grid ? (
           <PhoneSlideGrid
             view={view}

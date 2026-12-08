@@ -1,3 +1,4 @@
+import { stampFormat, deckFormat } from "@airdesign/catalog"
 import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -87,19 +88,19 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
       const keys = slides.map((slide) => ({ slide, key: keyOf(slide) }))
       const first = await send(made.deck, rev, { keys, images: [] }, cookie)
-      expect(first.json).toEqual({ ok: true, deck: made.deck, missing: [] })
+      expect(first.json).toEqual(stampFormat({ ok: true, deck: made.deck, missing: [] }))
       const [slide] = slides
       const pending = read(client, made.deck, { slide })
       await expect
         .poll(async () => (await send(made.deck, rev, { keys, images: [] }, cookie)).json)
-        .toEqual({ ok: true, deck: made.deck, missing: [slide] })
+        .toEqual(stampFormat({ ok: true, deck: made.deck, missing: [slide] }))
       const next = await send(
         made.deck,
         rev,
         { keys, images: [{ slide, key: keyOf(slide!), type: "image/jpeg", data: shot }] },
         cookie,
       )
-      expect(next.json).toEqual({ ok: true, deck: made.deck, missing: [] })
+      expect(next.json).toEqual(stampFormat({ ok: true, deck: made.deck, missing: [] }))
       const answer = await pending
       expect(answer.isError).not.toBe(true)
       const blocks = answer.content as readonly Block[]
@@ -146,6 +147,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       await new Promise((resolve) => setTimeout(resolve, 60))
       const reading = read(client, made.deck, { slide: slides[0] })
       expect((await following).json).toEqual({
+        format: deckFormat,
         ok: true,
         deck: made.deck,
         rev,
@@ -167,9 +169,11 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       const reading = read(client, made.deck, { slide: slides[0] })
       await new Promise((resolve) => setTimeout(resolve, 40))
       const next = ask(base, "POST", "/doom/since", { deck: made.deck, rev, wait: true }, cookie)
-      expect((await next).json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [], screenshots: true })
+      expect((await next).json).toEqual(
+        stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [], screenshots: true }),
+      )
       const told = ask(base, "POST", "/doom/since", { deck: made.deck, rev, screenshots: true }, cookie)
-      expect((await told).json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [] })
+      expect((await told).json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
       await reading
     } finally {
       await client.close()
@@ -227,7 +231,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       expect((answer.structuredContent as { note: string }).note).toContain("none is open")
       expect((answer.content as readonly Block[]).some((block) => block.type === "image")).toBe(false)
       const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
-      expect(told.json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [] })
+      expect(told.json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
     } finally {
       await client.close()
     }

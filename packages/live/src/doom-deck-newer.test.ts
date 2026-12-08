@@ -1,6 +1,6 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { expect, it } from "vitest"
+import { expect, it, vi } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
@@ -111,4 +111,43 @@ it("stops a read-only view at newer code's answer instead of asking again", asyn
   const stop = new AbortController()
   expect(await opened.deck.follow(stop.signal)).toBe("newer")
   expect(old.asked).toBe(2)
+})
+
+it("answers saved only after the device has written the last edit, and says so when it could not", async () => {
+  const shared = memoryDoomRemote(start)
+  const old = deployedLater(shared)
+  const device = memoryStorage()
+  const held: (() => void)[] = []
+  let refuse = false
+  const storage = {
+    ...device,
+    write: (changed: Parameters<typeof device.write>[0]) =>
+      new Promise<void>((done, failed) => {
+        held.push(() => (refuse ? failed(new Error("full")) : void device.write(changed).then(done)))
+      }),
+  }
+  const made = createDoomDeck(old, "slow", { client: "a", storage })
+  await new Promise((done) => setTimeout(done, 0))
+  for (let write = held.shift(); write !== undefined; write = held.shift()) write()
+  const opened = await made
+  if (!opened.ok) throw new Error("create")
+  old.newer = true
+  const pushed = opened.deck.push([{ node: card, prop: "name", value: "Slow" }])
+  if (!pushed.ok || !("once" in pushed)) throw new Error("push")
+  await opened.deck.sync()
+  let answered: boolean | undefined
+  void opened.deck.saved().then((kept) => {
+    answered = kept
+  })
+  await new Promise((done) => setTimeout(done, 0))
+  expect(answered).toBeUndefined()
+  expect(device.saved()?.queue.map((each) => each.edit.once)).not.toContain(pushed.once)
+  for (let write = held.shift(); write !== undefined; write = held.shift()) write()
+  await vi.waitFor(() => expect(answered).toBe(true))
+  expect(device.saved()?.queue.map((each) => each.edit.once)).toContain(pushed.once)
+  refuse = true
+  opened.deck.push([{ node: card, prop: "name", value: "Lost" }])
+  const failing = opened.deck.saved()
+  for (let write = held.shift(); write !== undefined; write = held.shift()) write()
+  expect(await failing).toBe(false)
 })

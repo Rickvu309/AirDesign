@@ -1,6 +1,7 @@
+import { deckFormat } from "@airdesign/catalog"
 import { doomFromTree } from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { memoryDoomRemote, type DeckStatus } from "@airdesign/live"
+import { memoryDoomRemote, type DeckStatus, type DoomRemote } from "@airdesign/live"
 import { act, lazy, Suspense } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, onTestFinished, vi } from "vitest"
@@ -62,6 +63,8 @@ beforeAll(async () => {
     document: browser.document,
     navigator: browser.navigator,
     HTMLElement: browser.HTMLElement,
+    HTMLInputElement: browser.HTMLInputElement,
+    HTMLTextAreaElement: browser.HTMLTextAreaElement,
     Element: browser.Element,
     Node: browser.Node,
     ResizeObserver: class {
@@ -118,8 +121,7 @@ function holdUprightTablet() {
   })
 }
 
-async function open() {
-  const remote = memoryDoomRemote(grown.edit)
+async function open(remote: DoomRemote = memoryDoomRemote(grown.edit)) {
   expect((await remote.create({ deck: id })).ok).toBe(true)
   await act(async () =>
     root.render(
@@ -228,4 +230,44 @@ it("sends a signed-out visitor to sign in when the guest read fails", async () =
   const onSignIn = vi.fn()
   await openSignedOut(onSignIn)
   await vi.waitFor(() => expect(onSignIn).toHaveBeenCalledOnce(), { timeout: 10_000 })
+})
+
+it("waits for the person to stop typing to Aira before it reloads onto newer code, then says so", async () => {
+  vi.stubGlobal("sessionStorage", browser.sessionStorage)
+  browser.sessionStorage.setItem("airdesign.reloaded-for", String(deckFormat))
+  onTestFinished(() => browser.sessionStorage.clear())
+  const shared = memoryDoomRemote(grown.edit)
+  let deployed = false
+  const newer = { ok: false, refusal: "newer" } as const
+  const remote: DoomRemote = {
+    ...shared,
+    since: async (body, signal) => {
+      const answer = await shared.since(body, signal)
+      return deployed ? newer : answer
+    },
+  }
+  await open(remote)
+  const field = host.querySelector<HTMLTextAreaElement>("textarea[aria-label]")
+  if (field === null) throw new Error("no Ask Aira field")
+  await act(async () => field.focus())
+  deployed = true
+  await act(async () => {
+    await shared.edit({
+      deck: id,
+      edit: {
+        once: "elsewhere",
+        author: { kind: "person", id: "other" },
+        writes: [{ node: grown.slides[0]!, prop: "name", value: "Moved" }],
+      },
+    })
+  })
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)))
+  expect(host.querySelector("[data-phone-newer]")).toBeNull()
+  await act(async () => field.blur())
+  await vi.waitFor(
+    () => expect(host.querySelector("[data-phone-newer]")?.textContent).toContain(productCopy.newerVersion),
+    {
+      timeout: 5_000,
+    },
+  )
 })

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { doomRoutes } from "@airdesign/catalog"
+import { doomRoutes, stampFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
 import { Client } from "pg"
@@ -94,7 +94,7 @@ it("limits discard undo to untouched inserted rows in the caller's deck", async 
   const deck = await made()
   const other = await made(stranger.cookie)
   expect((await send(other, calendar, stranger.cookie)).json).toMatchObject({ ok: true, rev: 2 })
-  expect((await send(other, [discard])).json).toEqual({ ok: false, refusal: "owner" })
+  expect((await send(other, [discard])).json).toEqual(stampFormat({ ok: false, refusal: "owner" }))
   expect((await send(deck, [discard])).json).toMatchObject({ ok: false, refusal: "edit", refused: "missing" })
   expect((await send(deck, calendar)).json).toMatchObject({ ok: true, rev: 2 })
   const { base: _base, ...unbased } = discard
