@@ -90,6 +90,7 @@ const wire = (raw: unknown): unknown => JSON.parse(JSON.stringify(raw))
 export function memoryDoomRemote(
   start: doom.Edit,
   landFirst: (fold: doom.Doom, first: doom.Landed) => doom.Doom | doom.Refusal = doom.applyEdit,
+  door: { readonly values?: true } = {},
 ): DoomRemote {
   const decks = new Map<string, Stored>()
   const refusal = (name: "deck" | "cursor" | "payload") => ({ ok: false, refusal: name }) as const
@@ -163,6 +164,7 @@ export function memoryDoomRemote(
         accepting: true,
         counts: () => doom.countsOf(stored.fold),
         deck: () => doom.hasDeck(stored.fold),
+        ...door,
       })
       if (doom.isRefusal(landing)) return { ok: false, refusal: "edit", ...landing }
       const next = landing.doom
