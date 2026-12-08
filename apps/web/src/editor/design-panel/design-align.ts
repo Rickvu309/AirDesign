@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { Bounds, Point, SlideGeometry } from "@/editing/slide-geometry"
-import { moveWrites } from "./canvas-gestures/index"
+import { moveWrites } from "../canvas-gestures/index"
 
 export type AlignTo = "left" | "center" | "right" | "top" | "middle" | "bottom"
 export type DistributeAcross = "horizontal" | "vertical"

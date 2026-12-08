@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { designCopy } from "@/copy/design-copy"
 import { pictureCopy } from "@/copy/picture-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { pickPicture } from "@/editor/picture-picker"
+import { pickPicture } from "./picture-picker"
 
 export function ElementTitleActions({
   onMatch,

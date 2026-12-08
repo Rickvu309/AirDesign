@@ -10,7 +10,7 @@ import { composing } from "@/lib/composing"
 import { stepHighlight, type HighlightKey } from "./actions-highlight"
 import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-results"
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
-import { pickPicture } from "./picture-picker"
+import { pickPicture } from "./design-panel/index"
 import type { ActionRun, StoredLogo } from "./canvas-gestures/index"
 
 export const idleRun: ActionRun = {

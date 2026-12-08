@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { compileIntent, starts, testTheme } from "@airdesign/doom/testing"
 import { gestures } from "@/lib/gestures"
 import { describe, expect, it } from "vitest"
-import { nodeModel } from "./editor/design-model"
+import { nodeModel } from "./editor/design-panel/design-model"
 import {
   agentFields,
   agentKinds,

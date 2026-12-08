@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest"
 import { borderCopy } from "@/copy/border-copy"
 import { optionWord } from "@/copy/option-copy"
 import type { PanelControl, PanelModel } from "@/design/panel"
-import { changeWrites, type ChangeContext } from "./design-changes"
-import { nodeModel } from "./design-model"
+import { changeWrites, type ChangeContext } from "./design-panel/index"
+import { nodeModel } from "./design-panel/index"
 import { spot, grow, landed } from "./testing/doom-fixtures"
 
 const line = {

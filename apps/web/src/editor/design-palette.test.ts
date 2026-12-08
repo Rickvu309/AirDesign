@@ -2,7 +2,7 @@ import { newDeckTheme, styles } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { pickerSwatches } from "@/design/color-choices"
-import { paletteOf } from "./design-palette"
+import { paletteOf } from "./design-panel/index"
 import { neutralColorNames } from "./testing/neutral-color-names"
 import { testTheme } from "@airdesign/doom/testing"
 

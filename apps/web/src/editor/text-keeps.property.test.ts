@@ -2,7 +2,7 @@ import fc from "fast-check"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
-import { textWithWeight } from "./design-text-values"
+import { textWithWeight } from "./design-panel/index"
 import { baseOf, insertSlice, linkWords, sliceText, toggleMark, toggledList, type Look, type Mark } from "./text/index"
 
 const look: fc.Arbitrary<Look> = fc.record(

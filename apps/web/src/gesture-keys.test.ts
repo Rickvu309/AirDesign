@@ -53,7 +53,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/editor/actions-highlight.ts": arrows,
   "apps/web/src/editor/actions-popover.tsx": [...arrows, "Enter"],
   "apps/web/src/editor/deck-session/deck-title-edit.tsx": field,
-  "apps/web/src/editor/layer-name-edit.tsx": field,
+  "apps/web/src/editor/design-panel/layer-name-edit.tsx": field,
   "apps/web/src/editor/editor-key-ownership.ts": ["Escape"],
   "apps/web/src/editor/new-slide-menu.tsx": [...upDown, ...field, "Tab"],
   "apps/web/src/editor/deck-session/notes-bar.tsx": upDown,
