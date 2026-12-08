@@ -79,6 +79,13 @@ export function reboundWrites(doom: Doom, variables: Variables, only?: ReadonlyS
   return [...next.values()].filter((write) => !isRefusal(props[write.prop as PropName].read(write.value)))
 }
 
+function redrawnBy(doom: Doom, writes: readonly Write[]): ReadonlySet<NodeId> {
+  const roots = writes.flatMap((write) =>
+    write.prop === "origin" && write.value != null && doom.nodes.has(write.node) ? [write.node] : [],
+  )
+  return new Set(roots.flatMap((root) => [root, ...descendantsOf(doom, root).map((node) => node.id)]))
+}
+
 const restyling = (doom: Doom, write: Write): boolean =>
   doom.nodes.get(write.node)?.type === "deck" && (write.prop === "size" || write.prop.startsWith("theme"))
 
@@ -89,7 +96,10 @@ export function reboundAfter(
   variablesOf: VariablesOf,
 ): readonly Write[] {
   const restyled = writes.some((write) => restyling(fold, write))
-  const rebinding = new Set(writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])))
+  const rebinding = new Set([
+    ...writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])),
+    ...redrawnBy(fold, writes),
+  ])
   if (!restyled && rebinding.size === 0) return []
   const { theme, size } = deckOf(after)
   return reboundWrites(after, variablesOf(theme, size), restyled ? undefined : rebinding).map((write) => {
@@ -104,9 +114,11 @@ export function unboundWrites(fold: Doom, writes: readonly Write[]): readonly Wr
   const values = new Map<NodeId, Values>()
   const dropped = new Set<NodeId>()
   const rebinding = new Set(writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])))
+  const redrawn = redrawnBy(fold, writes)
   for (const write of writes) {
     const node = fold.nodes.get(write.node)
     if (!rebinding.has(write.node) && propOf(node, "bound") === undefined) continue
+    if (write.prop !== "bound" && redrawn.has(write.node)) continue
     const held = bound.get(write.node) ?? (node === undefined ? {} : boundOf(node))
     if (write.prop === "bound") {
       bound.set(write.node, (write.value ?? {}) as Bound)
