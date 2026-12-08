@@ -68,11 +68,11 @@ same(
 
 const listed = [
   "scripts/failed-tests.test.mjs",
-  "scripts/land-report.test.mjs",
+  "tooling/land-follow/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
   "tooling/check/git-source-checks.test.mjs",
-  "scripts/premerge-recheck.test.mjs",
-  "scripts/verdict-guard.test.mjs",
+  "tooling/land-recheck/premerge-recheck.test.mjs",
+  "tooling/land-recheck/verdict-guard.test.mjs",
   "tooling/red-main/red-main-drill.mjs",
   "scripts/gate-block-scope.mjs",
   "tooling/check/check-steps.mjs",
@@ -86,11 +86,11 @@ same(
 
 for (const fixtures of [
   "scripts/failed-tests.test.mjs",
-  "scripts/land-report.test.mjs",
+  "tooling/land-follow/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
   "tooling/check/git-source-checks.test.mjs",
-  "scripts/premerge-recheck.test.mjs",
-  "scripts/verdict-guard.test.mjs",
+  "tooling/land-recheck/premerge-recheck.test.mjs",
+  "tooling/land-recheck/verdict-guard.test.mjs",
   "tooling/red-main/red-main-drill.mjs",
 ]) {
   same(`${fixtures} holds paths as data and stays off the cited list`, cited(fixtures), false)

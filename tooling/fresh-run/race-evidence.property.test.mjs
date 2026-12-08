@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { browserStep, outsideTheDiff } from "./fresh-run.mjs"
-import { judgeCheck } from "../../scripts/land-check.mjs"
+import { judgeCheck } from "../land/land-check.mjs"
 import { propertyParameters } from "../../scripts/property-seed.mjs"
 
 const parameters = (test, index, numRuns) =>

@@ -6,7 +6,7 @@ const same = (what, actual, expected) => {
     throw new Error(`${what}\n${JSON.stringify(actual, null, 1)}\n${JSON.stringify(expected, null, 1)}`)
   }
 }
-const fixture = (name) => fs.readFileSync(new URL(`./land-fixtures/${name}`, import.meta.url), "utf8")
+const fixture = (name) => fs.readFileSync(new URL(`../tooling/land/land-fixtures/${name}`, import.meta.url), "utf8")
 
 const vitest = fixture("vitest-failed.log")
 const plain = plainLog(vitest)

@@ -44,9 +44,9 @@ same(
       modified("tooling/ci/ci-failure-report.mjs"),
       modified("scripts/failed-tests.mjs"),
       added("scripts/job-logs.mjs"),
-      modified("scripts/land-follow.mjs"),
-      modified("scripts/land-report.mjs"),
-      modified("scripts/land.mjs"),
+      modified("tooling/land-follow/land-follow.mjs"),
+      modified("tooling/land-follow/land-report.mjs"),
+      modified("tooling/land/land.mjs"),
       modified("tooling/check/machine-lock.mjs"),
       added("scripts/land-fixtures/job-deck-status-failed.log"),
     ],
@@ -393,7 +393,7 @@ for (const file of [
   "pnpm-workspace.yaml",
   ".npmrc",
   "specs/edit/Edit.cfg",
-  "scripts/land-report.mjs",
+  "tooling/land-follow/land-report.mjs",
 ]) {
   if (judges(file)) throw new Error(`${file} is product, data, a case, a spec or a doc and is listed`)
 }

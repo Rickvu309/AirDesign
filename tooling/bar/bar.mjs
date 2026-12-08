@@ -9,7 +9,7 @@ import { workingTree } from "../gate/checked.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./countersign.mjs"
 import { ghApi, readWithRetry } from "../../scripts/github-read.mjs"
 import { bodyFaults, githubOffBranch } from "./pr-body.mjs"
-import { baseFault } from "../../scripts/pull-base.mjs"
+import { baseFault } from "../land-pull/pull-base.mjs"
 import { measuredLive } from "../check/metrics.mjs"
 import { titleVerdict } from "../../scripts/title.mjs"
 

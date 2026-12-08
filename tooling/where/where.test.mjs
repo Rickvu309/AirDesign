@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { startDetached, waitDetached } from "../worktrees/detach.mjs"
 import { same } from "../../scripts/same.mjs"
-import { runner } from "../../scripts/land-git.mjs"
+import { runner } from "../land-pull/land-git.mjs"
 import { parseArgs, where } from "./where.mjs"
 
 const repository = "Owner/AirDesign"
