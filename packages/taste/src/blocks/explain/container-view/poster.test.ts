@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest"
 import { block } from "../../../catalog/index.js"
 import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
-import { styles } from "../../../styles.js"
+import { styles } from "../../../variables/index.js"
 import { containerPoster } from "../../../testing/container-poster.js"
 import type { Layer } from "../../../testing/layers.js"
 import { containerView } from "./testing/measure.js"
-import { formats } from "../../../variables.js"
+import { formats } from "../../../variables/index.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!.size

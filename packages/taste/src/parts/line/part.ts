@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, points, text } from "../../block-props.js"
+import { choice, emphasis, emphases, points, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { linePath } from "../line-path.js"
 

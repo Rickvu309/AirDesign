@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { filled, type Property, text } from "./block-props.js"
+import { filled, type Property, text } from "./tree/index.js"
 
 export type Post = {
   readonly role: string

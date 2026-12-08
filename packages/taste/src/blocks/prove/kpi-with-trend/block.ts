@@ -10,11 +10,11 @@ import {
   text,
   keysOf,
   counts,
-} from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ figures: 4, points: 3, run: 3 })
 const way = (from: number, to: number) => Math.sign(to - from)

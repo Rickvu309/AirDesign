@@ -1,5 +1,5 @@
-import { columnFrame, gridFrame, originBox } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { columnFrame, gridFrame, originBox } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 export function operatorSpecimens(kit: Kit): readonly PartSample[] {

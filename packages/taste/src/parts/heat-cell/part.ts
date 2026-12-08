@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { fillSettings, isStrong, rampFills } from "../../ramps.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { fillSettings, isStrong, rampFills } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
-import { noPadding } from "../../block-tree.js"
+import { noPadding } from "../../tree/index.js"
 
 export const heatCell = definePart({
   name: "heat-cell",

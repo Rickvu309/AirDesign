@@ -1,6 +1,6 @@
-import { BlockPropertyError, filled, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, noPadding, originBox } from "../../../block-tree.js"
+import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
 
 const rules = counts({ words: 42 })
 const sentence = /^["'“‘«]?\p{Lu}[\s\S]*[.!]["'”’»]?$/u

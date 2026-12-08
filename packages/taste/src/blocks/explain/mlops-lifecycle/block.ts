@@ -1,12 +1,12 @@
-import { BlockPropertyError, counts, filled, items, text } from "../../../block-props.js"
-import { drawBlock, noPadding } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { linkKey } from "../../../families/labels/card-labels.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { type IconEntry, iconKey } from "../../../families/labels/icon-key.js"
-import { stageLayout } from "../../../families/pipelines/stage-layout.js"
-import type { ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { BlockPropertyError, counts, filled, items, text } from "../../../tree/index.js"
+import { drawBlock, noPadding } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { linkKey } from "../../../families/labels/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { type IconEntry, iconKey } from "../../../families/labels/index.js"
+import { stageLayout } from "../../../families/pipelines/index.js"
+import type { ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const parts = [
   {

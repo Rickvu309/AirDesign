@@ -1,0 +1,26 @@
+dependencies:
+  [
+    packages/taste/src/families/labels,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/zones,
+    packages/taste/src/parts,
+    packages/taste/src/tree,
+  ]
+enforce_folder_privacy: true
+visible_to: []
+public:
+  runtime: [index.ts]
+  testing: [testing.ts]
+max_public_names: 30
+max_lines: 1444
+layout: ["*.ts"]
+door:
+  index.ts:
+    block-cuts.ts: [Raw, Verdict, budgeted, cutAdvice, cutCalls, nearMiss, orderCalls]
+    rows-lanes.ts: [Gutter, NoGutter, rowsLanes]
+    rows-layout.ts: [RowsInput, RowsLink, rowsLayout]
+    rows-order.ts: [dropAdvice, orderAdvice, reorderable, shortLabels]
+    rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
+    rows-view.ts: [fittingKey, keyLines, protocolKey, rowsView, wholeEntries]
+  testing.ts:
+    dark-marks.ts: [darkMarks]

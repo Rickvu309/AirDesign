@@ -1,7 +1,7 @@
-import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, list, counts } from "../../../block-props.js"
-import { type Child, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, list, counts } from "../../../tree/index.js"
+import { type Child, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ mostPerBucket: 8 })
 const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: noPadding, align: "top-left" }) as const

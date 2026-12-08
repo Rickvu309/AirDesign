@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 const captions: Readonly<Record<string, { readonly size: string; readonly width: number }>> = {

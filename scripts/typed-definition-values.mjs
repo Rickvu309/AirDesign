@@ -248,7 +248,7 @@ export function definitionValues(root, paths) {
     for (let parent = locations.get(node).parent; parent; parent = locations.get(parent).parent) {
       if (parent.type !== "CallExpression" || parent.callee.type !== "Identifier") continue
       const binding = bindingFor(parent.callee)
-      if (binding?.name === "drawBlock" && binding.from?.replace(/\.ts$/, ".js") === `${tasteDir}/block-tree.js`)
+      if (binding?.name === "drawBlock" && binding.from?.replace(/\.ts$/, ".js") === `${tasteDir}/tree/block-tree.js`)
         return true
     }
     return false

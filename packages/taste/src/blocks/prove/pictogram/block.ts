@@ -1,5 +1,5 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../../../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../../../tree/index.js"
 import {
   drawBlock,
   type LayoutFrame,
@@ -9,9 +9,9 @@ import {
   noPadding,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ denominator: 100, columns: 10 })
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."

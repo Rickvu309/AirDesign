@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { rampFill, rampSteps } from "../../ramps.js"
-import { type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { rampFill, rampSteps } from "../../tree/index.js"
+import { type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { scaleKeyProps, scaleKey } from "../scale-key.js"
 

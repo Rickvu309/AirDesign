@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { style } from "../styles.js"
-import { formats } from "../variables.js"
+import { style } from "../variables/index.js"
+import { formats } from "../variables/index.js"
 import { cards, parseCard } from "./cards.js"
 import { layersOf } from "./layers.js"
 import { measures } from "./measures/index.js"

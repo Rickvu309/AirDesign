@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, focusIn, rows, text, keysOf, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, plotFrame, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, choice, focusIn, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, plotFrame, rowFrame } from "../../../tree/index.js"
 import { shades } from "../../../parts/index.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { donutCentre } from "./donut-centre.js"
-import { type Part, partOrder, wholeOf } from "../../../families/plots/whole.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { type Part, partOrder, wholeOf } from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ most: 5 })
 const half = 1 / 2

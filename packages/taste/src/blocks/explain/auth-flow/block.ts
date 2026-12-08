@@ -1,7 +1,7 @@
-import { counts, filled, items, type Item } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/step-route.js"
-import type { ZoneStep } from "../../../families/zones/zone-layout.js"
+import { counts, filled, items, type Item } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
+import type { ZoneStep } from "../../../families/zones/index.js"
 
 const refuse = refusal("auth-flow")
 const alternatives =

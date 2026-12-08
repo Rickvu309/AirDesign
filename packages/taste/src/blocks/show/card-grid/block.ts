@@ -1,8 +1,8 @@
-import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 export const cardGridRules = counts({ fewest: 2, oneRow: 4, most: 6, columnsInTwoRows: 3, listed: 12 })
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const

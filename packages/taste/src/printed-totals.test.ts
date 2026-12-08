@@ -1,7 +1,7 @@
 import type { TreeNode } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { fixedFacts } from "./fixed-facts.js"
+import { fixedFacts } from "./tree/index.js"
 import { block, formats, styles } from "./index.js"
 import { proveChartSamples } from "./testing/prove-chart-samples.js"
 import { sampleOf } from "./testing/samples.js"

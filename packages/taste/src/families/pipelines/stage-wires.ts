@@ -1,7 +1,7 @@
-import { protocolWord } from "../labels/card-labels.js"
-import type { Kit } from "../../parts/define-part.js"
-import type { keysFor, ZonePart } from "../zones/zone-layout.js"
-import { type Channel, laneArrow } from "../zones/zone-links.js"
+import { protocolWord } from "../labels/index.js"
+import type { Kit } from "../../parts/index.js"
+import type { keysFor, ZonePart } from "../zones/index.js"
+import { type Channel, laneArrow } from "../zones/index.js"
 
 export type Refuse = (field: string, note: string) => never
 export type Cell = {

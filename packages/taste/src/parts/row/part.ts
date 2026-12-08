@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { plotPart } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { plotPart } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const row = definePart({

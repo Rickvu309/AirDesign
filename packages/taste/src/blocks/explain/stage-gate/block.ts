@@ -8,7 +8,7 @@ import {
   keysOf,
   text,
   counts,
-} from "../../../block-props.js"
+} from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -17,10 +17,10 @@ import {
   noPadding,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { stateOf } from "../../../families/time/phase-state.js"
+} from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { stateOf } from "../../../families/time/index.js"
 
 const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 })
 

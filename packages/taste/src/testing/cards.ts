@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { block, partsOf } from "../catalog/index.js"
-import { filesDir, fs, nodePath } from "../package-files.js"
-import { styles } from "../styles.js"
-import { type Format, formats } from "../variables.js"
+import { filesDir, fs, nodePath } from "../variables/index.js"
+import { styles } from "../variables/index.js"
+import { type Format, formats } from "../variables/index.js"
 import { addressed } from "./sample-pictures.js"
 import { type Companion, companionOf, defaultVariantOf, sampleOf, variantsOf } from "./samples.js"
 

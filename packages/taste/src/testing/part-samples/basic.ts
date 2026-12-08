@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample, SampleNode } from "./sample.js"
 import { textCases } from "./text-parts.js"
 

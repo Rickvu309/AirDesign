@@ -1,9 +1,9 @@
-import { BlockPropertyError, names, text, counts } from "../../../block-props.js"
-import { measures } from "../../../measure-property.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { attentionKey, type History, readHistories } from "../../../families/plots/measure-history.js"
+import { BlockPropertyError, names, text, counts } from "../../../tree/index.js"
+import { measures } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { attentionKey, type History, readHistories } from "../../../families/plots/index.js"
 
 const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
 const inset = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const

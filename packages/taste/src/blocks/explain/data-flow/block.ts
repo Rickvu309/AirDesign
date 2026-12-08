@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { dfdBox, dfdRoles, drawDfd, type DfdLink, type DfdPart } from "../../../families/flows/dfd-drawing.js"
-import type { ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { dfdBox, dfdRoles, drawDfd, type DfdLink, type DfdPart } from "../../../families/flows/index.js"
+import type { ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const advice = "Use threat-model for threats or trust boundaries. Use flowchart for the order of steps."
 function refuse(field: string, message: string): never {

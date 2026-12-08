@@ -1,8 +1,8 @@
-import { text } from "../../../block-props.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { tableAdvice, tableFrame, tableProps } from "../../../families/tables/table.js"
+import { text } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { tableAdvice, tableFrame, tableProps } from "../../../families/tables/index.js"
 
 export const table = defineBlock({
   name: "table",

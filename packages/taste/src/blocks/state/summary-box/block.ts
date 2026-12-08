@@ -1,7 +1,7 @@
-import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { none } from "../../../families/tables/table.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { none } from "../../../families/tables/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const limit = counts({ fewest: 2, most: 5, words: 20, listed: 16 })
 const split = "Use takeaways for more findings or the-ask for a separate decision."

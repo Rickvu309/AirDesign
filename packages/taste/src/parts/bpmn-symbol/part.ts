@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { eventOf, processKinds } from "../../bpmn-kinds.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { eventOf, processKinds } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 

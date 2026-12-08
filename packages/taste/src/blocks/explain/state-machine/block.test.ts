@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { BlockPropertyError } from "../../../block-props.js"
+import { BlockPropertyError } from "../../../tree/index.js"
 import { block, formats, styles, variablesOf } from "../../../index.js"
 import { lineProblems } from "../../../line-problems.js"
 import { isText, layersOf } from "../../../testing/layers.js"

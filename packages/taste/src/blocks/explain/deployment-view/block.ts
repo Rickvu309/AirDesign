@@ -1,10 +1,10 @@
-import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { deploymentKey, deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
-import { bodyFrame, posterPage } from "../../../families/services/host-frames.js"
-import { zoneLayout } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { bodyFrame, posterPage } from "../../../families/services/index.js"
+import { zoneLayout } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const slide = counts({ instances: 8, hosts: 6, columns: 4, across: 2, links: 8 })
 const poster = counts({ instances: 9, hosts: 12, columns: 9, across: 3, links: 12 })

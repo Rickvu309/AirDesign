@@ -1,10 +1,10 @@
-import { BlockPropertyError, choice, counts, type Item, items, keysOf, text } from "../../../block-props.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, counts, type Item, items, keysOf, text } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { partitionExample } from "./partition-example.js"
 import { partitionLayout } from "./partition-layout.js"
-import { checkLinks, keysFor, type ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { checkLinks, keysFor, type ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ shards: 5, parts: 25, replicas: 20, roles: 3, ranges: 5, hosts: 20 })
 const sideSize = "{sizing.dataPartitioning.side}"

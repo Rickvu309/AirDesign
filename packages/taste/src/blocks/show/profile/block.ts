@@ -8,10 +8,10 @@ import {
   picture,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
 type Fact = Item<"label" | "value">

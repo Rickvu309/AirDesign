@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest"
 import { block } from "../../../catalog/index.js"
 import { azureLayers } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
-import { styles } from "../../../styles.js"
-import { formats } from "../../../variables.js"
+import { styles } from "../../../variables/index.js"
+import { formats } from "../../../variables/index.js"
 
 describe("shared-responsibility", () => {
   for (const format of formats)

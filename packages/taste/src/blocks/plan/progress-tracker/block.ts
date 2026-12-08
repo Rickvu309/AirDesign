@@ -1,8 +1,8 @@
-import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import type { stepStates } from "../../../parts/index.js"
-import { BlockPropertyError, filled, keysOf, names, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, filled, keysOf, names, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const trackerRules = counts({ fewest: 3, most: 7 })
 const stepName = filled("")

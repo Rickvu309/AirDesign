@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { wedge } from "./parts/index.js"
+import { wedge } from "./parts/testing.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 
 const dial = {

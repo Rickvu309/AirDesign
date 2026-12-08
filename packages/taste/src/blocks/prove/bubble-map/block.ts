@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, names, text, counts } from "../../../block-props.js"
-import { columnFrame, rowFrame } from "../../../block-tree.js"
-import { fixedFacts } from "../../../fixed-facts.js"
+import { BlockPropertyError, choice, filled, names, text, counts } from "../../../tree/index.js"
+import { columnFrame, rowFrame } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
 import { sized, type Sized } from "../../../plotted-property.js"
-import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../../families/maps/map.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../../families/maps/index.js"
 
 const rules = counts({ least: 2, most: 30, named: 6 })
 const printed = new Intl.NumberFormat("en-GB", {

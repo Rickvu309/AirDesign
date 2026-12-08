@@ -1,6 +1,6 @@
-import { BlockPropertyError, keysOf, list, text, whole, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, keysOf, list, text, whole, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 
 const limits = counts({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
 const split = "Continue numbering in a references block on the next slide."

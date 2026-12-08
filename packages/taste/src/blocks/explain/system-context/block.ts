@@ -1,7 +1,7 @@
-import { filled, items, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, gridTrack, networkRules } from "../../../families/graphs/network.js"
+import { filled, items, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
 
 const limits = counts({ wide: 6, standard: 4, words: 2 })
 const advice =

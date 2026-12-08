@@ -1,4 +1,4 @@
-import { type Emphasis } from "../block-props.js"
+import { type Emphasis } from "../tree/index.js"
 import { textLayer } from "./text-layer.js"
 
 export const cellRoles = ["head", "body", "compact"] as const

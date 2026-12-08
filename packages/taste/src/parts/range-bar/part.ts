@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { rowFrame } from "../../block-tree.js"
+import { rowFrame } from "../../tree/index.js"
 
 export const rangeBar = definePart({
   name: "range-bar",

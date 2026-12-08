@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, icon, text } from "../../block-props.js"
+import { choice, emphasis, emphases, icon, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 export const iconSizes = ["small", "medium", "large"] as const
 

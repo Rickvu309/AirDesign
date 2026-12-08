@@ -2,13 +2,13 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { resolvedTree } from "../../../catalog/index.js"
 import { stageBands } from "./stage-bands.js"
-import { stageLayout } from "../../../families/pipelines/stage-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { stageLayout } from "../../../families/pipelines/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 import { lineProblems } from "../../../line-problems.js"
 import { kitFor } from "../../../parts/index.js"
 import { problemRules } from "../../../problem-rules.js"
-import { styles } from "../../../styles.js"
-import { formats, variablesOf } from "../../../variables.js"
+import { styles } from "../../../variables/index.js"
+import { formats, variablesOf } from "../../../variables/index.js"
 
 const card = (name: string, layer: string, type = "Service") => ({
   name,

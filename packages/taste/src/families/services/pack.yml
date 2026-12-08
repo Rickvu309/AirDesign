@@ -1,0 +1,12 @@
+dependencies: [packages/taste/src/families/zones, packages/taste/src/parts, packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to: [packages/taste/src/families/flows, packages/taste/src/families/rows]
+public: [index.ts]
+max_public_names: 28
+max_lines: 310
+layout: ["*.ts"]
+door:
+  index.ts:
+    axis-cells.ts: [Box, boxOf, cellsFrame, distinct, end, heading, isRecord, isWords, placed, refuser, roomOf, spans]
+    host-frames.ts: [beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within]
+    service-row.ts: [rowBox, rowFrame, rowPlace, rowRoute, serviceRow]

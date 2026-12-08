@@ -1,5 +1,4 @@
-import { dataBlock } from "../../families/kit/data-block.js"
-import { inNeed } from "../../families/kit/define-block.js"
+import { dataBlock, inNeed } from "../../families/kit/index.js"
 import { assumptions } from "../../blocks/state/assumptions/block.js"
 import { calloutBox } from "../../blocks/state/callout-box/block.js"
 import { definition } from "../../blocks/state/definition/block.js"

@@ -1,6 +1,6 @@
 import type { TextStyleName } from "@airdesign/doom"
-import type { TemplateNode } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { TemplateNode } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 export function quoteSpecimens(kit: Kit): readonly PartSample[] {

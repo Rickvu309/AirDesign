@@ -9,11 +9,11 @@ import {
   series,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, originBox, plotFrame } from "../../../block-tree.js"
-import { digitsOf, shown } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/table.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, plotFrame } from "../../../tree/index.js"
+import { digitsOf, shown } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/index.js"
 
 const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })
 const advice = "Split the plan along dates, or roll up categories with the same unit."

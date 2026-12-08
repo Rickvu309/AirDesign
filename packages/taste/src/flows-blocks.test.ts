@@ -2,7 +2,7 @@ import { propOf, strokeDash } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
-import { keysOf } from "./block-props.js"
+import { keysOf } from "./tree/index.js"
 import { bottom, centre, drawn, middle, right, type Box } from "./testing/drawn-chart.js"
 import { layersOf } from "./testing/layers.js"
 import { refusal } from "./testing/refusal.js"

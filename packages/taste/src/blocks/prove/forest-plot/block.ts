@@ -1,11 +1,11 @@
-import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../../../block-props.js"
-import { number } from "../../../number-property.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, type LayoutFrame, noPadding, originBox, plotFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../../../tree/index.js"
+import { number } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, noPadding, originBox, plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartFrame, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({
   minimumRows: 2,

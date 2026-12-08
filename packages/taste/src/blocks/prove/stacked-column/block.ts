@@ -1,5 +1,5 @@
-import { BlockPropertyError, choice, names, series, text, keysOf } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
+import { BlockPropertyError, choice, names, series, text, keysOf } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
 import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
   chartFrame,
@@ -11,10 +11,10 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { plotFrame } from "../../../block-tree.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
 

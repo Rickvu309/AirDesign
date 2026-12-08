@@ -1,8 +1,8 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type LayoutFrame, columnFrame, plotFrame } from "../../../block-tree.js"
-import { isStrong, rampFill, rampSteps } from "../../../ramps.js"
+import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, plotFrame } from "../../../tree/index.js"
+import { isStrong, rampFill, rampSteps } from "../../../tree/index.js"
 import {
   chartFrame,
   plotLabelHeight,
@@ -11,9 +11,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 2, groups: 6, ordered: 5, parts: 4, tickCount: 4 })
 const half = 1 / 2

@@ -1,10 +1,10 @@
 import shippedNames from "../../files/blocks/names.json" with { type: "json" }
-import { families } from "../families/kit/families.js"
-import { needs } from "../families/kit/needs.js"
-import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/slide-jobs.js"
+import { families } from "../families/kit/index.js"
+import { needs } from "../variables/index.js"
+import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/index.js"
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
-import { styles, styleText } from "../styles.js"
+import { styles, styleText } from "../variables/index.js"
 import { blockDefinitions } from "./block-names.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }

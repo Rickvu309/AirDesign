@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { ratingLevels, type states } from "../../../parts/index.js"
-import { chartHeader, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock, type Minimum } from "../../../families/kit/define-block.js"
-import type { JobEvidence } from "../../../families/kit/slide-jobs.js"
-import { gridOf, readTable, ruledRows, underRule, type Column } from "../../../families/tables/table.js"
+import { chartHeader, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock, type Minimum } from "../../../families/kit/index.js"
+import type { JobEvidence } from "../../../families/kit/index.js"
+import { gridOf, readTable, ruledRows, underRule, type Column } from "../../../families/tables/index.js"
 
 const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const

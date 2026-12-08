@@ -1,7 +1,7 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 export const signs = ["×", "+", "−", "÷", "="] as const
 

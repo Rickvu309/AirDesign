@@ -8,11 +8,11 @@ import {
   records,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const tileRules = counts({ fewest: 2, most: 6, oneRow: 4, columnsInTwoRows: 3, listed: 12 })
 const terminalMachines: readonly Entry[] = [

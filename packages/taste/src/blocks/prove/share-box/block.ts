@@ -1,6 +1,6 @@
-import { fraction, text } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
+import { fraction, text } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 
 export const shareBox = defineBlock({
   name: "share-box",

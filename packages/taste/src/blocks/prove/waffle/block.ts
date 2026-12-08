@@ -1,8 +1,8 @@
-import { BlockPropertyError, focusIn, keysOf, names, type Series, series, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { rampFill, type RampStep, rampSteps } from "../../../ramps.js"
+import { BlockPropertyError, focusIn, keysOf, names, type Series, series, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { rampFill, type RampStep, rampSteps } from "../../../tree/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -10,8 +10,8 @@ import {
   shown,
   subtitleMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ waffles: 4, roomy: 3, colours: 4, side: 10 })
 const cells = {

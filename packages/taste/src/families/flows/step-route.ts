@@ -1,11 +1,11 @@
-import { BlockPropertyError, keysOf } from "../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import { linkKey } from "../labels/card-labels.js"
+import { BlockPropertyError, keysOf } from "../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import { linkKey } from "../labels/index.js"
 import { stepZoneLayout } from "./step-zone-layout.js"
-import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "../zones/zone-layout.js"
-import type { LaneAnchor } from "../zones/zone-links.js"
+import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "../zones/index.js"
+import type { LaneAnchor } from "../zones/index.js"
 
 type Refuse = (field: string, note: string) => never
 type System = {

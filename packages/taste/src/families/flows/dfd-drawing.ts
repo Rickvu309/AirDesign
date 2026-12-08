@@ -1,7 +1,7 @@
-import { drawBlock, type LayoutFrame, type Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import type { ZonePart } from "../zones/zone-layout.js"
-import type { ZoneLink } from "../zones/zone-links.js"
+import { drawBlock, type LayoutFrame, type Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import type { ZonePart } from "../zones/index.js"
+import type { ZoneLink } from "../zones/index.js"
 
 export const dfdRoles = ["entity", "process", "store"] as const
 export type DfdPart = Pick<ZonePart, "name" | "number"> & { readonly type: (typeof dfdRoles)[number] }

@@ -1,10 +1,10 @@
-import { drawBlock, type Child } from "../../../block-tree.js"
+import { drawBlock, type Child } from "../../../tree/index.js"
 import type { Context } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
+import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
-import { type Box, cellsFrame, placed } from "../../../families/services/axis-cells.js"
+import { type Box, cellsFrame, placed } from "../../../families/services/index.js"
 import { type ContextMap, type Link, type Role, relations, roles } from "./context-map-model.js"
-import { rowPlace } from "../../../families/services/service-row.js"
+import { rowPlace } from "../../../families/services/index.js"
 
 type Sizes = ReturnType<typeof sizesOf>
 

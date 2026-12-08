@@ -1,6 +1,6 @@
-import { choice, rows, text, keysOf } from "../../../block-props.js"
-import { type Place, originBox, plotFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { choice, rows, text, keysOf } from "../../../tree/index.js"
+import { type Place, originBox, plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -15,16 +15,16 @@ import {
   suffixMeaning,
   titleMeaning,
   valueScale,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   barSeries,
   preferredPlotWidth,
   seriesBarWidths,
   seriesBars,
   seriesCategories,
-} from "../../../families/plots/series-bars.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const variants = ["single", "grouped", "stacked", "100%"] as const
 

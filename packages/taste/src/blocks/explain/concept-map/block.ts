@@ -1,7 +1,7 @@
-import { items, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, networkRules, rankNames } from "../../../families/graphs/network.js"
+import { items, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, networkRules, rankNames } from "../../../families/graphs/index.js"
 
 const rules = counts({ across: 3, most: 12, links: 16 })
 const advice = "Keep one focus question and split deeper branches into separate concept maps."

@@ -1,7 +1,7 @@
 import type { TreeNode } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { BlockPropertyError } from "./block-props.js"
+import { BlockPropertyError } from "./tree/index.js"
 import { block, formats, style } from "./index.js"
 
 const { theme } = style("consulting")!

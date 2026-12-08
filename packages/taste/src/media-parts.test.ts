@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
+import { emphases } from "./tree/index.js"
 import { kitFor } from "./parts/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 const photo = "a".repeat(64)
 const fillOf = (stored: doom.Node) => doom.propOf(stored, "fills")?.[0]

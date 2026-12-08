@@ -1,6 +1,6 @@
 import type { TextStyleName } from "@airdesign/doom"
 
-import { type emphasis, type Schema, type Values, readProps } from "../block-props.js"
+import { type emphasis, type Schema, type Values, readProps } from "../tree/index.js"
 import {
   checkLayout,
   type Child,
@@ -8,10 +8,10 @@ import {
   type PartNode,
   type Place,
   type TemplateNode,
-} from "../block-tree.js"
+} from "../tree/index.js"
 
 import type { LegendEntry, LegendGroups, LegendPlacement, LegendSampleSize } from "./legend/part.js"
-import type { IconPolicy } from "../styles.js"
+import type { IconPolicy } from "../variables/index.js"
 
 type PartSchema = Schema & { readonly emphasis: typeof emphasis }
 

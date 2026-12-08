@@ -1,6 +1,6 @@
 import type { TreeNode } from "@airdesign/doom"
 
-import { BlockPropertyError } from "../block-props.js"
+import { BlockPropertyError } from "../tree/index.js"
 
 type Room = { readonly w?: number; readonly h?: number }
 type Sized = { readonly sizing?: { readonly minW?: number; readonly minH?: number } }

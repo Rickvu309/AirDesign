@@ -1,10 +1,10 @@
-import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
+import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
 import { type Cell, cellKey, cellParts, type Role, type Router } from "./cell-parts.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { bodyFrame, posterPage, stacked, within } from "../../../families/services/host-frames.js"
-import { zoneLayout } from "../../../families/zones/zone-layout.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { bodyFrame, posterPage, stacked, within } from "../../../families/services/index.js"
+import { zoneLayout } from "../../../families/zones/index.js"
 
 const slide = counts({ router: 2, roles: 3, cells: 2, parts: 8 })
 const poster = counts({ router: 3, roles: 4, cells: 3, parts: 15 })

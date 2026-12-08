@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
-import { styles } from "./styles.js"
+import { styles } from "./variables/index.js"
 import { ciCdPoster } from "./testing/ci-cd-poster-sample.js"
 import { migrationFlowPoster } from "./blocks/explain/migration-flow/testing/poster-sample.js"
-import { formats } from "./variables.js"
+import { formats } from "./variables/index.js"
 
 const measure = doom.measureWith({})
 const { theme } = styles[0]!

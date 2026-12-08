@@ -1,7 +1,7 @@
 import { measureWith, textFromMarkdown } from "@airdesign/doom"
-import type { Point } from "../../../block-props.js"
-import type { Side } from "../../../parts/beside.js"
-import { styles } from "../../../styles.js"
+import type { Point } from "../../../tree/index.js"
+import type { Side } from "../../../parts/index.js"
+import { styles } from "../../../variables/index.js"
 
 const measureLabel = measureWith({})
 const labelThemes = styles.flatMap(({ theme, variants }) => [theme, ...variants.map(({ theme }) => theme)])

@@ -1,6 +1,6 @@
-import { drawBlock, type Child, type LayoutFrame } from "../../block-tree.js"
-import { joinLastWords } from "../../last-words.js"
-import type { Kit } from "../../parts/define-part.js"
+import { drawBlock, type Child, type LayoutFrame } from "../../tree/index.js"
+import { joinLastWords } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import {
   badge,
   place,
@@ -11,14 +11,14 @@ import {
   type BadgeColors,
   type CardLook,
   type PosterSizes,
-} from "../zones/poster-marks.js"
-import type { Rect as Box } from "../zones/poster-routes.js"
+} from "../zones/index.js"
+import type { Rect as Box } from "../zones/index.js"
 import { pairedRoutes } from "./poster-pairs.js"
-import { routeLinks, type Boxed, type Rect } from "../zones/poster-routes.js"
+import { routeLinks, type Boxed, type Rect } from "../zones/index.js"
 import { stageColumn, stageGrid, type StageLayoutInput } from "./stage-layout.js"
-import { type KindRoom, labelledWords } from "../labels/card-labels.js"
-import { keysFor, type ZonePart } from "../zones/zone-layout.js"
-import { type Channel, laneArrow } from "../zones/zone-links.js"
+import { type KindRoom, labelledWords } from "../labels/index.js"
+import { keysFor, type ZonePart } from "../zones/index.js"
+import { type Channel, laneArrow } from "../zones/index.js"
 
 type Refuse = (field: string, note: string) => never
 const stageBadge: BadgeColors = { disc: { var: "text" }, ink: { var: "background" } }

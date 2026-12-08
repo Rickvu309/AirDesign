@@ -1,5 +1,5 @@
-import { type Child, type LayoutFrame, type Place, noPadding } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Child, type LayoutFrame, type Place, noPadding } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import {
   checkLinks,
   keysFor,
@@ -13,9 +13,9 @@ import {
   type Zoned,
   type ZoneLink,
   type ZonePart,
-} from "../zones/zone-layout.js"
-import { cardHeightOf, cardsFor } from "../zones/zone-node-cards.js"
-import { zoneLinks, type Channel, type Gutter, type LaneAnchor, type LinkLook } from "../zones/zone-links.js"
+} from "../zones/index.js"
+import { cardHeightOf, cardsFor } from "../zones/index.js"
+import { zoneLinks, type Channel, type Gutter, type LaneAnchor, type LinkLook } from "../zones/index.js"
 const hugging = { w: "hug", h: "hug" } as const
 
 type Spacing = { readonly card: number; readonly gap: number }

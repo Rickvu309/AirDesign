@@ -1,5 +1,5 @@
-import { drawBlock, type Child } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { drawBlock, type Child } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { place, posterIcon, posterText, type PosterSizes } from "./poster-marks.js"
 import type { Boxed, Rect } from "./poster-routes.js"
 import { type Band, beyond, headingStart } from "./zone-bands.js"

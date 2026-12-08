@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import type { Child, LayoutFrame, Place } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import type { Child, LayoutFrame, Place } from "../../tree/index.js"
 import { definePart, type Kit } from "../define-part.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 }

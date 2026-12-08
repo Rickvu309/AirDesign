@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

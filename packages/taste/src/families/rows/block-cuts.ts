@@ -1,4 +1,4 @@
-import { counts } from "../../block-props.js"
+import { counts } from "../../tree/index.js"
 
 export type Raw = Readonly<Record<string, unknown>>
 type Cut = {

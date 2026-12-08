@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { zoneLayout, type ZonePart } from "./zone-layout.js"
 import { kitFor } from "../../parts/index.js"
-import { styles } from "../../styles.js"
-import { formats, variablesOf } from "../../variables.js"
+import { styles } from "../../variables/index.js"
+import { formats, variablesOf } from "../../variables/index.js"
 
 const parts: readonly ZonePart[] = [
   { name: "Current API", text: "Order API", layer: "Current", type: "Service", technology: "Spring", does: "A2" },

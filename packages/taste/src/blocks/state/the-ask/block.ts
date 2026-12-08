@@ -1,6 +1,6 @@
-import { BlockPropertyError, items, text, keysOf, counts } from "../../../block-props.js"
-import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, items, text, keysOf, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 3 })
 

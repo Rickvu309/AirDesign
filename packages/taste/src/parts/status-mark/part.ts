@@ -1,5 +1,5 @@
-import { choice, level, emphasis, emphases, text } from "../../block-props.js"
-import { type TemplateNode, noPadding, originBox } from "../../block-tree.js"
+import { choice, level, emphasis, emphases, text } from "../../tree/index.js"
+import { type TemplateNode, noPadding, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { ratingGlyph, ratingLevels } from "../rating-glyph.js"
 import { textLayer } from "../text-layer.js"

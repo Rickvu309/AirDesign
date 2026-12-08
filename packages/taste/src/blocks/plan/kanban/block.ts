@@ -1,7 +1,7 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../block-props.js"
-import { type Child, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { type Child, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 type State = Item<"name", "limit">
 type Work = Item<"state" | "name", "owner" | "tag">

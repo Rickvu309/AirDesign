@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { BlockPropertyError } from "../../../block-props.js"
+import { BlockPropertyError } from "../../../tree/index.js"
 import { block, formats, problemRules, styles } from "../../../index.js"
 
 const estimate = doom.measureWith({})

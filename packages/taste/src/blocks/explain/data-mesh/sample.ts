@@ -1,4 +1,4 @@
-import type { Item } from "../../../block-props.js"
+import type { Item } from "../../../tree/index.js"
 
 export type MeshElement = Item<"name" | "layer" | "type" | "technology" | "does", "icon">
 export type MeshZone = Item<"name" | "icon", "within">

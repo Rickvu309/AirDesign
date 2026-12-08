@@ -1,7 +1,7 @@
-import { emphasis, emphases, text } from "../../block-props.js"
+import { emphasis, emphases, text } from "../../tree/index.js"
 import { orientation } from "../orientation.js"
 import { definePart } from "../define-part.js"
-import { noPadding, originBox } from "../../block-tree.js"
+import { noPadding, originBox } from "../../tree/index.js"
 
 export const axisBreak = definePart({
   name: "axis-break",

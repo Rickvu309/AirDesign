@@ -1,5 +1,5 @@
-import { textLayer } from "../../../parts/text-layer.js"
-import { BlockPropertyError, filled, items, counts } from "../../../block-props.js"
+import { textLayer } from "../../../parts/index.js"
+import { BlockPropertyError, filled, items, counts } from "../../../tree/index.js"
 import {
   drawBlock,
   type Child,
@@ -8,9 +8,9 @@ import {
   columnFrame,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
-import { codeExcerpt, codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { codeExcerpt, codeLines } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const limits = counts({ lines: 12, columns: 80, notes: 2 })
 const sample = [

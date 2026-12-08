@@ -1,7 +1,7 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { tableRow } from "../../../families/tables/table.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { tableRow } from "../../../families/tables/index.js"
 
 const rules = counts({ fewest: 2, most: 5, answerWords: 30 })
 type Pair = Item<"question" | "answer">

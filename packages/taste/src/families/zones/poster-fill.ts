@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 
 const text = "{sizing.zonePoster.text}"
 const wide = "{sizing.zonePoster.card.w}"

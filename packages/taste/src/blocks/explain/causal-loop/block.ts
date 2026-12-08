@@ -1,8 +1,8 @@
-import { items, text, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, networkRules } from "../../../families/graphs/network.js"
+import { items, text, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, networkRules } from "../../../families/graphs/index.js"
 
 const rules = counts({ variables: 9, loops: 3, links: 12 })
 const rings = counts({ triangle: 3, regularNodes: 8, columns: 3, wideColumns: 4, sharedColumns: 5 })

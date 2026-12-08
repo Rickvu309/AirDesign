@@ -1,7 +1,7 @@
-import type { Emphasis } from "../../block-props.js"
-import { type LayoutFrame, gridFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import { isStrong, type RampFill } from "../../ramps.js"
+import type { Emphasis } from "../../tree/index.js"
+import { type LayoutFrame, gridFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { isStrong, type RampFill } from "../../tree/index.js"
 import { none } from "./table-layout.js"
 
 export function heatReading(

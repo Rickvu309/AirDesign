@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { nodeWords } from "../node-words.js"
 import { solidPoint } from "../solid-point.js"

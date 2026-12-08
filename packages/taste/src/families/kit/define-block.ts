@@ -1,9 +1,9 @@
 import type { Doom, Props, Resolved, Variables } from "@airdesign/doom"
-import { type Schema, type Values, readProps } from "../../block-props.js"
-import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Schema, type Values, readProps } from "../../tree/index.js"
+import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Family } from "./families.js"
-import type { Need } from "./needs.js"
+import type { Need } from "../../variables/index.js"
 import type { JobEvidence } from "./slide-jobs.js"
 import type { Spacing } from "./near-fit.js"
 

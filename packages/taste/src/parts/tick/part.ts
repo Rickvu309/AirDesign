@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { beside } from "../beside.js"
 import { definePart } from "../define-part.js"
 import { textBeside, textLayer } from "../text-layer.js"
-import { noPadding, originBox } from "../../block-tree.js"
+import { noPadding, originBox } from "../../tree/index.js"
 import { axisSides, tickSpacing, tickMarks } from "../tick-marks.js"
 
 const besideAxis = { left: "left", right: "right", bottom: "below", top: "above" } as const

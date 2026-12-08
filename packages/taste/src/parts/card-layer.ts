@@ -1,6 +1,6 @@
 import type { ColorVar } from "@airdesign/doom"
-import { type Emphasis } from "../block-props.js"
-import type { Child, TemplateNode } from "../block-tree.js"
+import { type Emphasis } from "../tree/index.js"
+import type { Child, TemplateNode } from "../tree/index.js"
 
 export function cardLayer(
   { name, emphasis }: { name: string; emphasis: Emphasis },

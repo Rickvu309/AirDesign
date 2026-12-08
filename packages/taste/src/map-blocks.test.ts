@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
-import { ukRegions } from "./map-geography.js"
+import { ukRegions } from "./tree/index.js"
 import { layersOf } from "./testing/layers.js"
 
 const format = formats[0]!

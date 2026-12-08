@@ -1,6 +1,6 @@
-import { BlockPropertyError, choice, filled, keysOf, list, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, choice, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 
 const letters = ["A", "B", "C", "D", "E"] as const
 const rules = counts({ fewest: 3, inputLimit: 20 })

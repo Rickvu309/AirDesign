@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, list, reference, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { number } from "../../../number-property.js"
-import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "../../../families/tables/table.js"
+import { BlockPropertyError, filled, list, reference, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { number } from "../../../tree/index.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "../../../families/tables/index.js"
 
 const rules = counts({ smallRows: 3, wideFrom: 7, fewest: 2, most: 7 })
 const minimumHeights = [

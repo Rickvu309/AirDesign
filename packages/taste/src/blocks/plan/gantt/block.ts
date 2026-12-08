@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../../../block-props.js"
+import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -8,12 +8,18 @@ import {
   noPadding,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { calendarOf, type Day, dayOf, periodName, yearsOf } from "../../../families/time/gantt-calendar.js"
-import type { Column } from "../../../families/tables/table.js"
-import { type Places, type Span, timeColumns } from "../../../families/time/time-columns.js"
+} from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import {
+  calendarOf,
+  type Day,
+  dayOf,
+  periodNameFromGanttCalendar as periodName,
+  yearsOf,
+} from "../../../families/time/index.js"
+import type { Column } from "../../../families/tables/index.js"
+import { type Places, type Span, timeColumns } from "../../../families/time/index.js"
 
 const estimate = "~"
 const noOwner = "Owner to be agreed"

@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, filled, picture, text } from "../../block-props.js"
+import { choice, emphasis, emphases, filled, picture, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { pictureFill } from "../picture-fill.js"
 import { textLayer } from "../text-layer.js"
-import { noPadding, originBox } from "../../block-tree.js"
+import { noPadding, originBox } from "../../tree/index.js"
 
 export const avatarSizes = ["small", "medium", "large"] as const
 

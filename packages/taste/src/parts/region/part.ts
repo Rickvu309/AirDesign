@@ -1,9 +1,9 @@
 import { isRefusal, props } from "@airdesign/doom"
 
-import { choice, emphasis, emphases, type Property, text } from "../../block-props.js"
-import { fillSettings, rampFill, rampFills, rampSteps } from "../../ramps.js"
+import { choice, emphasis, emphases, type Property, text } from "../../tree/index.js"
+import { fillSettings, rampFill, rampFills, rampSteps } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 const swissOutline = "M.7304 .0422L.1797 0 0 .1627 .0058 1 .8522 .741 1 .4398 .7478 .3193 .7217 .3193 .7333 .1928Z"
 const coordinate = "(?:0?(?:\\.\\d+)|0|1(?:\\.0+)?)"

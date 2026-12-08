@@ -1,7 +1,7 @@
-import { aspect, BlockPropertyError, filled, picture, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { aspect, BlockPropertyError, filled, picture, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 export const quoteRules = counts({ mostWords: 43 })
 

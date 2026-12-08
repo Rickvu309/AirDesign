@@ -1,6 +1,6 @@
-import { BlockPropertyError, items, keysOf, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, noPadding, originBox } from "../../../block-tree.js"
+import { BlockPropertyError, items, keysOf, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
 
 const limits = counts({ notices: 2, lines: 12 })
 const split = "Use another disclaimer block on a dedicated slide if the required placement permits."

@@ -1,7 +1,7 @@
-import { items, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, networkRules } from "../../../families/graphs/network.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { items, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, networkRules } from "../../../families/graphs/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const rules = counts({ across: 3, most: 12, links: 16 })
 const advice = "Split the map by subsystem or use critical path for a schedule."

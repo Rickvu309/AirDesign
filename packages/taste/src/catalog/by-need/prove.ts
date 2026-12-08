@@ -1,4 +1,4 @@
-import { inNeed } from "../../families/kit/define-block.js"
+import { inNeed } from "../../families/kit/index.js"
 import { area } from "../../blocks/prove/area/block.js"
 import { bar } from "../../blocks/prove/bar/block.js"
 import { boxPlot } from "../../blocks/prove/box-plot/block.js"

@@ -8,10 +8,10 @@ import {
   text,
   whole,
   counts,
-} from "../../../block-props.js"
-import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/scale-track.js"
+} from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/index.js"
 
 const rules = counts({ named: 5, points: 7 })
 const advice = "Use an options table for more choices or a two-by-two for two dimensions."

@@ -1,4 +1,4 @@
-import type { Point } from "../block-props.js"
+import type { Point } from "../tree/index.js"
 
 export const linePath = (track: readonly (Point | null)[]) =>
   track

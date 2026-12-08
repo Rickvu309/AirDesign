@@ -162,8 +162,9 @@ it("allows literal facts only inside the fixed facts module", (what) => {
   const taste = path.join(root, "packages/taste/src")
   const parts = path.join(taste, "parts")
   mkdirSync(parts, { recursive: true })
+  mkdirSync(path.join(taste, "tree"))
   writeFileSync(
-    path.join(taste, "fixed-facts.ts"),
+    path.join(taste, "tree/fixed-facts.ts"),
     `const facts = (values) => values
 const loose = 37
 const fixedFacts = facts({ precision: 10000 })
@@ -194,11 +195,20 @@ function scanDefinitions(files) {
 
 it("allows normalized outlines inside a block's drawing", (what) => {
   const found = scanDefinitions({
-    "blocks/probe.ts": `import { drawBlock } from "../block-tree.js"
+    "blocks/probe.ts": `import { drawBlock } from "../tree/block-tree.js"
 const glyph = drawBlock({ props: { geometry: { kind: "path", d: "M0 0 L0.23 1" } } })
 const outside = drawBlock({ props: { geometry: { kind: "path", d: "M0 0 L23 100" } } })`,
   })
   same(what, found, ["M0 0 L23 100"])
+})
+
+it("follows a door to the file that defines a drawing helper", (what) => {
+  const found = scanDefinitions({
+    "tree/index.ts": 'export { drawBlock } from "./block-tree.js"',
+    "blocks/probe.ts": `import { drawBlock } from "../tree/index.js"
+const glyph = drawBlock({ props: { geometry: { kind: "path", d: "M0 0 L0.23 1" } } })`,
+  })
+  same(what, found, [])
 })
 
 for (const [field, expression] of [

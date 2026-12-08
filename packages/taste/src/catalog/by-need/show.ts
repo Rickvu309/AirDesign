@@ -1,5 +1,4 @@
-import { dataBlock } from "../../families/kit/data-block.js"
-import { inNeed } from "../../families/kit/define-block.js"
+import { dataBlock, inNeed } from "../../families/kit/index.js"
 import { annotatedPicture } from "../../blocks/show/annotated-picture/block.js"
 import { apiExample } from "../../blocks/show/api-example/block.js"
 import { cardGrid } from "../../blocks/show/card-grid/block.js"

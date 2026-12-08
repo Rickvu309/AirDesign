@@ -1,5 +1,5 @@
-import { BlockPropertyError, keysOf, names, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
+import { BlockPropertyError, keysOf, names, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
 import {
   columnFrame,
   originBox,
@@ -8,7 +8,7 @@ import {
   type LayoutFrame,
   type LayoutProps,
   type PartNode,
-} from "../../../block-tree.js"
+} from "../../../tree/index.js"
 import {
   type MapBounds,
   type MapRegion,
@@ -16,14 +16,14 @@ import {
   ukMapLicence,
   ukRegions,
   worldCountries,
-} from "../../../map-geography.js"
-import { sourceLine } from "../../../families/charts/source-line.js"
+} from "../../../tree/index.js"
+import { sourceLine } from "../../../families/charts/index.js"
 import { clipMapRegions, worldCountriesFor } from "../../../map-outlines.js"
-import type { Kit } from "../../../parts/define-part.js"
+import type { Kit } from "../../../parts/index.js"
 import type { LegendAnchor } from "../../../parts/index.js"
 import { type Plotted, plotted } from "../../../plotted-property.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 12, keyColumn: 6 })
 const pinWidth = "layout.region.locationMap.pin.w"

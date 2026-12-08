@@ -1,5 +1,5 @@
-import { type Child, drawBlock, type Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Child, drawBlock, type Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
 import type { Cable, Gutter } from "./zone-links.js"
 

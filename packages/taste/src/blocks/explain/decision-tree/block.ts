@@ -1,7 +1,7 @@
-import { BlockPropertyError, keysOf, text, counts } from "../../../block-props.js"
+import { BlockPropertyError, keysOf, text, counts } from "../../../tree/index.js"
 import { type Answer, answers } from "../../../tree-props.js"
-import { type Child, type LayoutFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { type Child, type LayoutFrame, noPadding, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ split: 4, ranks: 5, outcomes: 16 })
 

@@ -1,5 +1,5 @@
-import { choice, items, text } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
+import { choice, items, text } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
 import {
   retailElements,
   retailLinks,
@@ -9,9 +9,9 @@ import {
   retailTitle,
   retailZones,
 } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { drawBand, drawWires, drawZone, keyOf, sizesOf } from "./data-mesh-draw.js"
 import { type Plan, posterPlan, slidePlan } from "./data-mesh-forms.js"
 import {
@@ -26,7 +26,7 @@ import {
   refuse,
   slide,
 } from "./data-mesh-model.js"
-import { rowBox } from "../../../families/services/service-row.js"
+import { rowBox } from "../../../families/services/index.js"
 
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

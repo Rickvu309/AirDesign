@@ -1,9 +1,9 @@
-import { BlockPropertyError, counts } from "../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../block-tree.js"
-import { type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../../map-geography.js"
-import type { Kit } from "../../parts/define-part.js"
-import type { RampFill } from "../../ramps.js"
-import { chartHeader } from "../charts/chart.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../tree/index.js"
+import { type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import type { RampFill } from "../../tree/index.js"
+import { chartHeader } from "../charts/index.js"
 
 export const geography = ["uk", "countries"] as const
 export type Geography = (typeof geography)[number]

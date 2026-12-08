@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
-import { styles } from "./styles.js"
+import { styles } from "./variables/index.js"
 import type { Sample } from "./testing/fixture.js"
 import { hubAndSpokeNetworkPoster } from "./blocks/explain/hub-and-spoke-network/testing/poster-sample.js"
 import { highAvailabilityPoster } from "./blocks/explain/high-availability/testing/poster-sample.js"
 import { hybridConnectivityPoster } from "./blocks/explain/hybrid-connectivity/testing/poster-sample.js"
 import { multiRegionFailoverPoster } from "./blocks/explain/multi-region-failover/testing/poster-sample.js"
-import { formats, variablesOf } from "./variables.js"
+import { formats, variablesOf } from "./variables/index.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})

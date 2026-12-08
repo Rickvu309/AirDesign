@@ -1,5 +1,5 @@
-import { type Emphasis } from "../block-props.js"
-import type { Child, TemplateNode } from "../block-tree.js"
+import { type Emphasis } from "../tree/index.js"
+import type { Child, TemplateNode } from "../tree/index.js"
 import { textLayer } from "./text-layer.js"
 
 type Density = "regular" | "compact" | "flow"

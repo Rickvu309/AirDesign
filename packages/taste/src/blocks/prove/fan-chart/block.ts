@@ -9,19 +9,19 @@ import {
   text,
   whole,
   counts,
-} from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
-import { niceTicks } from "../../../nice-ticks.js"
-import { rampFill, rampSteps } from "../../../ramps.js"
+} from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
+import { rampFill, rampSteps } from "../../../tree/index.js"
 import {
   chartFrame,
   chartTimeAxis,
   plotLabelHeight,
   subtitleMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 })
 const coverage = whole(90, 90)

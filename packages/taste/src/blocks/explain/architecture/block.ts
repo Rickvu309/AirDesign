@@ -1,8 +1,8 @@
-import { BlockPropertyError, choice, items, names, counts } from "../../../block-props.js"
-import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, choice, items, names, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   checkLinks,
   keysFor,
@@ -11,9 +11,9 @@ import {
   zoneLayout,
   type Zone,
   type ZonePart,
-} from "../../../families/zones/zone-layout.js"
-import { cardHeightOf, cardsFor } from "../../../families/zones/zone-node-cards.js"
-import { checkPath } from "../../../families/zones/zone-path.js"
+} from "../../../families/zones/index.js"
+import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
+import { checkPath } from "../../../families/zones/index.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
 

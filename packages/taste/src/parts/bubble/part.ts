@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, portion, text } from "../../block-props.js"
+import { choice, emphasis, emphases, portion, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { originBox, plotFrame } from "../../block-tree.js"
+import { originBox, plotFrame } from "../../tree/index.js"
 
 const half = 1 / 2
 

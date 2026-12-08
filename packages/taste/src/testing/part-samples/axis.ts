@@ -1,5 +1,5 @@
-import type { Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 const spans = [

@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { blocksByNeed as listedBlocks, definitions } from "./catalog/block-list.js"
-import { partVariablesByName } from "./part-variables.js"
-import { parts } from "./parts/list.js"
+import { partVariablesByName } from "./variables/testing.js"
+import { parts } from "./parts/index.js"
 import { fixtures } from "./testing/fixtures/index.js"
 import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
 

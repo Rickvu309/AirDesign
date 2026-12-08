@@ -1,6 +1,6 @@
 import { type ColorVar, textFromMarkdown } from "@airdesign/doom"
-import type { TemplateNode } from "../block-tree.js"
-import { type Emphasis } from "../block-props.js"
+import type { TemplateNode } from "../tree/index.js"
+import { type Emphasis } from "../tree/index.js"
 
 type TagLook = {
   readonly fills: Readonly<Record<Emphasis, ColorVar>>

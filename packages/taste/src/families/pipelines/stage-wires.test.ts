@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 import { stageLayout } from "./stage-layout.js"
-import type { ZoneLink } from "../zones/zone-links.js"
+import type { ZoneLink } from "../zones/index.js"
 import { kitFor } from "../../parts/index.js"
-import { styles } from "../../styles.js"
-import { formats, variablesOf } from "../../variables.js"
+import { styles } from "../../variables/index.js"
+import { formats, variablesOf } from "../../variables/index.js"
 
 const parts = [
   { name: "Orders", layer: "Collect", lane: "Primary" },

@@ -1,6 +1,6 @@
-import { counts, type Property } from "../../../block-props.js"
+import { counts, type Property } from "../../../tree/index.js"
 import { type Device, type Mount, edgeDevices } from "./sample.js"
-import { isRecord, isWords, refuser } from "../../../families/services/axis-cells.js"
+import { isRecord, isWords, refuser } from "../../../families/services/index.js"
 
 export const most = counts({ units: 42, callouts: 9, devices: 24 })
 export const refuse = refuser("rack")

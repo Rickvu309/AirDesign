@@ -1,4 +1,4 @@
-import { inNeed } from "../../families/kit/define-block.js"
+import { inNeed } from "../../families/kit/index.js"
 import { agentArchitecture } from "../../blocks/explain/agent-architecture/block.js"
 import { architecture } from "../../blocks/explain/architecture/block.js"
 import { authFlow } from "../../blocks/explain/auth-flow/block.js"

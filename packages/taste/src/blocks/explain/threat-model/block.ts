@@ -1,7 +1,7 @@
-import { filled, items, keysOf } from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { filled, items, keysOf } from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   dfdBox,
   dfdLinkName,
@@ -10,7 +10,7 @@ import {
   type DfdLink,
   type DfdPart,
   type DfdWire,
-} from "../../../families/flows/dfd-drawing.js"
+} from "../../../families/flows/index.js"
 import {
   advice,
   checkInput,

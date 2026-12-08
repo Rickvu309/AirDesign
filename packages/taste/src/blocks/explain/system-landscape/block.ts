@@ -1,12 +1,12 @@
-import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
-import type { Item } from "../../../block-props.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { rowsLayout } from "../../../families/rows/rows-layout.js"
-import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/rows-poster.js"
-import { keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/rows-view.js"
-import type { ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import type { Item } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { rowsLayout } from "../../../families/rows/index.js"
+import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
+import { keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import type { ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Domain = Item<"name", "icon">
 type System = Item<"name" | "layer" | "does", "type" | "owner" | "icon">

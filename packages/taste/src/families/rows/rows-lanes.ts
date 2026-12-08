@@ -1,11 +1,11 @@
 import type { Box, Geometry, Point } from "@airdesign/doom"
-import { type Child, drawBlock } from "../../block-tree.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import type { Kit } from "../../parts/define-part.js"
-import { protocolWord } from "../labels/card-labels.js"
+import { type Child, drawBlock } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { protocolWord } from "../labels/index.js"
 import type { RowsInput } from "./rows-layout.js"
 import { reorderable } from "./rows-order.js"
-import { longest, longestWords, twoWords } from "../pipelines/stage-wires.js"
+import { longest, longestWords, twoWords } from "../pipelines/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 export type Channel = NonNullable<Line["channels"]>[number]

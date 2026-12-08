@@ -1,8 +1,8 @@
 import { expect, it, vi } from "vitest"
-import type { TemplateNode } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
+import type { TemplateNode } from "../tree/index.js"
+import type { Kit } from "../parts/index.js"
 import { kitFor } from "../parts/index.js"
-import type { Need } from "../families/kit/needs.js"
+import type { Need } from "../variables/index.js"
 
 const fromTable = Symbol("assembled by table.ts")
 const partName = Symbol("part name")
@@ -53,7 +53,7 @@ function tableBuilt<D extends { build: (raw: unknown, kit: Kit, form?: string) =
 }
 
 vi.mock("../families/tables/ruled-rows.js", async (original) => {
-  const actual = await original<typeof import("../families/tables/ruled-rows.js")>()
+  const actual = await original<typeof import("../families/tables/index.js")>()
   return {
     ...actual,
     ruledHeading: (...[kit, ...args]: Parameters<typeof actual.ruledHeading>) =>
@@ -66,7 +66,7 @@ vi.mock("../families/tables/ruled-rows.js", async (original) => {
 })
 
 vi.mock("../families/tables/table-layout.js", async (original) => {
-  const actual = await original<typeof import("../families/tables/table-layout.js")>()
+  const actual = await original<typeof import("../families/tables/index.js")>()
   return {
     ...actual,
     tableGrid: (...args: Parameters<typeof actual.tableGrid>) => tableFrame(actual.tableGrid(...args)),
@@ -74,7 +74,7 @@ vi.mock("../families/tables/table-layout.js", async (original) => {
 })
 
 vi.mock("../families/tables/table.js", async (original) => {
-  const actual = await original<typeof import("../families/tables/table.js")>()
+  const actual = await original<typeof import("../families/tables/index.js")>()
   return {
     ...actual,
     plottedRow: (...[kit, ...args]: Parameters<typeof actual.plottedRow>) =>

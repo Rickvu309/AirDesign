@@ -7,10 +7,10 @@ import {
   items,
   keysOf,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 const rules = counts({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
 const notAssessed = "Not yet assessed"
 

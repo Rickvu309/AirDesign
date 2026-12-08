@@ -1,6 +1,6 @@
-import { type Child, drawBlock, type LayoutFrame, type TemplateNode, type TemplateProps } from "../../../block-tree.js"
-import { keysFor, type ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { type Child, drawBlock, type LayoutFrame, type TemplateNode, type TemplateProps } from "../../../tree/index.js"
+import { keysFor, type ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 export type PlaneLinks = {
   readonly configuration: readonly ZoneLink[]

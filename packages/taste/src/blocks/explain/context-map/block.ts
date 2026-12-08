@@ -1,13 +1,13 @@
-import { items, text } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
+import { items, text } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
 import { insurerContexts, insurerSubtitle, insurerTitle } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { roomOf } from "../../../families/services/axis-cells.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
+import type { Kit } from "../../../parts/index.js"
+import { roomOf } from "../../../families/services/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { drawMap, type Given, keyOf, widthOf } from "./context-map-draw.js"
 import { checkInput, mapOf, most, plainLinks, relationships } from "./context-map-model.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { rowBox } from "../../../families/services/service-row.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { rowBox } from "../../../families/services/index.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 

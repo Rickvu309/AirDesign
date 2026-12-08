@@ -15,4 +15,4 @@ node pack-world-detail.mjs detail.topojson world-detail.json
 pnpm exec oxfmt world-detail.json
 ```
 
-Import the outlines through `packages/taste/src/map-geography.ts` when building a map. Set each region to fill its plot ranges. Give the `region` part its `outline` and plot ranges `x: [west, east]` and `y: [south, north]`. Use the same plot for pins with longitude as x and latitude as y. The pin's bottom-center anchor puts its tip at that point. Give the UK map a source line using `ukMapAttribution`.
+Import the outlines through `packages/taste/src/tree/map-geography.ts` when building a map. Set each region to fill its plot ranges. Give the `region` part its `outline` and plot ranges `x: [west, east]` and `y: [south, north]`. Use the same plot for pins with longitude as x and latitude as y. The pin's bottom-center anchor puts its tip at that point. Give the UK map a source line using `ukMapAttribution`.

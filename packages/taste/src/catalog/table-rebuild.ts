@@ -1,6 +1,6 @@
 import { sameValue, type Props, type TreeNode } from "@airdesign/doom"
-import { keysOf } from "../block-props.js"
-import { readTable } from "../families/tables/table.js"
+import { keysOf } from "../tree/index.js"
+import { readTable } from "../families/tables/index.js"
 
 type Rows = readonly (readonly string[])[]
 type Pair = readonly [before: number, after: number]

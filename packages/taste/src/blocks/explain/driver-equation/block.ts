@@ -1,4 +1,4 @@
-import { choice, focusIn, items, text, keysOf } from "../../../block-props.js"
+import { choice, focusIn, items, text, keysOf } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -7,9 +7,9 @@ import {
   gridFrame,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
+} from "../../../tree/index.js"
 import { signs } from "../../../parts/index.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const

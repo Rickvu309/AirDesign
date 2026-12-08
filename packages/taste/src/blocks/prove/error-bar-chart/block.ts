@@ -8,13 +8,13 @@ import {
   type Property,
   text,
   counts,
-} from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { groupChart, groupPlot, groupTicks } from "../../../families/plots/group-plot.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { groupChart, groupPlot, groupTicks } from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ usual: 6, most: 8, listed: 64, estimateFields: 3 })
 const advice = "Shorten the group names or split the estimates into aligned charts with the same value scale."

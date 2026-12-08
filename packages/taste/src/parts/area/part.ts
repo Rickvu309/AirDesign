@@ -1,6 +1,6 @@
-import { type AreaPoint, areaPoints, choice, emphasis, emphases, text } from "../../block-props.js"
+import { type AreaPoint, areaPoints, choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { fillSettings, rampFills } from "../../ramps.js"
+import { fillSettings, rampFills } from "../../tree/index.js"
 import { shades } from "../shades.js"
 
 function runsOf(track: readonly (AreaPoint | null)[]): readonly (readonly AreaPoint[])[] {

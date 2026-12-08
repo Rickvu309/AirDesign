@@ -1,12 +1,12 @@
-import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import type { Child, LayoutFrame, Place } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { plotLabelHeight, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { groupChart } from "../../../families/plots/group-plot.js"
-import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
-import { plottedRow } from "../../../families/tables/table.js"
+import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import type { Child, LayoutFrame, Place } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { plotLabelHeight, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { groupChart } from "../../../families/plots/index.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
+import { plottedRow } from "../../../families/tables/index.js"
 
 const rules = counts({
   labelLetters: 17,

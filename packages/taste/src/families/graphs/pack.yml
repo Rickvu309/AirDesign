@@ -1,0 +1,17 @@
+dependencies: [packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public: [index.ts]
+max_public_names: 7
+max_lines: 77
+layout: ["*.ts"]
+door:
+  index.ts:
+    network.ts: [flat, gridTrack, networkRules, rankNames]

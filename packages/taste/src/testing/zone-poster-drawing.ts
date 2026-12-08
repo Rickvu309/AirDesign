@@ -1,11 +1,11 @@
 import * as doom from "@airdesign/doom"
 
 import { resolvedTree } from "../catalog/index.js"
-import { zoneLayout } from "../families/zones/zone-layout.js"
+import { zoneLayout } from "../families/zones/index.js"
 import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { problemRules } from "../problem-rules.js"
-import { formats, variablesOf } from "../variables.js"
+import { formats, variablesOf } from "../variables/index.js"
 
 const measure = doom.measureWith({})
 const size = formats[0]!.size

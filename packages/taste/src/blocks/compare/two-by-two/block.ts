@@ -1,7 +1,7 @@
-import { focusIn, items, text } from "../../../block-props.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { focusIn, items, text } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
 const looks = {

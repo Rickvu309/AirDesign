@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, type Item, items, keysOf } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, ruledRows, shared } from "../../../families/tables/table.js"
+import { BlockPropertyError, filled, type Item, items, keysOf } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, ruledRows, shared } from "../../../families/tables/index.js"
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const unknown = "To be agreed"
 const bare = /^[0-9$€£¥.]/u

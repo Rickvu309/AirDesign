@@ -1,7 +1,7 @@
-import { BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, originBox, plotFrame } from "../../../block-tree.js"
-import { niceTicks } from "../../../nice-ticks.js"
+import { BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, originBox, plotFrame } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -11,9 +11,9 @@ import {
   subtitleMeaning,
   titleMeaning,
   chartValueAxis,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 })
 const gutter = "{sizing.controlGutter}"

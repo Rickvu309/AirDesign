@@ -1,4 +1,4 @@
-import { choice, rows, text, keysOf } from "../../../block-props.js"
+import { choice, rows, text, keysOf } from "../../../tree/index.js"
 import {
   chartFrame,
   zeroAxis,
@@ -11,11 +11,11 @@ import {
   suffixMeaning,
   titleMeaning,
   valueScale,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { barSeries, seriesBars, seriesCategories } from "../../../families/plots/series-bars.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { plotFrame } from "../../../block-tree.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { barSeries, seriesBars, seriesCategories } from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
 

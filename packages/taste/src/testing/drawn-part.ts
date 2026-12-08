@@ -1,13 +1,13 @@
 import * as doom from "@airdesign/doom"
 
-import type { TemplateNode } from "../block-tree.js"
+import type { TemplateNode } from "../tree/index.js"
 import { resolvedTree } from "../catalog/index.js"
 import { iconProblems } from "../icon-problems.js"
-import type { Kit } from "../parts/define-part.js"
+import type { Kit } from "../parts/index.js"
 import { kitFor } from "../parts/index.js"
 import { problemRules } from "../problem-rules.js"
-import { styles } from "../styles.js"
-import { type Format, formats, variablesOf } from "../variables.js"
+import { styles } from "../variables/index.js"
+import { type Format, formats, variablesOf } from "../variables/index.js"
 
 export type Look = { readonly label: string; readonly id: string; readonly theme: doom.Theme; readonly format: Format }
 

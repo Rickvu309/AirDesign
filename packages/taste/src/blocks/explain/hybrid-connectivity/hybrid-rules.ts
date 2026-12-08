@@ -1,4 +1,4 @@
-import { BlockPropertyError } from "../../../block-props.js"
+import { BlockPropertyError } from "../../../tree/index.js"
 
 export const onPremises = /\b(?:on[-\s‐‑–]prem(?:ises)?|data[-\s‐‑–]cent(?:er|re))\b/i
 export const cloud = /\b(?:cloud|AWS|Azure|GCP|VPC|VNet)\b/i

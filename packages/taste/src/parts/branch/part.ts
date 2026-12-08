@@ -1,6 +1,6 @@
 import { isCardinality, lineArrowheads } from "@airdesign/doom"
 
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { anchorSites, directions, lineLayer } from "../line-layer.js"
 

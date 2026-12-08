@@ -1,9 +1,9 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { BlockPropertyError } from "./block-props.js"
+import { BlockPropertyError } from "./tree/index.js"
 import { blockDefinitions } from "./catalog/index.js"
-import { decimalPlaces } from "./decimal-places.js"
+import { decimalPlaces } from "./tree/index.js"
 import { block, formats, style } from "./index.js"
 
 const { theme } = style("consulting")!

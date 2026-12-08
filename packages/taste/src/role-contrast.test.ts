@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest"
 
 import { formats, styles, variablesOf } from "./index.js"
 import { numberedSliceSeries } from "./parts/index.js"
-import { ramps, rampSteps, strongSteps } from "./ramps.js"
+import { ramps, rampSteps } from "./tree/index.js"
+import { strongSteps } from "./tree/testing.js"
 
 const outward = {
   sequential: [[1, 2, 3, 4, 5]],

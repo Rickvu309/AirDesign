@@ -5,8 +5,8 @@ import { block } from "../../../catalog/index.js"
 import { retailConsumers, retailElements, retailLinks, retailPoster, retailProducts, retailZones } from "./sample.js"
 import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
-import { styles } from "../../../styles.js"
-import { formats } from "../../../variables.js"
+import { styles } from "../../../variables/index.js"
+import { formats } from "../../../variables/index.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!

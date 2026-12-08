@@ -1,6 +1,6 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../block-props.js"
-import { type Child, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { type Child, gridFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ main: 6, decisions: 4 })
 

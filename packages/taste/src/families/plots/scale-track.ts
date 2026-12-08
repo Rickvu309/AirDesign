@@ -1,5 +1,5 @@
-import { type Child, type LayoutFrame, columnFrame, originBox, plotFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, plotFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 
 export const trackCentre = 1 / 2
 

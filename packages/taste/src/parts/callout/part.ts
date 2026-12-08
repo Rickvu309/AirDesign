@@ -1,8 +1,8 @@
-import { choice, emphases, filled, fraction, text } from "../../block-props.js"
+import { choice, emphases, filled, fraction, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { equationTerms } from "../equation-terms.js"
 import { leaderProps } from "../leader-props.js"
-import { noPadding, plotFrame, rowFrame } from "../../block-tree.js"
+import { noPadding, plotFrame, rowFrame } from "../../tree/index.js"
 
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const

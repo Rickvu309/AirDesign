@@ -7,10 +7,10 @@ import {
   items,
   keysOf,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 9, nameWords: 6, points: 3 })
 type Principle = Item<"name" | "explanation">

@@ -1,6 +1,6 @@
-import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../../block-props.js"
+import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { columnFrame, noPadding } from "../../block-tree.js"
+import { columnFrame, noPadding } from "../../tree/index.js"
 
 const opening = /^["'“‘«]/u
 const named = /^sources?:\s*/iu

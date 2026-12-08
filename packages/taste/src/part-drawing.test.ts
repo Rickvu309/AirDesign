@@ -1,17 +1,19 @@
 import type { NodeType } from "@airdesign/doom"
 import { readdirSync, readFileSync } from "node:fs"
-import { dirname, join, relative, resolve } from "node:path"
+import { dirname, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { parseSync, Visitor, type Program, type PropertyKey } from "oxc-parser"
+import { Visitor, type PropertyKey } from "oxc-parser"
 import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, drawBlock, partNamesOf, type LayoutFrame } from "./block-tree.js"
+import { checkLayout, drawBlock, partNamesOf, type LayoutFrame } from "./tree/index.js"
 import { definitions as blocks } from "./catalog/block-list.js"
-import { definePart, type Kit } from "./parts/define-part.js"
+import { type Kit } from "./parts/index.js"
+import { definePart } from "./parts/testing.js"
 import { kitFor, parts } from "./parts/index.js"
-import { emphasis, text } from "./block-props.js"
-import { blockVariablesByNeed } from "./variables.js"
+import { emphasis, text } from "./tree/index.js"
+import { importedOffenders, parseSource } from "./testing/imported-names.js"
+import { blockVariablesByNeed } from "./variables/testing.js"
 
 const sourcesIn = (folder: string) => {
   const dir = fileURLToPath(new URL(folder, import.meta.url))
@@ -37,45 +39,6 @@ const layoutBuilders: ReadonlySet<string> = new Set([
   "noPadding",
   "originBox",
 ])
-
-function parseSource({ file, source }: Source): Program {
-  const { program, errors } = parseSync(file, source)
-  if (errors.length > 0) throw new Error(`${file}: ${errors.map(({ message }) => message).join("\n")}`)
-  return program
-}
-
-async function importedOffenders(
-  program: Program,
-  file: string,
-  rejects: (target: string, name: string, value: unknown) => boolean,
-) {
-  const reached: string[] = []
-  for (const node of program.body) {
-    if (node.type !== "ImportDeclaration" || node.importKind === "type") continue
-    const from = node.source.value
-    if (!from.startsWith(".")) continue
-    const target = join(dirname(file), from)
-    if (target !== "block-tree.js" && !target.startsWith("parts/")) continue
-    const specifiers = node.specifiers.filter(
-      (specifier) => specifier.type !== "ImportSpecifier" || specifier.importKind !== "type",
-    )
-    if (specifiers.length === 0) continue
-    const exports: Readonly<Record<string, unknown>> = await import(
-      new URL(from.replace(/\.js$/, ".ts"), new URL(file, import.meta.url)).href
-    )
-    const names = new Set(
-      specifiers.flatMap((specifier) => {
-        if (specifier.type === "ImportNamespaceSpecifier") return Object.keys(exports)
-        if (specifier.type === "ImportDefaultSpecifier") return ["default"]
-        const name = specifier.imported
-        return [name.type === "Identifier" ? name.name : name.value]
-      }),
-    )
-    for (const name of names)
-      if (rejects(target, name, exports[name])) reached.push(`${file} imports ${name} from ${from}`)
-  }
-  return reached
-}
 
 const layers: ReadonlySet<string> = new Set(["shape", "slide", "slideRow", "deck"] satisfies Exclude<
   NodeType,

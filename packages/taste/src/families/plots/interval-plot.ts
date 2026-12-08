@@ -1,9 +1,9 @@
-import { BlockPropertyError } from "../../block-props.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import { type Child, type LayoutFrame, gridFrame, noPadding, plotFrame, rowFrame } from "../../block-tree.js"
-import { niceTicks, type Ticks } from "../../nice-ticks.js"
-import type { Kit } from "../../parts/define-part.js"
-import { chartFrame, type ExhibitText, shown } from "../charts/chart.js"
+import { BlockPropertyError } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding, plotFrame, rowFrame } from "../../tree/index.js"
+import { niceTicks, type Ticks } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { chartFrame, type ExhibitText, shown } from "../charts/index.js"
 
 type Variable = `{${string}}`
 type Row = { readonly key: string; readonly name: string; readonly basis?: string | undefined }

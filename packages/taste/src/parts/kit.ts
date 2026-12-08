@@ -1,8 +1,8 @@
 import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
-import type { Child, LayoutFrame, TemplateNode } from "../block-tree.js"
-import { asPart, keepNumberUnits, partNamesOf, type PartNode } from "../part-node.js"
-import { deckStyle, newDeckTheme } from "../styles.js"
-import { formats, variablesOf } from "../variables.js"
+import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
+import { asPart, keepNumberUnits, partNamesOf, type PartNode } from "../tree/index.js"
+import { deckStyle, newDeckTheme } from "../variables/index.js"
+import { formats, variablesOf } from "../variables/index.js"
 import type { Group, Kit } from "./define-part.js"
 import type { directNameWidth, legendNames, seriesKeyEntryWidth } from "./legend/part.js"
 

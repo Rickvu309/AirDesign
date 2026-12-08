@@ -1,10 +1,10 @@
-import { counts } from "../../../block-props.js"
-import { drawBlock, type Child, type LayoutFrame } from "../../../block-tree.js"
-import { joinLastWords } from "../../../last-words.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { place, posterSizes, posterText } from "../../../families/zones/poster-marks.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
-import { type PosterMark, zonePosterPage } from "../../../families/zones/zone-poster-page.js"
+import { counts } from "../../../tree/index.js"
+import { drawBlock, type Child, type LayoutFrame } from "../../../tree/index.js"
+import { joinLastWords } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { place, posterSizes, posterText } from "../../../families/zones/index.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { type PosterMark, zonePosterPage } from "../../../families/zones/index.js"
 
 export const poster = counts({ zones: 5, perZone: 1, panel: 5, card: 320, row: 230 })
 

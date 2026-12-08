@@ -1,8 +1,8 @@
-import { filled, items, text, counts } from "../../../block-props.js"
-import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { filled, items, text, counts } from "../../../tree/index.js"
+import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { equationTerms } from "../../../parts/index.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, networkRules } from "../../../families/graphs/network.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, networkRules } from "../../../families/graphs/index.js"
 
 const limits = counts({ quantities: 6, twoColumns: 4, wideColumns: 3 })
 const advice =

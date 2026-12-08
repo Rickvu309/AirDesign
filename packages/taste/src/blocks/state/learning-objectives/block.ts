@@ -1,6 +1,6 @@
-import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const rules = counts({ fewest: 2, most: 6, inputLimit: 20 })
 const vague = /^(?:to\s+)?(?:understand|know|appreciate|learn|be familiar with)\b/iu

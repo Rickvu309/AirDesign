@@ -1,6 +1,6 @@
 import { limits } from "@airdesign/doom"
 
-import type { Property, Schema } from "../block-props.js"
+import type { Property, Schema } from "../tree/index.js"
 
 const absent = Symbol("absent")
 type Axis = readonly unknown[]

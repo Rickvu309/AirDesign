@@ -1,6 +1,6 @@
-import type { Child, LayoutFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import type { ZoneLink } from "../zones/zone-links.js"
+import type { Child, LayoutFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import type { ZoneLink } from "../zones/index.js"
 
 export function protocolKey(links: readonly ZoneLink[], bold = false) {
   const meanings = new Map<string, string>()

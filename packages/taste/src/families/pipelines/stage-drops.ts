@@ -1,6 +1,6 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { Cell } from "./stage-wires.js"
-import type { Refuse } from "../zones/zone-layout.js"
+import type { Refuse } from "../zones/index.js"
 
 type Drop = { readonly name: string; readonly from: Cell; readonly to: Cell }
 

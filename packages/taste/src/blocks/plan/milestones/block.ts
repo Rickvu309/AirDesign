@@ -1,9 +1,9 @@
-import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../../../block-props.js"
-import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { reached } from "../../../parts/index.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "../../../families/time/time-rooms.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "../../../families/time/index.js"
 const unknownDate = "Date to be confirmed"
 
 type Milestone = Item<"date" | "label" | "state">

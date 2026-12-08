@@ -1,5 +1,5 @@
-import type { Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import {
   besideHeight,
   cardRoom,
@@ -9,7 +9,7 @@ import {
   labelledCaption,
   labelledWords,
   marked,
-} from "../labels/card-labels.js"
+} from "../labels/index.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
 
 export const shownName = ({ name, text = "" }: ZonePart) => (text.trim() === "" ? name : text)

@@ -8,12 +8,12 @@ import {
   text,
   type Row,
   counts,
-} from "../../../block-props.js"
-import { type Child, originBox } from "../../../block-tree.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { niceTicks } from "../../../nice-ticks.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/scale-track.js"
+} from "../../../tree/index.js"
+import { type Child, originBox } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/index.js"
 
 const rules = counts({ least: 2, most: 8 })
 const advice = "Use a dot plot for more peers or a benchmark table for multiple metrics."

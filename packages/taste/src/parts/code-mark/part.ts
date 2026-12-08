@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, filled, text } from "../../block-props.js"
+import { choice, emphasis, emphases, filled, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const codeMark = definePart({

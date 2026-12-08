@@ -1,5 +1,5 @@
-import { BlockPropertyError, filled, keysOf } from "../../block-props.js"
-import type { LayoutFrame } from "../../block-tree.js"
+import { BlockPropertyError, filled, keysOf } from "../../tree/index.js"
+import type { LayoutFrame } from "../../tree/index.js"
 
 export const rankNames = ["1", "2", "3", "4"] as const
 export const flat = { t: 0, r: 0, b: 0, l: 0 } as const

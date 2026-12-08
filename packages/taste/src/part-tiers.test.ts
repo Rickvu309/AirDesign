@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs"
 import ts from "typescript-api"
 import { expect, it } from "vitest"
-import { isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
+import { partNamesOf, type TemplateNode } from "./tree/index.js"
+import { isPart } from "./tree/testing.js"
 import { kitFor, parts } from "./parts/index.js"
 import { progressTracker } from "./blocks/plan/progress-tracker/block.js"
-import { emphasis } from "./block-props.js"
-import { definePart } from "./parts/define-part.js"
+import { emphasis } from "./tree/index.js"
+import { definePart } from "./parts/testing.js"
 
 const kit = kitFor({ name: "sample" })
 
@@ -53,7 +54,9 @@ it("rejects a part placement by a simple part", () => {
 it("keeps kit construction in the part registry", () => {
   const folder = new URL("./parts/", import.meta.url)
   const offenders = readdirSync(folder, { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && file !== "index.ts")
+    .filter(
+      (file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && file !== "index.ts" && file !== "kit-for.ts",
+    )
     .filter((file) => {
       const source = readFileSync(new URL(file, folder), "utf8")
       const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)

@@ -1,0 +1,22 @@
+dependencies: []
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/tables,
+    packages/taste/src/families/plots,
+    packages/taste/src/families/maps,
+    packages/taste/src/families/time,
+    packages/taste/src/families/graphs,
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public: [index.ts]
+max_public_names: 4
+max_lines: 8
+layout: ["*.ts"]
+door:
+  index.ts:
+    picture-box.ts: [pictureBox]

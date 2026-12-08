@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../catalog/block-list.js"
-import type { Need } from "../families/kit/needs.js"
+import type { Need } from "../variables/index.js"
 import { formats, style, styles, type Style } from "../index.js"
 import { cards, sheetVariantsOf } from "./cards.js"
 import { layersOf } from "./layers.js"

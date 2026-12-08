@@ -1,4 +1,4 @@
-import { type Child, drawBlock } from "../../block-tree.js"
+import { type Child, drawBlock } from "../../tree/index.js"
 
 export type Dash = "dash" | "dot"
 

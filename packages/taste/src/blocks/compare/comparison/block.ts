@@ -1,8 +1,8 @@
-import { BlockPropertyError, choice, focusIn, itemOrder, items, text, keysOf } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, focusIn, itemOrder, items, text, keysOf } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning, withTitle } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 const box = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const sizing = { w: "fixed", h: "hug" } as const
 const column = { mode: "column", gap: 0, padding: noPadding, align: "top-left" } as const

@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
-import { style } from "./styles.js"
+import { style } from "./variables/index.js"
 import { architectureCorpus } from "./testing/architecture-corpus.js"
-import { formats } from "./variables.js"
+import { formats } from "./variables/index.js"
 
 const deck = { theme: style("consulting")!.theme, size: formats[0]!.size }
 const measure = doom.measureWith({})

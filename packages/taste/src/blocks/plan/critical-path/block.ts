@@ -1,7 +1,7 @@
-import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 
 const rules = counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })
 const advice =

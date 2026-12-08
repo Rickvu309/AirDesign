@@ -1,10 +1,10 @@
 import { type Resolved, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError, choice, picture, spots, text, counts } from "../../../block-props.js"
-import { joinLastWords } from "../../../last-words.js"
+import { BlockPropertyError, choice, picture, spots, text, counts } from "../../../tree/index.js"
+import { joinLastWords } from "../../../tree/index.js"
 import { devices } from "../../../parts/index.js"
-import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
-import { columnFrame, plotFrame } from "../../../block-tree.js"
+import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { columnFrame, plotFrame } from "../../../tree/index.js"
 
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const screenLeast = { w: "{sizing.screenshot.minimum.screen.w}", h: "{sizing.screenshot.minimum.screen.h}" } as const

@@ -1,12 +1,12 @@
-import type { Child, LayoutFrame, Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Child, LayoutFrame, Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { level, stacked, stageTurns, turnLinks } from "./stage-turns.js"
 import { cardHeightOf, type CardStyle, stageCard } from "./stage-card.js"
 import { checkDrop, dropArrow, dropRoom } from "./stage-drops.js"
 import { headingWidth, laneNamesOf } from "./stage-lanes.js"
 import { endLabelling } from "./stage-ends.js"
 import { rowPlacer, shortfallOf } from "./stage-rows.js"
-import { keysFor, layersOf, type ZonePart } from "../zones/zone-layout.js"
+import { keysFor, layersOf, type ZonePart } from "../zones/index.js"
 import {
   type Cell,
   drawWire,
@@ -19,7 +19,7 @@ import {
   returnWires,
   spread,
 } from "./stage-wires.js"
-import type { Channel, ZoneLink } from "../zones/zone-links.js"
+import type { Channel, ZoneLink } from "../zones/index.js"
 
 export { labelIn, laneLimit } from "./stage-wires.js"
 

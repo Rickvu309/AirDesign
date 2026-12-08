@@ -1,4 +1,4 @@
-import { inNeed } from "../../families/kit/define-block.js"
+import { inNeed } from "../../families/kit/index.js"
 import { thirtySixtyNinety } from "../../blocks/plan/thirty-sixty-ninety/block.js"
 import { agenda } from "../../blocks/plan/agenda/block.js"
 import { budgetTable } from "../../blocks/plan/budget-table/block.js"

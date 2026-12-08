@@ -1,8 +1,8 @@
-import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../../../block-props.js"
-import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
-import { gridOf, none, ruledHeading, tableRow } from "../../../families/tables/table.js"
+import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { gridOf, none, ruledHeading, tableRow } from "../../../families/tables/index.js"
 
 const limit = counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 })
 const split = "Split longer lists alphabetically across glossary blocks."

@@ -1,5 +1,5 @@
 import type { Color } from "@airdesign/doom"
-import { type TemplateNode, originBox } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../tree/index.js"
 
 export function filledLine(
   { name, orientation = "horizontal" }: { name: string; orientation?: "horizontal" | "vertical" },

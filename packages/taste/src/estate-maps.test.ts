@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest"
 import { block, blockDefinitions } from "./catalog/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
-import { styles } from "./styles.js"
+import { styles } from "./variables/index.js"
 import { landscapePoster, servicesPoster } from "./testing/estate-posters.js"
-import { formats } from "./variables.js"
+import { formats } from "./variables/index.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!.size

@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { ColumnZone } from "./zone-bands.js"
 
 export type Sides = { readonly l: number; readonly r: number }

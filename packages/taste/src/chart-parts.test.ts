@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
+import { emphases } from "./tree/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 describe.each(looks)("chart parts in $label", (look) => {
   const variables = variablesOf(look.theme, look.format.size)

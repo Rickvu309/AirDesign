@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { PartSample } from "./sample.js"
 
 const columns = [0, 1, 2]

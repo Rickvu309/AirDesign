@@ -1,6 +1,6 @@
-import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 3, most: 7 })
 export const spectrum = defineBlock({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { partNamesOf, type TemplateNode } from "../block-tree.js"
+import { partNamesOf, type TemplateNode } from "../tree/index.js"
 import { kitFor, parts } from "../parts/index.js"
 import { digest } from "./cards.js"
 import { partSamples } from "./part-samples/index.js"

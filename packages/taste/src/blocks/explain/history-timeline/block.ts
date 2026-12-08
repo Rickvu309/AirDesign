@@ -1,8 +1,8 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   calendar,
   type Dated,
@@ -11,7 +11,7 @@ import {
   type Room,
   roomGrid,
   roomsOf,
-} from "../../../families/time/time-rooms.js"
+} from "../../../families/time/index.js"
 
 const rules = counts({ fewest: 3, most: 12 })
 const yearPattern = /^(\d{4})$/

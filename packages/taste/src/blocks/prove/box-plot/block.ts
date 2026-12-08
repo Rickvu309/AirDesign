@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { groupChart, groupPlot, groupTicks } from "../../../families/plots/group-plot.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { groupChart, groupPlot, groupTicks } from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ most: 8, listed: 64, groupFields: 3, summaryFields: 5, outliers: 7, baseGroups: 4 })
 const minimumWidths = [

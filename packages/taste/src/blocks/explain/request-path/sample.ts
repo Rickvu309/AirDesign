@@ -1,5 +1,5 @@
-import type { ZoneLink } from "../../../families/zones/zone-layout.js"
-import { counts, list, type Property, text } from "../../../block-props.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
+import { counts, list, type Property, text } from "../../../tree/index.js"
 
 export type Time = { readonly name: string; readonly ms: number }
 

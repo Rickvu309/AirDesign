@@ -1,6 +1,6 @@
-import { BlockPropertyError, choice, counts, items, names, text } from "../../../block-props.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   beside,
   bodyFrame,
@@ -10,7 +10,7 @@ import {
   stacked,
   trimmed,
   within,
-} from "../../../families/services/host-frames.js"
+} from "../../../families/services/index.js"
 import {
   type Cluster,
   clusterParts,
@@ -20,9 +20,9 @@ import {
   type Workload,
 } from "./kubernetes-parts.js"
 import type { LegendEntry } from "../../../parts/index.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { zoneLayout } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import type { Kit } from "../../../parts/index.js"
+import { zoneLayout } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const slide = counts({ roles: 4, services: 2, workloads: 3, pools: 2, namespaces: 2, links: 3 })
 const poster = counts({ roles: 4, services: 3, workloads: 8, pools: 2, namespaces: 2, links: 8 })

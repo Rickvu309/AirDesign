@@ -1,5 +1,5 @@
-import { choice, filled, text, type Property } from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
+import { choice, filled, text, type Property } from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
 import {
   type Account,
   type Group,
@@ -11,9 +11,9 @@ import {
   haldenSubtitle,
   haldenTitle,
 } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { type Control, poster, refuse, said, slide, type Scope, type Tree, treeOf } from "./landing-zone-tree.js"
 
 const sizes = ["auto", "slide", "poster"] as const

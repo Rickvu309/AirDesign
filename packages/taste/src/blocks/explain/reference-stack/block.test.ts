@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { referenceStackPoster } from "./testing/poster-sample.js"
-import { variablesOf } from "../../../variables.js"
+import { variablesOf } from "../../../variables/index.js"
 
 const name = "reference-stack"
 const wide = formats.find(({ name }) => name === "wide")!

@@ -1,9 +1,9 @@
-import { BlockPropertyError, choice, filled, keysOf, counts } from "../../../block-props.js"
+import { BlockPropertyError, choice, filled, keysOf, counts } from "../../../tree/index.js"
 import { type Post, posts } from "../../../org-posts.js"
 import { orgChartComparisonSample } from "./comparison-sample.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ posts: 30, ranks: 5 })
 

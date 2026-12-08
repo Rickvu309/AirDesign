@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { runCli } from "ts-packwerk"
+import { parse } from "yaml"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const packsPage = "docs/packs.md"
@@ -23,14 +25,21 @@ const rootMessage = (message) => {
 const budgetMessage = (item) =>
   `${item.message}; when a feature needs the names, say why in the pull request body (tooling/boundaries/packs-check.rule.md)`
 
-const messageOf = (item) => {
+const unitAdvice = (folder, pack) =>
+  parse(readFileSync(path.join(folder, pack, "pack.yml"), "utf8"))?.metadata?.unit_advice
+
+const messageOf = (item, folder) => {
   if (item.rule === "layout" && item.fromPack === ".") return rootMessage(item.message)
+  if (item.rule === "unit") {
+    const advice = unitAdvice(folder, item.fromPack)
+    return advice === undefined ? item.message : `${item.message}; ${advice}`
+  }
   if (item.rule === "door_budget") return budgetMessage(item)
   return item.message
 }
 
-export const findingLine = (item) => {
-  const message = messageOf(item)
+export const findingLine = (item, folder = root) => {
+  const message = messageOf(item, folder)
   return `${item.file}:${String(item.line)}:${String(item.column)}  ${item.rule}  ${message}`
 }
 
@@ -39,7 +48,7 @@ export const checkPacks = async (folder, { page = packsPage } = {}) => {
   if (checked.status === 2) return { status: 2, lines: checked.err }
   const verdict = JSON.parse(checked.out)
   const lines = [
-    ...verdict.fresh.map(findingLine),
+    ...verdict.fresh.map((item) => findingLine(item, folder)),
     ...verdict.stale.map((entry) =>
       entry.rule === "home"
         ? `${entry.file}  stale  packwerk_todo.yml lists ${entry.file}, which now has a home or is gone; run ts-packwerk update-todo`

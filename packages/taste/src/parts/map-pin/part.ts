@@ -1,5 +1,5 @@
-import { emphasis, emphases, text } from "../../block-props.js"
-import { type TemplateNode, columnFrame, originBox } from "../../block-tree.js"
+import { emphasis, emphases, text } from "../../tree/index.js"
+import { type TemplateNode, columnFrame, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 

@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest"
 import { block, rebuildOf } from "./catalog/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
-import { styles } from "./styles.js"
+import { styles } from "./variables/index.js"
 import { multiAgentSystemPoster } from "./blocks/explain/multi-agent-system/testing/poster-sample.js"
 import { ragPipelinePoster } from "./blocks/explain/rag-pipeline/testing/poster-sample.js"
-import { formats } from "./variables.js"
+import { formats } from "./variables/index.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})

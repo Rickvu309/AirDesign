@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, list, reference, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { number } from "../../../number-property.js"
-import { type Child, type LayoutFrame, columnFrame, plotFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, digitsOf, shown, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, choice, list, reference, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { number } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartFrame, digitsOf, shown, suffixMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = {
   ...counts({ fewest: 5, most: 30, listed: 60, everyEdge: 12, everySecondEdge: 24, fifth: 5 }),

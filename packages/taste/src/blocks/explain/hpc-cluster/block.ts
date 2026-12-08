@@ -1,9 +1,9 @@
-import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
-import { type Child, columnFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { bodyFrame, posterPage, stacked, trimmed, within } from "../../../families/services/host-frames.js"
+import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
+import { type Child, columnFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { bodyFrame, posterPage, stacked, trimmed, within } from "../../../families/services/index.js"
 import {
   allocation,
   bus,
@@ -16,7 +16,7 @@ import {
   schedules,
   tiers,
 } from "./hpc-parts.js"
-import { zoneLayout } from "../../../families/zones/zone-layout.js"
+import { zoneLayout } from "../../../families/zones/index.js"
 
 const slide = counts({ access: 2, partitions: 3, storage: 1 })
 const poster = counts({ access: 4, partitions: 6, storage: 3 })

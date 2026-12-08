@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { ukRegions, worldCountries } from "./map-geography.js"
+import { ukRegions, worldCountries } from "./tree/index.js"
 import { worldCountriesFor } from "./map-outlines.js"
 import { kitFor } from "./parts/index.js"
 

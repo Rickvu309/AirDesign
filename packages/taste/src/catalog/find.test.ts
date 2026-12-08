@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { needs } from "../families/kit/needs.js"
-import { jobEvidence, slideJobDescriptions } from "../families/kit/slide-jobs.js"
+import { needs } from "../variables/index.js"
+import { jobEvidence, slideJobDescriptions } from "../families/kit/index.js"
 import { blockDefinitions } from "./block-names.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }

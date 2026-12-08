@@ -1,7 +1,7 @@
 import { type ColorVar, type Geometry, type NodeId, textFromMarkdown } from "@airdesign/doom"
 
-import type { Emphasis } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import type { Emphasis } from "../tree/index.js"
+import type { TemplateNode } from "../tree/index.js"
 
 export const directions = [
   "right",

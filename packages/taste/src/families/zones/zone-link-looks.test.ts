@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { zoneLayout } from "./zone-layout.js"
 import { kitFor } from "../../parts/index.js"
-import { styles } from "../../styles.js"
-import { formats, variablesOf } from "../../variables.js"
+import { styles } from "../../variables/index.js"
+import { formats, variablesOf } from "../../variables/index.js"
 
 const pod = (name: string) => [
   { name: `${name} service`, layer: "Workloads", zone: `${name} pod`, type: "Workload" },

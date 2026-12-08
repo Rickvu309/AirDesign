@@ -1,7 +1,7 @@
-import { columnFrame, drawBlock, noPadding, plotFrame } from "../../../block-tree.js"
-import { BlockPropertyError, choice, keysOf, text, counts } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import { niceTicks } from "../../../nice-ticks.js"
+import { columnFrame, drawBlock, noPadding, plotFrame } from "../../../tree/index.js"
+import { BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
 import { targetRows } from "../../../target-rows-property.js"
 import {
   chartFrame,
@@ -10,8 +10,8 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 6, baseRows: 2 })
 const minimumHeights = [

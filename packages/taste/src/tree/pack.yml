@@ -1,0 +1,102 @@
+dependencies: [packages/taste/files]
+enforce_folder_privacy: true
+public:
+  runtime: [index.ts]
+  testing: [testing.ts]
+max_public_names: 115
+max_lines: 1229
+layout: ["*.ts"]
+door:
+  index.ts:
+    block-props.ts:
+      [
+        AreaPoint,
+        BlockPropertyError,
+        Emphasis,
+        Entry,
+        Finding,
+        Goal,
+        Item,
+        ListMarker,
+        Point,
+        Property,
+        Row,
+        Schema,
+        Series,
+        Stage,
+        Swap,
+        Values,
+        address,
+        areaPoints,
+        aspect,
+        choice,
+        counts,
+        emphases,
+        emphasis,
+        filled,
+        findings,
+        focusIn,
+        fraction,
+        goals,
+        gridMost,
+        icon,
+        itemOrder,
+        items,
+        keysOf,
+        level,
+        list,
+        magnitude,
+        names,
+        picture,
+        plotLimit,
+        plottable,
+        points,
+        portion,
+        readProps,
+        records,
+        reference,
+        row,
+        rows,
+        series,
+        share,
+        spots,
+        stages,
+        text,
+        whole,
+      ]
+    block-tree.ts:
+      [
+        Child,
+        LayoutFrame,
+        LayoutProps,
+        Place,
+        TemplateNode,
+        TemplateProps,
+        checkLayout,
+        childrenOf,
+        columnFrame,
+        drawBlock,
+        gridFrame,
+        noPadding,
+        originBox,
+        plotFrame,
+        plotPart,
+        rowFrame,
+      ]
+    bpmn-kinds.ts: [eventOf, processKinds]
+    code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
+    decimal-places.ts: [decimalPlaces]
+    fixed-facts.ts: [fixedFacts]
+    last-words.ts: [joinLastWords]
+    map-geography.ts:
+      [MapBounds, MapRegion, radiansOfDegrees, ukMapAttribution, ukMapLicence, ukRegions, worldCountries]
+    measure-property.ts: [Measure, measures]
+    nice-ticks.ts: [Ticks, niceTickStep, niceTicks]
+    number-property.ts: [number]
+    number-units.ts: [joinNumberUnits]
+    part-node.ts: [PartNode, asPart, keepNumberUnits, partNamesOf]
+    ramps.ts: [Ramp, RampFill, RampStep, fillSettings, isStrong, rampFill, rampFills, rampSteps, ramps]
+  testing.ts:
+    block-tree.ts: [isPart]
+    number-units.ts: [numberUnitPairs]
+    ramps.ts: [strongSteps]

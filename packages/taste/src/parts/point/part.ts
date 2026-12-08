@@ -1,5 +1,5 @@
-import { originBox } from "../../block-tree.js"
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { originBox } from "../../tree/index.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { tagBadge } from "../tag-badge.js"
 import { solidPoint } from "../solid-point.js"

@@ -1,5 +1,5 @@
-import { choice } from "../../block-props.js"
-import type { Kit } from "../../parts/define-part.js"
+import { choice } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 
 export const rowsSizes = ["auto", "slide", "poster"] as const
 export type RowsSize = (typeof rowsSizes)[number]

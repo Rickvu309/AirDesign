@@ -1,9 +1,9 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { fixedFacts } from "../../fixed-facts.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { tones } from "../node-words.js"
 import { textLayer } from "../text-layer.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 export const tails = ["notched", "flat"] as const
 export const chevronHeights = ["regular", "short"] as const

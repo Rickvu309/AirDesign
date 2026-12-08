@@ -1,11 +1,11 @@
 import { propOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
+import { emphases } from "./tree/index.js"
 import { kitFor } from "./parts/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { layersOf } from "./testing/layers.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 describe.each(looks)("text and diagram parts in $label", (look) => {
   it.each(["code-snippet", "equation", "panel", "code-mark"])("fits the default %s drawing", (part) =>

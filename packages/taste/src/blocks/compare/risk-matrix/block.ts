@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { plotted } from "../../../plotted-property.js"
-import { rampFill, rampSteps } from "../../../ramps.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { none as flat, tableGrid } from "../../../families/tables/table.js"
+import { rampFill, rampSteps } from "../../../tree/index.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { none as flat, tableGrid } from "../../../families/tables/index.js"
 
 const rules = counts({ most: 12, perCell: 3, baseRows: 6 })
 const minimumHeights = [
