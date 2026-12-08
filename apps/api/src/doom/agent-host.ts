@@ -308,7 +308,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             if (taken !== "no painter") return taken
             const sources = { fonts, asset: (sha256: string) => storedMedia(db, deck, sha256, deps.originals) }
             const painted = await Promise.all(
-              keys.map(({ slide, key }) => shots.pictures.paint(`${deck}:${key}`, fold, slide, sources)),
+              keys.map(({ slide, key }) =>
+                shots.pictures.paint({ account: email, key: `${deck}:${key}`, fold, slide, sources }),
+              ),
             )
             return new Map(keys.map(({ slide }, at) => [slide, painted[at]!]))
           },

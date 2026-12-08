@@ -1,8 +1,6 @@
-import type { Hex } from "@airdesign/doom"
-
 export type PaintJob = {
   readonly id: number
-  readonly fold: unknown
+  readonly fold?: unknown
   readonly slide: string
   readonly width: number
   readonly height: number
@@ -13,7 +11,6 @@ export type Asked =
   | { readonly kind: "family"; readonly name: string }
   | { readonly kind: "file"; readonly name: string; readonly file: string }
   | { readonly kind: "asset"; readonly name: string }
-  | { readonly kind: "icon"; readonly name: string; readonly tint: Hex | undefined }
 
 export type Made = { readonly data: string } | { readonly failure: "fonts" | "bytes" | "failed" }
 
