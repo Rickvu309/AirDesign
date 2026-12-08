@@ -5,7 +5,7 @@
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
       "digest": "619405c6be47",
-      "blob": "87b42bd61aa72b9c1534067283cb30eb3bdb9039"
+      "blob": "2a5b32cd9e4b370890af109dabe9c7f968552535"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
-      "digest": "5b13982f8f40",
-      "blob": "28f6557bbd5f91a2298ad55dada2c6f9186eaa3e"
+      "digest": "5b6b00b6a0b6",
+      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
@@ -29,7 +29,7 @@
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
       "digest": "c75f6a49da99",
-      "blob": "271fd2d18114bf802828c36bcf053398deb7e2f2"
+      "blob": "6f87579f3dfc75a4bed6fad95e787649c1a858df"
     },
     {
       "file": "packages/agent/src/call-tool.ts",

@@ -5,19 +5,19 @@
       "file": "packages/doom/src/history/inserted-roots.ts",
       "names": ["linkedInserts", "changedBlockLayers", "insertedBlock", "keepInsertedRoots"],
       "digest": "a9b93cc0976f",
-      "blob": "3902ec2c8a016cd689b5c1cb37bb45f514159ff5"
+      "blob": "f0f11ed1aaaddb6d3c2978bb838c73b7f70c95bd"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["discardInsertedBlocks"],
       "digest": "c0ba6e416590",
-      "blob": "2b8f2222a20c135c7907241a59e82f430420fcdb"
+      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["keptOf"],
-      "digest": "7757d8988000",
-      "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
+      "digest": "2eab604d6a09",
+      "blob": "b89dd3b47a5af7614b9d7607934ba0340846ee3a"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",

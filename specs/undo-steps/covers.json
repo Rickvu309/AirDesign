@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "b47262abc8ec",
-      "blob": "8e0375e969388a42a3aabd003b96a960bb28da45"
+      "digest": "43728bf18c54",
+      "blob": "a0545a504e094d741ee887c9b4516c4930acd3da"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -23,7 +23,7 @@
       "file": "packages/doom/src/model/changing-writes.ts",
       "names": ["changingWrites"],
       "digest": "731868579283",
-      "blob": "fd6cad9a5befd462b8a1754d4344c085e4f6b92d"
+      "blob": "8598841fb7141a22f9b7613fdd38ddd8ac3a67ce"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
