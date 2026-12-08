@@ -93,7 +93,7 @@ function readItem(
 
 function readItems(slot: RecordListSlot, raw: readonly unknown[], field: string, spent: Spent | undefined) {
   const fallbacks: Record<string, Fallback> = {}
-  let overhead = 3
+  let overhead = 2
   for (const name of Object.keys(slot.of)) {
     const value = defaultOf(slot.of[name]!) as string
     fallbacks[name] = { value, bytes: bytesOf(value) }
