@@ -163,7 +163,9 @@ function blockSettingsOffenders(sources: readonly Source[]) {
   )
   const readers = [...files.values()].flatMap((file) => {
     const missing = new Set(settingsOwners(file))
-    const block = blocks.find(({ name }) => name === file.fileName.split("/").at(-1)?.replace(/\.ts$/, ""))
+    const [folder, base] = file.fileName.split("/").slice(-2)
+    const stem = base === "block.ts" ? folder : base?.replace(/\.ts$/, "")
+    const block = blocks.find(({ name }) => name === stem)
     if (block !== undefined)
       for (const name of Object.keys(blockVariablesByNeed[block.need].base)) {
         const [group, owner] = name.split(".")

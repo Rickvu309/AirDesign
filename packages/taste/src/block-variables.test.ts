@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import core from "../files/variables/core.json" with { type: "json" }
@@ -16,6 +16,23 @@ blockNeeds.set("stage-bands.ts", "explain")
 blockNeeds.set("stage-wires.ts", "explain")
 const readers = new Map<string, Set<string>>()
 
+const read = (owner: string, file: URL) => {
+  const source = readFileSync(file, "utf8").replace(/"[^"\n]+":/g, "")
+  for (const [name] of source.matchAll(/\b(?:sizing|layout\.region)\.[\w.-]+/g)) {
+    const known = readers.get(name) ?? new Set<string>()
+    known.add(owner)
+    readers.set(name, known)
+  }
+}
+
+for (const need of new Set(definitions.map(({ need }) => need))) {
+  const folder = new URL(`./blocks/${need}/`, import.meta.url)
+  if (!existsSync(folder)) continue
+  for (const file of readdirSync(folder, { recursive: true, encoding: "utf8" }))
+    if (file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.includes("/testing/"))
+      read(need, new URL(file, folder))
+}
+
 const needFolder = "../files/variables/by-need/"
 for (const [folder, suffix] of [
   ["./blocks/", ".ts"],
@@ -29,13 +46,7 @@ for (const [folder, suffix] of [
   const dir = new URL(folder, import.meta.url)
   for (const file of readdirSync(dir)) {
     if (!file.endsWith(suffix) || file.endsWith(".test.ts")) continue
-    const owner = (folder === "./blocks/" ? blockNeeds.get(file) : undefined) ?? "shared"
-    const source = readFileSync(new URL(file, dir), "utf8").replace(/"[^"\n]+":/g, "")
-    for (const [name] of source.matchAll(/\b(?:sizing|layout\.region)\.[\w.-]+/g)) {
-      const known = readers.get(name) ?? new Set<string>()
-      known.add(owner)
-      readers.set(name, known)
-    }
+    read((folder === "./blocks/" ? blockNeeds.get(file) : undefined) ?? "shared", new URL(file, dir))
   }
 }
 

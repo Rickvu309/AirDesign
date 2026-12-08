@@ -97,3 +97,44 @@ test("a block file that does not export its own name is refused with the fix", (
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test("a block in its need's folder is listed from there, with the measure and fixture in its testing folder", () => {
+  const { root, write, read } = scratch()
+  try {
+    const folder = `${blockFolder}/plan/thirty-sixty-ninety`
+    write(`${folder}/block.ts`, block("thirtySixtyNinety", "30-60-90", "plan"))
+    write(`${folder}/testing/measure.ts`, `export const thirtySixtyNinety = {}\n`)
+    write(`${folder}/testing/fixture.ts`, `export const thirtySixtyNinety = {}\n`)
+    write(`${folder}/steps.ts`, `export const steps = []\n`)
+    writeCatalog(root)
+    assert.equal(
+      read(`${blockFolder}/by-need/plan.ts`),
+      'import { thirtySixtyNinety } from "../plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../agenda.js"\n\nexport const plan = [thirtySixtyNinety, agenda]\n',
+    )
+    assert.match(
+      read(`${measureFolder}/by-need/plan.ts`),
+      /^import \{ thirtySixtyNinety \} from "\.\.\/\.\.\/\.\.\/blocks\/plan\/thirty-sixty-ninety\/testing\/measure\.js"$/m,
+    )
+    assert.match(
+      read(`${fixtureFolder}/by-need/plan.ts`),
+      /^import \{ thirtySixtyNinety \} from "\.\.\/\.\.\/\.\.\/blocks\/plan\/thirty-sixty-ninety\/testing\/fixture\.js"$/m,
+    )
+    assert.match(read(blockNames), /"30-60-90": "30-60-90"/)
+    assert.deepEqual(catalogStale(root), [])
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("a block whose need field disagrees with its folder is refused with the fix", () => {
+  const { root, write } = scratch()
+  try {
+    write(`${blockFolder}/state/kpi/block.ts`, block("kpi", "kpi", "prove"))
+    assert.throws(
+      () => writeCatalog(root),
+      (error) => error instanceof RegenError && /move it to blocks\/prove\//.test(error.message),
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

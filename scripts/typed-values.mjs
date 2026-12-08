@@ -9,6 +9,7 @@ const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/procedures/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
+const testSide = /\.test\.ts$|\/testing\//
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
@@ -127,7 +128,7 @@ export function typedValues(root) {
   const guides = files.filter((file) => file.endsWith(".md")).flatMap((file) => guideValues(read(root, file), file))
   const definitions = definitionValues(
     root,
-    definitionDirs.flatMap((dir) => files.filter((file) => file.startsWith(`${dir}/`))),
+    definitionDirs.flatMap((dir) => files.filter((file) => file.startsWith(`${dir}/`) && !testSide.test(file))),
   )
   return [...kit, ...guides, ...definitions, ...doomValues(root)]
 }

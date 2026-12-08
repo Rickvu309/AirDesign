@@ -11,6 +11,11 @@ const moduleFiles = (folder: string) =>
     .filter((file) => file.endsWith(".ts") && file !== "index.ts")
     .map((file) => `${folder}${file}`)
 
+const blockFolderFiles = (name: string) =>
+  readdirSync(new URL("./blocks/", import.meta.url), { recursive: true, encoding: "utf8" })
+    .filter((file) => /^[a-z]+\/[\w-]+\/(?:testing\/)?[\w-]+\.ts$/.test(file) && file.endsWith(`/${name}`))
+    .map((file) => `./blocks/${file}`)
+
 const exportsIn = async (file: string) =>
   Object.values(await import(file)).map((value: unknown) => ({ file: file.slice(2), value }))
 
@@ -37,13 +42,16 @@ const listedIn = new Map<unknown, string>(
 )
 
 describe("block registration", () => {
-  it.each(moduleFiles("./blocks/"))("lists the blocks in %s under their needs", async (file) => {
-    const unlisted = (await exportsIn(file))
-      .flatMap(({ value }) => (isBlock(value) ? [value] : []))
-      .filter((block) => listedIn.get(block) !== block.need)
-      .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts; run pnpm regen`)
-    expect(unlisted).toEqual([])
-  })
+  it.each([...moduleFiles("./blocks/"), ...blockFolderFiles("block.ts")])(
+    "lists the blocks in %s under their needs",
+    async (file) => {
+      const unlisted = (await exportsIn(file))
+        .flatMap(({ value }) => (isBlock(value) ? [value] : []))
+        .filter((block) => listedIn.get(block) !== block.need)
+        .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts; run pnpm regen`)
+      expect(unlisted).toEqual([])
+    },
+  )
 
   it.each(["block-hand-edits", "block-style-switch", "quality-cards"])(
     "gives every need its own files in %s, split files numbered 1 to their total",
@@ -85,7 +93,9 @@ describe("block registration", () => {
   it("lists every measures file in the list of its block's need", async () => {
     const needOf = new Map(definitions.map(({ name, need }) => [name, need]))
     const listed = new Set(Object.values(listedMeasures).flatMap((each) => Object.values(each)))
-    const unlisted = (await exportsOf("./testing/measures/"))
+    const measureFiles = [...moduleFiles("./testing/measures/"), ...blockFolderFiles("measure.ts")]
+    const unlisted = (await Promise.all(measureFiles.map(exportsIn)))
+      .flat()
       .filter(({ value }) => isMeasureSet(value) && !listed.has(value))
       .map(({ file }) => `src/${file} is in no list in src/testing/measures/by-need/; run pnpm regen`)
     expect(unlisted).toEqual([])
@@ -115,7 +125,9 @@ describe("block registration", () => {
   it("lists every block fixture file under its block's name", async () => {
     const listed = new Set<unknown>(Object.values(fixtures))
     const names = new Set(definitions.map(({ name }) => name))
-    const unlisted = (await exportsOf("./testing/fixtures/"))
+    const fixtureFiles = [...moduleFiles("./testing/fixtures/"), ...blockFolderFiles("fixture.ts")]
+    const unlisted = (await Promise.all(fixtureFiles.map(exportsIn)))
+      .flat()
       .filter(({ value }) => typeof value === "object" && value !== null && !Array.isArray(value) && !listed.has(value))
       .filter(({ value }) => typeof value !== "function")
       .map(({ file }) => `src/${file} is in no list in src/testing/fixtures/by-need/; run pnpm regen`)

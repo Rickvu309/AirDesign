@@ -188,7 +188,7 @@ same("no test reads a path nobody wrote", readersOf(real, "no/such/file.txt"), [
 same(
   "the quality cards tests judge every taste source and file, whose stale verdicts PR 2030 took to main past the recheck",
   [
-    "packages/taste/src/blocks/principles.ts",
+    "packages/taste/src/blocks/state/principles/block.ts",
     "packages/taste/src/parts/quote.ts",
     "packages/taste/files/verdicts/principles/claude-sonnet-5-5.json",
     "packages/taste/files/cards/principles.json",
