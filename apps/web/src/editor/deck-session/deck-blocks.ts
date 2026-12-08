@@ -24,31 +24,37 @@ export function useDeckBlocks(client: LiveView): { readonly loading: boolean; re
   const missing = names === "" ? "" : unloadedBlocks(names.split(" ")).join(" ")
   const [failed, setFailed] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
-  useEffect(() => {
-    if (missing === "") return
-    let live = true
-    loadBlocks(missing.split(" ")).then(
-      () => {
-        if (live) setAttempt((count) => count + 1)
-      },
-      () => {
-        if (live) setFailed(missing)
-      },
-    )
-    return () => {
-      live = false
-    }
-  }, [missing, attempt])
-  const stuck = failed !== null && failed === missing
   const retry = () => {
     setFailed(null)
     setAttempt((count) => count + 1)
   }
   useEffect(() => {
-    if (!stuck) return
-    window.addEventListener("online", retry)
-    return () => window.removeEventListener("online", retry)
-  }, [stuck])
+    if (missing === "") return
+    let live = true
+    let settled = false
+    let back = false
+    const online = () => {
+      if (settled) retry()
+      else back = true
+    }
+    window.addEventListener("online", online)
+    loadBlocks(missing.split(" ")).then(
+      () => {
+        if (live) setAttempt((count) => count + 1)
+      },
+      () => {
+        settled = true
+        if (!live) return
+        if (back) retry()
+        else setFailed(missing)
+      },
+    )
+    return () => {
+      live = false
+      window.removeEventListener("online", online)
+    }
+  }, [missing, attempt])
+  const stuck = failed !== null && failed === missing
   const held = () => {
     if (unloadedBlocks(blocksOf(client.view())).length === 0) return false
     tellRefusal(designCopy.themeBlocksFailed)
