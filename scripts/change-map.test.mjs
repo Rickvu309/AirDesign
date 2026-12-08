@@ -308,6 +308,10 @@ same(
 
 const graph = readChangeGraph(root)
 const real = (changed) => changeMap(changed, graph)
+const held = (changed) => {
+  for (const file of changed) same(`${file} is a file in the repo`, fs.existsSync(path.join(root, file)), true)
+  return real(changed)
+}
 
 same(
   "every workspace package is in the graph, read from pnpm-workspace.yaml and the manifests",
@@ -333,20 +337,20 @@ same(
 )
 same(
   "in the repo, a look state reaches design, since design-states loads the look scan",
-  real([".agents/skills/verify-airdesign/look/scan.mjs"]).parts.design,
+  held([".agents/skills/verify-airdesign/look/scan.mjs"]).parts.design,
   true,
 )
 same(
   "in the repo, the browser launch reaches the browser part through playwright.config.ts",
-  real(["tests/browser/launch.ts"]).parts.browser,
+  held(["tests/browser/launch.ts"]).parts.browser,
   true,
 )
-same("in the repo, a vitest setup file runs everything", real(["scripts/vitest-metrics.mjs"]).everything, true)
-same("in the repo, the PR body check is a script alone", on(real(["scripts/pr-body.mjs"])), ["source", "scripts"])
+same("in the repo, a vitest setup file runs everything", held(["scripts/vitest-metrics.mjs"]).everything, true)
+same("in the repo, the PR body check is a script alone", on(held(["scripts/pr-body.mjs"])), ["source", "scripts"])
 same(
   "in the repo, a file a script test reads turns on the script tests even when no import links them",
   [".oxfmtrc.json", ".railway/railway.ts", "specs/doom-runs/DoomRuns.tla", "tests/browser/preview-port.ts"].map(
-    (file) => real([file]).parts.scripts,
+    (file) => held([file]).parts.scripts,
   ),
   [true, true, true, true],
 )
@@ -368,7 +372,7 @@ same(
 )
 same(
   "in the repo, a doc and a workflow that script tests read turn them on",
-  ["AGENTS.md", ".github/workflows/ci.yml"].map((file) => real([file]).parts.scripts),
+  ["AGENTS.md", ".github/workflows/ci.yml"].map((file) => held([file]).parts.scripts),
   [true, true],
 )
 
