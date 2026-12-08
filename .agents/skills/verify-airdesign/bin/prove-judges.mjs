@@ -1,0 +1,142 @@
+import { execFileSync } from "node:child_process"
+import { readFileSync, readdirSync } from "node:fs"
+import path from "node:path"
+import YAML from "yaml"
+import { importClosure, renamesIn, rewritten } from "./prove-touches.mjs"
+
+export const judgeFolders = [
+  ".agents/skills/verify-airdesign",
+  "tooling/regen",
+  "tooling/skiair",
+  "tooling/where",
+  "tooling/storm",
+]
+const ciChecks = ["scripts/bar.mjs"]
+const pinned = ["ts-packwerk", "skiair"]
+const lockfile = "pnpm-lock.yaml"
+
+const inFolders = (file) => judgeFolders.some((folder) => file.startsWith(`${folder}/`))
+
+const filesUnder = (repo, folder) =>
+  readdirSync(path.join(repo, folder), { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? filesUnder(repo, `${folder}/${entry.name}`) : [`${folder}/${entry.name}`],
+  )
+
+const scriptsNamed = (text, scripts) =>
+  [...text.matchAll(/"([\w:-]+)"/g)].map((found) => found[1]).filter((name) => Object.hasOwn(scripts, name))
+
+const judgeFollow = (scripts) => (text, file) => [
+  ...[...text.matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map((found) =>
+    path.posix.join(path.posix.dirname(file), found[1]),
+  ),
+  ...(inFolders(file)
+    ? [
+        ...[...text.matchAll(/["`]((?:scripts|tooling)\/[\w./-]+\.mjs)["`]/g)].map((found) => found[1]),
+        ...scriptsNamed(text, scripts).flatMap((name) =>
+          [...scripts[name].matchAll(/node ([\w./-]+\.m?js)/g)].map((found) => found[1]),
+        ),
+      ]
+    : []),
+]
+
+export const judgingCode = (repo, scripts) =>
+  importClosure(
+    repo,
+    [...judgeFolders.flatMap((folder) => filesUnder(repo, folder)).filter((file) => /\.mjs$/.test(file)), ...ciChecks],
+    judgeFollow(scripts),
+  )
+
+const lockBlocks = (text) => {
+  const lines = (text ?? "").split("\n")
+  const kept = []
+  for (let at = 0; at < lines.length; at += 1) {
+    const [, indent] = /^(\s*)['"]?(?:ts-packwerk|skiair)[@:'"]/.exec(lines[at]) ?? []
+    if (indent === undefined) continue
+    kept.push(lines[at].trim())
+    while (at + 1 < lines.length && lines[at + 1].trim() !== "" && /^\s*/.exec(lines[at + 1])[0].length > indent.length)
+      kept.push(lines[(at += 1)].trim())
+  }
+  return kept.join("\n")
+}
+
+const json = (text) => (text === undefined ? {} : JSON.parse(text))
+
+const pinsOf = (text) => {
+  const read = json(text)
+  return Object.fromEntries(
+    pinned.map((name) => [
+      name,
+      ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"].map(
+        (field) => read[field]?.[name] ?? null,
+      ),
+    ]),
+  )
+}
+
+const same = (left, right) => JSON.stringify(left) === JSON.stringify(right)
+
+export const selfEdit = ({ repo, fork }) => {
+  const git = (args) =>
+    execFileSync("git", args, {
+      cwd: repo,
+      encoding: "utf8",
+      maxBuffer: 64 * 2 ** 20,
+      stdio: ["ignore", "pipe", "pipe"],
+    })
+  const at = (commit, file) => {
+    try {
+      return git(["show", `${commit}:${file}`])
+    } catch {
+      return undefined
+    }
+  }
+  const changed = git(["diff", "--name-only", "-z", "--no-renames", fork, "HEAD"]).split("\0").filter(Boolean)
+  const moves = renamesIn(git(["diff", "-M", "--name-status", "-z", fork, "HEAD"]))
+  const headPackage = json(at("HEAD", "package.json"))
+  const basePackage = json(at(fork, "package.json"))
+  const scripts = headPackage.scripts ?? {}
+  const judges = judgingCode(repo, scripts)
+  const onlyMoved = (file) => {
+    const base = at(fork, file)
+    const head = at("HEAD", file)
+    return base !== undefined && head !== undefined && rewritten(base, file, moves) === head
+  }
+  for (const file of changed) {
+    if ((judges.has(file) || inFolders(file)) && !onlyMoved(file))
+      return `${file} is part of the code that judges this change`
+    if (file === "package.json") {
+      if (!same(pinsOf(at(fork, file)), pinsOf(at("HEAD", file))))
+        return `package.json changes the pinned ${pinned.join(" or ")}`
+      const named = new Set(
+        [...judges]
+          .filter(inFolders)
+          .flatMap((judge) => scriptsNamed(readFileSync(path.join(repo, judge), "utf8"), scripts)),
+      )
+      const script = [...named].find((name) => basePackage.scripts?.[name] !== scripts[name])
+      if (script !== undefined) return `package.json changes the "${script}" script a box runs`
+    }
+    if (file === lockfile && lockBlocks(at(fork, file)) !== lockBlocks(at("HEAD", file)))
+      return `${lockfile} changes the locked ${pinned.join(" or ")}`
+    if (file === "packwerk.yml") {
+      const cited = (text) => YAML.parse(text ?? "")?.cited ?? []
+      if (!same(cited(rewritten(at(fork, file) ?? "", file, moves)), cited(at("HEAD", file))))
+        return "packwerk.yml changes its cited list"
+    }
+  }
+  return undefined
+}
+
+const judgedSets = ["MOVE", "STORE"]
+
+export const refuseSelfEdit = ({ flags, repo, base, git, out }) => {
+  if (!judgedSets.includes(flags.set)) return undefined
+  const judge = selfEdit({ repo, fork: git(["merge-base", base, "HEAD"]) })
+  if (judge === undefined) return undefined
+  const next = "none: a reviewer reads this change"
+  if (flags.json)
+    out.write(
+      `${JSON.stringify({ set: flags.set, base, verdict: "NOT PROVEN", judge, boxes: [], next, seconds: 0 })}\n`,
+    )
+  else out.write(`prove ${flags.set}: ${judge}, so this change needs a reviewer\nNOT PROVEN\nnext: ${next}\n`)
+  return 1
+}

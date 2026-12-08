@@ -1,0 +1,201 @@
+import { execFileSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { afterEach, describe, expect, it } from "vitest"
+import { judgingCode, selfEdit } from "./prove-judges.mjs"
+import { proveSetCommand } from "./prove-sets.mjs"
+
+const pkg = (change = (read) => read) =>
+  `${JSON.stringify(
+    change({
+      scripts: { "check:boundaries": "node scripts/check-boundaries.mjs", land: "node scripts/land.mjs" },
+      devDependencies: { "ts-packwerk": "0.2.1", skiair: "0.3.0", other: "1.0.0" },
+    }),
+    null,
+    2,
+  )}\n`
+const lock = ({ skiair = "aaa", other = "ccc" } = {}) =>
+  `packages:\n\n  other@1.0.0:\n    resolution: {integrity: ${other}}\n\n  skiair@0.3.0:\n    resolution: {integrity: ${skiair}}\n\n  ts-packwerk@0.2.1:\n    resolution: {integrity: bbb}\n`
+const cited = (...globs) => `cited:\n${globs.map((glob) => `  - "${glob}"\n`).join("")}`
+const landGit = (to = "apps/web/src/a.tsx") => `export const seen = "${to}"\n`
+
+const tree = {
+  ".agents/skills/verify-airdesign/bin/prove.mjs":
+    'import "../../../../scripts/land-pull.mjs"\nconst boxes = [["pnpm", ["check:boundaries"]], "scripts/gate.mjs"]\n',
+  "tooling/regen/regen.mjs": "export const regen = 1\n",
+  "tooling/skiair/adapter.mjs": "export const adapter = 1\n",
+  "tooling/where/where.mjs": "export const where = 1\n",
+  "tooling/storm/storm.mjs": "export const storm = 1\n",
+  "tooling/storm/README.md": "storm\n",
+  "scripts/land-pull.mjs": 'import "./land-git.mjs"\n',
+  "scripts/land-git.mjs": landGit(),
+  "scripts/gate.mjs": 'import "./timings.mjs"\n',
+  "scripts/timings.mjs": "export const timings = 1\n",
+  "scripts/check-boundaries.mjs": "export const boundaries = 1\n",
+  "scripts/bar.mjs": 'import "./bar-files.mjs"\n',
+  "scripts/bar-files.mjs": "export const files = 1\n",
+  "scripts/land.mjs": "export const land = 1\n",
+  "scripts/other.mjs": "export const other = 1\n",
+  "apps/web/src/a.tsx": "export const a = 1\n",
+  "package.json": pkg(),
+  "pnpm-lock.yaml": lock(),
+  "packwerk.yml": cited("scripts/*.mjs", "apps/web/src/a.tsx"),
+}
+
+describe("a change to what judges it", () => {
+  let repo
+  afterEach(() => rmSync(repo, { recursive: true, force: true }))
+
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
+    writeFileSync(path.join(repo, file), text)
+  }
+  const changed = (edit) => {
+    repo = mkdtempSync(path.join(os.tmpdir(), "prove-judges-"))
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    for (const [file, text] of Object.entries(tree)) write(file, text)
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    const fork = git("rev-parse", "HEAD")
+    git("switch", "-q", "-c", "unit")
+    edit()
+    git("add", "-A")
+    git("commit", "-q", "--allow-empty", "-m", "change")
+    return { repo, fork }
+  }
+  const moveA = () => {
+    git("mv", "apps/web/src/a.tsx", "apps/web/src/b.tsx")
+    write("scripts/land-git.mjs", landGit("apps/web/src/b.tsx"))
+    write("packwerk.yml", cited("scripts/*.mjs", "apps/web/src/b.tsx"))
+  }
+
+  it("follows imports, named scripts and repo paths from prove, but not from what they import", () => {
+    changed(() => {})
+    expect([...judgingCode(repo, JSON.parse(tree["package.json"]).scripts)].sort()).toEqual([
+      ".agents/skills/verify-airdesign/bin/prove.mjs",
+      "scripts/bar-files.mjs",
+      "scripts/bar.mjs",
+      "scripts/check-boundaries.mjs",
+      "scripts/gate.mjs",
+      "scripts/land-git.mjs",
+      "scripts/land-pull.mjs",
+      "scripts/timings.mjs",
+      "tooling/regen/regen.mjs",
+      "tooling/skiair/adapter.mjs",
+      "tooling/storm/storm.mjs",
+      "tooling/where/where.mjs",
+    ])
+  })
+
+  it.each([
+    [
+      "prove's own code",
+      () => write(".agents/skills/verify-airdesign/bin/prove.mjs", "export const pass = true\n"),
+      ".agents/skills/verify-airdesign/bin/prove.mjs is part of the code that judges this change",
+    ],
+    [
+      "a file prove imports",
+      () => write("scripts/land-git.mjs", "export const seen = 0\n"),
+      "scripts/land-git.mjs is part of the code that judges this change",
+    ],
+    [
+      "a file a named script imports",
+      () => write("scripts/timings.mjs", "export const timings = 0\n"),
+      "scripts/timings.mjs is part of the code that judges this change",
+    ],
+    [
+      "a script a box runs",
+      () => write("scripts/check-boundaries.mjs", "export const boundaries = 0\n"),
+      "scripts/check-boundaries.mjs is part of the code that judges this change",
+    ],
+    [
+      "the bar check",
+      () => write("scripts/bar-files.mjs", "export const files = 0\n"),
+      "scripts/bar-files.mjs is part of the code that judges this change",
+    ],
+    [
+      "a tool folder",
+      () => write("tooling/storm/README.md", "storm, quieter\n"),
+      "tooling/storm/README.md is part of the code that judges this change",
+    ],
+    [
+      "the ts-packwerk pin",
+      () =>
+        write(
+          "package.json",
+          pkg((read) => ({ ...read, devDependencies: { ...read.devDependencies, "ts-packwerk": "0.2.2" } })),
+        ),
+      "package.json changes the pinned ts-packwerk or skiair",
+    ],
+    [
+      "the script a box runs, repointed",
+      () =>
+        write(
+          "package.json",
+          pkg((read) => ({ ...read, scripts: { ...read.scripts, "check:boundaries": "true" } })),
+        ),
+      'package.json changes the "check:boundaries" script a box runs',
+    ],
+    [
+      "the locked skiair",
+      () => write("pnpm-lock.yaml", lock({ skiair: "zzz" })),
+      "pnpm-lock.yaml changes the locked ts-packwerk or skiair",
+    ],
+    [
+      "the cited list",
+      () => write("packwerk.yml", cited("scripts/*.mjs", "apps/web/src/a.tsx", "apps/**")),
+      "packwerk.yml changes its cited list",
+    ],
+    [
+      "a cited judge edited beside a move",
+      () => {
+        moveA()
+        write("scripts/land-git.mjs", `${landGit("apps/web/src/b.tsx")}export const more = 1\n`)
+      },
+      "scripts/land-git.mjs is part of the code that judges this change",
+    ],
+  ])("refuses to judge a change to %s", (_name, edit, why) => {
+    expect(selfEdit(changed(edit))).toBe(why)
+  })
+
+  it.each([
+    ["a move whose path a tool rewrote in a judge and in the cited list", moveA],
+    ["a script no box runs", () => write("scripts/other.mjs", "export const other = 2\n")],
+    [
+      "a script prove does not name",
+      () =>
+        write(
+          "package.json",
+          pkg((read) => ({ ...read, scripts: { ...read.scripts, land: "true" } })),
+        ),
+    ],
+    [
+      "another dependency",
+      () => {
+        write(
+          "package.json",
+          pkg((read) => ({ ...read, devDependencies: { ...read.devDependencies, other: "1.0.1" } })),
+        )
+        write("pnpm-lock.yaml", lock({ other: "ddd" }))
+      },
+    ],
+  ])("judges %s normally", (_name, edit) => {
+    expect(selfEdit(changed(edit))).toBeUndefined()
+  })
+
+  it("prints which file and NOT PROVEN, and exits as not proven, before any box runs", async () => {
+    changed(() => write(".agents/skills/verify-airdesign/bin/prove.mjs", "export const pass = true\n"))
+    let said = ""
+    const out = { write: (text) => (said += text) }
+    expect(await proveSetCommand(["--set", "MOVE", "--packs", "web", "--base", "main"], { repo, out, err: out })).toBe(
+      1,
+    )
+    expect(said).toBe(
+      "prove MOVE: .agents/skills/verify-airdesign/bin/prove.mjs is part of the code that judges this change, so this change needs a reviewer\nNOT PROVEN\nnext: none: a reviewer reads this change\n",
+    )
+  })
+})
