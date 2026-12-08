@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuRadioGroup, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { steppedZoom, typedZoom, zoomPresets, zoomRanges, type ZoomRange, type Zoom } from "@/editing/canvas-zoom"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { EditorMenuAction, EditorMenuContent, EditorMenuRow, EditorMenuRule } from "./deck-session/index"
+import { EditorMenuAction, EditorMenuContent, EditorMenuRow, EditorMenuRule } from "@/components/ui/editor-menu"
 import { composing } from "@/lib/composing"
 
 const menuKeys = new Set(["ArrowDown", "ArrowUp", "Escape", "Tab"])

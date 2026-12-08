@@ -1,7 +1,7 @@
 import { memo, useEffect, type ComponentProps, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { EditorMenuRule } from "../deck-session/index"
+import { EditorMenuRule } from "@/components/ui/editor-menu"
 import type { SlideKey } from "./slide-keys"
 
 const keys: Record<SlideKey, { readonly label: string; readonly shown: string; readonly shortcuts: string }> = {
