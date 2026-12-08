@@ -9,7 +9,11 @@ export async function decodePicture(
 ): Promise<Decoded | undefined> {
   try {
     let image = sharp(bytes, { limitInputPixels: limits.pixels, animated: false })
-    if (size !== undefined) image = image.resize(Math.ceil(size.w), Math.ceil(size.h), { fit: "fill" })
+    if (size !== undefined) {
+      const [w, h] = [Math.ceil(size.w), Math.ceil(size.h)]
+      const shrink = Math.min(1, Math.sqrt(limits.pixels / (w * h)))
+      image = image.resize(Math.max(1, Math.floor(w * shrink)), Math.max(1, Math.floor(h * shrink)), { fit: "fill" })
+    }
     const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     return { width: info.width, height: info.height, rgba: new Uint8Array(data.buffer, data.byteOffset, data.length) }
   } catch {
