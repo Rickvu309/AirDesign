@@ -1,14 +1,14 @@
-import type { Intent } from "../intent-read.js"
-import { compileIntents } from "../intent-edit.js"
+import type { Intent } from "../intents/intent-read.js"
+import { compileIntents } from "../intents/intent-edit.js"
 import { applyEdit } from "../apply-edit.js"
 import { type DeckLook, deckOf } from "../deck-of.js"
 import type { Author, Doom, Write } from "../doom.js"
 import { type NodeId, rev } from "../ids.js"
 import { isRefusal } from "../refusal.js"
 import type { Measure } from "../measure.js"
-import type { PlacementRules } from "../placement-rules.js"
+import type { PlacementRules } from "../intents/placement-rules.js"
 import { titleOnlyWrites, titleSlideWrites } from "./slide-placeholders.js"
-import type { SlideContent, StartRules } from "../start-rules.js"
+import type { SlideContent, StartRules } from "../intents/start-rules.js"
 
 export const slideStarts = ["title", "text", "grid", "blank"] as const
 export type SlideStart = (typeof slideStarts)[number] | "titleOnly"

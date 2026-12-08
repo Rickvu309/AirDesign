@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intent-read.js"
-import { compileIntents } from "../intent-edit.js"
+import type { Intent } from "../intents/intent-read.js"
+import { compileIntents } from "../intents/intent-edit.js"
 import { agentDeck, minter, runName } from "../testing/agent-fixtures.js"
 import { paletteColorVars } from "../paint.js"
 import { themeProblems } from "./theme-problems.js"

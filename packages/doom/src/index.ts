@@ -49,12 +49,19 @@ export {
   type IntentWrites,
   intentSession,
   intentWrites,
-} from "./intent-edit.js"
-export { lineIcon, uniformAlign, uniformColor } from "./intent-look.js"
-export { contentAreaOf } from "./intent-place.js"
-export { type Direction, type Intent, type IntentRefusal, intentsSchema, lookNames, readIntent } from "./intent-read.js"
-export { reorderWrites } from "./intent-reorder.js"
-export { resolveRoleTarget } from "./intent-set.js"
+} from "./intents/intent-edit.js"
+export { lineIcon, uniformAlign, uniformColor } from "./intents/intent-look.js"
+export { contentAreaOf } from "./intents/intent-place.js"
+export {
+  type Direction,
+  type Intent,
+  type IntentRefusal,
+  intentsSchema,
+  lookNames,
+  readIntent,
+} from "./intents/intent-read.js"
+export { reorderWrites } from "./intents/intent-reorder.js"
+export { resolveRoleTarget } from "./intents/intent-set.js"
 export { type Replaced, type RunEdit, type Undone, readRunEdit, replacedBy } from "./invert-run.js"
 export { type NodeKind, lookFieldsOf, nodeKinds } from "./kind-fields.js"
 export { type LandBy, type Landing, land } from "./land.js"
@@ -128,11 +135,11 @@ export { familyOf, paintedFace, storedFace } from "./painted-face.js"
 export { type FadeLevel, type FadeStep, pathFadeSteps } from "./path-fades.js"
 export { type PathSegment, pathSegments } from "./path-segments.js"
 export { type ImageCrop, type Natural, coverCrop, cropSides } from "./picture-crop.js"
-export { pictureFit } from "./picture-fit.js"
+export { pictureFit } from "./intents/picture-fit.js"
 export { type PictureProblem, pictureProblems } from "./findings/picture-problems.js"
 export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"
 export { type Draw, type PlaceholderVocabulary } from "./redact/placeholder-words.js"
-export { type PlacementRules } from "./placement-rules.js"
+export { type PlacementRules } from "./intents/placement-rules.js"
 export {
   type Site,
   adjustDefaults,
@@ -170,11 +177,11 @@ export {
 } from "./resolved.js"
 export { slideKeyText } from "./slide-key.js"
 export { titleSlideWrites } from "./starts/slide-placeholders.js"
-export { slideGroups } from "./slide-placement.js"
+export { slideGroups } from "./intents/slide-placement.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./starts/slide-starts.js"
 export { solveLayout } from "./solve-layout.js"
 export { type LayerPositions } from "./standing-layers.js"
-export { type SlideContent, type StartRules } from "./start-rules.js"
+export { type SlideContent, type StartRules } from "./intents/start-rules.js"
 export { strokeDash } from "./stroke-dash.js"
 export { svgToInk } from "./media/svg-clean.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"

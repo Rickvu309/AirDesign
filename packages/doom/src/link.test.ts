@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { compileIntents } from "./intent-edit.js"
+import { compileIntents } from "./intents/intent-edit.js"
 import { agentDeck, minter } from "./testing/agent-fixtures.js"
 import { readLinkAddress } from "./index.js"
 import { readWrite } from "./read-write.js"

@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 import { doomFromTree } from "./doom-tree.js"
-import { compileIntents } from "./intent-edit.js"
+import { compileIntents } from "./intents/intent-edit.js"
 import { isRefusal, type Measure } from "./index.js"
 import { land } from "./land.js"
 import { agent, once } from "./testing/sample-deck.js"

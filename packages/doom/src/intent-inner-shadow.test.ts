@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { readIntent, type Intent } from "./intent-read.js"
-import { compileIntent } from "./intent-compile.js"
+import { readIntent, type Intent } from "./intents/intent-read.js"
+import { compileIntent } from "./intents/intent-compile.js"
 import { agentDeck, build, minter } from "./testing/agent-fixtures.js"
 import { propOf } from "./doom-walk.js"
 import { ids, theme } from "./testing/sample-deck.js"

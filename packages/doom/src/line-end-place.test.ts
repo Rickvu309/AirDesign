@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { compileIntents } from "./intent-edit.js"
+import { compileIntents } from "./intents/intent-edit.js"
 import { compiled, minter, runName, started } from "./testing/agent-fixtures.js"
 import { doomFromTree } from "./doom-tree.js"
 import type { NodeId } from "./ids.js"

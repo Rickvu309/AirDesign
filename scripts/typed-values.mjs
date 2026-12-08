@@ -77,12 +77,12 @@ export function guideValues(markdown, where) {
 
 export const doomForms = [
   {
-    file: "packages/doom/src/intent-place.ts",
+    file: "packages/doom/src/intents/intent-place.ts",
     form: /\b(?:gap|pad|margin)Share\b/,
     field: "a share of the slide width for a gap, pad or margin",
   },
   {
-    file: "packages/doom/src/intent-place.ts",
+    file: "packages/doom/src/intents/intent-place.ts",
     form: /padFor\([^)]*\)\s*\/\s*2/,
     field: "the card corner as half the pad",
   },
@@ -92,7 +92,7 @@ export const doomForms = [
     field: "a share of the slide width for a gap or margin",
   },
   {
-    file: "packages/doom/src/intent-add.ts",
+    file: "packages/doom/src/intents/intent-add.ts",
     form: /Math\.max\(\s*\d[^\n]*iconStrokeDivisor/,
     field: "a typed floor for the icon stroke",
   },
