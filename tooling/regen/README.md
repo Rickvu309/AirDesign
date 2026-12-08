@@ -24,19 +24,22 @@ A plain run twice changes nothing the second time. `--check` reads every generat
 
 Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`, `safe`, the `check` step it pairs with in `scripts/check-steps.mjs`, and `needs` (generators that run first).
 
-| Generator        | Writes                                                           | Safe                                                     |
-| ---------------- | ---------------------------------------------------------------- | -------------------------------------------------------- |
-| `packs-page`     | `docs/packs.md`                                                  | yes                                                      |
-| `doors`          | each door a `pack.yml` declares under `door:`                    | yes                                                      |
-| `todo-ceiling`   | `metadata.todo_ceiling` in `packwerk.yml`                        | yes to lower it, a decision to raise it                  |
-| `feature-index`  | the list in `.agents/skills/verify-airdesign/features/README.md` | yes                                                      |
-| `taste-catalog`  | the block, measure and part lists and new names in `names.json`  | yes                                                      |
-| `lockfile`       | `pnpm-lock.yaml`                                                 | yes                                                      |
-| `timing-records` | the three timing records                                         | a decision: they change alone, in their own pull request |
+| Generator          | Writes                                                              | Safe                                                     |
+| ------------------ | ------------------------------------------------------------------- | -------------------------------------------------------- |
+| `packs-page`       | `docs/packs.md`                                                     | yes                                                      |
+| `doors`            | each door a `pack.yml` declares under `door:`                       | yes                                                      |
+| `todo-ceiling`     | `metadata.todo_ceiling` in `packwerk.yml`                           | yes to lower it, a decision to raise it                  |
+| `feature-index`    | the list in `.agents/skills/verify-airdesign/features/README.md`    | yes                                                      |
+| `taste-catalog`    | the block, measure and part lists and new names in `names.json`     | yes                                                      |
+| `agent-operations` | the operation list and each operation's bullet in the execute guide | yes                                                      |
+| `lockfile`         | `pnpm-lock.yaml`                                                    | yes                                                      |
+| `timing-records`   | the three timing records                                            | a decision: they change alone, in their own pull request |
 
 The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names. Each page but the first declares where it comes in with an `After: <page>` line under its title, the page name without `.md`, so the list keeps the order a person meets the features. To add a feature, add the page with its `After:` line and run `pnpm regen`. A deleted index is rebuilt from its last committed copy.
 
 The taste catalog is derived from the block and part files. A block is a folder in `packages/taste/src/blocks/`, one level under its need, such as `packages/taste/src/blocks/state/statement/`. Its block file, `packages/taste/src/blocks/state/statement/block.ts`, exports the folder name in camelCase and writes its `name:` line; the folder names the need, and a `need:` line is refused. The block's private helpers and tests sit beside its block file, and its measures and fixtures (its sample, variant samples, planned parts, plan deviations and hand-edit items) in its testing folder, as in `packages/taste/src/blocks/state/statement/testing/measure.ts` and `packages/taste/src/blocks/state/statement/testing/fixture.ts`; the row lists them by need. A part is a file in `packages/taste/src/parts/` that exports its file name through `definePart`. It also adds each new block name to `packages/taste/files/blocks/names.json`, mapped to itself; it never changes or removes a line there, so a rename or a retirement stays a hand edit. To add either, add the file and run `pnpm regen`.
+
+The agent operations are derived from the files in `packages/agent/src/operations/`. An operation is a file there that exports its name in camelCase through `defineOperation` and writes its `name:` line, such as `packages/agent/src/operations/icons.ts`. The list is `packages/agent/src/operations/list.ts`. A Markdown file beside it with the same name, such as `packages/agent/src/operations/remove.md`, is its one bullet in the `## Operations` list of `packages/taste/files/procedures/execute/SKILL.md`: the bullet that starts with its call is replaced in place, or the bullet is added at the end of the list. To add an operation, add the file, and its bullet if the guide has none, and run `pnpm regen`.
 
 ## What it leaves
 

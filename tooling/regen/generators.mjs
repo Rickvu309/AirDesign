@@ -18,6 +18,13 @@ import {
   writeFeatureIndex,
 } from "./feature-index.mjs"
 import { blockNames, catalogInputs, catalogStale, catalogWrites, writeCatalog } from "./taste-catalog.mjs"
+import {
+  operationInputs,
+  operationList,
+  operationWrites,
+  operationsStale,
+  writeOperations,
+} from "./agent-operations.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -224,6 +231,19 @@ export const generators = [
     stale: (ctx) => catalogStale(ctx.root),
     fix: (ctx) => {
       writeCatalog(ctx.root)
+    },
+  },
+  {
+    name: "agent-operations",
+    check: "unit-tests",
+    writes: operationWrites,
+    whole: [operationList],
+    inputs: operationInputs,
+    command: ["pnpm", "regen", "--only", "agent-operations"],
+    safe: true,
+    stale: (ctx) => operationsStale(ctx.root),
+    fix: (ctx) => {
+      writeOperations(ctx.root)
     },
   },
   {

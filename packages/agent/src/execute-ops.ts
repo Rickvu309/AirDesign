@@ -20,7 +20,7 @@ import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { readAnswer, themeValues } from "./deck-read.js"
 import { withCatalogFonts } from "./font-names.js"
-import { blockIconRefusal, iconsFound, withKnownIcons } from "./icon-names.js"
+import { blockIconRefusal, withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
@@ -38,8 +38,9 @@ import {
   withAsset,
 } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
+import { targeted, type OperationContext } from "./operation.js"
 import { styleChoice } from "./style-choice.js"
-import { kindWords, unknownNote, verbFields, type Verb } from "./verb-fields.js"
+import { kindWords, operationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
   readonly opened: Opened
@@ -221,9 +222,15 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
   return stepped.added
 }
 
-async function compile(plan: Plan, op: number, verb: Verb, raw: Readonly<Record<string, unknown>>) {
+async function compile(
+  plan: Plan,
+  op: number,
+  verb: Verb,
+  raw: Readonly<Record<string, unknown>>,
+  intent: string = verb,
+) {
   const { theme, size } = doom.deckOf(plan.view)
-  const read = doom.readIntent({ ...raw, op: verb }, variablesOf(theme, size))
+  const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
   const short = resizedBelowMinimum(plan.view, read)
   if (short !== undefined) stop(plan, op, verb, short)
@@ -276,13 +283,6 @@ function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string):
         : refused("dead", { field, node: typeof id === "string" ? id : JSON.stringify(id) }),
     )
   return node
-}
-
-function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> {
-  const { target, targets, ...rest } = fields
-  const one = target === undefined ? [] : [target]
-  const many = Array.isArray(targets) ? targets : targets === undefined ? [] : [targets]
-  return { ...rest, targets: [...one, ...many] }
 }
 
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
@@ -450,11 +450,27 @@ async function balance(plan: Plan, op: number, fields: Readonly<Record<string, u
   for (const { target, box } of made) await compile(plan, op, "update", { target, box })
 }
 
+function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
+  return {
+    get view() {
+      return plan.view
+    },
+    node: (id, field) => nodeOf(plan, op, verb, id, field),
+    edit: ({ op: intent, ...raw }) => compile(plan, op, verb, raw, intent),
+    refuse: (answer) => stop(plan, op, verb, answer),
+    screenshot: (slide) => {
+      if (!plan.shots.includes(slide)) plan.shots.push(slide)
+    },
+  }
+}
+
 export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promise<unknown> {
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
   if (verb !== "insert" || fields.kind !== "block") known(plan, op, verb, fields)
+  const registered = operationOf(verb)
+  if (registered !== undefined) return registered.run(contextOf(plan, op, verb), fields)
   const named = (ids: readonly string[]) => {
     if (ids.length === 1 && typeof fields.name === "string") plan.names.set(fields.name, ids[0] as string)
     return ids
@@ -474,7 +490,6 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
     case "group":
       return named(roots(plan, await compile(plan, op, verb, targeted(fields))))[0]
     case "move":
-    case "remove":
       await compile(plan, op, verb, targeted(fields))
       return undefined
     case "balance":
@@ -485,16 +500,6 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
       const value = await read(plan, op, verb, fields)
       plan.read = true
       return value
-    }
-    case "icons": {
-      const found = iconsFound(fields)
-      if ("fields" in found) stop(plan, op, verb, found)
-      return found
-    }
-    case "screenshot": {
-      const slide = doom.slideOf(plan.view, nodeOf(plan, op, verb, fields.target, "target").id)
-      if (slide !== undefined && !plan.shots.includes(slide)) plan.shots.push(slide)
-      return undefined
     }
   }
 }

@@ -1,0 +1,1 @@
+- `screenshot({ target })` adds a screenshot of the slide holding `target`, taken by the person's open AirDesign tab once the edit lands, up to 4 slides a call. With no tab open the answer says so: do not ask again.

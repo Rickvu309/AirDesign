@@ -1,39 +1,50 @@
 import * as doom from "@airdesign/doom"
 
-export const verbs = [
+import { operations } from "./operations/list.js"
+
+const builtIn = [
   "insert",
   "copy",
   "update",
   "replace",
   "move",
-  "remove",
   "group",
   "ungroup",
   "balance",
   "variables",
   "get",
-  "icons",
-  "screenshot",
 ] as const
-export type Verb = (typeof verbs)[number]
+type BuiltIn = (typeof builtIn)[number]
+type Registered = keyof typeof operations
+export type Verb = BuiltIn | Registered
+
+const registered = Object.values(operations)
+export const operationOf = (verb: string) => registered.find((operation) => operation.name === verb)
+
+export const verbs: readonly Verb[] = [...builtIn, ...registered.map((operation) => operation.name)]
 
 const looks = doom.lookNames
 const lookSet: ReadonlySet<string> = new Set(looks)
 
-export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
+const builtInFields: Readonly<Record<BuiltIn, readonly string[]>> = {
   insert: ["parent", "kind", "block", "after", "group", ...looks],
   update: ["target", "props", ...looks],
   replace: ["target", "kind", ...looks],
   copy: ["target", "targets", "from", "parent", "box"],
   move: ["target", "targets", "parent", "after", "before", "group", "box"],
-  remove: ["target", "targets"],
   group: ["target", "targets", ...looks],
   ungroup: ["target"],
   balance: ["targets"],
   variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
   get: ["target", "find", "cursor"],
-  icons: ["query", "pack"],
-  screenshot: ["target"],
+}
+
+export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
+  ...builtInFields,
+  ...(Object.fromEntries(registered.map((operation) => [operation.name, operation.fields])) as Record<
+    Registered,
+    readonly string[]
+  >),
 }
 
 export const kindWords = (node: doom.Node) => (node.type === "slide" ? "slide" : doom.layerKind(node))
