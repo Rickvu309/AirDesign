@@ -12,8 +12,8 @@ import {
   type Slot,
   type TextSlot,
 } from "./definition.js"
-import { at, caught, oneOf, recordOf, refuse } from "./refused.js"
-import { lineBreak, slotValue } from "./slot-values.js"
+import { at, caught, oneOf, recordOf, refuse, unsafe } from "./refused.js"
+import { lineBreak, storedBytes, slotValue, slotValues } from "./slot-values.js"
 
 type Context = {
   readonly name: string
@@ -47,8 +47,13 @@ function fields(raw: unknown, field: string, required: readonly string[], option
   return record
 }
 
-const text = (raw: unknown, field: string, empty = false): string =>
-  typeof raw === "string" && (empty || raw.trim() !== "") ? raw : refuse("definition", field, { code: "text" })
+function text(raw: unknown, field: string, empty = false): string {
+  if (typeof raw !== "string" || (!empty && raw.trim() === "")) return refuse("definition", field, { code: "text" })
+  return unsafe(raw) ? refuse("definition", field, { code: "safe-text" }) : raw
+}
+
+const fromItem = (name: unknown): boolean =>
+  ['"$item"', '"$index"', "{n}", "{key}"].some((mark) => JSON.stringify(name).includes(mark))
 
 const short = (value: string, field: string): string =>
   value.length > limits.valueBytes ? refuse("definition", field, { code: "bytes", most: limits.valueBytes }) : value
@@ -190,8 +195,10 @@ function readExpr(record: Readonly<Record<string, unknown>>, field: string, cont
   if (operator === "$length") inside("$length")
   if (operator !== "$match") return
   const cases = recordOf(record.cases) ?? refuse("definition", at(field, "cases"), { code: "object" })
-  for (const key of Object.keys(cases))
-    readValue(cases[short(key, at(field, "cases"))], at(at(field, "cases"), key), context, depth + 1)
+  for (const key of Object.keys(cases)) {
+    if (unsafe(short(key, at(field, "cases")))) refuse("definition", at(at(field, "cases"), key), { code: "safe-text" })
+    readValue(cases[key], at(at(field, "cases"), key), context, depth + 1)
+  }
   if (typeof record.$match !== "string") return inside("$match")
   const slot = slotNamed(context, record.$match, at(field, "$match"))
   const missing = slot.type === "choice" ? slot.options.filter((option) => !Object.hasOwn(cases, option)) : []
@@ -201,12 +208,14 @@ function readExpr(record: Readonly<Record<string, unknown>>, field: string, cont
 function plainKeys(record: Readonly<Record<string, unknown>>, field: string): readonly string[] {
   const keys = Object.keys(record)
   if (keys.includes("__proto__")) refuse("definition", at(field, "__proto__"), { code: "plain-key" })
+  for (const key of keys) if (unsafe(key)) refuse("definition", at(field, key), { code: "safe-text" })
   return keys
 }
 
 function readValue(raw: unknown, field: string, context: Context, depth: number): void {
   if (depth > instanceLimits.depth) return refuse("definition", field, { code: "depth", most: instanceLimits.depth })
   if (typeof raw === "number" && !Number.isFinite(raw)) return refuse("definition", field, { code: "finite-number" })
+  if (typeof raw === "string" && unsafe(raw)) return refuse("definition", field, { code: "safe-text" })
   if (raw === null || typeof raw !== "object") return
   if (Array.isArray(raw))
     return raw.forEach((each: unknown, index) => readValue(each, at(field, index), context, depth + 1))
@@ -259,10 +268,11 @@ function definitionLoop(
   return undefined
 }
 
-function readPart(name: string, field: string, context: Context): void {
+function readPart(name: string, field: string, context: Context, holds: boolean): void {
   const part = context.parts?.(name)
   if (part === undefined) return refuse("definition", field, { code: "known-part" })
   if (typeof part === "function") return
+  if (holds && recordOf(part.root)?.type === "shape") refuse("definition", at(name, "root.type"), oneOf(["frame"]))
   const loop = definitionLoop(part, [context.name], field, context)
   if (loop !== undefined) refuse("definition", field, { code: "no-cycle", loop })
 }
@@ -279,16 +289,20 @@ function readNode(raw: unknown, field: string, context: Context, depth: number, 
     if (list.type !== "list") return refuse("definition", at(field, "$repeat"), oneOf(slotsOf(context.slots, "list")))
     if (context.repeated.has(record.$repeat as string)) refuse("definition", at(field, "$repeat"), { code: "distinct" })
     context.repeated.add(record.$repeat as string)
-    if (Object.hasOwn(recordOf(record.node) ?? {}, "$repeat"))
-      refuse("definition", at(at(field, "node"), "$repeat"), { code: "one-root" })
-    return readNode(record.node, at(field, "node"), { ...context, repeat: list }, depth + 1)
+    const node = recordOf(record.node) ?? {}
+    if (Object.hasOwn(node, "$repeat")) refuse("definition", at(at(field, "node"), "$repeat"), { code: "one-root" })
+    readNode(record.node, at(field, "node"), { ...context, repeat: list }, depth + 1)
+    if (Object.hasOwn(node, "type") && list.most > 1 && !fromItem(node.name))
+      refuse("definition", at(at(field, "node"), "name"), { code: "key-in-name" })
+    return
   }
   const isPart = Object.hasOwn(record, "$part")
   if (isPart) fields(record, field, ["$part"], ["props", "place", "children", "$when"])
   else fields(record, field, ["type", "name"], ["props", "children", "$when", "$holds"])
-  if (isPart) readPart(text(record.$part, at(field, "$part")), at(field, "$part"), context)
-  else if (record.type !== "frame" && record.type !== "shape")
-    refuse("definition", at(field, "type"), oneOf(["frame", "shape"]))
+  const holds = record.children !== undefined
+  if (isPart) readPart(text(record.$part, at(field, "$part")), at(field, "$part"), context, holds)
+  else if (record.type !== "frame" && (record.type !== "shape" || holds))
+    refuse("definition", at(field, "type"), oneOf(holds ? ["frame"] : ["frame", "shape"]))
   if (!isPart) readValue(record.name, at(field, "name"), context, 1)
   if (record.$holds !== undefined && record.$holds !== true) refuse("definition", at(field, "$holds"), oneOf([true]))
   if (record.$when !== undefined) {
@@ -300,9 +314,16 @@ function readNode(raw: unknown, field: string, context: Context, depth: number, 
   if (record.children === undefined) return
   if (!Array.isArray(record.children))
     return refuse("definition", at(field, "children"), { code: "list", least: 0, most: limits.elements })
-  record.children.forEach((child: unknown, index) =>
-    readNode(child, at(at(field, "children"), index), context, depth + 1),
-  )
+  const named = new Map<string, string>()
+  record.children.forEach((child: unknown, index) => {
+    const where = at(at(field, "children"), index)
+    readNode(child, where, context, depth + 1)
+    const name = (child as { readonly name?: unknown }).name
+    if (typeof name !== "string") return
+    const same = named.get(name)
+    if (same !== undefined) refuse("definition", at(where, "name"), { code: "same-name", same })
+    named.set(name, at(where, "name"))
+  })
 }
 
 function readVariants(raw: unknown, slots: Readonly<Record<string, Slot>>): void {
@@ -336,12 +357,16 @@ export function readDefinition(raw: unknown, parts?: Parts): Definition | Instan
       refuse("definition", "definition", { code: "name", most: limits.name })
     if (record.kind !== "block" && record.kind !== "part" && record.kind !== "piece")
       refuse("definition", "kind", oneOf(["block", "part", "piece"]))
-    whole(record.v, "v", 1)
+    const v = whole(record.v, "v", 1)
     const slots = readSlots(record.props, "props")
     if (record.variants !== undefined) readVariants(record.variants, slots)
+    const size = storedBytes(name, v, slotValues({ props: slots, variants: record.variants } as Definition, {}))
+    if (size >= limits.row) refuse("definition", "props", { code: "stored", most: limits.row - 1, size })
     const context = { name, slots, parts, repeat: undefined, done: new Set<string>(), repeated: new Set<string>() }
     if (record.block !== undefined) readRecordOfValues(record.block, "block", context, 0)
     readNode(record.root, "root", context, 1, true)
+    if (record.kind === "block" && recordOf(record.root)?.type === "shape")
+      refuse("definition", "root.type", oneOf(["frame"]))
     accepted.add(record)
     return raw as Definition
   })

@@ -7,10 +7,27 @@ const entryOf = (origin: Origin): string => `${origin.block}@${String(origin.v ?
 
 export const drawnFromDeck = (origin: Origin): boolean => origin.block.startsWith("deck/")
 
+function said({ expect }: doom.InstanceFault): string {
+  switch (expect.code) {
+    case "token":
+      return "holds a token such as {space.350}, which a deck definition cannot use; write the value itself"
+    case "key-in-name":
+      return "names every row alike; put the key in the name, such as Card {key}"
+    case "same-name":
+      return `gives a layer the name ${expect.same} already has; layers side by side need different names`
+    case "stored":
+      return `makes the block's props ${String(expect.size)} bytes, and a block holds at most ${String(expect.most)}`
+    case "safe-text":
+      return "holds a control character or a lone surrogate"
+    default:
+      return `is refused (${expect.code})`
+  }
+}
+
 const faultNote = (entry: string, fault: doom.InstanceFault): string =>
   fault.expect.code === "known-part" && fault.field === entry
     ? `${entry} is not in this deck, so the block keeps its layers and cannot be redrawn.`
-    : `${entry} cannot redraw: ${fault.field === "" ? "props" : fault.field} is refused (${fault.expect.code}).`
+    : `${entry} cannot redraw: ${fault.field === "" ? (fault.refused === "props" ? "props" : "the definition") : fault.field} ${said(fault)}.`
 
 function tree(layer: doom.Layer, root?: Origin): doom.TreeNode {
   const props = { ...layer.props, ...(root === undefined ? {} : { origin: root }) }

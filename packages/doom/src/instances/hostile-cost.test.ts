@@ -260,7 +260,11 @@ describe("the slowest inputs the search found", () => {
   it.each([
     ["200 rows each passing 4,999 empty texts into a part", partReads(200, 4_999, ""), budget],
     ["2,000 rows each passing 499 empty texts into a part", partReads(2_000, 499, ""), budget],
-    ["4,999 records giving all 16 fields", records(4_999, instanceLimits.fields, { type: "shape", name: "R" }), given],
+    [
+      "4,999 records giving all 16 fields",
+      records(4_999, instanceLimits.fields, { type: "shape", name: { $format: "R {n}" } }),
+      given,
+    ],
     ["4,999 records giving only the key", records(4_999, 1, { type: "shape", name: { $format: "{n}" } }), given],
     ["Hangul keys up to the cap on given values", keys("한", 4_999), given],
     ["keys of reordered marks up to the cap", keys("à́̂̕", 4_999), given],

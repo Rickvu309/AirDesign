@@ -226,7 +226,7 @@ describe("readDefinition", () => {
       ...base.root,
       children: [
         { type: "shape", name: { $match: "title", cases: { [most]: "b" } }, $when: { slot: "title", is: most } },
-        { $repeat: "points", key: ".", node: { type: "shape", name: { $format: most } } },
+        { $repeat: "points", key: ".", node: { type: "shape", name: { $format: `{n}${most.slice(3)}` } } },
       ],
     })
     expect(readDefinition(raw, parts)).toBe(raw)
