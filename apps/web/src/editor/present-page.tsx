@@ -5,7 +5,7 @@ import { presentCopy } from "@/copy/present-copy"
 import { productCopy } from "@/copy/product-copy"
 import { reloadOnce } from "@/lib/newer-build"
 import type { LiveView } from "@/lib/doom-slice"
-import { DeckPresentLayer, useDeckPresent } from "./deck-present"
+import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
 
 export type PresentedDeck = { readonly name: string; readonly view: doom.Doom }
 

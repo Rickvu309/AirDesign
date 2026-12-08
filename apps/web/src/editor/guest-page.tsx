@@ -6,8 +6,8 @@ import { productCopy } from "@/copy/product-copy"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { reloadOnce } from "@/lib/newer-build"
 import { signInAddress } from "@/account/sign-in-address"
-import { readGuestDeck, type GuestDeck } from "./guest-deck"
-import { SharedDeckPage } from "./shared-deck-page"
+import { readGuestDeck, type GuestDeck } from "./viewer/index"
+import { SharedDeckPage } from "./viewer/index"
 
 const hashed = /^[0-9a-f]{64}$/
 

@@ -1,5 +1,5 @@
 import { pictureDeck, sampleAssetUrl } from "@/samples/sample-slides"
-import type { GuestDeck } from "./guest-deck"
+import type { GuestDeck } from "./viewer/index"
 import { GuestView } from "./guest-page"
 
 export const sharedDeckRoutes = {
