@@ -7,7 +7,7 @@ import { pushedRefs } from "./checked.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { runGate } from "./gate.mjs"
 import { propertyParameters } from "./property-seed.mjs"
-import { usedByAProcess } from "./worktrees.mjs"
+import { usedByAProcess } from "../tooling/worktrees/worktrees.mjs"
 
 const parameters = (test, index, numRuns) =>
   propertyParameters({ env: process.env, parameters: { numRuns }, file: fileURLToPath(import.meta.url), test, index })

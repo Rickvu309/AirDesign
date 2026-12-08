@@ -1,7 +1,7 @@
 import { execFile, spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { waitLimitMs } from "../../scripts/detach.mjs"
+import { waitLimitMs } from "../worktrees/detach.mjs"
 import { runner } from "../../scripts/land-git.mjs"
 import { buildReport, inMotion, localMotion } from "./report.mjs"
 import { SetupError } from "./remote.mjs"

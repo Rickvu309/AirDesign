@@ -15,7 +15,7 @@ import {
   staleReason,
   warnStashes,
 } from "./worktrees.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "worktrees-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))

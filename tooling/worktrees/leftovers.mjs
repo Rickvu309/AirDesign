@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { ownsServe, stateIn } from "../.agents/skills/verify-airdesign/bin/leftover-runs.mjs"
+import { ownsServe, stateIn } from "../../.agents/skills/verify-airdesign/bin/leftover-runs.mjs"
 import { usedByAProcess } from "./worktrees.mjs"
 
 const hours = 60 * 60 * 1000

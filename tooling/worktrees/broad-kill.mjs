@@ -73,7 +73,7 @@ export const killFault = (found) =>
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "..", "..")
   const names = execFileSync("git", ["-C", root, "ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,

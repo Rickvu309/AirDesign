@@ -30,5 +30,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   }
   const apply = argv.includes("--apply")
   const onCi = process.env.CI === "true" || process.env.CI === "1"
-  if (!onCi) sweep({ root: path.resolve(path.dirname(self), ".."), apply, say: console.log })
+  if (!onCi) sweep({ root: path.resolve(path.dirname(self), "..", ".."), apply, say: console.log })
 }

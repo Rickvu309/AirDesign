@@ -303,7 +303,7 @@ const rows = [
     gate: { order: 12 },
   },
   { name: "commit-titles", kind: "rule", command: "node", args: ["scripts/commit-titles.mjs"], verdict: "warn" },
-  { name: "broad-kill", kind: "rule", command: "node", args: ["scripts/broad-kill.mjs"] },
+  { name: "broad-kill", kind: "rule", command: "node", args: ["tooling/worktrees/broad-kill.mjs"] },
   {
     name: "typed-values",
     kind: "rule",

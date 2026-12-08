@@ -1,3 +1,3 @@
 # Land removes a merged pull request's own worktrees and branch
 
-It removes only what the merged head contains and leaves anything in use or unsaved. The directory land runs in stays, because deleting it makes `process.cwd()` throw; `pnpm sweep` removes it later. `scripts/sweep.test.mjs`, `scripts/sweep-pull.test.mjs` and `scripts/land.test.mjs` hold this.
+It removes only what the merged head contains and leaves anything in use or unsaved. The directory land runs in stays, because deleting it makes `process.cwd()` throw; `pnpm sweep` removes it later. `tooling/worktrees/sweep.test.mjs`, `scripts/sweep-pull.test.mjs` and `scripts/land.test.mjs` hold this.
