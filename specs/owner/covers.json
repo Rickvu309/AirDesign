@@ -17,7 +17,7 @@
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
       "digest": "8439025af64f",
-      "blob": "6a2ed089f77ac09f66a8f5a174409eff5be1ac95"
+      "blob": "de22c2176d97f21c8ae7becdcf64660b0070e4d6"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
@@ -34,8 +34,8 @@
     {
       "file": "apps/api/src/doom/doom-route.ts",
       "names": ["doomViewHost"],
-      "digest": "3817beb3a8b2",
-      "blob": "a162f1a5cad6082bab6624333b0bcb974308e777"
+      "digest": "1538e1df36eb",
+      "blob": "2ac8ab322b16c276dbf5573b1a3b97aee9d393b5"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",

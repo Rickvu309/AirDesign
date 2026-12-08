@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write", "staysDeleted", "landEdit"],
-      "digest": "e7df414145fe",
-      "blob": "0332d5147edbf28ccb5ff93ab6f1c8a7f0c6af49"
+      "digest": "5cdfb35b0838",
+      "blob": "28f6557bbd5f91a2298ad55dada2c6f9186eaa3e"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
@@ -16,14 +16,14 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "fbe6f374f6b1",
-      "blob": "b20bd23b07f035038a262c8b7d69b31f6262aa7a"
+      "digest": "a962eae9a9d3",
+      "blob": "b689b5be5b22f39fa1e548727be698bd1a5657e9"
     },
     {
       "file": "packages/doom/src/history/view-of.ts",
       "names": ["onTop"],
       "digest": "46daca20c33c",
-      "blob": "818a89facc34fc112302f9cf85b5f39f1004ec5b"
+      "blob": "50339019f171abd8e57d062474db92cde8238e57"
     },
     {
       "file": "packages/doom/src/model/parent-landing.ts",

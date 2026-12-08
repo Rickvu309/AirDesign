@@ -17,6 +17,7 @@ import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
+import { boundInFold } from "./bound-in-fold.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -244,7 +245,7 @@ function write(
   if (was !== undefined) {
     const spec = key.startsWith("theme.") ? undefined : props[key as PropName]
     const stale = read.base === undefined ? spec?.conflict === "base" : read.base < was
-    if (stale && !holdsAlready(node, read)) return refuse("stale", id, key)
+    if (stale && key !== "bound" && !holdsAlready(node, read)) return refuse("stale", id, key)
   }
 
   if (key === "parent") {
@@ -404,6 +405,10 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     if (refusal !== undefined) return refusal
   }
   keepLiveEnds(work, doom, landed)
+  for (const [id, bound] of boundInFold(doom, { ...doom, nodes: work.nodes }, landed)) {
+    setProp(work, work.nodes.get(id)!, "bound", bound, landed.rev)
+    stampOne(work, id, "bound", landed.rev)
+  }
   if (known.freeing !== true) {
     const freed = freedInFold(doom, { ...doom, nodes: work.nodes, children: work.children }, landed.writes)
     if (isRefusal(freed)) return freed

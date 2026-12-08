@@ -1,6 +1,7 @@
-import type { NodeId, Rev } from "../model/index.js"
+import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import type { Landed, Doom, Write } from "../model/index.js"
-import { parentOf, propOf } from "../model/index.js"
+import { parentOf, propOf, sameValue } from "../model/index.js"
+import { boundBack } from "./bound-in-fold.js"
 import { cellsOf, valueIn } from "./invert-run.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts, restoreInsertedBlock } from "./inserted-roots.js"
 import { lineEndsBack } from "./line-ends-back.js"
@@ -20,10 +21,15 @@ export function invert(before: Doom, after: Doom, edit: Landed, owned: ReadonlyS
   const { kept } = changedBlockLayers(after, roots, edit.rev, owned)
   const writes: Write[] = []
   const pinned = pinnedSince(after, [edit], (at) => at === edit.rev || owned.has(at))
-  for (const { node, key } of cellsOf(edit)) {
+  for (const { node, key } of [...cellsOf(edit), ...unboundBy(after, edit)]) {
     if (pinned.has(node)) continue
     const writer = after.revs.get(node)?.get(key)
     if (writer === undefined) continue
+    if (key === "bound") {
+      const back = boundOf(before, after, edit, owned, node, writer)
+      if (back !== undefined) writes.push(back)
+      continue
+    }
     if (writer !== edit.rev && !owned.has(writer)) {
       const wrote = edit.writes.findLast((write) => write.node === node && write.prop === "geometry")?.value
       const ends =
@@ -58,3 +64,32 @@ export function invert(before: Doom, after: Doom, edit: Landed, owned: ReadonlyS
     ...standing.filter((each) => each.prop === "parent" && each.value === null),
   ]
 }
+
+function boundOf(
+  before: Doom,
+  after: Doom,
+  edit: Landed,
+  owned: ReadonlySet<Rev>,
+  node: NodeId,
+  writer: Rev,
+): Write | undefined {
+  const was = before.nodes.get(node)
+  if (was === undefined) return undefined
+  const mine = writer === edit.rev || owned.has(writer)
+  const restores = (prop: string) => {
+    const at = after.revs.get(node)?.get(prop as WriteKey)
+    if (at !== undefined && at > edit.rev && !owned.has(at)) return false
+    return mine || edit.writes.some((write) => write.node === node && write.prop === prop)
+  }
+  const now = propOf(after.nodes.get(node), "bound")
+  const value = boundBack(now, propOf(was, "bound"), restores)
+  return sameValue(value ?? {}, now ?? {}) ? undefined : { node, prop: "bound", value, base: writer }
+}
+
+const unboundBy = (after: Doom, edit: Landed): readonly { node: NodeId; key: "bound" }[] =>
+  [...new Set(edit.writes.map((write) => write.node))].flatMap((node) =>
+    after.revs.get(node)?.get("bound") === edit.rev &&
+    !edit.writes.some((write) => write.node === node && write.prop === "bound")
+      ? [{ node, key: "bound" as const }]
+      : [],
+  )

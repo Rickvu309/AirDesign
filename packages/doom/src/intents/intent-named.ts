@@ -116,6 +116,8 @@ export function namedWrites(draft: Draft, intent: Intent): readonly Write[] {
       return fields.flatMap((each) => (sameValue(fieldValue(node, each), wanted) ? [[each, name] as const] : []))
     })
     if (found.length === 0) return []
-    return [{ node: node.id, prop: "bound", value: { ...propOf(node, "bound"), ...Object.fromEntries(found) } }]
+    const base = (draft.reading.read ?? draft.doom).revs.get(node.id)?.get("bound")
+    const value = { ...propOf(node, "bound"), ...Object.fromEntries(found) }
+    return [{ node: node.id, prop: "bound", value, ...(base === undefined ? {} : { base }) }]
   })
 }
