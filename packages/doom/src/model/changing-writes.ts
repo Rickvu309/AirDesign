@@ -47,13 +47,17 @@ const propertyOf = (prop: string) => (prop.startsWith("theme") ? "theme" : prop)
 export function changingWrites(doom: Doom, writes: readonly Write[]): readonly Write[] {
   const now = new Map<NodeId, Values>()
   const judged = new Map<Write, string>()
+  const detached = new Set<NodeId>()
   const kept = writes.filter((write) => {
     const values: Values | undefined = now.get(write.node) ?? (doom.nodes.get(write.node) as Node | undefined)
     if (values === undefined) return true
     const read = readWrite(write, doom)
     if (isRefusal(read)) return true
     if (read.prop === "type") return false
-    if (read.prop !== "parent" && values.parent === null) return true
+    if (read.prop !== "parent" && values.parent === null) {
+      detached.add(write.node)
+      return true
+    }
     if (read.prop.startsWith("theme.") && values.theme === undefined) return true
     if (sameValue(valueAt(values, read.prop), read.value)) return read.prop === "origin" && read.base !== undefined
     now.set(write.node, withValue(values, read.prop, read.value))
@@ -62,7 +66,7 @@ export function changingWrites(doom: Doom, writes: readonly Write[]): readonly W
   })
   const changed = kept.filter((write) => {
     const property = judged.get(write)
-    if (property === undefined) return true
+    if (property === undefined || (property === "parent" && detached.has(write.node))) return true
     const was = doom.nodes.get(write.node) as Values
     return !sameValue(valueAt(was, property), valueAt(now.get(write.node)!, property))
   })

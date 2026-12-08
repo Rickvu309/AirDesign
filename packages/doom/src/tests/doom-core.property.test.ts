@@ -293,6 +293,18 @@ describe("changing writes", () => {
         if (isRefusal(all) || isRefusal(some)) return
         expect(valuesOf(some).replaceAll(/"rev":\d+/g, "")).toBe(valuesOf(all).replaceAll(/"rev":\d+/g, ""))
       }),
+      {
+        examples: [
+          [
+            [{ node: ids.caption, prop: "opacity", value: 0.5 }],
+            [
+              { node: ids.caption, prop: "parent", value: null },
+              { node: ids.caption, prop: "opacity", value: 0.5 },
+              { node: ids.caption, prop: "parent", value: place(ids.side) },
+            ],
+          ],
+        ],
+      },
     )
   })
 })

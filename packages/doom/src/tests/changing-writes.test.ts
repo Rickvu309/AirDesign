@@ -80,4 +80,15 @@ describe("changingWrites", () => {
   it("drops a type write that names the type the node already is", () => {
     expect(changingWrites(sampleDeck(), [{ node: ids.card, prop: "type", value: "frame" }])).toEqual([])
   })
+
+  it("keeps a delete and its undelete around a write to the deleted layer, so the deck still refuses that write", () => {
+    const deck = sampleDeck()
+    const at = (deck.nodes.get(ids.caption) as { parent: unknown }).parent
+    const writes: Write[] = [
+      { node: ids.caption, prop: "parent", value: null },
+      { node: ids.caption, prop: "opacity", value: null },
+      { node: ids.caption, prop: "parent", value: at },
+    ]
+    expect(changingWrites(deck, writes)).toEqual(writes)
+  })
 })
