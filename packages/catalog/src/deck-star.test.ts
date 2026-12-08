@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
-import { deckPaths, deckRoutes, readStar } from "./index.js"
+import { deckPaths, deckRoutes } from "./index.js"
+import { readStar } from "./wire.js"
 
 const field = { ok: false, refusal: "field" }
 const payload = { ok: false, refusal: "payload" }

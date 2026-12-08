@@ -4,11 +4,9 @@ declare const btoa: (text: string) => string
 import {
   readApprovalRequest,
   readBearer,
-  readCapture,
   readClientMetadata,
   readClientRequest,
   readCode,
-  readDecks,
   readEmail,
   readHost,
   readLinkToken,
@@ -20,6 +18,7 @@ import {
   readTokenRequest,
   storableText,
 } from "./index.js"
+import { readCapture, readDecks } from "./wire.js"
 
 describe("readCapture", () => {
   it("refuses a slide beside the deck", () => {

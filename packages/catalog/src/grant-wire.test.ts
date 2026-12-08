@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { accountPaths, accountRoutes, readGrantId } from "./index.js"
+import { accountPaths, accountRoutes } from "./deck-routes.js"
+import { readGrantId } from "./index.js"
 
 describe("account agent routes and grant id reader", () => {
   it("lists both connected-agent paths under accountRoutes", () => {
