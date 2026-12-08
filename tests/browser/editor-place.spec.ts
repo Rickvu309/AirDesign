@@ -87,3 +87,24 @@ test("an icon a person points at stays under the pointer when a logo result arri
   await page.mouse.click(pointer.x, pointer.y)
   await expect.poll(async () => (await picked(page, stack, opened))?.box.x).toBeGreaterThanOrEqual(1400)
 })
+
+test("in a short window the actions popover keeps its search in view and stays on the toolbar", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 900, height: 400 })
+  await openEditor(page, context, stack)
+  const actions = page.getByRole("button", { name: editorCopy.actions, exact: true })
+  await actions.click()
+  const search = page.getByRole("combobox", { name: editorCopy.actionsSearch })
+  await expect(search).toBeInViewport({ ratio: 1 })
+  const popup = page.locator("[data-slot='popover-content']")
+  await expect
+    .poll(async () => {
+      const [shown, button] = await Promise.all([popup.boundingBox(), actions.boundingBox()])
+      if (shown === null || button === null) return "missing"
+      return shown.y >= 0 && shown.y + shown.height <= button.y ? "above the toolbar" : "off"
+    })
+    .toBe("above the toolbar")
+})
