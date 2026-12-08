@@ -1,0 +1,1257 @@
+{
+  "30-60-90": [
+    "What the new manager will do in the first three months",
+    "Learn, plan, act: actions for each month of my first quarter in the role",
+    "Onboarding promises for a new sales lead, month one, two and three"
+  ],
+  "agenda": [
+    "Topics for today's meeting with time and who leads each",
+    "What this board deck covers, in order",
+    "Workshop running order: sessions, timing and purpose"
+  ],
+  "agent-architecture": [
+    "Our support AI assistant with its model, tools, memory and safety filter",
+    "How one LLM assistant calls tools and memory behind a guardrail",
+    "A single AI bot for engineers: prompt in, model, tool calls, content guard"
+  ],
+  "annotated-picture": [
+    "Photo of the rover with numbered labels on its parts",
+    "Point to features on a machine image with a numbered key",
+    "Label parts of the product photo, explained in a key below"
+  ],
+  "api-example": [
+    "A POST request and the JSON response it returns",
+    "Show developers one endpoint call and its reply",
+    "Request and response pair for the integration docs"
+  ],
+  "architecture": [
+    "System overview: web and mobile clients, APIs and databases in layers",
+    "Layered diagram of our platform's running services and the calls between them",
+    "The running parts of the checkout system and who calls whom, for engineers"
+  ],
+  "area": [
+    "How total order volume by channel swelled over ten years, shaded under the lines",
+    "Hiring volume across three teams over the last 24 months as filled layers",
+    "Cloud storage used in terabytes, growing month by month since launch, by product"
+  ],
+  "assumptions": [
+    "What the forecast rests on, with confidence for each",
+    "Key inputs behind the business case and how sure we are",
+    "Basis of the hiring model: growth rate, salaries, attrition"
+  ],
+  "auth-flow": [
+    "How OAuth tokens are issued, presented and refreshed across our services",
+    "Trace sign-in tokens from the identity provider to the API that validates them",
+    "Which trust domain ever sees the refresh token in our login setup"
+  ],
+  "bar": [
+    "Rank sales revenue by country, longest first, labels on the left",
+    "Support tickets per product area with long category names, sorted largest first",
+    "Engineering headcount by team for three offices, grouped side by side per team"
+  ],
+  "before-and-after": [
+    "Field service today versus our target for 2028, aspect by aspect",
+    "Our hiring process prior to the redesign and once it is done",
+    "Office photos from prior to the renovation and from today"
+  ],
+  "benchmark-table": [
+    "Each region's GP visits and cost per visit against the national average",
+    "Our metrics compared with the industry standard, one standard per measure",
+    "Teams' cycle time and defect rate against company standards, one row each"
+  ],
+  "box-plot": [
+    "Spread of deal cycle lengths for each sales team, with medians and outliers",
+    "Compare quartiles of page load times across three app releases",
+    "Distribution of salaries by job level showing median, range and outliers"
+  ],
+  "bpmn-process": [
+    "Order and payment workflow with gateways, events and messages between store and bank",
+    "Formal workflow model with pools for two organisations and message flows",
+    "Notation diagram of claims handling with start and end events and gateways"
+  ],
+  "bubble": [
+    "Plot product lines by growth and margin, with circle size for revenue",
+    "Place each hiring source by cost and speed, sized by number of hires",
+    "Customer segments on churn versus spend, bigger circles for more accounts"
+  ],
+  "bubble-map": [
+    "Map warehouse shipment volumes as circles sized by parcels per site",
+    "Show on a map which cities our sales are concentrated in, sized circles",
+    "Map of data centres scaled by the number of servers at each location"
+  ],
+  "budget-table": [
+    "Plan costs by year for fit-out, hiring and marketing",
+    "Exact spend per quarter for each project line item",
+    "Department spending plan for the next three years in thousands"
+  ],
+  "bump-chart": [
+    "How the ranking of our sales channels changed each year since 2021",
+    "Track which product held first, second and third place over five quarters",
+    "Rank positions of competing browsers over the last six years"
+  ],
+  "business-model-canvas": [
+    "One page with partners, activities, value proposition, customers, costs and revenue",
+    "The nine building blocks of our startup's business model for investors",
+    "How our bike servicing business creates, delivers and earns from value"
+  ],
+  "butterfly": [
+    "Age profile of female versus male employees, bars going left and right",
+    "Two customer groups' answers across the same income bands, back to back",
+    "Population pyramid of engineering staff by tenure, men and women mirrored"
+  ],
+  "cache-pattern": [
+    "How Redis serves hits, handles misses and fills from the database",
+    "Cache-aside read path in front of the product catalogue service",
+    "Hit, miss and write routes for our session store in front of Postgres"
+  ],
+  "calendar": [
+    "Events in September on a month grid with launch day highlighted",
+    "This week's interviews laid out day by day",
+    "Conference sessions placed on the dates of the month"
+  ],
+  "calendar-heat-map": [
+    "Daily website visits across the year, coloured by day to show weekly patterns",
+    "Which days of 2025 had the most deploys, every day of the year shaded",
+    "Daily support ticket volume over a year to spot weekday and seasonal peaks"
+  ],
+  "callout-box": [
+    "Caveat beside the chart that Q4 is an estimate",
+    "Note flagging a key fact next to the figures",
+    "Side note warning that the data leaves out one store"
+  ],
+  "candlestick": [
+    "Our stock's daily open, high, low and close for last month",
+    "Trading sessions of the share price after earnings, with daily highs and lows",
+    "Bitcoin daily price ranges in June for the treasury review"
+  ],
+  "capability-map": [
+    "Map the bank's abilities by domain, coloured by investment priority",
+    "What our enterprise can do: domains, capabilities and subcapabilities",
+    "Business capabilities grouped by domain for the transformation programme"
+  ],
+  "card-grid": [
+    "Four products as tiles with picture, title and one line",
+    "Equal tiles for our service offerings, each with a short description",
+    "Customer projects as tiles with an image, a name and a sentence"
+  ],
+  "case-card": [
+    "Client stories: what we did and the measured result",
+    "Past work proof for the pitch, each with its outcome figure",
+    "Two customer success stories with outcome numbers"
+  ],
+  "causal-loop": [
+    "Feedback cycles that make the service backlog feed itself",
+    "Reinforcing and balancing feedback behind employee burnout",
+    "System dynamics of price cuts, demand and margin with plus and minus links"
+  ],
+  "cause-and-effect": [
+    "Argue which factors produced the rise in late deliveries, with evidence for each",
+    "The three reasons churn rose last quarter, each backed by data",
+    "What drove the hiring slowdown: proven reasons with supporting facts"
+  ],
+  "cell-architecture": [
+    "A router sends customers by key to identical isolated stacks; one fails",
+    "Blast-radius design: users split across copies of the whole stack by name range",
+    "How sharding customers into independent deployment units contains an outage"
+  ],
+  "checklist": [
+    "What's done and what's left before the store opening",
+    "Launch readiness items with done and to-do ticks",
+    "Pre-release items for the app, checked off one by one"
+  ],
+  "ci-cd-pipeline": [
+    "One build artifact moving through unit tests, staging and production",
+    "Release promotion with test gates between dev, staging and prod lanes",
+    "How version 2.4 of the cart service gets deployed after passing checks"
+  ],
+  "class-diagram": [
+    "UML of payment types and interfaces: inheritance, ownership and methods",
+    "Object model for the order code: which type implements which interface",
+    "Code structure showing attributes and operations of each type for reviewers"
+  ],
+  "code-block": [
+    "Short source excerpt with notes on key lines",
+    "Explain how this JavaScript function works line by line",
+    "Snippet of the queue function for the engineering onboarding talk"
+  ],
+  "cohort-table": [
+    "Retention by signup month: what share of each month's customers stayed active",
+    "Monthly groups of new hires and how many remain after each month",
+    "Triangle of subscriber retention rates by starting month for the board"
+  ],
+  "column": [
+    "Quarterly revenue for the last two years as vertical bars",
+    "Number of releases shipped each month this year, one bar per month",
+    "New hires per quarter since 2023, one value per period"
+  ],
+  "column-with-line": [
+    "Revenue by year as vertical bars with operating margin on a second axis",
+    "Monthly orders as bars and conversion rate as a rate on one chart",
+    "Headcount per year alongside the attrition rate percentage, dual axis"
+  ],
+  "comparison": [
+    "Build versus buy versus partner, bullet points for each option side by side",
+    "Three hiring approaches in columns of points, one recommended",
+    "Two marketing strategies described side by side in words"
+  ],
+  "competitor-grid": [
+    "Us versus rivals on customers, pricing, self-serve and regions",
+    "Where each competitor stands on what buyers care about, with their logos",
+    "Competitive landscape matrix for the sales enablement deck"
+  ],
+  "component-view": [
+    "Inside the order service: its modules, interfaces and what calls them",
+    "C4 level three diagram of one deployable app's internal modules",
+    "Modules inside the billing app and which external calls reach them"
+  ],
+  "composition-bar": [
+    "Split this year's staff hours into tasks in one horizontal strip",
+    "What share of the marketing budget goes to each channel, one segmented strip",
+    "Break total cloud cost into compute, storage and network in one strip"
+  ],
+  "concentric-circles": [
+    "Total market, serviceable market and target segment as nested rings",
+    "Rings within rings: company, division and team scope",
+    "TAM, SAM and SOM for our van leasing investor pitch"
+  ],
+  "concept-map": [
+    "Explain flood risk through linked ideas with labelled relationships",
+    "Teach photosynthesis as a network of ideas joined by linking phrases",
+    "How the key ideas in our data strategy relate, with linking words"
+  ],
+  "confusion-matrix": [
+    "Which ticket categories our classifier mixes up, predicted versus actual counts",
+    "Fraud model accuracy: true and false positives and negatives in a grid",
+    "Where the image model mislabels cats, dogs and foxes on the test set"
+  ],
+  "contact": [
+    "Closing slide with names, roles, phones and emails",
+    "Who to reach out to on our team after the pitch, with phone numbers",
+    "Get in touch: account partners and their email addresses"
+  ],
+  "container-view": [
+    "C4 level two diagram: apps, databases and external systems of our product",
+    "Deployable applications and data stores in our system, with outside users",
+    "Which web app, API and database make up the product, and who uses them"
+  ],
+  "context-map": [
+    "How bounded domains in our insurer integrate, with DDD relationship patterns",
+    "Domain-driven design: upstream, downstream and an anticorruption layer",
+    "Relationships between domains: partnership, customer-supplier, conformist"
+  ],
+  "control-chart": [
+    "Weekly wait times against upper and lower limits to spot unusual spikes",
+    "Is the daily defect rate within statistical process limits",
+    "Monitor build durations with three-sigma bounds after the CI change"
+  ],
+  "control-data-plane": [
+    "Config pushed down from the management side, metrics sent back up",
+    "Separate the management layer from the request path in our gateway setup",
+    "How desired state flows to proxies while telemetry flows back"
+  ],
+  "conversation": [
+    "Short exchange between a driver and dispatch, in order",
+    "Chat transcript between a customer and a support agent",
+    "Dialogue from the user interview, speaker by speaker"
+  ],
+  "cost-benefit": [
+    "What the IT upgrade costs, what it returns and the net present amount",
+    "Investment case: build and running spend against returns, with ranges",
+    "Returns minus spend of the new warehouse over ten years, net"
+  ],
+  "critical-path": [
+    "Which tasks set the finish date for the substation project",
+    "Longest chain of dependent tasks that determines go-live",
+    "Task network with durations showing the route with no slack"
+  ],
+  "customer-quote": [
+    "Testimonial from a finance director with name and company",
+    "One client's words about our product, with their photo",
+    "A buyer saying how much time we saved them"
+  ],
+  "cycle": [
+    "Growth flywheel: more sellers, more choice, more buyers, and round again",
+    "Our quarterly planning loop that repeats every season",
+    "Steps of the continuous improvement loop going round and round"
+  ],
+  "data-flow": [
+    "DFD of order processing with numbered processes, stores and payloads",
+    "Level 1 diagram of external entities, processes and stores, with a child diagram",
+    "Which payloads move between processes when a customer orders, Yourdon style"
+  ],
+  "data-mesh": [
+    "Domains owning data products, read through ports and listed in one catalogue",
+    "Decentralised data ownership: each team publishes its own data product",
+    "Marketing reads order data only through the published product's table"
+  ],
+  "data-partitioning": [
+    "How customer IDs hash to shards and replicas in the database",
+    "Key ranges mapped to database shards, with one hot bucket",
+    "Sharding strategy for the orders store: which shard holds which range"
+  ],
+  "data-pipeline": [
+    "Datasets and transform jobs from raw bronze to gold tables",
+    "ETL stages: raw files, cleaning jobs and curated warehouse tables",
+    "How sales records are ingested, transformed and loaded every night, by stage"
+  ],
+  "decision-tree": [
+    "Questions to answer before buying from a vendor, branching to an outcome",
+    "How we decide which support level a customer gets, branching questions",
+    "Should we hire or contract: branching questions ending in a choice"
+  ],
+  "decisions-needed": [
+    "Choices we need the board to make today, with options",
+    "Ask leadership to choose between funding options for each item",
+    "List of approvals required from the steering group this month"
+  ],
+  "definition": [
+    "Explain what NRR means before we use it in the board deck",
+    "Introduce one term the whole deck relies on",
+    "Spell out an acronym and what it measures for new engineers"
+  ],
+  "dependency-map": [
+    "Everything the booking portal relies on, directly and indirectly",
+    "Upstream services our checkout needs, ranked by how far away they are",
+    "Systems the payroll project needs in place before it can launch"
+  ],
+  "deployment-view": [
+    "Where containers run in production: regions, VPCs, servers and instance counts",
+    "Infrastructure nodes hosting each app instance in the live environment",
+    "C4 diagram of our banking app's hosts and instances in AWS"
+  ],
+  "device-showcase": [
+    "Three app screens in phone frames showing the flow",
+    "Product screens in laptop mockups, each labelled",
+    "Mobile onboarding flow in device outlines"
+  ],
+  "disclaimer": [
+    "Forward-looking statements notice for the earnings call",
+    "Legal notice for the investor deck about estimates",
+    "Confidentiality warning and what it covers"
+  ],
+  "diverging-bar": [
+    "Staff survey: agree versus disagree by department on one scale",
+    "Satisfaction responses from strongly disagree to strongly agree, by customer segment",
+    "Likert results from the engineering pulse survey, centred on neutral"
+  ],
+  "do-and-dont": [
+    "Good and bad ways to write slide titles, paired",
+    "Right and wrong behaviour on customer calls for new reps",
+    "Brand guidance: correct versus incorrect logo use"
+  ],
+  "document-excerpt": [
+    "Highlighted passage from the contract with its exact words",
+    "Quote two clauses from the policy page, boxed on the scan",
+    "The paragraph from the regulation, marked on the page"
+  ],
+  "dot-plot": [
+    "Online share by market in 2021 and 2025, two marks joined per row",
+    "Each team's engagement score this year against last, row by row",
+    "Competitor prices for each product as points on one shared axis"
+  ],
+  "driver-equation": [
+    "Revenue equals stores times visits times spend per visit",
+    "Break profit into the factors multiplied together, with a note on each",
+    "Staff cost as people times salary times months, highlighting salary"
+  ],
+  "dynamic-view": [
+    "Trace the sign-in scenario step by step on our C4 container diagram",
+    "Numbered calls across containers for the place-order scenario",
+    "Order of calls between our systems for password reset, numbered on the architecture"
+  ],
+  "edge-network": [
+    "How viewers in each city reach nearby CDN caches and then the origin",
+    "Map of CloudFront locations serving requests from the S3 origin",
+    "Content delivery paths from users through points of presence"
+  ],
+  "entity-relationship": [
+    "Database tables for customers, orders and order lines with keys and cardinality",
+    "ER diagram of our CRM data model",
+    "How records relate: one customer has many invoices, each invoice many items"
+  ],
+  "error-bar-chart": [
+    "Mean test score per training cohort with 95% confidence intervals",
+    "Average order value estimates by region with uncertainty whiskers",
+    "Survey estimate of satisfaction for each plan, plus or minus the confidence interval"
+  ],
+  "event-driven": [
+    "Order events published to topics and fanned out to subscribers",
+    "Pub/sub design: which services consume the payment messages",
+    "Message bus fan-out from checkout to email, analytics and inventory"
+  ],
+  "fan-chart": [
+    "Electricity demand forecast for six months with widening uncertainty bands",
+    "Revenue projection with likely ranges spreading out over coming quarters",
+    "Headcount forecast after actuals with optimistic and pessimistic bands"
+  ],
+  "feature-matrix": [
+    "Which products support offline editing, SSO and API access, with ticks",
+    "Capability checklist across five tools with yes, partly or no",
+    "Compare what competing software can do in a grid of checkmarks"
+  ],
+  "figure-panels": [
+    "Scientific chart set with lettered panels and a shared caption",
+    "Lettered maps of temperature and tree cover from the paper",
+    "Research results across several images for the journal club"
+  ],
+  "financial-table": [
+    "Income statement for three fiscal years, net sales down to net profit",
+    "Exact P&L lines by year in statement order for the audit committee",
+    "Balance sheet figures for the last three years, in millions"
+  ],
+  "findings-and-implications": [
+    "What we found and what it means for us, paired",
+    "Research results with what each one means for the team",
+    "Each insight from the audit and its consequence"
+  ],
+  "fishbone": [
+    "Possible causes of late shipping sorted into people, process and tools",
+    "Ishikawa diagram for why the outage happened",
+    "Brainstorm untested root causes of the defect by category"
+  ],
+  "five-forces": [
+    "Porter analysis of competition in UK domestic airlines",
+    "Supplier power, buyer power, rivals, entrants and substitutes in our market",
+    "How much pressure each competitive force puts on industry profits"
+  ],
+  "flowchart": [
+    "Expense claim procedure with yes/no checks and loops back",
+    "Steps to triage a bug report, branching at each decision",
+    "Process with diamonds: approve, reject or send back for fixes"
+  ],
+  "forest-plot": [
+    "Hazard ratios with confidence intervals from five trials and the pooled estimate",
+    "Meta-analysis of studies on the drug's effect on a log scale",
+    "Odds ratios per study site with a pooled diamond for the clinical review"
+  ],
+  "formula-breakdown": [
+    "Explain the net fee revenue equation, defining each symbol and its unit",
+    "Teach the compound interest equation term by term",
+    "What each variable means in our pricing equation, and when it applies"
+  ],
+  "framework": [
+    "PESTLE analysis of heat pump demand, one box per factor",
+    "Apply the 7S model to our organisation with findings per element",
+    "Use the three horizons model on our product portfolio, one box each"
+  ],
+  "funnel": [
+    "Leads to qualified leads to proposals to won deals, with drop-off",
+    "How many applicants pass each hiring stage, narrowing down",
+    "Signup steps from visit to paid, showing where users drop out"
+  ],
+  "gantt": [
+    "Each task's start and end dates on a shared calendar with milestones",
+    "Project schedule as bars by week for the pilot",
+    "Bars for every task across the year with a today marker"
+  ],
+  "gap-analysis": [
+    "How far each depot's wait time is from the 25 minute target",
+    "Distance between current and target scores for each team",
+    "Shortfall of each region's coverage against the goal, lower is better"
+  ],
+  "gauge": [
+    "One dial showing the recycling rate against the 55% target",
+    "Server utilisation at 72% on a meter from zero to a hundred",
+    "Customer satisfaction score on a speedometer with the red zone limit"
+  ],
+  "git-graph": [
+    "How the hotfix branch merged into main before the release tag",
+    "Branches, commits and merges leading up to version 2.1",
+    "Which feature branches have merged and where releases were tagged"
+  ],
+  "glossary": [
+    "Meanings of all the delivery terms used in this review",
+    "List of acronyms and their meanings for the audit report",
+    "Jargon used in the engineering deck, explained"
+  ],
+  "goal-tree": [
+    "Break the cost-cutting target into sub-targets with measures",
+    "How our revenue target splits into what each team must deliver",
+    "Objective decomposed into the supporting objectives that deliver it"
+  ],
+  "goals-and-measures": [
+    "What success means: two-day delivery from a 38% baseline to 80%",
+    "OKRs with baseline, target and progress so far",
+    "Success metrics for the programme and how far along each is"
+  ],
+  "head-to-head": [
+    "Two carriers compared on the same measures, paired bars",
+    "Us against our main rival on delivery speed, price and renewals",
+    "Two candidate suppliers compared metric by metric, one versus the other"
+  ],
+  "heat-map": [
+    "Vaccine uptake by age group and region, cells shaded by percentage",
+    "Conversion rates by weekday and hour of day, coloured grid",
+    "Sales growth by product and country, darker cells for higher growth"
+  ],
+  "hero-picture": [
+    "Full-bleed photo opening the section with a short headline",
+    "Big cover image for the site visit story",
+    "Dramatic photograph behind a few words to start the talk"
+  ],
+  "high-availability": [
+    "How checkout keeps serving when one availability zone fails",
+    "Redundant servers across two zones behind a load balancer, one zone lost",
+    "Multi-AZ setup with health checks routing around a failed zone"
+  ],
+  "histogram": [
+    "How long insurance claims take to pay, grouped into two-week bins",
+    "Distribution of customer order sizes across equal value ranges",
+    "Spread of API response times in 50 millisecond buckets"
+  ],
+  "history-timeline": [
+    "The company story from founding in 2012 to today",
+    "Key past events that led to the current situation",
+    "How our product evolved: launches and turning points up to now"
+  ],
+  "how-it-works": [
+    "Explain the cashback card in three simple numbered steps for customers",
+    "Sign up, connect, get paid: our service explained to new users",
+    "Four easy steps for using the new expense app"
+  ],
+  "hpc-cluster": [
+    "Supercomputer setup: login node, scheduler, CPU and GPU partitions, storage",
+    "Parallel computing with Slurm, a fast network fabric and Lustre",
+    "Research computing nodes and shared scratch storage for training jobs"
+  ],
+  "hub-and-spoke": [
+    "Customer data platform at the centre serving marketing, sales and support",
+    "One shared service connecting many departments around it",
+    "Central team supporting six regional offices, radial layout"
+  ],
+  "hub-and-spoke-network": [
+    "VNets that reach each other only through the hub firewall",
+    "Topology where traffic between apps routes via a central gateway",
+    "Azure peering design with a shared hub and isolated branches"
+  ],
+  "hybrid-connectivity": [
+    "Direct Connect and VPN links between our data centre and AWS",
+    "How the office network connects to the cloud, with a backup tunnel",
+    "On-premises to Azure circuits, gateways and failover path"
+  ],
+  "hypothesis": [
+    "What we are testing and where each test stands",
+    "Assumptions under experiment, with status",
+    "Same-day delivery raises basket size: the test and result so far"
+  ],
+  "icon-grid": [
+    "Six features as symbols with short labels",
+    "Benefits of the plan, each with a small symbol",
+    "What the app lets drivers do, symbol list"
+  ],
+  "iot-edge": [
+    "Factory sensors feeding a local gateway that buffers before cloud upload",
+    "Device fleets sending readings through a site gateway to cloud ingestion",
+    "How smart meters' data reaches the cloud via on-site gateways"
+  ],
+  "issue-tree": [
+    "Why did profit fall: break the question into hypotheses, mark disproven ones",
+    "MECE breakdown of possible reasons for slower sales",
+    "Hypotheses for the churn investigation, branching, with the status of each"
+  ],
+  "journey-map": [
+    "Where small business owners struggle applying for a grant, phase by phase",
+    "Customer experience across onboarding phases with feelings and pain points",
+    "A new hire's first week: actions, thoughts and frustrations"
+  ],
+  "kanban": [
+    "Work items in to do, in progress, review and done columns",
+    "Board of the team's tasks by status, with owners",
+    "Where each launch task stands, as cards in columns"
+  ],
+  "keyboard-shortcuts": [
+    "Teach the key combinations for editing in our spreadsheet app",
+    "Cheat sheet of hotkeys for designers new to the editor",
+    "Which keys to press for common actions in the IDE"
+  ],
+  "kpi": [
+    "One big number: gross margin of 41%, six points above target",
+    "Headline figure for quarterly revenue with its change on last year",
+    "Our net promoter score as a single figure against the goal"
+  ],
+  "kpi-dashboard": [
+    "Status tiles for five operational measures against target, for the monthly ops review",
+    "Support desk health at a glance: response time, backlog, satisfaction, each red or green",
+    "Several service metrics, each with target and recent months, as one status panel"
+  ],
+  "kpi-with-trend": [
+    "On-time delivery rate today and its history by region against target",
+    "Current churn rate with the last ten quarters of readings behind it",
+    "Latest monthly active users plus how it got there over two years"
+  ],
+  "kubernetes-cluster": [
+    "Pods, deployments, node pools and services in our EKS setup",
+    "Which namespaces and replicas run on which node group",
+    "Control plane and worker nodes running the payments workload in k8s"
+  ],
+  "landing-zone": [
+    "AWS organization with OUs, accounts and inherited service control policies",
+    "How cloud accounts are grouped and governed by guardrails from the root",
+    "Azure management groups and policies applied to each subscription"
+  ],
+  "layers": [
+    "What sits on what: channels on services on core banking on data",
+    "Our product stack from infrastructure up to user apps, band by band",
+    "Stacked bands of the tech platform, each listing its parts"
+  ],
+  "learning-objectives": [
+    "By the end of this workshop you will be able to",
+    "Goals of the training course for new analysts",
+    "What students should be able to do after the lesson"
+  ],
+  "lesson-plan": [
+    "How the 90-minute workshop unfolds, minutes per activity",
+    "Training session timing: intro, demo, paired practice",
+    "Class outline for teachers with activities and duration"
+  ],
+  "line": [
+    "Weekly conversion rate for pilot versus control stores over eight weeks",
+    "Trend of monthly active users over the last three years",
+    "Error rate per day since the database migration, two series"
+  ],
+  "list": [
+    "Five frictions customers named, as bullet points",
+    "Simple bulleted points of equal weight",
+    "Key points from the quarterly ops review"
+  ],
+  "location-map": [
+    "Where our offices are around the world, pinned",
+    "Pins for depot sites across southern Britain",
+    "Customer sites across the country for the regional sales review"
+  ],
+  "logic-model": [
+    "How grant inputs and activities lead to outputs, outcomes and impact",
+    "Theory of change for our training programme",
+    "Charity programme: resources, activities, results, with assumptions"
+  ],
+  "logo-wall": [
+    "Customers who use us, shown as brand marks on an even grid",
+    "Our investors' brand marks on one slide",
+    "Partner companies shown as equal brand marks"
+  ],
+  "maturity-assessment": [
+    "Current versus target level for each capability on a five-level scale",
+    "Where each security practice sits today and where it should be next year",
+    "Data team skills rated on our capability model, current and goal"
+  ],
+  "maturity-ladder": [
+    "Five levels of data capability, where we are and where we aim",
+    "Stages from ad hoc to optimised for our security practice",
+    "Capability steps rising from basic to advanced for DevOps"
+  ],
+  "medical-image-panel": [
+    "CT scans with lettered views and a caption",
+    "Clinical pictures of the finding from several angles",
+    "MRI slices compared for the radiology review"
+  ],
+  "mekko": [
+    "Sales by region where width is region size and each splits by category",
+    "Market size by segment, each segment split into competitor shares, variable widths",
+    "Variable-width stacked bars: budget per division divided by cost type"
+  ],
+  "message-with-support": [
+    "One claim backed by three supporting reasons",
+    "Main point with evidence boxes beneath it",
+    "Why Benelux is right for our next stores, with three reasons"
+  ],
+  "microservices-map": [
+    "All services of the shopping app in team lanes with stores, calls and events",
+    "Which team owns which service and how they talk over the bus",
+    "Service ownership: order, payment and shipping services with their databases"
+  ],
+  "migration-current-target": [
+    "Present and future architecture side by side, marking replaced and retired parts",
+    "As-is versus to-be system diagram for the Azure move",
+    "Which components we keep, replace or retire in the cloud move, by ID"
+  ],
+  "migration-flow": [
+    "Moving the Oracle database to AWS with DMS replication, then cutover",
+    "How a workload moves from on-premises through the tool to the cloud",
+    "Lift and shift plan for our file server, from source to target and switchover"
+  ],
+  "milestones": [
+    "Key dates of the expansion plan on one track",
+    "Main checkpoints of the product launch, with done ones marked",
+    "Big dates ahead: approval, first store, full rollout"
+  ],
+  "mlops-lifecycle": [
+    "Model from training data to registry, serving, drift checks and retraining",
+    "How each version of the churn model reaches production and gets refreshed",
+    "Machine learning pipeline: dataset versions, training job, deployment, retrain trigger"
+  ],
+  "multi-agent-system": [
+    "An orchestrator AI delegating to specialist assistants with shared memory",
+    "Several LLM workers in lanes passing results back to a planner",
+    "How our research assistant splits work across sub-assistants"
+  ],
+  "multi-region-failover": [
+    "Traffic moves from East US to West US when the primary fails",
+    "Disaster recovery between two cloud areas with a standby database",
+    "Active-passive setup across geographies and what triggers the switch"
+  ],
+  "myth-and-fact": [
+    "Correct common misconceptions about the flu jab",
+    "What people wrongly believe about remote work, and the truth",
+    "Busting misunderstandings about our pricing for the sales team"
+  ],
+  "next-steps": [
+    "Closing slide with actions, owners and dates to start the work",
+    "What happens after this meeting: actions and who does them",
+    "Immediate follow-ups from the workshop to get going"
+  ],
+  "now-next-later": [
+    "Priorities by horizon without dates for the product team",
+    "Product plan in three time buckets, no exact dates",
+    "Near-term, medium-term and future outcomes for each team"
+  ],
+  "number-with-picture": [
+    "A striking statistic beside a photo of the people it is about",
+    "62% of containers now move by carrier, shown with a photo of the yard",
+    "One big figure about our volunteers next to a photograph of them"
+  ],
+  "observability-pipeline": [
+    "Logs, metrics and traces flowing through collectors to dashboards and alerts",
+    "How latency alerts reach on-call from Prometheus and tracing",
+    "Monitoring stack: agents, OpenTelemetry collector, Grafana, PagerDuty"
+  ],
+  "options-table": [
+    "Recommend one of three choices rated on cost, time and risk",
+    "Criteria by alternative grid that highlights the one we recommend",
+    "Pick between in-house, platform or partner with pluses and minuses per criterion"
+  ],
+  "org-chart": [
+    "Who reports to whom in the finance department",
+    "Reporting structure of the new engineering leadership team",
+    "Hierarchy of managers and staff after the reorganisation"
+  ],
+  "owners-table": [
+    "RACI for the pilot: responsible, accountable, consulted, informed",
+    "Who does, approves and advises on each task",
+    "Responsibility matrix across operations, finance and tech"
+  ],
+  "pareto": [
+    "Rank causes of late dispatches and the cumulative share they explain",
+    "Which bug categories account for 80% of incidents, sorted with a running total",
+    "Top reasons customers return items, ranked with a cumulative percentage line"
+  ],
+  "participant-flow": [
+    "CONSORT diagram of trial patients from screening to analysis",
+    "How many patients were enrolled, randomised, lost and analysed per arm",
+    "Account for every study subject through allocation and follow-up"
+  ],
+  "peer-strip": [
+    "Where the North hub stands among peers on on-time dispatch",
+    "Our company on one metric among five competitors, with a benchmark",
+    "Single measure line-up of us against peers and the service target"
+  ],
+  "persona": [
+    "A typical warehouse dispatcher: goals and frustrations",
+    "Fictional user profile for the design team's kickoff",
+    "Who we are designing for: the needs and pain points of one archetype"
+  ],
+  "phases": [
+    "Programme in three stages, pilot, expand, scale, with dates",
+    "Rollout plan in stages with activities per stage",
+    "Transformation in waves over two years"
+  ],
+  "pictogram": [
+    "23 out of 100 patients missed follow-up, shown as little icons",
+    "Out of every ten applicants how many get hired, as people icons",
+    "Three in twenty servers failing, drawn as a row of symbols"
+  ],
+  "picture-and-text": [
+    "Photo beside three bullet points explaining it",
+    "Image on the left, key observations on the right",
+    "Site visit photo with what we noticed"
+  ],
+  "picture-grid": [
+    "Gallery of photos, each with a label",
+    "Photos of all our store fronts, equal size",
+    "Equal photo tiles of the machine types with names"
+  ],
+  "picture-with-caption": [
+    "One photo as evidence with a sentence saying what it shows",
+    "Single image with one descriptive line for the incident report",
+    "Photo of the damaged part with a description line"
+  ],
+  "pie": [
+    "Share of revenue by product line as a donut",
+    "Slices of the hiring budget by department this year",
+    "Simple round chart of website traffic sources"
+  ],
+  "pipeline": [
+    "Trace claims from portal through checks to the ledger, with a split path",
+    "How work passes from intake through each handoff to the final team",
+    "Invoices travel from mailbox through scanning and approval to payment"
+  ],
+  "plan-table": [
+    "Actions with owner and due date in a simple grid",
+    "Who does what by when for the launch",
+    "Action list for the quarter with responsible person and deadline"
+  ],
+  "positioning-map": [
+    "Where our electric SUV sits among rivals on range and charge time",
+    "Plot our product against competitors on price and quality",
+    "Competitive position on the two attributes customers choose by"
+  ],
+  "press-mentions": [
+    "Media coverage with publication names and headlines",
+    "What newspapers wrote about our launch",
+    "News outlets that featured us, with their lines"
+  ],
+  "principles": [
+    "Rules our expansion plan follows",
+    "Design rules the product team agreed on",
+    "Guiding rules for spending decisions this year"
+  ],
+  "priority-buckets": [
+    "Must, should, could and won't have for the first release",
+    "MoSCoW prioritisation of feature requests",
+    "Sort the backlog into essential, nice to have and out of scope"
+  ],
+  "problem-and-solution": [
+    "Each pain point paired with how we fix it",
+    "Pain points versus our fixes",
+    "What's broken and what we propose, side by side"
+  ],
+  "process-flow": [
+    "Steps of order fulfilment from order to delivery as chevrons",
+    "Our five-step onboarding process in order, with how each is done",
+    "Connected arrows for the recruitment process stages"
+  ],
+  "profile": [
+    "Introduce our new CEO with photo and key facts",
+    "One organisation's snapshot: logo, founded, staff, revenue",
+    "Bio of the keynote speaker with a few facts beside the photo"
+  ],
+  "progress-bars": [
+    "How far along each sustainability target is against its goal",
+    "Percent complete for each of our five annual objectives",
+    "Hiring by department as partly filled tracks toward each goal"
+  ],
+  "progress-tracker": [
+    "Where the programme is now: diagnose, design, build, roll out",
+    "Show we are on step three of four",
+    "Current stage of the project on a simple step indicator"
+  ],
+  "pros-and-cons": [
+    "Advantages and disadvantages of moving to one cloud provider",
+    "Weigh up the four-day week: benefits versus drawbacks",
+    "Upsides and downsides of opening an office in Berlin"
+  ],
+  "pyramid": [
+    "Client segments ranked by assets, fewest at the top",
+    "Hierarchy of customer needs, narrowest at the top",
+    "Levels of our loyalty programme from base members up to elite"
+  ],
+  "question": [
+    "One big provocation to open the talk",
+    "Pose what we will answer today, in large type",
+    "What would double our exports by 2030, on its own slide"
+  ],
+  "questions-and-answers": [
+    "Replies to what the team will ask about the office move",
+    "FAQ for the policy change at the all-hands",
+    "Likely queries from staff about the reorg with responses"
+  ],
+  "queue-workers": [
+    "Job queue feeding a worker pool, with retries and a dead-letter queue",
+    "How failed invoice jobs retry and then go to the poison queue",
+    "Message queue consumed by a pool of background processors"
+  ],
+  "quiz-question": [
+    "Multiple choice item to check understanding",
+    "Test learners with one problem and four answer options",
+    "Knowledge check during training"
+  ],
+  "quote-wall": [
+    "Many short sayings from drivers that all make the same point",
+    "Interview snippets that all point to one pain",
+    "Voices from employees in the survey, several remarks"
+  ],
+  "rack": [
+    "Which servers, switches and UPS sit at which units in the cabinet",
+    "Front elevation of the 42U equipment cabinet at the edge site",
+    "Plan where new storage gear mounts in the data centre cabinet"
+  ],
+  "radar": [
+    "Two clinics' audit scores on six criteria on one spider web",
+    "Skill profile of two candidates across the same competencies, star shape",
+    "Our product against a rival on speed, price, support and features, web shape"
+  ],
+  "rag-pipeline": [
+    "Retrieval-augmented generation: indexing documents and answering from the vector store",
+    "How our chatbot grounds answers in indexed policies",
+    "Embedding lane and query lane meeting at the vector database"
+  ],
+  "range-chart": [
+    "Valuation spreads per method against the current share price, football field",
+    "Low to high price estimates from three approaches with a reference line",
+    "Salary bands from different benchmarks compared to our offer"
+  ],
+  "ranked-list": [
+    "Top 10 cities by store sales, biggest first, with values",
+    "Our ten biggest customers by annual spend, top down",
+    "Leaderboard of sales reps by closed deals this quarter"
+  ],
+  "ranking-table": [
+    "League table of stores by sales and how many places each moved",
+    "Standings of sales reps with the change since last quarter",
+    "Top universities by score and their movement since last year"
+  ],
+  "recommendation": [
+    "What we advise and the rationale, for the investment committee",
+    "Ask for approval of the warehouse consolidation with reasons",
+    "We propose one course of action, for three reasons"
+  ],
+  "reference-stack": [
+    "Data platform levels with security and governance spanning all of them",
+    "Capability levels plus cross-cutting concerns down the side",
+    "Platform architecture bands with vertical rails for operations and compliance"
+  ],
+  "references": [
+    "Sources cited in the deck, numbered",
+    "Bibliography at the end of the research talk",
+    "Citations in the order they appear"
+  ],
+  "request-path": [
+    "Latency budget for checkout: time spent at each hop",
+    "Where the 300 ms goes across CDN, API and database",
+    "Breakdown of request time per service against the p99 budget"
+  ],
+  "resource-plan": [
+    "Staff hours needed per month against available capacity",
+    "Engineering demand versus team capacity by quarter",
+    "Where we are short of people next summer, demand against capacity"
+  ],
+  "risk-matrix": [
+    "Plot supply threats on likelihood and impact to see which to act on",
+    "Grid of project hazards by probability and severity",
+    "Which security threats are both likely and damaging, plotted"
+  ],
+  "risk-register": [
+    "Each risk with rating, owner and response",
+    "Project risks and who mitigates each one",
+    "Log of delivery risks and the actions taken"
+  ],
+  "roadmap": [
+    "What we deliver each quarter, by theme",
+    "Product plan for next year with themes and milestones",
+    "Strategic initiatives across quarters for the board"
+  ],
+  "rollout-map": [
+    "Which regions launch in which phase, coloured by wave",
+    "Country launch order shown geographically",
+    "Geographic expansion waves with dates for the ops plan"
+  ],
+  "sankey": [
+    "How energy flows from sources through distribution to end uses",
+    "Where marketing budget goes from channel to campaign to outcome, flowing bands",
+    "Customers moving between pricing plans from last year to this year, as flows"
+  ],
+  "scatter": [
+    "Do bigger stores sell more per square metre, one dot per store",
+    "Relationship between engineer tenure and bugs fixed, each person a point",
+    "Marketing spend against leads for every campaign to see if they correlate"
+  ],
+  "scenario-comparison": [
+    "Downside, base and upside cases for 2028 profit with their assumptions",
+    "Revenue outcome under pessimistic, expected and optimistic cases",
+    "Three hiring plan cases with assumptions and the resulting cost"
+  ],
+  "scorecard": [
+    "Rate initiatives on value, ease and fit with Harvey balls",
+    "Rate vendors on five criteria with filled circles",
+    "Score each product idea one to four across criteria"
+  ],
+  "screenshot": [
+    "The real dashboard screen with two callouts",
+    "Screen capture of the new billing feature as it ships",
+    "Show our app's settings page as it looks today"
+  ],
+  "sensitivity-table": [
+    "Share price under different discount and growth rates, a two-way grid",
+    "Net present value across two assumptions, price and volume",
+    "How project return changes with interest rate and build cost combinations"
+  ],
+  "sequence-diagram": [
+    "Messages between resident, portal and card service for a payment, in order",
+    "Call order between browser, API and database for login",
+    "UML timeline of requests and responses in the refund scenario"
+  ],
+  "service-mesh": [
+    "Calls between workloads going only through their sidecar proxies",
+    "Istio setup with mutual TLS between Envoy sidecars",
+    "How payments traffic is routed through per-pod proxies"
+  ],
+  "share-box": [
+    "We capture $5M of a $20M addressable market, one share",
+    "Our slice of the serviceable market drawn inside the whole",
+    "What fraction of the total cloud budget engineering uses, one simple part"
+  ],
+  "shared-responsibility": [
+    "What the cloud provider versus the customer secures in IaaS, PaaS and SaaS",
+    "Division of security duties between us and Microsoft per service model",
+    "Who manages patching, data and network for each hosting option"
+  ],
+  "situation-complication-resolution": [
+    "Open with today, what's changed, and what we propose",
+    "SCR storyline for the strategy deck",
+    "Context, the twist, and our answer"
+  ],
+  "slope": [
+    "Satisfaction by channel in 2023 and 2025, who rose and who fell",
+    "Each team's engagement before and after the reorg, two points joined",
+    "Market share of five brands last year versus this year, connecting lines"
+  ],
+  "small-multiples": [
+    "Online share trend for each of eight regions in separate mini charts",
+    "Monthly signups per country, one little panel each, same axes",
+    "Grid of tiny line charts for every product's weekly sales"
+  ],
+  "sparkline-table": [
+    "Rows of service measures, each with its latest value and a tiny trend",
+    "Twenty operating metrics listed with mini trend lines and targets",
+    "Report many finance measures in groups, each with a small history line"
+  ],
+  "spectrum": [
+    "Place claim handling options from manual to automated on one scale",
+    "Where each tool sits between simple and powerful",
+    "Our products placed along a line from budget to premium"
+  ],
+  "stacked-column": [
+    "Revenue by product line per year, vertical bars split into parts",
+    "Headcount per quarter divided by function, piled vertical bars",
+    "Each month's support tickets split by channel in segmented vertical bars"
+  ],
+  "stage-gate": [
+    "Project steps with go/no-go approval points between each pair",
+    "Product development phases and the criteria to pass each review",
+    "Capital project from plan to build with funding decisions between steps"
+  ],
+  "stakeholder-map": [
+    "Who matters to opening the Leeds hub, their stance and influence",
+    "Supporters and opponents of the policy change and how they connect",
+    "Influence and position of each group in the merger decision"
+  ],
+  "stat-strip": [
+    "Three headline facts of equal weight: sales, stores, customers",
+    "A row of key numbers for the company overview slide",
+    "Four quick figures from the launch: signups, countries, uptime, rating"
+  ],
+  "state-machine": [
+    "Lifecycle of a card payment: statuses, events and transitions",
+    "Order status changes from created to shipped or cancelled",
+    "Ticket statuses and the events that move a ticket between them"
+  ],
+  "statement": [
+    "One big message: we need $14M",
+    "Bold single sentence for the key point of the pitch",
+    "Feature a single claim in large type"
+  ],
+  "storyboard": [
+    "Numbered scenes of how a container gets from ship to gate",
+    "Sketch the user story in six frames",
+    "Scene-by-scene walkthrough planned for the onboarding film"
+  ],
+  "streaming-pipeline": [
+    "Kafka topic partitions and which consumer group members read them",
+    "Clickstream partitions keyed by session, each owned by one consumer",
+    "Stream processing with partitions, time windows and checkpoints"
+  ],
+  "subnet-plan": [
+    "VPC address ranges by availability zone and tier with CIDRs",
+    "IP addressing: public, app and data tiers and their route tables",
+    "Network layout of the production VPC for the security review"
+  ],
+  "summary-box": [
+    "Situation, finding and ask in one box",
+    "Executive overview boxed on one slide for the board",
+    "Boxed recap of the issue for the steering group"
+  ],
+  "survival-curve": [
+    "Relapse-free survival for treatment and control arms with numbers at risk",
+    "Time until subscribers cancel by plan, stepped lines with counts at risk",
+    "Time until machine failure under two maintenance policies, Kaplan-Meier"
+  ],
+  "swimlane-flow": [
+    "Who does each step of a return: customer, store and finance in lanes",
+    "Cross-team process with handoffs between sales, legal and ops",
+    "Steps of hiring split into rows by recruiter, manager and HR"
+  ],
+  "swot": [
+    "Strengths, weaknesses, opportunities and threats for the haulage firm",
+    "Four-box position summary of our company for the strategy offsite",
+    "Internal strengths and external risks of our product in four quadrants"
+  ],
+  "system-context": [
+    "The library software with its users and the external systems around it",
+    "C4 level one: our app, who uses it and what it talks to",
+    "Scope diagram: one application in the middle with people and neighbours"
+  ],
+  "system-landscape": [
+    "All the company's software grouped by business domain, with flows",
+    "Enterprise estate: which department owns which application",
+    "Map of every application across sales, ops and finance"
+  ],
+  "table": [
+    "Exact revenue, share and growth by segment in rows and columns",
+    "Look up precise figures for each office: headcount, rent, seats",
+    "Simple grid of numbers for on-call hours per engineering team"
+  ],
+  "takeaways": [
+    "Key lessons from the section",
+    "Sum up what we learned with leads and support",
+    "Three things to remember from the pricing study"
+  ],
+  "target-against-actual": [
+    "Sales against plan for each region, showing which ones missed",
+    "Hires made versus hires planned per department this year",
+    "Each product line's delivered units compared with its goal"
+  ],
+  "team-grid": [
+    "Photos of the people behind the project with names and roles",
+    "Meet the founders: headshots with names and titles",
+    "Leadership headshots, each with a role, for the investor deck"
+  ],
+  "tenancy-model": [
+    "Which tenants share databases and which get their own, per tier",
+    "Pooled versus siloed resources for SaaS customers",
+    "Shared app tier but a dedicated database for premium customers"
+  ],
+  "terminal-output": [
+    "Shell command and what it prints, showing disk usage",
+    "CLI result with the one line to check highlighted",
+    "What running the deploy script prints, for the runbook"
+  ],
+  "test-result": [
+    "A/B experiment on one-step checkout: completion rates and confidence interval",
+    "Experiment outcome for the new pricing page, control versus variant",
+    "Did the onboarding email change lift activation, with effect size"
+  ],
+  "text-columns": [
+    "Three parallel ideas side by side with headings",
+    "Paragraphs side by side explaining our growth drivers",
+    "Two to four side-by-side paragraphs"
+  ],
+  "the-ask": [
+    "Request $14M with what it will fund",
+    "Funding request with uses broken down",
+    "What we are asking investors for, and the amount"
+  ],
+  "themes": [
+    "What the interviews revealed, with quotes",
+    "Research patterns with supporting quotes",
+    "Patterns from user research on the onboarding flow"
+  ],
+  "then-and-now": [
+    "How our sensor product evolved over three generations",
+    "The app across versions 1, 2 and 3 compared feature by feature",
+    "Evolution of the standard staff laptop from 2015 to today"
+  ],
+  "threat-model": [
+    "STRIDE attacks pinned on the data flow with trust boundaries",
+    "Security dangers where checkout data crosses into the payments network",
+    "Attacks and mitigations on our app's data flow diagram for the audit"
+  ],
+  "tiers": [
+    "Starter, Team and Enterprise plans with price and features",
+    "Pricing packages for a buyer to choose one, recommended one highlighted",
+    "Bronze, silver and gold service levels with what each includes"
+  ],
+  "timeline": [
+    "Dated steps of the plan in order",
+    "Upcoming quarters: pilot, launch, scale",
+    "Sequence of dated events going forward for the hiring plan"
+  ],
+  "tornado": [
+    "Which inputs move the NPV most when changed one at a time",
+    "Sensitivity of project profit to demand, cost and price swings, widest first",
+    "Rank assumptions by how much they swing the business case"
+  ],
+  "trade-off-scale": [
+    "We chose shared dispatch between centralized and decentralized; what we give up",
+    "Where we land between speed and quality, and the cost of that choice",
+    "Our position between flexibility and control, with the rationale"
+  ],
+  "treemap": [
+    "Online sales by category as nested rectangles sized by revenue",
+    "Cloud spend across services shown as area blocks",
+    "Proportion of the codebase by module, rectangles sized by lines of code"
+  ],
+  "trust-zones": [
+    "Network segments from internet to restricted, with the firewall at each crossing",
+    "Security tiers ranked by trust and the controls between them",
+    "Which protocols may cross from the DMZ into the data segment"
+  ],
+  "two-by-two": [
+    "Markets sorted by growth and our share into invest, partner, exit",
+    "Effort versus impact quadrant for project ideas",
+    "Customers grouped into four boxes by value and loyalty"
+  ],
+  "use-case": [
+    "Actors and their goals in the returns portal, with include and extend",
+    "UML diagram of what shoppers and support agents can do in the system",
+    "User goals inside the booking app's boundary"
+  ],
+  "use-of-funds": [
+    "How the $1.2M seed raise will be spent",
+    "Where investors' money goes: hiring, product, marketing",
+    "Breakdown of the raise by allocation for the pitch"
+  ],
+  "value-chain": [
+    "Stages from coffee farm to cup and the margin added at each",
+    "Product journey from raw materials to end customer with each stage's share",
+    "Industry stages from suppliers through manufacturing to retail"
+  ],
+  "value-map": [
+    "Choropleth of work-from-home share by UK region",
+    "Unemployment rate by state, regions shaded by level",
+    "Customer churn percentage by country, countries coloured by rate"
+  ],
+  "variance-chart": [
+    "Where each market beat or missed its revenue plan, plus and minus",
+    "Budget overruns and underspends by department, bars above and below zero",
+    "Change in cost per ticket versus last year for each team"
+  ],
+  "vendor-shortlist": [
+    "The panel's finalists with strengths, concerns and our recommended pick",
+    "Payroll suppliers still in the running with evidence for each rating",
+    "Three finalist agencies compared, with the panel's recommendation"
+  ],
+  "venn": [
+    "Customers who buy online, in store, and both",
+    "Overlap between three skill sets on the team",
+    "What two products' user groups have in common"
+  ],
+  "video": [
+    "Embed the launch recap clip with its length",
+    "Play the customer demo recording in the sales deck",
+    "Short film of the factory tour with a poster frame"
+  ],
+  "waffle": [
+    "31% of rural homes have fibre, shown as a grid of a hundred squares",
+    "Make 68% feel real with a hundred-cell grid for each of three areas",
+    "Percent of employees on remote contracts as a ten by ten square"
+  ],
+  "waterfall": [
+    "Bridge cash from December to September through monthly inflows and outflows",
+    "How last year's profit became this year's, step by step",
+    "Walk from budgeted headcount to actual with joiners and leavers"
+  ],
+  "weighted-scoring": [
+    "Options scored on criteria weighted by importance into one total",
+    "Decision matrix with criterion weights for choosing an office location",
+    "Sum each vendor's scores times the criteria weights against a baseline"
+  ],
+  "worked-example": [
+    "Solve this equation step by step, with a check at the end",
+    "Walk through calculating loan interest line by line",
+    "Teach a method with a problem, each transformation and the answer"
+  ],
+  "workstreams": [
+    "What each team works on in parallel over the year",
+    "Parallel tracks per team with handoffs between them",
+    "Concurrent work by department across quarters"
+  ]
+}
