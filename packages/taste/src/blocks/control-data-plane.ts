@@ -132,6 +132,7 @@ function keyOf(kit: Kit): Child {
 export const controlDataPlane = defineBlock({
   name: "control-data-plane",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show desired state sent down and telemetry sent up between two planes.",

@@ -12,6 +12,7 @@ const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== ""
 export const definition = defineBlock({
   name: "definition",
   need: "state",
+  evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Introduce a word the deck relies on.",
   guidance:
     'Give the term, its parts spelled out when it is an acronym, and its meaning in one or two plain sentences of about forty words or fewer that say what kind of thing it is and what sets it apart, without repeating the term. Quote a borrowed meaning word for word and name its source; leave source "" for your own working definition, which the block marks as one. For many terms use a glossary.',

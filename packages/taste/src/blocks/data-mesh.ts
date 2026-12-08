@@ -133,6 +133,7 @@ const guidance = [
 export const dataMesh = defineBlock({
   name: "data-mesh",
   need: "explain",
+  evidence: ["Data entities, how their records relate or how they are partitioned"],
   family: "architecture-diagrams",
   layout: "graph",
   purpose: "Show domains owning data products, read through ports and listed in one catalogue.",

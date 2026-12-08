@@ -45,6 +45,7 @@ function bucketOf(kit: Kit, title: string, said: readonly string[], prop: string
 export const priorityBuckets = defineBlock({
   name: "priority-buckets",
   need: "compare",
+  evidence: ["Actions, owners or scope priorities"],
   purpose: "Sort one scope into Must, Should, Could and Won't have.",
   guidance:
     "Every item of one release or period goes in exactly one bucket: must for what the release is not worth shipping without, should for what hurts to leave out, could for what goes first when time runs short, and wont for what is out of scope this time. Name the release or period the priorities hold for in scope, which the block writes above the buckets. An empty bucket reads None. Keep everything out of Must that the release can ship without; if every item is a Must, the block refuses. List an item whose priority is not agreed yet in undecided, never in a bucket. Up to eight items a bucket; for work sorted by time horizon use now next later, for work by state use kanban.",

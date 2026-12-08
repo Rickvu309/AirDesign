@@ -74,6 +74,7 @@ function scaleOf(
 export const gauge = defineBlock({
   name: "gauge",
   need: "prove",
+  evidence: ["One figure and its benchmark or limits"],
   purpose: "Show one measure against fixed limits.",
   guidance:
     'Give one value on a scale with fixed limits, such as a share of capacity or a score out of 100, and its target. The arc fills from the minimum; a value off the scale prints with "above range" or "below range", a missing one as n/a. Several measures go to the bar block, or to target against actual when each has a target; one measure over time to the column or line block; a measure with no fixed maximum, such as revenue, to the KPI block.',

@@ -33,6 +33,7 @@ function itemLines(items: readonly string[], marker: ListMarker): string {
 export const list = defineBlock({
   name: "list",
   need: "state",
+  evidence: ["Categorised findings or parallel points"],
   purpose: "List points of equal weight.",
   guidance:
     "Two to seven items of similar length that start with different words, under a heading that introduces them. Number them when the order or a stated count is part of the claim. A long item leads with **bold words**. An item's next lines are its sub-points, one level deep.",

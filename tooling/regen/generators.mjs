@@ -17,6 +17,7 @@ import {
   journeyFolder,
   writeFeatureIndex,
 } from "./feature-index.mjs"
+import { catalogInputs, catalogStale, catalogWrites, writeCatalog } from "./taste-catalog.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -196,6 +197,18 @@ export const generators = [
     },
     fix: (ctx) => {
       writeFeatureIndex(ctx.root)
+    },
+  },
+  {
+    name: "taste-catalog",
+    check: "unit-tests",
+    writes: catalogWrites,
+    inputs: catalogInputs,
+    command: ["pnpm", "regen", "--only", "taste-catalog"],
+    safe: true,
+    stale: (ctx) => catalogStale(ctx.root),
+    fix: (ctx) => {
+      writeCatalog(ctx.root)
     },
   },
   {

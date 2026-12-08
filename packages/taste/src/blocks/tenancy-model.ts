@@ -151,6 +151,7 @@ function keyOf(bridged: boolean, kit: Kit): Child {
 export const tenancyModel = defineBlock({
   name: "tenancy-model",
   need: "compare",
+  evidence: ["Tenants and the resources they share or own at each tier"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Compare which tenants share or own each tier's resources: pooled, siloed or bridged.",

@@ -27,6 +27,7 @@ const score = (value: number | null) => value === null || rampSteps.some((band) 
 export const riskMatrix = defineBlock({
   name: "risk-matrix",
   need: "compare",
+  evidence: ["Risks, impact and mitigation owners", "Named risks with likelihood and impact"],
   purpose: "Rank named risks by likelihood and impact to see which to act on first.",
   guidance:
     "Give 1 to 12 risks as [name, likelihood, impact], both scores from 1 (lowest) to 5 (highest). State the period for at least one occurrence. Use null for an unassessed score. Use the priority zones only when your method treats products below 8 as Monitor, 8 to 14 as Review, and 15 and above as Act.",

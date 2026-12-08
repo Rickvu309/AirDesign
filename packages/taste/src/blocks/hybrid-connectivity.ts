@@ -188,6 +188,7 @@ function keyOf(kit: Kit, highlighted: boolean) {
 export const hybridConnectivity = defineBlock({
   name: "hybrid-connectivity",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",

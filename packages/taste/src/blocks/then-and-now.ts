@@ -23,6 +23,7 @@ function headOf(kit: Kit, { name, date }: Generation, now: boolean): readonly Ch
 export const thenAndNow = defineBlock({
   name: "then-and-now",
   need: "compare",
+  evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show how one subject evolved to today.",
   guidance:
     "Two or three generations of the same subject, the earliest first and today's last, each with its name and its date or period. Give each aspect a row with one text per generation, in the generations' order, so every point has its counterpart; an empty text reads None. Give each later generation its change, what changed since the one before, in one line; the block writes it under that generation, with an arrow between neighbours. A planned future state goes to before and after; dated eras beyond three go to the timeline.",

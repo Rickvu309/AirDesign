@@ -17,6 +17,7 @@ type Step = {
 export const waterfall = defineBlock({
   name: "waterfall",
   need: "prove",
+  evidence: ["Two totals and the changes between them"],
   purpose: "Bridge two totals.",
   guidance:
     "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. Keep step names short.",

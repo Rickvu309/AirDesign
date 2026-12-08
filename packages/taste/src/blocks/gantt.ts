@@ -92,6 +92,7 @@ function slotOf(
 export const gantt = defineBlock({
   name: "gantt",
   need: "plan",
+  evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show each task's dates on a shared calendar.",
   guidance:
     'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column. Fifteen tasks is the most: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',

@@ -204,6 +204,7 @@ const guidance = [
 export const subnetPlan = defineBlock({
   name: "subnet-plan",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Place subnets by zone and tier, with their CIDRs and route tables.",

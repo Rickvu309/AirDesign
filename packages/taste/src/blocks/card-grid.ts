@@ -56,6 +56,7 @@ function cardOf(kit: Kit, example: Example, key: string, at: number, columns: nu
 export const cardGrid = defineBlock({
   name: "card-grid",
   need: "show",
+  evidence: ["Products or features with names and short descriptions"],
   purpose: "Show products or examples as equal cards, each a picture, a title and one line.",
   guidance:
     "Give two to six cards in the order the title implies, each a sharp photo's https address of the example its title names, a title of a few words, and a line of one short sentence; titles in one form and lines of about one length. Every picture is cropped to the same frame; a card without a picture keeps its place with a plain fill. Two to four cards sit in one row, five or six in three columns of two rows. For pictures with titles alone use picture-grid.",

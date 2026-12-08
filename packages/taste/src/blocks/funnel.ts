@@ -132,6 +132,7 @@ function drop(kit: Kit, given: readonly Stage[], key: string, at: number, form: 
 export const funnel = defineBlock({
   name: "funnel",
   need: "explain",
+  evidence: ["Volumes that drop off or move between stages", "Stage counts, drop-off or flows between stages"],
   purpose: "Show drop-off through stages.",
   guidance:
     "Each stage holds what is left after the stage before it, widest first. Give every stage its count, or none of them for a screen by criteria, and say at each stage why it lost what it lost. The tiers narrow at a steady rate; the counts, not the widths, carry the size.",

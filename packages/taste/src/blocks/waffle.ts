@@ -152,6 +152,7 @@ function under(kit: Kit, key: string, waffle: Waffle, categories: readonly strin
 export const waffle = defineBlock({
   name: "waffle",
   need: "prove",
+  evidence: ["A share or count out of a whole", "One total divided into categories or units"],
   purpose: "Make one whole-number percentage easy to feel.",
   guidance:
     "Keep it for the key figure the title names. Give one to four waffles of the same whole, each with one share per category in percent; the cells fill from the top left, the first category darkest. Use one category with its rest named in rest, or up to three that run in the same order in every waffle. Shares that are not whole numbers are rounded and the note says so; a waffle with no data takes null for every share and a note. More shares, precise shares and counts of items go to a bar or KPI block.",

@@ -135,6 +135,7 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
 export const histogram = defineBlock({
   name: "histogram",
   need: "prove",
+  evidence: ["A distribution, crossed categories or cohort retention"],
   purpose: "Show how values are spread across equal ranges.",
   guidance:
     "Give the first bin edge, one bin width and a count per bin: every bin is the same width. Re-cut unequal ranges to one width, or show named classes with the bar block. Close a long thin tail into one open last bin (open: last), or the values below a floor into an open first bin. Name the measure and its unit once in measure, and set focus to the bins the title is about. Use five to thirty bins.",

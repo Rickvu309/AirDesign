@@ -42,6 +42,7 @@ function checked(hypotheses: readonly Hypothesis[]): readonly Hypothesis[] {
 export const hypothesis = defineBlock({
   name: "hypothesis",
   need: "state",
+  evidence: ["Success measures or hypotheses under test"],
   purpose: "Show what is being tested and where each test stands.",
   guidance:
     'Give one to seven hypotheses, each one claim that could turn out false and would change what is done. Beside it say what would prove or disprove it, with the result that counts as proof; once tested, say what was found instead. Status is Not yet tested, Testing, Supported or Rejected; leave test "" and it reads Test to be defined.',

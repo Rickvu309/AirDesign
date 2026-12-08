@@ -41,6 +41,7 @@ function checked(assumptions: readonly Assumption[]): readonly Assumption[] {
 export const assumptions = defineBlock({
   name: "assumptions",
   need: "state",
+  evidence: ["Assumptions or a caveat that qualifies the decision"],
   purpose: "Show what the analysis rests on.",
   guidance:
     'Give two to eight assumptions, each one short statement of what is taken as true, its value with the unit where it is a number, and a confidence of High, Medium or Low. Leave a value "" where the assumption has no number. Say what each level means in key, and who set the assumptions and from what in basis.',

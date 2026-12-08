@@ -38,6 +38,7 @@ function optionHeading(
 export const comparison = defineBlock({
   name: "comparison",
   need: "compare",
+  evidence: ["Options or tradeoffs explained in words"],
   purpose: "Compare options.",
   guidance:
     "Use the same points in the same order for two or three options. For versus, give two options: the current state first and the proposal second. Name each state in its heading. For four or more options, use a table.",

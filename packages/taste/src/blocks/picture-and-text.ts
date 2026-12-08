@@ -5,6 +5,7 @@ import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 export const pictureAndText = defineBlock({
   name: "picture-and-text",
   need: "show",
+  evidence: ["Photos or screens of the real thing"],
   purpose: "Set a picture beside the few points that explain it.",
   guidance:
     "Give picture the https address of a sharp photo. Write three to five points, one sentence each, about what the picture shows, in one grammatical form. Leave the header empty to drop it. Put the picture on the left when the slide before had it on the right.",

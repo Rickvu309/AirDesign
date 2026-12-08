@@ -61,6 +61,7 @@ function keyOf(kit: Kit, path: boolean, zoned: boolean): Child {
 export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a system's running parts in layers and the calls between them.",

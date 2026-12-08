@@ -1,5 +1,5 @@
-import { definitionNamed } from "./blocks/index.js"
-import { isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
+import { blockDefinitions } from "./blocks/index.js"
+import { type Evidence, isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
 
 type Example = {
   readonly block: string
@@ -358,6 +358,13 @@ const jobExamples = {
   ],
 } satisfies Record<SlideJob, readonly [Example, Example]>
 
+export function blocksFor(evidence: Evidence) {
+  return [...blockDefinitions.values()]
+    .filter((definition) => definition.evidence.includes(evidence))
+    .map(({ name, purpose }) => ({ name, purpose }))
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+}
+
 export function jobGuide(name: string) {
   if (!isSlideJob(name)) return undefined
   const description = slideJobDescriptions[name]
@@ -369,15 +376,11 @@ export function jobGuide(name: string) {
       description,
       "",
       "## Choose by your evidence",
-      ...jobEvidence[name].flatMap(({ evidence, blocks }) => [
+      ...jobEvidence[name].flatMap((evidence) => [
         "",
         `**${evidence}**`,
         "",
-        ...blocks.map((block) => {
-          const definition = definitionNamed(block)
-          if (definition === undefined) throw new Error(`Unregistered block "${block}" in the "${name}" slide job.`)
-          return `- \`${block}\`: ${definition.purpose}`
-        }),
+        ...blocksFor(evidence).map(({ name: block, purpose }) => `- \`${block}\`: ${purpose}`),
       ]),
       "",
       'Open `kit/<block>` for its properties and fit, then place it with `insert({ kind: "block", parent: slide, block, ...props })`.',

@@ -129,6 +129,7 @@ function panelOf(
 export const smallMultiples = defineBlock({
   name: "small-multiples",
   need: "prove",
+  evidence: ["One or more measures across many periods"],
   purpose: "Compare the trend of many categories without tangled lines.",
   guidance:
     "Four to twelve categories, each a small line chart of the same measure over the same periods on one shared scale, in an order the reader can name, such as by value or by region. Each panel shows the other categories in light grey behind its own line. A missing value breaks the line; a category with no data keeps its panel and says No data. One to four series go to the line block; an exact comparison at one date to the line or bar block.",

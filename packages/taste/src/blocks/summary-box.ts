@@ -9,6 +9,7 @@ const split = "Use takeaways for more findings or the-ask for a separate decisio
 export const summaryBox = defineBlock({
   name: "summary-box",
   need: "state",
+  evidence: ["Findings and what they mean"],
   purpose: "Put the situation, the main finding and the ask in one box.",
   guidance:
     "Give a heading that states the main finding. Use two to five short points of up to 20 words each. Give the context, the evidence for the finding, and the action or decision sought. Combine context and evidence when there are two points. Put extended evidence on a separate slide.",

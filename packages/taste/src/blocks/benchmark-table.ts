@@ -19,6 +19,7 @@ const amountOf = (said: string) => {
 export const benchmarkTable = defineBlock({
   name: "benchmark-table",
   need: "compare",
+  evidence: ["Alternatives with comparable criteria"],
   purpose: "Show where each item stands against one standard per measure.",
   guidance:
     'Items as rows, the header first with one to three measures after the item names, each with its unit. Give each measure its standard in standards, one per measure in the header\'s order, named in words for what it is, such as "England average" or "Target", and its number in value; the label prints the name, then the value. The block draws it as one line down that measure\'s rows and labels it. Every item gets a bar on its measure\'s own scale from zero. Rank the rows by the measure the title is about, or keep a stated natural order. Set focus to the item the title is about to colour only its bars. Write n/a for a missing value: it draws no bar. A different target for each item goes to target against actual; a top ten with no standard to the ranked list.',

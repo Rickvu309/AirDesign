@@ -172,6 +172,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
 export const ownersTable = defineBlock({
   name: "owners-table",
   need: "plan",
+  evidence: ["Reporting lines, owners or handoffs"],
   purpose: "Show who does, approves and advises on each task.",
   guidance:
     "Tasks as rows, each an action that starts with a verb, and two to six roles, teams or organisations as columns. In each cell write R for the role that does the work, A for the one role that answers for it, C for a role consulted, I for one kept informed, R/A where the accountable role also does the work, and nothing where the role takes no part. Every task has one A and at least one R; a task with no A yet reads Accountable to be agreed. The block spells out the letters it uses in a key above the table. For one owner and a date per action use the plan table, and for the next few actions use next steps.",

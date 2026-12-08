@@ -84,6 +84,7 @@ function row(
 export const pictureGrid = defineBlock({
   name: "picture-grid",
   need: "show",
+  evidence: ["Photos or screens of the real thing"],
   purpose: "Show a set of examples as equal picture tiles, each with its label.",
   guidance:
     "Give two to six tiles in the order the title implies, each a sharp photo's https address and a label of one to three words naming what it shows, all labels in the same form. Every picture is cropped to the same tile; a tile without a picture keeps its place with a plain fill. Two to four tiles sit in one row, five or six in three columns of two rows. For more, keep the strongest six or split the set across slides.",

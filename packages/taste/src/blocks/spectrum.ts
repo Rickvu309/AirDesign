@@ -6,6 +6,7 @@ const rules = counts({ fewest: 3, most: 7 })
 export const spectrum = defineBlock({
   name: "spectrum",
   need: "compare",
+  evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Place options along one scale between two opposite ends.",
   guidance:
     "Name the two opposite ends of one quality in left and right, such as Manual and Automated. Give three to seven positions in order from the left end, each with a short name and a one-line caption; the block spaces them evenly along a thick band and pins each to it. Set focus to the one position to single out, such as where we stand today, and the block marks it Current. Leave a position whose place is not known off the line and name it in the caption under the block. Positions in time go to the timeline, items scored on two criteria to the two-by-two.",

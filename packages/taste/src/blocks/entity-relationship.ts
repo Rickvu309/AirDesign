@@ -19,6 +19,7 @@ const cardinalities = new Map([
 export const entityRelationship = defineBlock({
   name: "entity-relationship",
   need: "explain",
+  evidence: ["Data entities, how their records relate or how they are partitioned"],
   family: "architecture-diagrams",
   purpose: "Show the data entities relevant to one question and how their records relate.",
   guidance:

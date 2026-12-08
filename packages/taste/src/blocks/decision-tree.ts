@@ -46,6 +46,7 @@ function placed(question: string, first: readonly Answer[]): readonly Placed[] {
 export const decisionTree = defineBlock({
   name: "decision-tree",
   need: "explain",
+  evidence: ["A proposed decision and its reasons", "Branches, choices or approvals between steps"],
   purpose: "Show how a choice is reached.",
   guidance:
     "Start from one question. Give each question two to four answers; each answer asks the next question or ends in an outcome. Keep to five questions deep and sixteen outcomes. Write questions with a set of answers (Yes or No, Over or under a figure) and outcomes as what happens.",

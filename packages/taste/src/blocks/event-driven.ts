@@ -161,6 +161,7 @@ const formOf = stageFormOf(slide)
 export const eventDriven = defineBlock({
   name: "event-driven",
   need: "explain",
+  evidence: ["Event types on broker topics and the subscriptions that fan them out"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show event types on broker topics fanning out through named subscriptions.",

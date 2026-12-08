@@ -48,6 +48,7 @@ function checkReasons(reasons: readonly string[]): readonly string[] {
 export const recommendation = defineBlock({
   name: "recommendation",
   need: "state",
+  evidence: ["A proposed decision and its reasons"],
   purpose: "Ask for a decision, with the reasons for it.",
   guidance:
     "Say what to do in one sentence of 6 to 20 words, then two to four reasons that each support it. Add a short status, such as Decision needed by 14 March, only when a date or owner matters.",

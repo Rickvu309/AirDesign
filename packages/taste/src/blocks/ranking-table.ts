@@ -36,6 +36,7 @@ function ordered(values: readonly (number | undefined)[]): boolean {
 export const rankingTable = defineBlock({
   name: "ranking-table",
   need: "compare",
+  evidence: ["One measure for named groups"],
   purpose: "Show a league table and who moved.",
   guidance:
     "Items in rank order, first place first, each with the value its rank rests on and its change in places since the previous edition: +3 for up three, −2 for down two, 0 for no change, new for an item not ranked before. Name the measure with its unit in measure and the edition the change counts from in change. Equal values share a rank and skip the next (3, 3, 5). A missing value reads as a dash and keeps its row. With no earlier edition use the ranked list; for ranks over three or more periods use the bump chart.",

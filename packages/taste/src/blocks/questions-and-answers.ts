@@ -34,6 +34,7 @@ function checked(pairs: readonly Pair[]): readonly Pair[] {
 export const questionsAndAnswers = defineBlock({
   name: "questions-and-answers",
   need: "state",
+  evidence: ["Meeting topics, timing or questions"],
   purpose: "Answer the questions the audience will ask.",
   guidance:
     'Give two to five questions on one topic, each in the audience\'s own words, with its answer beside it. Open each answer with the answer itself, such as yes, no, a number or a short claim, then at most one reason, in two lines or fewer. Name the topic, or leave topic "" where the slide title names it. An open question belongs in the question block or decisions-needed; ideas written as made-up questions belong in text-columns or a list.',

@@ -192,6 +192,7 @@ function conditionOf(
 export const useCase = defineBlock({
   name: "use-case",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   purpose: "Show actor goals inside a system, with UML include and extend relations.",
   guidance: `Use one subject. Name the role in each actor and the outcome in each case. An association names an actor and a goal. Include points from the base to its required behaviour. Extend points from optional behaviour to its independently useful base. Supply both. Use side "secondary" for roles on the right of a wide slide. An extend condition is optional. ${split}`,

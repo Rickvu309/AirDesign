@@ -30,6 +30,7 @@ const centerOf = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 
 export const threatModel = defineBlock({
   name: "threat-model",
   need: "explain",
+  evidence: ["Security threats where data crosses a trust boundary"],
   family: "architecture-diagrams",
   checkLines: true,
   checkInput,

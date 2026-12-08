@@ -12,6 +12,7 @@ const words = { has: "Has", partly: "Partly", lacks: "Lacks", unknown: "Not know
 export const featureMatrix = defineBlock({
   name: "feature-matrix",
   need: "compare",
+  evidence: ["Alternatives with comparable criteria"],
   purpose: "Show which products have which features.",
   guidance:
     "Features as rows, three to eight products as columns, the header row first with the products' names. Answer every cell with yes, partly or no; leave it empty only where the answer is not known, and it reads as a dash the key explains. The block draws the marks and spells them out once in a key above the table. Name every product, ours included, and set focus to the product the title is about, such as ours, to set its column apart. Past ten features, group them under named headings: a row that carries only a name opens a group. For a pick among a few options use the options table, for ratings the scorecard, for rivals on mixed attributes the competitor grid.",

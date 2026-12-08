@@ -121,6 +121,7 @@ function keyOf(kit: Kit): Child {
 export const trustZones = defineBlock({
   name: "trust-zones",
   need: "explain",
+  evidence: ["Zones ranked by trust and the control at each boundary"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",

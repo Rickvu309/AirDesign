@@ -13,6 +13,7 @@ const rules = counts({ notes: 6 })
 export const annotatedPicture = defineBlock({
   name: "annotated-picture",
   need: "show",
+  evidence: ["Photos or screens of the real thing"],
   purpose: "Point to features in one picture and explain them in a numbered key.",
   guidance:
     "Use a sharp picture cropped to the features you discuss. Give its width divided by its height as aspect. Set each note's x and y from 0 to 1 across and down the picture at the edge of the feature, on the side the leader approaches. Keep each note to a short phrase and put unverified details in the caption without a marker. For more than six notes, split the features across annotated-picture blocks.",

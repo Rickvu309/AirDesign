@@ -192,6 +192,7 @@ const minimumHeight = (elements: readonly Element[], kit: Kit) =>
 export const dataFlow = defineBlock({
   name: "data-flow",
   need: "explain",
+  evidence: ["Data entities, how their records relate or how they are partitioned"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

@@ -127,6 +127,7 @@ function readGuardrails(rows: readonly Series[]) {
 export const testResult = defineBlock({
   name: "test-result",
   need: "compare",
+  evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Report the two arms of an experiment, their results and the precision of the observed effect.",
   guidance:
     "Name the control and treatment and say where and when the test ran. State why it ended. Supply one primary outcome and up to two guardrails, each with results for both arms. The effect is treatment minus control, in the same numerical units. For percentage rates use percentage points for effectUnit. Supply the two interval bounds as absolute differences, and the confidence level separately. Give null for an unknown result or an empty list for unavailable bounds. Use a comparison table or small multiples for three or more arms or more outcomes.",

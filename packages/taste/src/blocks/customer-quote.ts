@@ -13,6 +13,7 @@ const refuse = (field: string, note: string): never => {
 export const customerQuote = defineBlock({
   name: "customer-quote",
   need: "show",
+  evidence: ["One voice or corroborating remarks"],
   purpose: "Let a customer make the point in their own words, with their name, role and company.",
   guidance:
     "Use title for the claim the quote supports if the slide title does not already state it. Cut the words to the sentence that makes the point, at most 30 words, with an ellipsis (…) for any gap. Give person, role and company; for an interview quote without a name, give the role and the kind of organisation in role and leave person and company empty. Give picture only for a real photo of the person quoted, and logo only for the company's own logo with logoRatio its width over its height. One block holds one voice.",

@@ -102,6 +102,7 @@ function wordsOf(kit: Kit, mark: Mark, room: Room, under: boolean): readonly Chi
 export const historyTimeline = defineBlock({
   name: "history-timeline",
   need: "explain",
+  evidence: ["Key dates, decisions or past events"],
   purpose: "Show how we got here: past events on one line of dates that ends today.",
   guidance:
     "List three to twelve past events in date order, earliest first, each named in the same form, with what changed or was gained there. Date each one by year (2018), quarter (2018-Q2), month (2018-03) or decade (1990s); when the exact date is not known, give the period it falls in. Set today to the present year, quarter or month: the line runs to it, the events sit in proportion to elapsed time, and every event must come before it. Use a timeline for a mix of past and planned events, milestones for planned key dates, and a roadmap for work that overlaps in time.",

@@ -78,6 +78,7 @@ function formOf(input: Input) {
 export const deploymentView = defineBlock({
   name: "deployment-view",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show where containers run in one environment: nested hosts with instance counts.",

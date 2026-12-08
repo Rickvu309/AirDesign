@@ -239,6 +239,7 @@ function heightsFor(studies: readonly Study[], pooled: Interval | null) {
 export const forestPlot = defineBlock({
   name: "forest-plot",
   need: "prove",
+  evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare weighted hazard ratios and confidence intervals on a shared log scale.",
   guidance:
     "Supply study or subgroup rows in meaningful order and state the order. Use the same outcome and hazard ratio definition throughout, with 95% confidence bounds. Give weights on one common basis. Use null for a result that is not estimable. Add a pooled result only when appropriate, with the analysis method stated.",

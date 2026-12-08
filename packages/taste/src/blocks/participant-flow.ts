@@ -39,6 +39,7 @@ function withReasons(label: string, n: number, given: string, context: string): 
 export const participantFlow = defineBlock({
   name: "participant-flow",
   need: "explain",
+  evidence: ["Stage counts, drop-off or flows between stages"],
   purpose: "Account for the participants in a randomised trial from screening to primary analysis.",
   guidance:
     'Supply assessed as a count or "not recorded". Give the pre-randomisation exclusion reasons and counts. Give each arm its counts for allocation, receipt, intervention completion, follow-up, loss, and analysis. Use discontinued for the number who stopped treatment early, or "not applicable" where the design rules it out. Reason fields take one count followed by a specific reason per line, such as "2 Withdrew". Use the caption for full group names if the boxes use shorter names.',

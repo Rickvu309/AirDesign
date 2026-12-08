@@ -197,6 +197,7 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
 export const iotEdge = defineBlock({
   name: "iot-edge",
   need: "explain",
+  evidence: ["Device fleets feeding an edge gateway before the cloud"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show device groups feeding a buffering edge gateway, then its uplink to cloud ingestion.",

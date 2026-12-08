@@ -167,6 +167,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
 export const systemLandscape = defineBlock({
   name: "system-landscape",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

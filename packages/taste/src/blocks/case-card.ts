@@ -71,6 +71,7 @@ function caseOf(kit: Kit, shown: Case, key: string, at: number): Child {
 export const caseCard = defineBlock({
   name: "case-card",
   need: "show",
+  evidence: ["Past work with measured results"],
   purpose: "Prove past work with client cases: the client, what was done and the result as a figure.",
   guidance: `Give one or two cases. Name each client, or describe it by sector, region and size when it is confidential ("A North Sea container terminal"). Say what was done in at most ${String(caseCardRules.mostWords)} words. Give the result as a short figure with its unit (−38%, 2.4x) and say in result what it measures, against what and over what period. Mark a pilot, an estimate or a projection in note, and use note for the evidence behind a result. Two cases take the same parts. For more cases use a table, or one slide per case.`,
   layout: "grid",

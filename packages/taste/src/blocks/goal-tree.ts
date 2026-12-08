@@ -39,6 +39,7 @@ function placed(root: SubGoal): readonly Placed[] {
 export const goalTree = defineBlock({
   name: "goal-tree",
   need: "explain",
+  evidence: ["Parent goals, hypotheses or connected concepts"],
   purpose: "Show how a goal splits into the sub-goals that deliver it.",
   guidance:
     "Name each goal as a change in a measure (reduce, increase, improve) and give it its measure: a target, the value now, or its status in words. Give each goal two to four sub-goals that together account for it. Set joins to plus or times when they add up or multiply, or root-plus when only the first rank adds up. Set a sub-goal's join when its children combine differently. Keep to three levels below the goal and twelve leaves. Name in balancing the measure that must not get worse.",

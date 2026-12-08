@@ -31,6 +31,7 @@ const column = { mode: "column", gap: "{space.050}", padding: flat, align: "top-
 export const formulaBreakdown = defineBlock({
   name: "formula-breakdown",
   need: "explain",
+  evidence: ["A result and its measured or possible drivers"],
   purpose: "Teach one equation by defining its quantities, units and conditions.",
   guidance:
     'Write the formula in order as terms with text and kind "variable" or "upright". Start with one result symbol, then = and the full expression. Mark each quantity as a variable and put operators, numerals, functions and units in upright runs. Use × for multiplication. List definitions by symbol with its meaning and unit, and state any restrictions in conditions. If the numerical relation requires specific units, put those next to the expression in equationUnits. Set equationUnits to empty if no specific units are required. Use up to five input symbols.',

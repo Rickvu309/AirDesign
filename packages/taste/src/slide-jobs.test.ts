@@ -1,9 +1,10 @@
 import { expect, it } from "vitest"
 
-import { isSlideJob, jobBlocks, jobEvidence } from "./blocks/slide-jobs.js"
+import { isSlideJob, jobEvidence } from "./blocks/slide-jobs.js"
 import { block, blocks, formats, guide, picturesOf, styles } from "./index.js"
+import { blocksFor } from "./job-guides.js"
 
-const jobs = Object.keys(jobBlocks).filter(isSlideJob)
+const jobs = Object.keys(jobEvidence).filter(isSlideJob)
 const definitions = blocks()
 const purposes = new Map(definitions.map(({ name, purpose }) => [name, purpose]))
 const looks = styles.flatMap(({ id, theme, variants }) => [
@@ -12,17 +13,15 @@ const looks = styles.flatMap(({ id, theme, variants }) => [
 ])
 
 it("tags every kit block with at least one known slide job", () => {
-  expect(Object.keys(jobBlocks).sort()).toEqual(jobs.toSorted())
-  const assigned = new Set(Object.values(jobBlocks).flat())
-  expect([...assigned].filter((name) => !definitions.some((block) => block.name === name))).toEqual([])
   for (const block of definitions) {
     expect(block.jobs, block.name).not.toHaveLength(0)
     for (const job of block.jobs) expect(jobs, block.name).toContain(job)
   }
 })
 
-it("lists each block once per job", () => {
-  for (const [job, assigned] of Object.entries(jobBlocks)) expect(new Set(assigned), job).toHaveLength(assigned.length)
+it("gives every evidence group at least one block", () => {
+  const empty = jobs.flatMap((job) => jobEvidence[job].filter((evidence) => blocksFor(evidence).length === 0))
+  expect(empty).toEqual([])
 })
 
 it.each(jobs)("renders %s with every evidence group and the registered purposes", (job) => {
@@ -32,9 +31,9 @@ it.each(jobs)("renders %s with every evidence group and the registered purposes"
   const choices = page?.markdown.split("## Choose by your evidence\n")[1]?.split("## Examples")[0]
   expect(choices).toBeDefined()
   expect(choices?.split("\n").filter((line) => line.startsWith("**") || line.startsWith("- "))).toEqual(
-    jobEvidence[job].flatMap(({ evidence, blocks }) => [
+    jobEvidence[job].flatMap((evidence) => [
       `**${evidence}**`,
-      ...blocks.map((name) => `- \`${name}\`: ${purposes.get(name) ?? ""}`),
+      ...blocksFor(evidence).map(({ name }) => `- \`${name}\`: ${purposes.get(name) ?? ""}`),
     ]),
   )
 })

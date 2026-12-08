@@ -13,6 +13,7 @@ const forms = ["direct", "key-1", "key-2", "key-3", "key-4"] as const
 export const area = defineBlock({
   name: "area",
   need: "prove",
+  evidence: ["Volumes, their parts or a related rate over time"],
   purpose: "Show volume over time.",
   guidance:
     "Give more than five evenly spaced periods and up to four series that add up to a total, five for an ordered scale such as age bands; combine small series as Other. Values are zero or more. A null value needs a note saying why.",

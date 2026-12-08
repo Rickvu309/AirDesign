@@ -5,6 +5,7 @@ import { originBox } from "../block-tree.js"
 export const heroPicture = defineBlock({
   name: "hero-picture",
   need: "show",
+  evidence: ["A lead image and a short headline", "Photos or screens of the real thing"],
   purpose: "Open a story or a section with a picture across the whole slide and a short headline on it.",
   guidance:
     "Place it on its own slide. Give picture the https address of a sharp photo at least 1920 px wide of the place, product or people the headline names. Keep the headline to two lines; the kicker is optional. Set side to top when the picture's subject sits low.",

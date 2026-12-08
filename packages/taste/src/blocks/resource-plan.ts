@@ -25,6 +25,7 @@ const sum = (values: readonly (number | null)[]): number | null =>
 export const resourcePlan = defineBlock({
   name: "resource-plan",
   need: "plan",
+  evidence: ["Exact figures, budgets or capacity by period", "Staffing demand and capacity by period"],
   purpose: "Show resource demand and capacity by period.",
   guidance:
     "Name up to six consecutive periods with unambiguous dates. Give two to eight resource rows, each with one nonnegative allocation per period in the named unit (null for unknown). Use one table per unit so the allocations can be totalled. Give capacity in the same unit and period order, null where unknown, or omit the capacity row with an empty list. Set bars to show for a proportional view of known totals.",

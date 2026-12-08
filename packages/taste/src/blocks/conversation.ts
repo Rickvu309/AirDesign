@@ -21,6 +21,7 @@ function fitTurns({ drawn }: Laid) {
 export const conversation = defineBlock({
   name: "conversation",
   need: "show",
+  evidence: ["A conversation in speaking order"],
   purpose: "Show a short exchange in the order people spoke.",
   guidance:
     "Give two speakers and two to six turns. Use four turns at most if a message takes two lines. Name the speaker on every turn. Give each turn a short key if it needs to retain hand edits when its words change. Name a key (or its exact words if no key) in focus to outline the turn. Use note for transcriber descriptions, omissions and redactions. State whether the exchange is illustrative or identify its source.",

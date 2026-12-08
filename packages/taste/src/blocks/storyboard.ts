@@ -17,6 +17,7 @@ const scenesProperty = records({ picture: picture(), caption: text("") }, sample
 export const storyboard = defineBlock({
   name: "storyboard",
   need: "show",
+  evidence: ["A clip or a sequence of scenes"],
   purpose: "Show one path through a scenario with up to six numbered scenes.",
   guidance:
     "Name the actor and situation in the title. Give two to six scenes in time order, one event per picture. Keep each caption to one short sentence or two short points on separate lines. Leave a picture empty to show a labelled placeholder in that step. For more scenes or a second path, use separate storyboard blocks.",

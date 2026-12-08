@@ -209,6 +209,7 @@ function budgetStrip(
 export const requestPath = defineBlock({
   name: "request-path",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a request’s hop timings and end-to-end budget.",

@@ -162,6 +162,7 @@ function structurePanel(kit: Kit, head: Post, structure: "Current" | "Proposed")
 export const orgChart = defineBlock({
   name: "org-chart",
   need: "explain",
+  evidence: ["Reporting lines, owners or handoffs"],
   purpose: "Show who reports to whom in a reporting tree.",
   guidance:
     "Give one head post, or select comparison and give two heads in current, then proposed order. Nest reports under each head, up to five ranks and thirty posts per tree. Name a person in every post of a rank or in none. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",

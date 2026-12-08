@@ -125,6 +125,7 @@ function keyOf(kit: Kit): Child {
 export const highAvailability = defineBlock({
   name: "high-availability",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show how one region keeps serving after it loses an availability zone.",

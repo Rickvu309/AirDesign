@@ -36,6 +36,7 @@ function checked(themes: readonly Theme[]): readonly Theme[] {
 export const themes = defineBlock({
   name: "themes",
   need: "state",
+  evidence: ["Categorised findings or parallel points"],
   purpose: "Report what interviews or research found.",
   guidance:
     "Give three or four themes, six at most, the most often raised first. Name each theme as a finding about what people believe, do or need, never a topic. Back each with a quote of about thirty words or fewer, edited to the passage that makes the point and attributed to a role or group, and with how many raised it, such as 9 of 18 managers. A theme with no quote shows the count alone.",

@@ -20,6 +20,7 @@ import { plotFrame } from "../block-tree.js"
 export const line = defineBlock({
   name: "line",
   need: "prove",
+  evidence: ["One or more measures across many periods"],
   purpose: "Show a trend over many periods.",
   guidance:
     "Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit.",

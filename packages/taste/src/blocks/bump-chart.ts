@@ -88,6 +88,7 @@ function holder(
 export const bumpChart = defineBlock({
   name: "bump-chart",
   need: "prove",
+  evidence: ["Two checkpoints or ranks over time"],
   purpose: "Show how an order changed over time.",
   guidance:
     "Give each item its rank in three or more periods, rank 1 the highest, null where it was not ranked; equal ranks read =3 and sit on neighbouring rows. Name in focus the items the title is about; the rest are grey. Values over time go to the line block, two periods to the slope block, one ranking to the ranked list.",

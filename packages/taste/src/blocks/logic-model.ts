@@ -19,6 +19,7 @@ const entries = (fallback: readonly string[]) =>
 export const logicModel = defineBlock({
   name: "logic-model",
   need: "explain",
+  evidence: ["Programme inputs, activities and outcomes or levels of capability"],
   purpose: "Explain how a programme’s resources and activities are expected to lead to results.",
   guidance:
     "State the expected change in the heading. Write up to four short entries per stage. Inputs are resources. Activities are the work. Outputs are the direct products or services delivered. Outcomes are the intended changes for people. Add impact only for a distinct longer-term change and put conditions the programme relies on in assumptions. For a single cause and effect, use cause and effect.",

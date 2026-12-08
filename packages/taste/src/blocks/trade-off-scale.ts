@@ -26,6 +26,7 @@ const props = {
 export const tradeOffScale = defineBlock<typeof props>({
   name: "trade-off-scale",
   need: "compare",
+  evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Name one choice between two opposing priorities and show what it trades away.",
   guidance:
     "Name antonym poles on one dimension. Use position as a one-based point number or null for a pending decision. Use 2 to 7 plain or numbered points, or supply 2 to 5 named levels including both poles. With named levels, their first and last entries are the pole labels.",

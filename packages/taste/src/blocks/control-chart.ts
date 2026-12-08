@@ -29,6 +29,7 @@ const roles = ["Lower control", "Centre", "Upper control", "Lower warning", "Upp
 export const controlChart = defineBlock({
   name: "control-chart",
   need: "prove",
+  evidence: ["Process readings and control limits"],
   purpose: "Monitor process variation over time against established control limits.",
   guidance:
     "Use 2 to 40 observations in sample order. Give established limits and their method. This chart highlights observations outside a control limit. For a longer series, use additional panels. Use a line chart until a baseline is established.",

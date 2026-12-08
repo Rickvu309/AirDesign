@@ -16,6 +16,7 @@ const sizes = {
 export const statStrip = defineBlock({
   name: "stat-strip",
   need: "prove",
+  evidence: ["Several headline figures or status measures"],
   purpose: "Show headline facts of equal weight.",
   guidance:
     "Three to five facts that carry equal weight, each a short figure with its unit and a label of a few words. Keep a figure short, $1.2B rather than $1,234.5M, so it stays on one line. A figure you do not have reads n/a, with the reason in its label. Give every figure an icon or none. Give each figure its own source where the figures come from different places; where one source covers the strip, leave the sources empty and put it on the slide's source line. A narrow box draws the figures smaller.",

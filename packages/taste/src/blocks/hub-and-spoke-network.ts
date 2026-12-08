@@ -150,6 +150,7 @@ function keyOf(kit: Kit): Child {
 export const hubAndSpokeNetwork = defineBlock({
   name: "hub-and-spoke-network",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show spokes that reach each other through a hub firewall or gateway.",

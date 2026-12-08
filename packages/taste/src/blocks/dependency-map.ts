@@ -10,6 +10,7 @@ const { refuse, named, joined, ranked } = networkRules("dependency-map", advice)
 export const dependencyMap = defineBlock({
   name: "dependency-map",
   need: "explain",
+  evidence: ["Dependencies or feedback between factors"],
   purpose: "Show what a named item depends on, through direct and indirect links.",
   guidance:
     'Name the focus item and place up to twelve items in ranks "1" to "4", up to three per rank. Each link goes from the dependent to its prerequisite. List both directions for mutual dependence. To group items in boundaries, give all items in each rank the same layer name. Mark a known unresolved item with status "unresolved".',

@@ -84,6 +84,7 @@ function card(kit: Kit, voice: Voice, key: string, at: number, columns: number):
 export const quoteWall = defineBlock({
   name: "quote-wall",
   need: "show",
+  evidence: ["One voice or corroborating remarks"],
   purpose: "Show that many people say the same thing, in short quotes with who said each.",
   guidance: `Give three to ${String(quoteWallRules.most)} quotes that all back the point the title makes: each the speaker's own words cut to the sentence that makes the point, at most ${String(quoteWallRules.mostWords)} words, with an ellipsis (…) for any gap. Attribute every quote the same way, by person and role, or by role or group alone ("Truck driver, 11 years at the terminal") when interviews were anonymous. Give picture for every quote or none, and only a real photo of the person quoted. Name the interviews in source, such as "Interviews with 24 drivers". For one voice use customer-quote.`,
   layout: "grid",

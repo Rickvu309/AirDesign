@@ -127,6 +127,7 @@ function trackOf(
 export const rankedList = defineBlock({
   name: "ranked-list",
   need: "prove",
+  evidence: ["One measure for named groups"],
   purpose: "Rank items on one measure.",
   guidance:
     "Rank at most eleven items. Say in the subtitle what was ranked, by which measure, unit and period, and how many items are shown, such as a top ten. The rows run from the largest down, numbered from the top; set order to least first for a measure where lower is better and say so in the subtitle. A row named Rest or Other sums everything outside the selection and is drawn last after a wider gap, with no rank. A value of null prints n/a and draws no bar. Negative values go to the bar block.",

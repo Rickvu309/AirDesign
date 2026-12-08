@@ -77,6 +77,7 @@ function lifeline(name: string) {
 export const sequenceDiagram = defineBlock({
   name: "sequence-diagram",
   need: "explain",
+  evidence: ["Messages or one traced scenario in time order"],
   family: "architecture-diagrams",
   purpose: "Explain the messages exchanged in one scenario, in time order.",
   guidance:

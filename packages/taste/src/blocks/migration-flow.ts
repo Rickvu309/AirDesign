@@ -144,6 +144,7 @@ const formOf = stageFormOf(slide)
 export const migrationFlow = defineBlock({
   name: "migration-flow",
   need: "explain",
+  evidence: ["A workload moved through a migration tool to its cloud target and cutover"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Move a named workload from source through a migration tool to its cloud target and cutover.",

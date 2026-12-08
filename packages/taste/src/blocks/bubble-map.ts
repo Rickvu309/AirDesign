@@ -33,6 +33,7 @@ function placesWithin(sites: readonly Sized[], map: Extent) {
 export const bubbleMap = defineBlock({
   name: "bubble-map",
   need: "prove",
+  evidence: ["Places on a map"],
   purpose: "Show where totals are concentrated with circles whose area represents the amount.",
   guidance:
     'Give two to 30 sites and name the geographic pattern in the title. Use the actual longitude and latitude, or an area\'s centroid. For countries, set `geography: "countries"` with at least one Natural Earth `ADM0_A3` code in `areas`; the UK is the default. All sites share one size scale. A zero has no circle and a null is hollow. Name up to six sites the finding needs in `named`, and they are labelled beside their bubbles; `named: []` labels none. Split crowded or widely unequal values by geography or magnitude. Use `location-map` for locations alone.',

@@ -78,6 +78,7 @@ function ordered(rows: readonly Row[], total: string, order: (typeof orders)[num
 export const divergingBar = defineBlock({
   name: "diverging-bar",
   need: "prove",
+  evidence: ["Survey responses or category counts for two groups"],
   purpose: "Show survey answers on one scale, from disagree to agree.",
   guidance:
     'Give the answers in scale order, most negative first, with as many negative answers as positive and at most five in all; name a neutral or "Don\'t know" answer in neutral to draw it grey in its scale position. Each row gives one share in percent per answer. Rows sort by their positive share unless order is "given"; name a row that totals the others in total to draw it first, set apart. Two rows of one question read better as a composition bar.',

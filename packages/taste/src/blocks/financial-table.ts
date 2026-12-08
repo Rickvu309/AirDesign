@@ -78,6 +78,7 @@ function lineLabel({ label, role, unit }: Line, key: string, kit: Kit): Child {
 export const financialTable = defineBlock({
   name: "financial-table",
   need: "prove",
+  evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Read exact financial figures by period in statement order.",
   guidance:
     "Give comparable periods and one currency and scale. List statement lines in order, with subtotals below their components. Mark details for indentation and give any row with an exceptional unit its own label. Deductions entered as negative numbers print in brackets. Use null when unavailable. Use up to four periods on 4:3 or six on 16:9.",

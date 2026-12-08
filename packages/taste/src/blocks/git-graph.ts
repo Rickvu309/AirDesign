@@ -258,6 +258,7 @@ function keyOf(kit: Kit, width: number, tags: boolean): LayoutFrame {
 export const gitGraph = defineBlock({
   name: "git-graph",
   need: "explain",
+  evidence: ["Git branches, merges and release tags"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show how Git branches fork and merge, with commit IDs, ordered parents, tips and release tags.",

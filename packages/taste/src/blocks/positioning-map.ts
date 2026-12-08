@@ -79,6 +79,7 @@ function markers(groups: ReturnType<typeof positions>, xs: Ticks, ys: Ticks, foc
 export const positioningMap = defineBlock({
   name: "positioning-map",
   need: "compare",
+  evidence: ["Two or three measures that position each item"],
   purpose: "Show where one offering sits among competitors on two attributes customers use to choose.",
   guidance:
     "Give 4 to 11 players from one market and name your offering in focal. Say in source how you measured the two attributes. Give null for a missing score. Players with both scores share an ID at the same position, and the key names everyone.",

@@ -226,6 +226,7 @@ const minimumHeight = (count: number, columns: number) =>
 export const classDiagram = defineBlock({
   name: "class-diagram",
   need: "explain",
+  evidence: ["Code classes and how they relate"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show which code classes and interfaces own, inherit or implement behaviour.",

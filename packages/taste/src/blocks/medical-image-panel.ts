@@ -226,6 +226,7 @@ function scaleSpot(
 export const medicalImagePanel = defineBlock({
   name: "medical-image-panel",
   need: "show",
+  evidence: ["Scientific or clinical images with comparable views"],
   purpose: "Compare clinical images of one finding with lettered views and a shared caption.",
   guidance:
     "Give two to four comparable views on 16:9 or up to three on 4:3. Crop the views to the same aspect ratio and keep the relevant anatomy. Remove patient identifiers, institution names and vendor logos before uploading. Give clearance as cleared after checking de-identification and reuse rights. State the finding first, then give each view's modality, plane, and sequence or contrast phase where applicable. Name what the arrows point to in mark. Add R or L when the side matters. Supply calibrated horizontal pixel spacing, the cropped source width and a bar length in millimetres to draw a scale bar. Give the measured size in the caption when calibration is unavailable, or state that the scale is unavailable. Set sizeMatters to yes if the reader must judge size. Use annotated-picture for one view.",

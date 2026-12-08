@@ -171,6 +171,7 @@ const inputOf = (values: Props & Pick<RowsInput, "links">) => ({
 export const containerView = defineBlock({
   name: "container-view",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

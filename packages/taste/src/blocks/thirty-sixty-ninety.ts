@@ -96,6 +96,7 @@ function windowFrame(
 export const thirtySixtyNinety = defineBlock({
   name: "30-60-90",
   need: "plan",
+  evidence: ["Near-term actions or relative horizons"],
   purpose: "Promise what the first 90 days deliver.",
   guidance:
     "Exactly three windows, days 1–30, 31–60 and 61–90, in that order; the block prints the days. Give each window one focus, a verb that differs from the others (Learn, Decide, Deliver), two to five actions, one a line and each starting with a verb, and the result that closes it: a decision, a deliverable or a milestone. An empty result reads Result to be agreed. For stages of their own lengths use phases, and for horizons without dates use now next later.",

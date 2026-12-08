@@ -159,6 +159,7 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
 export const stateMachine = defineBlock({
   name: "state-machine",
   need: "explain",
+  evidence: ["One object's states and the events that change them"],
   family: "architecture-diagrams",
   purpose: "Trace one object's lifecycle through events, guards and terminal markers.",
   guidance:

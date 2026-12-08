@@ -75,6 +75,7 @@ function formOf(input: Input) {
 export const hpcCluster = defineBlock({
   name: "hpc-cluster",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a parallel compute cluster: scheduler, partitions, fabric and storage.",

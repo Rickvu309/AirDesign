@@ -108,6 +108,7 @@ function note(kit: Kit, caption: string, key: string, at: number, column: number
 export const pyramid = defineBlock({
   name: "pyramid",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   purpose: "Rank levels of one ordered scale, narrowest at the top.",
   guidance:
     "List three to seven tiers from the top down, each a level of one scale, such as priority, rank or reach, named in the same form. Say in order what moving up means; it is drawn as an arrow beside the tiers. The tiers narrow at a steady rate and every tier gets the same depth, so a quantity a tier stands for goes in its caption, not its width. Use a funnel when each stage holds what survived the one before, layers for a technical stack, and a bar chart when the sizes are values to compare.",

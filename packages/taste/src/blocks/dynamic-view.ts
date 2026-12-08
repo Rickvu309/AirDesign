@@ -31,6 +31,7 @@ function latencyField(value: unknown): string | undefined {
 export const dynamicView = defineBlock({
   name: "dynamic-view",
   need: "explain",
+  evidence: ["Messages or one traced scenario in time order"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

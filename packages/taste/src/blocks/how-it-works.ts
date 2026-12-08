@@ -104,6 +104,7 @@ function titleOf(kit: Kit, n: string, label: string, icon: string): Child {
 export const howItWorks = defineBlock({
   name: "how-it-works",
   need: "explain",
+  evidence: ["Steps in order or repeated in a loop"],
   purpose: "Explain how something works in a few numbered steps.",
   guidance:
     "Give three to five steps in the order they happen: a short label in the same grammatical form, and a caption of one or two lines saying what happens. Icons are optional: give every step one or none. For two states use before-and-after; for six or more steps use process-flow; for work with owners and dates use next-steps. A narrow box runs the steps top to bottom without icons.",

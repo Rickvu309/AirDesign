@@ -120,6 +120,7 @@ const advice = "Use aligned bars or a dot plot for more criteria or scores on di
 export const radar = defineBlock({
   name: "radar",
   need: "prove",
+  evidence: ["Alternatives with comparable criteria"],
   purpose: "Compare profiles on an ordered set of criteria that share one score scale.",
   guidance:
     "List related criteria next to each other in clockwise order. Give one score per criterion, using the same scale throughout, and null for an unavailable score. Split extra profiles into panels with the same spoke order and scale.",

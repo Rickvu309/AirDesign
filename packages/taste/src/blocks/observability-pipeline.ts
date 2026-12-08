@@ -218,6 +218,7 @@ const formOf = stageFormOf(slide)
 export const observabilityPipeline = defineBlock({
   name: "observability-pipeline",
   need: "explain",
+  evidence: ["Logs, metrics and traces through collectors to backends, dashboards and alerts"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Trace logs, metrics and traces to backends, dashboards and an alert.",

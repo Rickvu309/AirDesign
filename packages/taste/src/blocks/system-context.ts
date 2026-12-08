@@ -24,6 +24,7 @@ const slots = {
 export const systemContext = defineBlock({
   name: "system-context",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   purpose: "Show a software system, its users and the external systems it interacts with.",
   guidance:

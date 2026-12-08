@@ -53,6 +53,7 @@ function headerOf(title: string, subtitle: string, kit: Kit): readonly Child[] {
 export const progressBars = defineBlock({
   name: "progress-bars",
   need: "prove",
+  evidence: ["Several headline figures or status measures"],
   purpose: "Show how far along several goals are.",
   guidance:
     'Give every goal a target on the same kind of measure and the period it is due in, such as "by 2030". Leave value null while there is no figure yet. Set focus to the goal the title is about.',

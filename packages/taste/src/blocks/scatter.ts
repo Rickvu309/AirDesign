@@ -36,6 +36,7 @@ function averageLines(known: readonly Known[], kit: Kit): readonly Child[] {
 export const scatter = defineBlock({
   name: "scatter",
   need: "prove",
+  evidence: ["Two or three measures that position each item"],
   purpose: "Show whether two measures move together, one point per item.",
   guidance:
     "Give eight items or more, each with two measures. Name in named only the items the message is about. Claim that the measures move together, not that one causes the other. A third measure goes to the bubble block.",

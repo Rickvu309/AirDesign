@@ -258,6 +258,7 @@ function posterOf(
 export const dataPipeline = defineBlock({
   name: "data-pipeline",
   need: "explain",
+  evidence: ["Named datasets and the jobs that transform them by stage"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Trace named datasets and transform jobs across pipeline stages.",

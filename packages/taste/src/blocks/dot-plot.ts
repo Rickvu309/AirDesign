@@ -62,6 +62,7 @@ function nameOf(name: string, key: string, form: Form, kit: Kit): Child {
 export const dotPlot = defineBlock({
   name: "dot-plot",
   need: "prove",
+  evidence: ["One measure for named groups"],
   purpose: "Compare values, gaps or ranges row by row on one scale.",
   guidance:
     "Give each row one or two values, one per dot named in dots, the earlier or base value first. Set join to change for two points in time, drawn as an arrow, or to gap for two groups at once, drawn as a line. The scale need not start at zero. A null value draws no dot and prints n/a; say why in note.",

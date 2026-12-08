@@ -145,6 +145,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
 export const agentArchitecture = defineBlock({
   name: "agent-architecture",
   need: "explain",
+  evidence: ["An AI system's agents, models, tools and retrieval"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show one deciding AI agent with its model, tools, memory and guardrail.",

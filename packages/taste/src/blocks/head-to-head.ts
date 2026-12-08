@@ -75,6 +75,7 @@ function barsOf(
 export const headToHead = defineBlock({
   name: "head-to-head",
   need: "compare",
+  evidence: ["Alternatives with comparable criteria"],
   purpose: "Compare two rivals on the same measures, with a shared scale within each pair.",
   guidance:
     "Keep one rival on each side. Give two to seven measures as [label, [left value, right value]]. Name the unit in the label and say whether higher or lower is better wherever you name a winner. Rows labeled with % share a scale. Compare other measures within each row. Use null for an unknown, and zero for a measured zero. Optional logos sit with the rival names. For a wider field use competitor grid, and for signed differences use variance chart.",

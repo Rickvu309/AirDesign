@@ -72,6 +72,7 @@ function stepIndicator(kit: Kit, labels: readonly string[], at: number): LayoutF
 export const progressTracker = defineBlock({
   name: "progress-tracker",
   need: "plan",
+  evidence: ["Phases, approvals or progress through a plan"],
   purpose: "Report where a plan stands.",
   guidance:
     "Three to seven steps that follow one another in a fixed order, each named in one or two words in the same form (Diagnose, Design, Build, Roll out). Set current to the step the plan is in: the steps before it are marked Done with a tick, the current one In progress, the rest Not started, and the block states the position in words, such as Step 3 of 4. Keep activities to phases, dates to milestones and percentages to progress bars; items done in any order belong in a checklist.",

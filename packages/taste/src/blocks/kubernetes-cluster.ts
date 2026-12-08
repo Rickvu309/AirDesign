@@ -85,6 +85,7 @@ function formOf(input: Input) {
 export const kubernetesCluster = defineBlock({
   name: "kubernetes-cluster",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a cluster's control plane, node groups, namespaces, replicas and Services.",

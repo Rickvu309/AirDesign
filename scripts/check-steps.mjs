@@ -314,6 +314,7 @@ const rows = [
     verdict: "warn",
   },
   { name: "restored-files", kind: "rule", command: "node", args: ["scripts/stale-tree.mjs"], verdict: "warn" },
+  { name: "block-names-kept", kind: "rule", command: "node", args: ["scripts/block-names-kept.mjs"] },
   {
     name: "model-check",
     kind: "tests",

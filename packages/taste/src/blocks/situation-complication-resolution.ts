@@ -56,6 +56,7 @@ const cellOf = (name: string, col: number, content: Child): Child =>
 export const situationComplicationResolution = defineBlock({
   name: "situation-complication-resolution",
   need: "state",
+  evidence: ["A problem and a proposed solution"],
   purpose: "Open an argument: where we are, what has changed, what we propose.",
   guidance:
     "Write the situation as facts the audience already accepts, with no recommendation in it; the complication as what changed or is at risk, the reason to act now; and the resolution as an action someone can take. Keep the first two to two sentences each; the resolution carries the most words and the accent. Label the parts with plain roles or their own one-line messages, never Situation, Complication and Resolution. Up to three short points, one a line, may stand in for a part's sentences. The parts run left to right from 1248 px and top to bottom in narrower boxes.",

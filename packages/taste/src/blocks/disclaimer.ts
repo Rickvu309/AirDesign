@@ -8,6 +8,7 @@ const split = "Use another disclaimer block on a dedicated slide if the required
 export const disclaimer = defineBlock({
   name: "disclaimer",
   need: "state",
+  evidence: ["A source passage, citations or a required notice"],
   purpose: "Present a cautionary or legal notice with a clear scope.",
   guidance:
     "Give each distinct notice its own heading and approved wording. Name the material or period it covers and identify any document that contains additional risk factors. If the notice qualifies a specific claim, place it beside that claim at the same text size. Use up to two notices and 12 lines of notice text in total.",

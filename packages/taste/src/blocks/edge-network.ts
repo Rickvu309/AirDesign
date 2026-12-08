@@ -377,6 +377,7 @@ const guidance =
 export const edgeNetwork = defineBlock({
   name: "edge-network",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   partBindings: { "part.map-pin.width": "sizing.edgeNetwork.pin.w", "part.map-pin.height": "sizing.edgeNetwork.pin.h" },
   layout: "graph",

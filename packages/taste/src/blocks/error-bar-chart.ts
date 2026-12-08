@@ -80,6 +80,7 @@ function estimateMarks([value, , bounds]: Estimate, key: string, x: number, kit:
 export const errorBarChart = defineBlock({
   name: "error-bar-chart",
   need: "prove",
+  evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare estimates and named uncertainty intervals on a shared scale.",
   guidance:
     "Use one unit and one interval definition and level for all groups. Supply computed bounds and sample sizes. Name the estimate in the subtitle and set sampling to repeated when measurements reuse the same sample. Show paired differences and their own intervals if the claim concerns a change within one sample. Leave a whole entry null for a missing estimate, or just its bounds null for a missing interval. Use up to six groups on a standard slide and eight on a wide slide, including up to two estimates in each group.",

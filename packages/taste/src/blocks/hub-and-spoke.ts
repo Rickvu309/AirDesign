@@ -47,6 +47,7 @@ function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number
 export const hubAndSpoke = defineBlock({
   name: "hub-and-spoke",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   purpose: "Show one thing that serves or connects many.",
   guidance:
     "Name in hub what the items share, not one of the items. Give three to eight items of one kind, each a name and an optional detail of one or two lines; they carry no order, so no numbers. When the items follow each other use a cycle, and when they link to each other use a stakeholder map.",

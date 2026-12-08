@@ -22,6 +22,7 @@ type Option = {
 export const weightedScoring = defineBlock({
   name: "weighted-scoring",
   need: "compare",
+  evidence: ["A shortlist with comparable criteria", "Alternatives with comparable criteria"],
   purpose: "Score a shortlist on weighted criteria into one total each.",
   guidance:
     "Options as rows, the header first with two to seven criteria after the option names; give each criterion its weight in weights, in percent, adding to 100. Score every option on every criterion on the one scale scale names; an empty score reads Not scored and that option's total reads Incomplete. The block works out each weighted total and orders the options by it, best first. Name the current or do-nothing option in baseline. Set focus to the chosen option, and when it is not the highest total, say why in reason. Keep cost out of the criteria and show it beside the totals elsewhere. Options against criteria with no weights go to the options table; a public spending shortlist with money costs and benefits to cost benefit.",
