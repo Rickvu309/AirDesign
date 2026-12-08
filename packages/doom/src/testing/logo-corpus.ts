@@ -1,6 +1,6 @@
 import { limits } from "../limits.js"
-import type { InkBox } from "../ink-box.js"
-import type { MediaType, PixelSize } from "../media-bytes.js"
+import type { InkBox } from "../media/ink-box.js"
+import type { MediaType, PixelSize } from "../media/media-bytes.js"
 import { utf8Bytes, utf8Text } from "../utf8.js"
 
 type Fs = { readFileSync(path: string): Uint8Array }

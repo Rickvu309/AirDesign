@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { leaks, plainText, secretsOf } from "./redact-secrets.js"
-import { testVocabulary } from "./testing/placeholder-vocabulary.js"
+import { testVocabulary } from "../testing/placeholder-vocabulary.js"
 
 describe("checking an offered placeholder", () => {
   const secrets = secretsOf(["Acme sold IBM gear for 18.4M"], [], new Set(testVocabulary.common))

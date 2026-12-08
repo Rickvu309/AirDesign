@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { acceptedMedia } from "./media-bytes.js"
+import { acceptedMedia } from "./media/media-bytes.js"
 import { activeParts, logoCorpus } from "./testing/logo-corpus.js"
 
 const corpus = await logoCorpus()

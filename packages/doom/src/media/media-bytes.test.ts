@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { limits } from "./limits.js"
+import { limits } from "../limits.js"
 import { acceptedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
-import { utf8Bytes, utf8Text } from "./utf8.js"
+import { utf8Bytes, utf8Text } from "../utf8.js"
 
 function png(width: number, height: number, colorType = 2): Uint8Array {
   const bytes = new Uint8Array(33)

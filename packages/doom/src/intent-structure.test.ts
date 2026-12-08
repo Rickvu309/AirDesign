@@ -6,7 +6,7 @@ import { agentDeck, apply, build, lastChild, minter } from "./testing/agent-fixt
 import { childrenOf, propOf, slidesOf } from "./doom-walk.js"
 import type { Doom } from "./doom.js"
 import { ids, theme } from "./testing/sample-deck.js"
-import { titleSlideWrites } from "./slide-placeholders.js"
+import { titleSlideWrites } from "./starts/slide-placeholders.js"
 import { defaults, placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

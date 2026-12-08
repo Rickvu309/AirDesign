@@ -3,7 +3,7 @@ export { applyEdit, countsOf, hasDeck, landEdit } from "./apply-edit.js"
 export { type Arrowhead, arrowhead, isCardinality } from "./arrowhead.js"
 export { bakeLayout, bakeTextLayers } from "./bake-layout.js"
 export { type StaleBinding, staleBindings } from "./bound.js"
-export { accentContrast, accentRatios, brandColor, readableAccent } from "./brand-color.js"
+export { accentContrast, accentRatios, brandColor, readableAccent } from "./starts/brand-color.js"
 export { sameValue } from "./changing-writes.js"
 export { namedColor, readColor, resolveColor, sameColor, tinted } from "./color.js"
 export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites } from "./copy-writes.js"
@@ -41,7 +41,7 @@ export { freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { type End, type Geometry, lineArrowheads } from "./geometry.js"
 export { fontSamples, graphemes } from "./graphemes.js"
 export { type NodeId, type Rev, nodeId, readNodeId, rev } from "./ids.js"
-export { inkBox, inkDrawSize } from "./ink-box.js"
+export { inkBox, inkDrawSize } from "./media/ink-box.js"
 export {
   type Bake,
   type IntentEdit,
@@ -109,7 +109,7 @@ export {
   mediaSize,
   mediaTypeOf,
   mediaTypes,
-} from "./media-bytes.js"
+} from "./media/media-bytes.js"
 export { moveToSlide } from "./move-to-slide.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"
 export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./outline.js"
@@ -131,7 +131,7 @@ export { type ImageCrop, type Natural, coverCrop, cropSides } from "./picture-cr
 export { pictureFit } from "./picture-fit.js"
 export { type PictureProblem, pictureProblems } from "./picture-problems.js"
 export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"
-export { type Draw, type PlaceholderVocabulary } from "./placeholder-words.js"
+export { type Draw, type PlaceholderVocabulary } from "./redact/placeholder-words.js"
 export { type PlacementRules } from "./placement-rules.js"
 export {
   type Site,
@@ -153,8 +153,8 @@ export {
   noPlaceholders,
   redactDeck,
   redactable,
-} from "./redact-deck.js"
-export { type Secrets, leaks } from "./redact-secrets.js"
+} from "./redact/redact-deck.js"
+export { type Secrets, leaks } from "./redact/redact-secrets.js"
 export { refitBox } from "./refit-box.js"
 export { type Expectation, type Refusal, isRefusal, refusalKinds } from "./refusal.js"
 export { resolveSlide, slideBackground } from "./resolve-slide.js"
@@ -169,14 +169,14 @@ export {
   type ResolvedRun,
 } from "./resolved.js"
 export { slideKeyText } from "./slide-key.js"
-export { titleSlideWrites } from "./slide-placeholders.js"
+export { titleSlideWrites } from "./starts/slide-placeholders.js"
 export { slideGroups } from "./slide-placement.js"
-export { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
+export { type SlideStart, slideStartWrites, slideStarts } from "./starts/slide-starts.js"
 export { solveLayout } from "./solve-layout.js"
 export { type LayerPositions } from "./standing-layers.js"
 export { type SlideContent, type StartRules } from "./start-rules.js"
 export { strokeDash } from "./stroke-dash.js"
-export { svgToInk } from "./svg-clean.js"
+export { svgToInk } from "./media/svg-clean.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"
 export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
 export { type Para, type Span, type Text, type TextStyleName, paragraphAligns, textLimits } from "./text.js"
