@@ -84,6 +84,7 @@ door:
         deckTexts,
         descendantsOf,
         detachingWrites,
+        keptByHand,
         doomFaces,
         emptyDoom,
         familyOf,

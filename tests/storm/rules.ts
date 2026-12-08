@@ -201,6 +201,42 @@ const deletedBy = (pressed: doom.Doom, node: doom.NodeId, theirs: Theirs) =>
 const changedBy = (pressed: doom.Doom, node: doom.NodeId, theirs: Theirs) =>
   [...(pressed.revs.get(node)?.keys() ?? [])].some((prop) => theirs(node, prop))
 
+const linkFields: ReadonlySet<string> = new Set(["origin", "bound"])
+
+export function detachedSince(
+  pressed: doom.Doom,
+  folds: readonly doom.Doom[],
+  root: doom.NodeId,
+  theirs: Theirs,
+): boolean {
+  const inside = new Set(folds.flatMap((fold) => doom.descendantsOf(fold, root).map((node) => node.id)))
+  return [root, ...inside].some((node) =>
+    [...(pressed.revs.get(node)?.keys() ?? [])].some(
+      (prop) => !linkFields.has(prop) && theirs(node, prop) && !doom.keptByHand(prop, node === root),
+    ),
+  )
+}
+
+function heldByBlock(made: Made, pressed: doom.Doom, node: doom.NodeId, theirs: Theirs): boolean {
+  const roots = new Set(
+    made.writes.flatMap((write) => (write.prop === "origin" && write.value != null ? [write.node] : [])),
+  )
+  const frames: doom.NodeId[] = []
+  for (let at = parentId(pressed, node), hops = 0; at != null && hops <= pressed.nodes.size; hops += 1) {
+    if (made.before.nodes.has(at)) return false
+    frames.push(at)
+    if (roots.has(at)) break
+    at = parentId(pressed, at)
+  }
+  const root = frames.at(-1)
+  if (root === undefined || !roots.has(root)) return false
+  return frames.some((frame) =>
+    [...(pressed.revs.get(frame)?.keys() ?? [])].some(
+      (prop) => theirs(frame, prop) && !(frame === root && prop === "origin"),
+    ),
+  )
+}
+
 export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom): Generator<Miss> {
   const at = pressed.onces.get(made.once)
   if (at === undefined) return
@@ -212,13 +248,19 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
     const was = made.before.nodes.get(node) as Record<string, unknown> | undefined
     if (was === undefined) {
       const inside = [node, ...doom.descendantsOf(pressed, node).map((each) => each.id)]
-      if (isShown(after, node) && !inside.some((each) => changedBy(pressed, each, theirs)))
+      if (
+        isShown(after, node) &&
+        !inside.some((each) => changedBy(pressed, each, theirs)) &&
+        !heldByBlock(made, pressed, node, theirs)
+      )
         yield { node, field: "parent", detail: `${node} made by the edit still shows` }
       continue
     }
     if (deletedBy(pressed, node, theirs)) continue
     const wrote = new Set<string>(made.writes.flatMap((write) => (write.node === node ? [write.prop] : [])))
-    const back = (prop: string) => wrote.has(prop) && !theirs(node, prop)
+    const later: Theirs = (each, prop) => (pressed.revs.get(each)?.get(prop as doom.WriteKey) ?? 0) > at
+    const unlinked = was.origin !== undefined && detachedSince(pressed, [made.before, pressed, after], node, later)
+    const back = (prop: string) => wrote.has(prop) && !theirs(node, prop) && !(prop === "origin" && unlinked)
     const place = placeOf(node, parentId(back("parent") ? made.before : pressed, node), pressed, after)
     if (place !== undefined) yield place
     const frames = new Set([made.before, pressed, after].map((fold) => parentId(fold, node)))
@@ -306,6 +348,7 @@ export function* runUnrestoredAll(
     if (within(pressed, node, whole) || theirs(node, cell.key) || deletedBy(pressed, node, theirs)) continue
     if (made.has(node) && cell.key !== "parent" && !isShown(after, node)) continue
     const now = after.nodes.get(node) as Record<string, unknown> | undefined
+    if (cell.key === "origin" && cell.value !== null && detachedSince(pressed, [pressed, after], node, theirs)) continue
     if (cell.key === "parent") {
       if (made.has(node)) {
         if (isShown(after, node)) yield { node, field: "parent", detail: `${node} made by the run still shows` }
@@ -371,7 +414,7 @@ const plain = (value: unknown): value is Readonly<Record<string, unknown>> =>
 export function handOf(fold: doom.Doom, write: doom.Write): Hand | undefined {
   if (write.prop === "bound") return undefined
   const was = valueOf(fold, write.node, write.prop)
-  if (sameSet(write.prop, was, write.value)) return undefined
+  if (doom.sameValue(was ?? null, write.value ?? null)) return undefined
   const hand = { node: write.node, prop: write.prop, value: write.value }
   if (write.prop === "parent" || !plain(was) || !plain(write.value)) return hand
   const now = write.value
