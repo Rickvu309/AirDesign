@@ -83,8 +83,8 @@ function shaperOf(bytes: Uint8Array, face: ServedFace, weight: number): Shaper {
   }
 }
 
-export type Unmeasured = "fonts" | "time"
-export type Measured = {
+type Unmeasured = "fonts" | "time"
+type Measured = {
   readonly measure: doom.Measure
   readonly missing: doom.MissingGlyphs
   readonly pending: ReadonlySet<string>

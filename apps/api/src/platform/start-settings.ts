@@ -5,7 +5,7 @@ import type { R2Settings } from "./r2-original-store.js"
 const databaseNames = ["SESSION_DATABASE_URL", "DECK_DATABASE_URL", "LISTEN_DATABASE_URL"] as const
 const storageNames = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const
 
-export type StartSettings = {
+type StartSettings = {
   readonly sessionUrl: string
   readonly deckUrl: string
   readonly listenUrl: string
@@ -59,13 +59,13 @@ function intercomSettings(
   return messengerSecret && userSecret ? { messengerSecret, userSecret } : undefined
 }
 
-export type AiraStart = {
+type AiraStart = {
   readonly on: boolean
   readonly key: string | undefined
   readonly secret: string | undefined
 }
 
-export type StartRefusal = { readonly refusal: string }
+type StartRefusal = { readonly refusal: string }
 
 type Environment = Readonly<Record<string, string | undefined>>
 

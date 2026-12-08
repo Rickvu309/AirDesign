@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { gunzipSync } from "node:zlib"
 import type { BrandQuery, LogoSource } from "@airdesign/catalog"
 
-export type SetLogo = {
+type SetLogo = {
   readonly from: LogoSource
   readonly licence: string
   readonly kind: "logo" | "mark"
@@ -11,7 +11,7 @@ export type SetLogo = {
   readonly height: number
 }
 
-export type SetBrand = {
+type SetBrand = {
   readonly name: string
   readonly words: readonly string[]
   readonly domains: readonly string[]
