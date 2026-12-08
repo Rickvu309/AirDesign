@@ -276,17 +276,17 @@ describe("the server paints a slide when no tab can", () => {
   })
 
   it("keeps a place in the queue for a second account while the first keeps asking", async () => {
-    const pictures = painter({ waiting: 12, waitingPerAccount: 2 })
-    const decks = Array.from({ length: 7 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
+    const pictures = painter()
+    const decks = Array.from({ length: 9 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
     const first = decks
-      .slice(0, 6)
+      .slice(0, 8)
       .map(({ fold, slide }, at) =>
         pictures.paint(request(`deck:one${String(at)}`, fold, slide, sources(), "one@example.com")),
       )
-    const other = decks[6]!
+    const other = decks[8]!
     const second = pictures.paint(request("deck:two", other.fold, other.slide, sources(), "two@example.com"))
     const shots = await Promise.all(first)
-    expect(shots.filter((shot) => typeof shot === "string")).toHaveLength(3)
+    expect(shots.filter((shot) => typeof shot === "string")).toHaveLength(5)
     expect(shots.filter((shot) => typeof shot !== "string")).toHaveLength(3)
     expect((await pixels(await second)).format).toBe("jpeg")
   }, 30_000)
