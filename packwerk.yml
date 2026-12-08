@@ -23,7 +23,7 @@ cited:
   - "tests/unit-seconds.json"
   - "apps/web/.oxlintrc.json"
   - "scripts/!(*.test|red-main-drill).mjs"
-  - "scripts/{block-names-kept,broad-kill,browser-timings,build-order,change-map-shards.property,change-map.property,check-specs,ci-crashes,ci-parts,ci-postgres,ci-tla,closed-branch,commit-authors,commit-titles,countersign,design-shards,frozen-migrations,gate-block-scope,gate-unit-failure,journeys-workflow,judge-blocks,land-bar-body,land-countersign,linear-branch,migration-numbers,node-version,pr-body-update,pre-commit,red-main,rename-paths,rule-rows,rule-table,smoke,spec-halves,spec-seconds,test-environment,todo-ceiling,unit-shards,vitest-metrics}.test.mjs"
+  - "scripts/{block-names-kept,broad-kill,browser-timings,build-order,change-map-shards.property,change-map.property,check-specs,ci-crashes,ci-parts,ci-postgres,ci-tla,closed-branch,commit-authors,commit-titles,countersign,design-shards,frozen-migrations,gate-block-scope,gate-unit-failure,journeys-workflow,judge-blocks,land-countersign,linear-branch,migration-numbers,node-version,pre-commit,red-main,rename-paths,rule-rows,rule-table,smoke,spec-halves,spec-seconds,test-environment,todo-ceiling,unit-shards,vitest-metrics}.test.mjs"
   - "**/*.rule.md"
   - "apps/web/src/gesture-keys.test.ts"
   - "tooling/skiair/adapter.test.mjs"
