@@ -1,11 +1,11 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { judges } from "./bar-files.mjs"
-import { authored, tokenLimit, tokensOf } from "./file-size.mjs"
-import { same } from "./same.mjs"
+import { judges } from "../../scripts/bar-files.mjs"
+import { authored, tokenLimit, tokensOf } from "../../scripts/file-size.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
 
 const agents = read("AGENTS.md")
@@ -15,7 +15,7 @@ same("AGENTS.md no longer holds the rule table", agents.includes("| Rule | Enfor
 same("the rule table sits in CHECKS.md", table.includes("| Rule | Enforced by |"), true)
 same("the file-size check covers CHECKS.md", authored("CHECKS.md"), true)
 same("a change to CHECKS.md alone changes no check", judges("CHECKS.md"), false)
-same("a rule file changes no check", judges("scripts/rule-rows.rule.md"), false)
+same("a rule file changes no check", judges("tooling/rules/rule-rows.rule.md"), false)
 same("CHECKS.md stays far under the file-size limit", tokensOf(Buffer.byteLength(table)) <= tokenLimit / 4, true)
 same(
   "AGENTS.md stays short enough to read whole on every turn",

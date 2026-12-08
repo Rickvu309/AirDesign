@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { workingTree } from "./checked.mjs"
-import { changedFiles } from "./git-files.mjs"
+import { workingTree } from "../../scripts/checked.mjs"
+import { changedFiles } from "../../scripts/git-files.mjs"
 import { ruleFileSuffix } from "./rules.mjs"
 
 const tableHeader = /^\|\s*Rules?\s*\|\s*(?:Enforced by|Enforcement|Enforcer|Held by|Checked by)\s*\|/i
@@ -83,7 +83,7 @@ export const changedTables = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../.."))
   const tracked = git(root, ["ls-files", "-z"]).split("\0")
   const commands = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).scripts
   const faults = changedTables(root).flatMap((table) => ruleRowFaults(table, tracked, commands))

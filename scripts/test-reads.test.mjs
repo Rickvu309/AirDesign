@@ -161,7 +161,7 @@ const readByEveryQualityCardTest = (file) =>
 
 same(
   "AGENTS.md is read by the test that holds its size",
-  readersOf(real, "AGENTS.md").includes("scripts/rule-table.test.mjs"),
+  readersOf(real, "AGENTS.md").includes("tooling/rules/rule-table.test.mjs"),
   true,
 )
 same(
@@ -219,7 +219,7 @@ const toolingFor = (changed) =>
 
 same(
   "a change to AGENTS.md alone plans the test that holds its size, as PR 1036's first failure needed",
-  toolingFor(["AGENTS.md"]).includes("scripts/rule-table.test.mjs"),
+  toolingFor(["AGENTS.md"]).includes("tooling/rules/rule-table.test.mjs"),
   true,
 )
 same(
