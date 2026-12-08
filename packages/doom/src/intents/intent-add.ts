@@ -1,6 +1,6 @@
 import type { Intent, IntentLook } from "./intent-read.js"
 import type { LayerKind } from "../model/index.js"
-import { type TableKind, inKindTable, kindRecord } from "../model/index.js"
+import { type TableKind, inKindTable, kindGeometry, kindRecord } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
 import { askedArrow, labelOfLook, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
@@ -224,20 +224,18 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
 }
 
 function addTableKind(draft: Draft, parent: Node, intent: Add, kind: TableKind): void {
-  kindRecord(kind).insert({
+  const placed = kindRecord(kind).insert({
     look: intent,
     area: () => areaFor(draft, parent, intent.box),
     defaults: () => defaultsOf(draft),
     placement: draft.placement,
     box: (area, h) => givenBox(intent, area, h),
-    place: (look, box, shape) =>
-      void create(draft, "shape", parent.id, {
-        ...surfaced(draft, look, {}, "center"),
-        box,
-        geometry: { kind, ...shape } as Geometry,
-      }),
     refuse: (field, fault, expect) => stop("shape", undefined, field, fault, expect),
   })
+  fitKind("insert", kind, placed.look)
+  const geometry = kindGeometry(kind, placed.geometry)
+  if (geometry === undefined) stop("shape", undefined, "kind", "form", { code: "one-of", options: [kind] })
+  create(draft, "shape", parent.id, { ...surfaced(draft, placed.look, {}, "center"), box: placed.box, geometry })
 }
 
 export function compileInsertLayer(draft: Draft, intent: Add, placeholders: StartRules | undefined): void {

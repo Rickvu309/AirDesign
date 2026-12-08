@@ -176,7 +176,7 @@ function paintOutlineShadows(content: Content, node: doom.Resolved, shadows: rea
 export function paintBodyWithShadows(content: Content, node: doom.Resolved, body: () => void): void {
   const shadows = node.effects.filter((effect): effect is Shadow => "color" in effect)
   const { geometry } = node
-  const painted = node.fills.length > 0 && geometry?.kind !== "line" && geometry?.kind !== "icon"
+  const painted = node.fills.length > 0 && geometry?.kind !== "line" && !doom.ownsArt(geometry)
   if (shadows.length === 0 || !painted) {
     body()
     return

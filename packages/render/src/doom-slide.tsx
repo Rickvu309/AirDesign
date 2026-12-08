@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { useMemo, useRef } from "react"
 import { useIcons } from "./icon-nodes.js"
+import { kindIcons } from "./kind-paint.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
 import { MaskedChildren } from "./mask-layers.js"
 import { NodeArt, holds, type NodeHost } from "./node-art.js"
@@ -12,7 +13,7 @@ const noAssets: AssetUrl = () => undefined
 
 function iconNames(nodes: readonly Resolved[]): readonly string[] {
   return nodes.flatMap((node) => [
-    ...(node.geometry?.kind === "icon" ? [node.geometry.name] : []),
+    ...(doom.inKindTable(node.geometry) ? kindIcons(node.geometry) : []),
     ...iconNames(node.children),
   ])
 }

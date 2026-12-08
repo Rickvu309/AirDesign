@@ -52,7 +52,8 @@ door:
     intent-slide-look.ts: [slideLookFields]
     kind-fields.ts: [LayerKind, LookField, LookVerb, NodeKind, layerKinds, lookFieldsOf, nodeKinds, unfitField]
     kind-icon.ts: [lineIcon]
-    kinds.ts: [TableKind, inKindTable, kindRecord, kinds, ownsArt]
+    kinds.ts:
+      [GeometryIn, KindRecord, ShapeIn, TableGeometry, TableKind, inKindTable, kindGeometry, kindRecord, kinds, ownsArt]
     language.ts: [languageField]
     layer-kind.ts: [kindOf]
     layout.ts: [Align9, AxisPlace, GraphPlace, Layout, PlotPlace, Scale, Sizing, Track]

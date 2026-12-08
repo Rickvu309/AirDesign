@@ -57,7 +57,7 @@ function shaftHoles(node: doom.Resolved, stroke: doom.StrokeStyle): string | nul
 export function paintStrokes(content: Content, node: doom.Resolved, outline: doom.Outline): void {
   const { stroke, strokes: paints, geometry } = node
   const { w, h } = node.box
-  if (stroke === null || paints.length === 0 || geometry?.kind === "icon") return
+  if (stroke === null || paints.length === 0 || doom.ownsArt(geometry)) return
   const first = paints[0]
   if (stroke.sides !== undefined && first?.kind === "solid") {
     paintSides(content, stroke.sides, first.color, first.opacity, w, h)

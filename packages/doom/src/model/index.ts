@@ -84,7 +84,18 @@ export {
   unfitField,
 } from "./kind-fields.js"
 export { lineIcon } from "./kind-icon.js"
-export { type TableKind, inKindTable, kindRecord, kinds, ownsArt } from "./kinds.js"
+export {
+  type GeometryIn,
+  type KindRecord,
+  type ShapeIn,
+  type TableGeometry,
+  type TableKind,
+  inKindTable,
+  kindGeometry,
+  kindRecord,
+  kinds,
+  ownsArt,
+} from "./kinds.js"
 export { languageField } from "./language.js"
 export { kindOf } from "./layer-kind.js"
 export {

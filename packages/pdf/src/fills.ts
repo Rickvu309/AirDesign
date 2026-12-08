@@ -18,7 +18,7 @@ export function paintFills(content: Content, paints: readonly Paint[], shape: st
 export function paintBody(content: Content, node: doom.Resolved, outline: doom.Outline): void {
   const { geometry, fills } = node
   const { w, h } = node.box
-  if (fills.length === 0 || geometry?.kind === "line" || geometry?.kind === "icon") return
+  if (fills.length === 0 || geometry?.kind === "line" || doom.ownsArt(geometry)) return
   const only = fills.length === 1 ? fills[0] : undefined
   if (geometry?.kind === "path" && only?.kind === "solid") {
     const seam = geometry.fillStroke === true && node.opacity === 1 && only.opacity === 1

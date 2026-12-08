@@ -1,14 +1,17 @@
 import type * as doom from "@airdesign/doom"
 import type { Content } from "./content.js"
-import { iconTint } from "./library.js"
 import { paintSvg } from "./svg-art.js"
 
 const lineView = 24
 
-export function paintIcon(content: Content, node: doom.Resolved): void {
-  if (node.geometry?.kind !== "icon") return
+export function iconTint(node: doom.Resolved): doom.Hex | undefined {
+  const paint = node.strokes[0]
+  return paint?.kind === "solid" ? paint.color : undefined
+}
+
+export function paintIcon(content: Content, node: doom.Resolved, geometry: { readonly name: string }): void {
   const tint = iconTint(node)
-  const art = content.resources.library.icon(node.geometry.name, tint)
+  const art = content.resources.library.icon(geometry.name, tint)
   if (art === null) return
   const { w, h } = node.box
   const paint = node.strokes[0]
