@@ -1,4 +1,4 @@
-import { doomRoutes, viewTools } from "@airdesign/catalog"
+import { deckFormat, doomRoutes, viewTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it, vi } from "vitest"
@@ -361,9 +361,12 @@ describe("the deck view's line to the chat that shows it", () => {
     expect(await remote.edit({ deck: "d1", edit: {} as doom.Edit })).toMatchObject({ ok: false })
     const calls = host.sent.filter((each) => each.method === "tools/call").map((each) => each.params)
     expect(calls).toEqual([
-      { name: viewTools.open, arguments: { deck: "d1" } },
-      { name: viewTools.since, arguments: { deck: "d1", rev: fold.rev, wait: true } },
-      { name: viewTools.screenshots, arguments: { deck: "d1", rev: fold.rev, screenshots: { keys: [], images: [] } } },
+      { name: viewTools.open, arguments: { deck: "d1", format: deckFormat } },
+      { name: viewTools.since, arguments: { deck: "d1", rev: fold.rev, wait: true, format: deckFormat } },
+      {
+        name: viewTools.screenshots,
+        arguments: { deck: "d1", rev: fold.rev, screenshots: { keys: [], images: [] }, format: deckFormat },
+      },
     ])
   })
 
