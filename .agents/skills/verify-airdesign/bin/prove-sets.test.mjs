@@ -3,11 +3,14 @@ import os from "node:os"
 import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
 import { chunks, failedIn, failedTests, idleFiles, readNodeTest, reachedTests } from "./prove-reached.mjs"
+import { heldPull } from "../../../../tooling/where/held.mjs"
 import { exitCode, notStarted, readBundle, readJourney, readSame, readVitest, says } from "./prove-readers.mjs"
 import {
   boxes,
   commandSets,
   listSets,
+  nextCommand,
+  replayBatches,
   proveSetCommand,
   readSetArgs,
   rowsOf,
@@ -106,6 +109,78 @@ describe("reading the flags", () => {
   })
 })
 
+describe("the next step", () => {
+  const flags = { set: "MOVE", packs: ["doom"], live: true }
+  const passed = { verdict: "PASS", boxes: [] }
+
+  it("names skiair show for the first changed unit when Look fails", () => {
+    const look = {
+      box: "Look",
+      evidence: "30 drawings: block/bar",
+      command: "pnpm skiair:all",
+      rerun: "pnpm skiair:show block/bar",
+    }
+    expect(nextCommand(flags, { verdict: "FAIL", boxes: [look] })).toBe("pnpm skiair:show block/bar")
+  })
+
+  it("names pnpm land on a pass only when the pull request may merge", () => {
+    expect(nextCommand(flags, passed)).toBe("pnpm land")
+    const draft = heldPull({ number: 7, state: "OPEN", isDraft: true, title: "Move", body: "" })
+    expect(nextCommand(flags, passed, draft)).toBe(
+      "pull request 7 is a draft, so it does not land. When it should merge: gh pr ready 7",
+    )
+    const kept = heldPull({
+      number: 8,
+      state: "OPEN",
+      isDraft: false,
+      title: "Move",
+      body: "Proof run, not for merge.",
+    })
+    expect(nextCommand(flags, passed, kept)).toBe(
+      "pull request 8 says it is not for merge, so it does not land. It waits for its owner",
+    )
+    expect(heldPull({ number: 9, state: "OPEN", isDraft: false, title: "Move", body: "Merge after 2902." })).toBe(
+      undefined,
+    )
+  })
+
+  it("says which set each kind of change needs", () => {
+    const listed = listSets().join("\n")
+    expect(listed).toContain("MOVE, for a change that only moves files with ts-packwerk move or split")
+    expect(listed).toContain("STORE, for a change to what a deck saves")
+  })
+})
+
+describe("the model replays", () => {
+  const ran = (results) => {
+    const batches = []
+    const exec = async ([, args]) => {
+      batches.push(args.slice(2))
+      return results.shift()
+    }
+    return { batches, exec }
+  }
+  const replays = Array.from({ length: 8 }, (_, at) => `tests/r${String(at)}-replay.test.ts`)
+  const green = { status: 0, output: " Tests  3 passed (3)\n" }
+
+  it("runs six replay files at a time", async () => {
+    const ctx = ran([green, green])
+    expect(await replayBatches(ctx, replays)).toEqual({
+      status: "PASS",
+      evidence: "8 files in 2 batches of 6: tests 3 passed; tests 3 passed",
+    })
+    expect(ctx.batches.map((batch) => batch.length)).toEqual([6, 2])
+  })
+
+  it("fails when any batch fails", async () => {
+    const red = { status: 1, output: " FAIL   unit  tests/r7-replay.test.ts > x\n" }
+    expect(await replayBatches(ran([green, red]), replays)).toEqual({
+      status: "FAIL",
+      evidence: "8 files in 2 batches of 6: batch 2 failed tests/r7-replay.test.ts",
+    })
+  })
+})
+
 describe("reading a box's result", () => {
   it("reads vitest's summary and names failed files", () => {
     expect(readVitest({ status: 0, output: " Tests  12 passed (12)\n" })).toEqual({
@@ -128,6 +203,7 @@ describe("reading a box's result", () => {
     expect(readSame({ status: 1, output })).toEqual({
       status: "FAIL",
       evidence: "30 drawings in 2 units: 27 same, 2 changed, 1 new: block/bar, block/pie",
+      rerun: "pnpm skiair:show block/bar",
     })
     expect(readSame({ status: 0, output: "11850 drawings in 358 units: all same as gold\n" })).toEqual({
       status: "PASS",

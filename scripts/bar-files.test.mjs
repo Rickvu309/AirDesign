@@ -283,6 +283,54 @@ lowered(
   },
   "In apps/web/.oxlintrc.json, design-system/no-raw-values allows src/a.tsx 3 findings, up from 2.",
 )
+const lintAt = (baseline) =>
+  JSON.stringify({ rules: { "design-system/layout-only-classname": ["error", { baseline }] } })
+const movedChrome = {
+  name: "apps/web/src/editor/slide-list/editor-chrome.tsx",
+  before: "apps/web/src/editor/editor-chrome.tsx",
+  status: "renamed",
+}
+same(
+  "PR 2902 renames a baseline entry with the file it allows, moved in the same diff",
+  judged({
+    listed: [modified("apps/web/.oxlintrc.json"), movedChrome],
+    fork: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/editor-chrome.tsx": 1 }) },
+    head: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/slide-list/editor-chrome.tsx": 1 }) },
+  }),
+  changesCi,
+)
+lowered(
+  "a renamed baseline entry that also allows more findings",
+  {
+    listed: [modified("apps/web/.oxlintrc.json"), movedChrome],
+    fork: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/editor-chrome.tsx": 1 }) },
+    head: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/slide-list/editor-chrome.tsx": 2 }) },
+  },
+  "In apps/web/.oxlintrc.json, design-system/layout-only-classname allows src/editor/slide-list/editor-chrome.tsx 2 findings, up from 1.",
+)
+lowered(
+  "a new baseline entry for a file the diff did not move",
+  {
+    listed: [modified("apps/web/.oxlintrc.json")],
+    fork: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/editor-chrome.tsx": 1 }) },
+    head: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/slide-list/editor-chrome.tsx": 1 }) },
+  },
+  "In apps/web/.oxlintrc.json, design-system/layout-only-classname allows src/editor/slide-list/editor-chrome.tsx 1 findings, up from 0.",
+)
+lowered(
+  "a moved file's entry added while its old entry stays",
+  {
+    listed: [modified("apps/web/.oxlintrc.json"), movedChrome],
+    fork: { "apps/web/.oxlintrc.json": lintAt({ "src/editor/editor-chrome.tsx": 1 }) },
+    head: {
+      "apps/web/.oxlintrc.json": lintAt({
+        "src/editor/editor-chrome.tsx": 1,
+        "src/editor/slide-list/editor-chrome.tsx": 1,
+      }),
+    },
+  },
+  "In apps/web/.oxlintrc.json, design-system/layout-only-classname allows src/editor/slide-list/editor-chrome.tsx 1 findings, up from 0.",
+)
 lowered(
   "a strict type option turned off",
   {

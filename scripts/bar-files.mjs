@@ -130,7 +130,12 @@ const parsed = (text) => {
 
 const failing = (level) => ["error", "deny", 2].includes(Array.isArray(level) ? level[0] : level)
 
-const lintLowered = (file, { base, head }) => {
+const movedKey = (file, key, was, now, moves) => {
+  const folder = file.slice(0, file.lastIndexOf("/") + 1)
+  return Object.keys(was).find((old) => !Object.hasOwn(now, old) && moves.get(`${folder}${old}`) === `${folder}${key}`)
+}
+
+const lintLowered = (file, { base, head }, moves) => {
   const before = parsed(base)?.rules ?? {}
   const after = parsed(head)?.rules ?? {}
   const turnedDown = Object.keys(before)
@@ -138,9 +143,11 @@ const lintLowered = (file, { base, head }) => {
     .map((rule) => `The lint rule ${rule} no longer fails in ${file}.`)
   const raised = Object.keys(before).flatMap((rule) => {
     const was = baselineOf(before[rule])
-    return Object.entries(baselineOf(after[rule]))
-      .filter(([path, count]) => count > (was[path] ?? 0))
-      .map(([path, count]) => `In ${file}, ${rule} allows ${path} ${count} findings, up from ${was[path] ?? 0}.`)
+    const now = baselineOf(after[rule])
+    const allowed = (path) => was[path] ?? was[movedKey(file, path, was, now, moves)] ?? 0
+    return Object.entries(now)
+      .filter(([path, count]) => count > allowed(path))
+      .map(([path, count]) => `In ${file}, ${rule} allows ${path} ${count} findings, up from ${allowed(path)}.`)
   })
   return [...turnedDown, ...raised]
 }
@@ -246,7 +253,7 @@ const proofRemoved = (file) =>
     ? [`${file.name} was removed, and it proved a feature a person uses.`]
     : []
 
-export const lowerings = (file, read) => [
+export const lowerings = (file, read, moves = new Map()) => [
   ...proofRemoved(file),
-  ...detectors.flatMap(([applies, lowers]) => (applies(file.name) ? lowers(file.name, read(file)) : [])),
+  ...detectors.flatMap(([applies, lowers]) => (applies(file.name) ? lowers(file.name, read(file), moves) : [])),
 ]

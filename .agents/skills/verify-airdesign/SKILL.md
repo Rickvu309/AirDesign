@@ -80,7 +80,7 @@ A PR that touches the editor's gestures pastes the `$V bench` table in its proof
 
 `pnpm gate` and `ci` run the test suites, so never run `pnpm prove` just for unit tests. When a change touches UI, a state machine or a browser spec, run `pnpm prove` before `pnpm land` (narrow it with `--only look,model-check,browser-tests`) and quote its `proof.md`. A failure that passes alone has found a race: force the gap and fix it.
 
-When a unit names a verification set, run it: `pnpm prove --set MOVE --packs <packs>` or `pnpm prove --set STORE --red-test <file>::<test name>`, with `--live` for the journey box. `pnpm prove --list` shows every box and its command. When the reached tests would not finish here in 240 s, the Tests box reads the required CI checks of this exact HEAD instead, so push first and wait with `pnpm where --wait`; `--local` runs them here under the cap. Only PASS means every box ran and passed; quote the table.
+When a unit names a verification set, run it: `pnpm prove --set MOVE --packs <packs>` or `pnpm prove --set STORE --red-test <file>::<test name>`, with `--live` for the journey box. `pnpm prove --list` says which set a kind of change needs and shows every box and its command. The MOVE Shape box passes a file outside `--packs` only when it is on `packwerk.yml`'s `cited` list and its every change is a path the diff renamed (`prove-touches.mjs`), so never widen `--packs` to pass it. When the reached tests would not finish here in 240 s, the Tests box reads the required CI checks of this exact HEAD instead, so push first and wait with `pnpm where --wait`; `--local` runs them here under the cap. Only PASS means every box ran and passed; quote the table.
 
 ## Stop
 
