@@ -174,6 +174,7 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
           side="top"
           align="center"
           sideOffset={12}
+          rise
           className="w-75 rounded-2xl p-2"
           data-keeps-format
         >
