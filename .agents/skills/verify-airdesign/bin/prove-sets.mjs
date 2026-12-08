@@ -7,6 +7,7 @@ import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
 import { heldPull, unlessHeld } from "../../../../tooling/where/held.mjs"
+import { readStorm, trackedFaults } from "./prove-storm.mjs"
 import { judgesBox } from "./prove-judges.mjs"
 import { touches } from "./prove-touches.mjs"
 import { processGroup, withinTimeout } from "./prove-exec.mjs"
@@ -100,7 +101,7 @@ const live = async (ctx) => {
 const command = (argv, read) => ({
   run: async (ctx) => {
     const ran = await ctx.exec(argv(ctx))
-    return notStarted(ran) ? { status: "NOT RUN", evidence: `could not start: ${why(ran.output)}` } : read(ran)
+    return notStarted(ran) ? { status: "NOT RUN", evidence: `could not start: ${why(ran.output)}` } : read(ran, ctx)
   },
 })
 
@@ -170,9 +171,12 @@ const checks = {
     ...command(() => ["node", [vitest, "run", ...saved]], readVitest),
   },
   storm: {
-    shows: () => "pnpm storm",
+    shows: () => "pnpm storm --json",
     limit: 240,
-    ...command(() => ["pnpm", ["storm"]], says(/storm: \d+ seeds .*: 0 broke a rule/)),
+    ...command(
+      () => ["pnpm", ["storm", "--json"]],
+      (ran, ctx) => readStorm(ran, trackedFaults(ctx.repo)),
+    ),
   },
   editCost: {
     shows: () => "pnpm exec vitest run packages/doom/src/tests/edit-cost.test.ts apps/api/src/doom-edit-cost.test.ts",
