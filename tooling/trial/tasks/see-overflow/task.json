@@ -1,0 +1,25 @@
+{
+  "name": "see-overflow",
+  "prompt": "In AirDesign, the deck \"North plan\" has one slide, and nobody has it open. Something on that slide would look wrong to a reader. Find it, fix it without dropping any of the slide's words, and finish the run when the slide looks clean.",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up && node \"$TRIAL_TASK_DIR/slide.ts\" seed",
+  "checks": [
+    { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/../three-slides/deck.ts\" read" },
+    { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"one deck\"" },
+    { "name": "no overflow", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"no overflow\"" },
+    { "name": "every reason kept", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"every reason kept\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 10,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1", "--max-turns", "40"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}
