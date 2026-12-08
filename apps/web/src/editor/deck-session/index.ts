@@ -1,13 +1,14 @@
-export { deckName, renameDeck } from "./deck-name-edit"
-export { DeckTitleEdit } from "./deck-title-edit"
-export { storePicture, useShownPicture } from "./design-media"
-export { intentWrites, madeOf, removeIntents } from "./editor-intents"
-export { EditorToaster } from "./editor-toast"
-export { type GridMoveSide, gridAnchor, gridMovePlacement, sameGroups } from "./grid-move"
-export { LayerMenu } from "./layer-menu"
-export { SlideNotes, notesOf } from "./notes"
-export { pictureBox } from "./picture-box"
-export { refusalText, tellRefusal, toldDeck } from "./refusal-told"
+export { selectionBlock } from "./block-link.js"
+export { deckName, renameDeck } from "./deck-name-edit.js"
+export { DeckTitleEdit } from "./deck-title-edit.js"
+export { storePicture, useShownPicture } from "./design-media.js"
+export { intentWrites, madeOf, removeIntents } from "./editor-intents.js"
+export { EditorToaster } from "./editor-toast.js"
+export { type GridMoveSide, gridAnchor, gridMovePlacement, sameGroups } from "./grid-move.js"
+export { LayerMenu } from "./layer-menu.js"
+export { SlideNotes, notesOf } from "./notes.js"
+export { pictureBox } from "./picture-box.js"
+export { refusalText, tellRefusal, toldDeck } from "./refusal-told.js"
 export {
   type Rect,
   type Selection,
@@ -20,7 +21,7 @@ export {
   steppedIn,
   steppedOut,
   unitOf,
-} from "./selection"
+} from "./selection.js"
 export {
   addSlide,
   deleteSlides,
@@ -28,14 +29,14 @@ export {
   moveSlideGroups,
   moveSlides,
   neighbourAfterDelete,
-} from "./slide-intents"
-export { skipSaid, skipWrites } from "./slide-skip"
-export { type ThinNotice, ThinNoticeView } from "./thin-notice"
-export { Thumb } from "./thumb"
-export { toggleIntents } from "./toggle-intents"
-export { TypedThumb, type TypingPreview, typingPreview } from "./typing-preview"
-export { useAgentSlide } from "./use-agent-slide"
-export { useCanvasView } from "./use-canvas-view"
+} from "./slide-intents.js"
+export { skipSaid, skipWrites } from "./slide-skip.js"
+export { type ThinNotice, ThinNoticeView } from "./thin-notice.js"
+export { Thumb } from "./thumb.js"
+export { toggleIntents } from "./toggle-intents.js"
+export { TypedThumb, type TypingPreview, typingPreview } from "./typing-preview.js"
+export { useAgentSlide } from "./use-agent-slide.js"
+export { useCanvasView } from "./use-canvas-view.js"
 export {
   type EditorClient,
   type OpenOptions,
@@ -44,7 +45,7 @@ export {
   useDoomDeck,
   useDoomView,
   useSlideLive,
-} from "./use-deck"
-export { flushPictures, useMediaFlush } from "./use-media-flush"
-export { useDoomPictures } from "./use-pictures"
-export { useRebuildNotice } from "./use-rebuild-notice"
+} from "./use-deck.js"
+export { flushPictures, useMediaFlush } from "./use-media-flush.js"
+export { useDoomPictures } from "./use-pictures.js"
+export { useRebuildNotice } from "./use-rebuild-notice.js"

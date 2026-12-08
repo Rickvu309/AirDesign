@@ -1,0 +1,115 @@
+import * as doom from "@airdesign/doom"
+import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
+import { expect, it, vi } from "vitest"
+
+vi.mock("@/components/ui/toast", () => ({ toast: { refusal: () => undefined } }))
+
+const { selectionBlock, toldDeck } = await import("./deck-session/index")
+
+const id = doom.nodeId
+const [deckNode, row, slide, chart, plot, bar, other, plain] = [
+  "d:1",
+  "d:2",
+  "d:3",
+  "c:1",
+  "c:2",
+  "c:3",
+  "c:4",
+  "p:1",
+].map(id) as [doom.NodeId, doom.NodeId, doom.NodeId, doom.NodeId, doom.NodeId, doom.NodeId, doom.NodeId, doom.NodeId]
+const place = (x: number) => ({ x, y: 0, w: 40, h: 20, rotation: 0, flipH: false, flipV: false })
+const solid = (hex: string) => [{ kind: "solid", color: { hex } }]
+let key: doom.OrderKey | null = null
+const at = (parent: doom.NodeId) => {
+  key = doom.orderKeyBetween(key, null)
+  return { id: parent, at: key }
+}
+const layer = (node: doom.NodeId, type: "frame" | "shape", parent: doom.NodeId, x: number): doom.Write[] => [
+  { node, prop: "type", value: type },
+  { node, prop: "parent", value: at(parent) },
+  { node, prop: "box", value: place(x) },
+]
+
+const start: doom.Edit = {
+  once: "start",
+  author: { kind: "person", id: "start" },
+  writes: [
+    { node: deckNode, prop: "type", value: "deck" },
+    { node: row, prop: "type", value: "slideRow" },
+    { node: row, prop: "parent", value: at(deckNode) },
+    { node: slide, prop: "type", value: "slide" },
+    { node: slide, prop: "parent", value: at(row) },
+    ...layer(chart, "frame", slide, 0),
+    { node: chart, prop: "origin", value: { block: "stacked-column", props: { title: "Sales" } } },
+    ...layer(plot, "frame", chart, 0),
+    ...layer(bar, "shape", plot, 0),
+    ...layer(other, "shape", plot, 50),
+    ...layer(plain, "shape", slide, 300),
+  ],
+}
+
+async function opened() {
+  const shown: string[] = []
+  let hidden = 0
+  let undo = () => undefined as unknown
+  const made = await createDoomDeck(memoryDoomRemote(start), crypto.randomUUID(), {
+    storage: memoryStorage(),
+    pause: () => Promise.resolve(),
+  })
+  if (!made.ok) throw new Error(JSON.stringify(made))
+  const client = toldDeck(made.deck, () => undefined, {
+    show(name, onUndo) {
+      shown.push(name)
+      undo = onUndo
+    },
+    hide() {
+      hidden += 1
+    },
+  })
+  return { client, shown, hidden: () => hidden, undo: () => undo() }
+}
+
+const linked = (view: doom.Doom) => doom.propOf(view.nodes.get(chart), "origin") !== undefined
+
+it("names the block a selection is inside, and none for a plain layer or a mixed selection", async () => {
+  const { client } = await opened()
+  const view = client.view()
+  expect(selectionBlock(view, [chart])).toBe("Stacked column")
+  expect(selectionBlock(view, [bar, other])).toBe("Stacked column")
+  expect(selectionBlock(view, [plain])).toBeUndefined()
+  expect(selectionBlock(view, [bar, plain])).toBeUndefined()
+})
+
+it("tells a detach once, by the block's name, and its Undo relinks the block", async () => {
+  const { client, shown, undo } = await opened()
+  client.push([{ node: bar, prop: "fills", value: solid("1F4E79") }])
+  expect(shown).toEqual([])
+  expect(linked(client.view())).toBe(true)
+  client.push([{ node: bar, prop: "opacity", value: 0.5 }])
+  expect(shown).toEqual(["Stacked column"])
+  expect(linked(client.view())).toBe(false)
+  undo()
+  expect(linked(client.view())).toBe(true)
+  expect(doom.propOf(client.view().nodes.get(bar), "opacity")).toBeUndefined()
+})
+
+it("closes the notice at the next edit outside the detaching step, so its Undo never undoes a later edit", async () => {
+  const { client, shown, hidden } = await opened()
+  client.push([{ node: bar, prop: "box", value: place(5) }], { step: "drag" })
+  expect(shown).toHaveLength(1)
+  client.push([{ node: bar, prop: "box", value: place(9) }], { step: "drag" })
+  expect(hidden()).toBe(0)
+  client.push([{ node: other, prop: "opacity", value: 0.5 }])
+  expect(hidden()).toBe(1)
+  expect(shown).toHaveLength(1)
+  client.undo()
+  expect(hidden()).toBe(1)
+})
+
+it("tells nothing when the whole block moves, is deleted, or a layer outside it changes", async () => {
+  const { client, shown } = await opened()
+  client.push([{ node: chart, prop: "box", value: place(100) }])
+  client.push([{ node: plain, prop: "opacity", value: 0.5 }])
+  client.push([{ node: chart, prop: "parent", value: null }])
+  expect(shown).toEqual([])
+})

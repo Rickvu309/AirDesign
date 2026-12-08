@@ -342,6 +342,9 @@ function expanded<T>(
   }
 }
 
+const detachedNote =
+  "Choose a block to update its props. This layer is not one, or an edit to a layer inside it detached it."
+
 async function update(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (!Object.hasOwn(fields, "props")) {
     await compile(plan, op, "update", fields)
@@ -353,8 +356,7 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
     stop(plan, op, "update", refused("field", { field: extra, note: `Set ${extra} in a separate update from props.` }))
   const node = nodeOf(plan, op, "update", target, "target")
   const origin = doom.propOf(node, "origin")
-  if (origin === undefined)
-    stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
+  if (origin === undefined) stop(plan, op, "update", refused("field", { field: "target", note: detachedNote }))
   const given = await blockPictures(plan, op, "update", origin.block, props)
   const { base, next } = expanded(plan, op, "update", origin.block, ({ theme, size }) =>
     rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
