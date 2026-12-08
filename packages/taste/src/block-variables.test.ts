@@ -31,6 +31,11 @@ for (const need of new Set(definitions.map(({ need }) => need))) {
       read(need, new URL(file, folder))
 }
 
+const families = new URL("./families/", import.meta.url)
+for (const file of readdirSync(families, { recursive: true, encoding: "utf8" }))
+  if (file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.includes("testing/"))
+    read(blockNeeds.get(file.split("/").at(-1)!) ?? "shared", new URL(file, families))
+
 const needFolder = "../files/variables/by-need/"
 for (const [folder, suffix] of [
   ["./blocks/", ".ts"],
