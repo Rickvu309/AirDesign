@@ -1,11 +1,11 @@
 import { type Doom, type NodeId, childrenOf, deckOf, propOf } from "@airdesign/doom"
 
-import { blockDefinitions } from "./blocks/index.js"
+import { definitionNamed } from "./blocks/index.js"
 import { deckStyle } from "./styles.js"
 
 export type IconProblem = { readonly node: NodeId; readonly code: "icon-off-style"; readonly style: string }
 
-const isArchitectureDiagram = (block: string) => blockDefinitions.get(block)?.family === "architecture-diagrams"
+const isArchitectureDiagram = (block: string) => definitionNamed(block)?.family === "architecture-diagrams"
 
 export function iconProblems(doom: Doom, slides: readonly NodeId[]): readonly IconProblem[] {
   const style = deckStyle(deckOf(doom).theme)

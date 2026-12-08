@@ -1,20 +1,11 @@
 import * as doom from "@airdesign/doom"
-import { blocks, placementRules, rebuildOf, startRules } from "@airdesign/taste"
+import { blockOf, placementRules, rebuildOf, startRules } from "@airdesign/taste"
 
 const rebuilder: doom.Author = { kind: "person", id: "airdesign" }
 
-type Samples = ReadonlyMap<string, Readonly<Record<string, unknown>>>
-
-let samples: Samples | undefined
-
-function samplesOf(): Samples {
-  samples ??= new Map(
-    blocks().map((block) => [
-      block.name,
-      Object.fromEntries(Object.entries(block.props).map(([key, { default: value }]) => [key, value])),
-    ]),
-  )
-  return samples
+function sampleOf(name: string): Readonly<Record<string, unknown>> | undefined {
+  const listed = blockOf(name)
+  return listed && Object.fromEntries(Object.entries(listed.props).map(([key, { default: value }]) => [key, value]))
 }
 
 const wholePercent = 100
@@ -72,20 +63,23 @@ export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
   let minted = 0
   const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
   let view = source
-  const dropped = (node: doom.Node): doom.Doom => {
-    const landed = doom.applyEdit(view, {
-      once: `drop-${node.id}`,
-      author: rebuilder,
-      writes: [{ node: node.id, prop: "parent", value: null }],
-      rev: doom.rev(view.rev + 1),
-    })
-    return doom.isRefusal(landed) ? view : landed
+  const landed = (once: string, writes: readonly doom.Write[]) =>
+    doom.applyEdit(view, { once, author: rebuilder, writes, rev: doom.rev(view.rev + 1) })
+  const detached = (node: doom.Node): doom.Doom => {
+    const linked = [node, ...doom.descendantsOf(view, node.id)].filter((each) => doom.propOf(each, "origin"))
+    const plain = landed(
+      `detach-${node.id}`,
+      linked.map((each) => ({ node: each.id, prop: "origin", value: null })),
+    )
+    if (!doom.isRefusal(plain)) return plain
+    const dropped = landed(`drop-${node.id}`, [{ node: node.id, prop: "parent", value: null }])
+    return doom.isRefusal(dropped) ? view : dropped
   }
   for (const node of outermost(source)) {
     const origin = doom.propOf(node, "origin")!
-    const sample = samplesOf().get(origin.block)
+    const sample = sampleOf(origin.block)
     if (sample === undefined) {
-      view = dropped(node)
+      view = detached(node)
       continue
     }
     const box = doom.propOf(node, "box")
@@ -111,7 +105,7 @@ export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
         continue
       }
     }
-    if (view === rebuilt) view = dropped(node)
+    if (view === rebuilt) view = detached(node)
   }
   return view
 }

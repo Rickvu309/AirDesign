@@ -23,6 +23,7 @@ import { baseVariables, variablesOf } from "../variables.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthThatFits } from "./width-that-fits.js"
 import { definitions } from "./block-list.js"
+import { definitionNamed, isRetired } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
@@ -33,9 +34,7 @@ import { causedByContent, problemWords, px } from "./problem-words.js"
 import { jobsOf } from "./slide-jobs.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
-export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
-  definitions.map((definition) => [definition.name, definition]),
-)
+export { blockDefinitions, definitionNamed, isRetired } from "./block-names.js"
 
 let defaultVariables: Variables | undefined
 const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
@@ -95,12 +94,12 @@ export function blocks(variables: Variables = defaults(), theme = newDeckTheme) 
 }
 
 export function blockOf(name: string, variables: Variables = defaults(), theme = newDeckTheme) {
-  const definition = blockDefinitions.get(name)
+  const definition = definitionNamed(name)
   return definition === undefined ? undefined : listed(definition, variables, theme)
 }
 
 export function blockGuide(name: string) {
-  const definition = blockDefinitions.get(name)
+  const definition = definitionNamed(name)
   return definition === undefined ? undefined : guideOf(definition, defaults(), kitFor)
 }
 
@@ -109,7 +108,7 @@ export function partsOf(
   props: unknown = {},
   observe: (part: string, props: unknown) => void = () => {},
 ): readonly string[] {
-  const definition = blockDefinitions.get(name)
+  const definition = definitionNamed(name)
   if (definition === undefined) return []
   const used = new Set<string>()
   definition.build(
@@ -209,9 +208,14 @@ function closestBlocks(name: string): readonly string[] {
 const kitSkill = 'airdesign_read_skill({ name: "kit" }) lists every block.'
 
 function definitionOf(name: unknown): Definition {
-  const definition = typeof name === "string" ? blockDefinitions.get(name) : undefined
+  const definition = typeof name === "string" ? definitionNamed(name) : undefined
   if (definition !== undefined) return definition
   if (typeof name !== "string" || name === "") throw new BlockPropertyError("block", `Name a block. ${kitSkill}`)
+  if (isRetired(name))
+    throw new BlockPropertyError(
+      "block",
+      `The ${name} block was retired, so it cannot be redrawn. Its layers stay on the slide and take edits as layers. To redraw this content, delete it and insert another block. ${kitSkill}`,
+    )
   throw new BlockPropertyError(
     "block",
     `No block has that name. The closest spelling is ${closestBlocks(name).join(" or ")}. ${kitSkill}`,
@@ -220,8 +224,7 @@ function definitionOf(name: unknown): Definition {
 
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
-  const partBindings: Readonly<Record<string, string | undefined>> | undefined =
-    blockDefinitions.get(owner)?.partBindings
+  const partBindings: Readonly<Record<string, string | undefined>> | undefined = definitionNamed(owner)?.partBindings
   return resolved(frame, (key, field) => {
     const path = field.join(".")
     if (path === "text.chars") return { name: key, value: `{${key}}` }
@@ -427,7 +430,7 @@ function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck):
 type NamedPicture = { readonly name: string; readonly field: string }
 
 export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<string, string> = new Map()) {
-  const schema: Schema | undefined = typeof name === "string" ? blockDefinitions.get(name)?.props : undefined
+  const schema: Schema | undefined = typeof name === "string" ? definitionNamed(name)?.props : undefined
   const named: NamedPicture[] = []
   const swap: Swap = (picture, field) => {
     named.push({ name: picture, field })
@@ -467,5 +470,5 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const base = drawing(definition, origin.props, deck)(was, definition.fitWidth === true ? room.w : undefined)
   const next = fittedAdvised(definition, given, room, deck)
-  return keepTableSlots(origin, base, next)
+  return keepTableSlots({ ...origin, block: definition.name }, base, next)
 }
