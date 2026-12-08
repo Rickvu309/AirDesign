@@ -5,13 +5,13 @@ import { areasOf } from "./areas.mjs"
 import { judges, lowerings, netLines, patchLines } from "./bar-files.mjs"
 import { goldLowerings } from "./bar-gold.mjs"
 import { beforeAfterLabel, beforeAfterLine, beforeAfterNeed, seen } from "./before-after.mjs"
-import { workingTree } from "../tooling/gate/checked.mjs"
+import { workingTree } from "../gate/checked.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./countersign.mjs"
-import { ghApi, readWithRetry } from "./github-read.mjs"
+import { ghApi, readWithRetry } from "../../scripts/github-read.mjs"
 import { bodyFaults, githubOffBranch } from "./pr-body.mjs"
-import { baseFault } from "./pull-base.mjs"
-import { measuredLive } from "../tooling/check/metrics.mjs"
-import { titleVerdict } from "./title.mjs"
+import { baseFault } from "../../scripts/pull-base.mjs"
+import { measuredLive } from "../check/metrics.mjs"
+import { titleVerdict } from "../../scripts/title.mjs"
 
 const withoutReferences = (tsconfig) => JSON.stringify({ ...tsconfig, references: undefined })
 

@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { judges } from "../../scripts/bar-files.mjs"
+import { judges } from "../bar/bar-files.mjs"
 import { authored, tokenLimit, tokensOf } from "../boundaries/file-size.mjs"
 import { same } from "../../scripts/same.mjs"
 

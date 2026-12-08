@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { goldLowerings } from "./bar-gold.mjs"
 import { countersignBody } from "./countersign.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const file = "packages/taste/gold/block/kpi.gold.json"
 const overflow = { code: "overflow", message: '{"need":358,"room":344}', at: "Number text#0: Sample" }

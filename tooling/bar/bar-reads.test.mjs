@@ -1,5 +1,5 @@
 import { contents, githubText, printable, rawFlags, readReasons, verdict } from "./bar.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const metrics = JSON.stringify({ "ci-duration": { limit: 40 } })
 

@@ -1,7 +1,7 @@
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
 const toolFiles = new Set([
-  "scripts/areas.json",
-  "scripts/areas.mjs",
+  "tooling/bar/areas.json",
+  "tooling/bar/areas.mjs",
   "tooling/ci/ci-failure-report.mjs",
   "tooling/worktrees/detach.mjs",
   "scripts/failed-tests.mjs",

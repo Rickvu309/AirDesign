@@ -26,4 +26,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/bar.mjs "$GITHUB_REPOSITORY" "${{ github.event.pull_request.number }}" --label
+        run: node tooling/bar/bar.mjs "$GITHUB_REPOSITORY" "${{ github.event.pull_request.number }}" --label
