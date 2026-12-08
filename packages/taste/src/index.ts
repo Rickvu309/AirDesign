@@ -16,3 +16,6 @@ export { newDeckTheme, style, type Style, styleOf, styleText, type StyleText, st
 export { type Format, formats, variableLayersOf, variablesOf } from "./variables/index.js"
 export { tokenLayerOf, tokensOf } from "./token-files.js"
 export { placeholderWords } from "./placeholder-words.js"
+export { accentContrast, accentRatios, brandColor, readableAccent } from "./templates/brand-color.js"
+export { titleSlideWrites } from "./templates/slide-placeholders.js"
+export { type SlideStart, slideStartWrites, slideStarts } from "./templates/slide-starts.js"

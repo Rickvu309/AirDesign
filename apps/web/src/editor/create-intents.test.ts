@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { titleSlideWrites } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 import { drawIntent, iconIntent, iconSwapIntents, type Drawing } from "./canvas-gestures/index"
 import { intentWrites } from "./deck-session/index"
@@ -206,7 +207,7 @@ describe("inserting", () => {
     let next = 0
     const titled = landed(
       built.view,
-      doom.titleSlideWrites(slide, () => doom.nodeId(`s:${String((next += 1))}`), inside, starts, defaults),
+      titleSlideWrites(slide, () => doom.nodeId(`s:${String((next += 1))}`), inside, starts, defaults),
     )
     const after = landed(titled, iconWrites(titled, id, "rocket", inside))
     expect(after.nodes.get(id)).toMatchObject({ box: { x: 900, y: 802, w: 120, h: 120 } })
@@ -216,7 +217,7 @@ describe("inserting", () => {
     let next = 0
     const titled = landed(
       built.view,
-      doom.titleSlideWrites(slide, () => doom.nodeId(`b:${String((next += 1))}`), inside, starts, defaults),
+      titleSlideWrites(slide, () => doom.nodeId(`b:${String((next += 1))}`), inside, starts, defaults),
     )
     const block = doom.nodeId("m:7")
     const occupied = landed(titled, [

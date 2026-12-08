@@ -30,7 +30,7 @@ dependencies:
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 45
+max_public_names: 55
 max_lines: 65206
 units: ["src/blocks/*/*"]
 metadata:
@@ -43,6 +43,7 @@ layout:
   - src/blocks/{compare,explain,plan,prove,show,state}/<block>/block.json?
   - src/blocks/{compare,explain,plan,prove,show,state}/<block>/testing/*.ts
   - src/catalog/*.ts
+  - src/templates/*.ts
   - src/catalog/by-need/*.ts
   - src/catalog/*.json
   - src/catalog/find-asks/*.json

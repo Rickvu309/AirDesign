@@ -1,7 +1,8 @@
-import type { SlideContent, StartRules } from "../intents/index.js"
+import type { SlideContent } from "../intents/index.js"
+import type { StartLayout } from "./title-placeholders.js"
 import { gridPiece } from "./grid-piece.js"
 
-export const starts: StartRules = {
+export const starts: StartLayout = {
   deckName: "Blank deck",
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },

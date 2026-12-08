@@ -1,19 +1,24 @@
 import { describe, expect, it } from "vitest"
-import { deckOf } from "../model/index.js"
-import { nameFromTitleWrites } from "../history/index.js"
-import { childrenOf, propOf } from "../model/index.js"
-import { doomFromTree } from "../history/index.js"
-import { applyEdit, emptyDoom, isRefusal, rev, type Doom, type NodeId } from "../index.js"
-import { slideStartWrites } from "../starts/index.js"
-import type { SlideContent, StartRules } from "../intents/index.js"
-import { minter } from "../testing/agent-fixtures.js"
-import { placement } from "../testing/placement-rules.js"
-import { starts } from "../testing/start-rules.js"
-import { testTheme as theme } from "../testing/theme.js"
+import {
+  deckOf,
+  childrenOf,
+  propOf,
+  doomFromTree,
+  applyEdit,
+  emptyDoom,
+  isRefusal,
+  rev,
+  type Doom,
+  type NodeId,
+  type SlideContent,
+} from "@airdesign/doom"
+import type { StartLayout } from "./slide-placeholders.js"
+import { nameFromTitleWrites, minter, placement, starts, testTheme as theme } from "@airdesign/doom/testing"
+import { slideStartWrites } from "./slide-starts.js"
 
 const person = { kind: "person", id: "test" } as const
 
-const french: StartRules = {
+const french: StartLayout = {
   ...starts,
   deckName: "Présentation vide",
   title: { name: "Titre", chars: "Sans titre" },
@@ -35,7 +40,7 @@ const frenchContent: SlideContent = ({ size }) => ({
   ],
 })
 
-function started(rules: StartRules, start: "title" | "text" | "grid"): { doom: Doom; slide: NodeId } {
+function started(rules: StartLayout, start: "title" | "text" | "grid"): { doom: Doom; slide: NodeId } {
   const grown = doomFromTree({ theme, slides: [{ children: [] }] })
   const slide = grown.slides[0]!
   const writes = slideStartWrites(grown.doom, slide, minter("s"), start, placement, rules, frenchContent)

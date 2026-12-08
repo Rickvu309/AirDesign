@@ -83,7 +83,6 @@ flowchart TD
   p_packages_doom_src_media["packages/doom/src/media"]
   p_packages_doom_src_model["packages/doom/src/model"]
   p_packages_doom_src_redact["packages/doom/src/redact"]
-  p_packages_doom_src_starts["packages/doom/src/starts"]
   p_packages_taste_files["packages/taste/files"]
   p_packages_taste_src_families_charts["packages/taste/src/families/charts"]
   p_packages_taste_src_families_flows["packages/taste/src/families/flows"]
@@ -323,7 +322,6 @@ flowchart TD
   p_packages_doom --> p_packages_doom_src_findings
   p_packages_doom --> p_packages_doom_src_history
   p_packages_doom --> p_packages_doom_src_intents
-  p_packages_doom --> p_packages_doom_src_starts
   p_packages_doom --> p_packages_doom_src_media
   p_packages_doom --> p_packages_doom_src_redact
   p_packages_doom --> p_packages_doom_src_instances
@@ -342,10 +340,6 @@ flowchart TD
   p_packages_doom_src_redact --> p_packages_doom_src_history
   p_packages_doom_src_redact --> p_packages_doom_src_layout
   p_packages_doom_src_redact --> p_packages_doom_src_model
-  p_packages_doom_src_starts --> p_packages_doom_src_history
-  p_packages_doom_src_starts --> p_packages_doom_src_intents
-  p_packages_doom_src_starts --> p_packages_doom_src_layout
-  p_packages_doom_src_starts --> p_packages_doom_src_model
   p_packages_live --> p_packages_doom
   p_packages_mcp --> p_packages_doom
   p_packages_mcp --> p_packages_agent
@@ -466,7 +460,7 @@ flowchart TD
 | `docs` | none | none | none | none | every pack |
 | `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom, packages/taste | none | every pack |
 | `packages/catalog` | model | src/index.ts, src/icon-names.ts, src/icon-search.ts, src/testing/icon-corpus.ts, src/undo-copy.ts | none | none | every pack |
-| `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/starts, packages/doom/src/media, packages/doom/src/redact, packages/doom/src/instances | none | every pack |
+| `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/media, packages/doom/src/redact, packages/doom/src/instances | none | every pack |
 | `packages/doom/src/findings` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/history` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/instances` | none | index.ts | packages/doom/src/model | none | every pack; folder private |
@@ -475,7 +469,6 @@ flowchart TD
 | `packages/doom/src/media` | none | index.ts | packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/model` | none | index.ts | none | none | every pack; folder private |
 | `packages/doom/src/redact` | none | index.ts | packages/doom/src/findings, packages/doom/src/history, packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
-| `packages/doom/src/starts` | none | index.ts | packages/doom/src/history, packages/doom/src/intents, packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/fonts` | core | src/index.ts | none | none | every pack |
 | `packages/live` | service | src/index.ts | packages/doom | none | every pack |
 | `packages/mcp` | service | runtime: packages/mcp/src/index.ts | packages/doom, packages/agent | none | every pack |

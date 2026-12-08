@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "./grid-move"
 import { compiledIntents, intentWrites, madeOf } from "./editor-intents"
-import { placementRules, startContent, startRules } from "@airdesign/taste"
+import { type SlideStart, placementRules, slideStartWrites, startContent, startRules } from "@airdesign/taste"
 
 type Mint = () => doom.NodeId
 
@@ -16,7 +16,7 @@ export function addSlide(
   view: doom.Doom,
   after: doom.NodeId | null,
   mint: Mint,
-  start: doom.SlideStart = "titleOnly",
+  start: SlideStart = "titleOnly",
   measure?: doom.Measure,
   side: "same" | "new" = "same",
 ): Added | doom.Refusal {
@@ -47,7 +47,7 @@ export function addSlide(
     slide,
     writes: [
       ...writes,
-      ...doom.slideStartWrites(withSlide, slide, mint, start, placementRules, startRules, startContent, measure),
+      ...slideStartWrites(withSlide, slide, mint, start, placementRules, startRules, startContent, measure),
     ],
   }
 }

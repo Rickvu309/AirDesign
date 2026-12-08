@@ -1,6 +1,5 @@
 import {
   acceptedMedia,
-  brandColor,
   type Hex,
   inkBox,
   inkDrawSize,
@@ -9,6 +8,7 @@ import {
   type MediaType,
   type PixelSize,
 } from "@airdesign/doom"
+import { brandColor } from "@airdesign/taste"
 
 export type PictureRefusal = "type" | "size" | "unread"
 

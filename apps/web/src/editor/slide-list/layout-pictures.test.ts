@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { measureWith, slideStarts, type Resolved, type Theme } from "@airdesign/doom"
+import { measureWith, type Resolved, type Theme } from "@airdesign/doom"
+import { slideStarts } from "@airdesign/taste"
 import { layoutPictures, readLayoutPictures, warmLayoutPictures, type LayoutPicture } from "./layout-pictures"
 import { testTheme } from "@airdesign/doom/testing"
 

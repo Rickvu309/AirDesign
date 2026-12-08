@@ -88,7 +88,7 @@ export const doomForms = [
     field: "the card corner as half the pad",
   },
   {
-    file: "packages/doom/src/starts/slide-placeholders.ts",
+    file: "packages/taste/src/templates/slide-placeholders.ts",
     form: /\b(?:gap|margin)Share\b/,
     field: "a share of the slide width for a gap or margin",
   },

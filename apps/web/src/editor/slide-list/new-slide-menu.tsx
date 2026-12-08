@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react"
 import { createPortal } from "react-dom"
-import * as doom from "@airdesign/doom"
+import type { Resolved } from "@airdesign/doom"
+import { slideStarts } from "@airdesign/taste"
 import { SlidePaint, useIcons } from "@airdesign/render"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { LayoutChoice, ListedStart } from "@/editing/slide-layout"
@@ -17,7 +18,7 @@ const row =
 const triggerClass =
   "flex h-7 flex-1 items-center justify-center gap-1 rounded-l-lg text-[length:var(--type-dense)] whitespace-nowrap text-foreground hover:bg-black/4"
 
-function iconNames(nodes: readonly doom.Resolved[]): readonly string[] {
+function iconNames(nodes: readonly Resolved[]): readonly string[] {
   return nodes.flatMap((node) => [
     ...(node.geometry?.kind === "icon" ? [node.geometry.name] : []),
     ...iconNames(node.children),
@@ -103,9 +104,7 @@ export function NewSlideMenu({
 }) {
   const pictures = source?.pictures ?? null
   const warm = source?.warm
-  const iconsReady = useIcons(
-    pictures === null ? [] : doom.slideStarts.flatMap((part) => iconNames(pictures[part].nodes)),
-  )
+  const iconsReady = useIcons(pictures === null ? [] : slideStarts.flatMap((part) => iconNames(pictures[part].nodes)))
   const root = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const close = useCallback((returnFocus: boolean) => {

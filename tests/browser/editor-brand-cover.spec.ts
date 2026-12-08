@@ -25,6 +25,7 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 const journeyLimit = 15_000
 
 const search = (page: Page) => page.getByRole("combobox", { name: editorCopy.actionsSearch })
+const brandColors = () => import("../../packages/taste/src/templates/brand-color.ts")
 const panelCopy = async () => (await import("../../apps/web/src/copy/picture-copy")).pictureCopy
 
 async function savedFold(stack: Stack, opened: Opened): Promise<doom.Doom> {
@@ -61,8 +62,9 @@ test("a person makes a branded cover in under 15 s: a logo by brand and its colo
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
   await placeFromActions(page, "caterpillar", "simple-icons")
   await expect(pictures(page)).toHaveCount(1)
+  const { accentContrast, accentRatios, readableAccent } = await brandColors()
   const theme = doom.deckOf(await savedFold(stack, opened)).theme
-  const brand = doom.readableAccent(brandHex, theme)!
+  const brand = readableAccent(brandHex, theme)!
   await expect(page.locator("[data-brand-color]")).toHaveAttribute("data-brand-color", brand)
   await applyBrandColor(page)
   await expect.poll(() => savedAccent(stack, opened)).toBe(brand)
@@ -71,8 +73,8 @@ test("a person makes a branded cover in under 15 s: a logo by brand and its colo
   expect(took).toBeLessThan(journeyLimit)
   await expect(page.locator("[data-brand-color]")).toHaveCount(0)
 
-  const ratios = doom.accentRatios(brand, theme)
-  expect(ratios.text).toBeGreaterThanOrEqual(doom.accentContrast.text)
+  const ratios = accentRatios(brand, theme)
+  expect(ratios.text).toBeGreaterThanOrEqual(accentContrast.text)
   const [logo] = await pictureIds(page)
   expect(await savedNode(stack, opened, logo!)).toMatchObject({ name: "Caterpillar" })
 
@@ -150,7 +152,8 @@ test("a branded cover exports as a PDF for the poppler check, with the logo and 
   await placeFromActions(page, "caterpillar", "simple-icons")
   await expect(pictures(page)).toHaveCount(1)
   await applyBrandColor(page)
-  const brand = doom.readableAccent(brandHex, doom.deckOf(await savedFold(stack, opened)).theme)!
+  const { readableAccent } = await brandColors()
+  const brand = readableAccent(brandHex, doom.deckOf(await savedFold(stack, opened)).theme)!
   await expect.poll(() => savedAccent(stack, opened)).toBe(brand)
   const [logo] = await pictureIds(page)
   const logoBox = spot(160, 640, 640, 300)

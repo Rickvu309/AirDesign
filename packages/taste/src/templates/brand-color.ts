@@ -1,6 +1,6 @@
-import { channels, contrastRatio, type Rgb } from "../model/index.js"
-import type { Hex } from "../model/index.js"
-import type { Theme } from "../model/index.js"
+import { channels, contrastRatio, type Rgb } from "@airdesign/doom"
+import type { Hex } from "@airdesign/doom"
+import type { Theme } from "@airdesign/doom"
 
 export const accentContrast = { text: 4.5, fill: 3 } as const
 

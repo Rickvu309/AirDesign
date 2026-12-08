@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { type SlideStart, slideStartWrites } from "./templates/slide-starts.js"
 import { describe, expect, it } from "vitest"
 
 import { placementRules, startContent, startRules, style } from "./index.js"
@@ -19,9 +20,9 @@ function added(name: string, intent: Record<string, unknown>) {
   return { doom: done.after, made: doom.childrenOf(done.after, slide).at(-1)! }
 }
 
-function startedIn(name: string, start: doom.SlideStart) {
+function startedIn(name: string, start: SlideStart) {
   const { deck, slide } = deckIn(name)
-  const writes = doom.slideStartWrites(deck, slide, mint, start, placementRules, startRules, startContent)
+  const writes = slideStartWrites(deck, slide, mint, start, placementRules, startRules, startContent)
   const next = doom.applyEdit(deck, {
     once: start,
     author: { kind: "person", id: "test" },

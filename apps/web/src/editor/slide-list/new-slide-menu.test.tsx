@@ -1,6 +1,7 @@
 import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
-import { measureWith, slideStarts } from "@airdesign/doom"
+import { measureWith } from "@airdesign/doom"
+import { slideStarts } from "@airdesign/taste"
 import { editorCopy } from "@/copy/editor-copy"
 import { layoutPictures } from "./layout-pictures"
 import { testTheme } from "@airdesign/doom/testing"

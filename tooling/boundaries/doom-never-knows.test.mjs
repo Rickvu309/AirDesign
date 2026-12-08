@@ -42,6 +42,18 @@ assert.deepEqual(kinds("media-bytes.ts", 'const types = ["image/svg+xml", "http:
 assert.deepEqual(kinds("media-bytes.ts", 'const said = "image svg xml"'), ["words: image svg xml"])
 assert.deepEqual(kinds("solve-layout.ts", "const [mainShare, crossShare] = alignOf(align)"), [])
 
+assert.deepEqual(kinds("slide-starts.ts", 'export const slideStarts = ["title", "text", "grid", "blank"] as const'), [
+  "taste: slideStarts, a slide start",
+])
+assert.deepEqual(kinds("apply.ts", 'const writes = titleOnlyWrites(slide); applyEdit(doom, { once: "slide-start" })'), [
+  "taste: titleOnlyWrites, a slide start",
+  "taste: slide-start, a slide start",
+])
+assert.deepEqual(kinds("start-rules.ts", "export type StartRules = { readonly titleOnlyHighShare: number }"), [
+  "taste: titleOnlyHighShare, a slide start",
+])
+assert.deepEqual(kinds("intent-add.ts", "const title = starts.title; const subtitle = starts.subtitle"), [])
+
 assert.deepEqual(readCeiling('{"theme.ts": 2}'), { "theme.ts": 2 })
 assert.deepEqual(readCeiling("{}"), {})
 assert.throws(() => readCeiling("[]"), /object/)
