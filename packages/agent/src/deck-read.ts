@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { startRules, styleOf } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
+import { deckDefinitions } from "./deck-redraw.js"
 import { foundLines, readBytes } from "./budget.js"
 import type { Opened } from "./deck-host.js"
 import { type Laid, listed, readProblemsNote } from "./problems-answer.js"
@@ -82,6 +83,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)
   const found = laid === undefined || laid.problems.length === 0 ? {} : { problems: listed(laid.problems) }
   const { theme, language } = doom.deckOf(opened.fold)
+  const definitions = deckDefinitions(opened.fold)
   const named = styleOf(theme)
   const pictures = doom
     .deckPictures(opened.fold)
@@ -97,6 +99,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
     ...(named?.variant === undefined ? {} : { variant: named.variant }),
     theme: themeValues(theme),
     ...(language === undefined ? {} : { language }),
+    ...(definitions === undefined ? {} : { definitions }),
     pictures,
     ...found,
   }
