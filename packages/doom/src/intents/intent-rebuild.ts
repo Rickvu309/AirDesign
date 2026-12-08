@@ -88,17 +88,12 @@ function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): Readonl
   return matches
 }
 
-type Keep = (now: unknown, was: unknown, wanted: unknown) => boolean
-
-const untouched: Keep = (now, was, wanted) => !sameValue(now, was) && sameValue(was, wanted)
-const changed: Keep = (now, was) => !sameValue(now, was)
-
-function mergedFields<T extends object>(now: T, was: T, wanted: T, keep: Keep): T {
+function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
   const field = (from: T, key: string) => (from as Readonly<Record<string, unknown>>)[key]
   const keys = new Set([...Object.keys(now), ...Object.keys(wanted)])
   return Object.fromEntries(
     [...keys].flatMap((key) => {
-      const value = keep(field(now, key), field(was, key), field(wanted, key)) ? field(now, key) : field(wanted, key)
+      const value = sameValue(field(now, key), field(was, key)) ? field(wanted, key) : field(now, key)
       return value === undefined ? [] : [[key, value] as const]
     }),
   ) as T
@@ -108,12 +103,13 @@ const plain = (chars: string) => chars.replace(/\s+/gu, " ")
 
 const paraAt = (text: Text, at: number) => text.paras[at] ?? text.paras.at(-1)!
 
-function mergedText(now: Text, was: Text, wanted: Text, keep: Keep): Text {
+function mergedText(now: Text, was: Text, wanted: Text, set: boolean): Text {
   const retyped = plain(now.chars) !== plain(was.chars)
-  const words =
-    retyped || keep([now.chars, now.spans], [was.chars, was.spans], [wanted.chars, wanted.spans]) ? now : wanted
-  const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at), keep))
-  return { ...mergedFields(now, was, wanted, keep), chars: words.chars, spans: words.spans, paras }
+  const redrawn = !set && plain(was.chars) !== plain(wanted.chars)
+  const styled = !sameValue([now.chars, now.spans], [was.chars, was.spans])
+  const words = retyped || (styled && !redrawn) ? now : wanted
+  const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at)))
+  return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
 }
 
 const ownedBy = (pair: Pair, prop: PropName, root: boolean) => pair.set.has(prop) || keptByHand(prop, root)
@@ -144,14 +140,14 @@ function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap
   if (prop === "bound") return mergedBound(pair, root, ids)
   const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
   if (pair.current === undefined || pair.base === undefined || !ownedBy(pair, prop, root)) return wanted
-  const keep = pair.set.has(prop) ? changed : untouched
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
-    if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box, keep)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, keep)
+    if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, pair.set.has(prop))
   }
-  return keep(now, was, propOf(pair.next, prop)) ? now : wanted
+  const redrawn = prop === "text" && !pair.set.has(prop) && !sameValue(was, propOf(pair.next, prop))
+  return sameValue(now, was) || redrawn ? wanted : now
 }
 
 export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebuild" }>): void {
