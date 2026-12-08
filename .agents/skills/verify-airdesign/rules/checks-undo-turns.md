@@ -16,4 +16,14 @@ Known gaps:
 - When the press puts the box back whole and another writer turned the frame the step also turned, the card keeps the step's turn of that frame.
 - A frame deleted before the step counts as unturned; one deleted after it counts where it stood.
 
-Leaves out: deeper frames, flips and line ends (`standing-layers.test.ts`), a third press, and a person's own later move.
+Leaves out: a move that turns the card by itself (undo-turns-own), deeper frames, flips and line ends (`standing-layers.test.ts`), a third press, and a person's own later move.
+
+## undo-turns-own
+
+Run `pnpm check:specs undo-turns-own`.
+
+The same presses and rules as undo-turns, where the move changes the card's turn on the slide by itself: the person's move turns it one unit more, as an agent's own `rotation` can, or an agent run's move keeps its turn in its frame.
+
+- `PutsBackWhereSeen`, `NeverCoversTheirs` and `NeverStuck`: as in undo-turns.
+
+Leaves out: what undo-turns leaves out, and a move that keeps the card's turn on the slide (undo-turns).

@@ -6,7 +6,9 @@
 \* does not place K in its frame: a fill, its words, its size. gone names the frame another tab deleted, F or G,
 \* or is 0.
 \* Before the first press the person makes two steps, each while K shows: a drag of K into H, which may also paint
-\* K in the same edit, as one edit of an agent run can, or a delete of K. Once the person has a step, another tab
+\* K in the same edit, as one edit of an agent run can, or a delete of K. The first step paints nothing; a first
+\* step that paints K runs over the same stacks in specs/undo-deleted-frames-painted, so each model stays under its
+\* state limit. Once the person has a step, another tab
 \* may act once: delete F or G, or paint K while it shows. After its delete it may press Ctrl+Z once, which brings
 \* the frame back.
 \* This tab may hear of the delete by reopening the deck, as a `cursor` answer makes it do, before it saw the
@@ -92,6 +94,7 @@ Push(slot) ==
 PersonStep ==
   \E t \in {-1, 4}, paints \in BOOLEAN :
     /\ made < 2 /\ presses = 0 /\ Shows /\ t # pK /\ (t = -1 \/ Stands(t)) /\ (paints => t # -1)
+    /\ (made = 0 => ~paints)
     /\ pK' = t /\ wK' = n + 1 /\ Paint(paints, n + 1)
     /\ Push(Pack(IF paints THEN 1 + cK ELSE 0, n + 1, pK))
     /\ UNCHANGED <<gone, s3, s4, s5, turned, others, turns, acts, presses, reopen>>
