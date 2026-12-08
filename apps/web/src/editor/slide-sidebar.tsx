@@ -3,7 +3,7 @@ import { Filmstrip, useSlideViews } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
 import type { Doom, NodeId } from "@airdesign/doom"
-import type { GridMoveSide } from "@/editor/deck-session/grid-move"
+import type { GridMoveSide } from "./deck-session/index"
 import {
   memo,
   useCallback,
@@ -35,7 +35,7 @@ import { useCompactEditor } from "@/editor/slide-list/screen-fit"
 import type { SlidePress } from "@/editor/slide-list-pick"
 import type { SlideMenuSet } from "@/editor/slide-menu"
 import { useLatestCallback } from "@/editor/use-latest-callback"
-import { useDoomView } from "@/editor/use-deck"
+import { useDoomView } from "./deck-session/index"
 import type { LiveView } from "@/lib/doom-slice"
 
 export const slideThumbWidth = 197

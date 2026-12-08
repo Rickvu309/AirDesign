@@ -19,7 +19,7 @@ import {
   type Mark,
   type TextSlice,
 } from "./text-edit"
-import type { EditorClient } from "./use-deck"
+import type { EditorClient } from "./deck-session/index"
 import { refusedText, type Sent } from "./text-refused"
 import { moved, noHistory, recorded, turned, type Changed, type Kept, type Run, type TextHistory } from "./text-history"
 

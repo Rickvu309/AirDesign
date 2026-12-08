@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 import { arranged } from "./canvas-gestures/arrange-keys"
-import { noSelection } from "./deck-session/selection"
+import { noSelection } from "./deck-session/index"
 
 const held = new Map<string, Set<string>>()
 const parts = new Map<string, Uint8Array>()
@@ -15,7 +15,8 @@ async function hashOf(bytes: Uint8Array): Promise<string> {
   return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("")
 }
 
-vi.mock("@airdesign/live", () => ({
+vi.mock(import("@airdesign/live"), async (importOriginal) => ({
+  ...(await importOriginal()),
   keepMedia: async (deck: string, bytes: Uint8Array) => {
     const sha256 = await hashOf(bytes)
     parts.set(sha256, bytes)

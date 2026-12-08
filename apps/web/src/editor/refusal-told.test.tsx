@@ -26,7 +26,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { useDoomDeck } = await import("./use-deck")
+const { useDoomDeck } = await import("./deck-session/index")
 const { arranged } = await import("./canvas-gestures/arrange-keys")
 const { refusalCopy } = await import("@/copy/editor-copy")
 

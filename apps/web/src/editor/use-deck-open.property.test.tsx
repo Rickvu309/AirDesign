@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { memoryDoomRemote, memoryStorage, type DoomRemote } from "@airdesign/live"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import type { Opening } from "./use-deck"
+import type { Opening } from "./deck-session/index"
 
 const module = "jsdom"
 const { JSDOM } = await import(module)
@@ -23,7 +23,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { useDoomDeck } = await import("./use-deck")
+const { useDoomDeck } = await import("./deck-session/index")
 
 afterAll(() => {
   vi.unstubAllGlobals()

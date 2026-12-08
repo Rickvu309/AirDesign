@@ -1,8 +1,17 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it, vi } from "vitest"
 import { hitChain } from "@/editing/hit-test"
-import { grow, paint, spot } from "../testing/doom-fixtures"
-import { allIn, kept, marqueeSelection, noSelection, picked, rectBetween, steppedIn, steppedOut } from "./selection"
+import { grow, paint, spot } from "./testing/doom-fixtures"
+import {
+  allIn,
+  kept,
+  marqueeSelection,
+  noSelection,
+  picked,
+  rectBetween,
+  steppedIn,
+  steppedOut,
+} from "./deck-session/index"
 
 const tree = [
   { type: "shape", name: "plain", props: { box: spot(40, 40, 100, 100), fills: paint } },

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
-import { DeckTitleEdit } from "@/editor/deck-title-edit"
+import { DeckTitleEdit } from "../deck-session/index"
 import { LiveSaveStatus } from "@/editor/slide-list/save-status"
 import type { SaveSource } from "@/editing/save-shown"
 import { EditorIcon } from "@/components/ui/editor-icons"

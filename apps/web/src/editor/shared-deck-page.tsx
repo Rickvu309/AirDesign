@@ -8,7 +8,7 @@ import { sharedDeckCopy } from "@/copy/shared-deck-copy"
 import { composing } from "@/lib/composing"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
-import { Thumb } from "./deck-session/thumb"
+import { Thumb } from "./deck-session/index"
 
 const swipe = 40
 

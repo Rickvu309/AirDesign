@@ -2,12 +2,12 @@ import * as doom from "@airdesign/doom"
 import { keepMedia, readMedia } from "@airdesign/live"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "../arrange-intents"
-import { intentWrites, removeIntents } from "../editor-intents"
-import { toggleIntents } from "../toggle-intents"
-import { noSelection, type Selection } from "../deck-session/selection"
+import { intentWrites, removeIntents } from "../deck-session/index"
+import { toggleIntents } from "../deck-session/index"
+import { noSelection, type Selection } from "../deck-session/index"
 import type { SlideGeometry } from "@/editing/slide-geometry"
-import type { EditorClient } from "../use-deck"
-import { flushPictures } from "../use-media-flush"
+import type { EditorClient } from "../deck-session/index"
+import { flushPictures } from "../deck-session/index"
 
 export type ArrangeContext = {
   readonly client: EditorClient

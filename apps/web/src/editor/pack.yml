@@ -1,18 +1,21 @@
 layer: feature
 dependencies:
-  - packages/doom#runtime
-  - packages/doom#testing
-  - apps/web/src/account
-  - apps/web/src/aira
-  - apps/web/src/components
-  - apps/web/src/copy
-  - apps/web/src/decks
-  - apps/web/src/design
-  - apps/web/src/editing
-  - apps/web/src/export
-  - apps/web/src/lib
-  - apps/web/src/present
-  - apps/web/src/samples
+  [
+    packages/doom#runtime,
+    packages/doom#testing,
+    apps/web/src/account,
+    apps/web/src/aira,
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/decks,
+    apps/web/src/design,
+    apps/web/src/editing,
+    apps/web/src/export,
+    apps/web/src/lib,
+    apps/web/src/present,
+    apps/web/src/samples,
+    apps/web/src/editor/deck-session,
+  ]
 public:
   - editor.tsx
   - editor-sample.tsx

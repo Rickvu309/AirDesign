@@ -3,7 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
 import type { Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
-import type { EditorClient } from "./use-deck"
+import type { EditorClient } from "./deck-session/index"
 import { useTextSession, type TextSession } from "./use-text-session"
 
 let createRoot: typeof import("react-dom/client").createRoot

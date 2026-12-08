@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { intentWrites } from "./editor-intents"
-import { toggleIntents } from "./toggle-intents"
+import { intentWrites } from "./deck-session/index"
+import { toggleIntents } from "./deck-session/index"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 
 function deck() {

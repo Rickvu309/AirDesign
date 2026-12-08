@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { memo, useCallback, useEffect, useRef, useState } from "react"
-import { NotesBar } from "@/editor/notes-bar"
+import { NotesBar } from "./notes-bar"
 import { intentWrites } from "./editor-intents"
 import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "./use-deck"

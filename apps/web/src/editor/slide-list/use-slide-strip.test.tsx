@@ -3,9 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { SlideStrip } from "@/editor/slide-sidebar"
 import { minter } from "../testing/grouped-deck"
-import { typingPreview } from "../typing-preview"
+import { typingPreview } from "../deck-session/index"
 import { grow, landed, paint, spot } from "../testing/doom-fixtures"
-import type { EditorClient } from "../use-deck"
+import type { EditorClient } from "../deck-session/index"
 import { useSlideStrip } from "./use-slide-strip"
 
 const agentPaint = [{ kind: "solid", color: { var: "accent2" } }] as const

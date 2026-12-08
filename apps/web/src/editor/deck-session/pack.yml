@@ -1,0 +1,33 @@
+layer: feature
+dependencies: [apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/editing, apps/web/src/lib]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    deck-name-edit.ts: [deckName, renameDeck]
+    deck-title-edit.tsx: [DeckTitleEdit]
+    design-media.ts: [storePicture, useShownPicture]
+    editor-intents.ts: [intentWrites, madeOf, removeIntents]
+    editor-menu.tsx: [EditorMenuAction, EditorMenuContent, EditorMenuRow, EditorMenuRule]
+    editor-toast.tsx: [EditorToaster]
+    grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
+    layer-menu.tsx: [LayerMenu]
+    notes.tsx: [SlideNotes, notesOf]
+    picture-box.ts: [pictureBox]
+    refusal-told.ts: [refusalText, tellRefusal, toldDeck]
+    selection.ts:
+      [Rect, Selection, allIn, kept, marqueeSelection, noSelection, picked, rectBetween, steppedIn, steppedOut, unitOf]
+    slide-intents.ts: [addSlide, deleteSlides, duplicateSlides, moveSlideGroups, moveSlides, neighbourAfterDelete]
+    slide-skip.ts: [skipSaid, skipWrites]
+    thin-notice.tsx: [ThinNotice, ThinNoticeView]
+    thumb.tsx: [Thumb]
+    toggle-intents.ts: [toggleIntents]
+    typing-preview.tsx: [TypedThumb, TypingPreview, typingPreview]
+    use-agent-slide.ts: [useAgentSlide]
+    use-canvas-view.ts: [useCanvasView]
+    use-deck.ts: [EditorClient, OpenOptions, Opening, useDeckSize, useDoomDeck, useDoomView, useSlideLive]
+    use-media-flush.ts: [flushPictures, useMediaFlush]
+    use-pictures.ts: [useDoomPictures]
+    use-rebuild-notice.ts: [useRebuildNotice]
+max_public_names: 65
+max_lines: 1900

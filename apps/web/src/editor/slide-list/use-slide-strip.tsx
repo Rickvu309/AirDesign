@@ -5,7 +5,7 @@ import { useCallback, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideThumbWidth, type SlideStrip } from "@/editor/slide-sidebar"
-import { TypedThumb, type TypingPreview } from "../typing-preview"
+import { TypedThumb, type TypingPreview } from "../deck-session/index"
 import {
   addSlide,
   deleteSlides,
@@ -13,10 +13,10 @@ import {
   moveSlideGroups,
   moveSlides,
   neighbourAfterDelete,
-} from "../slide-intents"
-import { refusalText, tellRefusal } from "../refusal-told"
-import { skipSaid, skipWrites } from "../slide-skip"
-import { useDeckSize, type EditorClient } from "../use-deck"
+} from "../deck-session/index"
+import { refusalText, tellRefusal } from "../deck-session/index"
+import { skipSaid, skipWrites } from "../deck-session/index"
+import { useDeckSize, type EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import { useLayoutPictures } from "../use-layout-pictures"
 
