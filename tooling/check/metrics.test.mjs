@@ -85,10 +85,10 @@ if (
 )
   throw new Error("tooling/check/check.mjs must time check-duration")
 if (
-  timedMetrics["gate-duration"] !== "scripts/gate.mjs" ||
-  !fs.readFileSync(path.join(repoRoot, "scripts/gate.mjs"), "utf8").includes('timeMetric(root, "gate-duration"')
+  timedMetrics["gate-duration"] !== "tooling/gate/gate.mjs" ||
+  !fs.readFileSync(path.join(repoRoot, "tooling/gate/gate.mjs"), "utf8").includes('timeMetric(root, "gate-duration"')
 )
-  throw new Error("gate-duration is the seconds of the gate before a push, timed by scripts/gate.mjs")
+  throw new Error("gate-duration is the seconds of the gate before a push, timed by tooling/gate/gate.mjs")
 if (steady.rows.find((row) => row.name === "ci-duration")?.limit !== 40)
   throw new Error("a metric timed on ci was not listed with its limit")
 

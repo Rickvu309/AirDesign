@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { execFileSync } from "node:child_process"
 import { beforeAfterNeed } from "./before-after.mjs"
 import { pullBodyFaults, readPullHead, readPullMeta } from "./bar.mjs"
-import { attributionLine } from "./commit-authors.mjs"
+import { attributionLine } from "../tooling/gate/commit-authors.mjs"
 import { ghApi, readWithRetry } from "./github-read.mjs"
 import { leadFaults } from "./pr-body.mjs"
 

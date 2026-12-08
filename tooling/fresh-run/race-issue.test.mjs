@@ -1,4 +1,4 @@
-import { attributionLine } from "../../scripts/commit-authors.mjs"
+import { attributionLine } from "../gate/commit-authors.mjs"
 import { deckStateFile, deckStateNote } from "./deck-state-file.mjs"
 import { raceKey, raceTitle, recordRace } from "./race-issue.mjs"
 

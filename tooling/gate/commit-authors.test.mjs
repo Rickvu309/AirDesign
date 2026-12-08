@@ -87,17 +87,19 @@ same("the fix says to drop the trailer", commitFix.includes("drop the trailer"),
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "commit-authors-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))
 const root = path.join(folder, "repo")
-fs.mkdirSync(path.join(root, "scripts"), { recursive: true })
 const here = path.dirname(fileURLToPath(import.meta.url))
-for (const name of [
-  "checked.mjs",
-  "commit-authors.mjs",
-  "git-files.mjs",
-  "land-git.mjs",
-  "linear-branch.mjs",
-  "pre-push.mjs",
-])
-  fs.copyFileSync(path.join(here, name), path.join(root, "scripts", name))
+const repo = path.resolve(here, "..", "..")
+for (const file of [
+  "tooling/gate/checked.mjs",
+  "tooling/gate/commit-authors.mjs",
+  "scripts/git-files.mjs",
+  "scripts/land-git.mjs",
+  "scripts/linear-branch.mjs",
+  "tooling/gate/pre-push.mjs",
+]) {
+  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+  fs.copyFileSync(path.join(repo, file), path.join(root, file))
+}
 
 const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
@@ -129,11 +131,11 @@ const step = (event) => {
   const env = { ...process.env }
   delete env.GITHUB_EVENT_NAME
   if (event !== undefined) env.GITHUB_EVENT_NAME = event
-  const ran = spawnSync(process.execPath, ["scripts/commit-authors.mjs"], { cwd: root, encoding: "utf8", env })
+  const ran = spawnSync(process.execPath, ["tooling/gate/commit-authors.mjs"], { cwd: root, encoding: "utf8", env })
   return { status: ran.status, out: ran.stdout, err: ran.stderr }
 }
 const prePush = (input) => {
-  const ran = spawnSync(process.execPath, ["scripts/pre-push.mjs"], { cwd: root, encoding: "utf8", input })
+  const ran = spawnSync(process.execPath, ["tooling/gate/pre-push.mjs"], { cwd: root, encoding: "utf8", input })
   return { status: ran.status, err: ran.stderr }
 }
 

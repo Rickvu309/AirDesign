@@ -19,7 +19,7 @@ import {
   labelsFor,
   verdict,
 } from "./bar.mjs"
-import { workingTree } from "./checked.mjs"
+import { workingTree } from "../tooling/gate/checked.mjs"
 import { same } from "./same.mjs"
 
 const metrics = {

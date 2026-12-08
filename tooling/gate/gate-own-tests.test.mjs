@@ -1,5 +1,5 @@
 import { testsFor } from "./gate.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const document = Array.from({ length: 300 }, (_, at) => `packages/document/src/t${String(at).padStart(3, "0")}.test.ts`)
 const inventory = [...document, "packages/oauth/src/grant.test.ts"]

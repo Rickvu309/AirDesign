@@ -1,5 +1,5 @@
 import { copyCompilerHost, copyReaders, readersOf, unusedCopy } from "./dead-copy.mjs"
-import { importsOf } from "../../scripts/related-tests.mjs"
+import { importsOf } from "../gate/related-tests.mjs"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { createRequire } from "node:module"

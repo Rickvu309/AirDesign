@@ -9,7 +9,7 @@ import { setTimeout as pause } from "node:timers/promises"
 
 if (process.platform !== "linux" || !fs.existsSync("/proc")) process.exit(0)
 
-const source = path.resolve(import.meta.dirname, "..")
+const source = path.resolve(import.meta.dirname, "..", "..")
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "gate-stop-"))
 const probe = randomUUID()
 const env = { ...process.env, GATE_STOP_PROBE: probe }
@@ -93,7 +93,7 @@ setTimeout(() => {}, 20000)
 `,
 )
 
-gate = spawn(process.execPath, ["--import", "./gate-fixture.mjs", "scripts/gate.mjs", "--base", "HEAD"], {
+gate = spawn(process.execPath, ["--import", "./gate-fixture.mjs", "tooling/gate/gate.mjs", "--base", "HEAD"], {
   cwd: root,
   env,
 })

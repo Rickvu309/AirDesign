@@ -6,7 +6,7 @@ import path from "node:path"
 import { installHooks, preCommitHook } from "./install-hooks.mjs"
 import { commentLines, formatWhole, unparsed } from "./pre-commit.mjs"
 
-const source = path.resolve(import.meta.dirname, "..")
+const source = path.resolve(import.meta.dirname, "..", "..")
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pre-commit-"))
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" })
 const commit = () => spawnSync("git", ["commit", "-qm", "Format staged files"], { cwd: root, encoding: "utf8" })
@@ -23,11 +23,15 @@ try {
   git("config", "user.name", "Fixture")
   git("config", "user.email", "fixture@example.com")
   git("config", "commit.gpgsign", "false")
-  fs.mkdirSync(path.join(root, "scripts"))
-  fs.copyFileSync(path.join(source, "scripts/pre-commit.mjs"), path.join(root, "scripts/pre-commit.mjs"))
+  fs.mkdirSync(path.join(root, "tooling/gate"), { recursive: true })
+  fs.copyFileSync(path.join(source, "tooling/gate/pre-commit.mjs"), path.join(root, "tooling/gate/pre-commit.mjs"))
   fs.copyFileSync(path.join(source, ".oxfmtrc.json"), path.join(root, ".oxfmtrc.json"))
   fs.symlinkSync(path.join(source, "node_modules"), path.join(root, "node_modules"), "dir")
-  fs.symlinkSync(path.join(source, "tooling"), path.join(root, "tooling"), "dir")
+  fs.symlinkSync(
+    path.join(source, "tooling/oxlint-plugin-airdesign"),
+    path.join(root, "tooling/oxlint-plugin-airdesign"),
+    "dir",
+  )
   installHooks(root)
   assert.equal(fs.readFileSync(path.join(root, ".git/hooks/pre-commit"), "utf8"), preCommitHook)
   const file = "home sections.spec.ts"

@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { knowsMain } from "../../scripts/checked.mjs"
+import { knowsMain } from "../gate/checked.mjs"
 
 export const ceilingFile = "packages/taste/files/verdict-ceiling.json"
 const ceilingTest = "packages/taste/src/verdict-ceiling.test.ts"

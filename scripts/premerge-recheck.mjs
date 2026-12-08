@@ -196,7 +196,7 @@ export const scratchGate =
     try {
       const installed = await step("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"])
       const status =
-        installed === 0 ? await step(process.execPath, ["scripts/gate.mjs", "--base", main, "--all"]) : installed
+        installed === 0 ? await step(process.execPath, ["tooling/gate/gate.mjs", "--base", main, "--all"]) : installed
       const drawn = status === 0 && drawings ? { drawings: await step("pnpm", ["skiair:all"]) } : {}
       if (status !== 0 || !verdicts) return { status, output: fs.readFileSync(log, "utf8"), log, ...drawn }
       const judged = await step("pnpm", ["exec", "vitest", "run", verdictTest], {

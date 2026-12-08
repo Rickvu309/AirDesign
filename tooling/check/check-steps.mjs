@@ -272,7 +272,7 @@ const rows = [
     name: "commit-authors",
     kind: "rule",
     command: "node",
-    args: ["scripts/commit-authors.mjs"],
+    args: ["tooling/gate/commit-authors.mjs"],
     preflight: true,
     gate: { order: 7 },
     showOnSuccess: true,
@@ -302,7 +302,7 @@ const rows = [
     preflight: true,
     gate: { order: 12 },
   },
-  { name: "commit-titles", kind: "rule", command: "node", args: ["scripts/commit-titles.mjs"], verdict: "warn" },
+  { name: "commit-titles", kind: "rule", command: "node", args: ["tooling/gate/commit-titles.mjs"], verdict: "warn" },
   { name: "broad-kill", kind: "rule", command: "node", args: ["tooling/worktrees/broad-kill.mjs"] },
   {
     name: "typed-values",

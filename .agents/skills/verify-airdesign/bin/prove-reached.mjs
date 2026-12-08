@@ -150,7 +150,7 @@ const redOnBase = async (ctx, failed) => {
   }
 }
 
-const recordedSeconds = async (repo) => (await fromRepo(repo, "scripts/gate.mjs")).estimatedSeconds(repo)
+const recordedSeconds = async (repo) => (await fromRepo(repo, "tooling/gate/gate.mjs")).estimatedSeconds(repo)
 
 export async function reachedTests(
   ctx,

@@ -14,7 +14,7 @@ import {
 } from "./checked.mjs"
 import { runGate } from "./gate.mjs"
 import { installHooks } from "./install-hooks.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "checked-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))
@@ -38,12 +38,12 @@ const git = (cwd, ...args) => {
 }
 const root = path.join(folder, "repo")
 const remote = path.join(folder, "remote.git")
-fs.mkdirSync(path.join(root, "scripts"), { recursive: true })
+fs.mkdirSync(path.join(root, "tooling/gate"), { recursive: true })
 git(folder, "init", "-q", "--bare", remote)
 git(root, "init", "-q", "-b", "main")
 const here = path.dirname(fileURLToPath(import.meta.url))
 for (const name of ["checked.mjs", "pre-push.mjs"])
-  fs.copyFileSync(path.join(here, name), path.join(root, "scripts", name))
+  fs.copyFileSync(path.join(here, name), path.join(root, "tooling/gate", name))
 fs.writeFileSync(path.join(root, ".gitignore"), "ignored.txt\n")
 fs.writeFileSync(path.join(root, "a.txt"), "one")
 git(root, "add", "-A")

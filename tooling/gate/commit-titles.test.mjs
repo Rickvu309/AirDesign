@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { commitTitle, titleLines } from "./commit-titles.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 same("the title is the first line", commitTitle("Add undo\n\nThe body.\n"), "Add undo")
 same("a message of one line is its title", commitTitle("Add undo\n"), "Add undo")
@@ -26,10 +26,17 @@ same("a title with no blank line after it is listed", titleLines([{ hash, messag
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "commit-titles-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))
 const root = path.join(folder, "repo")
-fs.mkdirSync(path.join(root, "scripts"), { recursive: true })
 const here = path.dirname(fileURLToPath(import.meta.url))
-for (const name of ["checked.mjs", "commit-authors.mjs", "commit-titles.mjs", "title.mjs"])
-  fs.copyFileSync(path.join(here, name), path.join(root, "scripts", name))
+const repo = path.resolve(here, "..", "..")
+for (const file of [
+  "tooling/gate/checked.mjs",
+  "tooling/gate/commit-authors.mjs",
+  "tooling/gate/commit-titles.mjs",
+  "scripts/title.mjs",
+]) {
+  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+  fs.copyFileSync(path.join(repo, file), path.join(root, file))
+}
 const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
 git("init", "-q", "-b", "main")
@@ -48,7 +55,7 @@ const commit = (message, parents = []) =>
       "",
     ].join("\n"),
   }).trim()
-const step = () => spawnSync(process.execPath, ["scripts/commit-titles.mjs"], { cwd: root, encoding: "utf8" })
+const step = () => spawnSync(process.execPath, ["tooling/gate/commit-titles.mjs"], { cwd: root, encoding: "utf8" })
 
 const base = commit(`${"An old paragraph of a title on main that is far too long to read in a list".repeat(2)}.`)
 git("update-ref", "refs/remotes/origin/main", base)

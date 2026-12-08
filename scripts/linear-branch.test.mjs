@@ -26,18 +26,19 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 
 const scratch = (name) => {
   const root = path.join(folder, name)
-  fs.mkdirSync(path.join(root, "scripts"), { recursive: true })
   for (const file of [
-    "checked.mjs",
-    "commit-authors.mjs",
-    "git-files.mjs",
-    "land-git.mjs",
-    "linear-branch.mjs",
-    "pre-push.mjs",
-  ])
-    fs.copyFileSync(path.join(here, file), path.join(root, "scripts", file))
+    "tooling/gate/checked.mjs",
+    "tooling/gate/commit-authors.mjs",
+    "scripts/git-files.mjs",
+    "scripts/land-git.mjs",
+    "scripts/linear-branch.mjs",
+    "tooling/gate/pre-push.mjs",
+  ]) {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+    fs.copyFileSync(path.join(here, "..", file), path.join(root, file))
+  }
   fs.mkdirSync(path.join(root, ".git", "info"), { recursive: true })
-  fs.writeFileSync(path.join(root, ".git", "info", "exclude"), "scripts/\n")
+  fs.writeFileSync(path.join(root, ".git", "info", "exclude"), "scripts/\ntooling/\n")
   const git = (...args) =>
     execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
   const write = (file, text) => fs.writeFileSync(path.join(root, file), text)
@@ -247,7 +248,7 @@ same("and the branch is then linear", step(cli).status, 0)
 same("and says what it replaced", ranCli.stdout.includes("rebuilt"), true)
 
 const prePush = (repo, input) => {
-  const ran = spawnSync(process.execPath, ["scripts/pre-push.mjs"], { cwd: repo.root, encoding: "utf8", input })
+  const ran = spawnSync(process.execPath, ["tooling/gate/pre-push.mjs"], { cwd: repo.root, encoding: "utf8", input })
   return { status: ran.status, err: ran.stderr }
 }
 const pushing = mergeShape("pushing")

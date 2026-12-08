@@ -1,4 +1,4 @@
-import { attributionLine } from "./commit-authors.mjs"
+import { attributionLine } from "../tooling/gate/commit-authors.mjs"
 import fs from "node:fs"
 import { checkSteps, specCache } from "../tooling/check/check-steps.mjs"
 import { failedTests } from "./failed-tests.mjs"

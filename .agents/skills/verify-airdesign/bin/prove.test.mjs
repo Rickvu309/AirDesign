@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { testsFor, unitSecondsBudget } from "../../../../scripts/gate.mjs"
+import { testsFor, unitSecondsBudget } from "../../../../tooling/gate/gate.mjs"
 import { unrecordedSeconds } from "../../../../tooling/timings/spec-seconds.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
@@ -212,7 +212,8 @@ describe("readFacts", () => {
     writeFileSync(path.join(repo, ".gitignore"), "/scripts/generated.test.mjs\n")
     writeFileSync(path.join(repo, "scripts/generated.test.mjs"), 'import { changed } from "./changed.mjs"')
     writeFileSync(path.join(repo, "scripts/source.test.mjs"), 'import { changed } from "./changed.mjs"')
-    writeFileSync(path.join(repo, "scripts/test-reads.mjs"), "export const testReads = () => ({})")
+    mkdirSync(path.join(repo, "tooling/gate"), { recursive: true })
+    writeFileSync(path.join(repo, "tooling/gate/test-reads.mjs"), "export const testReads = () => ({})")
     const git = (...args) => execFileSync("git", args, { cwd: repo, stdio: "pipe" })
     git("init", "-q")
     git("-c", "user.name=proof", "-c", "user.email=proof@example.com", "commit", "-qm", "base", "--allow-empty")
@@ -238,7 +239,8 @@ describe("readFacts", () => {
       mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
       copyFileSync(new URL(`../../../../${file}`, import.meta.url), path.join(repo, file))
     }
-    writeFileSync(path.join(repo, "scripts/test-reads.mjs"), "export const testReads = () => ({})")
+    mkdirSync(path.join(repo, "tooling/gate"), { recursive: true })
+    writeFileSync(path.join(repo, "tooling/gate/test-reads.mjs"), "export const testReads = () => ({})")
     const write = (file, text) => writeFileSync(path.join(repo, "apps/web/src", file), text)
     write("copy/aira-copy.ts", "export const airaCopy = {}")
     write("aira/panel.tsx", 'import { airaCopy } from "@/copy/aira-copy"')

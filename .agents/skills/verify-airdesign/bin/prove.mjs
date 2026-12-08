@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 import { worktreeFiles } from "../../../../scripts/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load } from "./load.mjs"
-import { importGraph } from "../../../../scripts/reached-script-tests.mjs"
+import { importGraph } from "../../../../tooling/gate/reached-script-tests.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { changedFiles, failedTests, rerunCommand, suiteRules } from "./suites.mjs"
 
@@ -54,7 +54,7 @@ export const readFacts = async (repo, against) => {
   const base = git(repo, ["merge-base", against, "HEAD"])
   const { states } = await import("../look/states.mjs")
   const { replays } = await fromRepo(repo, "tooling/test-selection/spec-replays.mjs")
-  const { testReads } = await fromRepo(repo, "scripts/test-reads.mjs")
+  const { testReads } = await fromRepo(repo, "tooling/gate/test-reads.mjs")
   const files = new Set(worktreeFiles(repo))
   return {
     base,
@@ -162,7 +162,7 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
 
   const steps = {
     "unit-tests": async (_step, log) => {
-      const { selectLocalUnitTests, unitSecondsBudget } = await fromRepo(repo, "scripts/gate.mjs")
+      const { selectLocalUnitTests, unitSecondsBudget } = await fromRepo(repo, "tooling/gate/gate.mjs")
       const picked = await selectLocalUnitTests({
         folderRoot: repo,
         base: plan.base,

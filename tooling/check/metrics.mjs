@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, unitShardVariable } from "./check-steps.mjs"
-import { knowsMain } from "../../scripts/checked.mjs"
+import { knowsMain } from "../gate/checked.mjs"
 import { titleLimit } from "../../scripts/title.mjs"
 import { readRun } from "../timings/vitest-metrics.mjs"
 import { worktreeFiles } from "../../scripts/git-files.mjs"
@@ -69,7 +69,7 @@ export const measuredHere = (env) => {
 
 export const timedMetrics = {
   "check-duration": "tooling/check/check.mjs",
-  "gate-duration": "scripts/gate.mjs",
+  "gate-duration": "tooling/gate/gate.mjs",
 }
 
 export const timedOnCi = {
