@@ -1,10 +1,11 @@
 dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 13
+max_public_names: 15
 max_lines: 815
 door:
   index.ts:
+    deck-parts.ts: [DeckParts, deckParts]
     definition.ts: [Definition, DrawPart, InstanceFault, Layer, Part, Parts, Slot, TextSlot]
     expand.ts: [Expanded, expand]
     read-definition.ts: [readDefinition]

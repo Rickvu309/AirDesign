@@ -346,6 +346,7 @@ export const redactionRules = {
   language: "keep",
   origin: "drop",
   bound: boundRule,
+  definitions: "drop",
 } as const satisfies { readonly [K in PropName]: FieldRule }
 
 function redactedValue(field: Field, prop: string, value: unknown): unknown {

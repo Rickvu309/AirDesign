@@ -1,3 +1,4 @@
+import { type DeckDefinitions, type DefinitionWriteKey, definitionLimits, readDefinitions } from "./deck-definitions.js"
 import { readLanguage } from "./language.js"
 import { limits } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
@@ -56,7 +57,12 @@ import { bindable } from "./variables.js"
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
 
-export type Origin = { readonly block: string; readonly props: JsonObject; readonly form?: string }
+export type Origin = {
+  readonly block: string
+  readonly v?: number
+  readonly props: JsonObject
+  readonly form?: string
+}
 export type Bound = Readonly<Record<string, string>>
 
 export type Props = {
@@ -101,9 +107,10 @@ export type Props = {
   readonly language: string
   readonly origin: Origin
   readonly bound: Bound
+  readonly definitions: DeckDefinitions
 }
 export type PropName = keyof Props
-export type WriteKey = PropName | ThemeKey
+export type WriteKey = PropName | ThemeKey | DefinitionWriteKey
 
 export type PropSpec<K extends PropName> = {
   readonly read: (raw: unknown) => Props[K] | Refusal
@@ -111,7 +118,7 @@ export type PropSpec<K extends PropName> = {
 }
 
 export const accepts = {
-  deck: ["type", "name", "theme", "size", "nameFollows", "language"],
+  deck: ["type", "name", "theme", "size", "nameFollows", "language", "definitions"],
   slideRow: ["type", "parent", "name", "hidden"],
   slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped"],
   frame: [
@@ -205,7 +212,10 @@ const readBox = object({
   flipV: boolean,
 })
 export const readDeckSize: Reader<Props["size"]> = object({ w: finite(1, 100_000), h: finite(1, 100_000) })
-const readOrigin = object({ block: words(limits.name, 1), props: jsonObject }, { form: words(limits.name, 1) })
+const readOrigin = object(
+  { block: words(limits.name, 1), props: jsonObject },
+  { v: integer(1, definitionLimits.v), form: words(limits.name, 1) },
+)
 const readName = words(limits.name)
 const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
 const readBound: Reader<Bound> = (raw) => {
@@ -257,6 +267,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   language: spec(readLanguage),
   origin: spec(readOrigin),
   bound: spec(readBound),
+  definitions: spec(readDefinitions),
 }
 
 export function storedShape(): ReadShape {

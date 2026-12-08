@@ -6,7 +6,7 @@ import { sameValue } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
-import { carryDeck, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "../model/index.js"
+import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "../model/index.js"
 import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
 import { parentLanding } from "../model/index.js"
 import type { End } from "../model/index.js"
@@ -15,6 +15,8 @@ import { type Theme, themeKeys, withThemeValue } from "../model/index.js"
 import { deltaOver } from "../model/index.js"
 import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
+import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
+import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -272,11 +274,39 @@ function write(
     stamp(work, id, ["theme", key], landed.rev)
     return undefined
   }
+  if (isDefinitionWriteKey(key)) {
+    const refused = definitionWriteRefusal(node, key, value, known.defines === true, id)
+    if (refused !== undefined) return refused
+    const definitions = withDefinition(
+      propOf(node, "definitions"),
+      entryOf(key),
+      value as DeckDefinitions[string] | null,
+    )
+    setProp(work, node, "definitions", definitions ?? null, landed.rev)
+    stampOne(work, id, key, landed.rev)
+    return undefined
+  }
   setProp(work, node, key as PropName, value, landed.rev)
   if (key === "theme") stamp(work, id, ["theme", ...themeKeys], landed.rev)
   else stampOne(work, id, key, landed.rev)
   if (key === "hidden") work.regrouped = true
   return undefined
+}
+
+function settleDefinitions(work: Working, doom: Doom, landed: Landed): Refusal | undefined {
+  const deck = deckNode({ ...doom, nodes: work.nodes })
+  if (deck === undefined) return undefined
+  const was = propOf(deckNode(doom), "definitions")
+  let held = propOf(deck, "definitions")
+  for (const { prop, value } of landed.writes) {
+    if (!isDefinitionWriteKey(prop) || value !== null) continue
+    const entry = entryOf(prop)
+    const kept = was?.[entry]
+    if (kept === undefined || held?.[entry] !== undefined || !namesDefinition(work.nodes.values(), entry)) continue
+    held = withDefinition(held, entry, kept)
+    setProp(work, work.nodes.get(deck.id)!, "definitions", held ?? null, landed.rev)
+  }
+  return definitionsRefusal(work.nodes, work.nodes.get(deck.id), landed.writes)
 }
 
 function keepLiveEnds(work: Working, doom: Doom, landed: Landed): void {
@@ -306,6 +336,7 @@ export type Known = {
   readonly deck: () => boolean
   readonly partial?: true
   readonly freeing?: true
+  readonly defines?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
 
@@ -420,6 +451,10 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   protect(work, landed)
   const discarded = discardInsertedBlocks(work, doom, landed.writes)
   if (discarded !== undefined) return discarded
+  if (landed.writes.some(({ prop }) => prop === "origin" || isDefinitionWriteKey(prop))) {
+    const refused = settleDefinitions(work, doom, landed)
+    if (refused !== undefined) return refused
+  }
   const landedDoom: Doom = {
     nodes: work.nodes,
     revs: work.revs,

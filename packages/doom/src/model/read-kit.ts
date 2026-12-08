@@ -98,7 +98,7 @@ export type ReadShape = string | number | boolean | readonly ReadShape[] | { rea
 
 const shapes = new WeakMap<Reader<unknown>, () => ReadShape>()
 
-function describe<R extends Reader<unknown>>(read: R, shape: () => ReadShape): R {
+export function describe<R extends Reader<unknown>>(read: R, shape: () => ReadShape): R {
   shapes.set(read, shape)
   return read
 }
@@ -198,21 +198,24 @@ export type JsonObject = { readonly [key: string]: Json }
 
 const jsonDepth = 16
 
-function readJson(raw: unknown, depth: number): Json {
-  if (depth > jsonDepth) return reject("limit")
+function readJson(raw: unknown, depth: number, most: number): Json {
+  if (depth > most) return reject("limit")
   if (raw === null || typeof raw === "boolean") return raw
   if (typeof raw === "number") return Number.isFinite(raw) ? asJsonStores(raw) : reject()
   if (typeof raw === "string") return unsafe.test(raw) ? wrong({ code: "safe-string" }) : raw
-  if (Array.isArray(raw)) return raw.map((each, at) => naming(String(at), () => readJson(each, depth + 1)))
+  if (Array.isArray(raw)) return raw.map((each, at) => naming(String(at), () => readJson(each, depth + 1, most)))
   return Object.fromEntries(
-    Object.entries(plain(raw)).map(([key, each]) => [key, naming(key, () => readJson(each, depth + 1))]),
+    Object.entries(plain(raw)).map(([key, each]) => [key, naming(key, () => readJson(each, depth + 1, most))]),
   )
 }
 
-export const jsonObject: Reader<JsonObject> = describe(
-  (raw) => readJson(plain(raw), 0) as JsonObject,
-  () => ({ json: jsonDepth }),
-)
+export const jsonObjectOf = (most: number): Reader<JsonObject> =>
+  describe(
+    (raw) => readJson(plain(raw), 0, most) as JsonObject,
+    () => ({ json: most }),
+  )
+
+export const jsonObject: Reader<JsonObject> = jsonObjectOf(jsonDepth)
 
 export const matching = (pattern: RegExp, maxLength: number, expect?: Expectation): Reader<string> => {
   const read: Reader<string> = (raw) =>

@@ -1,5 +1,5 @@
 import type { Doom, Landed, Node, Write } from "../model/index.js"
-import { parentOf } from "../model/index.js"
+import { parentOf, propOf } from "../model/index.js"
 import { readLanded } from "../model/index.js"
 import { type NodeId, type Rev, readNodeId, readRev } from "../model/index.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted-roots.js"
@@ -9,6 +9,7 @@ import { lineEndsBack } from "./line-ends-back.js"
 import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
+import { entryOf, isDefinitionWriteKey } from "../model/index.js"
 
 export type Replaced = {
   readonly node: NodeId
@@ -42,7 +43,9 @@ export function valueIn(node: Node | undefined, key: WriteKey): unknown {
   if (node === undefined) return null
   const value = key.startsWith("theme.")
     ? themeValueAt((node as { theme: Theme }).theme, key as ThemeKey)
-    : (node as Record<string, unknown>)[key as PropName]
+    : isDefinitionWriteKey(key)
+      ? propOf(node, "definitions")?.[entryOf(key)]
+      : (node as Record<string, unknown>)[key as PropName]
   return value ?? null
 }
 

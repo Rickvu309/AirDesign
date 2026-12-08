@@ -1,3 +1,4 @@
+export { type DeckParts, deckParts } from "./deck-parts.js"
 export {
   type Definition,
   type DrawPart,

@@ -3,6 +3,8 @@ import type { NodeId } from "./ids.js"
 import { readWrite } from "./read-write.js"
 import { isRefusal } from "./refusal.js"
 import { type Theme, type ThemeKey, themeValueAt, withThemeValue } from "./theme.js"
+import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "./deck-definitions.js"
+import type { JsonObject } from "./read-kit.js"
 
 type Values = Readonly<Record<string, unknown>>
 
@@ -34,15 +36,25 @@ export function sameValue(one: unknown, two: unknown): boolean {
 
 function valueAt(values: Values, key: string): unknown {
   if (key.startsWith("theme.")) return themeValueAt(values.theme as Theme, key as ThemeKey)
+  if (isDefinitionWriteKey(key)) return (values.definitions as DeckDefinitions | undefined)?.[entryOf(key)] ?? null
   return key === "parent" ? values.parent : (values[key] ?? null)
 }
 
 function withValue(values: Values, key: string, value: unknown): Values {
   if (key.startsWith("theme.")) return { ...values, theme: withThemeValue(values.theme as Theme, key as never, value) }
+  if (isDefinitionWriteKey(key)) {
+    const definitions = withDefinition(
+      values.definitions as DeckDefinitions | undefined,
+      entryOf(key),
+      value as JsonObject | null,
+    )
+    return { ...values, definitions }
+  }
   return { ...values, [key]: value }
 }
 
-const propertyOf = (prop: string) => (prop.startsWith("theme") ? "theme" : prop)
+const propertyOf = (prop: string) =>
+  prop.startsWith("theme") ? "theme" : isDefinitionWriteKey(prop) ? "definitions" : prop
 
 export function changingWrites(doom: Doom, writes: readonly Write[]): readonly Write[] {
   const now = new Map<NodeId, Values>()
