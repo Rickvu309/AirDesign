@@ -3,11 +3,11 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { journeyFolder, journeyNameOf, journeySecondsName } from "../tests/journeys/journey-shards.mjs"
-import { knowsMain } from "./checked.mjs"
-import { changedFiles, renamedFiles } from "./git-files.mjs"
+import { journeyFolder, journeyNameOf, journeySecondsName } from "../../tests/journeys/journey-shards.mjs"
+import { knowsMain } from "../../scripts/checked.mjs"
+import { changedFiles, renamedFiles } from "../../scripts/git-files.mjs"
 import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
-import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "./unit-test-files.mjs"
+import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "../../scripts/unit-test-files.mjs"
 import { unitSecondsResult } from "./vitest-metrics.mjs"
 
 export const timingsCommand = "pnpm timings"
@@ -190,7 +190,7 @@ export const firstUnitTimings = (root, base) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   if (process.argv.includes("--check")) {
     if (!knowsMain(root)) {
       console.error("origin/main is missing, so the timing records cannot be judged. Run git fetch origin main.")

@@ -7,9 +7,9 @@ import { parse } from "yaml"
 import { foldTimings, keepCiUnitSeconds } from "./timings.mjs"
 import VitestMetrics, { moduleSeconds, unitSecondsResult } from "./vitest-metrics.mjs"
 import LongestFirst from "./vitest-longest-first.mjs"
-import { readUnitSeconds, testFilesByProject, unitSecondsFile } from "./unit-test-files.mjs"
+import { readUnitSeconds, testFilesByProject, unitSecondsFile } from "../../scripts/unit-test-files.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const files = Object.values(testFilesByProject(root)).flat().sort()
 const recorded = readUnitSeconds(root)
 
@@ -43,7 +43,7 @@ assert.deepEqual(
 )
 
 const ciSteps = parse(fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8")).jobs.check.steps
-const timingsSource = fs.readFileSync(path.join(root, "scripts/timings.mjs"), "utf8")
+const timingsSource = fs.readFileSync(path.join(root, "tooling/timings/timings.mjs"), "utf8")
 const unitUpload = ciSteps.find((step) => (step.with?.name ?? "").startsWith("unit-seconds-"))
 assert.deepEqual(
   [

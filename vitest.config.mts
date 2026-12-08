@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config"
 import { commitVariable } from "./scripts/property-seed.mjs"
 import { requirePinnedNode } from "./scripts/node-version.cjs"
 import { sourceOnly } from "./tooling/vitest/source-only.mjs"
-import LongestFirst from "./scripts/vitest-longest-first.mjs"
+import LongestFirst from "./tooling/timings/vitest-longest-first.mjs"
 import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./tooling/vitest/local-vitest-guard.mjs"
 import { testFilesByProject } from "./scripts/unit-test-files.mjs"
 
@@ -60,7 +60,7 @@ export default defineConfig({
     allowOnly: !process.env.CI,
     env: commit === "" ? {} : { [commitVariable]: commit },
     setupFiles: ["tooling/vitest/vitest-clean-environment.mjs", "tooling/vitest/vitest-assertions.mjs"],
-    reporters: ["default", "scripts/vitest-metrics.mjs"],
+    reporters: ["default", "tooling/timings/vitest-metrics.mjs"],
     projects: [
       {
         extends: true,

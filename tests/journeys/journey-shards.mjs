@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { shardOf } from "../../scripts/check-steps.mjs"
-import { weightedShares } from "../../scripts/spec-seconds.mjs"
+import { weightedShares } from "../../tooling/timings/spec-seconds.mjs"
 
 export const journeyFolder = ".agents/skills/verify-airdesign/journeys/"
 export const journeyNameOf = (file) => /^([a-z0-9-]+)\.mjs$/.exec(file)?.[1]

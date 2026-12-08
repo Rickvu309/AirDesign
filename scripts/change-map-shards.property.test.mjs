@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { checkJobsFor, unitShardBudget as budget } from "./change-map.mjs"
 import { propertyParameters } from "./property-seed.mjs"
-import { weightedShares } from "./spec-seconds.mjs"
+import { weightedShares } from "../tooling/timings/spec-seconds.mjs"
 
 const folders = ["packages/oauth/", "packages/doom/", "apps/api/", "tests/"]
 const pool = folders.flatMap((folder) =>

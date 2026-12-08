@@ -20,8 +20,8 @@ const toy = {
     { name: "checker", dir: "tooling/checker", deps: [] },
   ],
   imports: {
-    "vitest.config.mts": ["scripts/vitest-metrics.mjs"],
-    "scripts/vitest-metrics.mjs": ["scripts/longest-first.mjs"],
+    "vitest.config.mts": ["tooling/timings/vitest-metrics.mjs"],
+    "tooling/timings/vitest-metrics.mjs": ["scripts/longest-first.mjs"],
     "tests/browser/home.spec.ts": ["web", "scripts/browser-helper.mjs"],
     "tests/browser/design-states.spec.ts": [
       "tests/browser/open-screen.ts",
@@ -364,7 +364,7 @@ same(
   held(["tests/browser/launch.ts"]).parts.browser,
   true,
 )
-same("in the repo, a vitest setup file runs everything", held(["scripts/vitest-metrics.mjs"]).everything, true)
+same("in the repo, a vitest setup file runs everything", held(["tooling/timings/vitest-metrics.mjs"]).everything, true)
 same("in the repo, the PR body check is a script alone", on(held(["scripts/pr-body.mjs"])), ["source", "scripts"])
 same(
   "in the repo, a file a script test reads turns on the script tests even when no import links them",

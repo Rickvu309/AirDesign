@@ -35,7 +35,7 @@ cited:
 metadata:
   todo_ceiling: 0
 test_inputs:
-  "{vitest.config.mts,tooling/vitest/vitest-clean-environment.mjs,tooling/vitest/vitest-assertions.mjs,scripts/vitest-metrics.mjs}": "{{apps,packages,tests}/**/*.test.{ts,tsx},tooling/*/src/**/*.test.ts,.agents/skills/**/*.test.mjs}"
+  "{vitest.config.mts,tooling/vitest/vitest-clean-environment.mjs,tooling/vitest/vitest-assertions.mjs,tooling/timings/vitest-metrics.mjs}": "{{apps,packages,tests}/**/*.test.{ts,tsx},tooling/*/src/**/*.test.ts,.agents/skills/**/*.test.mjs}"
   "{apps/api/src/testing/postgres-setup.ts,apps/api/src/platform/testing/painted-font-setup.ts,tooling/vitest/vitest-api-database.mjs}": "apps/api/**/*.test.ts"
   "tooling/vitest/vitest-act-environment.mjs": "packages/render/**/*.test.{ts,tsx}"
   "packages/doom/src/**": "tests/theme-preset-boundary.test.ts"

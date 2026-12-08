@@ -20,7 +20,7 @@ export default defineConfig({
   forbidOnly: onCi(process.env),
   globalTimeout: onCi(process.env) ? 10 * 60_000 : 0,
   ...(workers === undefined ? {} : { workers }),
-  reporter: [["line"], ["./scripts/browser-timings.mjs"]],
+  reporter: [["line"], ["./tooling/timings/browser-timings.mjs"]],
   use: {
     baseURL: previewOrigin(process.env),
     browserName: "chromium",

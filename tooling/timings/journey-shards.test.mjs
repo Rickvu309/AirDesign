@@ -3,8 +3,8 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { fileURLToPath } from "node:url"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
-const journeyFolder = new URL("../.agents/skills/verify-airdesign/journeys/", import.meta.url)
+const root = fileURLToPath(new URL("../..", import.meta.url))
+const journeyFolder = new URL("../../.agents/skills/verify-airdesign/journeys/", import.meta.url)
 const list = (env = {}) =>
   execFileSync(
     process.execPath,

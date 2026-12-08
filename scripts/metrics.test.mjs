@@ -201,7 +201,7 @@ const proveVitest = () => {
         "  test: {",
         '    include: ["sample.test.ts"],',
         `    setupFiles: [${JSON.stringify(path.join(repoRoot, "tooling/vitest/vitest-assertions.mjs"))}],`,
-        `    reporters: ["default", ${JSON.stringify(path.join(repoRoot, "scripts/vitest-metrics.mjs"))}],`,
+        `    reporters: ["default", ${JSON.stringify(path.join(repoRoot, "tooling/timings/vitest-metrics.mjs"))}],`,
         "  },",
         "})",
         "",

@@ -1,5 +1,5 @@
 import path from "node:path"
-import { specFolder, unrecordedSeconds, weightedShares } from "./spec-seconds.mjs"
+import { specFolder, unrecordedSeconds, weightedShares } from "../tooling/timings/spec-seconds.mjs"
 
 export const inBrowser = (file) => file.startsWith(`${specFolder}/`)
 export const browserSpec = (file) => inBrowser(file) && file.endsWith(".spec.ts")

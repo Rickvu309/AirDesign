@@ -40,6 +40,6 @@ const mixed = [spec("api", "api-1", 1), spec("unit", "unit-9", 9), spec("api", "
 if (order(mixed) !== "unit-9 unit-8 api-1 api-2")
   fail(`files leave their project's order or their project's block: ${order(mixed)}`)
 
-const config = readFileSync(new URL("../vitest.config.mts", import.meta.url), "utf8")
+const config = readFileSync(new URL("../../vitest.config.mts", import.meta.url), "utf8")
 if (!/sequence: \{ sequencer: LongestFirst \}/.test(config))
   fail("vitest.config.mts no longer starts the longest projects first")

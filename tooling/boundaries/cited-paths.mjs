@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { drifted } from "../specs/spec-sync.mjs"
-import { timingRecords } from "../../scripts/timings.mjs"
+import { timingRecords } from "../timings/timings.mjs"
 
 export const glossaryFile = "tooling/oxlint-plugin-airdesign/glossary.json"
 

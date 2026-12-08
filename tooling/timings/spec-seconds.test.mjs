@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { browserShares, designScans } from "./check-steps.mjs"
+import { browserShares, designScans } from "../../scripts/check-steps.mjs"
 import {
   foldedSeconds,
   measuredSeconds,
@@ -12,7 +12,7 @@ import {
   weightedShares,
 } from "./spec-seconds.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const placedOnce = (shares, keys) => {
   const placed = shares.flat()

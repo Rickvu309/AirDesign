@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { changesFrom, unitShardVariable } from "./check-steps.mjs"
 import { knowsMain } from "./checked.mjs"
 import { titleLimit } from "./title.mjs"
-import { readRun } from "./vitest-metrics.mjs"
+import { readRun } from "../tooling/timings/vitest-metrics.mjs"
 import { worktreeFiles } from "./git-files.mjs"
 
 export const browserFaults = (root) =>
