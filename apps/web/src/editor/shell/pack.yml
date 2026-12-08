@@ -1,0 +1,59 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/account,
+    apps/web/src/aira,
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/decks,
+    apps/web/src/design,
+    apps/web/src/editing,
+    apps/web/src/editor/canvas-gestures,
+    apps/web/src/editor/deck-session,
+    apps/web/src/editor/design-panel,
+    apps/web/src/editor/grid,
+    apps/web/src/editor/guest,
+    apps/web/src/editor/slide-list,
+    apps/web/src/editor/text,
+    apps/web/src/editor/viewer,
+    apps/web/src/export,
+    apps/web/src/lib,
+    apps/web/src/present,
+    apps/web/src/samples,
+    packages/doom#runtime,
+    packages/doom#testing,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    actions-popover.tsx: [ActionsPanel, idleRun]
+    canvas-anchor.ts: [anchorOffset]
+    canvas-roomed.tsx: [Roomed]
+    canvas.tsx: [CanvasCommands, DoomCanvas]
+    deck-slices.ts: [useDeckAssetUrls, useDeckMeasure]
+    editor-notice.ts: [useEditorNotice]
+    editor-routes.ts: [editorRoutes]
+    editor-start.ts: [EditorStart]
+    editor-toolbar.tsx: [EditorToolbar]
+    grid-live-canvas.tsx: [GridLiveCanvas]
+    grid-shown.ts: [useGridShown]
+    kept-panel.ts: [ShownPanel, useKeptOpen, useKeptPanel]
+    opening-page.tsx: [OpeningPage]
+    panel-toggle.tsx: [PanelToggle]
+    present-menu.tsx: [PresentSplit]
+    resizable-panel.tsx: [ResizablePanel]
+    slides-zoom-menu.tsx: [SlidesZoomMenu]
+    template-mode-sample.ts: [scrubbedTemplateEdit]
+    template-overlays.tsx: [TemplateOverlays, templatePills, useTemplateMode, useTemplateStart]
+    use-aira-tab-title.ts: [useAiraTabTitle]
+    use-aira-target.ts: [useAiraTarget]
+    use-canvas-room.ts: [useCanvasRoom]
+    use-changed-state.ts: [useChangedState]
+    use-current-slide.ts: [useCurrentSlide]
+    use-editing-now.ts: [useEditingNow]
+    use-slide-ids.ts: [useSlideIds]
+    watched.ts: [watchedValue]
+    zoom-menu.tsx: [ZoomMenu]
+max_public_names: 40
+max_lines: 3600

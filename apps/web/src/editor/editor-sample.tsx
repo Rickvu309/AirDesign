@@ -7,7 +7,7 @@ import type { AiraTarget } from "@/aira/aira-target"
 import type { AiraStart } from "@/aira/aira-panel"
 import { sampleDeck } from "@/samples/sample-slides"
 import { Editor } from "./editor"
-import type { EditorStart } from "./editor-start"
+import type { EditorStart } from "./shell/index"
 import type { Saving } from "@/editing/save-shown"
 
 const deck = "sample-deck"

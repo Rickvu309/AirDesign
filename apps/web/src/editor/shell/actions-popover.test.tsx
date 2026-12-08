@@ -3,7 +3,7 @@ import { afterAll, expect, it, vi } from "vitest"
 
 const picked = vi.hoisted(() => ({ current: null as ((file: File) => void) | null }))
 
-vi.mock("./design-panel/picture-picker", () => ({
+vi.mock("../design-panel/picture-picker", () => ({
   pickPicture: (onPicture: (file: File) => void) => {
     picked.current = onPicture
   },

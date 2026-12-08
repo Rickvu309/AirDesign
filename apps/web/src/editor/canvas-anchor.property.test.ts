@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { anchorOffset } from "./canvas-anchor"
+import { anchorOffset } from "./shell/index"
 
 const length = fc.double({ min: -2000, max: 2000, noNaN: true })
 const point = fc.record({ x: length, y: length })

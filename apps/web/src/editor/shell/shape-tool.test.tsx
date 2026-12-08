@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
 import { geometryWords } from "@/copy/geometry-copy"
 import { gridColumns, gridStep, moreShapes, ShapeGrid } from "@/design/shape-grid"
-import { ShapeTrayItems, trayGeometries } from "@/editor/shape-tool"
+import { ShapeTrayItems, trayGeometries } from "./shape-tool"
 
 function tagsOf(markup: string) {
   return [...markup.matchAll(/<button[^>]*>/g)].map((tag) => tag[0])

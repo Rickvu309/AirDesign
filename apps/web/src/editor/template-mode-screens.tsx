@@ -1,5 +1,5 @@
 import { EditorSample, airaSamples } from "@/editor/editor-sample"
-import { scrubbedTemplateEdit } from "@/editor/template-mode-sample"
+import { scrubbedTemplateEdit } from "./shell/index"
 
 export const templateModeRoutes = {
   postExportNudge: "/screens/s51-01-templates-editor-post-export-nudge",

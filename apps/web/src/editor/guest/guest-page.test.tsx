@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { productCopy } from "@/copy/product-copy"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
-import { readGuestDeck, type GuestDeck } from "./viewer/index"
+import { readGuestDeck, type GuestDeck } from "./guest-deck"
 import { GuestView } from "./guest-page"
 
 const reads = vi.hoisted(() => ({ count: 0 }))

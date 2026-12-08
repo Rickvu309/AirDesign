@@ -2,7 +2,7 @@ import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 
 let act: typeof import("react").act
-let ZoomMenu: typeof import("@/editor/zoom-menu").ZoomMenu
+let ZoomMenu: typeof import("./zoom-menu").ZoomMenu
 
 let window: Window & typeof globalThis
 let root: Root | null = null
@@ -57,7 +57,7 @@ beforeAll(async () => {
   window.cancelAnimationFrame = globalThis.cancelAnimationFrame
   act = (await import("react")).act
   createRoot = (await import("react-dom/client")).createRoot
-  ZoomMenu = (await import("@/editor/zoom-menu")).ZoomMenu
+  ZoomMenu = (await import("./zoom-menu")).ZoomMenu
 })
 
 afterEach(() => {

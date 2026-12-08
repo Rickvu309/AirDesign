@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react"
-import type { GridShownZoom } from "./grid/index"
+import type { GridShownZoom } from "../grid/index"
 
 export function useGridShown() {
   const [shown, setShown] = useState<GridShownZoom>({ percent: 25, fit: true, selection: false })
