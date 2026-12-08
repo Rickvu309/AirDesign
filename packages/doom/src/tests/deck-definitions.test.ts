@@ -129,6 +129,27 @@ describe("a deck that carries its own definitions", () => {
     ).toBe(false)
   })
 
+  it("refuses a version on any block but a deck's own, so no product write stores one, and still opens a deck holding one", () => {
+    const doom = sampleDeck()
+    for (const name of ["statement", "Deck/card", "deckcard"]) {
+      const writes = create(
+        block,
+        "frame",
+        ids.slide,
+        { node: block, prop: "box", value: box(10) },
+        { node: block, prop: "origin", value: origin(name, 2) },
+      )
+      expect(applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })).toMatchObject({
+        refused: "shape",
+        node: block,
+        prop: "origin",
+      })
+    }
+    const stored = wire(foldToJson(doom)) as { nodes: Record<string, Record<string, unknown>> }
+    stored.nodes[ids.slide] = { ...stored.nodes[ids.slide], origin: origin("statement", 2) }
+    expect(readFold(stored)).toBeUndefined()
+  })
+
   it("never removes a definition a block names, even a deleted block, and removes one nobody names", () => {
     const start = sampleDeck()
     const held = land(defining(start, [define("deck/card@1", card()), define("deck/card@2", card(2))]), placed(1))

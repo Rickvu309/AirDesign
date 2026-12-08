@@ -19,6 +19,7 @@ export {
   definitionWriteKey,
   entryOf,
   fitsDefinitions,
+  isDeckBlock,
   isDefinitionWriteKey,
   namedDefinition,
   readDefinitionKey,

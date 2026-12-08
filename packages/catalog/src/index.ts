@@ -88,6 +88,7 @@ export {
   formatHeaders,
   olderClient,
   stampFormat,
+  stampedFormat,
   type Newer,
 } from "./deck-format.js"
 export {

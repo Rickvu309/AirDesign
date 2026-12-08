@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes, readDeckId, type DeckId, stampFormat, deckFormat } from "@airdesign/catalog"
+import { doomRoutes, readDeckId, type DeckId, stampFormat, stampedFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { beforeAll, describe, expect, it } from "vitest"
 
@@ -76,7 +76,7 @@ describe("an edit with a read base", () => {
     expect((await logOf(deck)).edits).toEqual([])
     expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
     expect((await post("edit", { deck, edit: command })).json).toEqual({
-      format: deckFormat,
+      format: stampedFormat,
       ok: false,
       refusal: "edit",
       refused: "stale",
@@ -90,7 +90,7 @@ describe("an edit with a read base", () => {
     expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
     expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 3 }))
     expect((await post("edit", { deck, edit: command }, stranger)).json).toEqual({
-      format: deckFormat,
+      format: stampedFormat,
       ok: false,
       refusal: "owner",
     })
@@ -113,7 +113,7 @@ describe("an edit with a read base", () => {
     expect(awaitingWrite).toBe(true)
     try {
       expect((await send(deck, [{ node: startIds.slide, prop: "name", value: "Other" }])).json).toEqual({
-        format: deckFormat,
+        format: stampedFormat,
         ok: true,
         deck,
         rev: 2,
@@ -137,14 +137,14 @@ describe("an edit with a read base", () => {
       stampFormat({ ok: false, refusal: "edit", refused: "stale" }),
     )
     expect((await post("edit", { deck, edit: { ...second, readBase: null } })).json).toEqual({
-      format: deckFormat,
+      format: stampedFormat,
       ok: false,
       refusal: "edit",
       refused: "shape",
     })
     const landed = await post("edit", { deck, edit: first })
-    expect(landed.json).toEqual({ ok: true, deck, rev: 2, format: deckFormat })
-    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: true, deck, rev: 3, format: deckFormat })
+    expect(landed.json).toEqual({ ok: true, deck, rev: 2, format: stampedFormat })
+    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: true, deck, rev: 3, format: stampedFormat })
     expect(doom.deckName(await foldOf(deck))).toBe("Second")
   })
 })

@@ -5,6 +5,7 @@ import {
   descendantsOf,
   entryOf,
   fitsDefinitions,
+  isDeckBlock,
   isDefinitionWriteKey,
   namedDefinition,
   propOf,
@@ -43,7 +44,9 @@ export function definitionsRefusal(
   for (const write of writes) {
     defined ||= isDefinitionWriteKey(write.prop)
     if (write.prop !== "origin") continue
-    const entry = namedDefinition(propOf(nodes.get(write.node), "origin"))
+    const origin = propOf(nodes.get(write.node), "origin")
+    if (origin?.v !== undefined && !isDeckBlock(origin.block)) return refuse("shape", write.node, "origin")
+    const entry = namedDefinition(origin)
     if (entry !== undefined && held?.[entry] === undefined) return refuse("missing", write.node, "origin")
   }
   return defined && deck !== undefined && !fitsDefinitions(held) ? refuse("limit", deck.id, "definitions") : undefined
