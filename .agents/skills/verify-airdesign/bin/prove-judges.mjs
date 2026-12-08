@@ -126,17 +126,9 @@ export const selfEdit = ({ repo, fork }) => {
   return undefined
 }
 
-const judgedSets = ["MOVE", "STORE"]
-
-export const refuseSelfEdit = ({ flags, repo, base, git, out }) => {
-  if (!judgedSets.includes(flags.set)) return undefined
-  const judge = selfEdit({ repo, fork: git(["merge-base", base, "HEAD"]) })
-  if (judge === undefined) return undefined
-  const next = "none: a reviewer reads this change"
-  if (flags.json)
-    out.write(
-      `${JSON.stringify({ set: flags.set, base, verdict: "NOT PROVEN", judge, boxes: [], next, seconds: 0 })}\n`,
-    )
-  else out.write(`prove ${flags.set}: ${judge}, so this change needs a reviewer\nNOT PROVEN\nnext: ${next}\n`)
-  return 1
+export const judgesBox = (ctx) => {
+  const judge = selfEdit({ repo: ctx.repo, fork: ctx.git(["merge-base", ctx.base, "HEAD"]) })
+  if (judge === undefined) return { status: "PASS", evidence: "no file that judges this change is edited" }
+  const rerun = "none: a reviewer reads this change"
+  return { status: "NOT RUN", evidence: `${judge}, so a reviewer reads this change`, rerun }
 }

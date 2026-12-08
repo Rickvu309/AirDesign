@@ -3,8 +3,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { judgingCode, selfEdit } from "./prove-judges.mjs"
-import { proveSetCommand } from "./prove-sets.mjs"
+import { judgesBox, judgingCode, selfEdit } from "./prove-judges.mjs"
+import { rowsOf, verdictOf } from "./prove-sets.mjs"
 
 const pkg = (change = (read) => read) =>
   `${JSON.stringify(
@@ -187,15 +187,27 @@ describe("a change to what judges it", () => {
     expect(selfEdit(changed(edit))).toBeUndefined()
   })
 
-  it("prints which file and NOT PROVEN, and exits as not proven, before any box runs", async () => {
-    changed(() => write(".agents/skills/verify-airdesign/bin/prove.mjs", "export const pass = true\n"))
-    let said = ""
-    const out = { write: (text) => (said += text) }
-    expect(await proveSetCommand(["--set", "MOVE", "--packs", "web", "--base", "main"], { repo, out, err: out })).toBe(
-      1,
-    )
-    expect(said).toBe(
-      "prove MOVE: .agents/skills/verify-airdesign/bin/prove.mjs is part of the code that judges this change, so this change needs a reviewer\nNOT PROVEN\nnext: none: a reviewer reads this change\n",
-    )
+  const boxOf = (edit) => {
+    changed(edit)
+    return judgesBox({ repo, base: "main", git: (args) => git(...args) })
+  }
+
+  it("is the first box of MOVE and STORE, so the other boxes still run and show their evidence", () => {
+    for (const set of ["MOVE", "STORE"]) expect(rowsOf(set)[0].run).toBe(judgesBox)
+  })
+
+  it("leaves the verdict not proven, names the file, and sends the change to a reviewer", () => {
+    const box = boxOf(() => write(".agents/skills/verify-airdesign/bin/prove.mjs", "export const pass = true\n"))
+    expect(box).toEqual({
+      status: "NOT RUN",
+      evidence:
+        ".agents/skills/verify-airdesign/bin/prove.mjs is part of the code that judges this change, so a reviewer reads this change",
+      rerun: "none: a reviewer reads this change",
+    })
+    expect(verdictOf([box, { status: "PASS" }]).verdict).toBe("NOT PROVEN")
+  })
+
+  it("passes a change that edits none of it", () => {
+    expect(boxOf(() => write("apps/web/src/a.tsx", "export const a = 2\n")).status).toBe("PASS")
   })
 })
