@@ -208,6 +208,15 @@ same(
   [on(map(["tooling/checker/src/rules.ts"])), map(["tooling/checker/src/rules.ts"]).unitTests],
   [["source"], ["tooling/checker/"]],
 )
+same(
+  "a tool with unit tests beside its source or tasks runs them and the script tests",
+  [
+    [on(map(["tooling/trial/src/cli.ts"])), map(["tooling/trial/src/cli.ts"]).unitTests],
+    map(["tooling/trial/tasks/three-slides/deck.ts"]).unitTests,
+    map(["tooling/where/where.mjs"]).unitTests,
+  ],
+  [[["source", "scripts"], ["tooling/trial/"]], ["tooling/trial/"], []],
+)
 same("the skill folders under .claude are links to .agents and run nothing", on(map([".claude/skills/x/SKILL.md"])), [])
 same("no change runs nothing", on(map([])), [])
 
