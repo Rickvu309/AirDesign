@@ -1,0 +1,5 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Title"}
+{"node":"m20nb81st4y2:1","prop":"role","value":"title"}
+{"node":"m20nb81st4y2:1","prop":"text","value":{"chars":"Untitled","spans":[],"paras":[{}],"style":"title","resize":"height","alignV":"top"}}

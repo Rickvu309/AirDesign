@@ -206,3 +206,14 @@ test("writes the list the way the formatter lays it out, one name a line once it
     assert.match(read(operationList), /\nexport const operations = \{\n {2}alpha,\n[\s\S]* {2}ping,\n\}\n$/)
   })
 })
+
+test("lists an account operation, defined with defineAccountOperation, beside the deck operations", () => {
+  inScratch(({ root, write, read }) => {
+    write(
+      `${operationFolder}/make-copy.ts`,
+      'export const makeCopy = defineAccountOperation({\n  name: "makeCopy",\n})\n',
+    )
+    writeOperations(root)
+    assert.match(read(operationList), /import \{ makeCopy \} from "\.\/make-copy\.js"/)
+  })
+})

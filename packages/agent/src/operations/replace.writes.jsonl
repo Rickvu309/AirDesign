@@ -1,0 +1,6 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":120,"y":280,"w":1680,"h":43,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:1","prop":"text","value":{"chars":"Revenue grew 12%","spans":[],"paras":[{}],"style":"body","resize":"height","alignV":"top"}}
+{"node":"n:4","prop":"parent","value":null}
