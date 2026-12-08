@@ -10,14 +10,25 @@ import {
   props as doomProps,
   readDefinition,
 } from "@airdesign/doom"
-import { BlockPropertyError, choice, filled, picture, type Property, text } from "../../block-props.js"
+import {
+  BlockPropertyError,
+  choice,
+  filled,
+  icon,
+  list,
+  picture,
+  type Property,
+  records,
+  text,
+} from "../../block-props.js"
 import type { LayoutFrame, Place, PartNode } from "../../block-tree.js"
 import type { Kit } from "../../parts/define-part.js"
 import { parts } from "../../parts/index.js"
 import { type BlockDefinition, type BlockSpec, defineBlock } from "./define-block.js"
 
 type Slot = Definition["props"][string]
-type Words = Readonly<Record<string, Property<string>>>
+type Words = Readonly<Record<string, Property<Value>>>
+type Value = string | readonly string[] | readonly Readonly<Record<string, string>>[]
 type Facts = Omit<BlockSpec<Words, "default">, "name" | "props" | "variants" | "build">
 
 const alias = /^\{[^{}]+\}$/
@@ -25,12 +36,32 @@ const alias = /^\{[^{}]+\}$/
 let known: ReadonlySet<string> | undefined
 const knownParts = () => (known ??= new Set(parts.map(({ name }) => name)))
 
-function propertyOf(name: string, field: string, slot: Slot): Property<string> {
-  if (slot.type === "picture") return picture()
-  if (slot.type === "choice") return choice(slot.options, slot.default)
+function described<T extends Value>(property: Property<T>, said: string | undefined): Property<T> {
+  return said === undefined ? property : { ...property, type: `${property.type}. ${said}` }
+}
+
+function propertyOf(name: string, field: string, slot: Slot): Property<Value> {
+  if (slot.type === "picture") return described(picture(), slot.description)
+  if (slot.type === "icon") return described(icon(slot.default), slot.description)
+  if (slot.type === "choice") return described(choice(slot.options, slot.default), slot.description)
   if (slot.type === "text" && slot.lines === undefined && slot.words === undefined)
-    return slot.required === true ? filled(slot.default) : text(slot.default)
-  throw new Error(`${name}: no block property reads the slot ${field}`)
+    return slot.required === true ? filled(slot.default, slot.description) : text(slot.default, slot.description)
+  if (slot.type === "text") throw new Error(`${name}: no block property reads the slot ${field}`)
+  const count = { min: slot.least ?? 0, max: slot.most }
+  if (typeof slot.of.type === "string") {
+    const item = propertyOf(name, `${field}.of`, slot.of as Slot) as Property<string>
+    return described(list(item, slot.default as readonly string[], slot.most), slot.description)
+  }
+  const fields = Object.fromEntries(
+    Object.entries(slot.of).map(([key, each]) => [
+      key,
+      propertyOf(name, `${field}.of.${key}`, each) as Property<string>,
+    ]),
+  )
+  return described(
+    records(fields, slot.default as readonly Readonly<Record<string, string>>[], count),
+    slot.description,
+  )
 }
 
 const ours = (name: string, where: string) =>
