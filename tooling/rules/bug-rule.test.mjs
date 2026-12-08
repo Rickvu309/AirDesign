@@ -25,8 +25,8 @@ const sample = () => {
   write(root, "apps/node_modules/hidden.ts", "export const saved = 1\n")
   write(root, "packages/kept.ts", "export const saved = 1\n")
   write(root, "packages/edge/boundary-fixtures/hidden.ts", "export const saved = 1\n")
-  write(root, "tooling/rule.js", "export const rule = 1\n")
-  write(root, "tooling/rule.test.js", "export const rule = 1\n")
+  write(root, "tooling/oxlint-plugin-airdesign/rule.js", "export const rule = 1\n")
+  write(root, "tooling/oxlint-plugin-airdesign/rule.test.js", "export const rule = 1\n")
   write(root, "scripts/check.mjs", "export const check = 1\n")
   write(root, "scripts/note.md", "not code\n")
   return root
@@ -51,14 +51,14 @@ if (under.product !== 3 || under.ruleLines !== 1 || under.over) {
 
 const wide = sample()
 write(wide, "apps/more.ts", `${"export const saved = 1\n".repeat(1999)}`)
-write(wide, "tooling/more.js", `${"export const rule = 1\n".repeat(201)}`)
+write(wide, "tooling/oxlint-plugin-airdesign/more.js", `${"export const rule = 1\n".repeat(201)}`)
 track(wide)
 const open = budget(wide)
 if (open.product !== 2002 || open.ruleLines !== 202 || !open.over) {
   throw new Error(`a wide tree must retire a rule\n${JSON.stringify(open)}`)
 }
 const lines = report(open)
-if (!lines.includes("product 2002") || !lines.includes("tooling 202") || !lines.includes("percent 10.1")) {
+if (!lines.includes("product 2002") || !lines.includes("lint rules 202") || !lines.includes("percent 10.1")) {
   throw new Error(`report missed the counts\n${lines.join("\n")}`)
 }
 
@@ -71,9 +71,18 @@ if (proving.product !== 2002 || proving.ruleLines !== 1 || proving.over) {
   throw new Error(`a runner in scripts must not spend the rule budget\n${JSON.stringify(proving)}`)
 }
 
+const tool = sample()
+write(tool, "apps/more.ts", `${"export const saved = 1\n".repeat(1999)}`)
+write(tool, "tooling/land/land.mjs", `${"export const check = 1\n".repeat(5000)}`)
+track(tool)
+const working = budget(tool)
+if (working.product !== 2002 || working.ruleLines !== 1 || working.over) {
+  throw new Error(`a tool in its own tooling folder must not spend the rule budget\n${JSON.stringify(working)}`)
+}
+
 const capped = sample()
 write(capped, "apps/more.ts", `${"export const saved = 1\n".repeat(1997)}`)
-write(capped, "tooling/more.js", `${"export const rule = 1\n".repeat(500)}`)
+write(capped, "tooling/oxlint-plugin-airdesign/more.js", `${"export const rule = 1\n".repeat(500)}`)
 track(capped)
 const resting = budget(capped)
 if (resting.product !== 2000 || resting.over) {
