@@ -7,7 +7,7 @@ description: "Run when choosing a block for a slide: editable blocks by job, wit
 
 ## Find by words
 
-`find({ query, kind? })` in `airdesign_execute` searches blocks, kit pieces, styles and guides by words, such as `find({ query: "funnel with stages" })`. Each of up to 5 hits in `found` gives its `name`, what it is `for`, the call to `use`, and a block's `props` and `guide`. `close` counts the leading hits that fit about as well, so pick among them by `for`; `more` counts the rest. `kind` is `block`, `piece`, `style` or `guide`. Read the pages below when no hit fits.
+`find({ query, kind? })` in `airdesign_execute` finds one block for one slide by words, such as `find({ query: "funnel with stages" })`. To plan a whole deck, read the pages below once instead. It searches blocks, kit pieces, styles and guides. Each of up to 5 hits in `found` gives its `name`, what it is `for`, the call to `use`, a block's `props` and `guide`, and a piece's `size`. `close` counts the leading hits that fit about as well, so pick among them by `for`; `more` counts the rest. When `close` is 0, no hit covers half your words: take a hit only if its `for` fits, and otherwise read the pages below. `kind` is `block`, `piece`, `style` or `guide`.
 
 ## Choose by slide job
 

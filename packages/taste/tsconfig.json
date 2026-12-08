@@ -17,6 +17,7 @@
     "src/blocks/*/*/block.json",
     "src/catalog/find-words.json",
     "src/catalog/find-purposes.json",
+    "src/catalog/find-examples.json",
     "src/catalog/find-asks/*.json",
     "files/procedures/choose-style/styles/*.json",
     "files/maps/*.json",

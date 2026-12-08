@@ -6,6 +6,7 @@ import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
 import { styles, styleText } from "../styles.js"
 import { blockDefinitions } from "./block-names.js"
+import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
 
@@ -18,6 +19,7 @@ export type Unit = {
   readonly kind: FindKind
   readonly name: string
   readonly for: string
+  readonly size?: string
   readonly use: string
   readonly props?: Readonly<Record<string, string>>
   readonly guide?: string
@@ -34,6 +36,7 @@ const weight = {
   name: 6,
   purposeKind: 3,
   purpose: 4,
+  example: 5,
   evidence: 3,
   part: 3,
   guidance: 1.5,
@@ -122,6 +125,10 @@ const oldNames = (name: string) =>
     now === name && old !== name ? [old] : [],
   )
 
+const examples: Readonly<Record<string, readonly string[]>> = findExamples
+
+export const examplesOf = (block: string): readonly string[] => (Object.hasOwn(examples, block) ? examples[block]! : [])
+
 function blockUnits(): readonly Source[] {
   return [...blockDefinitions.values()].map((definition) => {
     const props = Object.fromEntries(Object.entries(definition.props).map(([key, { type }]) => [key, type] as const))
@@ -138,6 +145,7 @@ function blockUnits(): readonly Source[] {
       names: [definition.name, ...oldNames(definition.name)],
       words: [
         [definition.purpose, weight.purpose],
+        ...examplesOf(definition.name).map((ask) => [ask, weight.example] as const),
         ...definition.evidence.map((line) => [line, weight.evidence] as const),
         [definition.guidance ?? "", weight.guidance],
         ...jobs.map((job) => [`${job} ${slideJobDescriptions[job]}`, weight.job] as const),
@@ -157,6 +165,7 @@ function pieceUnits(): readonly Source[] {
   return pieces().map(({ name }) => {
     const said = lines.find((line) => line.startsWith(`- \`kit/${name}\` (`)) ?? ""
     const line = said.replace(/^- `[^`]+` \([^)]*\)\. /, "")
+    const size = /^- `[^`]+` \(([^)]*)\)/.exec(said)?.[1]
     return {
       unit: {
         kind: "piece" as const,
@@ -166,6 +175,7 @@ function pieceUnits(): readonly Source[] {
           .filter((sentence, at) => at === 0 || sentence.startsWith("Place "))
           .join(". ")
           .replace(/\.?$/, "."),
+        ...(size === undefined ? {} : { size }),
         use: `copy({ from: "kit/${name}", parent })`,
         guide: "kit",
       },
@@ -277,7 +287,7 @@ const closeRatio = 0.8
 export function closeOf(hits: readonly Scored[]): number {
   const [top] = hits
   if (top === undefined) return 0
-  if (top.coverage < 0.5) return hits.length
+  if (top.coverage < 0.5) return 0
   const behind = hits.findIndex(({ score }) => score < closeRatio * top.score)
   return behind < 0 ? hits.length : behind
 }
