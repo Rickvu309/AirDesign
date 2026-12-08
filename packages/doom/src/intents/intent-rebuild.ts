@@ -1,4 +1,5 @@
 import { fieldValue } from "../bound.js"
+import { deckOf } from "../deck-of.js"
 import { sameValue } from "../changing-writes.js"
 import { remappedValue } from "../history/copy-writes.js"
 import { childrenOf, parentOf, propOf } from "../doom-walk.js"
@@ -12,9 +13,16 @@ import { labelRenamed, renamedBy } from "../history/rebuild-renames.js"
 import { keptByHand } from "../linked-block.js"
 import type { Bound, PropName, Props } from "../props.js"
 import type { Text } from "../text.js"
+import { type Variables, boundValue } from "../variables.js"
 
 type Tree = { readonly doom: Doom; readonly root: Node; readonly keys: ReadonlyMap<string, Node> }
-type Pair = { readonly current: Node | undefined; readonly base: Node | undefined; readonly next: Node }
+type Pair = {
+  readonly current: Node | undefined
+  readonly base: Node | undefined
+  readonly next: Node
+  readonly set: ReadonlySet<string>
+  readonly follows: (node: Node | undefined, field: string, name: string) => boolean
+}
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
 
@@ -80,25 +88,35 @@ function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): Readonl
   return matches
 }
 
-function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
+type Keep = (now: unknown, was: unknown, wanted: unknown) => boolean
+
+const untouched: Keep = (now, was, wanted) => !sameValue(now, was) && sameValue(was, wanted)
+const changed: Keep = (now, was) => !sameValue(now, was)
+
+function mergedFields<T extends object>(now: T, was: T, wanted: T, keep: Keep): T {
   const field = (from: T, key: string) => (from as Readonly<Record<string, unknown>>)[key]
   const keys = new Set([...Object.keys(now), ...Object.keys(wanted)])
   return Object.fromEntries(
     [...keys].flatMap((key) => {
-      const value = sameValue(field(now, key), field(was, key)) ? field(wanted, key) : field(now, key)
+      const value = keep(field(now, key), field(was, key), field(wanted, key)) ? field(now, key) : field(wanted, key)
       return value === undefined ? [] : [[key, value] as const]
     }),
   ) as T
 }
 
+const plain = (chars: string) => chars.replace(/\s+/gu, " ")
+
 const paraAt = (text: Text, at: number) => text.paras[at] ?? text.paras.at(-1)!
 
-function mergedText(now: Text, was: Text, wanted: Text): Text {
-  const typed = now.chars !== was.chars || !sameValue(now.spans, was.spans)
-  const words = typed ? now : wanted
-  const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at)))
-  return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
+function mergedText(now: Text, was: Text, wanted: Text, keep: Keep): Text {
+  const retyped = plain(now.chars) !== plain(was.chars)
+  const words =
+    retyped || keep([now.chars, now.spans], [was.chars, was.spans], [wanted.chars, wanted.spans]) ? now : wanted
+  const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at), keep))
+  return { ...mergedFields(now, was, wanted, keep), chars: words.chars, spans: words.spans, paras }
 }
+
+const ownedBy = (pair: Pair, prop: PropName, root: boolean) => pair.set.has(prop) || keptByHand(prop, root)
 
 function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
@@ -106,15 +124,18 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
   const was = propOf(pair.base, "bound") ?? {}
   const handSet = (field: string) => {
     const prop = field.split(".")[0] as PropName
-    if (!keptByHand(prop, root)) return false
+    if (!ownedBy(pair, prop, root)) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
     const merged = { [prop]: mergedValue(prop, pair, root, ids) }
     return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
   }
   const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
   const kept = fields.flatMap((field) => {
-    const name = (handSet(field) ? now : next)[field]
-    return name === undefined ? [] : [[field, name] as const]
+    const hand = handSet(field)
+    const name = (hand ? now : next)[field]
+    const left =
+      hand && pair.set.has(field.split(".")[0]!) && name !== undefined && !pair.follows(pair.current, field, name)
+    return name === undefined || left ? [] : [[field, name] as const]
   })
   return kept.length === 0 ? undefined : Object.fromEntries(kept)
 }
@@ -122,14 +143,15 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
 function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
   if (prop === "bound") return mergedBound(pair, root, ids)
   const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
-  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
+  if (pair.current === undefined || pair.base === undefined || !ownedBy(pair, prop, root)) return wanted
+  const keep = pair.set.has(prop) ? changed : untouched
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
-    if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text)
+    if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box, keep)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, keep)
   }
-  return sameValue(now, was) ? wanted : now
+  return keep(now, was, propOf(pair.next, prop)) ? now : wanted
 }
 
 export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebuild" }>): void {
@@ -138,6 +160,20 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const base = treeOf(draft, intent.base, "base")
   const next = treeOf(draft, intent.next, "next")
   if (propOf(next.root, "origin") === undefined) stop("shape", undefined, "next", "form", { code: "block-root" })
+  const seen = draft.reading.read ?? draft.doom
+  const drawn = draft.reading.drawn?.get(target.id)
+  const setHere = (current: Node | undefined): ReadonlySet<string> => {
+    if (current === undefined || seen === draft.doom) return new Set()
+    const then = seen.revs.get(current.id)
+    const revs = [...(draft.doom.revs.get(current.id) ?? [])]
+    return new Set(revs.flatMap(([prop, at]) => (at === then?.get(prop) || drawn?.has(at) === true ? [] : [prop])))
+  }
+  let variables: Variables | undefined
+  const follows = (node: Node | undefined, field: string, name: string) => {
+    const { theme, size } = deckOf(draft.doom)
+    variables ??= draft.placement.variables(theme, size)
+    return sameValue(fieldValue(node, field), boundValue(variables, name, field))
+  }
   const pairs: Pair[] = []
   const ids = new Map<NodeId, NodeId>()
   const kept = new Set<NodeId>()
@@ -158,7 +194,13 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     if (name !== old && onceNext.has(name)) renamedOnce.set(name, renamedOnce.has(name) ? null : was)
   }
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
-    pairs.push({ current, base: was, next: wanted })
+    pairs.push({
+      current,
+      base: was,
+      next: wanted,
+      set: setHere(current),
+      follows,
+    })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
@@ -225,7 +267,6 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   if (dropped.length > 0) findBase(target, base.root)
   const writes = draft.writes
   const first = writes.length
-  const seen = draft.reading.read ?? draft.doom
   for (const each of pairs) {
     const id = ids.get(each.next.id)!
     const root = each.current === target
