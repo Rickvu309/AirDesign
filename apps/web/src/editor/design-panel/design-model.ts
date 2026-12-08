@@ -5,7 +5,7 @@ import { doomControl } from "./design-controls"
 import { borderSections } from "./design-model-border"
 import { fillSections } from "./design-model-fills"
 import { textSections } from "./design-model-text"
-import { kindOf } from "@/design/layer-kind"
+import { kindOf, wordOf } from "@/design/layer-kind"
 import { boxCopy } from "@/copy/box-copy"
 import { geometryCopy } from "@/copy/geometry-copy"
 import { linkCopy } from "@/copy/link-copy"
@@ -85,6 +85,7 @@ export function nodeModel(input: ModelInput): PanelModel {
     node: id,
     nodes: [id],
     kind,
+    word: wordOf(view, id),
     ...(layout !== undefined && layout.mode !== "none" ? { frame: "auto" as const } : {}),
     sections: [
       alignmentSection(),

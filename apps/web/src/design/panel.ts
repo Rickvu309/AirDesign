@@ -4,6 +4,7 @@ import type { Color, NodeId } from "@airdesign/doom"
 import type { CSSProperties, ReactNode } from "react"
 import { optionWord } from "@/copy/option-copy"
 import type { Palette } from "./color-choices"
+import type { LayerWord } from "./layer-kind"
 import { panelSections, type PanelKind } from "./panel-order"
 import { arrange, resolveControl, type ControlKind, type ControlLook } from "./panel-arrangement"
 export type { ControlKind } from "./panel-arrangement"
@@ -93,6 +94,7 @@ export type PanelModel = {
   readonly node: NodeId
   readonly nodes: readonly NodeId[]
   readonly kind: PanelKind
+  readonly word?: LayerWord
   readonly frame?: "auto" | "free"
   readonly selectionKinds?: readonly PanelKind[]
   readonly sections: readonly PanelSection[]
