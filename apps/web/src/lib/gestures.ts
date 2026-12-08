@@ -22,7 +22,7 @@ type Chord = {
 
 export type Keys = Chord & ({ readonly key: string } | { readonly code: string })
 
-export type Pointing = {
+type Pointing = {
   readonly on: "element" | "picture" | "corner" | "edge" | "rotate" | "end" | "crop" | "slide" | "ruler" | "guide"
   readonly drag: boolean
   readonly shift?: true
@@ -33,7 +33,7 @@ export type Pointing = {
   readonly hover?: true
 }
 
-export type GestureRow = {
+type GestureRow = {
   readonly id: string
   readonly group: "select" | "move" | "size" | "arrange" | "tools" | "view" | "history" | "text" | "slides" | "present"
   readonly keys: readonly Keys[]

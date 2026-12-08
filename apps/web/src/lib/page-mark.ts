@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react"
 
-export type PageMark = "own-insets" | "overlay-open"
+type PageMark = "own-insets" | "overlay-open"
 
 const held = new Map<PageMark, number>()
 
