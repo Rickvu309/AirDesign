@@ -10,6 +10,11 @@ import { decodePicture } from "./picture-decode.js"
 import type { Asked, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
+const memoryBytes = Number(process.argv[2]) * 1_048_576
+
+setInterval(() => {
+  if (process.memoryUsage.rss() > memoryBytes) process.kill(process.pid, "SIGKILL")
+}, 25)
 const send = (message: FromPainter) => process.send?.(message)
 const asked = new Map<number, { readonly resolve: (value: unknown) => void; readonly reject: (error: Error) => void }>()
 let nextAsk = 0

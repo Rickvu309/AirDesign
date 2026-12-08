@@ -172,6 +172,49 @@ describe("the server paints a slide when no tab can", () => {
     expect(starved).toMatchObject({ failure: "refused" })
   }, 60_000)
 
+  it("stops a painter past its memory while the API is too busy to look", async () => {
+    const pictures = painter({ memoryMb: 300, ms: 120_000 })
+    const shaded = deckOf(
+      Array.from({ length: 1_000 }, (_, at) => ({
+        type: "shape" as const,
+        props: {
+          box: box(0, 0, 1920, 1080),
+          opacity: 0.5,
+          fills: [
+            {
+              kind: "gradient" as const,
+              shape: at % 2 === 0 ? ("linear" as const) : ("radial" as const),
+              angle: at,
+              stops: Array.from({ length: 16 }, (_, stop) => ({
+                at: stop / 15,
+                color: { var: stop % 2 === 0 ? "accent1" : "accent2" },
+              })),
+            },
+          ],
+        },
+      })),
+    )
+    const before = new Set(childrenOf(process.pid))
+    const shot = pictures.paint(request("deck:busy", shaded.fold, shaded.slide, sources()))
+    const [pid] = childrenOf(process.pid).filter((each) => !before.has(each))
+    const residentMb = () =>
+      Number(/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${String(pid)}/status`, "utf8"))?.[1]) / 1024
+    await expect.poll(residentMb, { timeout: 30_000, interval: 5 }).toBeGreaterThan(200)
+    const busy = new Int32Array(new SharedArrayBuffer(4))
+    const until = performance.now() + 40_000
+    let state = "R"
+    while (state !== "Z" && state !== "gone" && performance.now() < until) {
+      Atomics.wait(busy, 0, 0, 25)
+      try {
+        state = readFileSync(`/proc/${String(pid)}/stat`, "utf8").split(") ")[1]?.[0] ?? "gone"
+      } catch {
+        state = "gone"
+      }
+    }
+    expect(state).toBe("Z")
+    expect(await shot).toMatchObject({ failure: "refused", note: expect.stringContaining("over 300 MB") })
+  }, 60_000)
+
   it("refuses past its queue and paints every slide it took", async () => {
     const pictures = painter({ waiting: 2 })
     const decks = Array.from({ length: 5 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
