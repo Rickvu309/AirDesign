@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { refusedText } from "./text-refused"
+import { refusedText } from "./text/index"
 
 const once = fc.constantFrom("o:1", "o:2", "o:3", "o:4", "o:5", "o:6")
 const draft = doom.textFromMarkdown("Kept words", "body")

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { grow, paint, spot } from "./testing/doom-fixtures"
-import { blankLine } from "./text-blank-line"
+import { blankLine } from "./text/index"
 import { testTheme } from "@airdesign/doom/testing"
 
 const blank = (alignV: doom.Text["alignV"]): doom.Text => ({ ...doom.textFromMarkdown("", "body"), alignV })

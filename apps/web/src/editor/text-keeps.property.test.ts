@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 import { textWithWeight } from "./design-text-values"
-import { baseOf, insertSlice, linkWords, sliceText, toggleMark, toggledList, type Look, type Mark } from "./text-edit"
+import { baseOf, insertSlice, linkWords, sliceText, toggleMark, toggledList, type Look, type Mark } from "./text/index"
 
 const look: fc.Arbitrary<Look> = fc.record(
   {

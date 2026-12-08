@@ -1,0 +1,27 @@
+layer: feature
+dependencies: [apps/web/src/editor/deck-session, apps/web/src/lib, packages/doom#runtime, packages/doom#testing]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    text-blank-line.ts: [blankLine]
+    text-edit.ts:
+      [
+        CaretWords,
+        LinkedWords,
+        Look,
+        Mark,
+        baseOf,
+        insertSlice,
+        linkWords,
+        linkedWords,
+        sliceText,
+        toggleMark,
+        toggledList,
+      ]
+    text-host.tsx: [TextHost]
+    text-leave.ts: [blankTextFor, blankTextOf, draftWrites, holdsPaint, leaveEmptyWrites, leaveWrites]
+    text-refused.ts: [refusedText]
+    use-text-session.ts: [useTextSession]
+max_public_names: 25
+max_lines: 1500

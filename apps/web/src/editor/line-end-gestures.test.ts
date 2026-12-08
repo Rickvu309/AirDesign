@@ -5,7 +5,7 @@ import { ungrouped } from "./canvas-gestures/index"
 import { intentWrites, removeIntents } from "./deck-session/index"
 import { geometryOf } from "@/editing/slide-geometry"
 import { deleteSlides } from "./deck-session/index"
-import { draftWrites, leaveEmptyWrites, leaveWrites } from "./text-leave"
+import { draftWrites, leaveEmptyWrites, leaveWrites } from "./text/index"
 import { testTheme } from "@airdesign/doom/testing"
 
 const id = doom.nodeId
