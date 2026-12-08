@@ -46,7 +46,7 @@ Your work ends when `pnpm land` prints merged, not at queued, waiting or a count
 
 ## The four ways to hurt yourself
 
-Claude Code refuses some of these at the shell (`scripts/refused-commands.mjs`). Codex, agy and other harnesses meet only the git hooks and `pnpm gate`, so hold all four yourself.
+Claude Code refuses some of these at the shell (`tooling/refused-commands/refused-commands.mjs`). Codex, agy and other harnesses meet only the git hooks and `pnpm gate`, so hold all four yourself.
 
 1. **Killing by name.** Never `pkill`, `killall`, or `kill` a PID you found with `ps`, `pgrep`, `lsof` or a path match. Other agents' servers, checks and verify runs share this machine, and their command lines carry the same words as yours. Kill only a PID you started, and stop a verify run with `node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs stop`.
 2. **Sharing a stash.** `git stash` is one stack for every worktree, so a pop can hand you another agent's half-done edit. Never use it. Commit to your own branch instead.
