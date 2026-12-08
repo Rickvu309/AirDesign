@@ -1,6 +1,7 @@
 import { balance } from "./balance.js"
 import { copy } from "./copy.js"
 import { createDeck } from "./create-deck.js"
+import { find } from "./find.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
@@ -28,6 +29,7 @@ export const operations = {
   balance,
   copy,
   createDeck,
+  find,
   get,
   group,
   icons,

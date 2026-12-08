@@ -55,9 +55,9 @@ export const facts: Readonly<Record<string, Fact>> = {
       : `the deck has ${read.problems.length} layout problems: ${JSON.stringify(read.problems).slice(0, 300)}`,
 }
 
-type Session = { readonly origin: string; readonly cookie: string }
+export type Session = { readonly origin: string; readonly cookie: string }
 
-const call = async ({ origin, cookie }: Session, name: string, args: Record<string, unknown>, id: number) => {
+export const call = async ({ origin, cookie }: Session, name: string, args: Record<string, unknown>, id: number) => {
   const response = await fetch(`${origin}/mcp`, {
     method: "POST",
     headers: {
