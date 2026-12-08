@@ -213,12 +213,17 @@ type Released = ReadonlyMap<string, WriteBase | null>
 
 export function releasedBases(was: Queued, keep: readonly doom.Write[]): Released {
   const bases = new Map<string, WriteBase | null>()
+  const wrote = new Map<string, unknown>()
   for (const [index, write] of was.edit.writes.entries()) {
     const key = writeKey(write)
+    wrote.set(key, write.value)
     if (!bases.has(key))
       bases.set(key, { after: was.after[index] ?? null, ...(write.base === undefined ? {} : { base: write.base }) })
   }
-  for (const write of keep) bases.set(writeKey(write), null)
+  for (const write of keep) {
+    const key = writeKey(write)
+    if (!wrote.has(key) || doom.sameValue(wrote.get(key), write.value)) bases.set(key, null)
+  }
   return bases
 }
 

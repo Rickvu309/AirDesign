@@ -1,7 +1,7 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { createDoomDeck } from "./doom-deck.js"
+import { createDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 import { placed as box } from "./testing/offline-tabs.js"

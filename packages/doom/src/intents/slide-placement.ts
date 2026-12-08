@@ -1,7 +1,7 @@
 import type { Doom, Write } from "../model/index.js"
 import { childrenOf, deckNode, parentOf, slidesOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
-import { type Keyed, siblingKeys } from "../model/index.js"
+import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 
 export type SlideGroup = { readonly group: NodeId; readonly slides: readonly NodeId[] }
 
@@ -18,6 +18,7 @@ export function slideGroups(doom: Doom): readonly SlideGroup[] {
 }
 
 function placeAmong(
+  doom: Doom,
   parent: NodeId,
   siblings: readonly Keyed[],
   index: number,
@@ -26,7 +27,7 @@ function placeAmong(
   const { keys, shifted } = siblingKeys(siblings, index, placed.length)
   return [
     ...placed.map((node, offset) => ({ node, prop: "parent" as const, value: { id: parent, at: keys[offset]! } })),
-    ...shifted.map((each) => ({ node: each.id, prop: "parent" as const, value: { id: parent, at: each.at } })),
+    ...shifted.map((each) => shiftWrite(doom, each.id, parent, each.at)),
   ]
 }
 
@@ -64,7 +65,7 @@ export function slidePlacementWrites(doom: Doom, place: SlidePlacement): readonl
       .map((node) => node.id)
       .filter((id) => !held.has(id))
     const index = place.after === null ? 0 : remaining.indexOf(place.after) + 1
-    return placeAmong(place.group, keysOf(doom, remaining), index, place.slides)
+    return placeAmong(doom, place.group, keysOf(doom, remaining), index, place.slides)
   }
   const deck = deckNode(doom)
   if (deck === undefined) return []
@@ -75,11 +76,11 @@ export function slidePlacementWrites(doom: Doom, place: SlidePlacement): readonl
   const offset = place.kind === "moveGroup" && place.side === "before" ? 0 : 1
   const index = anchor === undefined ? remaining.length : anchor === null ? 0 : remaining.indexOf(anchor) + offset
   if (place.kind === "moveGroup" && from === index) return []
-  const placed = placeAmong(deck.id, keysOf(doom, remaining), index, [place.group])
+  const placed = placeAmong(doom, deck.id, keysOf(doom, remaining), index, [place.group])
   if (place.kind === "moveGroup") return placed
   return [
     { node: place.group, prop: "type", value: "slideRow" },
     ...placed,
-    ...placeAmong(place.group, [], 0, place.slides),
+    ...placeAmong(doom, place.group, [], 0, place.slides),
   ]
 }

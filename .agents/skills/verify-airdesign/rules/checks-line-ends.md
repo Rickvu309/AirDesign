@@ -6,7 +6,7 @@ Across two tabs, no line end names a deleted shape, every delete lands, and an u
 
 Known limits:
 
-- A delete from a tab that missed a change to the line's other end writes over that end.
+- A delete from a tab that missed a change to the line's other end writes over that end. Its undo, once the delete has landed, puts the other tab's end back.
 - An end the deck frees, not the device, stays free when the delete is undone.
 - The deck frees an end at the shape's stored box, not its solved auto layout box.
 - A reopened tab sends its queued undo or redo without the per-end ownership the press read.

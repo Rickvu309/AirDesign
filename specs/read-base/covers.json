@@ -5,7 +5,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
       "digest": "baa776d7b515",
-      "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
+      "blob": "25984fc5be11e3150d5092217ad32ac7d257c002"
     },
     {
       "file": "packages/doom/src/model/read-write.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "53cc7b63a6f2",
-      "blob": "7b916553f9a3ec37598bc78888808fad8382b058"
+      "digest": "25a6c2f29d10",
+      "blob": "045c37292228f158e40ed0458f0dcb29ff26abdd"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -29,7 +29,7 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["readGap", "shown", "shownAfter", "queueEdit", "queueEditOn", "dropped"],
       "digest": "08a570ddedfe",
-      "blob": "20502021a1e7ce108e0e6c7b79a97575b49b83a6"
+      "blob": "8aec275f7b19939e4abdd732b79b0026e643c43f"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
@@ -40,14 +40,14 @@
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
-      "digest": "b0d988f4838a",
-      "blob": "037f11417bb47de8ffc10eca02a1c1052243d240"
+      "digest": "5d7bc30c2a2c",
+      "blob": "ea7f329969a75e5ac121a90d2189114ab895337f"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "ac7e84afdc05",
-      "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
+      "blob": "2f1a63315f82c8f4afc2b9e5d1a5d9092ef70e53"
     }
   ]
 }

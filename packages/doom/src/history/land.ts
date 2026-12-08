@@ -36,6 +36,12 @@ export function land(fold: Doom, asked: readonly Write[], by: LandBy): Landing |
   return landCompiled(fold, asked, by)
 }
 
+export const settledStep = (fold: Doom, writes: readonly Write[]): readonly Write[] => [
+  ...writes,
+  ...detachingWrites(fold, writes),
+  ...unboundWrites(fold, writes),
+]
+
 export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): Landing | Refusal {
   const edit = (writes: readonly Write[]): Edit => ({
     once: by.once,
@@ -45,8 +51,7 @@ export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): L
     ...(by.phase === undefined ? {} : { phase: by.phase }),
   })
   const settled = (writes: readonly Write[]) => {
-    const freed = freeLineEnds(fold, writes, by.measure, by.seen)
-    return [...freed, ...detachingWrites(fold, freed), ...unboundWrites(fold, freed)]
+    return settledStep(fold, freeLineEnds(fold, writes, by.measure, by.seen))
   }
   const given = changingWrites(fold, asked)
   const own = given.length === 0 ? given : settled(given)

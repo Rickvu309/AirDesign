@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { orderKeyBetween } from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
+import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 

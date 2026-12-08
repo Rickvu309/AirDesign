@@ -1,5 +1,4 @@
 import { fieldValue } from "../model/index.js"
-import { deckOf } from "../model/index.js"
 import { sameValue } from "../model/index.js"
 import { remappedValue } from "../history/index.js"
 import { childrenOf, parentOf, propOf } from "../model/index.js"
@@ -13,15 +12,12 @@ import { labelRenamed, renamedBy } from "../history/index.js"
 import { keptByHand } from "../model/index.js"
 import type { Bound, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
-import { type Variables, boundValue } from "../model/index.js"
 
 type Tree = { readonly doom: Doom; readonly root: Node; readonly keys: ReadonlyMap<string, Node> }
 type Pair = {
   readonly current: Node | undefined
   readonly base: Node | undefined
   readonly next: Node
-  readonly set: ReadonlySet<string>
-  readonly follows: (node: Node | undefined, field: string, name: string) => boolean
 }
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
@@ -103,16 +99,14 @@ const plain = (chars: string) => chars.replace(/\s+/gu, " ")
 
 const paraAt = (text: Text, at: number) => text.paras[at] ?? text.paras.at(-1)!
 
-function mergedText(now: Text, was: Text, wanted: Text, set: boolean): Text {
+function mergedText(now: Text, was: Text, wanted: Text): Text {
   const retyped = plain(now.chars) !== plain(was.chars)
-  const redrawn = !set && plain(was.chars) !== plain(wanted.chars)
+  const redrawn = plain(was.chars) !== plain(wanted.chars)
   const styled = !sameValue([now.chars, now.spans], [was.chars, was.spans])
   const words = retyped || (styled && !redrawn) ? now : wanted
   const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at)))
   return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
 }
-
-const ownedBy = (pair: Pair, prop: PropName, root: boolean) => pair.set.has(prop) || keptByHand(prop, root)
 
 function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
@@ -120,18 +114,15 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
   const was = propOf(pair.base, "bound") ?? {}
   const handSet = (field: string) => {
     const prop = field.split(".")[0] as PropName
-    if (!ownedBy(pair, prop, root)) return false
+    if (!keptByHand(prop, root)) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
     const merged = { [prop]: mergedValue(prop, pair, root, ids) }
     return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
   }
   const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
   const kept = fields.flatMap((field) => {
-    const hand = handSet(field)
-    const name = (hand ? now : next)[field]
-    const left =
-      hand && pair.set.has(field.split(".")[0]!) && name !== undefined && !pair.follows(pair.current, field, name)
-    return name === undefined || left ? [] : [[field, name] as const]
+    const name = (handSet(field) ? now : next)[field]
+    return name === undefined ? [] : [[field, name] as const]
   })
   return kept.length === 0 ? undefined : Object.fromEntries(kept)
 }
@@ -139,14 +130,14 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
 function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
   if (prop === "bound") return mergedBound(pair, root, ids)
   const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
-  if (pair.current === undefined || pair.base === undefined || !ownedBy(pair, prop, root)) return wanted
+  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
     if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, pair.set.has(prop))
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text)
   }
-  const redrawn = prop === "text" && !pair.set.has(prop) && !sameValue(was, propOf(pair.next, prop))
+  const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
   return sameValue(now, was) || redrawn ? wanted : now
 }
 
@@ -157,19 +148,6 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const next = treeOf(draft, intent.next, "next")
   if (propOf(next.root, "origin") === undefined) stop("shape", undefined, "next", "form", { code: "block-root" })
   const seen = draft.reading.read ?? draft.doom
-  const drawn = draft.reading.drawn?.get(target.id)
-  const setHere = (current: Node | undefined): ReadonlySet<string> => {
-    if (current === undefined || seen === draft.doom) return new Set()
-    const then = seen.revs.get(current.id)
-    const revs = [...(draft.doom.revs.get(current.id) ?? [])]
-    return new Set(revs.flatMap(([prop, at]) => (at === then?.get(prop) || drawn?.has(at) === true ? [] : [prop])))
-  }
-  let variables: Variables | undefined
-  const follows = (node: Node | undefined, field: string, name: string) => {
-    const { theme, size } = deckOf(draft.doom)
-    variables ??= draft.placement.variables(theme, size)
-    return sameValue(fieldValue(node, field), boundValue(variables, name, field))
-  }
   const pairs: Pair[] = []
   const ids = new Map<NodeId, NodeId>()
   const kept = new Set<NodeId>()
@@ -190,13 +168,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     if (name !== old && onceNext.has(name)) renamedOnce.set(name, renamedOnce.has(name) ? null : was)
   }
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
-    pairs.push({
-      current,
-      base: was,
-      next: wanted,
-      set: setHere(current),
-      follows,
-    })
+    pairs.push({ current, base: was, next: wanted })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)

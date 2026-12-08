@@ -1,4 +1,4 @@
-import { readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
+import { runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { startRules, variablesOf } from "@airdesign/taste"
 import {
@@ -21,7 +21,6 @@ import type {
   DoomDeck,
   DoomOptions,
   Notice,
-  Opened,
   Refused,
   Sent,
   Synced,
@@ -34,55 +33,26 @@ import { watchNewer } from "./doom-newer.js"
 import { dropNotices, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
-import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
+import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
 import { runInLog } from "./run-log.js"
 import { watchedRunsOf } from "./watched-runs.js"
-import { catchingUpResolves, onStanding, pressedOn, remember, type Pressed } from "./turn-replay.js"
+import {
+  catchingUpResolves,
+  type Laid,
+  onStanding,
+  pressedOn,
+  relayDue,
+  relayLanded,
+  remember,
+  type Pressed,
+} from "./turn-replay.js"
 
 export type { DoomDeck } from "./doom-deck-types.js"
 
 const estimate = doom.measureWith({})
 
-export async function createDoomDeck(remote: DoomRemote, deck: string, options: DoomOptions = {}): Promise<Opened> {
-  return start(remote, deck, "create", options)
-}
-
-export async function openDoomDeck(remote: DoomRemote, deck: string, options: DoomOptions = {}): Promise<Opened> {
-  return start(remote, deck, "open", options)
-}
-
-async function start(remote: DoomRemote, raw: string, how: "create" | "open", options: DoomOptions): Promise<Opened> {
-  const id = readDeckId(raw)
-  if (!id.ok) return { ok: false, refusal: "deck" }
-  const storage = options.storage ?? deviceStorage(id.deck)
-  const kept = await storage.read().catch(() => undefined)
-  if (how === "open" && kept?.fold !== undefined)
-    return {
-      ok: true,
-      deck: connected(
-        remote,
-        id.deck,
-        kept.fold,
-        kept.queue,
-        storage,
-        options,
-        kept.role ?? (kept.queue.length > 0 ? "can-edit" : undefined),
-      ),
-    }
-  const answer =
-    how === "open"
-      ? await remote.open({ deck: id.deck, ...openAsk(kept?.queue ?? []) })
-      : await remote.create({ deck: id.deck, ...(options.source === undefined ? {} : { source: options.source }) })
-  if (!answer.ok && answer.refusal === "deck") await storage.drop().catch(() => undefined)
-  if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
-  const queue = kept?.queue ?? []
-  const role = answer.role ?? (how === "create" ? "owner" : undefined)
-  await storage.write({ fold: answer.fold, queue, ...(role === undefined ? {} : { role }) }).catch(() => undefined)
-  return { ok: true, deck: connected(remote, id.deck, answer.fold, queue, storage, options, role) }
-}
-
-function connected(
+export function connected(
   wire: DoomRemote,
   deck: DeckId,
   first: doom.Doom,
@@ -103,6 +73,7 @@ function connected(
   let undoSteps: Step[] = []
   let redoSteps: Step[] = []
   const turned = new Map<string, Pressed>()
+  const relaid = new Set<string>()
   let notices: readonly Notice[] = []
   const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
   let rebuildNotice = firstQueue.findLast(({ edit }) => lostBlockEdits(edit))?.edit.once ?? null
@@ -184,12 +155,15 @@ function connected(
 
   function apply(edits: readonly unknown[]): boolean {
     let droppedAt = rebuildNotice
+    const laid: Laid = new Map()
     const next = foldCaught(server, edits, (run, edit, before) => {
       watched.watch(run, edit, before)
       if (lostBlockEdits(edit)) droppedAt = edit.once
+      laid.set(edit.once, { before, writes: edit.writes })
     })
     if (next === undefined) return false
     rebuildNotice = droppedAt
+    ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
     if (next !== server) adopt(next)
     return true
   }
@@ -279,6 +253,10 @@ function connected(
           await save({ queue })
           tell()
         }
+        continue
+      }
+      if (relayDue(turned, relaid, once) && (await standOnly(once)) && queue[0] !== head) {
+        await save({ queue })
         continue
       }
       let answer

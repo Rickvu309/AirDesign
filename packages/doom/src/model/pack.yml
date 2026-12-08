@@ -130,7 +130,7 @@ door:
         ResolvedRun,
         ResolvedText,
       ]
-    sibling-keys.ts: [Keyed, siblingKeys]
+    sibling-keys.ts: [Keyed, shiftWrite, siblingKeys]
     slide-key.ts: [slideKeyText]
     stroke-dash.ts: [strokeDash]
     text-faces.ts: [Face, FaceNeeds, doomFaces]

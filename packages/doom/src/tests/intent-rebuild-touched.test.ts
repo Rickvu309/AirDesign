@@ -81,7 +81,7 @@ describe("a rebuild takes the fields its data change touches", () => {
     expect(propOf(rebuilt.nodes.get(value), "fills")).toEqual(solid("accent3"))
   })
 
-  it("keeps values set in the same edit as a data change, in either order, and lets them leave their variables", () => {
+  it("ends an edit of a data change and a look the block does not keep as the two edits would end apart, in either order", () => {
     const piece = (fill: "accent1" | "accent2", label: string): TreeNode => {
       const tree = kpi({ value: "42", label })
       const bound = { radius: "radius.card", opacity: "opacity.200" }
@@ -95,20 +95,29 @@ describe("a rebuild takes the fields its data change touches", () => {
       next: piece("accent2", "Net revenue"),
     }
     const set: Intent = { op: "update", target: root, radius: 10, opacity: 0.9, fill: "accent3" }
-    for (const intents of [
-      [redraw, set],
-      [set, redraw],
-    ]) {
-      const after = inOneEdit(doom, intents)
-      const block = after.nodes.get(root)
-      expect([propOf(block, "radius"), propOf(block, "opacity"), propOf(block, "fills")]).toEqual([
-        10,
-        0.9,
-        solid("accent3"),
-      ])
-      expect(propOf(block, "bound")).toBeUndefined()
-      expect(textOf(after, layer(after, root, "Figures", "Label"))).toBe("Net revenue")
-    }
+
+    const together = inOneEdit(doom, [redraw, set])
+    const apart = inOneEdit(inOneEdit(doom, [redraw]), [set])
+    expect(shapeOf(together, root)).toEqual(shapeOf(apart, root))
+    const block = together.nodes.get(root)
+    expect([propOf(block, "radius"), propOf(block, "opacity"), propOf(block, "fills")]).toEqual([
+      10,
+      0.9,
+      solid("accent3"),
+    ])
+    expect([propOf(block, "bound"), propOf(block, "origin")]).toEqual([undefined, undefined])
+    expect(textOf(together, layer(together, root, "Figures", "Label"))).toBe("Net revenue")
+
+    const by = { author: person, once: "set-first", measure, starts, mint: minter("r"), placement }
+    expect(compileIntents(doom, [set, redraw], by)).toMatchObject({
+      refused: "shape",
+      expect: { code: "block-root" },
+      at: 1,
+    })
+    expect(compileIntents(inOneEdit(doom, [set]), [redraw], by)).toMatchObject({
+      refused: "shape",
+      expect: { code: "block-root" },
+    })
   })
 
   it("draws the last data when one edit changes a block's data three times", () => {

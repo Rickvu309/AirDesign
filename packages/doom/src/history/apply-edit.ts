@@ -2,6 +2,7 @@ import type { RevisionKey } from "../model/index.js"
 import { limits } from "../model/index.js"
 import type { NodeId, Rev } from "../model/index.js"
 import { type NodeType, type PropName, holds, props } from "../model/index.js"
+import { sameValue } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
@@ -203,6 +204,11 @@ function guardRun(work: Working, landed: Landed): Refusal | undefined {
   return run?.phase === "running" && run.agent === author.id ? undefined : refuse("run-fenced")
 }
 
+function holdsAlready(node: Node, read: Write): boolean {
+  if (read.prop.startsWith("theme") || read.blockUndo !== undefined) return false
+  return sameValue((node as unknown as Readonly<Record<string, unknown>>)[read.prop] ?? null, read.value ?? null)
+}
+
 function write(
   work: Working,
   doom: Doom,
@@ -235,7 +241,8 @@ function write(
   const was = doom.revs.get(id)?.get(key)
   if (was !== undefined) {
     const spec = key.startsWith("theme.") ? undefined : props[key as PropName]
-    if (read.base === undefined ? spec?.conflict === "base" : read.base < was) return refuse("stale", id, key)
+    const stale = read.base === undefined ? spec?.conflict === "base" : read.base < was
+    if (stale && !holdsAlready(node, read)) return refuse("stale", id, key)
   }
 
   if (key === "parent") {

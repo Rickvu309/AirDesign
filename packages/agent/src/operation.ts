@@ -14,6 +14,7 @@ export type OperationContext = {
   ) => Promise<readonly doom.NodeId[]>
   readonly step: (intent: doom.Intent) => Promise<readonly doom.NodeId[]>
   readonly refuse: (answer: Answer) => never
+  readonly detached: (node: doom.NodeId) => string
   readonly screenshot: (slide: doom.NodeId) => void
   readonly laid: (slides: readonly doom.NodeId[]) => Promise<Laid>
   readonly fetches: boolean

@@ -1,13 +1,19 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
 import { queueEditOn, releaseBases, releasedBases, shownAfter, type Queued } from "./doom-queue.js"
+import { relaySteps, type Step } from "./doom-steps.js"
 
 const setAside: ReadonlySet<doom.Refusal["refused"]> = new Set(["shape", "limit", "person", "run-fenced", "last-slide"])
 
 export const catchingUpResolves = (refused: doom.Refusal["refused"]): boolean => !setAside.has(refused)
 
 type Turn = Exclude<doom.Undoable, { readonly pressed: doom.Pressed }>
-export type Pressed = Omit<doom.Pressed, "writes"> & { readonly owned: readonly string[]; readonly block?: Turn }
+export type Pressed = Omit<doom.Pressed, "writes"> & {
+  readonly owned: readonly string[]
+  readonly block?: Turn
+  readonly turn?: Turn
+  readonly landedOn?: doom.Doom
+}
 
 export const pressedOn = (
   server: doom.Doom,
@@ -25,7 +31,33 @@ export const pressedOn = (
   ),
   owned,
   ...(turn !== undefined && writes.some((write) => write.blockUndo === "discard") ? { block: turn } : {}),
+  ...(turn !== undefined && "step" in turn ? { turn } : {}),
 })
+
+export type Laid = Map<string, { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }>
+
+export function relayLanded(
+  turned: Map<string, Pressed>,
+  laid: Laid,
+  undo: Step[],
+  redo: Step[],
+): readonly [Step[], Step[]] {
+  if (laid.size === 0) return [undo, redo]
+  for (const [name, pressed] of turned) {
+    const first =
+      pressed.owned[0] ?? (pressed.turn !== undefined && "step" in pressed.turn ? pressed.turn.step.once : undefined)
+    const step =
+      pressed.turn !== undefined && "step" in pressed.turn && first !== undefined ? laid.get(first) : undefined
+    if (step !== undefined) turned.set(name, { ...pressed, landedOn: step.before })
+  }
+  return [relaySteps(undo, laid), relaySteps(redo, laid)]
+}
+
+export function relayDue(turned: ReadonlyMap<string, Pressed>, relaid: Set<string>, once: string): boolean {
+  if (turned.get(once)?.landedOn === undefined || relaid.has(once)) return false
+  relaid.add(once)
+  return true
+}
 
 export function remember<T>(turned: Map<string, T>, once: string, pressed: T) {
   turned.set(once, pressed)
@@ -72,7 +104,8 @@ export async function onStanding(
     const rev = server.onces.get(name)
     if (rev !== undefined) headOwned.add(rev)
   }
-  const block = pressed.block
+  const relaid = pressed.landedOn === undefined ? undefined : pressed.turn
+  const block = pressed.block ?? (relaid === undefined ? undefined : { ...relaid, before: pressed.landedOn! })
   const at = block !== undefined && "step" in block ? server.onces.get(block.step.once) : undefined
   const turn =
     at !== undefined && block !== undefined && "step" in block ? { ...block, step: { ...block.step, rev: at } } : block

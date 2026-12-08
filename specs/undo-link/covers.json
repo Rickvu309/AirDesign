@@ -1,0 +1,29 @@
+{
+  "check": "checks-undo-offline.md#undo-link",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["connected"],
+      "digest": "25a6c2f29d10",
+      "blob": "869b4e6666cb8781a2fe89336fc9c039a9a9a1a2"
+    },
+    {
+      "file": "packages/live/src/turn-replay.ts",
+      "names": ["pressedOn", "relayLanded", "relayDue", "onStanding"],
+      "digest": "1e4eb76cd0d8",
+      "blob": "5fb39fe047c1ba14ea7dc13df2b23202806c1fb0"
+    },
+    {
+      "file": "packages/live/src/doom-queue.ts",
+      "names": ["landed", "releasedBases", "releaseBases"],
+      "digest": "3fba2d60a484",
+      "blob": "8aec275f7b19939e4abdd732b79b0026e643c43f"
+    },
+    {
+      "file": "packages/doom/src/history/invert.ts",
+      "names": ["invert"],
+      "digest": "fbe6f374f6b1",
+      "blob": "8dce30b900d2f99837b8b18c0740b8bdd104ee85"
+    }
+  ]
+}

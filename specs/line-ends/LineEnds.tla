@@ -86,7 +86,8 @@ Delete ==
   /\ told' = "none"
   /\ UNCHANGED <<xOn, xBox, s, e, gB, atDel, other, seen, from, kb, qb, gbw, sb, eb, gbb, rsb, reb, preb>>
 
-\* Undo the delete in slot a: put X back and each end that still holds what the delete wrote.
+\* Undo the delete in slot a: put X back and each end that still holds what the delete wrote. Once slot a lands, the
+\* tab learns the start and end the server held just before it (rsa, rea), and works a queued undo out again from them.
 Undo ==
   /\ ka = "del" /\ qa \in {"queued", "landed"} /\ kb = "none"
   /\ UNCHANGED <<xOn, xBox, s, e, gB, atDel, other, seen, from, ka, qa, ga, sa, ea, gba, rsa, rea, prea>>
@@ -153,8 +154,13 @@ SendA ==
   /\ qa = "queued"
   /\ IF ~Refused(ga, gba)
        THEN /\ Lands(ka, ga, sa, ea) /\ qa' = "landed" /\ told' = "none"
-            /\ gbb' = (IF gbb = "a" THEN Settled ELSE gbb)
-            /\ UNCHANGED <<xBox, other, from, ka, ga, sa, ea, gba, rsa, rea, prea, kb, qb, gbw, sb, eb, rsb, reb, preb>>
+            /\ rsa' = s /\ rea' = e
+            /\ IF qb = "queued" /\ kb = "undo"
+                 THEN LET ns == Back(s', sa, s)
+                          ne == Back(e', ea, e)
+                      IN gbw' = (ga /\ <<ns, ne>> # <<s', e'>>) /\ sb' = ns /\ eb' = ne /\ gbb' = Settled
+                 ELSE UNCHANGED <<gbw, sb, eb>> /\ gbb' = (IF gbb = "a" THEN Settled ELSE gbb)
+            /\ UNCHANGED <<xBox, other, from, ka, ga, sa, ea, gba, prea, kb, qb, rsb, reb, preb>>
        ELSE LET w == Again(ka, ga, sa, ea, rsa, rea, prea) IN
          IF ka = "redo" /\ w.changed /\ ~Refused(w.g, w.gb)
            THEN /\ Lands(ka, w.g, w.s, w.e) /\ qa' = "landed" /\ told' = "none"

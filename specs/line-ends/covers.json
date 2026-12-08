@@ -4,32 +4,32 @@
     {
       "file": "packages/doom/src/history/lost-ends.ts",
       "names": ["*"],
-      "digest": "50976c81b4e2",
-      "blob": "4842e7ca093c8f8373c4f5c3b05f9e985955255b"
+      "digest": "d712100d138e",
+      "blob": "c209a561bc00892f622048ec487c2b4eff1039ca"
     },
     {
       "file": "packages/doom/src/history/freed-line-ends.ts",
       "names": ["paintedBack", "freedEnds", "leftBy", "freeLineEnds"],
       "digest": "36f4b92ae417",
-      "blob": "4a6e1a10c11c6d59669ba5607d75745079b9f76f"
+      "blob": "6b81c6b3db0ca843294450621ca9ae9d9e4f922e"
     },
     {
       "file": "packages/doom/src/history/line-ends-back.ts",
       "names": ["lineEndsBack"],
       "digest": "858ace0058a5",
-      "blob": "aaf2ec7c707f7e77de693425e1613dacdda57268"
+      "blob": "ce0a2cfd2aa45e53a9adca0f49a1ec2b59415469"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["pressedOn"],
-      "digest": "88a4dfe5455d",
-      "blob": "870fba1c0d1cadcf893e8a50531885d0bcfe8b2c"
+      "digest": "6f9d925602f5",
+      "blob": "fd83231246c5becdf0f02981d764521ec42aacf2"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["endsOnly", "onStandingOnly", "undo"],
       "digest": "ef632306f50e",
-      "blob": "7e6c96a989f9d6be25493ef9c4dd0d2a28fb58f1"
+      "blob": "2b468f04630c3bf0a91aa190d252c861262e8c89"
     }
   ]
 }

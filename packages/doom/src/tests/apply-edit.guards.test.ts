@@ -57,9 +57,17 @@ describe("compare and set", () => {
     const doom = sampleDeck()
     refusedWith(tryLand(doom, [{ node: ids.title, prop: "text", value: textOf("B") }]), "stale", ids.title, "text")
     const filled = land(doom, [{ node: ids.card, prop: "fills", value: [] }])
-    refusedWith(tryLand(filled, [{ node: ids.card, prop: "fills", value: [] }]), "stale", ids.card, "fills")
+    const solid = [{ kind: "solid" as const, color: { var: "accent1" as const } }]
+    refusedWith(tryLand(filled, [{ node: ids.card, prop: "fills", value: solid }]), "stale", ids.card, "fills")
     const noted = land(doom, [{ node: ids.slide, prop: "notes", value: textOf("n") }])
     refusedWith(tryLand(noted, [{ node: ids.slide, prop: "notes", value: textOf("m") }]), "stale", ids.slide, "notes")
+  })
+
+  it("lands a write with an old base or none when it sets the value the prop already holds", () => {
+    const filled = land(sampleDeck(), [{ node: ids.card, prop: "fills", value: [] }])
+    const older = rev(revOf(filled, ids.card, "fills")! - 1)
+    expect(isRefusal(tryLand(filled, [{ node: ids.card, prop: "fills", value: [] }]))).toBe(false)
+    expect(isRefusal(tryLand(filled, [{ node: ids.card, prop: "fills", value: [], base: older }]))).toBe(false)
   })
 
   it("lets a first write of a guarded prop name no base", () => {

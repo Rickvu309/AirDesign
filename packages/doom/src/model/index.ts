@@ -199,7 +199,7 @@ export {
   type ResolvedRun,
   type ResolvedText,
 } from "./resolved.js"
-export { type Keyed, siblingKeys } from "./sibling-keys.js"
+export { type Keyed, shiftWrite, siblingKeys } from "./sibling-keys.js"
 export { slideKeyText } from "./slide-key.js"
 export { strokeDash } from "./stroke-dash.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"

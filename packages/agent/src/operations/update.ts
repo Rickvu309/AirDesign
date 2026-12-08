@@ -6,9 +6,6 @@ import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { defineOperation } from "../operation.js"
 
-const detachedNote =
-  "Choose a block to update its props. This layer is not one, or an edit to a layer inside it detached it."
-
 const looks: readonly string[] = doom.lookNames
 
 export const update = defineOperation({
@@ -27,7 +24,7 @@ export const update = defineOperation({
       return at.refuse(refused("field", { field: extra, note: `Set ${extra} in a separate update from props.` }))
     const node = at.node(target, "target")
     const origin = doom.propOf(node, "origin")
-    if (origin === undefined) return at.refuse(refused("field", { field: "target", note: detachedNote }))
+    if (origin === undefined) return at.refuse(refused("field", { field: "target", note: at.detached(node.id) }))
     const given = await blockPictures(at, origin.block, props)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size }) =>
       rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),

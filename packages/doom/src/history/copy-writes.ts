@@ -4,7 +4,7 @@ import type { End, Geometry } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import type { PropName, Props } from "../model/index.js"
-import { type Keyed, siblingKeys } from "../model/index.js"
+import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 
 type Slot = NonNullable<Props["parent"]>
 type Mint = (source: NodeId) => NodeId
@@ -135,7 +135,7 @@ export function duplicateWrites(view: Doom, ids: readonly NodeId[], mint: Mint):
   )
   return {
     ...copies,
-    writes: [...copies.writes, ...[...moved].map(([node, value]): Write => ({ node, prop: "parent", value }))],
+    writes: [...copies.writes, ...[...moved].map(([node, value]) => shiftWrite(view, node, value.id, value.at))],
   }
 }
 
