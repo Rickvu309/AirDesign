@@ -1,4 +1,4 @@
-import { blockDefinitions } from "./blocks/index.js"
+import { definitionNamed } from "./blocks/index.js"
 import { isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./blocks/slide-jobs.js"
 
 type Example = {
@@ -374,7 +374,7 @@ export function jobGuide(name: string) {
         `**${evidence}**`,
         "",
         ...blocks.map((block) => {
-          const definition = blockDefinitions.get(block)
+          const definition = definitionNamed(block)
           if (definition === undefined) throw new Error(`Unregistered block "${block}" in the "${name}" slide job.`)
           return `- \`${block}\`: ${definition.purpose}`
         }),

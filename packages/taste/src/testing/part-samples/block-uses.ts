@@ -1,5 +1,5 @@
 import { partNamesOf, type TemplateNode } from "../../block-tree.js"
-import { blockDefinitions } from "../../blocks/index.js"
+import { definitionNamed } from "../../blocks/index.js"
 import { sampleOf } from "../samples.js"
 import type { PartSamples } from "./sample.js"
 
@@ -81,7 +81,7 @@ function smallestHolder(root: TemplateNode, part: string): TemplateNode {
 export const blockUseSamples =
   (part: string, { block, props }: BlockUse): PartSamples =>
   (kit) => {
-    const definition = blockDefinitions.get(block)
+    const definition = definitionNamed(block)
     if (definition === undefined) throw new Error(`${part}: no block is named ${block}`)
     const { frame } = definition.build(props ?? sampleOf(block), kit, definition.forms[0])
     return [{ props: { block }, node: smallestHolder(frame, part) }]

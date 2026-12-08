@@ -12,7 +12,7 @@ import {
 
 import { BlockPropertyError } from "./block-props.js"
 import { variablesOf } from "./variables.js"
-import { block, blockDefinitions, filledKit, linkedTree } from "./blocks/index.js"
+import { block, definitionNamed, filledKit, linkedTree } from "./blocks/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 
@@ -53,7 +53,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
   for (const node of fold.nodes.values()) {
     const origin = propOf(node, "origin")
     if (origin === undefined || !onDeck(fold.nodes, node.id)) continue
-    const definition = blockDefinitions.get(origin.block)
+    const definition = definitionNamed(origin.block)
     if (definition === undefined) continue
     const form =
       origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!

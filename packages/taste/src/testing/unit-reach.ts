@@ -1,6 +1,6 @@
 import type { Variables } from "@airdesign/doom"
 import { BlockPropertyError } from "../block-props.js"
-import { blockDefinitions } from "../blocks/index.js"
+import { definitionNamed } from "../blocks/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { kitFor } from "../parts/index.js"
 import { variableLayersOf, variablesOf } from "../variables.js"
@@ -39,7 +39,7 @@ function placedParts(unit: string, look: Look, into: Set<string>): void {
     partSamples[name]?.(kitFor({ name: "Sample" }, { theme: look.theme, variables, used }))
     return
   }
-  const definition = blockDefinitions.get(name)
+  const definition = definitionNamed(name)
   if (kind !== "block" || definition === undefined) return
   const kit = kitFor(definition, { theme: look.theme, variables, used })
   for (const variant of sheetVariantsOf(name))
