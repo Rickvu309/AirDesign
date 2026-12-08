@@ -12,6 +12,18 @@ export {
   sameColor,
   tinted,
 } from "./color.js"
+export {
+  type DeckDefinitions,
+  definitionKey,
+  definitionLimits,
+  definitionWriteKey,
+  entryOf,
+  fitsDefinitions,
+  isDefinitionWriteKey,
+  namedDefinition,
+  readDefinitionKey,
+  withDefinition,
+} from "./deck-definitions.js"
 export { type DeckLook, deckName, deckOf, deckTexts } from "./deck-of.js"
 export { deltaOver } from "./delta-map.js"
 export {

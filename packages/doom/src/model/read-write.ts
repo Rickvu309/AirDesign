@@ -5,6 +5,7 @@ import { Reject, boolean, list, object, reject, rejected, words, literal } from 
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Author, Edit, Doom, RunUndo, Write } from "./doom.js"
 import { readThemeKey, readThemeValue } from "./theme.js"
+import { entryOf, isDefinitionWriteKey, readDefinitionEntry, readDefinitionWriteKey } from "./deck-definitions.js"
 
 export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
@@ -53,15 +54,16 @@ const plain = (raw: unknown): Record<string, unknown> | undefined =>
 
 export function readWriteKey(raw: unknown): WriteKey | undefined {
   if (typeof raw !== "string") return undefined
-  return Object.hasOwn(props, raw) ? (raw as PropName) : readThemeKey(raw)
+  return Object.hasOwn(props, raw) ? (raw as PropName) : (readThemeKey(raw) ?? readDefinitionWriteKey(raw))
 }
 
-export const baseKey = (key: WriteKey): PropName => (key.startsWith("theme.") ? "theme" : (key as PropName))
+export const baseKey = (key: WriteKey): PropName =>
+  key.startsWith("theme.") ? "theme" : isDefinitionWriteKey(key) ? "definitions" : (key as PropName)
 
 function readValue(key: WriteKey, raw: unknown): unknown | Refusal {
-  if (key.startsWith("theme.")) {
+  if (key.startsWith("theme.") || isDefinitionWriteKey(key)) {
     try {
-      return readThemeValue(key as never)(raw)
+      return isDefinitionWriteKey(key) ? readDefinitionEntry(entryOf(key), raw) : readThemeValue(key as never)(raw)
     } catch (thrown) {
       if (!(thrown instanceof Reject)) throw thrown
       return { refused: thrown.kind }
@@ -79,7 +81,7 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   const node = readNodeId(found.node)
   if (node === undefined) return refuse("shape")
   const key = readWriteKey(found.prop)
-  if (key === undefined || !Object.hasOwn(found, "value")) return refuse("shape", node)
+  if (key === undefined || key === "definitions" || !Object.hasOwn(found, "value")) return refuse("shape", node)
   const base = Object.hasOwn(found, "base") ? readRev(found.base) : undefined
   if (Object.hasOwn(found, "base") && base === undefined) return refuse("shape", node, key)
   const blockUndo = found.blockUndo

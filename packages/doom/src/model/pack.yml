@@ -9,6 +9,19 @@ door:
     bound.ts: [VariablesOf, fieldValue, reboundAfter, staleBindings, unboundWrites]
     changing-writes.ts: [changingWrites, sameValue]
     color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
+    deck-definitions.ts:
+      [
+        DeckDefinitions,
+        definitionKey,
+        definitionLimits,
+        definitionWriteKey,
+        entryOf,
+        fitsDefinitions,
+        isDefinitionWriteKey,
+        namedDefinition,
+        readDefinitionKey,
+        withDefinition,
+      ]
     deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

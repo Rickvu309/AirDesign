@@ -3,7 +3,7 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 313
+max_public_names: 319
 max_lines: 329
 door:
   src/index.ts:
@@ -14,6 +14,7 @@ door:
         Box,
         Color,
         ColorVar,
+        DeckDefinitions,
         Doom,
         Edit,
         Effect,
@@ -74,6 +75,8 @@ door:
         deckName,
         deckNode,
         deckOf,
+        definitionKey,
+        definitionLimits,
         deckTexts,
         descendantsOf,
         doomFaces,
@@ -102,6 +105,7 @@ door:
         lookWrite,
         misbinding,
         namedColor,
+        namedDefinition,
         nodeId,
         nodeKinds,
         numberVariable,
@@ -319,7 +323,8 @@ door:
         redactDeck,
         redactable,
       ]
-    src/instances/index.ts: [Definition, InstanceFault, Layer, Parts, expand, isInstanceFault, readDefinition]
+    src/instances/index.ts:
+      [DeckParts, Definition, InstanceFault, Layer, Parts, deckParts, expand, isInstanceFault, readDefinition]
 dependencies:
   [
     packages/doom/src/model,
