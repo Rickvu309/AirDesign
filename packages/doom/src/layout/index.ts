@@ -10,6 +10,7 @@ export {
   strokeCrosses,
   strokeRoute,
 } from "./layout-line-crossing.js"
+export { type Tally, spend, wasStopped } from "./layout-tally.js"
 export { lineBaseline } from "./line-baseline.js"
 export { type FontFace, type FontWidths, fontFace, splitsWord } from "./line-breaks.js"
 export { lineRoute, routeDistance, routeSpots } from "./line-ends.js"
@@ -40,7 +41,7 @@ export {
 } from "./preset-geometry.js"
 export { refitBox } from "./refit-box.js"
 export { resolvePaints } from "./resolve-paint.js"
-export { resolveSlide, slideBackground } from "./resolve-slide.js"
+export { resolveSlide, resolveSlideChecked, slideBackground } from "./resolve-slide.js"
 export { solveLayout } from "./solve-layout.js"
 export { paragraphCuts } from "./text-ellipsis.js"
 export { estimateAdvance, textHeight, wrappedLines } from "./text-estimate.js"

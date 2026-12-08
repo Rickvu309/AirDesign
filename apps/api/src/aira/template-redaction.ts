@@ -15,6 +15,7 @@ export const redactionModel = "claude-haiku-5-5"
 export const redactionTimeBox = 4_500
 
 const measureBudget = 1_000
+const turn = () => new Promise<void>((resolve) => setImmediate(resolve))
 const placeholderChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;!?%$€£&()/+-–—'’“”"
 const redactionAuthor: doom.Author = { kind: "person", id: "airdesign" }
 const chunkChars = 3_000
@@ -294,7 +295,7 @@ export async function redactTemplate(
   const asked =
     host.model === undefined ? undefined : await askModel(host.model, redactable, host.timeBox ?? redactionTimeBox)
   const { theme, size, values } = doom.deckOf(rebuilt)
-  const redacted = doom.redactDeck(rebuilt, asked?.placeholders ?? doom.noPlaceholders, {
+  const steps = doom.redactDeckSteps(rebuilt, asked?.placeholders ?? doom.noPlaceholders, {
     keepImages: options.keepImages,
     measure: host.measure ?? doom.measureWith({}),
     rules: problemRules,
@@ -305,6 +306,13 @@ export async function redactTemplate(
     variables: new Set(Object.keys(variablesOf(theme, size, values))),
     fonts: { served: (family) => resolveFont(family) !== undefined, fallback: newDeckTheme.fonts },
   })
+  let step = steps.next()
+  while (step.done !== true) {
+    await turn()
+    await turn()
+    step = steps.next()
+  }
+  const redacted = step.value
   return {
     doom: redacted.doom,
     writes: redacted.writes,

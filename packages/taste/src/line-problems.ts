@@ -47,7 +47,7 @@ export type LineCheck = {
 type Area = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
 
 const allowedCrossings = counts({ slide: 0, poster: 9 })
-const checkWork = counts({ segment: 8, crossing: 200 })
+const checkWork = counts({ segment: 8, pair: 8, crossing: 200, segmentPair: 4 })
 const tolerance = fixedFacts.connectorTolerance
 const near = (a: number, b: number) => Math.abs(a - b) <= tolerance
 const same = (a: Point, b: Point) => near(a.x, b.x) && near(a.y, b.y)
@@ -297,7 +297,7 @@ export function lineProblems(
     }
     for (const other of routes.slice(index + 1)) {
       if (!everyPair && apart(line.reach, other.reach)) continue
-      if (spent(checkWork.segment * segments.length * other.segments.length)) return problems
+      if (spent(checkWork.pair + checkWork.segmentPair * segments.length * other.segments.length)) return problems
       const count = crossingsOf(line, other)
       if (count === 0) continue
       const root = form === undefined ? posterOf(doom, node) : undefined

@@ -17,6 +17,7 @@ door:
         noPlaceholders,
         placeholderSurface,
         redactDeck,
+        redactDeckSteps,
         redactable,
         redactionRules,
       ]

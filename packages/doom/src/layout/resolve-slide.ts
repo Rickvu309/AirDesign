@@ -1,3 +1,4 @@
+import { spend, type Tally, wasStopped } from "./layout-tally.js"
 import { deckOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { childrenOf, parentOf } from "../model/index.js"
@@ -31,6 +32,9 @@ type Context = {
   readonly bars: (unturn: Matrix) => readonly Bar[]
   readonly blocks: () => readonly Block[]
   readonly plates: Block[]
+  readonly tally: Tally
+  readonly everyBox: boolean
+  readonly unturned: (unturn: Matrix) => (block: Block) => Rect
 }
 
 type Block = { readonly id: string; readonly corners: readonly Point[] }
@@ -132,8 +136,12 @@ function blocksFor(context: Context, line: Node, geometry: Line, unturn: Matrix,
   const above = new Set<string>()
   for (let at = parentOf(line)?.id; at !== undefined; at = parentOf(context.doom.nodes.get(at))?.id) above.add(at)
   const outer = [spots[0]!, spots.at(-1)!]
-  const boxes = [...context.blocks(), ...context.plates].flatMap(({ id, corners }) => {
-    const box = rectAround(corners.map((corner) => apply(unturn, corner)))
+  const sources = [...context.blocks(), ...context.plates]
+  spend(context.tally, 4 * sources.length)
+  const unturned = context.unturned(unturn)
+  const boxes = sources.flatMap((block) => {
+    const { id } = block
+    const box = unturned(block)
     if (above.has(id)) return []
     if (!ends.has(id) && outer.some((end) => holds(box, end))) return edgesOf(box).map((edge) => ({ id, box: edge }))
     return [{ id, box }]
@@ -168,6 +176,8 @@ function labelSpot(
     heads,
     blocks.map(({ box: each }) => each),
     bars,
+    context.everyBox,
+    context.tally,
   )
   const plate = plateOf(words, clear)
   const turnBack = invert(unturn)
@@ -321,11 +331,24 @@ export function resolveSlide(
   measure: Measure,
   boxes: ReadonlyMap<NodeId, LayoutBox> = solveLayout(doom, slide, measure),
 ): readonly Resolved[] {
+  const { layers } = resolveSlideChecked(doom, slide, measure, boxes, Number.POSITIVE_INFINITY)
+  return layers === "stopped" ? [] : layers
+}
+
+export function resolveSlideChecked(
+  doom: Doom,
+  slide: NodeId,
+  measure: Measure,
+  boxes: ReadonlyMap<NodeId, LayoutBox>,
+  limit: number,
+  everyBox = false,
+): { readonly layers: readonly Resolved[] | "stopped"; readonly work: number } {
   const { theme } = deckOf(doom)
   let sources: StrokeSource[] | undefined
   const barsByAngle = new Map<string, readonly Bar[]>()
   let blocks: Block[] | undefined
   const byAngle = new Map<string, readonly PlacedArrowhead[]>()
+  const rectsByAngle = new Map<string, WeakMap<Block, Rect>>()
   const context: Context = {
     doom,
     theme,
@@ -333,6 +356,20 @@ export function resolveSlide(
     boxes,
     routes: new Map(),
     plates: [],
+    tally: { work: 0, limit },
+    everyBox,
+    unturned: (unturn) => {
+      const key = unturn.join(",")
+      let held = rectsByAngle.get(key)
+      if (held === undefined) rectsByAngle.set(key, (held = new WeakMap()))
+      const rects = held
+      return (block) => {
+        let rect = rects.get(block)
+        if (rect === undefined)
+          rects.set(block, (rect = rectAround(block.corners.map((corner) => apply(unturn, corner)))))
+        return rect
+      }
+    },
     blocks: () => (blocks ??= blockSources(context, slide, identity)),
     heads: (unturn) => {
       const key = unturn.join(",")
@@ -360,7 +397,12 @@ export function resolveSlide(
       return bars
     },
   }
-  return nodesOf(context, slide, identity)
+  try {
+    return { layers: nodesOf(context, slide, identity), work: context.tally.work }
+  } catch (error) {
+    if (wasStopped(error)) return { layers: "stopped", work: context.tally.work }
+    throw error
+  }
 }
 
 export function slideBackground(doom: Doom, slide: NodeId): readonly ResolvedPaint[] {

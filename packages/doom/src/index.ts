@@ -124,6 +124,7 @@ export {
   presetOutline,
   refitBox,
   resolveSlide,
+  resolveSlideChecked,
   roundedRectPath,
   routeDistance,
   routeSpots,
@@ -316,5 +317,6 @@ export {
   leaks,
   noPlaceholders,
   redactDeck,
+  redactDeckSteps,
   redactable,
 } from "./redact/index.js"
