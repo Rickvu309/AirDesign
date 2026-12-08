@@ -108,16 +108,24 @@ const mainBase = (root) => gitIn(root)(["merge-base", "origin/main", "HEAD"])
 
 export const changedPaths = (root, base = mainBase(root)) => changedFiles(root, base)
 
-const movedKeys = (before, gone, first, deleted) => {
+const renamesSince = (git, base) => {
+  const words = git(["diff", "-M", "--name-status", "-z", base]).split("\0")
+  const renames = new Map()
+  for (let at = 0; at < words.length;) {
+    const letter = words[at]?.[0]
+    if (letter === "R") renames.set(words[at + 1], words[at + 2])
+    at += letter === "R" || letter === "C" ? 3 : 2
+  }
+  return renames
+}
+
+const movedKeys = (before, gone, first, renames) => {
   const taken = new Set()
+  const firstSeconds = new Map(first)
   for (const old of gone) {
-    if (!deleted.has(old)) return undefined
-    const to = first.find(
-      ([file, seconds]) =>
-        !taken.has(file) && seconds === before[old] && path.posix.basename(file) === path.posix.basename(old),
-    )
-    if (to === undefined) return undefined
-    taken.add(to[0])
+    const to = renames.get(old)
+    if (to === undefined || taken.has(to) || firstSeconds.get(to) !== before[old]) return undefined
+    taken.add(to)
   }
   return taken
 }
@@ -131,7 +139,7 @@ export const firstUnitTimings = (root, base) => {
   const first = Object.entries(after).filter(([file]) => !Object.hasOwn(before, file))
   if (first.length === 0) return {}
   const gone = Object.keys(before).filter((file) => !Object.hasOwn(after, file))
-  const moved = movedKeys(before, gone, first, new Set(changedFiles(root, base, { only: "D" })))
+  const moved = movedKeys(before, gone, first, renamesSince(git, base))
   if (moved === undefined) return {}
   const added = new Set(changedFiles(root, base, { only: "A" }))
   const tests = new Set(unitTestFiles(root))
