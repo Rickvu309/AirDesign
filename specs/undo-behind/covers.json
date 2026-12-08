@@ -1,0 +1,17 @@
+{
+  "check": "checks-undo-offline.md#undo-behind",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["connected"],
+      "digest": "14b4920eeaef",
+      "blob": "b60b28c1a6ddd305e506b5ba00eebe1aa9554b2a"
+    },
+    {
+      "file": "packages/live/src/turn-replay.ts",
+      "names": ["landedOnHeld", "relayLanded", "relayDue", "onStanding"],
+      "digest": "ec1106b1350f",
+      "blob": "928942a8f36afee35d388156e41bd2804d2b07f1"
+    }
+  ]
+}

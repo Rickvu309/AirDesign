@@ -1,4 +1,5 @@
-import { type Bound, type Doom, type Landed, type NodeId, fieldValue, propOf, sameValue } from "../model/index.js"
+import { type Bound, type Doom, type Landed, type NodeId, type Rev, type WriteKey } from "../model/index.js"
+import { fieldValue, propOf, sameValue } from "../model/index.js"
 
 const restyles = (doom: Doom, { node, prop }: Landed["writes"][number]): boolean =>
   doom.nodes.get(node)?.type === "deck" && (prop === "size" || prop.startsWith("theme"))
@@ -16,6 +17,30 @@ export function boundBack(
     return name === undefined ? [] : [[field, name] as const]
   })
   return kept.length === 0 ? null : Object.fromEntries(kept)
+}
+
+export function runBoundBack(
+  now: Doom,
+  node: NodeId,
+  edits: readonly Pick<Landed, "writes" | "rev">[],
+  back: Bound | null,
+  mine: ReadonlySet<Rev>,
+): Bound | null | undefined {
+  const written = edits.flatMap((edit) => edit.writes.filter((write) => write.node === node))
+  const named = (written.findLast((write) => write.prop === "bound")?.value ?? null) as Bound | null
+  const fields = [...new Set([...Object.keys(back ?? {}), ...Object.keys(named ?? {})])]
+  const changed = new Set([
+    ...written.flatMap((write) => (write.prop === "bound" ? [] : [write.prop as string])),
+    ...fields.filter((field) => back?.[field] !== named?.[field]).map(propOfField),
+  ])
+  const since = edits[0]?.rev ?? now.rev
+  const restores = (prop: string) => {
+    const at = now.revs.get(node)?.get(prop as WriteKey)
+    return changed.has(prop) && (at === undefined || at <= since || mine.has(at))
+  }
+  const held = propOf(now.nodes.get(node), "bound")
+  const value = boundBack(held, back, restores)
+  return sameValue(value ?? {}, held ?? {}) ? undefined : value
 }
 
 export function boundInFold(before: Doom, after: Doom, landed: Landed): ReadonlyMap<NodeId, Bound | null> {

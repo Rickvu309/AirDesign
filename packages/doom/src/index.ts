@@ -222,6 +222,7 @@ export {
   deckTexts,
   definitionLimits,
   descendantsOf,
+  detachingWrites,
   doomFaces,
   emptyDoom,
   familyOf,

@@ -5,6 +5,7 @@ import {
   acceptedWithoutRow,
   appliedOn,
   followedEdit,
+  detachedAgain,
   dropped,
   landed,
   ownedAt,
@@ -42,6 +43,7 @@ import {
   type Laid,
   onStanding,
   pressedOn,
+  landedOnHeld,
   relayDue,
   relayLanded,
   remember,
@@ -128,7 +130,12 @@ export function connected(
     const before = queue
     const result = dropped(queue, once)
     if (result.gone.length === 0) return
-    queue = result.queue
+    const gone = new Set(result.gone)
+    queue = detachedAgain(
+      server,
+      result.queue,
+      before.filter((each) => gone.has(each.edit.once)),
+    )
     forget(result.gone)
     notices = [...notices, ...dropNotices(before, result.gone, once, refusal)]
   }
@@ -161,7 +168,10 @@ export function connected(
       if (lostBlockEdits(edit)) droppedAt = edit.once
       laid.set(edit.once, { before, writes: edit.writes })
     })
-    if (next === undefined) return false
+    if (next === undefined) {
+      ;[undoSteps, redoSteps] = relayLanded(turned, landedOnHeld(server, edits), undoSteps, redoSteps)
+      return false
+    }
     rebuildNotice = droppedAt
     ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
     if (next !== server) adopt(next)
@@ -209,11 +219,15 @@ export function connected(
 
   const ownedRevs = (onces: Iterable<string>) => ownedAt(view(), onces)
 
-  async function standOnly(once: string): Promise<boolean> {
+  async function standOnly(once: string): Promise<boolean | "again"> {
     const fold = server
     const pending = queue
     const kept = await onStanding(fold, pending, turned, once, measure(), options.slices)
-    if (gone || server !== fold || queue !== pending) return true
+    if (gone) return true
+    if (server !== fold || queue !== pending) {
+      relaid.delete(once)
+      return "again"
+    }
     if (kept === undefined) return false
     queue = kept.queue
     forget(kept.gone)
@@ -255,7 +269,9 @@ export function connected(
         }
         continue
       }
-      if (relayDue(turned, relaid, once) && (await standOnly(once)) && queue[0] !== head) {
+      const stood = relayDue(turned, relaid, once) && (await standOnly(once))
+      if (stood === "again") continue
+      if (stood && queue[0] !== head) {
         await save({ queue })
         continue
       }

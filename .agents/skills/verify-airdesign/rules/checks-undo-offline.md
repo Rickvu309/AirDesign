@@ -26,6 +26,18 @@ An undo sent after its step landed is worked out again from what the server held
 
 Leaves out: redo, the other tab's look and its other writes inside the block (`tests/block-links-tabs.test.ts`), and refusals other than a stale link.
 
+## undo-behind
+
+Run `pnpm check:specs undo-behind`, then `tests/undo-behind-replay.test.ts`, which walks every edge through a tab that is behind and another writer.
+
+- `UndoPutsServerBack`: once everything has landed, the undo has put back the name the server held just before the rename landed, unless the other writer renamed after it.
+- `RenameLands`: the rename lands unless the other writer renamed after it.
+- `Agreed`: once the tab has caught up with an empty queue, it shows what the server holds.
+
+A tab learns what the server held before its step from the edits it catches up with (`relayLanded`), and when it cannot fold them and must reopen, from the layers it holds (`landedOnHeld`). A queued undo is worked out again as soon as its step lands; when the person edits while that runs, it runs again (`standOnly`).
+
+Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
+
 ## bound-tabs
 
 Run `pnpm check:specs bound-tabs`, then `tests/bound-tabs-replay.test.ts`, which walks every edge through two tabs. The layer has two bound fields; the other tab may set or bind the first, or bind the second to another variable.

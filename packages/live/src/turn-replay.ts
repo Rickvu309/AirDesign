@@ -36,6 +36,33 @@ export const pressedOn = (
 
 export type Laid = Map<string, { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }>
 
+const nodeOf = (write: unknown): unknown =>
+  typeof write === "object" && write !== null ? (write as { readonly node?: unknown }).node : undefined
+
+function heldWrites(raw: unknown, fold: doom.Doom): unknown {
+  if (typeof raw !== "object" || raw === null) return raw
+  const { writes } = raw as { readonly writes?: unknown }
+  if (!Array.isArray(writes)) return raw
+  const made = new Set(writes.filter((write) => (write as { readonly prop?: unknown }).prop === "type").map(nodeOf))
+  const held = (write: unknown) => made.has(nodeOf(write)) || fold.nodes.has(nodeOf(write) as doom.NodeId)
+  return { ...raw, writes: writes.filter(held) }
+}
+
+export function landedOnHeld(first: doom.Doom, edits: readonly unknown[]): Laid {
+  const laid: Laid = new Map()
+  let next = first
+  for (const raw of edits) {
+    const read = doom.readLanded(heldWrites(raw, next), next)
+    if (doom.isRefusal(read) || read.rev > next.rev + 1) break
+    if (read.rev <= next.rev) continue
+    const after = doom.applyEdit(next, read)
+    if (doom.isRefusal(after)) break
+    laid.set(read.once, { before: next, writes: read.writes })
+    next = after
+  }
+  return laid
+}
+
 export function relayLanded(
   turned: Map<string, Pressed>,
   laid: Laid,
