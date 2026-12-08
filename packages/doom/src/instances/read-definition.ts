@@ -1,4 +1,4 @@
-import { limits } from "../model/index.js"
+import { bytesOf, limits } from "../model/index.js"
 
 import {
   type Definition,
@@ -153,6 +153,8 @@ function readWhen(raw: unknown, field: string, context: Context): void {
   const test = Object.hasOwn(record, "isNot") ? "isNot" : "is"
   const slot = slotNamed(context, fields(record, field, ["slot", test]).slot, at(field, "slot"))
   const compared = text(record[test], at(field, test), true)
+  if (compared.length > limits.valueBytes || bytesOf(compared) > limits.valueBytes)
+    refuse("definition", at(field, test), { code: "bytes", most: limits.valueBytes })
   if (slot.type === "choice" && !slot.options.includes(compared))
     refuse("definition", at(field, test), oneOf(slot.options))
 }
