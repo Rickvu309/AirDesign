@@ -9,6 +9,11 @@ export const parentId = (fold: doom.Doom, node: doom.NodeId) => {
   return parent === undefined ? undefined : (parent?.id ?? null)
 }
 
+export const writtenAfter =
+  (fold: doom.Doom, rev: number): Theirs =>
+  (node, prop) =>
+    (fold.revs.get(node)?.get(prop as doom.WriteKey) ?? 0) > rev
+
 const linkFields: ReadonlySet<string> = new Set(["origin", "bound"])
 
 export function detachedSince(
