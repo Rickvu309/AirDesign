@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { type SlideStart, slideStarts } from "@airdesign/taste"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
 import { useCallback, useRef, type KeyboardEvent } from "react"
@@ -22,8 +23,8 @@ import { useLayoutPictures } from "./use-layout-pictures"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
 
-const layouts = doom.slideStarts.map((part) => ({ part, name: editorCopy.slideStarts[part] }))
-const isStart = (part: string): part is doom.SlideStart => (doom.slideStarts as readonly string[]).includes(part)
+const layouts = slideStarts.map((part) => ({ part, name: editorCopy.slideStarts[part] }))
+const isStart = (part: string): part is SlideStart => (slideStarts as readonly string[]).includes(part)
 
 export function useSlideStrip(props: {
   readonly typing: TypingPreview

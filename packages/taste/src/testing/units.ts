@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { type SlideStart, slideStartWrites, slideStarts } from "../templates/slide-starts.js"
 import { childrenOf, type TemplateNode } from "../tree/index.js"
 import { BlockPropertyError } from "../tree/index.js"
 import { slideLineProblems } from "../catalog/slide-line-problems.js"
@@ -24,7 +25,7 @@ export type Finding = { readonly code: string; readonly message: string; readonl
 export type Drawing = { readonly data: unknown; readonly findings: readonly Finding[] }
 
 const unit = (kind: UnitKind, name: string): Unit => ({ id: `${kind}/${name}`, kind, name })
-const starts: readonly doom.SlideStart[] = [...doom.slideStarts, "titleOnly"]
+const starts: readonly SlideStart[] = [...slideStarts, "titleOnly"]
 
 export function units(): readonly Unit[] {
   return [
@@ -201,21 +202,12 @@ function kitSlide(name: string, look: Look, measure: doom.Measure): Drawn {
   return onSlide(doom, look.theme, look.format.size, [found.tree], measure)
 }
 
-function startSlide(start: doom.SlideStart, look: Look, measure: doom.Measure): Drawn {
+function startSlide(start: SlideStart, look: Look, measure: doom.Measure): Drawn {
   const grown = doom.doomFromTree({ theme: look.theme, size: look.format.size, slides: [{ children: [] }] })
   const slide = grown.slides[0]!
   let next = 0
   const mint = () => doom.nodeId(`start:${String((next += 1))}`)
-  const writes = doom.slideStartWrites(
-    grown.doom,
-    slide,
-    mint,
-    start,
-    placementRules,
-    startRules,
-    startContent,
-    measure,
-  )
+  const writes = slideStartWrites(grown.doom, slide, mint, start, placementRules, startRules, startContent, measure)
   const author = { kind: "person", id: "sample" } as const
   const applied = doom.applyEdit(grown.doom, {
     once: "sample-start",
@@ -232,7 +224,7 @@ export function drawUnit({ kind, name }: Unit, look: Look, sample?: string): Dra
   if (kind === "block") return drawBlock(name, look, sample, measure)
   if (kind === "part") return drawPart(name, look, measure)
   if (kind === "kit") return drawingOf(kitSlide(name, look, measure), measure)
-  return drawingOf(startSlide(name as doom.SlideStart, look, measure), measure)
+  return drawingOf(startSlide(name as SlideStart, look, measure), measure)
 }
 
 export function unitDecks({ kind, name }: Unit, look: Look, sample?: string): readonly doom.Doom[] {
@@ -241,5 +233,5 @@ export function unitDecks({ kind, name }: Unit, look: Look, sample?: string): re
     return [blockOnSlide(name, sampleOf(name, sample), ownCode, look.theme, look.format, measure).fold]
   if (kind === "part") return partSlides(name, look, measure).map(({ drawn }) => drawn.fold)
   if (kind === "kit") return [kitSlide(name, look, measure).fold]
-  return [startSlide(name as doom.SlideStart, look, measure).fold]
+  return [startSlide(name as SlideStart, look, measure).fold]
 }

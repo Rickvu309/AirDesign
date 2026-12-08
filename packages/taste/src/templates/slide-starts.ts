@@ -1,14 +1,14 @@
-import type { Intent } from "../intents/index.js"
-import { compileIntents } from "../intents/index.js"
-import { applyEdit } from "../history/index.js"
-import { type DeckLook, deckOf } from "../model/index.js"
-import type { Author, Doom, Write } from "../model/index.js"
-import { type NodeId, rev } from "../model/index.js"
-import { isRefusal } from "../model/index.js"
-import type { Measure } from "../layout/index.js"
-import type { PlacementRules } from "../intents/index.js"
-import { titleOnlyWrites, titleSlideWrites } from "./slide-placeholders.js"
-import type { SlideContent, StartRules } from "../intents/index.js"
+import type { Intent } from "@airdesign/doom"
+import { compileIntents } from "@airdesign/doom"
+import { applyEdit } from "@airdesign/doom"
+import { type DeckLook, deckOf } from "@airdesign/doom"
+import type { Author, Doom, Write } from "@airdesign/doom"
+import { type NodeId, rev } from "@airdesign/doom"
+import { isRefusal } from "@airdesign/doom"
+import type { Measure } from "@airdesign/doom"
+import type { PlacementRules } from "@airdesign/doom"
+import { type StartLayout, titleOnlyWrites, titleSlideWrites } from "./slide-placeholders.js"
+import type { SlideContent } from "@airdesign/doom"
 
 export const slideStarts = ["title", "text", "grid", "blank"] as const
 export type SlideStart = (typeof slideStarts)[number] | "titleOnly"
@@ -26,7 +26,7 @@ function placeholdersOf(
   mint: () => NodeId,
   { theme, size }: DeckLook,
   placement: PlacementRules,
-  starts: StartRules,
+  starts: StartLayout,
 ) {
   if (start === "blank") return []
   const defaults = placement.defaults(theme, size)
@@ -41,7 +41,7 @@ export function slideStartWrites(
   mint: () => NodeId,
   start: SlideStart,
   placement: PlacementRules,
-  starts: StartRules,
+  starts: StartLayout,
   content: SlideContent,
   measure?: Measure,
 ): readonly Write[] {

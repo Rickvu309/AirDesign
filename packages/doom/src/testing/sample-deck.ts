@@ -1,4 +1,4 @@
-import { orderKeyBetween, type OrderKey } from "../model/index.js"
+import { orderKeyBetween, type OrderKey, type Rev } from "../model/index.js"
 import {
   applyEdit,
   emptyDoom,
@@ -16,7 +16,7 @@ import {
 } from "../index.js"
 import { type ColorVar, colorVars } from "../model/index.js"
 
-export const ids = {
+export const ids: Readonly<Record<"deck" | "row" | "slide" | "card" | "side" | "title" | "caption", NodeId>> = {
   deck: nodeId("t:1"),
   row: nodeId("t:2"),
   slide: nodeId("t:3"),
@@ -70,16 +70,29 @@ export function textOf(chars: string): Text {
   }
 }
 
-export const box = (x: number, y = 0, w = 200, h = 100) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
+export const box = (
+  x: number,
+  y = 0,
+  w = 200,
+  h = 100,
+): { x: number; y: number; w: number; h: number; rotation: number; flipH: boolean; flipV: boolean } => ({
+  x,
+  y,
+  w,
+  h,
+  rotation: 0,
+  flipH: false,
+  flipV: false,
+})
 
-export const place = (parent: NodeId, after: OrderKey | null = null) => ({
+export const place = (parent: NodeId, after: OrderKey | null = null): { id: NodeId; at: OrderKey } => ({
   id: parent,
   at: orderKeyBetween(after, null),
 })
 
 let counter = 0
 
-export const once = () => `once-${(counter += 1)}`
+export const once = (): string => `once-${(counter += 1)}`
 
 export function tryLand(doom: Doom, writes: readonly Write[], by: Author = person): Doom | Refusal {
   return applyEdit(doom, { once: once(), author: by, writes, rev: rev(doom.rev + 1) })
@@ -116,4 +129,5 @@ export function sampleDeck(): Doom {
   return doom
 }
 
-export const revOf = (doom: Doom, node: NodeId, prop: string) => doom.revs.get(node)?.get(prop as never)
+export const revOf = (doom: Doom, node: NodeId, prop: string): Rev | undefined =>
+  doom.revs.get(node)?.get(prop as never)

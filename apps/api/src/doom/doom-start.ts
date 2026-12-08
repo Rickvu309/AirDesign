@@ -1,7 +1,7 @@
 import type { SlideFormat } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { formats, newDeckTheme, placementRules, startRules } from "@airdesign/taste"
+import { formats, newDeckTheme, placementRules, startRules, titleSlideWrites } from "@airdesign/taste"
 
 export const startIds = {
   deck: doom.nodeId("s:1"),
@@ -41,7 +41,7 @@ export function startEdit({
       ...create(row, "slideRow", deck),
       ...create(first_, "slide", row),
       { node: first_, prop: "name", value: "Title" },
-      ...doom.titleSlideWrites(first_, minter, slide, startRules, placementRules.defaults(theme, slide)),
+      ...titleSlideWrites(first_, minter, slide, startRules, placementRules.defaults(theme, slide)),
     ],
   }
 }

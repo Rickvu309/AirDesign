@@ -1,7 +1,7 @@
 import { bakeFontState } from "@airdesign/render"
 import { toast } from "@/components/ui/toast"
 import * as doom from "@airdesign/doom"
-import { style } from "@airdesign/taste"
+import { readableAccent, style } from "@airdesign/taste"
 import { sameSlideView, useDoomSlide } from "@airdesign/render"
 import { memo, useCallback, useMemo } from "react"
 import { designCopy } from "@/copy/design-copy"
@@ -179,7 +179,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
     )
   }
   const brandHex = ids.length === 1 ? shownPicture?.color : undefined
-  const readable = brandHex === undefined ? undefined : doom.readableAccent(brandHex, theme)
+  const readable = brandHex === undefined ? undefined : readableAccent(brandHex, theme)
   const brand = readable === theme.colors.accent1.toLowerCase() ? undefined : readable
   const applyAccent = (accent: doom.Hex) => {
     const compiled = intentWrites(client.view(), [{ op: "variables", colors: { accent1: accent } }], {

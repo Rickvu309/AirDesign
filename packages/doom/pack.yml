@@ -11,6 +11,10 @@ door:
       [
         Align9,
         Author,
+        DeckLook,
+        Rgb,
+        channels,
+        contrastRatio,
         Box,
         Color,
         ColorVar,
@@ -259,15 +263,18 @@ door:
     src/intents/index.ts:
       [
         Bake,
+        Defaults,
         Direction,
         Intent,
         IntentEdit,
         IntentRefusal,
         IntentSession,
         IntentWrites,
+        Placeholder,
         PlacementRules,
         SlideContent,
         StartRules,
+        compileIntents,
         contentAreaOf,
         intentSession,
         intentWrites,
@@ -280,17 +287,6 @@ door:
         slideGroups,
         uniformAlign,
         uniformColor,
-      ]
-    src/starts/index.ts:
-      [
-        SlideStart,
-        accentContrast,
-        accentRatios,
-        brandColor,
-        readableAccent,
-        slideStartWrites,
-        slideStarts,
-        titleSlideWrites,
       ]
     src/media/index.ts:
       [
@@ -331,7 +327,6 @@ dependencies:
     packages/doom/src/findings,
     packages/doom/src/history,
     packages/doom/src/intents,
-    packages/doom/src/starts,
     packages/doom/src/media,
     packages/doom/src/redact,
     packages/doom/src/instances,

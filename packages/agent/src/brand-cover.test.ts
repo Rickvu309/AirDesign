@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { style } from "@airdesign/taste"
+import { accentContrast, accentRatios, readableAccent, style } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool } from "./call-tool.js"
@@ -50,10 +50,10 @@ describe("a branded cover in one airdesign_execute call", () => {
       expect(answer.fields, JSON.stringify(answer.fields)).toMatchObject({ ok: true })
       const { theme: after } = doom.deckOf(end)
       const accent = after.colors.accent1
-      const ratios = doom.accentRatios(accent, after)
-      expect(ratios.text).toBeGreaterThanOrEqual(doom.accentContrast.text)
-      expect(ratios.fill).toBeGreaterThanOrEqual(doom.accentContrast.fill)
-      expect(accent).toBe(doom.readableAccent(colors["caterpillar.com"]!, after))
+      const ratios = accentRatios(accent, after)
+      expect(ratios.text).toBeGreaterThanOrEqual(accentContrast.text)
+      expect(ratios.fill).toBeGreaterThanOrEqual(accentContrast.fill)
+      expect(accent).toBe(readableAccent(colors["caterpillar.com"]!, after))
       expect(asked).toEqual(["brand:caterpillar.com"])
       const logo = doom.deckPictures(end)
       expect(logo).toEqual([expect.objectContaining({ asset: brandAsset("caterpillar.com"), name: "Caterpillar" })])

@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest"
-import { contentAreaOf } from "../intents/index.js"
-import { minter } from "../testing/agent-fixtures.js"
-import { doomFromTree } from "../history/index.js"
-import { childrenOf, propOf } from "../model/index.js"
-import { type SlideStart, slideStartWrites, slideStarts } from "../starts/index.js"
-import { titleOnlyWrites } from "../starts/index.js"
-import { applyEdit, isRefusal, rev, type Doom, type NodeId } from "../index.js"
-import { defaults, placement } from "../testing/placement-rules.js"
-import { testTheme } from "../testing/theme.js"
-import { content, starts } from "../testing/start-rules.js"
+import {
+  contentAreaOf,
+  doomFromTree,
+  childrenOf,
+  propOf,
+  applyEdit,
+  isRefusal,
+  rev,
+  type Doom,
+  type NodeId,
+} from "@airdesign/doom"
+import { minter, defaults, placement, testTheme, content, starts } from "@airdesign/doom/testing"
+import { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
+import { titleOnlyWrites } from "./slide-placeholders.js"
 
 const person = { kind: "person", id: "test" } as const
 

@@ -1,5 +1,6 @@
 import { brandImage } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { readableAccent } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 import { pictureProblem, type NamedImages } from "./named-image.js"
@@ -35,7 +36,7 @@ export async function brandAccents(
     const color = image?.ok === true ? image.brand?.color : undefined
     if (color === undefined)
       return note(`${name} has a black, white or grey logo, so it has no brand colour. Give #rrggbb.`)
-    const accent = doom.readableAccent(color, theme)
+    const accent = readableAccent(color, theme)
     if (accent === undefined) return note(`No shade of ${color} reads on this deck's backgrounds. Give #rrggbb.`)
     accents[key] = accent
   }

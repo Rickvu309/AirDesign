@@ -1,4 +1,5 @@
-import { type AcceptedMedia, type Hex, acceptedMedia, brandColor, inkBox, inkDrawSize, svgToInk } from "@airdesign/doom"
+import { type AcceptedMedia, type Hex, acceptedMedia, inkBox, inkDrawSize, svgToInk } from "@airdesign/doom"
+import { brandColor } from "@airdesign/taste"
 import type { Sharp } from "sharp"
 
 const decoder = async () => (await import("sharp")).default

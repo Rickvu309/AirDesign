@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { accentContrast, accentRatios, brandColor, readableAccent } from "../starts/index.js"
-import type { Theme } from "../model/index.js"
-import { art } from "../testing/brand-color-art.js"
+import { accentContrast, accentRatios, brandColor, readableAccent } from "./brand-color.js"
+import type { Theme } from "@airdesign/doom"
+import { art } from "./brand-color-art.js"
 
 type Pixel = readonly [number, number, number, number]
 

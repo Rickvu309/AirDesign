@@ -3,9 +3,9 @@ import { compileIntent } from "../intents/index.js"
 import type { Reading } from "../intents/index.js"
 import { type NodeId, type Doom, type Write, applyEdit, isRefusal, nodeId, rev } from "../index.js"
 import { agent, once, sampleDeck } from "./sample-deck.js"
-import { childrenOf, slidesOf } from "../model/index.js"
+import { childrenOf, slidesOf, type Node } from "../model/index.js"
 import { doomFromTree } from "../history/index.js"
-import { titleOnlyWrites } from "../starts/index.js"
+import { titleOnlyWrites } from "./title-placeholders.js"
 import { defaults, placement } from "./placement-rules.js"
 import { starts } from "./start-rules.js"
 import { testTheme } from "./theme.js"
@@ -52,9 +52,12 @@ export const agentDeck = (): Doom => started(sampleDeck())
 
 export const firstSlide = (doom: Doom): NodeId => slidesOf(doom)[0]!.id
 
-export const lastChild = (doom: Doom, parent: NodeId) => childrenOf(doom, parent).at(-1)!
+export const lastChild = (doom: Doom, parent: NodeId): Node => childrenOf(doom, parent).at(-1)!
 
-export function titledSlide(size: { readonly w: number; readonly h: number } = { w: 1920, h: 1080 }) {
+export function titledSlide(size: { readonly w: number; readonly h: number } = { w: 1920, h: 1080 }): {
+  doom: Doom
+  on: NodeId
+} {
   const grown = doomFromTree({ theme: testTheme, size, slides: [{ children: [] }] })
   const on = grown.slides[0]!
   const next = applyEdit(grown.doom, {

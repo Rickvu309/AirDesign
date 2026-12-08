@@ -1,11 +1,18 @@
-import { orderKeyBetween } from "../model/index.js"
-import type { Write } from "../model/index.js"
-import type { NodeId } from "../model/index.js"
-import type { Defaults } from "../intents/index.js"
-import type { Placeholder, StartRules } from "../intents/index.js"
-import type { Text } from "../model/index.js"
+import { orderKeyBetween } from "@airdesign/doom"
+import type { Write } from "@airdesign/doom"
+import type { NodeId } from "@airdesign/doom"
+import type { Defaults } from "@airdesign/doom"
+import type { Placeholder, StartRules } from "@airdesign/doom"
+import type { Text } from "@airdesign/doom"
 
 type Size = { readonly w: number; readonly h: number }
+export type StartLayout = StartRules & {
+  readonly middleShare: number
+  readonly titleHighShare: number
+  readonly subtitleHighShare: number
+  readonly titleTopShare: number
+  readonly titleOnlyHighShare: number
+}
 
 const upright = { rotation: 0, flipH: false, flipV: false } as const
 
@@ -50,7 +57,7 @@ export function titleSlideWrites(
   slide: NodeId,
   mint: () => NodeId,
   size: Size,
-  starts: StartRules,
+  starts: StartLayout,
   { margin: x, gap }: Defaults,
 ): readonly Write[] {
   const w = size.w - 2 * x
@@ -83,7 +90,7 @@ export function titleOnlyWrites(
   slide: NodeId,
   mint: () => NodeId,
   size: Size,
-  starts: StartRules,
+  starts: StartLayout,
   { margin: x }: Defaults,
 ): readonly Write[] {
   return placeholder(

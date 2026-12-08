@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { ListedStart } from "@/editing/slide-layout"
-import { placementRules, startContent, startRules } from "@airdesign/taste"
+import { placementRules, slideStartWrites, slideStarts, startContent, startRules } from "@airdesign/taste"
 
 type Size = { readonly w: number; readonly h: number }
 type Fills = doom.Props["fills"] | undefined
@@ -50,7 +50,7 @@ function seed(theme: doom.Theme, size: Size, fills: Fills): Grown {
   return doom.doomFromTree({
     theme,
     size,
-    slides: doom.slideStarts.map(() => ({
+    slides: slideStarts.map(() => ({
       children: [],
       ...(fills === undefined ? {} : { props: { fills } }),
     })),
@@ -75,7 +75,7 @@ function planted(
   const landed = doom.applyEdit(view, {
     once: `layout-${part}`,
     author: person,
-    writes: doom.slideStartWrites(view, slide, mint, part, placementRules, startRules, startContent, measure),
+    writes: slideStartWrites(view, slide, mint, part, placementRules, startRules, startContent, measure),
     rev: doom.rev(view.rev + 1),
   })
   return doom.isRefusal(landed) ? view : landed
@@ -85,7 +85,7 @@ function grow(theme: doom.Theme, size: Size, fills: Fills, measure: doom.Measure
   const grown = seed(theme, size, fills)
   const mint = minter()
   let view = grown.doom
-  for (const [index, part] of doom.slideStarts.entries()) view = planted(view, grown, index, part, mint, measure)
+  for (const [index, part] of slideStarts.entries()) view = planted(view, grown, index, part, mint, measure)
   return { doom: view, slides: grown.slides }
 }
 
@@ -102,7 +102,7 @@ function picturesOf(
   measure: doom.Measure,
 ): LayoutPictures {
   const pictures = {} as LayoutPictures
-  for (const [index, part] of doom.slideStarts.entries()) pictures[part] = pictureOf(view, slides[index], size, measure)
+  for (const [index, part] of slideStarts.entries()) pictures[part] = pictureOf(view, slides[index], size, measure)
   return pictures
 }
 
@@ -141,13 +141,13 @@ async function warmInSlices(
   const mint = minter()
   const measure = await measureOf(grown.doom)
   let view = grown.doom
-  for (const [index, part] of doom.slideStarts.entries()) {
+  for (const [index, part] of slideStarts.entries()) {
     await pause()
     view = planted(view, grown, index, part, mint, measure)
   }
   await pause()
   const pictures = {} as LayoutPictures
-  for (const [index, part] of doom.slideStarts.entries()) {
+  for (const [index, part] of slideStarts.entries()) {
     await pause()
     pictures[part] = pictureOf(view, grown.slides[index], size, measure)
   }

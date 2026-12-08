@@ -1,6 +1,6 @@
-import type { StartRules } from "@airdesign/doom"
+import type { StartLayout } from "./templates/slide-placeholders.js"
 
-export const startRules: StartRules = {
+export const startRules: StartLayout = {
   deckName: "Blank deck",
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },

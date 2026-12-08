@@ -10,6 +10,7 @@ export const ceilingFile = "tooling/boundaries/doom-never-knows.json"
 const formulaFiles = /^preset-[a-z-]+\.ts$/
 const supportFiles = /(?:\.test\.ts|(?:^|\/)testing\/.*)$/
 const hostWords = /(?:^|[^a-z])(?:agent|mcp|tool|answer|prompt|hint)|(?:Agent|Mcp|MCP|Tool|Answer|Prompt|Hint)/
+const startNames = /slide-?start|title-?slide|title-?only/i
 const wholeFontFamilies = new Set(["Archivo Black", "Love Light", "Shadows Into Light"])
 const kindOrder = ["taste", "host", "words"]
 const weightNames = new Set([
@@ -65,7 +66,13 @@ export function offences(file, source) {
   if (hostWords.test(path.basename(file, ".ts"))) add("host", 0, `file ${file}`)
   const parsed = parseSync(file, source)
   if (parsed.errors.length) throw new Error(`Cannot scan ${file}: ${parsed.errors[0].message}`)
+  const starts = new Set()
   walk(parsed.program, (node, parent) => {
+    const named = node.type === "Identifier" ? node.name : textOf(node)
+    if (named !== undefined && startNames.test(named) && !starts.has(node.start)) {
+      starts.add(node.start)
+      add("taste", node.start, `${named}, a slide start`)
+    }
     if (parent?.type === "ImportDeclaration" || (parent?.type === "ExportNamedDeclaration" && parent.source === node))
       return
     if (node.type === "ExportNamedDeclaration" && node.declaration) {
