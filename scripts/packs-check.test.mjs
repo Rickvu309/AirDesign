@@ -37,9 +37,10 @@ same(
     line: 1,
     column: 1,
     fromPack: "packages/agent",
-    message: "packages/agent has 21 public names, over its max_public_names of 20; make the names nobody uses private",
+    message:
+      "packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml",
   }),
-  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; make the names nobody uses private; or, when a feature needs the names, raise max_public_names in packages/agent/pack.yml and say why in the pull request body (scripts/packs-check.rule.md)",
+  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml; when a feature needs the names, say why in the pull request body (scripts/packs-check.rule.md)",
 )
 
 console.log("packs-check tests passed")
