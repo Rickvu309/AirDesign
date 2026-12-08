@@ -4,7 +4,7 @@ import { kindOf } from "../model/index.js"
 import type { NodeKind } from "../model/index.js"
 import { insertLinkedRun } from "../model/index.js"
 import { askedArrow, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
-import { inKindTable, kindGeometry, kindRecord, ownsArt } from "../model/index.js"
+import { type TableGeometry, inKindTable, kindGeometry, kindRecord, ownsArt } from "../model/index.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "../model/index.js"
@@ -61,10 +61,14 @@ function setEverySlide(draft: Draft, intent: SetIntent, role: string): void {
   for (const slide of slides) compileSet(draft, { ...intent, target: `${slide.id}.${role}` })
 }
 
+function kindUpdate({ kind, ...stored }: TableGeometry, intent: SetIntent) {
+  return kindRecord(kind).update(stored, intent)
+}
+
 function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | undefined {
   const geometry = propOf(node, "geometry")
   if (inKindTable(geometry)) {
-    const shape = kindRecord(geometry.kind).update(geometry, intent).geometry
+    const shape = kindUpdate(geometry, intent).geometry
     if (shape === undefined) return undefined
     return (
       kindGeometry(geometry.kind, shape) ??
@@ -104,7 +108,7 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
 function kindLook(node: Node, intent: SetIntent): SetIntent {
   const geometry = propOf(node, "geometry")
   if (!inKindTable(geometry)) return intent
-  const look = kindRecord(geometry.kind).update(geometry, intent).look
+  const look = kindUpdate(geometry, intent).look
   return look === undefined ? intent : { ...intent, ...look }
 }
 
