@@ -21,7 +21,6 @@ export type Unit = {
   readonly for: string
   readonly size?: string
   readonly use: string
-  readonly props?: Readonly<Record<string, string>>
   readonly guide?: string
 }
 
@@ -131,15 +130,13 @@ export const examplesOf = (block: string): readonly string[] => (Object.hasOwn(e
 
 function blockUnits(): readonly Source[] {
   return [...blockDefinitions.values()].map((definition) => {
-    const props = Object.fromEntries(Object.entries(definition.props).map(([key, { type }]) => [key, type] as const))
     const jobs = jobsOf(definition.evidence)
     return {
       unit: {
         kind: "block",
         name: definition.name,
         for: definition.purpose,
-        use: `insert({ kind: "block", block: "${definition.name}", ${["parent", ...Object.keys(props)].join(", ")} })`,
-        props,
+        use: `insert({ kind: "block", block: "${definition.name}", ${["parent", ...Object.keys(definition.props)].join(", ")} })`,
         guide: `kit/${definition.name}`,
       },
       names: [definition.name, ...oldNames(definition.name)],
@@ -282,14 +279,18 @@ function asked(query: string): Asked {
 
 export type Scored = { readonly unit: Unit; readonly score: number; readonly coverage: number }
 
-const closeRatio = 0.8
+export const covered = 0.5
 
-export function closeOf(hits: readonly Scored[]): number {
-  const [top] = hits
-  if (top === undefined) return 0
-  if (top.coverage < 0.5) return 0
-  const behind = hits.findIndex(({ score }) => score < closeRatio * top.score)
-  return behind < 0 ? hits.length : behind
+export const weakOf = (hits: readonly Scored[]): boolean => (hits[0]?.coverage ?? 0) < covered
+
+export function shownOf(hits: readonly Scored[], count: number): readonly Scored[] {
+  const lead = hits.slice(0, count - 1)
+  const kinds = new Set(lead.map(({ unit }) => unit.kind))
+  const [other] = hits
+    .slice(count - 1)
+    .filter(({ unit, coverage }) => !kinds.has(unit.kind) && coverage >= covered)
+    .toSorted((a, b) => b.score - a.score)
+  return [...lead, ...(other === undefined ? hits.slice(count - 1, count) : [other])]
 }
 
 export function findScored(query: string, kind?: FindKind): readonly Scored[] {

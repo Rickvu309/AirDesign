@@ -6,7 +6,7 @@ import { blockDefinitions } from "./block-names.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
-import { closeOf, examplesOf, findIndex, findScored, purposes, queryLength, wordsOf } from "./find.js"
+import { examplesOf, findIndex, findScored, purposes, queryLength, shownOf, weakOf, wordsOf } from "./find.js"
 
 describe("find's index", () => {
   it("gives every unit a line on what it is for and words beyond its name", () => {
@@ -67,11 +67,17 @@ describe("find's index", () => {
     expect(names(long)).toEqual(names(long.slice(0, queryLength)))
   })
 
-  it("counts the leading hits that score close to the first, and none when the first covers under half the ask", () => {
-    expect(closeOf(findScored("funnel with stages").slice(0, 5))).toBe(1)
-    const weak = findScored("a crossword puzzle about our revenue").slice(0, 5)
-    expect(weak[0]!.coverage).toBeLessThan(0.5)
-    expect(closeOf(weak)).toBe(0)
+  it("calls an answer weak when the first hit covers under half the ask", () => {
+    expect(weakOf(findScored("funnel with stages"))).toBe(false)
+    expect(weakOf(findScored("a crossword puzzle about our revenue"))).toBe(true)
+  })
+
+  it("gives the last slot to another kind only when it covers half the ask, and otherwise keeps the rank", () => {
+    const ranked = findScored("funnel with stages")
+    const shown = shownOf(ranked, 5)
+    expect(shown.slice(0, 4)).toEqual(ranked.slice(0, 4))
+    const [other] = ranked.slice(4).filter(({ unit, coverage }) => unit.kind !== "block" && coverage >= 0.5)
+    expect(shown[4]).toEqual(other ?? ranked[4])
   })
 
   it("gives every block three asks in a person's words, none naming the block and none given to two blocks", () => {
