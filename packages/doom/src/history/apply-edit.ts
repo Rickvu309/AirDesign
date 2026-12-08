@@ -337,6 +337,7 @@ export type Known = {
   readonly partial?: true
   readonly freeing?: true
   readonly defines?: true
+  readonly scratch?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
 
@@ -451,7 +452,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   protect(work, landed)
   const discarded = discardInsertedBlocks(work, doom, landed.writes)
   if (discarded !== undefined) return discarded
-  if (landed.writes.some(({ prop }) => prop === "origin" || isDefinitionWriteKey(prop))) {
+  if (known.scratch !== true && landed.writes.some(({ prop }) => prop === "origin" || isDefinitionWriteKey(prop))) {
     const refused = settleDefinitions(work, doom, landed)
     if (refused !== undefined) return refused
   }

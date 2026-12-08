@@ -1,5 +1,5 @@
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
-import { applyEdit } from "./apply-edit.js"
+import { countsOf, hasDeck, landEdit } from "./apply-edit.js"
 import { type NodeId, nodeId, rev } from "../model/index.js"
 import type { Props } from "../model/index.js"
 import { isRefusal, type Refusal } from "../model/index.js"
@@ -93,7 +93,11 @@ export function doomFromTree(tree: Tree): Grown {
     grow(id, slide.children)
   }
   const edit: Edit = { once: "tree", author: { kind: "person", id: "tree" }, writes }
-  const grown = applyEdit(emptyDoom, { ...edit, rev: rev(1) })
-  if (isRefusal(grown)) throw new TreeRefused(grown)
-  return { doom: grown, slides, ids, edit }
+  const landing = landEdit(
+    emptyDoom,
+    { ...edit, rev: rev(1) },
+    { counts: () => countsOf(emptyDoom), deck: () => hasDeck(emptyDoom), scratch: true },
+  )
+  if (isRefusal(landing)) throw new TreeRefused(landing)
+  return { doom: landing.doom, slides, ids, edit }
 }

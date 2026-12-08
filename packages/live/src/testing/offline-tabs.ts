@@ -56,8 +56,8 @@ export const titled: doom.Edit = {
   ],
 }
 
-export async function tabs(first: doom.Edit) {
-  const remote = memoryDoomRemote(first)
+export async function tabs(first: doom.Edit, landFirst?: Parameters<typeof memoryDoomRemote>[1]) {
+  const remote = memoryDoomRemote(first, landFirst)
   const cut = { off: false }
   const reachable =
     <A extends unknown[], R>(call: (...args: A) => Promise<R>) =>
