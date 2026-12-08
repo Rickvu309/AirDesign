@@ -10,9 +10,10 @@ export const iconKind = {
   fields: ["icon", "stroke", "strokeWidth"] as const,
   ownArt: true,
   insert: (kit) => {
-    const { look, defaults } = kit
+    const { look } = kit
     if (look.icon === undefined) return kit.refuse("icon", "missing", { code: "named-icon" })
     const area = kit.area()
+    const defaults = kit.defaults()
     const side = Math.min(defaults.iconSide, area.w, area.h)
     const box = kit.box({ ...area, w: side }, side)
     const weight = Math.max(defaults.strokeWeight, Math.round(Math.min(box.w, box.h) / kit.placement.iconStrokeDivisor))
