@@ -7,6 +7,9 @@ const words = new Intl.Segmenter(undefined, { granularity: "word" })
 
 const wordsIn = (said: string) => [...words.segment(said)].filter((word) => word.isWordLike).length
 
+const widenStep = 8
+const breathing = 24
+
 const paragraphAt = (chars: string, at: number) => chars.slice(0, at).split("\n").length - 1
 
 function paragraphsEndingAlone(chars: string, lines: readonly ResolvedLine[]): ReadonlySet<number> {
@@ -35,5 +38,16 @@ export function loneWordExtra(
   const lone = [...alone].find((paragraph) => !kept.has(paragraph))
   if (lone === undefined) return undefined
   const full = measure(text, theme, null).lines.find((line) => paragraphAt(text.chars, line.start) === lone)
-  return full === undefined ? 0 : Math.max(0, Math.ceil(full.x + full.ink + (text.padding?.r ?? 0) - width))
+  if (full === undefined) return 0
+  const most = Math.max(0, Math.ceil(full.x + full.ink + (text.padding?.r ?? 0) - width)) + breathing
+  const inset = (text.padding?.l ?? 0) + (text.padding?.r ?? 0)
+  const clears = (extra: number) => {
+    const laid = measure(text, theme, width + extra).lines
+    return (
+      laid.every((line) => line.ink <= width + extra - inset - breathing) &&
+      [...paragraphsEndingAlone(text.chars, laid)].every((paragraph) => paragraph !== lone && alone.has(paragraph))
+    )
+  }
+  for (let extra = widenStep; extra < most; extra += widenStep) if (clears(extra)) return extra
+  return most
 }

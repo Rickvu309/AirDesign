@@ -7,7 +7,7 @@ import type { ImagePaint } from "../model/index.js"
 import type { Resolved } from "../model/index.js"
 
 export type PictureProblem = { readonly node: NodeId } & (
-  | { readonly code: "missing-image" }
+  | { readonly code: "missing-image"; readonly unreadable?: true }
   | { readonly code: "low-resolution"; readonly scale: number; readonly max: number }
 )
 
@@ -26,6 +26,7 @@ export function pictureProblems(
   laid: ReadonlyMap<NodeId, readonly Resolved[]>,
   pictures: ReadonlyMap<string, Natural>,
   { imageScale }: ProblemRules,
+  unreadable: ReadonlySet<string> = new Set(),
 ): readonly PictureProblem[] {
   const found: PictureProblem[] = []
   const judge = (node: Resolved, faded: number) => {
@@ -35,6 +36,8 @@ export function pictureProblems(
     const images = node.fills.flatMap((paint) => (paint.kind === "image" && paint.opacity > 0 ? [paint] : []))
     if (id !== undefined && images.length === 0 && propOf(doom.nodes.get(id), "role") === "picture")
       found.push({ code: "missing-image", node: id })
+    if (id !== undefined && images.some((paint) => unreadable.has(paint.asset)))
+      found.push({ code: "missing-image", node: id, unreadable: true })
     const scales = images.flatMap((paint) => {
       const natural = pictures.get(paint.asset)
       return natural === undefined || natural.vector === true ? [] : [scaleOf(paint, natural, node.box)]

@@ -94,7 +94,7 @@ describe("the agent words each problem Doom measures", () => {
     [
       "a thin rule through words",
       { code: "rule-crosses-text", node: region, with: rule },
-      `Region (${region}): the thin rule Note rule (${rule}) runs through its words; use fewer words or a wider box so they clear the rule.`,
+      `Region (${region}): the thin rule Note rule (${rule}) runs through its words; move the rule or the words so the rule passes beside them.`,
     ],
     [
       "faint words",

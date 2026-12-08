@@ -91,8 +91,9 @@ export function themeProblems(after: Doom, writes: readonly Write[]): readonly T
         keep(`${node}|${color}`, { code: "off-palette", node, color, to: nearestColor(theme, color) })
       }
     if (prop !== "text" || value === null) continue
-    for (const span of (value as Text).spans) {
-      if (span.size !== undefined) checkSize(node, span.size)
+    for (const [at, span] of (value as Text).spans.entries()) {
+      if (span.size !== undefined && bound[fieldOf("text", "spans", at, "size")] === undefined)
+        checkSize(node, span.size)
       if (span.font !== undefined && !ownFamilies.has(familyOf(span.font)))
         keep(`${node}|font|${span.font}`, { code: "off-font", node, font: span.font, to: [...families] })
     }

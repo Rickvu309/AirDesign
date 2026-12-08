@@ -92,6 +92,20 @@ describe("value problems: the edit lands, and the answer names the nearest named
     ])
   })
 
+  it("leaves out a size bound to a variable, as taste's parts size their words on purpose", () => {
+    const bound = land(sampleDeck(), [{ node: ids.title, prop: "bound", value: { "text.spans.1.size": "size.23" } }])
+    const sized = {
+      ...textOf("Revenue"),
+      spans: [
+        { end: 3, size: 72 },
+        { end: 7, size: 23 },
+      ],
+    }
+    expect(themeProblems(bound, [{ node: ids.title, prop: "text", value: sized }])).toEqual([
+      { code: "off-scale", node: ids.title, size: 72, style: "title", to: theme().textStyles.title.size },
+    ])
+  })
+
   it("finds nothing when the edit names the theme's own colours, styles and fonts", () => {
     const own = {
       ...textOf("Revenue"),

@@ -33,7 +33,12 @@ const worstFirst = [
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
 
-const layoutChecks = "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, pictures, "
+const layoutChecks = "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, "
+const pictureChecks = "pictures, "
+const blind = {
+  layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
+  pictures: "Pictures went unchecked: this server cannot read picture files.",
+}
 const ownChecks = "icons, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
@@ -67,17 +72,28 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     .toSorted((a, b) => rank(a.code) - rank(b.code))
   const unread = (laid.unread ?? []).filter(holds)
   const measured = laid.layout === "measured"
+  const pictured = laid.pictures !== "unchecked"
   const more: Record<string, number> = {}
   for (const { code } of found.slice(shownProblems)) more[code] = (more[code] ?? 0) + 1
-  const note = layoutWords({ ...laid, problems: found, unread }).join(" ")
+  const note = [
+    ...layoutWords({ ...laid, problems: found, unread }),
+    ...(laid.layout === "untouched" && slides.length > 0 ? [blind.layout] : []),
+    ...(pictured ? [] : [blind.pictures]),
+  ].join(" ")
   const nameOf = (id: unknown) => doom.propOf(view.nodes.get(id as doom.NodeId), "name") || undefined
+  const quoted = (id: string) => (nameOf(id) === undefined ? id : `"${nameOf(id)!}"`)
   const named = (said: string) =>
     sketch === undefined
       ? said
-      : said.replace(/\bn:\d+\b/g, (id) => (nameOf(id) === undefined ? id : `"${nameOf(id)!}"`))
+      : [...new Set(said.match(/\bn:\d+\b/g))]
+          .reduce(
+            (words, id) => (nameOf(id) === undefined ? words : words.replaceAll(`${nameOf(id)!} (${id})`, id)),
+            said,
+          )
+          .replace(/\bn:\d+\b/g, quoted)
   return {
-    checked: `${where}: ${measured ? layoutChecks : ""}${ownChecks}`,
-    clean: measured && unread.length === 0 && found.length === 0,
+    checked: `${where}: ${measured ? layoutChecks : ""}${measured && pictured ? pictureChecks : ""}${ownChecks}`,
+    clean: measured && pictured && unread.length === 0 && found.length === 0,
     findings: found.slice(0, shownProblems).map(({ code, node, note: said }) => {
       const slide = sketch === undefined ? doom.slideOf(view, node as doom.NodeId) : undefined
       const name = nameOf(node)
@@ -100,8 +116,13 @@ const layersIn = (view: doom.Doom, ids: readonly doom.NodeId[]) =>
 const slidesWhere = (view: doom.Doom, slides: readonly doom.NodeId[]) =>
   `${counted(slides.length, "slide")}, ${counted(layersIn(view, slides), "layer")}`
 
+const strayNote = (field: string) =>
+  `findings takes ${field} only with kind: "block", to draw a block before placing it, as in findings({ kind: "block", block: "agenda" }). For layers on the deck, send target or targets.`
+
 function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
   const { view } = at
+  const stray = ["kind", "block", "box"].find((field) => fields[field] !== undefined)
+  if (stray !== undefined) return at.refuse(refused("field", { field: stray, note: strayNote(stray) }))
   const { targets } = targeted(fields) as { readonly targets: readonly unknown[] }
   if (targets.length === 0) {
     const slides = doom.slidesOf(view).map((slide) => slide.id)
@@ -132,8 +153,17 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
     refuses: { field, note },
     findings: [],
   })
+  let draws = () => false
   try {
     const props = await blockPictures(at, name, asked)
+    draws = () => {
+      try {
+        block(name, props, deck)
+        return true
+      } catch {
+        return false
+      }
+    }
     const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
       block(name, props, { ...deck, room: roomOf(room), ...(free === undefined ? {} : { free }) })
     const placed =
@@ -153,6 +183,9 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
     const where = `${String(name)}, drawn apart on a blank ${String(deck.size.w)}×${String(deck.size.h)} slide in this deck's style, ${counted(layersIn(sketch.doom, slides), "layer")}`
     return await answer(at, { view: sketch.doom, slides, where, sketch: true })
   } catch (error) {
+    const props = error instanceof doom.TreeRefused || (error instanceof BlockPropertyError && error.field === "props")
+    if (props && given.box !== undefined && draws())
+      return refuses("box", `${String(name)} cannot be drawn in this box; keep it within the slide.`)
     if (error instanceof doom.TreeRefused) return refuses("props", `${String(name)}: these values cannot be drawn.`)
     if (!(error instanceof BlockPropertyError)) throw error
     if (error.field === "block") return at.refuse(refused("field", { field: "block", note: error.message }))
