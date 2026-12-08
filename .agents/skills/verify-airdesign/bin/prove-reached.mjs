@@ -203,11 +203,16 @@ export async function reachedTests(
     }
   if (empty.length > 0) return { status: "NOT RUN", evidence: `no test passed in ${empty.join(", ")}` }
   if (other.length > 0) {
+    const elsewhere = `${String(other.length)} reached files no local runner here takes, such as ${other[0]}`
+    if (!ctx.local) {
+      const judged = await ci(ctx, { reach: `${elsewhere}; ran ${reach}, all passed` })
+      if (judged.status === "PASS") return judged
+    }
     const specs = other.filter((file) => file.endsWith(".spec.ts"))
     const runs = specs.length > 0 ? `; run the browser specs with ${browserCommand(specs)}` : ""
     return {
       status: "NOT RUN",
-      evidence: `${String(other.length)} reached files no local runner here takes, such as ${other[0]}${runs}; ran ${reach}, all passed`,
+      evidence: `${elsewhere}${runs}; ran ${reach}, all passed`,
       ...(specs.length > 0 ? { rerun: browserCommand(specs) } : {}),
     }
   }

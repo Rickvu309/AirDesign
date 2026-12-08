@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
@@ -18,7 +18,15 @@ const pkg = (change = (read) => read) =>
 const lock = ({ skiair = "aaa", other = "ccc" } = {}) =>
   `packages:\n\n  other@1.0.0:\n    resolution: {integrity: ${other}}\n\n  skiair@0.3.0:\n    resolution: {integrity: ${skiair}}\n\n  ts-packwerk@0.2.1:\n    resolution: {integrity: bbb}\n`
 const cited = (...globs) => `cited:\n${globs.map((glob) => `  - "${glob}"\n`).join("")}`
-const landGit = (to = "apps/web/src/a.tsx") => `export const seen = "${to}"\n`
+const landGit = (to = "apps/web/src/a.tsx", note = "a note that keeps this line near the width") =>
+  `export const seen = { file: "${to}", note: "${note}", more: "padding to the width" }\n`
+const checkout = path.resolve(import.meta.dirname, "../../../..")
+const format = (text, cwd = checkout) =>
+  execFileSync(path.join(checkout, "node_modules/.bin/oxfmt"), ["--stdin-filepath", "a.mjs"], {
+    cwd,
+    input: text,
+    encoding: "utf8",
+  })
 const body = "export const one = 1\nexport const two = 2\nexport const three = 3\nexport const four = 4\n"
 const gate = (timings = "./timings.mjs") => `import "${timings}"\n${body}`
 const proveAt = (land = "scripts/land-pull.mjs", gatePath = "scripts/gate.mjs") =>
@@ -93,6 +101,30 @@ describe("a change to what judges it", () => {
     git("mv", "scripts/timings.mjs", "tooling/timings/timings.mjs")
     write("scripts/gate.mjs", gate("../tooling/timings/timings.mjs"))
   }
+
+  const deepA = "apps/web/src/editing/deeply/nested/folder/a.tsx"
+  const reflowed = (note) => () => {
+    mkdirSync(path.join(repo, path.dirname(deepA)), { recursive: true })
+    git("mv", "apps/web/src/a.tsx", deepA)
+    write("scripts/land-git.mjs", format(landGit(deepA, note), repo))
+    write("packwerk.yml", cited("scripts/*.mjs", deepA))
+  }
+  const withFormatter = (edit) => {
+    const made = changed(edit)
+    symlinkSync(path.join(checkout, "node_modules"), path.join(repo, "node_modules"))
+    return selfEdit(made)
+  }
+
+  it("passes a judge the formatter rewrapped because a moved path made its line too long", () => {
+    expect(format(landGit(deepA))).not.toBe(landGit(deepA))
+    expect(withFormatter(reflowed())).toBeUndefined()
+  })
+
+  it("refuses a rewrapped judge that changes anything else", () => {
+    expect(withFormatter(reflowed("another note"))).toBe(
+      "scripts/land-git.mjs is part of the code that judges this change",
+    )
+  })
 
   it("follows imports, named scripts and repo paths from prove, but not from what they import", () => {
     changed(() => {})

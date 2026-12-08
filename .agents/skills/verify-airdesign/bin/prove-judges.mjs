@@ -60,6 +60,23 @@ const lockBlocks = (text) => {
   return kept.join("\n")
 }
 
+const formattable = /\.(?:[cm]?[jt]sx?|json)$/
+
+const formatted = (repo, file, text) => {
+  if (!formattable.test(file)) return text
+  try {
+    return execFileSync(path.join(repo, "node_modules/.bin/oxfmt"), ["--stdin-filepath", file], {
+      cwd: repo,
+      input: text,
+      encoding: "utf8",
+      maxBuffer: 64 * 2 ** 20,
+      stdio: ["pipe", "pipe", "ignore"],
+    })
+  } catch {
+    return text
+  }
+}
+
 const json = (text) => (text === undefined ? {} : JSON.parse(text))
 
 const pinsOf = (text) => {
@@ -105,7 +122,7 @@ export const selfEdit = ({ repo, fork }) => {
     const base = at(fork, was)
     const head = at("HEAD", file)
     if (base === undefined || head === undefined) return false
-    const paths = rewritten(base, file, moves)
+    const paths = formatted(repo, file, rewritten(base, file, moves))
     if (paths === head) return true
     if (!importingCode.test(file)) return false
     const resolve = { resolveBase: resolverOf(fork), resolveHead: resolverOf("HEAD") }

@@ -354,10 +354,25 @@ describe("the reached tests", () => {
     const result = await reachedTests(ctx, {
       find: found(["a.test.ts"], { other: ["tests/browser/x.spec.ts"] }),
       seconds: none,
+      ci: async () => ({ status: "NOT RUN", evidence: "CI run 1 on abc has not finished" }),
     })
     expect(result.status).toBe("NOT RUN")
     expect(result.evidence).toContain("run the browser specs with pnpm test:browser tests/browser/x.spec.ts")
     expect(result.rerun).toBe("pnpm test:browser tests/browser/x.spec.ts")
+  })
+
+  it("hands a reached file with no local runner to CI, and passes on the exact head's green CI", async () => {
+    const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
+    const asked = []
+    const result = await reachedTests(ctx, {
+      find: found(["a.test.ts"], { other: ["tooling/oxlint-plugin-airdesign/harness.test.js"] }),
+      seconds: none,
+      ci: async (_, { reach }) => (asked.push(reach), { status: "PASS", evidence: `CI passed for ${reach}` }),
+    })
+    expect(result.status).toBe("PASS")
+    expect(asked).toEqual([
+      "1 reached files no local runner here takes, such as tooling/oxlint-plugin-airdesign/harness.test.js; ran 1 reached files here, in batches of 6, all passed",
+    ])
   })
 
   it("names a file that failed to load or ran no test beside other files", () => {
