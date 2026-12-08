@@ -170,7 +170,7 @@ export class ServerPictures {
   }
 
   private start(): ChildProcess {
-    const child = fork(fileURLToPath(this.file), [], {
+    const child = fork(fileURLToPath(this.file), [String(this.limits.memoryMb)], {
       execArgv: [
         ...(fromSource ? ["--import", sourceHooks] : []),
         `--max-old-space-size=${String(this.limits.heapMb)}`,
@@ -201,7 +201,10 @@ export class ServerPictures {
       const running = this.running
       if (running === undefined) return
       const { slide } = running.job
-      this.end(running.job, signal === "SIGABRT" ? heavy(slide, this.memoryWhy()) : unpainted(slide))
+      this.end(
+        running.job,
+        signal === "SIGABRT" || signal === "SIGKILL" ? heavy(slide, this.memoryWhy()) : unpainted(slide),
+      )
     }
     child.on("error", () => lost())
     child.on("exit", lost)
