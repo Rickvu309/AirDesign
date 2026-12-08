@@ -206,7 +206,7 @@ export async function reachedTests(
     const elsewhere = `${String(other.length)} reached files no local runner here takes, such as ${other[0]}`
     if (!ctx.local) {
       const judged = await ci(ctx, { reach: `${elsewhere}; ran ${reach}, all passed` })
-      if (judged.status === "PASS") return judged
+      if (judged.status !== "NOT RUN") return judged
     }
     const specs = other.filter((file) => file.endsWith(".spec.ts"))
     const runs = specs.length > 0 ? `; run the browser specs with ${browserCommand(specs)}` : ""

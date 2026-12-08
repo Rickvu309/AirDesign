@@ -361,6 +361,16 @@ describe("the reached tests", () => {
     expect(result.rerun).toBe("pnpm test:browser tests/browser/x.spec.ts")
   })
 
+  it("fails a reached file with no local runner when the exact head's CI failed", async () => {
+    const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
+    const result = await reachedTests(ctx, {
+      find: found(["a.test.ts"], { other: ["tooling/oxlint-plugin-airdesign/harness.test.js"] }),
+      seconds: none,
+      ci: async () => ({ status: "FAIL", evidence: "CI run 1 on abc: required ci failed" }),
+    })
+    expect(result).toEqual({ status: "FAIL", evidence: "CI run 1 on abc: required ci failed" })
+  })
+
   it("hands a reached file with no local runner to CI, and passes on the exact head's green CI", async () => {
     const ctx = { base: "abc", scratch: os.tmpdir(), exec: async () => passing }
     const asked = []
