@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf, journeySecondsName } from "../tests/journeys/journey-shards.mjs"
 import { knowsMain } from "./checked.mjs"
-import { changedFiles } from "./git-files.mjs"
+import { changedFiles, renamedFiles } from "./git-files.mjs"
 import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "./unit-test-files.mjs"
 import { unitSecondsResult } from "./vitest-metrics.mjs"
@@ -101,22 +101,48 @@ export const timingRefusals = (paths, first = {}) => {
     )
 }
 
-const gitIn = (root) => (args) =>
-  execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+const gitIn = (root) =>
+  Object.assign(
+    (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(),
+    { root },
+  )
 
 const mainBase = (root) => gitIn(root)(["merge-base", "origin/main", "HEAD"])
 
 export const changedPaths = (root, base = mainBase(root)) => changedFiles(root, base)
 
-const renamesSince = (git, base) => {
-  const words = git(["diff", "-M", "--name-status", "-z", base]).split("\0")
-  const renames = new Map()
-  for (let at = 0; at < words.length;) {
-    const letter = words[at]?.[0]
-    if (letter === "R") renames.set(words[at + 1], words[at + 2])
-    at += letter === "R" || letter === "C" ? 3 : 2
+const specifiers =
+  /\b(from|import|require|require\.resolve|vi\.(?:mock|doMock|unmock|doUnmock|importActual|importMock))(\s*\(?\s*)(["'])([^"'\n]*)\3/g
+
+const bare = (file) => file.replace(/\.(?:d\.ts|[cm]?[jt]sx?|json)$/, "").replace(/\/index$/, "")
+
+const relative = (spec) => spec === "." || spec === ".." || spec.startsWith("./") || spec.startsWith("../")
+
+const resolvedText = (text, file, follow) =>
+  text.replace(specifiers, (whole, word, gap, quote, spec) =>
+    relative(spec)
+      ? `${word}${gap}${quote}@${follow(bare(path.posix.join(path.posix.dirname(file), spec)))}${quote}`
+      : whole,
+  )
+
+const rewrittenMoves = (git, base, gone, added, renames) => {
+  const after = new Map([...renames].map(([from, to]) => [bare(from), bare(to)]))
+  const follow = (target) => after.get(target) ?? target
+  const read = (file) => fs.readFileSync(path.join(git.root, file), "utf8")
+  const ownTexts = new Map(added.map((file) => [file, resolvedText(read(file).trim(), file, (target) => target)]))
+  const pairs = new Map()
+  for (const old of gone) {
+    let text
+    try {
+      text = resolvedText(git(["show", `${base}:${old}`]), old, follow)
+    } catch {
+      continue
+    }
+    const same = added.filter((file) => ownTexts.get(file) === text)
+    if (same.length === 1) pairs.set(old, same[0])
   }
-  return renames
+  const taken = [...pairs.values()]
+  return taken.length === new Set(taken).size ? pairs : new Map()
 }
 
 const movedKeys = (before, gone, first, renames) => {
@@ -139,10 +165,22 @@ export const firstUnitTimings = (root, base) => {
   const first = Object.entries(after).filter(([file]) => !Object.hasOwn(before, file))
   if (first.length === 0) return {}
   const gone = Object.keys(before).filter((file) => !Object.hasOwn(after, file))
-  const moved = movedKeys(before, gone, first, renamesSince(git, base))
-  if (moved === undefined) return {}
   const added = new Set(changedFiles(root, base, { only: "A" }))
   const tests = new Set(unitTestFiles(root))
+  const renames = renamedFiles(root, base)
+  const targets = new Set(renames.values())
+  const unpaired = first
+    .map(([file]) => file)
+    .filter((file) => added.has(file) && tests.has(file) && !targets.has(file))
+  const rewritten = rewrittenMoves(
+    git,
+    base,
+    gone.filter((file) => !renames.has(file)),
+    unpaired,
+    renames,
+  )
+  const moved = movedKeys(before, gone, first, new Map([...renames, ...rewritten]))
+  if (moved === undefined) return {}
   const timed = (file, seconds) => moved.has(file) || (Number.isFinite(seconds) && seconds > 0)
   return first.every(([file, seconds]) => added.has(file) && tests.has(file) && timed(file, seconds))
     ? Object.fromEntries(first)

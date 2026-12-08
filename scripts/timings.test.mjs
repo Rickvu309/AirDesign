@@ -191,3 +191,84 @@ try {
 } finally {
   fs.rmSync(moving, { recursive: true, force: true })
 }
+
+const tiny = fs.mkdtempSync(path.join(os.tmpdir(), "timings-tiny-"))
+try {
+  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const origin = path.join(tiny, "origin")
+  const clone = path.join(tiny, "clone")
+  const record = "tests/unit-seconds.json"
+  const put = (root, file, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+    fs.writeFileSync(path.join(root, file), text)
+  }
+  const library = Array.from({ length: 40 }, (_, at) => `export const part${at} = ${at}\n`).join("")
+  const test = (from) => `import { part1 } from "${from}"\ntest("one", () => part1)\n`
+  fs.mkdirSync(origin)
+  git(origin, "init", "-q", "-b", "main")
+  put(origin, "tests/old/lib.ts", library)
+  put(origin, "tests/old/other.ts", library.replaceAll("part", "piece"))
+  put(origin, "tests/old/tiny.test.ts", test("./lib"))
+  put(origin, "tests/old/zero.test.ts", test("./other"))
+  put(origin, record, JSON.stringify({ "tests/old/tiny.test.ts": 0.4, "tests/old/zero.test.ts": 0 }))
+  git(origin, "add", "-A")
+  git(origin, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-q", "-m", "start")
+  git(tiny, "clone", "-q", origin, clone)
+  git(clone, "checkout", "-q", "-b", "move")
+  const base = git(clone, "merge-base", "origin/main", "HEAD").trim()
+  const move = (tests) => {
+    git(clone, "rm", "-qrf", "--ignore-unmatch", "tests/new")
+    git(clone, "checkout", "-q", base, "--", "tests/old")
+    fs.mkdirSync(path.join(clone, "tests/new/deep"), { recursive: true })
+    git(clone, "mv", "tests/old/lib.ts", "tests/new/deep/lib.ts")
+    git(clone, "rm", "-q", "tests/old/tiny.test.ts")
+    for (const [file, text] of Object.entries(tests)) put(clone, file, text)
+    git(clone, "add", "-A")
+    assert.doesNotMatch(
+      git(clone, "diff", "-M", "--name-status", base),
+      /^R\d*\ttests\/old\/tiny/m,
+      "git sees no rename of the tiny test",
+    )
+  }
+  const write = (seconds) => {
+    fs.writeFileSync(path.join(clone, record), JSON.stringify(seconds))
+    git(clone, "add", "-A")
+  }
+  const keyed = { "tests/new/tiny.test.ts": 0.4, "tests/old/zero.test.ts": 0 }
+
+  move({ "tests/new/tiny.test.ts": test("./deep/lib") })
+  write(keyed)
+  assert.deepEqual(
+    firstUnitTimings(clone, base),
+    { "tests/new/tiny.test.ts": 0.4 },
+    "a tiny test equal to the deleted one once its rewritten import is followed keeps its key",
+  )
+  assert.deepEqual(timingRefusals(changedPaths(clone, base), firstUnitTimings(clone, base)), [])
+
+  move({ "tests/new/tiny.test.ts": test("./deep/lib").replace("one", "two") })
+  write(keyed)
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "a tiny moved test with any other edit is not paired")
+
+  move({ "tests/new/tiny.test.ts": test("../old/other") })
+  write(keyed)
+  assert.deepEqual(
+    firstUnitTimings(clone, base),
+    {},
+    "a new test whose import reaches a different module is not paired",
+  )
+
+  move({ "tests/new/tiny.test.ts": test("./deep/lib"), "tests/other/tiny.test.ts": test("../new/deep/lib") })
+  write({ ...keyed, "tests/other/tiny.test.ts": 0.4 })
+  assert.deepEqual(firstUnitTimings(clone, base), {}, "two equal new tests cannot both take one deleted test's key")
+
+  move({ "tests/new/zero.test.ts": "import { test } from 'vitest'\ntest('slow', () => {})\n" })
+  git(clone, "rm", "-q", "tests/old/zero.test.ts")
+  write({ "tests/new/tiny.test.ts": 0.4, "tests/new/zero.test.ts": 0 })
+  assert.deepEqual(
+    firstUnitTimings(clone, base),
+    {},
+    "a deleted 0 s test still cannot hand its seconds to an unrelated new test",
+  )
+} finally {
+  fs.rmSync(tiny, { recursive: true, force: true })
+}

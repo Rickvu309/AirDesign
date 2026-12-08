@@ -1,0 +1,60 @@
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import YAML from "yaml"
+import { worktreeFiles } from "./git-files.mjs"
+import { same } from "./same.mjs"
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const files = worktreeFiles(root)
+const folders = new Set(
+  files.flatMap((file) => {
+    const parts = file.split("/")
+    return parts.slice(1).map((_, at) => parts.slice(0, at + 1).join("/"))
+  }),
+)
+const tops = [...new Set(files.map((file) => file.split("/")[0]))].filter((top) => folders.has(top))
+const repoPath = new RegExp(
+  String.raw`(?<![\w./-])((?:${tops.map((top) => top.replaceAll(".", "\\.")).join("|")})/[\w./@-]*\w)`,
+  "g",
+)
+const globs = YAML.parse(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8")).cited
+const cited = (file) => globs.some((glob) => path.posix.matchesGlob(file, glob))
+const scripts = files.filter((file) => /^scripts\/[^/]+\.mjs$/.test(file))
+
+const unreal = (text, known = new Set(files)) =>
+  [...new Set([...text.matchAll(repoPath)].map(([, cites]) => cites))].filter(
+    (cites) => !/[*{]/.test(cites) && !known.has(cites) && !folders.has(cites),
+  )
+
+same(
+  "a path that names no tracked file or folder is found",
+  unreal('const a = "scripts/cited-list.test.mjs"\nconst b = "packages/x/src/y.test.ts"\nconst c = "packages/*/src"\n'),
+  ["packages/x/src/y.test.ts"],
+)
+
+same(
+  "every script on packwerk.yml's cited list names only real paths, so a move rewrites only real references",
+  scripts
+    .filter(cited)
+    .map((file) => [file, unreal(fs.readFileSync(path.join(root, file), "utf8"))])
+    .filter(([, missing]) => missing.length > 0),
+  [],
+)
+
+for (const fixtures of [
+  "scripts/failed-tests.test.mjs",
+  "scripts/land-report.test.mjs",
+  "scripts/doom-never-knows.test.mjs",
+  "scripts/git-source-checks.test.mjs",
+  "scripts/premerge-recheck.test.mjs",
+  "scripts/verdict-guard.test.mjs",
+  "scripts/red-main-drill.mjs",
+]) {
+  same(`${fixtures} holds paths as data and stays off the cited list`, cited(fixtures), false)
+}
+for (const reference of ["scripts/gate-block-scope.mjs", "scripts/check-steps.mjs", "scripts/spec-halves.test.mjs"]) {
+  same(`${reference} names real paths and follows a move`, cited(reference), true)
+}
+
+console.log("cited-list tests passed")
