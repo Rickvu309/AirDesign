@@ -4,7 +4,7 @@ import { type BlocksRead, facts } from "./deck.ts"
 
 const done: BlocksRead = {
   decks: 1,
-  slides: [["funnel"], ["org-chart"], ["swot"], ["waterfall"], ["risk-matrix"]],
+  slides: [["bar"], ["tiers"], ["scatter"], ["pie"], ["swimlane-flow"]],
 }
 
 const missing = (read: BlocksRead) =>
@@ -16,19 +16,20 @@ describe("the five-asks deck checks", () => {
   })
 
   it("fail a slide that holds another block or none", () => {
-    expect(missing({ ...done, slides: [["sankey"], ["org-chart"], [], ["waterfall"], ["risk-matrix"]] })).toEqual([
-      "slide 1 funnel",
-      "slide 3 swot",
+    expect(missing({ ...done, slides: [["value-map"], ["tiers"], [], ["pie"], ["swimlane-flow"]] })).toEqual([
+      "slide 1 regions",
+      "slide 3 spend and sign-ups",
     ])
   })
 
-  it("pass a slide that holds the asked block beside another", () => {
-    expect(missing({ ...done, slides: [["funnel", "list"], ...done.slides.slice(1)] })).toEqual([])
+  it("pass a slide that holds the asked block beside another, or another block a designer would take", () => {
+    expect(missing({ ...done, slides: [["bar", "list"], ...done.slides.slice(1)] })).toEqual([])
+    expect(missing({ ...done, slides: done.slides.with(3, ["treemap"]) })).toEqual([])
   })
 
   it("say which block a failed slide holds", () => {
-    expect(facts["slide 4 waterfall"]!({ ...done, slides: done.slides.with(3, ["bar"]) })).toBe(
-      "slide 4 holds bar, not waterfall",
+    expect(facts["slide 4 cloud bill"]!({ ...done, slides: done.slides.with(3, ["bar"]) })).toBe(
+      "slide 4 holds bar, not pie or treemap or composition-bar",
     )
   })
 
@@ -36,7 +37,7 @@ describe("the five-asks deck checks", () => {
     expect(missing({ decks: 2, slides: done.slides.slice(0, 4) })).toEqual([
       "one deck",
       "five slides",
-      "slide 5 risk-matrix",
+      "slide 5 handoffs",
     ])
   })
 })
