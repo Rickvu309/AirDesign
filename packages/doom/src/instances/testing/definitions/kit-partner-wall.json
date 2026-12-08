@@ -1,0 +1,149 @@
+{
+  "definition": "kit/partner-wall",
+  "kind": "piece",
+  "v": 1,
+  "props": {
+    "partners": {
+      "type": "list",
+      "of": {
+        "type": "text",
+        "default": ""
+      },
+      "default": [
+        "Partner 1",
+        "Partner 2",
+        "Partner 3",
+        "Partner 4",
+        "Partner 5",
+        "Partner 6",
+        "Partner 7",
+        "Partner 8",
+        "Partner 9",
+        "Partner 10",
+        "Partner 11",
+        "Partner 12"
+      ],
+      "most": 12
+    }
+  },
+  "root": {
+    "type": "frame",
+    "name": "Partner wall",
+    "props": {
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": "{layout.region.body.w}",
+        "h": "{sizing.partnerWall.h}",
+        "rotation": 0,
+        "flipH": false,
+        "flipV": false
+      },
+      "sizing": {
+        "w": "fixed",
+        "h": "hug"
+      },
+      "layout": {
+        "mode": "row",
+        "gap": "{gap.section}",
+        "padding": {
+          "t": 0,
+          "r": 0,
+          "b": 0,
+          "l": 0
+        },
+        "align": "top-center",
+        "wrap": true
+      }
+    },
+    "children": [
+      {
+        "$repeat": "partners",
+        "key": ".",
+        "node": {
+          "type": "frame",
+          "name": {
+            "$format": "Cell {n}"
+          },
+          "props": {
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.cell.w}",
+              "h": "{sizing.partnerWall.cell.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "layout": {
+              "mode": "row",
+              "gap": 0,
+              "padding": {
+                "t": "{space.300}",
+                "r": "{space.300}",
+                "b": "{space.300}",
+                "l": "{space.300}"
+              },
+              "align": "center-center"
+            }
+          },
+          "children": [
+            {
+              "type": "shape",
+              "name": {
+                "$format": "Logo {n}"
+              },
+              "props": {
+                "geometry": {
+                  "kind": "rect"
+                },
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "w": "{sizing.partnerWall.logo.w}",
+                  "h": "{sizing.partnerWall.logo.h}",
+                  "rotation": 0,
+                  "flipH": false,
+                  "flipV": false
+                },
+                "sizing": {
+                  "w": "fixed",
+                  "h": "fixed"
+                },
+                "text": {
+                  "chars": {
+                    "$item": true
+                  },
+                  "spans": [
+                    {
+                      "end": {
+                        "$length": {
+                          "$item": true
+                        }
+                      },
+                      "color": {
+                        "var": "text2"
+                      }
+                    }
+                  ],
+                  "paras": [
+                    {
+                      "align": "center"
+                    }
+                  ],
+                  "style": "label",
+                  "resize": "fixed",
+                  "alignV": "center"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

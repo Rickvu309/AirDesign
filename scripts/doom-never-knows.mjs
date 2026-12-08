@@ -8,7 +8,7 @@ import { worktreeFiles } from "./git-files.mjs"
 export const ceilingFile = "scripts/doom-never-knows.json"
 
 const formulaFiles = /^preset-[a-z-]+\.ts$/
-const supportFiles = /(?:\.test\.ts|^testing\/.*)$/
+const supportFiles = /(?:\.test\.ts|(?:^|\/)testing\/.*)$/
 const hostWords = /(?:^|[^a-z])(?:agent|mcp|tool|answer|prompt|hint)|(?:Agent|Mcp|MCP|Tool|Answer|Prompt|Hint)/
 const wholeFontFamilies = new Set(["Archivo Black", "Love Light", "Shadows Into Light"])
 const kindOrder = ["taste", "host", "words"]

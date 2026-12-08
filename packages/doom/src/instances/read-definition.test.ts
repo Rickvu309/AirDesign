@@ -1,0 +1,163 @@
+import { limits } from "../model/index.js"
+import { describe, expect, it } from "vitest"
+
+import { type Definition, instanceLimits } from "./definition.js"
+import { readDefinition } from "./read-definition.js"
+import { definitions, parts, partsWith } from "./testing/definitions.js"
+
+const base = {
+  definition: "pitch",
+  kind: "block",
+  v: 1,
+  props: {
+    title: { type: "text", default: "Why now" },
+    tone: { type: "choice", options: ["calm", "loud"], default: "calm" },
+    points: { type: "list", of: { type: "text", default: "" }, default: ["One"], most: 4 },
+  },
+  root: { type: "frame", name: "Pitch", children: [] as unknown[] },
+}
+
+const withRoot = (root: unknown) => ({ ...base, root })
+const withChild = (child: unknown) => withRoot({ ...base.root, children: [child] })
+const nested = (depth: number): unknown =>
+  depth === 0 ? { type: "shape", name: "Leaf" } : { type: "frame", name: "Level", children: [nested(depth - 1)] }
+
+const loop = (from: string, to: string): Definition => ({
+  definition: from,
+  kind: "part",
+  v: 1,
+  props: {},
+  root: { type: "frame", name: from, children: [{ $part: to }] },
+})
+
+describe("readDefinition", () => {
+  it("reads a well-formed definition", () => {
+    expect(readDefinition(base)).toBe(base)
+  })
+
+  it.each([
+    [
+      "an unknown slot kind",
+      { ...base, props: { title: { type: "date", default: "" } } },
+      "props.title.type",
+      { code: "one-of", options: ["text", "icon", "picture", "choice", "list"] },
+    ],
+    [
+      "a $slot that names no slot",
+      withChild({ type: "shape", name: { $slot: "subtitle" } }),
+      "root.children[0].name.$slot",
+      { code: "one-of", options: ["title", "tone", "points"] },
+    ],
+    [
+      "a repeat with no key",
+      withChild({ $repeat: "points", node: { type: "shape", name: { $item: true } } }),
+      "root.children[0].key",
+      { code: "repeat-key" },
+    ],
+    [
+      "a repeat over a slot that is no list",
+      withChild({ $repeat: "title", key: ".", node: { type: "shape", name: "Row" } }),
+      "root.children[0].$repeat",
+      { code: "one-of", options: ["points"] },
+    ],
+    [
+      "a variant keyed by a slot that is not a choice",
+      { ...base, variants: { title: { Big: { title: "Big" } } } },
+      "variants.title",
+      { code: "one-of", options: ["tone"] },
+    ],
+    [
+      "a variant for an option its choice slot lacks",
+      { ...base, variants: { tone: { shouty: { title: "Hey" } } } },
+      "variants.tone.shouty",
+      { code: "one-of", options: ["calm", "loud"] },
+    ],
+    [
+      "a part reference the lookup does not hold",
+      withChild({ $part: "ribbon" }),
+      "root.children[0].$part",
+      { code: "known-part" },
+    ],
+    [
+      "$item outside a repeat",
+      withChild({ type: "shape", name: { $item: true } }),
+      "root.children[0].name.$item",
+      { code: "inside-repeat" },
+    ],
+    [
+      "an unknown expression",
+      withChild({ type: "shape", name: { $slots: "title" } }),
+      "root.children[0].name.$slots",
+      { code: "one-of", options: ["$slot", "$item", "$index", "$format", "$length", "$match"] },
+    ],
+    [
+      "a $match on a choice slot that misses an option",
+      withChild({ type: "shape", name: { $match: "tone", cases: { calm: "Calm" } } }),
+      "root.children[0].name.cases",
+      { code: "cases", missing: ["loud"] },
+    ],
+    [
+      "a default that breaks its own limit",
+      { ...base, props: { title: { type: "text", default: "", required: true } } },
+      "props.title.default",
+      { code: "filled" },
+    ],
+    [
+      "a pattern that is not a regular expression",
+      { ...base, props: { title: { type: "text", default: "", pattern: "(" } } },
+      "props.title.pattern",
+      { code: "pattern-source", most: instanceLimits.patternLength },
+    ],
+    [
+      "a root that may not be drawn",
+      withRoot({ ...base.root, $when: { present: "title" } }),
+      "root.$when",
+      { code: "one-root" },
+    ],
+    [
+      "a field the format does not have",
+      { ...base, vars: {} },
+      "vars",
+      { code: "one-of", options: ["definition", "kind", "v", "props", "root", "variants", "block"] },
+    ],
+    [
+      `a tree deeper than ${instanceLimits.depth} levels`,
+      withRoot(nested(instanceLimits.depth)),
+      `root${".children[0]".repeat(instanceLimits.depth)}`,
+      { code: "depth", most: instanceLimits.depth },
+    ],
+    [
+      `a tree of more than ${limits.elements} nodes`,
+      withRoot({
+        ...base.root,
+        children: Array.from({ length: limits.elements }, () => ({ type: "shape", name: "Dot" })),
+      }),
+      "root",
+      { code: "size", most: limits.elements },
+    ],
+  ])("refuses %s", (_, raw, field, wanted) => {
+    expect(readDefinition(raw, parts)).toEqual({ refused: "definition", field, expect: wanted })
+  })
+
+  it("refuses each of the ten when a repeat loses its key", () => {
+    const strip = definitions["kit-logo-strip"]!
+    const [row] = (strip.root as { readonly children: readonly object[] }).children
+    const { key: _, ...unkeyed } = row as { readonly key: string }
+    const raw = { ...strip, root: { ...strip.root, children: [unkeyed] } }
+    expect(readDefinition(raw, parts)).toMatchObject({ refused: "definition", field: "root.children[0].key" })
+  })
+
+  it("refuses a cycle of definitions and names it", () => {
+    const lookup = partsWith({ a: loop("a", "b"), b: loop("b", "a") })
+    expect(readDefinition(loop("start", "a"), lookup)).toEqual({
+      refused: "definition",
+      field: "root.children[0].$part",
+      expect: { code: "no-cycle", loop: ["start", "a", "b", "a"] },
+    })
+    expect(readDefinition(loop("a", "b"), lookup)).toEqual({
+      refused: "definition",
+      field: "root.children[0].$part",
+      expect: { code: "no-cycle", loop: ["a", "b", "a"] },
+    })
+  })
+})

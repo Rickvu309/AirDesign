@@ -1,0 +1,184 @@
+{
+  "definition": "kit/cover",
+  "kind": "piece",
+  "v": 1,
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Enter Benelux in 2027 to reach $120M in revenue"
+    },
+    "audience": {
+      "type": "text",
+      "default": "For the board of directors"
+    },
+    "date": {
+      "type": "text",
+      "default": "March 2027"
+    }
+  },
+  "root": {
+    "type": "frame",
+    "name": "Cover",
+    "props": {
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": "{layout.region.statement.w}",
+        "h": "{sizing.cover.h}",
+        "rotation": 0,
+        "flipH": false,
+        "flipV": false
+      },
+      "sizing": {
+        "w": "fixed",
+        "h": "hug"
+      },
+      "layout": {
+        "mode": "column",
+        "gap": "{space.500}",
+        "padding": {
+          "t": 0,
+          "r": 0,
+          "b": 0,
+          "l": 0
+        },
+        "align": "top-left"
+      }
+    },
+    "children": [
+      {
+        "type": "shape",
+        "name": "Mark",
+        "props": {
+          "geometry": {
+            "kind": "rect"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": "{sizing.accent.w}",
+            "h": "{sizing.accent.h}",
+            "rotation": 0,
+            "flipH": false,
+            "flipV": false
+          },
+          "sizing": {
+            "w": "fixed",
+            "h": "fixed"
+          },
+          "fills": [
+            {
+              "kind": "solid",
+              "color": {
+                "var": "accent1"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "shape",
+        "name": "Title",
+        "props": {
+          "geometry": {
+            "kind": "rect"
+          },
+          "sizing": {
+            "w": "fill",
+            "h": "hug"
+          },
+          "text": {
+            "chars": {
+              "$slot": "title"
+            },
+            "spans": [],
+            "paras": [{}],
+            "style": "display",
+            "resize": "height",
+            "alignV": "top"
+          }
+        }
+      },
+      {
+        "type": "frame",
+        "name": "Meta",
+        "props": {
+          "sizing": {
+            "w": "fill",
+            "h": "hug"
+          },
+          "layout": {
+            "mode": "column",
+            "gap": "{space.050}",
+            "padding": {
+              "t": 0,
+              "r": 0,
+              "b": 0,
+              "l": 0
+            },
+            "align": "top-left"
+          }
+        },
+        "children": [
+          {
+            "type": "shape",
+            "name": "Audience",
+            "props": {
+              "geometry": {
+                "kind": "rect"
+              },
+              "sizing": {
+                "w": "fill",
+                "h": "hug"
+              },
+              "text": {
+                "chars": {
+                  "$slot": "audience"
+                },
+                "spans": [],
+                "paras": [{}],
+                "style": "body",
+                "resize": "height",
+                "alignV": "top"
+              }
+            }
+          },
+          {
+            "type": "shape",
+            "name": "Date",
+            "props": {
+              "geometry": {
+                "kind": "rect"
+              },
+              "sizing": {
+                "w": "fill",
+                "h": "hug"
+              },
+              "text": {
+                "chars": {
+                  "$slot": "date"
+                },
+                "spans": [
+                  {
+                    "end": {
+                      "$length": {
+                        "$slot": "date"
+                      }
+                    },
+                    "color": {
+                      "var": "text2"
+                    }
+                  }
+                ],
+                "paras": [{}],
+                "style": "body",
+                "resize": "height",
+                "alignV": "top"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

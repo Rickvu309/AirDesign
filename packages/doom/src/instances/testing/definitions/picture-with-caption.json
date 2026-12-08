@@ -1,0 +1,70 @@
+{
+  "definition": "picture-with-caption",
+  "kind": "block",
+  "v": 1,
+  "block": {
+    "need": "show",
+    "purpose": "Show one picture as the evidence, with the line that says what it shows.",
+    "guidance": "Give picture the https address of a sharp photo at least as wide as the block. Write the caption as one sentence of up to three lines that says what the picture shows, where and when, and name anyone in it or the credit it needs. Use picture-grid for two or more pictures.",
+    "layout": "grid",
+    "minimum": { "w": "{sizing.pictureWithCaption.minimum.w}", "h": "{sizing.pictureWithCaption.minimum.h}" }
+  },
+  "props": {
+    "title": { "type": "text", "default": "" },
+    "picture": { "type": "picture" },
+    "caption": {
+      "type": "text",
+      "default": "A container ship loads under floodlit cranes at dusk in the Port of Rotterdam, seen from across the harbour.",
+      "required": true,
+      "lines": 1
+    },
+    "shape": { "type": "choice", "options": ["rectangle", "rounded"], "default": "rectangle" }
+  },
+  "root": {
+    "type": "frame",
+    "name": "Evidence",
+    "props": {
+      "sizing": { "w": "fixed", "h": "fixed" },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": "{layout.region.picture.w}",
+        "h": "{layout.region.picture.h}",
+        "rotation": 0,
+        "flipH": false,
+        "flipV": false
+      },
+      "layout": {
+        "mode": "column",
+        "gap": "{part.picture-with-caption.gap}",
+        "padding": { "t": 0, "r": 0, "b": 0, "l": 0 },
+        "align": "top-left"
+      }
+    },
+    "children": [
+      {
+        "$part": "header",
+        "$when": { "present": "title" },
+        "props": { "name": "Evidence title", "text": { "$slot": "title" } }
+      },
+      {
+        "$part": "picture-mask",
+        "props": { "name": "Evidence picture", "picture": { "$slot": "picture" }, "shape": { "$slot": "shape" } }
+      },
+      {
+        "type": "frame",
+        "name": "Evidence caption room",
+        "props": {
+          "sizing": { "w": "fill", "h": "hug" },
+          "layout": {
+            "mode": "row",
+            "gap": 0,
+            "padding": { "t": 0, "r": "{part.picture-with-caption.room}", "b": 0, "l": 0 },
+            "align": "top-left"
+          }
+        },
+        "children": [{ "$part": "caption", "props": { "name": "Evidence caption", "text": { "$slot": "caption" } } }]
+      }
+    ]
+  }
+}
