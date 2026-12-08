@@ -44,3 +44,46 @@ test("Place image inserts a picture from a file, and an icon lands beside what i
   await page.getByRole("option", { name: "rocket", exact: true }).click()
   await expect.poll(async () => (await picked(page, stack, opened))?.box.x).toBeGreaterThanOrEqual(1400)
 })
+
+test("an icon a person points at stays under the pointer when a logo result arrives late", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  let release = () => {}
+  const held = new Promise<void>((resolve) => {
+    void page.route("**/logos/find", async (route) => {
+      resolve()
+      await new Promise<void>((done) => {
+        release = done
+      })
+      await route.fallback()
+    })
+  })
+  const actions = page.getByRole("button", { name: editorCopy.actions, exact: true })
+
+  await page.keyboard.press("r")
+  await dragSlide(page, { x: 0, y: 0 }, { x: 1400, y: 1080 })
+  await actions.click()
+  await page.getByRole("combobox", { name: editorCopy.actionsSearch }).fill("rocket")
+  const icon = page.getByRole("option", { name: "rocket", exact: true })
+  await held
+  await icon.hover()
+  const box = await icon.boundingBox()
+  if (box === null) throw new Error("the rocket icon is not on screen")
+  const pointer = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  await page.evaluate((at) => {
+    const watch = new MutationObserver(() => {
+      if (document.querySelector("[data-logo-option]") === null) return
+      watch.disconnect()
+      const under = document.elementFromPoint(at.x, at.y)?.closest("[data-icon]")?.getAttribute("data-icon")
+      document.body.dataset.underPointer = under ?? "nothing"
+    })
+    watch.observe(document.body, { subtree: true, childList: true })
+  }, pointer)
+  release()
+  await expect(page.locator("body")).toHaveAttribute("data-under-pointer", "lucide/rocket")
+  await page.mouse.click(pointer.x, pointer.y)
+  await expect.poll(async () => (await picked(page, stack, opened))?.box.x).toBeGreaterThanOrEqual(1400)
+})
