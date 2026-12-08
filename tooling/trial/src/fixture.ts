@@ -1,7 +1,10 @@
-import { chmodSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
+import { spawn } from "node:child_process"
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import { afterEach } from "vitest"
 import { runCli } from "./cli.ts"
+import type { Tally } from "./tally.ts"
 
 if (!(process.env["HOME"] ?? "").startsWith(path.join(tmpdir(), "trial-test-home-"))) {
   throw new Error(
@@ -109,4 +112,116 @@ export const run = async (cwd: string, ...args: string[]): Promise<Run> => {
     { cwd, now: () => (tick += 1000) },
   )
   return { code, out: out.join("\n"), err: err.join("\n") }
+}
+
+export const tallyOf = (out: string): Tally & { stopped: unknown } => {
+  const parsed = JSON.parse(out) as { tally: Tally; stopped: unknown }
+  return { ...parsed.tally, stopped: parsed.stopped }
+}
+
+export const differs = (result: Tally) => result.tests.filter((each) => each.differs).map((each) => each.metric)
+
+export const trial = (dir: string, ...args: string[]) =>
+  run(dir, ...args, "--out", path.join(dir, "out"), "--retry-wait", "0")
+
+export const record = (dir: string, slot: string, attempt = 1) =>
+  JSON.parse(readFileSync(path.join(dir, "out", "runs", slot, String(attempt), "record.json"), "utf8")) as {
+    outcome: Record<string, unknown>
+    seconds: number
+    leftRunning?: number
+  }
+
+export const seen = (dir: string, slot: string) =>
+  JSON.parse(readFileSync(path.join(dir, "out", "runs", slot, "1", "workspace", "seen.json"), "utf8")) as {
+    pid: number
+    homeMode: string
+    args: string[]
+    env: string[]
+    home: string
+    inHome: string[]
+    config: string
+    login: { link: boolean; mode: string; text: string } | null
+  }
+
+export const alive = (pid: number) => {
+  try {
+    process.kill(pid, 0)
+  } catch {
+    return false
+  }
+  try {
+    return !/^[ZX]$/.test(
+      readFileSync(`/proc/${pid}/stat`, "utf8")
+        .replace(/^.*\) /s, "")
+        .split(" ")[0] ?? "",
+    )
+  } catch {
+    return false
+  }
+}
+
+export const login = (text: string) => {
+  const config = mkdtempSync(path.join(tmpdir(), "trial-login-"))
+  writeFileSync(path.join(config, ".credentials.json"), text, { mode: 0o600 })
+  const scratch = mkdtempSync(path.join(tmpdir(), "trial-tmp-"))
+  process.env["CLAUDE_CONFIG_DIR"] = config
+  process.env["TMPDIR"] = scratch
+  return { file: path.join(config, ".credentials.json"), scratch }
+}
+
+export const logins = (...dirs: string[]) =>
+  dirs.flatMap((dir) =>
+    (readdirSync(dir, { recursive: true }) as string[])
+      .filter((each) => path.basename(each) === ".credentials.json")
+      .map((each) => path.join(dir, each)),
+  )
+
+export const real = JSON.stringify({
+  claudeAiOauth: {
+    accessToken: "a1",
+    refreshToken: "r1",
+    expiresAt: 1,
+    scopes: ["user:inference"],
+    subscriptionType: "max",
+  },
+})
+
+export const refreshedLogin = JSON.stringify({
+  claudeAiOauth: {
+    accessToken: "a2",
+    refreshToken: "r2",
+    expiresAt: 2,
+    scopes: ["user:inference"],
+    subscriptionType: "max",
+  },
+})
+
+export const bin = (dir: string, args: string[]) => {
+  const child = spawn(process.execPath, [path.join(import.meta.dirname, "main.ts"), ...args], {
+    cwd: dir,
+    env: process.env,
+    stdio: ["ignore", "pipe", "pipe"],
+  })
+  let err = ""
+  child.stderr.on("data", (chunk: Buffer) => (err += chunk.toString()))
+  const exited = new Promise<{ code: number | null; signal: string | null; err: string }>((done) =>
+    child.on("close", (code, signal) => done({ code, signal, err })),
+  )
+  return { child, exited }
+}
+
+export const until = async (check: () => boolean, ms = 20_000) => {
+  const end = Date.now() + ms
+  while (!check()) {
+    if (Date.now() > end) throw new Error("timed out waiting")
+    await new Promise((done) => setTimeout(done, 50))
+  }
+}
+
+export const keepEnvironment = (): void => {
+  const saved = { ...process.env }
+  afterEach(() => {
+    for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key]
+    Object.assign(process.env, saved)
+  })
 }
