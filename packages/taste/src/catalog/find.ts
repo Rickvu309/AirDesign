@@ -66,7 +66,7 @@ function blockUnits(): readonly { readonly unit: Unit; readonly words: Words }[]
         kind: "block",
         name: definition.name,
         for: definition.purpose,
-        use: `insert({ kind: "block", block: "${definition.name}", parent })`,
+        use: `insert({ kind: "block", block: "${definition.name}", ${["parent", ...Object.keys(props)].join(", ")} })`,
         props,
         guide: `kit/${definition.name}`,
       },
@@ -161,7 +161,10 @@ export function findIndex(): Index {
 }
 
 function asked(query: string): readonly (readonly string[])[] {
-  return wordsOf(query).map((word) => [word, ...(synonyms[word] ?? []).flatMap(wordsOf)])
+  return wordsOf(query).map((word) => [
+    word,
+    ...(Object.hasOwn(synonyms, word) ? synonyms[word]! : []).flatMap(wordsOf),
+  ])
 }
 
 export function findUnits(query: string, kind?: FindKind): readonly Unit[] {
