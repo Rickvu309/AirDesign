@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url"
 const hookFor = (name) =>
   [
     "#!/bin/sh",
-    `script="$(git rev-parse --show-toplevel)/scripts/${name}.mjs"`,
+    'top="$(git rev-parse --show-toplevel)"',
+    `script="$top/tooling/gate/${name}.mjs"`,
+    `[ -f "$script" ] || script="$top/scripts/${name}.mjs"`,
     '[ -f "$script" ] || exit 0',
     'exec node "$script" "$@"',
     "",
