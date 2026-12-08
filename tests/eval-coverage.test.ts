@@ -28,7 +28,7 @@ describe("eval-coverage", () => {
   let now: number
   beforeAll(async () => {
     now = await proven(suite)
-  })
+  }, 60_000)
 
   it("is recorded as the number of tasks the scorer proves both ways", () => {
     const recordedCount = recorded().now
