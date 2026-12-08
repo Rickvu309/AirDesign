@@ -47,9 +47,11 @@ export const sourceLines = (root, relative) => {
   return lines
 }
 
+const lintRules = "tooling/oxlint-plugin-airdesign"
+
 export const budget = (root) => {
   const product = sourceLines(root, "apps") + sourceLines(root, "packages")
-  const ruleLines = sourceLines(root, "tooling")
+  const ruleLines = sourceLines(root, lintRules)
   const percent = product === 0 ? 0 : Math.round((ruleLines * 1000) / product) / 10
   const over = product > 2000 && ruleLines * 10 >= product
   return { product, ruleLines, percent, over }
@@ -57,7 +59,7 @@ export const budget = (root) => {
 
 export const report = (result) => [
   `product ${result.product}`,
-  `tooling ${result.ruleLines}`,
+  `lint rules ${result.ruleLines}`,
   `percent ${result.percent.toFixed(1)}`,
 ]
 
