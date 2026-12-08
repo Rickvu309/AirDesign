@@ -7,7 +7,10 @@ export const withoutTrailingZeros = (draws) => {
 }
 
 export async function shrink({ run, failed, tries = shrinkTries }) {
-  const rule = failed.finding.rule
+  const same = (finding) =>
+    finding?.rule === failed.finding.rule &&
+    finding?.kind === failed.finding.kind &&
+    finding?.field === failed.finding.field
   let best = {
     draws: withoutTrailingZeros(failed.draws),
     steps: failed.steps,
@@ -19,7 +22,7 @@ export async function shrink({ run, failed, tries = shrinkTries }) {
     if (used >= tries) return false
     used += 1
     const outcome = await run(candidate)
-    if (outcome.finding?.rule !== rule) return false
+    if (!same(outcome.finding)) return false
     best = { ...candidate, draws: withoutTrailingZeros(outcome.draws), finding: outcome.finding }
     return true
   }

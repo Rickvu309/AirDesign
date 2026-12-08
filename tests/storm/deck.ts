@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { orderKeyBetween } from "@airdesign/doom"
+import { style } from "@airdesign/taste"
 
 export const deckName = "storm"
 
@@ -40,6 +41,8 @@ export const start: doom.Edit = {
   author: { kind: "person", id: "start" },
   writes: [
     { node: deckNode, prop: "type", value: "deck" },
+    { node: deckNode, prop: "theme", value: style("neutral")!.theme },
+    { node: deckNode, prop: "size", value: { w: 1920, h: 1080 } },
     { node: row, prop: "type", value: "slideRow" },
     { node: row, prop: "parent", value: under(deckNode) },
     { node: slide, prop: "type", value: "slide" },
@@ -55,9 +58,19 @@ export const start: doom.Edit = {
   ],
 }
 
+export function insideBlock(fold: doom.Doom, node: doom.NodeId): boolean {
+  for (
+    let at = doom.parentOf(fold.nodes.get(node))?.id, hops = 0;
+    at !== undefined && hops <= fold.nodes.size;
+    at = doom.parentOf(fold.nodes.get(at))?.id, hops += 1
+  )
+    if (doom.propOf(fold.nodes.get(at), "origin") != null) return true
+  return false
+}
+
 export function layers(fold: doom.Doom): doom.NodeId[] {
   return [...fold.nodes]
-    .filter(([, node]) => node.type === "shape" || node.type === "frame")
+    .filter(([id, node]) => (node.type === "shape" || node.type === "frame") && !insideBlock(fold, id))
     .map(([node]) => node)
     .sort()
 }

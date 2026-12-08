@@ -99,7 +99,7 @@ const gateTests = ({ tests }, [name, command, , env]) =>
 const gateTooling = ({ tooling }, [name]) =>
   tooling?.length ? [name, "node", ["tooling/vitest/tooling-tests.mjs", ...tooling]] : undefined
 
-const stormReaches = ["packages/doom", "packages/live"]
+const stormReaches = ["packages/doom", "packages/live", "packages/taste"]
 
 const drawingReaches = ["packages/doom", "packages/taste"]
 
@@ -322,6 +322,7 @@ const rows = [
   { name: "restored-files", kind: "rule", command: "node", args: ["scripts/stale-tree.mjs"], verdict: "warn" },
   { name: "block-names-kept", kind: "rule", command: "node", args: ["tooling/source-checks/block-names-kept.mjs"] },
   { name: "deck-shapes-kept", kind: "rule", command: "node", args: ["tooling/source-checks/deck-shapes-kept.mjs"] },
+  { name: "storm-faults-kept", kind: "rule", command: "node", args: ["scripts/storm-faults-kept.mjs"] },
   {
     name: "model-check",
     kind: "tests",
