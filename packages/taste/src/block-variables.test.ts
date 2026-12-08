@@ -31,15 +31,15 @@ for (const need of new Set(definitions.map(({ need }) => need))) {
       read(need, new URL(file, folder))
 }
 
-const families = new URL("./families/", import.meta.url)
-for (const file of readdirSync(families, { recursive: true, encoding: "utf8" }))
-  if (file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.includes("testing/"))
-    read(blockNeeds.get(file.split("/").at(-1)!) ?? "shared", new URL(file, families))
+for (const shared of ["./families/", "./parts/"]) {
+  const folder = new URL(shared, import.meta.url)
+  for (const file of readdirSync(folder, { recursive: true, encoding: "utf8" }))
+    if (file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.includes("testing/"))
+      read(blockNeeds.get(file.split("/").at(-1)!) ?? "shared", new URL(file, folder))
+}
 
 const needFolder = "../files/variables/by-need/"
 for (const [folder, suffix] of [
-  ["./blocks/", ".ts"],
-  ["./parts/", ".ts"],
   ["./", ".ts"],
   ["../files/procedures/kit/", ".json"],
   ["../files/variables/", ".json"],
@@ -49,7 +49,7 @@ for (const [folder, suffix] of [
   const dir = new URL(folder, import.meta.url)
   for (const file of readdirSync(dir)) {
     if (!file.endsWith(suffix) || file.endsWith(".test.ts")) continue
-    read((folder === "./blocks/" ? blockNeeds.get(file) : undefined) ?? "shared", new URL(file, dir))
+    read("shared", new URL(file, dir))
   }
 }
 

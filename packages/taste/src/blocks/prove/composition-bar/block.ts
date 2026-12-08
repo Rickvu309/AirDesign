@@ -2,7 +2,7 @@ import { choice, focusIn, rows, text, keysOf, counts } from "../../../block-prop
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { shades } from "../../../parts/segment.js"
+import { shades } from "../../../parts/index.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../../../ramps.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"

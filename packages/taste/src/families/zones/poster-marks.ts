@@ -1,7 +1,7 @@
 import { textFromMarkdown } from "@airdesign/doom"
 import { drawBlock, type Child, type LayoutFrame, type Place, noPadding } from "../../block-tree.js"
 import type { Kit } from "../../parts/define-part.js"
-import { lightNode } from "../../parts/node.js"
+import { lightNode } from "../../parts/index.js"
 import type { Rect } from "./poster-routes.js"
 
 type Ink = `{${string}}` | { readonly var: "text" | "background" }

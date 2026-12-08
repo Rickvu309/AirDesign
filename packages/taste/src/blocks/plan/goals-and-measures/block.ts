@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, type Item, items, keysOf, counts, text } from "../../../block-props.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
-import type { states } from "../../../parts/status-mark.js"
+import type { states } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 import { type Grid, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
 

@@ -19,7 +19,11 @@ const blockFolderFiles = (name: string) =>
 const exportsIn = async (file: string) =>
   Object.values(await import(file)).map((value: unknown) => ({ file: file.slice(2), value }))
 
-const exportsOf = async (folder: string) => (await Promise.all(moduleFiles(folder).map(exportsIn))).flat()
+const partFiles = readdirSync(new URL("./parts/", import.meta.url), { recursive: true, encoding: "utf8" })
+  .filter((file) => /^[\w-]+\/part\.ts$/.test(file))
+  .map((file) => `./parts/${file}`)
+
+const exportsOf = async (files: readonly string[]) => (await Promise.all(files.map(exportsIn))).flat()
 
 type Definition = (typeof definitions)[number]
 
@@ -106,7 +110,7 @@ describe("block registration", () => {
 
   it("lists every part file in src/parts/list.ts", async () => {
     const listed = new Set<unknown>(parts)
-    const unlisted = (await exportsOf("./parts/"))
+    const unlisted = (await exportsOf([...moduleFiles("./parts/"), ...partFiles]))
       .filter(({ value }) => isPart(value) && !listed.has(value))
       .map(({ file }) => `src/${file} is not in src/parts/list.ts; run pnpm regen`)
     expect(unlisted).toEqual([])

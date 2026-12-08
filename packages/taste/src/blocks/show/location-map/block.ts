@@ -20,7 +20,7 @@ import {
 import { sourceLine } from "../../../families/charts/source-line.js"
 import { clipMapRegions, worldCountriesFor } from "../../../map-outlines.js"
 import type { Kit } from "../../../parts/define-part.js"
-import type { LegendAnchor } from "../../../parts/legend.js"
+import type { LegendAnchor } from "../../../parts/index.js"
 import { type Plotted, plotted } from "../../../plotted-property.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"

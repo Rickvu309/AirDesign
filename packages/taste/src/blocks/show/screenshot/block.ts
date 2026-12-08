@@ -2,7 +2,7 @@ import { type Resolved, propOf } from "@airdesign/doom"
 
 import { BlockPropertyError, choice, picture, spots, text, counts } from "../../../block-props.js"
 import { joinLastWords } from "../../../last-words.js"
-import { devices } from "../../../parts/device-frame.js"
+import { devices } from "../../../parts/index.js"
 import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 import { columnFrame, plotFrame } from "../../../block-tree.js"
 

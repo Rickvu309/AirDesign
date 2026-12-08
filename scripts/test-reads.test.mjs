@@ -189,7 +189,7 @@ same(
   "the quality cards tests judge every taste source and file, whose stale verdicts PR 2030 took to main past the recheck",
   [
     "packages/taste/src/blocks/state/principles/block.ts",
-    "packages/taste/src/parts/quote.ts",
+    "packages/taste/src/parts/quote/part.ts",
     "packages/taste/files/verdicts/principles/claude-sonnet-5-5.json",
     "packages/taste/files/cards/principles.json",
   ].map(readByEveryQualityCardTest),

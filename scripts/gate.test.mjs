@@ -181,7 +181,7 @@ for (const shared of [
   "packages/doom/src/layout/measure.ts",
   "apps/api/src/start.ts",
   `${taste}/files/cards/line.json`,
-  `${taste}/src/parts/quote.ts`,
+  `${taste}/src/parts/quote/part.ts`,
   `${taste}/src/catalog/by-need/prove.ts`,
   `${taste}/src/blocks/plan/phases/block.ts`,
   `${taste}/src/blocks/deleted-block.ts`,

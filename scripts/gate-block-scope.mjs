@@ -19,7 +19,7 @@ export const blockScopeFor = (root, changed) => {
   if (
     changed.some((file) => {
       const name = card.exec(file)?.[1]
-      return name !== undefined && files.includes(`${sources}parts/${name}.ts`)
+      return name !== undefined && files.includes(`${sources}parts/${name}/part.ts`)
     })
   )
     return undefined

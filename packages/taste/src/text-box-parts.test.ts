@@ -2,8 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { emphases } from "./block-props.js"
-import { directions } from "./parts/delta.js"
-import { kitFor } from "./parts/index.js"
+import { directions, kitFor } from "./parts/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { variablesOf } from "./variables.js"
 

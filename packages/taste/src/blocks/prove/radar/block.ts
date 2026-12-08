@@ -13,7 +13,7 @@ import {
   counts,
 } from "../../../block-props.js"
 import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { LegendAnchor } from "../../../parts/legend.js"
+import type { LegendAnchor } from "../../../parts/index.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 import {

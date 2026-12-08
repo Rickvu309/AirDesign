@@ -10,7 +10,7 @@ import {
   counts,
 } from "../../../block-props.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { ratingLevels } from "../../../parts/rating.js"
+import { ratingLevels } from "../../../parts/index.js"
 import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"

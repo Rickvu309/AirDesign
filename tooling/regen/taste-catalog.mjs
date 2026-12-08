@@ -30,7 +30,7 @@ export const catalogWrites = [
 export const catalogInputs = [
   `${blockFolder}/*/*/block.ts`,
   `${blockFolder}/*/*/testing/*.ts`,
-  `${partFolder}/*.ts`,
+  `${partFolder}/*/part.ts`,
   `${partVariableFolder}/*.json`,
   blockNames,
 ]
@@ -76,8 +76,12 @@ export const blocksIn = (root) =>
   )
 
 export const partsIn = (root) =>
-  stems(root, partFolder, ".ts").filter((stem) =>
-    new RegExp(`^export const ${camelCase(stem)} = definePart\\b`, "m").test(read(root, `${partFolder}/${stem}.ts`)),
+  foldersIn(root, partFolder).filter(
+    (stem) =>
+      fs.existsSync(path.join(root, partFolder, stem, "part.ts")) &&
+      new RegExp(`^export const ${camelCase(stem)} = definePart\\b`, "m").test(
+        read(root, `${partFolder}/${stem}/part.ts`),
+      ),
   )
 
 const imports = (items, from) => items.map((item) => `import { ${item.ident} } from "${from(item)}"`).join("\n")
@@ -141,7 +145,7 @@ export const catalog = (root) => {
   const parts = partsIn(root).map((stem) => ({ stem, ident: camelCase(stem) }))
   files.set(
     partList,
-    `import type { Part } from "./kit.js"\n${imports(parts, ({ stem }) => `./${stem}.js`)}\n\n${array(
+    `import type { Part } from "./kit.js"\n${imports(parts, ({ stem }) => `./${stem}/part.js`)}\n\n${array(
       "export const parts: readonly Part[] = ",
       parts.map(({ ident }) => ident),
     )}\n`,

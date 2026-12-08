@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { reached } from "../../../parts/milestone.js"
+import { reached } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "../../../families/time/time-rooms.js"

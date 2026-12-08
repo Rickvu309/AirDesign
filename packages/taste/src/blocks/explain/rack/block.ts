@@ -1,7 +1,7 @@
 import { filled, keysOf, text, whole, type Point } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import type { LegendEntry } from "../../../parts/legend.js"
+import type { LegendEntry } from "../../../parts/index.js"
 import { type Device, edgeFace, edgeHeight, edgeSubtitle, edgeTitle } from "./sample.js"
 import { type Box, cellsFrame, placed, roomOf } from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"

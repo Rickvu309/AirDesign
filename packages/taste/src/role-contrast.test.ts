@@ -2,7 +2,7 @@ import { type Hex, resolveColor, type Theme } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { formats, styles, variablesOf } from "./index.js"
-import { numberedSliceSeries } from "./parts/slice.js"
+import { numberedSliceSeries } from "./parts/index.js"
 import { ramps, rampSteps, strongSteps } from "./ramps.js"
 
 const outward = {

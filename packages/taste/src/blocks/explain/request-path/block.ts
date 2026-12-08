@@ -2,7 +2,7 @@ import { BlockPropertyError, counts, items, type Property, text } from "../../..
 import type { LayoutFrame } from "../../../block-tree.js"
 import { joinNumberUnits } from "../../../number-units.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { shades } from "../../../parts/segment.js"
+import { shades } from "../../../parts/index.js"
 import { checkoutBudget, checkoutHops, checkoutSample, hop, isTime, pathSizes as sizes, type Time } from "./sample.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/service-row.js"

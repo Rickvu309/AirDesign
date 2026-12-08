@@ -8,7 +8,7 @@ import {
   originBox,
   rowFrame,
 } from "../../../block-tree.js"
-import { signs } from "../../../parts/operator.js"
+import { signs } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
