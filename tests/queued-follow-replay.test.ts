@@ -105,7 +105,7 @@ async function replay(route: readonly Edge[]) {
 }
 
 it("replays every edge of the queued follow model through a tab whose recolours wait and another tab", async () => {
-  const topic = topics(process.cwd()).find((each: { name: string }) => each.name === "queued-follow")
+  const topic = topics(process.cwd()).find((topic: { name: string }) => topic.name === "queued-follow")
   if (topic === undefined) throw new Error("no queued-follow spec")
   const [dump] = await dumpTopics([topic])
   if (dump === undefined) throw new Error("no graph")
