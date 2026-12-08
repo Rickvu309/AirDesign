@@ -69,7 +69,7 @@ export {
   slideLayoutProblems,
   touchedSlides,
   unmeasuredTexts,
-} from "./layout-problems.js"
+} from "./findings/layout-problems.js"
 export { type Align9, type Layout } from "./layout.js"
 export { bytesOf, limits } from "./limits.js"
 export { type FontFace, type FontWidths, fontFace } from "./line-breaks.js"
@@ -129,7 +129,7 @@ export { type FadeLevel, type FadeStep, pathFadeSteps } from "./path-fades.js"
 export { type PathSegment, pathSegments } from "./path-segments.js"
 export { type ImageCrop, type Natural, coverCrop, cropSides } from "./picture-crop.js"
 export { pictureFit } from "./picture-fit.js"
-export { type PictureProblem, pictureProblems } from "./picture-problems.js"
+export { type PictureProblem, pictureProblems } from "./findings/picture-problems.js"
 export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"
 export { type Draw, type PlaceholderVocabulary } from "./redact/placeholder-words.js"
 export { type PlacementRules } from "./placement-rules.js"
@@ -180,7 +180,7 @@ export { svgToInk } from "./media/svg-clean.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"
 export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
 export { type Para, type Span, type Text, type TextStyleName, paragraphAligns, textLimits } from "./text.js"
-export { type ThemeProblem } from "./theme-problems.js"
+export { type ThemeProblem } from "./findings/theme-problems.js"
 export { type Theme, parseTheme, textFont } from "./theme.js"
 export { type Pressed, type UndoBy, type Undoable, type Undoing, undo } from "./undo.js"
 export {

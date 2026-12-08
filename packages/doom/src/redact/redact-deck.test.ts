@@ -4,7 +4,7 @@ import { descendantsOf, isLive, onDeck, parentOf, propOf } from "../doom-walk.js
 import type { Doom } from "../doom.js"
 import { foldToJson, readFold } from "../fold-json.js"
 import type { NodeId } from "../ids.js"
-import { layoutProblems } from "../layout-problems.js"
+import { layoutProblems } from "../findings/layout-problems.js"
 import { placeholderMaker } from "./placeholder-words.js"
 import {
   type Paragraphs,

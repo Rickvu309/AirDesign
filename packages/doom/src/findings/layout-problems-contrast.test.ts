@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { rules } from "./testing/problem-rules.js"
-import { type TreeNode, type TreeSlide, doomFromTree } from "./doom-tree.js"
+import { rules } from "../testing/problem-rules.js"
+import { type TreeNode, type TreeSlide, doomFromTree } from "../doom-tree.js"
 import { layoutProblems, type ProblemRules } from "./layout-problems.js"
-import type { Color } from "./paint.js"
-import { block, label, measure, plainTheme, spot, swatches } from "./testing/doom-fixtures-art.js"
+import type { Color } from "../paint.js"
+import { block, label, measure, plainTheme, spot, swatches } from "../testing/doom-fixtures-art.js"
 
 const contrast: ProblemRules = { ...rules, contrast: { min: 4.5, large: { size: 40, min: 3 } } }
 

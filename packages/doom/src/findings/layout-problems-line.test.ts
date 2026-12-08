@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { rules } from "./testing/problem-rules.js"
-import { type TreeNode, doomFromTree } from "./doom-tree.js"
+import { rules } from "../testing/problem-rules.js"
+import { type TreeNode, doomFromTree } from "../doom-tree.js"
 import { layoutProblems } from "./layout-problems.js"
-import { block, label, measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
+import { block, label, measure, plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
 
 function rule(
   name: string,

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { label, measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
-import { doomFromTree, type TreeNode } from "./doom-tree.js"
+import { label, measure, plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
+import { doomFromTree, type TreeNode } from "../doom-tree.js"
 import { layoutProblems, type ProblemRules } from "./layout-problems.js"
-import { strictMeasure } from "./testing/strict-layout.js"
+import { strictMeasure } from "../testing/strict-layout.js"
 
 const rules: ProblemRules = { onHeight: 1080, readable: 1 }
 

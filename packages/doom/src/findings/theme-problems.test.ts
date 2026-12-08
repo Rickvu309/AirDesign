@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "./intent-read.js"
-import { compileIntents } from "./intent-edit.js"
-import { agentDeck, minter, runName } from "./testing/agent-fixtures.js"
-import { paletteColorVars } from "./paint.js"
+import type { Intent } from "../intent-read.js"
+import { compileIntents } from "../intent-edit.js"
+import { agentDeck, minter, runName } from "../testing/agent-fixtures.js"
+import { paletteColorVars } from "../paint.js"
 import { themeProblems } from "./theme-problems.js"
-import { agent, hex, ids, land, sampleDeck, textOf, theme } from "./testing/sample-deck.js"
-import { placement } from "./testing/placement-rules.js"
-import { starts } from "./testing/start-rules.js"
+import { agent, hex, ids, land, sampleDeck, textOf, theme } from "../testing/sample-deck.js"
+import { placement } from "../testing/placement-rules.js"
+import { starts } from "../testing/start-rules.js"
 
 const red = hex(0xff0000)
 const nearRed = hex(0xff0001)
