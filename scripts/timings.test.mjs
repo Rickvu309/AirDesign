@@ -170,6 +170,21 @@ try {
   assert.deepEqual(firstUnitTimings(clone, base), {}, "an extra key beside the move is not a test's first timing")
   write({ [to]: 4.2, ...fast })
   assert.deepEqual(firstUnitTimings(clone, base), {}, "a move cannot also drop a timing whose test stays")
+  git(clone, "rm", "-qf", "tests/new/fast.test.ts")
+  fs.mkdirSync(path.join(clone, "tests/other"))
+  fs.writeFileSync(
+    path.join(clone, "tests/other/fast.test.ts"),
+    "import { test } from 'vitest'\ntest('slow', () => {})\n",
+  )
+  write({ [to]: 4.2, [kept]: 1, "tests/other/fast.test.ts": 0 })
+  assert.deepEqual(
+    firstUnitTimings(clone, base),
+    {},
+    "a deleted test and an unrelated new one with its name are not a move, so the new one cannot take 0 seconds",
+  )
+  git(clone, "rm", "-qf", "tests/other/fast.test.ts")
+  git(clone, "checkout", "-q", "HEAD", "--", "tests/old/fast.test.ts")
+  git(clone, "mv", "tests/old/fast.test.ts", "tests/new/fast.test.ts")
   git(clone, "mv", to, from)
   write({ [to]: 4.2, [kept]: 1, ...fast })
   assert.deepEqual(firstUnitTimings(clone, base), {}, "a renamed key for a test that did not move is refused")
