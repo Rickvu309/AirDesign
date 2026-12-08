@@ -85,7 +85,7 @@ const resized = (remote: Awaited<ReturnType<typeof tabs>>["remote"]) =>
 async function undone(mine: Tab, theirs: Tab, remote: Awaited<ReturnType<typeof tabs>>["remote"], kept = false) {
   const before = await remote.open({ deck: "replay" })
   if (!before.ok) throw new Error("no deck")
-  expect(mine.undo()).toMatchObject(kept ? { ok: false, reason: "nothing" } : { ok: true })
+  expect(mine.undo()).toMatchObject(kept ? { ok: false, reason: "changed" } : { ok: true })
   await settle(mine, theirs)
   const after = await remote.open({ deck: "replay" })
   if (!after.ok) throw new Error("no deck")
