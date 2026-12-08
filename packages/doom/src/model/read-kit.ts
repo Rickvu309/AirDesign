@@ -179,7 +179,7 @@ export const integer = (min: number, max: number): Reader<number> => {
   return read
 }
 
-const unsafe =
+export const unsafe =
   /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/
 
 export const words = (maxBytes: number, minLength = 0): Reader<string> => {
@@ -198,24 +198,21 @@ export type JsonObject = { readonly [key: string]: Json }
 
 const jsonDepth = 16
 
-function readJson(raw: unknown, depth: number, most: number): Json {
-  if (depth > most) return reject("limit")
+function readJson(raw: unknown, depth: number): Json {
+  if (depth > jsonDepth) return reject("limit")
   if (raw === null || typeof raw === "boolean") return raw
   if (typeof raw === "number") return Number.isFinite(raw) ? asJsonStores(raw) : reject()
   if (typeof raw === "string") return unsafe.test(raw) ? wrong({ code: "safe-string" }) : raw
-  if (Array.isArray(raw)) return raw.map((each, at) => naming(String(at), () => readJson(each, depth + 1, most)))
+  if (Array.isArray(raw)) return raw.map((each, at) => naming(String(at), () => readJson(each, depth + 1)))
   return Object.fromEntries(
-    Object.entries(plain(raw)).map(([key, each]) => [key, naming(key, () => readJson(each, depth + 1, most))]),
+    Object.entries(plain(raw)).map(([key, each]) => [key, naming(key, () => readJson(each, depth + 1))]),
   )
 }
 
-export const jsonObjectOf = (most: number): Reader<JsonObject> =>
-  describe(
-    (raw) => readJson(plain(raw), 0, most) as JsonObject,
-    () => ({ json: most }),
-  )
-
-export const jsonObject: Reader<JsonObject> = jsonObjectOf(jsonDepth)
+export const jsonObject: Reader<JsonObject> = describe(
+  (raw) => readJson(plain(raw), 0) as JsonObject,
+  () => ({ json: jsonDepth }),
+)
 
 export const matching = (pattern: RegExp, maxLength: number, expect?: Expectation): Reader<string> => {
   const read: Reader<string> = (raw) =>
