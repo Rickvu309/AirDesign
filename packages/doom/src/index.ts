@@ -54,7 +54,6 @@ export {
   viewOf,
 } from "./history/index.js"
 export {
-  type DeckParts,
   type Definition,
   type InstanceFault,
   type Layer,
@@ -213,7 +212,6 @@ export {
   deckNode,
   deckOf,
   deckTexts,
-  definitionKey,
   definitionLimits,
   descendantsOf,
   doomFaces,
@@ -242,7 +240,6 @@ export {
   lookWrite,
   misbinding,
   namedColor,
-  namedDefinition,
   nodeId,
   nodeKinds,
   numberVariable,
