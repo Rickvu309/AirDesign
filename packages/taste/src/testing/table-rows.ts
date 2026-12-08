@@ -52,21 +52,35 @@ function tableBuilt<D extends { build: (raw: unknown, kit: Kit, form?: string) =
   }
 }
 
-vi.mock("../blocks/table.js", async (original) => {
-  const actual = await original<typeof import("../blocks/table.js")>()
+vi.mock("../blocks/ruled-rows.js", async (original) => {
+  const actual = await original<typeof import("../blocks/ruled-rows.js")>()
   return {
     ...actual,
     ruledHeading: (...[kit, ...args]: Parameters<typeof actual.ruledHeading>) =>
       tableFrame(actual.ruledHeading(tableKit(kit), ...args)),
-    plottedRow: (...[kit, ...args]: Parameters<typeof actual.plottedRow>) =>
-      tableFrame(actual.plottedRow(tableKit(kit), ...args)),
     ruledRows: (...[kit, ...args]: Parameters<typeof actual.ruledRows>) =>
       actual.ruledRows(tableKit(kit), ...args).map(tableFrame),
-    ruledGrid: (...[kit, ...args]: Parameters<typeof actual.ruledGrid>) =>
-      tableFrame(actual.ruledGrid(tableKit(kit), ...args)),
     tableRow: (...[kit, ...args]: Parameters<typeof actual.tableRow>) =>
       tableFrame(actual.tableRow(tableKit(kit), ...args)),
+  }
+})
+
+vi.mock("../blocks/table-layout.js", async (original) => {
+  const actual = await original<typeof import("../blocks/table-layout.js")>()
+  return {
+    ...actual,
     tableGrid: (...args: Parameters<typeof actual.tableGrid>) => tableFrame(actual.tableGrid(...args)),
+  }
+})
+
+vi.mock("../blocks/table.js", async (original) => {
+  const actual = await original<typeof import("../blocks/table.js")>()
+  return {
+    ...actual,
+    plottedRow: (...[kit, ...args]: Parameters<typeof actual.plottedRow>) =>
+      tableFrame(actual.plottedRow(tableKit(kit), ...args)),
+    ruledGrid: (...[kit, ...args]: Parameters<typeof actual.ruledGrid>) =>
+      tableFrame(actual.ruledGrid(tableKit(kit), ...args)),
     headedGrid: (...[kit, ...args]: Parameters<typeof actual.headedGrid>) => {
       const built = actual.headedGrid(tableKit(kit), ...args)
       const assembly = Symbol()
