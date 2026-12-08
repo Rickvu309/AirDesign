@@ -37,7 +37,10 @@ describe("the login copy leaves on every way out", () => {
     "after %s",
     async (name, code, said) => {
       const { scratch } = login(real)
-      const dir = project({ arms: { a: { env: { FAKE_SLEEP_MS: "60000" } } } })
+      const dir = project({
+        arms: { a: { env: { FAKE_SLEEP_MS: "60000" } } },
+        teardown: 'touch "$TRIAL_WORKSPACE/../torn-down"',
+      })
       const run = bin(dir, ["noise", "task.json", "--arm", "a", "--runs", "1", "--out", path.join(dir, "out")])
       const seenFile = path.join(dir, "out", "runs", "01-a-1", "1", "workspace", "seen.json")
       await until(() => existsSync(seenFile) && readFileSync(seenFile, "utf8") !== "")
@@ -50,6 +53,7 @@ describe("the login copy leaves on every way out", () => {
         /trial: stopped, (nothing is left in the runs' control groups|none of the run's process group is left)/,
       )
       expect(alive(seen(dir, "01-a-1").pid)).toBe(false)
+      expect(existsSync(path.join(dir, "out", "runs", "01-a-1", "1", "torn-down"))).toBe(true)
       expect(logins(path.join(dir, "out"), scratch)).toEqual([])
       expect(readdirSync(scratch).filter((each) => each.startsWith("trial-home-"))).toEqual([])
     },

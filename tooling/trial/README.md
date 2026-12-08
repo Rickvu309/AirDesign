@@ -25,9 +25,9 @@ A verdict needs 5 finished runs per arm; below that trial prints numbers and no 
 
 ## Where a trial lives
 
-Give `--out` a folder outside every repository, such as `~/trials/<name>`. trial refuses a folder under a `CLAUDE.md` or `.claude` folder, because every run's agent would read it. The same `--out` again finishes a stopped trial and never runs a finished run twice.
+Give `--out` a folder outside every repository, such as `~/trials/<name>`. trial refuses a folder under a `CLAUDE.md` or `.claude` folder, because every run's agent would read it. It allows the `.claude` folder in your home, though Claude Code reads that one too, rules and skills included, so every run of both arms sees the same extra instructions. The same `--out` again finishes a stopped trial and never runs a finished run twice.
 
-The three-slide task makes one detached worktree per arm in `<out>/checkouts/<arm>` from the commit its ref names when the arm first runs, and installs and builds it under the machine queue. Each run starts that checkout's verify stack, signs a fresh person in, and its teardown stops the stack and deletes the session cookie. `pnpm sweep` lists those checkouts once their trial has finished, and `pnpm sweep --apply` removes them.
+The three-slide task makes one detached worktree per arm in `<out>/checkouts/<arm>` from the commit its ref names when the arm first runs, and installs and builds it under the machine queue. Each run starts that checkout's verify stack, signs a fresh person in, and its teardown stops the stack and deletes the session cookie, on Ctrl-C too. After a hard kill, the next trial start stops that stack and the next run deletes its cookie. `pnpm sweep` lists those checkouts once their trial has stopped and they sat three hours untouched, and `pnpm sweep --apply` removes them.
 
 ## What the agent gets
 

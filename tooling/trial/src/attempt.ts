@@ -1,7 +1,8 @@
+import { spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { loadavg } from "node:os"
 import path from "node:path"
-import { exec, newMark, shell, stopMarked, stopping } from "./exec.ts"
+import { exec, newMark, onExit, shell, stopMarked, stopping } from "./exec.ts"
 import type { Place, Runner } from "./runner.ts"
 import { privateFolder } from "./scratch.ts"
 import { SetupError, type Arm, type Task } from "./task.ts"
@@ -127,6 +128,13 @@ export const runAttempt = async (input: AttemptInput): Promise<RunRecord> => {
   const place = { state, home, tmp, parent, given }
   const run = `${newMark()}:`
   const step: Step = { workspace, env: { ...parent, ...given }, ms: task.stepMinutes * 60_000, mark: run }
+  const { teardown } = task
+  const forgetTeardown =
+    teardown === undefined
+      ? () => true
+      : onExit(() => {
+          spawnSync("sh", ["-c", teardown], { cwd: workspace, env: step.env, stdio: "ignore", timeout: step.ms })
+        })
   let closed = false
   const close = (writeBack: boolean) => {
     if (closed) return
@@ -140,10 +148,11 @@ export const runAttempt = async (input: AttemptInput): Promise<RunRecord> => {
     record = await measure(input, step, place, run, close)
   } finally {
     close(false)
-    if (task.teardown !== undefined) {
-      const ran = await shell(task.teardown, workspace, step.env, step.ms, `${run}teardown:`)
+    if (teardown !== undefined) {
+      const ran = await shell(teardown, workspace, step.env, step.ms, `${run}teardown:`)
       writeFileSync(path.join(folder, "teardown.log"), `exit ${ran.code ?? "timeout"}\n${ran.stdout}\n${ran.stderr}`)
     }
+    if (!stopping()) forgetTeardown()
     const left = await stopMarked(run)
     if (record !== undefined && left > 0) record = { ...record, leftRunning: (record.leftRunning ?? 0) + left }
   }
