@@ -1,5 +1,5 @@
 import { chooseDeploy, greenPushArgs, latestConclusions, pushGreen, versionLive, versionOf } from "./deploy-commit.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const live = "aafecf80470182f85f59b888576180f6d8986cb8"
 const older = "15a9fb350106d53f74039511ef491e1a76e7c4b2"

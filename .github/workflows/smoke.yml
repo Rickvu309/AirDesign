@@ -32,7 +32,7 @@ jobs:
         env:
           SMOKE_TOKEN: ${{ secrets.SMOKE_TOKEN }}
         run: |
-          node scripts/smoke.mjs https://api-production-f919c062.up.railway.app > "$RUNNER_TEMP/smoke-line.txt" || status=$?
+          node tooling/deploy/smoke.mjs https://api-production-f919c062.up.railway.app > "$RUNNER_TEMP/smoke-line.txt" || status=$?
           cat "$RUNNER_TEMP/smoke-line.txt"
           exit "${status:-0}"
       - if: always()

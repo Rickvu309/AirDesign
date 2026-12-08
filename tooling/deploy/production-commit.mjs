@@ -53,8 +53,8 @@ export function parseWait(argv) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const parsed = parseWait(process.argv.slice(2))
   if (parsed === undefined) {
-    console.log("usage: node scripts/production-commit.mjs <api origin> <40-character commit>")
-    console.log("   or: node scripts/production-commit.mjs <40-character commit> site|web|api ...")
+    console.log("usage: node tooling/deploy/production-commit.mjs <api origin> <40-character commit>")
+    console.log("   or: node tooling/deploy/production-commit.mjs <40-character commit> site|web|api ...")
     process.exit(1)
   }
   const result = await deployedCommit({ origins: parsed.targets, wanted: parsed.wanted })
