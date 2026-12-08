@@ -29,6 +29,27 @@ same(
     "pull request 41 says it is not for merge, so it does not land. It waits for its owner",
   ],
 )
+same(
+  "a hold opens the title or a sentence, in any casing, spaced or hyphenated",
+  [
+    "DO NOT MERGE: probe",
+    "[Do-Not-Merge] probe",
+    "Don’t merge",
+    "Proof of the move. NOT FOR MERGE",
+    "Proof run, not for merge",
+    "Proof run — do not merge",
+  ].map((title) => heldPull(pull({ title })) !== undefined),
+  [true, true, true, true, true, true],
+)
+same(
+  "a sentence that only mentions merging does not hold a pull request meant to land",
+  [
+    heldPull(pull({ body: "We do not merge the two lists." })),
+    heldPull(pull({ body: "prove and where print no pnpm land when the body says not for merge / do not merge." })),
+    heldPull(pull({ title: "Keep slide groups that do not merge" })),
+  ],
+  [undefined, undefined, undefined],
+)
 same("a next step without pnpm land stays", unlessHeld("pnpm where --wait", draft), "pnpm where --wait")
 same(
   "a fix keeps its first part and drops pnpm land",

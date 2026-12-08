@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { onlyRewrites, renamesIn, rewritten, unexplained } from "./prove-touches.mjs"
+import { modesChangedIn, onlyRewrites, renamesIn, rewritten, unexplained } from "./prove-touches.mjs"
 
 const globs = ["apps/web/.oxlintrc.json", "specs/*/covers.json", "scripts/*.mjs"]
 const moves = [["apps/web/src/editor/editor-chrome.tsx", "apps/web/src/editor/slide-list/editor-chrome.tsx"]]
@@ -54,6 +54,21 @@ describe("a path rewrite outside the named packs", () => {
     const file = "specs/edit/covers.json"
     expect(onlyRewrites({ file, base: undefined, head: "[]", moves, globs })).toBe(`${file} was added`)
     expect(onlyRewrites({ file, base: "[]", head: undefined, moves, globs })).toBe(`${file} was removed`)
+  })
+
+  it("reads mode changes from git's raw diff, not adds or removes", () => {
+    const raw = [
+      ":100644 100755 aaa bbb M",
+      "x.mjs",
+      ":100644 100644 aaa bbb M",
+      "y.mjs",
+      ":000000 100644 000 bbb A",
+      "z.mjs",
+      ":100644 120000 aaa bbb T",
+      "w.mjs",
+      "",
+    ].join("\0")
+    expect([...modesChangedIn(raw)]).toEqual(["x.mjs", "w.mjs"])
   })
 
   it("reads renames from git's name-status and skips every other row", () => {
@@ -109,6 +124,14 @@ describe("judging a real diff", () => {
         { file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes more than the moved paths" },
         { file: "scripts/other.mjs", why: "scripts/other.mjs is not on packwerk.yml's cited list" },
       ],
+    })
+  })
+
+  it("fails a cited file whose text is a pure rewrite but whose mode changed", () => {
+    const ctx = moved(() => chmodSync(path.join(repo, "apps/web/.oxlintrc.json"), 0o755))
+    expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({
+      explained: [],
+      left: [{ file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes its file mode" }],
     })
   })
 })
