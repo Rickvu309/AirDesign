@@ -12,7 +12,6 @@ import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { DeckCache } from "./deck-cache.js"
-import type { ServerPictures } from "../picture/server-pictures.js"
 import { viewOpening, type DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
@@ -155,7 +154,6 @@ export type AgentHostDeps = {
   readonly logos?: LogoFinder
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
-  readonly pictures?: ServerPictures
   readonly decks?: DeckCache
   readonly deckCreated?: () => void
 }
@@ -307,11 +305,10 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           screenshots: async (deck, fold, slides) => {
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
             const taken = await shots.take(deck, keys, wait, shots.showsViews(email) ? viewOpening : 0)
-            const pictures = deps.pictures
-            if (taken !== "no painter" || pictures === undefined) return taken
+            if (taken !== "no painter") return taken
             const sources = { fonts, asset: (sha256: string) => storedMedia(db, deck, sha256, deps.originals) }
             const painted = await Promise.all(
-              keys.map(({ slide, key }) => pictures.paint(`${deck}:${key}`, fold, slide, sources)),
+              keys.map(({ slide, key }) => shots.pictures.paint(`${deck}:${key}`, fold, slide, sources)),
             )
             return new Map(keys.map(({ slide }, at) => [slide, painted[at]!]))
           },
