@@ -80,8 +80,8 @@ const theirEdits: Readonly<Record<string, readonly doom.Write[]>> = {
 }
 
 const answers = {
-  Undo: { ok: "undone", nothing: "nothing to undo", refused: "undo refused" },
-  Redo: { ok: "redone", nothing: "nothing to redo", refused: "redo refused" },
+  Undo: { ok: "undone", nothing: "nothing to undo", changed: "nothing to undo", refused: "undo refused" },
+  Redo: { ok: "redone", nothing: "nothing to redo", changed: "nothing to redo", refused: "redo refused" },
 } as const
 
 async function played(route: readonly { readonly action: string; readonly from: Spec; readonly to: Spec }[]) {

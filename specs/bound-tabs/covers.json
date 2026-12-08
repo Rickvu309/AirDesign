@@ -5,13 +5,13 @@
       "file": "packages/doom/src/history/bound-in-fold.ts",
       "names": ["boundInFold", "boundBack"],
       "digest": "6b8f0bbe5413",
-      "blob": "fecda7e51c5fcba223fab8d4103f08a9d7b268dd"
+      "blob": "0fe8f3f9afa1480730e403038e15bfdabcffa3d2"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert", "boundOf", "unboundBy"],
-      "digest": "91154bc48d56",
-      "blob": "b689b5be5b22f39fa1e548727be698bd1a5657e9"
+      "digest": "c6fc7ab99226",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
@@ -23,7 +23,7 @@
       "file": "packages/live/src/turn-replay.ts",
       "names": ["relayLanded", "onStanding"],
       "digest": "bd96f207f143",
-      "blob": "8910764eb058481cd74b0d1f84b8dde999ed1614"
+      "blob": "096a2be9c1894367f3aa65744db4fcce982ea7f6"
     }
   ]
 }

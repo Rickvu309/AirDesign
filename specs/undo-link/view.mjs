@@ -4,6 +4,7 @@ const steps = {
   ChangeData: "the person changes the block's data",
   Send: "the tab sends its oldest queued step",
   OtherUnlinks: "another tab unlinks the block",
+  OtherReshapes: "another tab resizes a layer inside the block the person unlinked",
   GoOffline: "the person's tab goes offline",
   Reconnect: "the person's tab reconnects",
 }
@@ -16,7 +17,7 @@ const queued = (queue) => (Array.isArray(queue) ? queue.length : (String(queue).
 export const state = (v) =>
   `the server's block is ${links[v.link]} (by ${writers[v.by]}), the tab shows it ${links[v.vLink]}; ` +
   `${v.online ? "online" : "offline"} with ${queued(v.queue)} queued; ${v.made} steps made` +
-  `${v.told ? "; told a data change was refused" : ""}`
+  `${v.told ? "; told a data change was refused" : ""}${v.resized ? "; another tab resized a layer inside it" : ""}`
 
 export const step = (action) => steps[action] ?? null
 

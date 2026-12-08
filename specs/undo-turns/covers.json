@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun"],
-      "digest": "efe97d6af4c9",
-      "blob": "a4f32aef0d9ff091a945f133698604927a17c4ee"
+      "digest": "0888b501e7d9",
+      "blob": "a558a158cb3f09a68f30beca6267d7fb871395ec"
     }
   ]
 }
