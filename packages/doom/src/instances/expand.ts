@@ -48,7 +48,7 @@ function slotOf(scope: Scope, name: string): unknown {
 
 function sizeOf(found: unknown): number {
   if (typeof found === "string") return bytesOf(found)
-  if (Array.isArray(found)) return found.reduce((sum: number, each: unknown) => sum + sizeOf(each), 1)
+  if (Array.isArray(found)) return found.reduce((sum: number, each: unknown) => sum + 1 + sizeOf(each), 1)
   if (typeof found !== "object" || found === null) return 1
   const record = found as Readonly<Record<string, unknown>>
   return Object.keys(record).reduce((sum, key) => sum + bytesOf(key) + sizeOf(record[key]), 1)
@@ -138,7 +138,7 @@ function dataPart(definition: Definition, given: unknown, scope: Scope): Layer {
     })
   if (scope.chain.length >= instanceLimits.depth)
     return refuse("definition", definition.definition, { code: "depth", most: instanceLimits.depth })
-  const values = slotValues(definition, given)
+  const values = spent(scope, slotValues(definition, given))
   return expandNode(definition.root, {
     slots: definition.props,
     values,
@@ -173,10 +173,9 @@ function rows(node: RepeatNode, scope: Scope): readonly Layer[] {
     const key = isRecordList(slot) ? (item as Item)[slot.key]! : String(item)
     if (seen.has(key)) refuse("props", `${node.$repeat}[${String(index)}]`, { code: "distinct" })
     seen.add(key)
-    return expandNode(node.node, { ...scope, item, index, key }).map((each) => ({
-      ...each,
-      key: `${node.$repeat}:${key}`,
-    }))
+    const drawn = expandNode(node.node, { ...scope, item, index, key })
+    if (drawn.length === 0) counted(scope)
+    return drawn.map((each) => ({ ...each, key: `${node.$repeat}:${key}` }))
   })
 }
 
