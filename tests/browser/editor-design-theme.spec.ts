@@ -24,7 +24,7 @@ test("each theme picked by keyboard saves in one undo step and repaints both tab
   context,
   stack,
 }) => {
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const { style, styles }: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
     process.cwd(),
     "@airdesign/taste",

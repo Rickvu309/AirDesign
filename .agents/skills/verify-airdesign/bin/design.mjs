@@ -8,7 +8,7 @@ import { contextPool } from "../look/context-pool.mjs"
 import { pageReady } from "../look/page-ready.mjs"
 import { writeSheet } from "../look/sheet.mjs"
 import { find, matching, reach, states, sweep } from "../look/states.mjs"
-import { packageBuild } from "../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
 
 const valued = ["--state", "--only", "--cookie", "--out"]
 

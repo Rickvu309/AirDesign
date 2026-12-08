@@ -1,7 +1,7 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { checkPacks, findingLine } from "./packs-check.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 same("the packs pass their rules and the page is current", await checkPacks(root), { status: 0, lines: [] })

@@ -1,0 +1,3 @@
+# A fault storm tracks leaves its list only as a passing trace
+
+The `storm-faults-kept` step of `pnpm check` reads `tests/storm/faults.json` at the merge base with `origin/main` and at `HEAD`, and fails when an entry the base tracked is gone, names another fault, or moved to `fixed` with another trace, or when a fixed trace is gone or has other draws, or when a tracked entry names no step. `pnpm storm` replays every trace: a tracked one must break its rule, kind and field at its step, and a fixed one must pass. `tooling/storm/storm-faults-kept.test.mjs` holds a deleted entry, a move to fixed, a widened entry, a dropped fixed trace, a fixed trace with other draws and a tracked entry with no step.

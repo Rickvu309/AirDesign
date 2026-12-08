@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { paintedProofs, spaceChange } from "./judge-spaces.mjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../shared/package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const verdictsDir = "packages/taste/files/verdicts"

@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 import { halfFaults } from "./spec-halves.mjs"
 
 export const tlaHash = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"

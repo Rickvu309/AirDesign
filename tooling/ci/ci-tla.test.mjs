@@ -5,7 +5,7 @@ import { parse } from "yaml"
 import { stepsOf } from "../check/check.mjs"
 import { checkSteps } from "../check/check-steps.mjs"
 import { tlaHash } from "../specs/check-specs.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 

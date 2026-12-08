@@ -2,8 +2,8 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
-import { same } from "../../scripts/same.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const files = worktreeFiles(root)
@@ -67,7 +67,7 @@ same(
 )
 
 const listed = [
-  "scripts/failed-tests.test.mjs",
+  "tooling/shared/failed-tests.test.mjs",
   "tooling/land-follow/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
   "tooling/check/git-source-checks.test.mjs",
@@ -85,7 +85,7 @@ same(
 )
 
 for (const fixtures of [
-  "scripts/failed-tests.test.mjs",
+  "tooling/shared/failed-tests.test.mjs",
   "tooling/land-follow/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
   "tooling/check/git-source-checks.test.mjs",

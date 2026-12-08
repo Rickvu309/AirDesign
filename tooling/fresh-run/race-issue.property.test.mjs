@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 import { raceTitle, recordRace } from "./race-issue.mjs"
 
 const parameters = (test, index, numRuns) =>

@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { startDetached, waitDetached } from "./detach.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "detach-"))
 const root = path.join(folder, "worktree")

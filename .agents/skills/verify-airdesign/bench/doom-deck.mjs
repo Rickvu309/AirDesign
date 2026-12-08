@@ -1,4 +1,4 @@
-import { packageBuild } from "../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
 
 const author = { kind: "agent", id: "aira", run: "bench-run" }
 

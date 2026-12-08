@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process"
 import { beforeAfterNeed } from "./before-after.mjs"
 import { pullBodyFaults, readPullHead, readPullMeta } from "./bar.mjs"
 import { attributionLine } from "../gate/commit-authors.mjs"
-import { ghApi, readWithRetry } from "../../scripts/github-read.mjs"
+import { ghApi, readWithRetry } from "../shared/github-read.mjs"
 import { leadFaults } from "./pr-body.mjs"
 
 export const usage = "usage: pnpm pr-body <pull request number> <body file>"

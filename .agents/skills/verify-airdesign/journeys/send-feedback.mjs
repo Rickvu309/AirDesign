@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { packageBuild } from "../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
 import { accountCopy, settingsCopy, shortcutCopy } from "../bin/product-copy.mjs"
 import { openAccount } from "../look/open-account.mjs"
 import { openFeedbackMenu } from "../look/open-feedback.mjs"

@@ -8,7 +8,7 @@ import { readLocal, verdict } from "../bar/bar.mjs"
 import { attributionLine } from "../gate/commit-authors.mjs"
 import { filesWithMarkers, markerFault } from "../land-pull/conflict-markers.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor, verifierSteps } from "../bar/countersign.mjs"
-import { readWithRetry } from "../../scripts/github-read.mjs"
+import { readWithRetry } from "../shared/github-read.mjs"
 import { judgeCheck } from "./land-check.mjs"
 import { followPull } from "../land-follow/land-follow.mjs"
 import {
@@ -32,7 +32,7 @@ import { baseFault } from "../land-pull/pull-base.mjs"
 import { editLines, editPull, pullEdits } from "../land-pull/pull-edit.mjs"
 import { restoredLimit, staleFault, staleFiles } from "../land-pull/stale-tree.mjs"
 import { sweepPull } from "../worktrees/sweep.mjs"
-import { titleAdvice, titleLimit, titleVerdict } from "../../scripts/title.mjs"
+import { titleAdvice, titleLimit, titleVerdict } from "../shared/title.mjs"
 
 const valueFlags = ["--pr", "--title", "--body-file"]
 const switchFlags = ["--status", "--watch", "--check", "--no-follow", "--help", "-h"]

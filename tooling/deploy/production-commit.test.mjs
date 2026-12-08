@@ -1,6 +1,6 @@
 import { versionOf } from "./deploy-commit.mjs"
 import { deployedCommit, parseWait } from "./production-commit.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const older = "a".repeat(40)
 const wanted = "b".repeat(40)

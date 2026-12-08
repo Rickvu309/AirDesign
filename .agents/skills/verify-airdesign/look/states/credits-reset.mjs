@@ -1,6 +1,6 @@
 import { creditsCopy } from "../../bin/product-copy.mjs"
 import { expect } from "@playwright/test"
-import { packageBuild } from "../../../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../../../tooling/shared/package-build.mjs"
 
 async function drive(kit) {
   await kit.signIn()

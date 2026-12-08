@@ -3,9 +3,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { packageFolder } from "../../scripts/package-build.mjs"
+import { packageFolder } from "../shared/package-build.mjs"
 
-export const loader = "scripts/package-build.mjs"
+export const loader = "tooling/shared/package-build.mjs"
 const loaderName = "packageBuild"
 const kept = new Set([loader, "tooling/vitest/source-only.mjs", ".railway/railway.ts"])
 const code = /\.(?:[cm]?[jt]sx?)$/

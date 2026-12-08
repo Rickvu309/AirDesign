@@ -1,5 +1,5 @@
 import { faultsFault, lostFaults } from "./storm-faults-kept.mjs"
-import { same } from "./same.mjs"
+import { same } from "../shared/same.mjs"
 
 const trace = { mix: "blocks", steps: 9, actors: ["a", "b"], draws: [0, 4, 7] }
 const entry = { id: "lost-width", rule: "undo-restores", kind: "rebound", field: "box.w", says: "", step: 7, trace }

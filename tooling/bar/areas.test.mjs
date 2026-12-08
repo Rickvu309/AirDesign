@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import { areaMap, areasOf } from "./areas.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const cases = [
   ["apps/web/src/thin-deck.tsx", ["editor"]],

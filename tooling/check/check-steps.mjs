@@ -334,7 +334,7 @@ const rows = [
   },
   { name: "block-names-kept", kind: "rule", command: "node", args: ["tooling/source-checks/block-names-kept.mjs"] },
   { name: "deck-shapes-kept", kind: "rule", command: "node", args: ["tooling/source-checks/deck-shapes-kept.mjs"] },
-  { name: "storm-faults-kept", kind: "rule", command: "node", args: ["scripts/storm-faults-kept.mjs"] },
+  { name: "storm-faults-kept", kind: "rule", command: "node", args: ["tooling/storm/storm-faults-kept.mjs"] },
   {
     name: "model-check",
     kind: "tests",

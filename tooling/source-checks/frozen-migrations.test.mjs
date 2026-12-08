@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defaultFrozenMigrationsFile, readFrozenMigrations } from "../../apps/api/src/platform/frozen-migrations.ts"
 import { migrations, runFrozenMigrations } from "./frozen-migrations.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const scriptPath = fileURLToPath(new URL("./frozen-migrations.mjs", import.meta.url))
 

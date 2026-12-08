@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { proofPlan } from "../../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 

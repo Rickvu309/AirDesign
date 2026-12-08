@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 export const unreplayed = {
   "deck-wake":

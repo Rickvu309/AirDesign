@@ -5,7 +5,7 @@ import { alarmAction, attemptId, countIn, falseStopBudget, falseStopLine } from 
 import { falseStops, lastMerged, lostMinutes, median, mergeMinutes, mergedLimit } from "./ci-failure-report.mjs"
 import { rankLosses, repeatRebaseLines, repeatRebases, stopLine } from "./ci-failure-report.mjs"
 import { runClasses } from "./ci-failure-report.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 
 const same = (name, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

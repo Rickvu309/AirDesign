@@ -1,5 +1,5 @@
 import { migrationFault, takenNumbers } from "./migration-numbers.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const upTo = (count) => Array.from({ length: count }, (_, at) => ({ id: at + 1, sha256: `hash-${at + 1}` }))
 

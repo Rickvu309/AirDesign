@@ -3,7 +3,7 @@ import { expect, test } from "./deck-test"
 import type * as FontExports from "@airdesign/fonts"
 
 async function loadReference() {
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const { fontLayoutRevision }: typeof import("../../packages/fonts/src/layout-contract.js") = await packageBuild(
     process.cwd(),
     "@airdesign/fonts",
@@ -82,7 +82,7 @@ test("an installed CJK face paints Han that served Geist cannot cover", async ({
 })
 
 test("shared lines preserve Chromium's default CJK punctuation spacing", async ({ page }) => {
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const { loadFontLayout, fontRevision }: typeof FontExports = await packageBuild(process.cwd(), "@airdesign/fonts")
   const { fixtureBytes, manifest } = await import("./font-layout/fixture-faces.mjs")
   const bytes = await fixtureBytes(manifest.JP)
@@ -125,7 +125,7 @@ test("shared lines preserve Chromium's default CJK punctuation spacing", async (
 
 test("the shipped Node and Chromium engines agree on styled glyphs and line offsets", async ({ page }, info) => {
   const { readdir } = await import("node:fs/promises")
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const { fontRevision }: typeof FontExports = await packageBuild(process.cwd(), "@airdesign/fonts")
   const { fontLayoutRevision }: typeof import("../../packages/fonts/src/layout-contract.js") = await packageBuild(
     process.cwd(),

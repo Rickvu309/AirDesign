@@ -205,7 +205,7 @@ describe("readFacts", () => {
     const testFixtures = path.join(repo, "tests")
     mkdirSync(path.join(testFixtures, "browser"), { recursive: true })
     for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
-    for (const file of ["scripts/git-files.mjs", "tooling/test-selection/spec-replays.mjs"]) {
+    for (const file of ["tooling/shared/git-files.mjs", "tooling/test-selection/spec-replays.mjs"]) {
       mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
       copyFileSync(new URL(`../../../../${file}`, import.meta.url), path.join(repo, file))
     }
@@ -235,7 +235,7 @@ describe("readFacts", () => {
     const testFixtures = path.join(repo, "tests")
     mkdirSync(path.join(testFixtures, "browser"), { recursive: true })
     for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
-    for (const file of ["scripts/git-files.mjs", "tooling/test-selection/spec-replays.mjs"]) {
+    for (const file of ["tooling/shared/git-files.mjs", "tooling/test-selection/spec-replays.mjs"]) {
       mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
       copyFileSync(new URL(`../../../../${file}`, import.meta.url), path.join(repo, file))
     }

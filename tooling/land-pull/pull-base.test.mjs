@@ -1,5 +1,5 @@
 import { baseFault } from "./pull-base.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 same("a pull request against main is fine", baseFault(406, "main"), undefined)
 same(

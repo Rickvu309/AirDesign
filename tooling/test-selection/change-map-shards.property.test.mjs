@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { checkJobsFor, unitShardBudget as budget } from "./change-map.mjs"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 import { weightedShares } from "../timings/spec-seconds.mjs"
 
 const folders = ["packages/oauth/", "packages/doom/", "apps/api/", "tests/"]

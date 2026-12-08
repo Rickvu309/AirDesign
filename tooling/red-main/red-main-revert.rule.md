@@ -6,4 +6,4 @@ Drill the live revert path with `gh workflow run red-main-revert.yml -f drill_sh
 
 Drill the green rerun with `gh workflow run red-main-revert.yml --ref <branch> -f rerun_run=<red run id>`. It reverts, records and comments nothing.
 
-A fast-check failure prints its seed and path; `AIRDESIGN_PROPERTY_REPLAY='{"seed":<seed>,"path":"<path>"}'` replays them (`scripts/property-seed.mjs`).
+A fast-check failure prints its seed and path; `AIRDESIGN_PROPERTY_REPLAY='{"seed":<seed>,"path":"<path>"}'` replays them (`tooling/shared/property-seed.mjs`).

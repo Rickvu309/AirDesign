@@ -13,7 +13,7 @@ function quotedName(family: string): string {
 }
 
 export async function measureFaces(page: Page, families: readonly string[], chars: string): Promise<FontWidths> {
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const { fontFace } = await packageBuild(process.cwd(), "@airdesign/doom")
   const requests = families.flatMap((family) =>
     styles.map(({ bold, italic }) => ({

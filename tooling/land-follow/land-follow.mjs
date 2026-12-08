@@ -1,5 +1,5 @@
 import { confirmFreshRaces, failedTwice, freshRunVerdict, takeFreshRun } from "../fresh-run/fresh-run.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 import { ciFailureLines } from "./land-report.mjs"
 import { mainGreenComment, mainRedLine, mainsFault } from "../fresh-run/main-red.mjs"
 import { queueLine, readPull, requiredState } from "../land-pull/land-pull.mjs"

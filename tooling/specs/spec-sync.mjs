@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
 import { cacheRoot, specKey, topics } from "./check-specs.mjs"
-import { changedFiles, worktreeFiles } from "../../scripts/git-files.mjs"
+import { changedFiles, worktreeFiles } from "../shared/git-files.mjs"
 
 const whole = "*"
 

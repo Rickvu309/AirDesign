@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { changedFiles } from "../../scripts/git-files.mjs"
+import { changedFiles } from "../shared/git-files.mjs"
 
 const walk = (node, visit, names = []) => {
   if (!node || typeof node !== "object") return

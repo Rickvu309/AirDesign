@@ -1,5 +1,5 @@
 import { scriptFolders, scriptTestsReached } from "./reached-script-tests.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const scripts = {
   "scripts/land.mjs": ["scripts/git-files.mjs"],

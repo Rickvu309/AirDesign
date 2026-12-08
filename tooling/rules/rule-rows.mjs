@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { workingTree } from "../gate/checked.mjs"
-import { changedFiles } from "../../scripts/git-files.mjs"
+import { changedFiles } from "../shared/git-files.mjs"
 import { ruleFileSuffix } from "./rules.mjs"
 
 const tableHeader = /^\|\s*Rules?\s*\|\s*(?:Enforced by|Enforcement|Enforcer|Held by|Checked by)\s*\|/i

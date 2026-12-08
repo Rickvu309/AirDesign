@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { startDetached, waitDetached } from "../worktrees/detach.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 import { runner } from "../land-pull/land-git.mjs"
 import { parseArgs, where } from "./where.mjs"
 

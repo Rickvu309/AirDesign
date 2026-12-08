@@ -2,8 +2,8 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { failedScripts, failedSteps, failedTests } from "../../scripts/failed-tests.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedScripts, failedSteps, failedTests } from "../shared/failed-tests.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 import { overLimit } from "../check/metrics.mjs"
 
 const pullListLimit = 100

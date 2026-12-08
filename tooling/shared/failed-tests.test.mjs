@@ -6,7 +6,7 @@ const same = (what, actual, expected) => {
     throw new Error(`${what}\n${JSON.stringify(actual, null, 1)}\n${JSON.stringify(expected, null, 1)}`)
   }
 }
-const fixture = (name) => fs.readFileSync(new URL(`../tooling/land/land-fixtures/${name}`, import.meta.url), "utf8")
+const fixture = (name) => fs.readFileSync(new URL(`../land/land-fixtures/${name}`, import.meta.url), "utf8")
 
 const vitest = fixture("vitest-failed.log")
 const plain = plainLog(vitest)
@@ -33,7 +33,7 @@ same("the failed browser test is named once, with its file and first error", fai
 ])
 
 const pptxExport = fs.readFileSync(
-  new URL("../tooling/red-main/red-main-fixtures/run-43778249943-corpus.log", import.meta.url),
+  new URL("../red-main/red-main-fixtures/run-43778249943-corpus.log", import.meta.url),
   "utf8",
 )
 same(

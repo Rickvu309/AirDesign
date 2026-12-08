@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 export const commitVariable = "AIRDESIGN_PROPERTY_COMMIT"
 export const replayVariable = "AIRDESIGN_PROPERTY_REPLAY"

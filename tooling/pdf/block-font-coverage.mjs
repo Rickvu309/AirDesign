@@ -2,7 +2,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises"
 import { spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import * as hb from "harfbuzzjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../shared/package-build.mjs"
 
 const repo = fileURLToPath(new URL("../../", import.meta.url))
 

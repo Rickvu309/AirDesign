@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { changedNames } from "../../scripts/git-files.mjs"
+import { changedNames } from "../shared/git-files.mjs"
 
 export const runner = (command, cwd) => (args, input) => {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, input })

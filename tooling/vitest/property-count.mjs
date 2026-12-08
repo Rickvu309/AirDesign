@@ -1,7 +1,7 @@
 import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
 import { expect } from "vitest"
-import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { propertyParameters } from "../shared/property-seed.mjs"
 
 const require = createRequire(import.meta.url)
 const loaded = await import(pathToFileURL(require.resolve("fast-check")).href)

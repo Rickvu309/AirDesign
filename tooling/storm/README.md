@@ -61,4 +61,4 @@ The rules are in `tests/storm/rules.ts`. `write-kept` and `binding-kept` are che
 
 ## Where the parts live
 
-`tests/storm/` holds the simulation in TypeScript, since `tests/` may import `@airdesign/live` and `@airdesign/doom` through their doors and vitest runs its tests when those packages change. `tooling/storm/` holds the command, the seed choice (`scripts/property-seed.mjs`, so each commit runs its own seeds and a seed replays anywhere), the shrinker and the reports. The command loads the TypeScript through `apps/api/src/source-hooks.ts`.
+`tests/storm/` holds the simulation in TypeScript, since `tests/` may import `@airdesign/live` and `@airdesign/doom` through their doors and vitest runs its tests when those packages change. `tooling/storm/` holds the command, the seed choice (`tooling/shared/property-seed.mjs`, so each commit runs its own seeds and a seed replays anywhere), the shrinker and the reports. The command loads the TypeScript through `apps/api/src/source-hooks.ts`.

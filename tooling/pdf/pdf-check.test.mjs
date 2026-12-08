@@ -1,6 +1,6 @@
 import { connectorLabelFaults, fontsOf, infoOf, inkReach, logoFaults, pdfFaults, tintFaults } from "./pdf-check.mjs"
 import { tintColors } from "./pdf-tint-art.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const info = infoOf("Title:           Annual strategy review\nPages:           7\nPage size:       960 x 540 pts\n")
 const fonts = fontsOf(

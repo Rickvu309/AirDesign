@@ -1,5 +1,5 @@
 import { beforeAfterLine, beforeAfterNeed, hasBeforeAfter, noVisibleChange, seen } from "./before-after.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const repository = "Rickvu309/AirDesign"
 const sha = "a".repeat(40)

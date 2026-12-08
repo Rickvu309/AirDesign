@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process"
 import path from "node:path"
 
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 const root = path.resolve(import.meta.dirname, "../..")
 const plugin = "tooling/oxlint-plugin-airdesign"

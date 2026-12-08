@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { browserModuleSystemFaults, describeFault } from "./browser-module-systems.mjs"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 const root = path.resolve(process.argv[2] ?? ".")
 const temporary = mkdtempSync(path.join(os.tmpdir(), "browser-imports-config-"))

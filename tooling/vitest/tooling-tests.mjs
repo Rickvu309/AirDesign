@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { onCi } from "../check/check-steps.mjs"
 import { cleanEnvironment } from "./test-environment.mjs"
 import { requirePinnedNode } from "../gate/node-version.cjs"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 

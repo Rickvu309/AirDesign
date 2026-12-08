@@ -42,7 +42,7 @@ test("the server breaks and stacks every line where the canvas paints it, in eac
   page,
 }) => {
   const root = process.cwd()
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
   const doom = await packageBuild(root, "@airdesign/doom")
   const { boardDeckIntents, testTheme } = await packageBuild(root, "@airdesign/doom", "testing/index.js")
   const { servedFontMetrics, FontSource } = await packageBuild(root, "@airdesign/api")

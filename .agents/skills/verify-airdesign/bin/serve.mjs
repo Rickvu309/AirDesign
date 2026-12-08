@@ -10,7 +10,7 @@ import { scriptedAira } from "./scripted-aira.mjs"
 import { verifyImages } from "./verify-images.mjs"
 import { fakeOrigins, moveLocation, siteFile, withAppOrigin } from "./site.mjs"
 import { pathToFileURL } from "node:url"
-import { packageBuild, packageEntry } from "../../../../scripts/package-build.mjs"
+import { packageBuild, packageEntry } from "../../../../tooling/shared/package-build.mjs"
 
 const types = {
   ".html": "text/html; charset=utf-8",

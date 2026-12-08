@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { countersignBody } from "./countersign.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const head = "c".repeat(40)
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "bar-countersign-"))

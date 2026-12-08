@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { commitTitle, titleLines } from "./commit-titles.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 same("the title is the first line", commitTitle("Add undo\n\nThe body.\n"), "Add undo")
 same("a message of one line is its title", commitTitle("Add undo\n"), "Add undo")
@@ -32,7 +32,7 @@ for (const file of [
   "tooling/gate/checked.mjs",
   "tooling/gate/commit-authors.mjs",
   "tooling/gate/commit-titles.mjs",
-  "scripts/title.mjs",
+  "tooling/shared/title.mjs",
 ]) {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
   fs.copyFileSync(path.join(repo, file), path.join(root, file))

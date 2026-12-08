@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { installHooks } from "./install-hooks.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "install-hooks-"))
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }))

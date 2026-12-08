@@ -7,7 +7,7 @@ import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJso
 import { commitFolder, copyFolder, refuseOccupied } from "./judge-folder.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 import { drawings, formatOf, restamp } from "./judge-restamp.mjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../shared/package-build.mjs"
 import { polish, polishUsage } from "./judge-polish.mjs"
 import { captureShots, withRun } from "./judge-capture.mjs"
 

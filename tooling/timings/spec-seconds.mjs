@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { worktreeFiles } from "../shared/git-files.mjs"
 
 export const specFolder = "tests/browser"
 export const specSecondsName = "spec-seconds.json"

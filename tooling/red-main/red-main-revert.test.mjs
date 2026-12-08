@@ -25,7 +25,7 @@ import {
 import { redMainBot, revertBranch } from "./red-main-revert.mjs"
 import { revertPull } from "./red-main-revert-report.mjs"
 import { decide, judgeRun } from "./red-main-verdict.mjs"
-import { titleVerdict } from "../../scripts/title.mjs"
+import { titleVerdict } from "../shared/title.mjs"
 
 const [real, insideFlake, flake] = history.windows
 const gestureSize =

@@ -9,7 +9,7 @@ import { anchorsAt, freezeOrder, readOrder, recordGrades, tally, writeBlindFolde
 import { contactSheets } from "./judge-images.mjs"
 import { partCatalog } from "./judge-parts.mjs"
 import { pngHash, readJson, writeJson } from "./judge-record.mjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../shared/package-build.mjs"
 
 export const polishUsage = `  node tooling/judge/judge-blocks.mjs parts
       lists parts in use, most-used first, with the blocks that use them

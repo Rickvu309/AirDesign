@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { runner } from "./land-git.mjs"
 import { absent, putBack, revertsNamed, staleFiles, staleFault } from "./stale-tree.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const history = [
   { commit: "c3", subject: "Add the shape menu", entries: [{ path: "menu.ts", before: absent, after: "m1" }] },

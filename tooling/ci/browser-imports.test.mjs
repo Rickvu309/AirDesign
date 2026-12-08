@@ -47,23 +47,23 @@ try {
   assert.equal(missing.status, 1)
   assert.match(missing.stderr, /missing.ts/)
   write("tests/browser/lazy.spec.ts", "export const load = () => 1")
-  write("scripts/package-build.mjs", "export const packageBuild = () => 1")
+  write("tooling/shared/package-build.mjs", "export const packageBuild = () => 1")
   write(
     "tests/browser/layout-agreement.spec.ts",
-    'import { packageBuild } from "../../scripts/package-build.mjs"\nexport const built = packageBuild()',
+    'import { packageBuild } from "../../tooling/shared/package-build.mjs"\nexport const built = packageBuild()',
   )
   const twoSystems = check()
   assert.equal(twoSystems.status, 1)
   assert.ok(
     twoSystems.stderr.includes(
-      'tests/browser/layout-agreement.spec.ts:1: the static import of "../../scripts/package-build.mjs" loads scripts/package-build.mjs (an ES module)',
+      'tests/browser/layout-agreement.spec.ts:1: the static import of "../../tooling/shared/package-build.mjs" loads tooling/shared/package-build.mjs (an ES module)',
     ),
     twoSystems.stderr,
   )
-  assert.ok(twoSystems.stderr.includes('await import("../../scripts/package-build.mjs")'), twoSystems.stderr)
+  assert.ok(twoSystems.stderr.includes('await import("../../tooling/shared/package-build.mjs")'), twoSystems.stderr)
   write(
     "tests/browser/layout-agreement.spec.ts",
-    'export const built = async () => (await import("../../scripts/package-build.mjs")).packageBuild()',
+    'export const built = async () => (await import("../../tooling/shared/package-build.mjs")).packageBuild()',
   )
   assert.equal(check().status, 0)
 } finally {

@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "nod
 import os from "node:os"
 import path from "node:path"
 import { broadKills, killFault } from "./broad-kill.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const K = "kil" + "l"
 const planted = [

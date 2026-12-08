@@ -20,7 +20,7 @@ import {
   verdict,
 } from "./bar.mjs"
 import { workingTree } from "../gate/checked.mjs"
-import { same } from "../../scripts/same.mjs"
+import { same } from "../shared/same.mjs"
 
 const metrics = {
   "known-failures": { goal: 0 },

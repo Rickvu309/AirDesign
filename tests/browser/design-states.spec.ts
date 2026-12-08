@@ -92,7 +92,7 @@ test("every named state of this design shard is reached and scanned in one stack
     const selected = shardStates(states, shard)
     for (const state of selected) ours.add(state.name)
     const { scan } = await load<Scanner>(join(skill, "look/scan.mjs"))
-    const { packageBuild } = await import("../../scripts/package-build.mjs")
+    const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
     const catalog = (await packageBuild(root, "@airdesign/catalog")) as {
       catalog: unknown
       projectTools: (all: unknown) => { name: string }[]

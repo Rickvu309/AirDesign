@@ -14,10 +14,10 @@ try {
   }
   const plugin = "tooling/oxlint-plugin-airdesign"
   fs.mkdirSync(path.join(root, "tooling"))
-  fs.mkdirSync(path.join(root, "scripts"))
+  fs.mkdirSync(path.join(root, "tooling/shared"))
   fs.copyFileSync(
-    path.resolve(import.meta.dirname, "../../scripts/git-files.mjs"),
-    path.join(root, "scripts/git-files.mjs"),
+    path.resolve(import.meta.dirname, "../shared/git-files.mjs"),
+    path.join(root, "tooling/shared/git-files.mjs"),
   )
   fs.cpSync(import.meta.dirname, path.join(root, plugin), { recursive: true })
   fs.symlinkSync(path.resolve(import.meta.dirname, "../../node_modules"), path.join(root, "node_modules"), "dir")

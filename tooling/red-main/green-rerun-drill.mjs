@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { jobsReachedBy } from "../test-selection/change-map.mjs"
 import { greenRerun, rerunProcess } from "./green-rerun.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 import { judgeRun } from "./red-main-verdict.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")

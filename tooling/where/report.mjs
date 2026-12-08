@@ -1,7 +1,7 @@
 import { unlessHeld } from "./held.mjs"
 import { jobsReachedBy } from "../test-selection/change-map.mjs"
 import { pullFiles } from "../fresh-run/fresh-run.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 import { busy, failedJob, localState } from "./local.mjs"
 import {
   failedJobsArgs,

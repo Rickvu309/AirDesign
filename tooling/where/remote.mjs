@@ -1,9 +1,9 @@
 import { heldPull } from "./held.mjs"
 import { jobsReachedBy } from "../test-selection/change-map.mjs"
-import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../../scripts/failed-tests.mjs"
+import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../shared/failed-tests.mjs"
 import { ownedFailure } from "../fresh-run/failure-owners.mjs"
 import { freshRunState, outsideTheDiff } from "../fresh-run/fresh-run.mjs"
-import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failedJobLogs } from "../shared/job-logs.mjs"
 
 export class SetupError extends Error {}
 

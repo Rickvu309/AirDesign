@@ -1,10 +1,10 @@
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { failedTests } from "../../scripts/failed-tests.mjs"
+import { failedTests } from "../shared/failed-tests.mjs"
 import { drillGreenRerun } from "./green-rerun-drill.mjs"
 import { fileAddedBetween, greenRerun, rerunCommand, rerunResult } from "./green-rerun.mjs"
-import { replayVariable } from "../../scripts/property-seed.mjs"
+import { replayVariable } from "../shared/property-seed.mjs"
 import { logs, root, same } from "./red-main-replay.mjs"
 
 const replay = { seed: -1896601759, path: "90:0:0:0:0:0:2:2:2:2:3:4:4:4:2:2:1:2:1:1:3:3:1:1:1" }
@@ -114,8 +114,8 @@ same(
 )
 same(
   "the worktree gets this checkout's fast-check harness, so an older green commit takes the seed too",
-  fs.readFileSync(path.join(home, `green-rerun-${green}`, "scripts/property-seed.mjs"), "utf8"),
-  fs.readFileSync(path.join(root, "scripts/property-seed.mjs"), "utf8"),
+  fs.readFileSync(path.join(home, `green-rerun-${green}`, "tooling/shared/property-seed.mjs"), "utf8"),
+  fs.readFileSync(path.join(root, "tooling/shared/property-seed.mjs"), "utf8"),
 )
 calls.length = 0
 rerun({ at: green, test: notice })

@@ -332,7 +332,7 @@ export async function buildSet(log = console.log) {
   const pinned = sources()
   const removed = removedBrands()
   const removedWords = new Set(removed.map(({ word }) => word))
-  const { packageBuild } = await import("../../scripts/package-build.mjs")
+  const { packageBuild } = await import("../shared/package-build.mjs")
   const doom = await packageBuild(root, "@airdesign/doom")
   const { cutToInk } = await import("../../apps/api/src/platform/picture-ink.ts")
   const found = {

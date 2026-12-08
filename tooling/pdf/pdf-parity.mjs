@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { PNG } from "pngjs"
 import { fontShelf, shelfFolder } from "./font-shelf.mjs"
-import { packageBuild } from "../../scripts/package-build.mjs"
+import { packageBuild } from "../shared/package-build.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const pixelTolerance = 16

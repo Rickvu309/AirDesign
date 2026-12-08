@@ -1,5 +1,5 @@
 import { browserSpec, deckStateNote } from "./deck-state-file.mjs"
-import { plainLog } from "../../scripts/failed-tests.mjs"
+import { plainLog } from "../shared/failed-tests.mjs"
 
 export const forceTheGap =
   "Prove the race by forcing the gap: put a delay where the two steps can interleave, so the old code fails every time, then show the fix passes 5 times in a row with the same delay."

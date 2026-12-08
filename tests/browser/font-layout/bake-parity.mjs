@@ -1,4 +1,4 @@
-import { packageBuild } from "../../../scripts/package-build.mjs"
+import { packageBuild } from "../../../tooling/shared/package-build.mjs"
 import { english, japanese } from "./business-text.mjs"
 import { corpus, paintStyleCases } from "./cases.mjs"
 import { fixtureBytes, manifest } from "./fixture-faces.mjs"
