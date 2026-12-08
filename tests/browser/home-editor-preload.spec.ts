@@ -63,3 +63,36 @@ test("a deck clicked on Home before the editor preload starts still opens in the
   expect(new URL(page.url()).pathname).toBe(`/s/${opened.deck}`)
   expect(await page.evaluate(() => (window as unknown as { homeDocument?: string }).homeDocument)).toBe(home)
 })
+
+test("a deck clicked twice on Home while the editor loads opens once, so Back returns Home", async ({
+  page: editor,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(editor, context, stack)
+  const page = await freshTab(editor, stack)
+  await page.addInitScript(() => {
+    Object.assign(window, { requestIdleCallback: () => 0, cancelIdleCallback: () => {} })
+  })
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route(
+    (url) => editorChunk.test(url.pathname),
+    async (route) => {
+      await held
+      await route.fallback()
+    },
+  )
+  await page.goto("/")
+  const card = page.locator(`article[data-deck="${opened.deck}"] a`)
+  await expect(card).toBeVisible()
+  const editorAsked = page.waitForRequest((request) => editorChunk.test(new URL(request.url()).pathname))
+  await card.click()
+  await editorAsked
+  await card.click()
+  release()
+  await expect(page.locator(`[data-editor-ready="${opened.deck}"]`)).toBeVisible()
+  await page.goBack()
+  await expect(card).toBeVisible()
+  expect(new URL(page.url()).pathname).toBe("/")
+})

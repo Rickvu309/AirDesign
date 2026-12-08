@@ -79,13 +79,19 @@ function AppRoutes() {
     if (home && listed) return afterPaint(() => void editorModule().catch(() => undefined))
   }, [home, listed])
   useEffect(() => {
-    if (home)
-      return followDeckLinks(document, (deckPath) => {
-        void editorModule().then(
-          () => openDeck(deckPath),
-          () => window.location.assign(deckPath),
-        )
-      })
+    if (!home) return
+    let latest: string | undefined
+    return followDeckLinks(document, (deckPath) => {
+      latest = deckPath
+      void editorModule().then(
+        () => {
+          if (latest !== deckPath) return
+          latest = undefined
+          openDeck(deckPath)
+        },
+        () => window.location.assign(deckPath),
+      )
+    })
   }, [home])
   const presented = /^\/p\/([A-Za-z0-9_-]{1,64})$/.exec(path)?.[1]
   if (presented !== undefined)
