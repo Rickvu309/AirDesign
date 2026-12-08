@@ -266,7 +266,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     screenshot: (slide) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
     },
-    laid: (slides) => laidOnce(plan, plan.host, plan.opened.deck, plan.view, slides),
+    laid: (slides, view) => laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides),
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
     pictures: async (nodes) => {

@@ -8,6 +8,7 @@ export {
   missingGlyphsIn,
   pictureProblems,
   slideLayoutProblems,
+  themeProblems,
   touchedSlides,
   unmeasuredTexts,
 } from "./findings/index.js"

@@ -1,0 +1,41 @@
+{
+  "name": "clean-deck",
+  "prompt": "In AirDesign, make a new deck of exactly three slides for a board update. Slide 1 is a title slide that says \"Where we grow next\". Slide 2 compares four programmes side by side, each with its name and one sentence: \"Telecommunications\": rebuild the rural network by 2028; \"Internationalisation\": open offices in Lagos, Jakarta and Lima; \"Decarbonisation\": cut fleet emissions by half before the 2030 deadline the regulator set; \"Infrastructure\": move every data centre onto shared cooling and power contracts. Slide 3 says what the board should decide today: \"Fund Telecommunications and Decarbonisation first, and revisit Internationalisation in the spring once the first two programmes report their results\". Finish the run when the deck is done.",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    {
+      "name": "deck read over MCP",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\" read"
+    },
+    {
+      "name": "one deck",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one deck\""
+    },
+    {
+      "name": "three slides",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"three slides\""
+    },
+    {
+      "name": "a clean deck",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a clean deck\""
+    }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 10,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1", "--max-turns", "40"]
+  },
+  "arms": {
+    "main": {
+      "env": {
+        "AIRDESIGN_REF": "origin/main"
+      }
+    },
+    "change": {}
+  }
+}

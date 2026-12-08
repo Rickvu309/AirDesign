@@ -298,6 +298,7 @@ flowchart TD
   p_apps_web_src_templates --> p_apps_web_src_lib
   p_apps_web_src_templates --> p_apps_web_src_samples
   p_packages_agent --> p_packages_doom
+  p_packages_agent --> p_packages_taste
   p_packages_doom --> p_packages_doom_src_model
   p_packages_doom --> p_packages_doom_src_layout
   p_packages_doom --> p_packages_doom_src_findings
@@ -381,7 +382,7 @@ flowchart TD
 | `apps/web/src/settings` | feature | account-page.tsx, agents-page.tsx, settings-screens.tsx, usage-page.tsx | apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/credits, apps/web/src/decks, apps/web/src/lib | none | every pack |
 | `apps/web/src/templates` | feature | community-page.tsx, creator-profile-page.tsx, template-preview-page.tsx, template-routes.ts, templates-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/lib, apps/web/src/samples | none | every pack |
 | `docs` | none | none | none | none | every pack |
-| `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom | none | every pack |
+| `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom, packages/taste | none | every pack |
 | `packages/catalog` | model | src/index.ts, src/icon-names.ts, src/icon-search.ts, src/testing/icon-corpus.ts, src/undo-copy.ts | none | none | every pack |
 | `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/starts, packages/doom/src/media, packages/doom/src/redact, packages/doom/src/instances | none | every pack |
 | `packages/doom/src/findings` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
