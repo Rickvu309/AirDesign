@@ -148,7 +148,7 @@ same(
 const root = fileURLToPath(new URL("..", import.meta.url))
 const taste = "packages/taste"
 const radar = `${taste}/src/blocks/radar.ts`
-const agenda = `${taste}/src/blocks/agenda.ts`
+const agenda = `${taste}/src/blocks/plan/agenda/block.ts`
 const prove = `${taste}/src/quality-cards/prove.test.ts`
 const plan = `${taste}/src/quality-cards/plan.test.ts`
 const qualityCards = [plan, prove]

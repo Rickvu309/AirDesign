@@ -32,7 +32,7 @@ same("a change no drawing reads reaches no unit", adapter.reach(["apps/web/src/e
 same(
   "a test, a card or a gold file reaches no unit",
   adapter.reach([
-    "packages/taste/src/agenda-block.test.ts",
+    "packages/taste/src/blocks/plan/agenda/block.test.ts",
     "packages/doom/src/edit-cost.test.ts",
     "packages/taste/files/cards/bar.json",
     `${goldFolder}/block/bar.gold.json`,
@@ -41,7 +41,7 @@ same(
 )
 same(
   "a block's own file reaches that block and the slide starts, which place blocks",
-  adapter.reach(["packages/taste/src/blocks/agenda.ts"]),
+  adapter.reach(["packages/taste/src/blocks/plan/agenda/block.ts"]),
   ["block/agenda", ...starts].sort(),
 )
 same("a kit piece reaches itself", adapter.reach(["packages/taste/files/procedures/kit/cloud-zone.json"]), [

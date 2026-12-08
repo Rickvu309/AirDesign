@@ -3,7 +3,7 @@ import ts from "typescript-api"
 import { expect, it } from "vitest"
 import { isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
 import { kitFor, parts } from "./parts/index.js"
-import { progressTracker } from "./blocks/progress-tracker.js"
+import { progressTracker } from "./blocks/plan/progress-tracker/block.js"
 import { emphasis } from "./block-props.js"
 import { definePart } from "./parts/define-part.js"
 

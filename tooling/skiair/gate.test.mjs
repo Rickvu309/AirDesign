@@ -5,7 +5,10 @@ const many = Array.from({ length: gateUnitLimit + 1 }, (_, at) => `block/b${Stri
 
 same(
   "the gate draws a bounded reach, with the units whose gold changed",
-  gatePlan(["block/agenda"], ["packages/taste/src/blocks/agenda.ts", "packages/taste/gold/part/axis.gold.json"]),
+  gatePlan(
+    ["block/agenda"],
+    ["packages/taste/src/blocks/plan/agenda/block.ts", "packages/taste/gold/part/axis.gold.json"],
+  ),
   { units: ["block/agenda", "part/axis"] },
 )
 same(
