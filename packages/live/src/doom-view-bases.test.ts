@@ -130,3 +130,47 @@ it("shows a waiting redraw of a block another tab detached as the server will ho
   expect(wrote).toEqual([])
   expect(mine.notices().map((notice) => notice.refused)).toEqual(["stale"])
 })
+
+it("keeps a waiting undo of a delete on screen while another tab moves the line's other end, as the server takes it", async () => {
+  const made = await tabs(styled)
+  const { mine, theirs } = made
+  const shape = mine.mint()
+  const line = mine.mint()
+  const ends = (start: doom.End, end: doom.End = { x: 10, y: 10 }) => ({
+    kind: "line" as const,
+    start,
+    end,
+    route: "straight" as const,
+    arrows: ["none", "none"] as const,
+  })
+  expect(
+    mine.push([
+      { node: shape, prop: "type", value: "shape" },
+      { node: shape, prop: "parent", value: at(slide) },
+      { node: shape, prop: "box", value: sized(100) },
+      { node: line, prop: "type", value: "shape" },
+      { node: line, prop: "parent", value: at(slide) },
+      { node: line, prop: "box", value: sized(10) },
+      { node: line, prop: "geometry", value: ends({ node: shape, site: "r" }) },
+    ]).ok,
+  ).toBe(true)
+  await settled(mine, theirs)
+  expect(mine.push([{ node: shape, prop: "parent", value: null }]).ok).toBe(true)
+  await settled(mine, theirs)
+  const open = held(made)
+  expect(mine.undo().ok).toBe(true)
+  const freed = doom.propOf(node(theirs, line), "geometry")
+  if (freed?.kind !== "line") throw new Error("no line")
+  expect(theirs.push([{ node: line, prop: "geometry", value: { ...freed, end: { x: 40, y: 10 } } }]).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  const startOf = (tab: Tab) => {
+    const value = doom.propOf(node(tab, line), "geometry")
+    return value?.kind === "line" ? value.start : undefined
+  }
+  const waiting = { shape: doom.parentOf(node(mine, shape)), start: startOf(mine) }
+  open()
+  await settled(mine, theirs)
+  expect(waiting).toEqual({ shape: at(slide), start: { node: shape, site: "r" } })
+  expect({ shape: doom.parentOf(node(theirs, shape)), start: startOf(theirs) }).toEqual(waiting)
+})

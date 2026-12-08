@@ -13,15 +13,20 @@ export function readGap(fold: doom.Doom, { edit, afterRead }: Queued): string | 
   return afterRead.find((once, index) => fold.onces.get(once) !== base + index + 1)
 }
 
+export type Reworks = (once: string) => boolean
+
+const reworksNone: Reworks = () => false
+
 export function shown(
   server: doom.Doom,
   queue: readonly Queued[],
   provisional?: Map<doom.Rev, string>,
   steps?: doom.Doom[],
+  reworks: Reworks = reworksNone,
 ): doom.Doom {
   let view = server
   for (const each of queue) {
-    const next = shownAfter(view, each)
+    const next = shownAfter(view, each, reworks)
     if (next !== view) provisional?.set(next.rev, each.edit.once)
     steps?.push(next)
     view = next
@@ -65,13 +70,13 @@ export function followedEdit(view: doom.Doom, each: Queued): doom.Edit {
   return { ...each.edit, writes }
 }
 
-export function shownAfter(view: doom.Doom, each: Queued): doom.Doom {
+export function shownAfter(view: doom.Doom, each: Queued, reworks: Reworks = reworksNone): doom.Doom {
   if (readGap(view, each) !== undefined) return view
-  const next = appliedOn(view, followedEdit(view, each))
+  const next = appliedOn(view, followedEdit(view, each), reworks(each.edit.once))
   return doom.isRefusal(next) ? view : next
 }
 
-export function queueProjection() {
+export function queueProjection(reworks: Reworks = reworksNone) {
   type Projection = {
     readonly server: doom.Doom
     readonly queue: readonly Queued[]
@@ -101,7 +106,7 @@ export function queueProjection() {
         else {
           const provisional = new Map<doom.Rev, string>()
           const steps: doom.Doom[] = []
-          memo = { server, queue, view: shown(server, queue, provisional, steps), provisional, steps }
+          memo = { server, queue, view: shown(server, queue, provisional, steps, reworks), provisional, steps }
         }
       }
       return memo
@@ -119,8 +124,8 @@ export function queueProjection() {
   }
 }
 
-export function appliedOn(view: doom.Doom, edit: doom.Edit): doom.Doom | doom.Refusal {
-  return doom.applyEdit(view, { ...edit, rev: doom.rev(view.rev + 1) })
+export function appliedOn(view: doom.Doom, edit: doom.Edit, reworked = false): doom.Doom | doom.Refusal {
+  return doom.applyEdit(view, { ...(reworked ? doom.onTop(view, edit) : edit), rev: doom.rev(view.rev + 1) })
 }
 
 const compareAndSet = (key: doom.WriteKey): boolean =>
