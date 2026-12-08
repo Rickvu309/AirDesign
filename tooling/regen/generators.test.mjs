@@ -30,6 +30,7 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
       ["todo-ceiling", true],
       ["feature-index", true],
       ["taste-catalog", true],
+      ["agent-operations", true],
       ["lockfile", true],
       ["timing-records", false],
     ],
@@ -40,8 +41,10 @@ test("whole lists only files a clean check proves regen would leave as they are,
   assert.ok(wholeOutputs.includes("docs/packs.md"))
   assert.ok(wholeOutputs.includes("packages/taste/src/parts/list.ts"))
   assert.ok(wholeOutputs.includes("packages/doom/src/index.ts"))
+  assert.ok(wholeOutputs.includes("packages/agent/src/operations/list.ts"))
   for (const loose of [
     "packages/taste/files/blocks/names.json",
+    "packages/taste/files/procedures/execute/SKILL.md",
     "packwerk.yml",
     "pnpm-lock.yaml",
     ".agents/skills/verify-airdesign/features/README.md",

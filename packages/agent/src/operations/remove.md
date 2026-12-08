@@ -1,0 +1,1 @@
+- `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
