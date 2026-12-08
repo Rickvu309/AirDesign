@@ -1,4 +1,4 @@
-import type { ThinNotice } from "./deck-session/index"
+import type { ThinNotice } from "../deck-session/index"
 
 export function noticeShown(saved: ThinNotice | null, exportFailed: false | "paint" | "fonts" | "capacity") {
   if (saved === "storage-failed" || exportFailed === false) return saved

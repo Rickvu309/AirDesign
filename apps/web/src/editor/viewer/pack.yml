@@ -16,7 +16,6 @@ public: [index.ts]
 door:
   index.ts:
     deck-present.tsx: [DeckPresentLayer, useDeckPresent]
-    guest-deck.ts: [GuestDeck, readGuestDeck]
     shared-deck-page.tsx: [SharedDeckPage]
     slide-frame.ts: [slideFrame]
     view-only.tsx: [ViewOnlyMark, ViewedSidebar, ViewedSlide, useViewOnly]

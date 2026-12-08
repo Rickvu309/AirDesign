@@ -20,7 +20,9 @@ dependencies:
     apps/web/src/editor/design-panel,
     apps/web/src/editor/slide-list,
     apps/web/src/editor/viewer,
+    apps/web/src/editor/guest,
     apps/web/src/editor/grid,
+    apps/web/src/editor/shell,
   ]
 public:
   - editor.tsx
@@ -30,5 +32,8 @@ public:
   - present-page.tsx
   - shared-deck-screens.tsx
   - template-mode-screens.tsx
+door:
+  guest-page.tsx:
+    guest/index.ts: [GuestPage, GuestView]
 max_public_names: 20
-max_lines: 22700
+max_lines: 1200

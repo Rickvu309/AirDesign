@@ -1,0 +1,19 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/account,
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/editor/viewer,
+    apps/web/src/lib,
+    packages/doom#runtime,
+    packages/doom#testing,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    guest-deck.ts: [GuestDeck]
+    guest-page.tsx: [GuestPage, GuestView]
+max_public_names: 5
+max_lines: 200

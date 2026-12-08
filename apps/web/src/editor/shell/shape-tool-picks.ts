@@ -1,4 +1,4 @@
-import type { Tool } from "./canvas-gestures/index"
+import type { Tool } from "../canvas-gestures/index"
 
 export function toolForShape(geometry: string): Tool {
   if (geometry === "rect") return "rectangle"

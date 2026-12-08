@@ -6,14 +6,14 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { editorCopy } from "@/copy/editor-copy"
 import { EditorIcon, type EditorIconName } from "@/components/ui/editor-icons"
-import { PanelSwitch } from "@/editor/panel-switch"
-import { ShapeTool, type ShapesShown } from "@/editor/shape-tool"
+import { PanelSwitch } from "./panel-switch"
+import { ShapeTool, type ShapesShown } from "./shape-tool"
 import { cn } from "@/lib/class-names"
 import { ActionsPanel } from "./actions-popover"
-import type { ActionRun } from "./canvas-gestures/index"
+import type { ActionRun } from "../canvas-gestures/index"
 import { HistoryButtons } from "./history-buttons"
 import { toolForShape } from "./shape-tool-picks"
-import type { Tool } from "./canvas-gestures/index"
+import type { Tool } from "../canvas-gestures/index"
 
 export type RightPanel = "agent" | "design"
 

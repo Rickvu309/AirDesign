@@ -1,9 +1,9 @@
 import { useState } from "react"
 import type { GeneralAccess } from "@/copy/template-copy"
 import { useDeckTemplate, useMakeTemplate } from "@/decks/deck-template"
-import type { EditorStart } from "@/editor/editor-start"
-import { TemplateModePill, type PillLine } from "./slide-list/index"
-import { PostExportNotice } from "@/editor/post-export-notice"
+import type { EditorStart } from "./editor-start"
+import { TemplateModePill, type PillLine } from "../slide-list/index"
+import { PostExportNotice } from "./post-export-notice"
 import type { ExportFlow } from "@/export/export-flow"
 import { useViewWhile } from "@/lib/doom-slice"
 

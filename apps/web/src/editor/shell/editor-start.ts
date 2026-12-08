@@ -2,12 +2,12 @@ import type * as doom from "@airdesign/doom"
 import type { AiraStart } from "@/aira/aira-panel"
 import type { GeneralAccess } from "@/copy/template-copy"
 import type { Saving } from "@/editing/save-shown"
-import type { ShownPanel } from "@/editor/kept-panel"
-import type { ShapesShown } from "@/editor/shape-tool"
+import type { ShownPanel } from "./kept-panel"
+import type { ShapesShown } from "./shape-tool"
 import type { ExportStart } from "@/export/export-flow"
 import type { ShareState } from "@/export/share-state"
-import type { GridStart } from "./grid/index"
-import type { Tool } from "./canvas-gestures/index"
+import type { GridStart } from "../grid/index"
+import type { Tool } from "../canvas-gestures/index"
 
 export type EditorStart = {
   readonly panel?: ShownPanel

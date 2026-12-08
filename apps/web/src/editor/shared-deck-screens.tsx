@@ -1,6 +1,6 @@
 import { pictureDeck, sampleAssetUrl } from "@/samples/sample-slides"
-import type { GuestDeck } from "./viewer/index"
-import { GuestView } from "./guest-page"
+import type { GuestDeck } from "./guest/index"
+import { GuestView } from "./guest/index"
 
 export const sharedDeckRoutes = {
   guestEdit: "/screens/s55-01-shared-deck-guest-can-edit",

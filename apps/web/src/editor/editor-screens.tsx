@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { exportRoutes } from "@/export/export-routes"
 import { shareSamples } from "@/export/share-samples"
-import { editorRoutes } from "./editor-routes"
+import { editorRoutes } from "./shell/index"
 import { airaSamples, EditorSample, groupedSample, sampleText, saveSamples } from "./editor-sample"
 import { gridLayout } from "@/editing/grid-layout"
 import { fittedGridCards } from "@/editing/grid-camera"

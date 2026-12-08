@@ -3,7 +3,7 @@ import { afterAll, expect, it, vi } from "vitest"
 
 const search = vi.hoisted(() => ({ current: { state: "idle" } as unknown }))
 
-vi.mock("./logo-search", () => ({ useLogoSearch: () => search.current }))
+vi.mock("./shell/logo-search", () => ({ useLogoSearch: () => search.current }))
 
 const module = "jsdom"
 const { JSDOM } = await import(module)
@@ -26,7 +26,7 @@ for (const [name, value] of Object.entries({
 }))
   vi.stubGlobal(name, value)
 const { createRoot } = await import("react-dom/client")
-const { ActionsPanel } = await import("./actions-popover")
+const { ActionsPanel } = await import("./shell/index")
 const { editorCopy } = await import("@/copy/editor-copy")
 
 afterAll(() => {

@@ -1,7 +1,7 @@
 import type { ExportFlow } from "@/export/export-flow"
 import { useNewerReload } from "@/lib/newer-build"
 import { noticeShown } from "./notice-shown"
-import { useMediaFlush, useRebuildNotice, type EditorClient, type ThinNotice } from "./deck-session/index"
+import { useMediaFlush, useRebuildNotice, type EditorClient, type ThinNotice } from "../deck-session/index"
 
 export function useEditorNotice(
   id: string,
