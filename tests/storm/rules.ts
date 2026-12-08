@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { detachedSince, heldByBlock, parentId, type Theirs } from "./block-undo.js"
+import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
 
 export const rules = {
   "never-throws": "Nothing throws.",
@@ -216,8 +216,8 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
     }
     if (deletedBy(pressed, node, theirs)) continue
     const wrote = new Set<string>(made.writes.flatMap((write) => (write.node === node ? [write.prop] : [])))
-    const later: Theirs = (each, prop) => (pressed.revs.get(each)?.get(prop as doom.WriteKey) ?? 0) > at
-    const unlinked = was.origin !== undefined && detachedSince(pressed, [made.before, pressed, after], node, later)
+    const unlinked =
+      was.origin !== undefined && detachedSince(pressed, [made.before, pressed, after], node, writtenAfter(pressed, at))
     const back = (prop: string) => wrote.has(prop) && !theirs(node, prop) && !(prop === "origin" && unlinked)
     const place = placeOf(node, parentId(back("parent") ? made.before : pressed, node), pressed, after)
     if (place !== undefined) yield place
