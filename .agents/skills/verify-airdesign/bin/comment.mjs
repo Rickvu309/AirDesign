@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
-import { attributionLine } from "../../../../scripts/commit-authors.mjs"
+import { attributionLine } from "../../../../tooling/gate/commit-authors.mjs"
 
 function ghIn(args, options = {}) {
   return execFileSync("gh", args, {

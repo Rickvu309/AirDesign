@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
-import { knowsMain } from "../../scripts/checked.mjs"
+import { knowsMain } from "../gate/checked.mjs"
 import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const skip = new Set(["node_modules", "dist", ".git"])

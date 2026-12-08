@@ -3,9 +3,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { checkSteps } from "../tooling/check/check-steps.mjs"
-import { stampChecked, workingTree } from "./checked.mjs"
+import { stampChecked, workingTree } from "../tooling/gate/checked.mjs"
 import { readLocal, verdict } from "./bar.mjs"
-import { attributionLine } from "./commit-authors.mjs"
+import { attributionLine } from "../tooling/gate/commit-authors.mjs"
 import { filesWithMarkers, markerFault } from "./conflict-markers.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor, verifierSteps } from "./countersign.mjs"
 import { readWithRetry } from "./github-read.mjs"
@@ -372,7 +372,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     here: process.cwd(),
     git,
     gh,
-    check: () => tee(process.execPath, ["scripts/gate.mjs"], process.env, root),
+    check: () => tee(process.execPath, ["tooling/gate/gate.mjs"], process.env, root),
     rerun: async (file) => {
       const release = await takeMachineLock({ job: "rerun", lane: "small", say: console.error })
       const tree = workingTree(root)

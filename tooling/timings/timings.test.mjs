@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { measuredName } from "./spec-seconds.mjs"
-import { knowsMain } from "../../scripts/checked.mjs"
+import { knowsMain } from "../gate/checked.mjs"
 import { changedPaths, firstUnitTimings, foldTimings, timingRefusals, timingsCommand } from "./timings.mjs"
 
 const pdfExport = [

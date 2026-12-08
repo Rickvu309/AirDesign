@@ -7,10 +7,10 @@ import test from "node:test"
 import { fileURLToPath } from "node:url"
 import { nodeMismatch, pinnedMajor } from "./node-version.cjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const pin = pinnedMajor(root)
 const otherMajor = String(Number(pin) + 2)
-const guard = JSON.stringify(path.join(root, "scripts/node-version.cjs"))
+const guard = JSON.stringify(path.join(root, "tooling/gate/node-version.cjs"))
 
 const inFolder = (contents, body) => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "node-version-"))

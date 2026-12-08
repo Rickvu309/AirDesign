@@ -1,4 +1,4 @@
-import { attributionLine } from "../../scripts/commit-authors.mjs"
+import { attributionLine } from "../gate/commit-authors.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { parse } from "yaml"

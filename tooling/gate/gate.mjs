@@ -5,15 +5,15 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
-import { changeMap, readChangeGraph } from "../tooling/test-selection/change-map.mjs"
-import { run, runCheck, stopEveryGroup } from "../tooling/check/check.mjs"
-import { checkSteps } from "../tooling/check/check-steps.mjs"
-import { changedFiles, worktreeFiles } from "./git-files.mjs"
+import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
+import { run, runCheck, stopEveryGroup } from "../check/check.mjs"
+import { checkSteps } from "../check/check-steps.mjs"
+import { changedFiles, worktreeFiles } from "../../scripts/git-files.mjs"
 import { fetchMainOnce, stampChecked, workingTree } from "./checked.mjs"
-import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
-import { timeMetric } from "../tooling/check/metrics.mjs"
-import { unrecordedSeconds } from "../tooling/timings/spec-seconds.mjs"
-import { firstUnitTimings } from "../tooling/timings/timings.mjs"
+import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "../../scripts/gate-block-scope.mjs"
+import { timeMetric } from "../check/metrics.mjs"
+import { unrecordedSeconds } from "../timings/spec-seconds.mjs"
+import { firstUnitTimings } from "../timings/timings.mjs"
 import { importGraph, scriptFolders, scriptTestsReached } from "./reached-script-tests.mjs"
 import { importsOf, relatedTestsOf, vitestScopes } from "./related-tests.mjs"
 import {
@@ -22,10 +22,10 @@ import {
   unitSecondsFile,
   unitTestFiles,
   unitTestsIn,
-} from "../tooling/test-selection/unit-test-files.mjs"
+} from "../test-selection/unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const unitSecondsBudget = 15
 const secondsPerFile = 1
 

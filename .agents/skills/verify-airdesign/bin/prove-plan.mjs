@@ -1,5 +1,5 @@
 import path from "node:path"
-import { importersOf, scriptTestsReached } from "../../../../scripts/reached-script-tests.mjs"
+import { importersOf, scriptTestsReached } from "../../../../tooling/gate/reached-script-tests.mjs"
 import { suitesFor } from "./suites.mjs"
 
 const skillPath = ".agents/skills/verify-airdesign/"

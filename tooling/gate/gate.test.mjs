@@ -5,8 +5,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { spawnGroup, stepsOf } from "../tooling/check/check.mjs"
-import { checkSteps } from "../tooling/check/check-steps.mjs"
+import { spawnGroup, stepsOf } from "../check/check.mjs"
+import { checkSteps } from "../check/check-steps.mjs"
 import {
   ciAlsoRuns,
   estimatedSeconds,
@@ -17,8 +17,8 @@ import {
   testsFor,
   unitSecondsBudget,
 } from "./gate.mjs"
-import { blockScopeFor, testsNamingBlocks } from "./gate-block-scope.mjs"
-import { same } from "./same.mjs"
+import { blockScopeFor, testsNamingBlocks } from "../../scripts/gate-block-scope.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const inventory = [
   ...Array.from({ length: 300 }, (_, at) => `packages/document/src/t${String(at).padStart(3, "0")}.test.ts`),
@@ -145,7 +145,7 @@ same(
   }),
   { files: ["tests/edit-replay.test.ts"], reach: 302 },
 )
-const root = fileURLToPath(new URL("..", import.meta.url))
+const root = fileURLToPath(new URL("../..", import.meta.url))
 const taste = "packages/taste"
 const radar = `${taste}/src/blocks/prove/radar/block.ts`
 const agenda = `${taste}/src/blocks/plan/agenda/block.ts`
@@ -402,7 +402,7 @@ const builtBy = (args) =>
       "-e",
       "console.log(process.env.PNPM_PACKAGE_NAME)",
     ],
-    { cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8" },
+    { cwd: fileURLToPath(new URL("../..", import.meta.url)), encoding: "utf8" },
   )
     .split("\n")
     .filter(Boolean)

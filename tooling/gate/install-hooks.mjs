@@ -9,7 +9,7 @@ const hookFor = (name) =>
     'top="$(git rev-parse --show-toplevel)"',
     `script="$top/tooling/gate/${name}.mjs"`,
     `[ -f "$script" ] || script="$top/scripts/${name}.mjs"`,
-    '[ -f "$script" ] || exit 0',
+    `[ -f "$script" ] || { echo "${name}: no gate in this checkout (tooling/gate/${name}.mjs or scripts/${name}.mjs), so this hook checks nothing" >&2; exit 0; }`,
     'exec node "$script" "$@"',
     "",
   ].join("\n")
@@ -37,6 +37,6 @@ export const installHooks = (root) => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const onCi = process.env.CI === "true" || process.env.CI === "1"
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   if (!onCi && fs.existsSync(path.join(root, ".git"))) installHooks(root)
 }

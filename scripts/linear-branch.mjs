@@ -1,6 +1,6 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { knowsMain, pushedRefs } from "./checked.mjs"
+import { knowsMain, pushedRefs } from "../tooling/gate/checked.mjs"
 import { runner, succeeds } from "./land-git.mjs"
 
 export const rebuildCommand = "node scripts/linear-branch.mjs --rebuild"

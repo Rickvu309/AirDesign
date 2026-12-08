@@ -1,0 +1,3 @@
+# A git hook written in the old form still guards a checkout laid out after the gate moved
+
+Git hooks live in the git folder every worktree on a machine shares, and `pnpm install` in a worktree older than the gate's move to `tooling/gate/` writes hooks that run only `scripts/pre-push.mjs` and `scripts/pre-commit.mjs`. Those two files run the moved scripts, so the push guard holds in every checkout (`scripts/hook-forwarders.test.mjs`). They can go once no worktree is older than the move: `git worktree list --porcelain | sed -n 's/^worktree //p' | while read -r w; do git -C "$w" merge-base --is-ancestor <move commit> HEAD 2>/dev/null && echo "after  $w" || echo "before $w"; done` prints no `before` line.

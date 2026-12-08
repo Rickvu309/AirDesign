@@ -3,11 +3,11 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { proofPlan } from "../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
+import { proofPlan } from "../../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-test-reads-"))
 try {

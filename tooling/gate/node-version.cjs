@@ -1,7 +1,7 @@
 const fs = require("node:fs")
 const path = require("node:path")
 
-const root = path.resolve(__dirname, "..")
+const root = path.resolve(__dirname, "..", "..")
 
 const pinnedMajor = (folder = root) =>
   fs.readFileSync(path.join(folder, ".node-version"), "utf8").trim().replace(/^v/, "").split(".")[0]

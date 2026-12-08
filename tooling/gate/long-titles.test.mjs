@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { longTitles, mainTitles } from "../tooling/check/metrics.mjs"
-import { same } from "./same.mjs"
+import { longTitles, mainTitles } from "../check/metrics.mjs"
+import { same } from "../../scripts/same.mjs"
 
 same("no titles count nothing", longTitles([]), 0)
 same("a title of 72 characters is not long", longTitles(["A".repeat(72)]), 0)

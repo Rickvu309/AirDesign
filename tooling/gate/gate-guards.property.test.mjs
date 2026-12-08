@@ -4,10 +4,10 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { pushedRefs } from "./checked.mjs"
-import { checkSteps } from "../tooling/check/check-steps.mjs"
+import { checkSteps } from "../check/check-steps.mjs"
 import { runGate } from "./gate.mjs"
-import { propertyParameters } from "./property-seed.mjs"
-import { usedByAProcess } from "../tooling/worktrees/worktrees.mjs"
+import { propertyParameters } from "../../scripts/property-seed.mjs"
+import { usedByAProcess } from "../worktrees/worktrees.mjs"
 
 const parameters = (test, index, numRuns) =>
   propertyParameters({ env: process.env, parameters: { numRuns }, file: fileURLToPath(import.meta.url), test, index })

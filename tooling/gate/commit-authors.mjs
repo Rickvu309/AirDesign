@@ -84,7 +84,7 @@ export const branchRefusals = (root, event) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const refused = branchRefusals(root, process.env.GITHUB_EVENT_NAME)
   if (refused.length > 0) {
     for (const line of refused) console.error(line)

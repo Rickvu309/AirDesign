@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { installHooks } from "./install-hooks.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "install-hooks-"))
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }))
@@ -21,10 +21,13 @@ const place = (folder) => {
 const ran = () => {
   fs.rmSync(marker, { force: true })
   const run = spawnSync(hook, [], { cwd: root, encoding: "utf8" })
-  return [run.status, fs.existsSync(marker) ? fs.readFileSync(marker, "utf8") : "nothing"]
+  return [run.status, fs.existsSync(marker) ? fs.readFileSync(marker, "utf8") : run.stderr.trim()]
 }
 
-same("with no hook script in the checkout, the hook lets the push through", ran(), [0, "nothing"])
+same("with no hook script in the checkout, the hook lets the push through and says so", ran(), [
+  0,
+  "pre-push: no gate in this checkout (tooling/gate/pre-push.mjs or scripts/pre-push.mjs), so this hook checks nothing",
+])
 place("scripts")
 same("a checkout from before the move runs scripts/pre-push.mjs", ran(), [0, "scripts"])
 place("tooling/gate")

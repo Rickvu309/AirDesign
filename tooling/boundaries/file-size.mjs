@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { generators } from "../regen/generators.mjs"
-import { workingTree } from "../../scripts/checked.mjs"
+import { workingTree } from "../gate/checked.mjs"
 import { changedFiles, renamedFiles } from "../../scripts/git-files.mjs"
 
 export const tokenLimit = 5000
