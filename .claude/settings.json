@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/refused-commands.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/tooling/refused-commands/refused-commands.mjs"
           }
         ]
       }

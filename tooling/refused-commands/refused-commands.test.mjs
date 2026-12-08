@@ -3,9 +3,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { refusedCommand } from "./refused-commands.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const kindOf = (command) => refusedCommand(command)?.kind
 
 for (const command of [
@@ -175,7 +175,7 @@ same(
 same("a body refusal names pnpm pr-body", /pnpm pr-body/.test(refusedCommand("gh pr edit 1 -F b.md").message), true)
 
 const hook = (input) =>
-  spawnSync(process.execPath, [path.join(root, "scripts/refused-commands.mjs")], {
+  spawnSync(process.execPath, [path.join(root, "tooling/refused-commands/refused-commands.mjs")], {
     input: JSON.stringify(input),
     encoding: "utf8",
   })
@@ -190,6 +190,8 @@ const settings = JSON.parse(fs.readFileSync(path.join(root, ".claude/settings.js
 const bashHooks = settings.hooks.PreToolUse.filter(({ matcher }) => matcher === "Bash").flatMap(({ hooks }) => hooks)
 same(
   "the project settings run this script before every Bash call",
-  bashHooks.some(({ type, command }) => type === "command" && command.includes("scripts/refused-commands.mjs")),
+  bashHooks.some(
+    ({ type, command }) => type === "command" && command.includes("tooling/refused-commands/refused-commands.mjs"),
+  ),
   true,
 )
