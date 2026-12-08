@@ -338,4 +338,15 @@ describe("the server paints a slide when no tab can", () => {
       (await pixels(await painter().paint(request("deck:alive", plain.fold, plain.slide, sources())))).format,
     ).toBe("jpeg")
   }, 30_000)
+
+  it("paints an icon inside the painter, with no icon code in the API", async () => {
+    const { fold, slide } = deckOf([
+      { type: "shape", props: { box: box(120, 120, 400, 400), geometry: { kind: "icon", name: "aws/lambda" } } },
+    ])
+    const { data, info } = await pixels(await painter().paint(request("deck:icon", fold, slide, sources())))
+    let orange = 0
+    for (let at = 0; at < data.length; at += info.channels)
+      if (data[at]! > 200 && data[at + 1]! > 80 && data[at + 1]! < 160 && data[at + 2]! < 60) orange += 1
+    expect(orange).toBeGreaterThan(10_000)
+  })
 })
