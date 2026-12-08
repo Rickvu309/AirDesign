@@ -1,4 +1,4 @@
-import type { Sample } from "./fixture-variants.js"
+import type { Sample } from "./fixture.js"
 
 const part = (name: string, layer: string, type: string, does: string, icon: string) => ({
   name,

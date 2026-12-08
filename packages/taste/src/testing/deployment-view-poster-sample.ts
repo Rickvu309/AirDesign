@@ -1,4 +1,4 @@
-import type { Sample } from "./fixture-variants.js"
+import type { Sample } from "./fixture.js"
 
 const host = (name: string, icon: string, count: string, within: string) => ({ name, icon, count, within })
 
