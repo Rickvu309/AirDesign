@@ -53,14 +53,25 @@ export const resolverAt = (files, read) => {
   }
 }
 
-const relativeRun = /"\.\.?(?:\/[^"\n]*)?"(?:\s*,\s*"\.\.?(?:\/[^"\n]*)?")*/g
+const relativePiece = String.raw`"(?:\.\.|\.\.?\/[^"\n]*)"`
+const relativeRun = new RegExp(String.raw`${relativePiece}(?:\s*,\s*${relativePiece})*`, "g")
+
+const folderMovedTo = (target, moves) => {
+  const inside = moves.filter(([from]) => from.startsWith(`${target}/`))
+  const homes = new Set(
+    inside.map(([from, to]) =>
+      to.endsWith(from.slice(target.length)) ? to.slice(0, -from.slice(target.length).length) : "",
+    ),
+  )
+  return inside.length > 0 && homes.size === 1 && !homes.has("") ? [...homes][0] : undefined
+}
 
 export const resolvedRelatives = (text, folder, moves = []) => {
   const moved = new Map(moves)
   return text.replace(relativeRun, (run) => {
     const target = path.posix.join(folder, ...[...run.matchAll(/"([^"]*)"/g)].map((piece) => piece[1]))
     if (target.startsWith("..")) return run
-    return `"<repo>/${moved.get(target) ?? target}"`
+    return `"<repo>/${moved.get(target) ?? folderMovedTo(target, moves) ?? target}"`
   })
 }
 
