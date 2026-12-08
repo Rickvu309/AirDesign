@@ -22,8 +22,8 @@
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "4b5d401e472c",
-      "blob": "78655d0748ab63cbb609df887d53fad220c1ad61"
+      "digest": "2255dd0d7310",
+      "blob": "9e6693f42e06c224eadef6e04eb8a4a73a414f8c"
     },
     {
       "file": "apps/api/src/doom/deck-cache.ts",
