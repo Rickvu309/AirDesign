@@ -49,13 +49,13 @@ describe("a deck's own values", () => {
     const doom = valued(sampleDeck(), [
       cell("radius.card", 14),
       cell("gap.group", 32),
-      cell("color.series.1", "#123456"),
+      cell("color.series.1", "accent2"),
     ])
     const read = readFold(wire(foldToJson(doom)))
     expect(propOf(read?.nodes.get(ids.deck), "values")).toEqual({
       "radius.card": 14,
       "gap.group": 32,
-      "color.series.1": "#123456",
+      "color.series.1": "accent2",
     })
     expect(read?.revs.get(ids.deck)?.get("values.radius.card" as never)).toBe(doom.rev)
     expect(wire(foldToJson(read!))).toEqual(wire(foldToJson(doom)))
@@ -82,8 +82,8 @@ describe("a deck's own values", () => {
   it.each([
     ["a name that is no variable", "foo.bar", 4],
     ["a bare group", "radius", 4],
-    ["an old name", "accent1", "#123456"],
-    ["a theme colour", "color.palette.accent1", "#123456"],
+    ["an old name", "accent1", "accent2"],
+    ["a theme colour", "color.palette.accent1", "accent2"],
     ["a theme font", "font.heading", "Inter"],
     ["a text style", "text.body", 12],
     ["a shadow", "shadow.card", 12],
