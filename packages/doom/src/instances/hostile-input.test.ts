@@ -372,4 +372,35 @@ describe("what expand accepts, Doom places and redraws: the five the review foun
     if (isInstanceFault(drawn)) throw new Error(JSON.stringify(drawn))
     expect(expand(definition, drawn.props)).not.toHaveProperty("refused")
   })
+
+  it("refuses rows whose keys would meet in one tree, naming the caller's record", () => {
+    const definition = block(
+      {
+        rows: { type: "list", of: { k: { type: "text", default: "" } }, key: "k", default: [], most: 9 },
+        inner: { type: "list", of: { type: "text", default: "" }, default: ["Y"], most: 9 },
+      },
+      {
+        type: "frame",
+        name: "Card",
+        children: [
+          {
+            $repeat: "rows",
+            key: ".",
+            node: {
+              type: "frame",
+              name: { $item: "k" },
+              children: [{ $repeat: "inner", key: ".", node: { type: "frame", name: { $format: "I {key}" } } }],
+            },
+          },
+        ],
+      },
+    )
+    expect(expand(definition, { rows: [{ k: "X" }, { k: "X/inner:Y" }] })).toEqual({
+      refused: "props",
+      field: "rows[1]",
+      expect: { code: "distinct" },
+    })
+    expect(expand(definition, { rows: [{ k: "X/inner:Y" }, { k: "X" }] })).toMatchObject({ field: "rows[0]" })
+    expect(expand(definition, { rows: [{ k: "X" }, { k: "Z" }] })).not.toHaveProperty("refused")
+  })
 })
