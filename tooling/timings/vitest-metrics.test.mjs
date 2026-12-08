@@ -5,13 +5,13 @@ import os from "node:os"
 import path from "node:path"
 import VitestMetrics from "./vitest-metrics.mjs"
 
-const root = path.resolve(import.meta.dirname, "..")
+const root = path.resolve(import.meta.dirname, "..", "..")
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "affected-results-"))
 try {
   fs.symlinkSync(path.join(root, "node_modules"), path.join(folder, "node_modules"), "dir")
   fs.writeFileSync(
     path.join(folder, "vitest.config.mjs"),
-    `export default { test: { reporters: [${JSON.stringify(path.join(root, "scripts/vitest-metrics.mjs"))}] } }`,
+    `export default { test: { reporters: [${JSON.stringify(path.join(root, "tooling/timings/vitest-metrics.mjs"))}] } }`,
   )
   fs.writeFileSync(
     path.join(folder, "a.test.ts"),

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf } from "../tests/journeys/journey-shards.mjs"
 import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
-import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
+import { readSpecSeconds, weightedShares } from "../tooling/timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { worktreeFiles } from "./git-files.mjs"
@@ -26,7 +26,7 @@ const runsEverythingScripts = [
   "scripts/check-steps.mjs",
   "scripts/change-map.mjs",
   "scripts/browser-change-map.mjs",
-  "scripts/spec-seconds.mjs",
+  "tooling/timings/spec-seconds.mjs",
   "scripts/workspace-packages.mjs",
 ]
 

@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
-import { weightedShares } from "./spec-seconds.mjs"
+import { weightedShares } from "../tooling/timings/spec-seconds.mjs"
 import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")

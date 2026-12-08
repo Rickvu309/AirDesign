@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { designScans, editorSpeedSpec } from "./browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
-import { readSpecSeconds, specFiles, specFolder, weightedShares } from "./spec-seconds.mjs"
+import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../tooling/timings/spec-seconds.mjs"
 import { unitTestsIn } from "./unit-test-files.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
@@ -281,7 +281,7 @@ const rows = [
     name: "timings",
     kind: "rule",
     command: "node",
-    args: ["scripts/timings.mjs", "--check"],
+    args: ["tooling/timings/timings.mjs", "--check"],
     preflight: true,
     gate: { order: 16 },
   },

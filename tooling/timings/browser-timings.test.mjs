@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { foldedSeconds, measuredName } from "./spec-seconds.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const workflow = parse(fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8"))
 const upload = workflow.jobs.check.steps.find((step) => (step.with?.name ?? "").startsWith("browser-timings-"))
 assert.ok(upload, "successful browser timings must be downloadable")
@@ -22,7 +22,7 @@ assert.equal(upload["timeout-minutes"], 2)
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "browser-timings-"))
 try {
   fs.symlinkSync(path.join(root, "node_modules"), path.join(folder, "node_modules"), "dir")
-  fs.symlinkSync(path.join(root, "scripts"), path.join(folder, "scripts"), "dir")
+  for (const shared of ["scripts", "tooling"]) fs.symlinkSync(path.join(root, shared), path.join(folder, shared), "dir")
   fs.writeFileSync(
     path.join(folder, "playwright.config.ts"),
     `

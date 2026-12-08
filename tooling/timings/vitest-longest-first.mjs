@@ -2,7 +2,7 @@ import path from "node:path"
 import { BaseSequencer } from "vitest/node"
 import { longestFirst } from "./longest-first.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
-import { readUnitSeconds } from "./unit-test-files.mjs"
+import { readUnitSeconds } from "../../scripts/unit-test-files.mjs"
 
 export default class LongestFirst extends BaseSequencer {
   async shard(files) {

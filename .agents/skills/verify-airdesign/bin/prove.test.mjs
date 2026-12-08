@@ -5,7 +5,7 @@ import path from "node:path"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { testsFor, unitSecondsBudget } from "../../../../scripts/gate.mjs"
-import { unrecordedSeconds } from "../../../../scripts/spec-seconds.mjs"
+import { unrecordedSeconds } from "../../../../tooling/timings/spec-seconds.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
 
