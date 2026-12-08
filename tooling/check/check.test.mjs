@@ -189,7 +189,7 @@ for (const name of warningSteps) {
 }
 
 const testStep = stages.flat().find(([name]) => name === "unit-tests")
-const unitScript = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts["test:unit"]
+const unitScript = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).scripts["test:unit"]
 if (
   unitScript !== "vitest run" ||
   testStep[1] !== "node" ||
@@ -231,7 +231,7 @@ const scopedBrowser = stagesFor(
   .find(([name]) => name === "browser-tests")
 if (scopedBrowser?.[2].join(" ") !== "test:browser tests/browser/one\\+two\\.spec\\.ts$")
   throw new Error("a narrowed browser shard must run the exact paths its matrix row names")
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const sharesOfThree = browserShares(repoRoot, 3).shares
 for (const current of [1, 2, 3]) {
   const files = sharesOfThree[current - 1].map((name) => `tests/browser/${name.replaceAll(".", "\\.")}$`)

@@ -379,7 +379,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
   const ctx = { ...flags, repo, base, git, scratch, ran: {} }
-  const { takeMachineLock } = await import(pathToFileURL(path.join(repo, "scripts/machine-lock.mjs")).href)
+  const { takeMachineLock } = await import(pathToFileURL(path.join(repo, "tooling/check/machine-lock.mjs")).href)
   const say = (line) => (flags.json ? undefined : out.write(`${line}\n`))
   say(`prove ${flags.set}: HEAD ${git(["rev-parse", "--short", "HEAD"])} against ${base.slice(0, 8)}`)
   const results = []

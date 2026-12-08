@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { longTitles, mainTitles } from "./metrics.mjs"
+import { longTitles, mainTitles } from "../tooling/check/metrics.mjs"
 import { same } from "./same.mjs"
 
 same("no titles count nothing", longTitles([]), 0)

@@ -5,8 +5,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { spawnGroup, stepsOf } from "./check.mjs"
-import { checkSteps } from "./check-steps.mjs"
+import { spawnGroup, stepsOf } from "../tooling/check/check.mjs"
+import { checkSteps } from "../tooling/check/check-steps.mjs"
 import {
   ciAlsoRuns,
   estimatedSeconds,

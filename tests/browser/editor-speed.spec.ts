@@ -27,7 +27,7 @@ const speedTasksFile = "speed-tasks.json"
 const test = stackTest.extend<{ speedTasks: Map<string, unknown> }, { speedLock: void }>({
   speedLock: [
     async ({}, use) => {
-      const { takeSpeedLock } = await import("../../scripts/machine-lock.mjs")
+      const { takeSpeedLock } = await import("../../tooling/check/machine-lock.mjs")
       const release = await takeSpeedLock()
       try {
         await use()

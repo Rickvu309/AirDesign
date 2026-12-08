@@ -239,7 +239,7 @@ everything("CI config runs everything", [".github/workflows/ci.yml"])
 everything("a CI-only doc under .github runs everything, since the bar and pr-body checks read it", [
   ".github/pull_request_template.md",
 ])
-everything("the check runner runs everything", ["scripts/check-steps.mjs"])
+everything("the check runner runs everything", ["tooling/check/check-steps.mjs"])
 everything("this map runs everything, since it decides what runs", ["tooling/test-selection/change-map.mjs"])
 everything("a file the unit test setup reaches runs everything", ["scripts/longest-first.mjs"])
 everything("a path nobody owns runs everything", ["newfolder/thing.ts"])

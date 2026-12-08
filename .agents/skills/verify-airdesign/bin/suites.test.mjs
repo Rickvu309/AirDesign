@@ -23,7 +23,7 @@ describe("suitesFor", () => {
   })
 
   it("runs only the check for a change outside the apps", () => {
-    expect(names(["scripts/metrics.mjs"])).toEqual(["check"])
+    expect(names(["tooling/check/metrics.mjs"])).toEqual(["check"])
     expect(names(["GLOSSARY.md"])).toEqual(["check"])
   })
 

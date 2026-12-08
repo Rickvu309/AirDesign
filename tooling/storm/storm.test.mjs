@@ -172,7 +172,7 @@ test("replays the saved draws of a seed to the same trace", () => {
 })
 
 test("the gate runs the fixed storm set when the edit path or the blocks it draws change, and ci runs all of it with the source part", async () => {
-  const { checkSteps } = await import("../../scripts/check-steps.mjs")
+  const { checkSteps } = await import("../check/check-steps.mjs")
   const chosen = (packages) =>
     checkSteps
       .affectedGateStages({ tests: [], tooling: [], packages })

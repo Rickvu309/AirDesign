@@ -1,4 +1,4 @@
-import { checkSteps } from "./check-steps.mjs"
+import { checkSteps } from "../tooling/check/check-steps.mjs"
 import { runGate } from "./gate.mjs"
 import { same } from "./same.mjs"
 

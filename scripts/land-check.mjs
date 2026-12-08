@@ -1,4 +1,4 @@
-import { checkSteps } from "./check-steps.mjs"
+import { checkSteps } from "../tooling/check/check-steps.mjs"
 import { failedSteps, failedTests } from "./failed-tests.mjs"
 import { failureExcerpt, forceTheGap } from "../tooling/fresh-run/race-issue.mjs"
 

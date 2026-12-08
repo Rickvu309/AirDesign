@@ -86,7 +86,7 @@ function runScript(repo, script, extra, env) {
 }
 
 async function machineLock(repo) {
-  const file = path.join(repo, "scripts/machine-lock.mjs")
+  const file = path.join(repo, "tooling/check/machine-lock.mjs")
   if (!existsSync(file)) return async () => {}
   const { takeMachineLock } = await import(pathToFileURL(file).href)
   return takeMachineLock({ job: "suites" })

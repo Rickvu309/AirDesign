@@ -5,8 +5,8 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 import { parse } from "yaml"
-import { stepsOf } from "../../scripts/check.mjs"
-import { checkSteps, designScans, shardOf } from "../../scripts/check-steps.mjs"
+import { stepsOf } from "../check/check.mjs"
+import { checkSteps, designScans, shardOf } from "../check/check-steps.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 

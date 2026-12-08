@@ -47,7 +47,7 @@ same(
       modified("scripts/land-follow.mjs"),
       modified("scripts/land-report.mjs"),
       modified("scripts/land.mjs"),
-      modified("scripts/machine-lock.mjs"),
+      modified("tooling/check/machine-lock.mjs"),
       added("scripts/land-fixtures/job-deck-status-failed.log"),
     ],
   }),
@@ -84,7 +84,7 @@ same(
   changesCi,
 )
 for (const file of [
-  "scripts/check-steps.mjs",
+  "tooling/check/check-steps.mjs",
   "scripts/check.mjs",
   "scripts/gate.mjs",
   "scripts/metrics.mjs",
@@ -141,13 +141,13 @@ same(
 same(
   "PR 825 renames check steps and keeps what each runs",
   judged({
-    listed: [modified("scripts/check-steps.mjs")],
+    listed: [modified("tooling/check/check-steps.mjs")],
     fork: {
-      "scripts/check-steps.mjs":
+      "tooling/check/check-steps.mjs":
         '  { name: "stale-tree", kind: "rule", command: "node", args: ["scripts/stale-tree.mjs"] },\n',
     },
     head: {
-      "scripts/check-steps.mjs":
+      "tooling/check/check-steps.mjs":
         '  { name: "restored-files", kind: "rule", command: "node", args: ["scripts/stale-tree.mjs"] },\n',
     },
   }).lowers,
@@ -183,32 +183,32 @@ const steps = (rows) =>
 lowered(
   "a removed check step",
   {
-    listed: [modified("scripts/check-steps.mjs")],
+    listed: [modified("tooling/check/check-steps.mjs")],
     fork: {
-      "scripts/check-steps.mjs": steps([
+      "tooling/check/check-steps.mjs": steps([
         ["lint", "rule"],
         ["typecheck", "rule"],
       ]),
     },
-    head: { "scripts/check-steps.mjs": steps([["lint", "rule"]]) },
+    head: { "tooling/check/check-steps.mjs": steps([["lint", "rule"]]) },
   },
   "The check step typecheck was removed.",
 )
 lowered(
   "a check step made a warning",
   {
-    listed: [modified("scripts/check-steps.mjs")],
-    fork: { "scripts/check-steps.mjs": steps([["lint", "rule"]]) },
-    head: { "scripts/check-steps.mjs": steps([["lint", "rule", '\n    verdict: "warn",']]) },
+    listed: [modified("tooling/check/check-steps.mjs")],
+    fork: { "tooling/check/check-steps.mjs": steps([["lint", "rule"]]) },
+    head: { "tooling/check/check-steps.mjs": steps([["lint", "rule", '\n    verdict: "warn",']]) },
   },
   "The check step lint no longer blocks.",
 )
 lowered(
   "a check step moved off ci",
   {
-    listed: [modified("scripts/check-steps.mjs")],
-    fork: { "scripts/check-steps.mjs": steps([["lint", "rule"]]) },
-    head: { "scripts/check-steps.mjs": steps([["lint", "rule", '\n    where: "local",']]) },
+    listed: [modified("tooling/check/check-steps.mjs")],
+    fork: { "tooling/check/check-steps.mjs": steps([["lint", "rule"]]) },
+    head: { "tooling/check/check-steps.mjs": steps([["lint", "rule", '\n    where: "local",']]) },
   },
   "The check step lint now runs only local.",
 )

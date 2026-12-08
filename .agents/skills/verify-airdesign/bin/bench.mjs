@@ -68,7 +68,7 @@ export async function benchCommand(args, runtime) {
   const cases = casesFor(flags.cases, runtime.repo)
   const say = (line) => process.stderr.write(`${line}\n`)
   const { takeMachineLock, takeSpeedLock } = await import(
-    pathToFileURL(path.join(runtime.repo, "scripts/machine-lock.mjs")).href
+    pathToFileURL(path.join(runtime.repo, "tooling/check/machine-lock.mjs")).href
   )
   const release = await takeMachineLock({ job: "bench", lane: "full", say })
   const cleanup = newCleanup()

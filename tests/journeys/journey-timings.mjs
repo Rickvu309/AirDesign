@@ -1,5 +1,5 @@
 import path from "node:path"
-import { onCi } from "../../scripts/check-steps.mjs"
+import { onCi } from "../../tooling/check/check-steps.mjs"
 import { keepMeasured, measuredName, measuredSeconds, narrowedRun } from "../../tooling/timings/spec-seconds.mjs"
 import { journeySecondsName } from "./journey-shards.mjs"
 

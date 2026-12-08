@@ -160,12 +160,12 @@ function comparison(home, repo, command) {
     execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
       encoding: "utf8",
     }).trim()
-  mkdirSync(path.join(repo, "scripts"))
+  mkdirSync(path.join(repo, "tooling/check"), { recursive: true })
   writeFileSync(
-    path.join(repo, "scripts/machine-lock.mjs"),
+    path.join(repo, "tooling/check/machine-lock.mjs"),
     "export const takeMachineLock = async () => () => {}\nexport const takeSpeedLock = takeMachineLock",
   )
-  git("add", "-f", "apps", "packages", "scripts")
+  git("add", "-f", "apps", "packages", "tooling")
   git("commit", "-m", "fake base")
   const base = git("rev-parse", "HEAD")
   const tree = baseTree(repo, base, [], scratchOf(home))

@@ -14,7 +14,7 @@ const toolFiles = new Set([
   "scripts/land-report.mjs",
   "scripts/land-status.mjs",
   "scripts/land.mjs",
-  "scripts/machine-lock.mjs",
+  "tooling/check/machine-lock.mjs",
   "tooling/new-package/new-package.mjs",
   "tooling/deploy/production-commit.mjs",
   "scripts/pull-edit.mjs",
@@ -226,7 +226,7 @@ const lintFile = (file) => /^\.?oxlintrc\.json$/.test(nameOf(file))
 const typesFile = (file) => /^tsconfig.*\.json$/.test(nameOf(file))
 
 const detectors = [
-  [(file) => file === "scripts/check-steps.mjs", rowsLowered],
+  [(file) => file === "tooling/check/check-steps.mjs", rowsLowered],
   [workflowFile, workflowLowered],
   [(file) => kindOf(file) === "spec" && file.endsWith(".cfg") && !file.endsWith(".known.cfg"), specLowered],
   [lintFile, lintLowered],

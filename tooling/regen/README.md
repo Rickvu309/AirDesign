@@ -22,7 +22,7 @@ A plain run twice changes nothing the second time. `--check` reads every generat
 
 ## What it covers
 
-Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`, `safe`, the `check` step it pairs with in `scripts/check-steps.mjs`, and `needs` (generators that run first).
+Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`, `safe`, the `check` step it pairs with in `tooling/check/check-steps.mjs`, and `needs` (generators that run first).
 
 | Generator          | Writes                                                              | Safe                                                     |
 | ------------------ | ------------------------------------------------------------------- | -------------------------------------------------------- |

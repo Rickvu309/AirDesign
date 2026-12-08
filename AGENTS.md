@@ -114,7 +114,7 @@ Most changes need no doc. Agents read the code.
 - `packages/agent` - the agent tools. `packages/mcp` - the MCP server and its token budget. `packages/catalog` - the routes, wire shapes and words web and api share, Aira's tool shapes among them.
 - `packages/taste` - the parts, blocks, styles and guides agents design with. `packages/fonts` - the font catalog and text layout. `packages/theme` - the app's own UI tokens.
 - `packages/oauth`, `packages/usage` - sign-in tokens and the model allowance.
-- `scripts/` - every check, each with its `.rule.md`; `scripts/check-steps.mjs` declares the steps. `tooling/oxlint-plugin-airdesign` - the repo's lint rules.
+- `scripts/` - every check, each with its `.rule.md`; `tooling/check/check-steps.mjs` declares the steps. `tooling/oxlint-plugin-airdesign` - the repo's lint rules.
 - `specs/` - TLA+ models. `tests/` - their replays, the browser specs and the journeys.
 - `.agents/skills` - `verify-airdesign` and `show-airdesign`.
 

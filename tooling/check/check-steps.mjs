@@ -1,10 +1,10 @@
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { designScans, editorSpeedSpec } from "../tooling/test-selection/browser-change-map.mjs"
+import { designScans, editorSpeedSpec } from "../test-selection/browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
-import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../tooling/timings/spec-seconds.mjs"
-import { unitTestsIn } from "../tooling/test-selection/unit-test-files.mjs"
+import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../timings/spec-seconds.mjs"
+import { unitTestsIn } from "../test-selection/unit-test-files.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
 export { designScans }
@@ -14,7 +14,7 @@ export const unitShardVariable = "AIRDESIGN_UNIT_SHARD"
 export const statesPerDesignShard = 200
 export const designShardCount = (states) => Math.max(1, Math.ceil(states / statesPerDesignShard))
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const exceptDesignScans = designScans.map((file) => path.basename(file).replaceAll(".", "\\.")).join("|")
 
 export const browserShares = (folder, total) =>
@@ -402,7 +402,7 @@ const rows = [
     name: "metrics",
     kind: "rule",
     command: "node",
-    args: ["scripts/metrics.mjs"],
+    args: ["tooling/check/metrics.mjs"],
     partEnv: metricsShardEnv,
     sharded: true,
     after: "work",

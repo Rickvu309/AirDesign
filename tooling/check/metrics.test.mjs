@@ -18,7 +18,7 @@ import { timedMetrics, timedOnCi } from "./metrics.mjs"
 const fromUnitMeasures = Object.fromEntries([...readFromUnitRun].map((name) => [name, true]))
 const readMetrics = (at) => readEvery(at, measures)
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-metrics-"))
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }))
@@ -69,8 +69,8 @@ cache(2, 2)
 if (steady.rows.find((row) => row.name === "check-duration")?.limit !== 40)
   throw new Error("a limit metric was not listed")
 
-if (timedMetrics["check-duration"] !== "scripts/check.mjs" || "ci-duration" in timedMetrics)
-  throw new Error("check-duration is the local check's seconds, timed by scripts/check.mjs")
+if (timedMetrics["check-duration"] !== "tooling/check/check.mjs" || "ci-duration" in timedMetrics)
+  throw new Error("check-duration is the local check's seconds, timed by tooling/check/check.mjs")
 if (timedOnCi["ci-duration"] !== ".github/workflows/ci.yml" || "check-duration" in timedOnCi)
   throw new Error("ci-duration is the push run's minutes on main, timed by the ci workflow")
 if (reportedMetrics["time-to-merge"] !== "tooling/ci/ci-failure-report.mjs")
@@ -80,8 +80,10 @@ if (
   reportedMetrics["drag-delay"] !== "tests/browser/editor-speed.spec.ts"
 )
   throw new Error("drag-frame and drag-delay are the milliseconds the drag feel check prints")
-if (!fs.readFileSync(path.join(repoRoot, "scripts/check.mjs"), "utf8").includes('timeMetric(root, "check-duration"'))
-  throw new Error("scripts/check.mjs must time check-duration")
+if (
+  !fs.readFileSync(path.join(repoRoot, "tooling/check/check.mjs"), "utf8").includes('timeMetric(root, "check-duration"')
+)
+  throw new Error("tooling/check/check.mjs must time check-duration")
 if (
   timedMetrics["gate-duration"] !== "scripts/gate.mjs" ||
   !fs.readFileSync(path.join(repoRoot, "scripts/gate.mjs"), "utf8").includes('timeMetric(root, "gate-duration"')
@@ -150,7 +152,7 @@ write(
 )
 const loose = (await readMetrics(root)).drift.join("\n")
 if (!loose.includes("nobody times has a limit in metrics.json and no runner times it.")) throw new Error(loose)
-if (!loose.includes("check-duration is timed by scripts/check.mjs and has no limit in metrics.json."))
+if (!loose.includes("check-duration is timed by tooling/check/check.mjs and has no limit in metrics.json."))
   throw new Error(loose)
 if (!loose.includes("ci-duration is timed by .github/workflows/ci.yml and has no limit in metrics.json."))
   throw new Error(loose)

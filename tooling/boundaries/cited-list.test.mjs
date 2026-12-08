@@ -70,12 +70,12 @@ const listed = [
   "scripts/failed-tests.test.mjs",
   "scripts/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
-  "scripts/git-source-checks.test.mjs",
+  "tooling/check/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",
   "tooling/red-main/red-main-drill.mjs",
   "scripts/gate-block-scope.mjs",
-  "scripts/check-steps.mjs",
+  "tooling/check/check-steps.mjs",
   "tooling/specs/spec-halves.test.mjs",
 ]
 same(
@@ -88,7 +88,7 @@ for (const fixtures of [
   "scripts/failed-tests.test.mjs",
   "scripts/land-report.test.mjs",
   "tooling/boundaries/doom-never-knows.test.mjs",
-  "scripts/git-source-checks.test.mjs",
+  "tooling/check/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",
   "tooling/red-main/red-main-drill.mjs",
@@ -97,7 +97,7 @@ for (const fixtures of [
 }
 for (const reference of [
   "scripts/gate-block-scope.mjs",
-  "scripts/check-steps.mjs",
+  "tooling/check/check-steps.mjs",
   "tooling/specs/spec-halves.test.mjs",
   ...configs.flatMap((glob) => files.filter((file) => path.posix.matchesGlob(file, glob))),
 ]) {

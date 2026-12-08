@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
-import { checkSteps } from "../../scripts/check-steps.mjs"
+import { checkSteps } from "../check/check-steps.mjs"
 import { RegenError, orderGenerators } from "./engine.mjs"
 import { declaredDoors, generators, ownDoors, wholeOutputs } from "./generators.mjs"
 

@@ -1,5 +1,5 @@
 ---- MODULE MachineLock ----
-\* Three checks queue for one check lane (takeMachineLock in scripts/machine-lock.mjs). a and b are the same job
+\* Three checks queue for one check lane (takeMachineLock in tooling/check/machine-lock.mjs). a and b are the same job
 \* from one worktree, c another. Each takes a number (nextTicket) and writes its ticket file, then polls: it drops the
 \* tickets of dead processes (liveTickets), leaves the line if a newer ticket of its own job and worktree waits
 \* behind it, and takes the lane's flock when fewer live tickets than slots sit ahead of it. The kernel frees the

@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { designScans, onCi } from "../../scripts/check-steps.mjs"
+import { designScans, onCi } from "../check/check-steps.mjs"
 import { keepMeasured, measuredName, measuredSeconds, narrowedRun, specSecondsName } from "./spec-seconds.mjs"
 
 const noted = ["metric", "warning"]

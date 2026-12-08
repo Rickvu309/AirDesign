@@ -1,6 +1,6 @@
 import { attributionLine } from "./commit-authors.mjs"
 import fs from "node:fs"
-import { checkSteps, specCache } from "./check-steps.mjs"
+import { checkSteps, specCache } from "../tooling/check/check-steps.mjs"
 import { failedTests } from "./failed-tests.mjs"
 import { judgeCheck } from "./land-check.mjs"
 import { failureExcerpt, forceTheGap, raceTitle, recordRace } from "../tooling/fresh-run/race-issue.mjs"
