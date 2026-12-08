@@ -10,6 +10,7 @@ import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
 import { entryOf, isDefinitionWriteKey } from "../model/index.js"
+import { pinnedSince } from "./definition-rules.js"
 
 export type Replaced = {
   readonly node: NodeId
@@ -69,6 +70,7 @@ function keptOf(now: Doom, edits: readonly Landed[], mine: ReadonlySet<Rev>): Re
   const subtree = (node: NodeId): NodeId[] => [node, ...(now.children.get(node) ?? []).flatMap(subtree)]
   const roots = new Set(edits.flatMap(({ writes }) => [...linkedInserts(writes)]))
   const { members, kept } = changedBlockLayers(now, roots, since, mine)
+  for (const node of pinnedSince(now, edits, (at) => mine.has(at))) kept.add(node)
   for (const edit of edits)
     for (const write of edit.writes) {
       if (write.prop !== "type" || members.has(write.node) || kept.has(write.node) || deleted(now, write.node)) continue

@@ -16,6 +16,10 @@ The same runs and rules as doom-runs, where the first run writes the slide's not
 
 A compact undo of an inserted block and another tab's edit inside it never leave an orphan: one lands, the other is refused with a notice.
 
+## deck-definitions
+
+A block drawn from a definition the deck carries is always drawn from the version its origin names, and the deck never loses a definition a layer names. One tab replaces the definition while another changes the block's props, each possibly offline: the later send against a moved origin is refused as stale. Undo of the replace restores the block and the map exactly, or keeps the block whole at the new version when another tab redrew it since. Leaves out a definition that names another definition and the server's partial deck load.
+
 ## Structure on Doom
 
 No model: `apps/web/src/editor/children-keep-place.property.test.ts` holds that wrap, ungroup, move, undo and redo leave every layer where it showed. Leaves out auto layout and a drag into or out of a group.
