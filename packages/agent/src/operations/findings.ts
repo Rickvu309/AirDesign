@@ -4,7 +4,9 @@ import { block, BlockPropertyError } from "@airdesign/taste"
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
+import { belowMinimum } from "../box-minimum.js"
 import { shownProblems } from "../budget.js"
+import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, targeted, type OperationContext } from "../operation.js"
 import { layoutWords } from "../problems-answer.js"
@@ -139,6 +141,9 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
     if ("fields" in placed) return refuses("box", String(placed.fields.note))
     const { box } = placed
     const piece = drawn(box, "free" in placed ? (placed.free as number | undefined) : undefined)
+    const refusal =
+      blockIconRefusal(piece, asked, []) ?? belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
+    if (refusal !== undefined) return refuses(String(refusal.fields.field), String(refusal.fields.note))
     const shaped = piece.props as doom.Props
     const sketch = doom.doomFromTree({
       ...deck,

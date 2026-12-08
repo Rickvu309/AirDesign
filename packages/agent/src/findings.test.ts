@@ -321,20 +321,20 @@ const found = findings({ target: "${slide}" });
     const { id, fold } = await deck()
     const before = fold()
     const tried = await run(
-      `findings({ kind: "block", block: "agenda", items: [{ topic: "Nordic pilot results" }, { topic: "Supercalifragilisticexpialidocious" }], focus: "", box: { x: 100, y: 200, w: 300 } })`,
+      `findings(${JSON.stringify({ kind: "block", block: "icon-grid", ...(ownCode.sampleOf("icon-grid", undefined) as object) })})`,
       id,
     )
     expect(tried.runId).toBeUndefined()
     expect(fold()).toBe(before)
     const found = tried.result as Found
-    expect(found.checked).toContain("agenda, drawn apart on a blank 1920×1080 slide in this deck's style")
-    expect(found.findings).toEqual([
-      {
-        code: "broken-word",
-        name: "Topic",
-        note: '"Topic": "Supercalifragilisticexpialidocious" breaks across two lines; give the box room for its longest word or use fewer words.',
-      },
-    ])
+    expect(found.checked).toContain("icon-grid, drawn apart on a blank 1920×1080 slide in this deck's style")
+    expect(found.findings).not.toHaveLength(0)
+    for (const each of found.findings)
+      expect(each).toEqual({
+        code: "icon-off-style",
+        name: expect.stringContaining("icon"),
+        note: expect.stringContaining("the Consulting style uses no icons; remove this icon"),
+      })
     const plain = await run(`findings({ kind: "block", block: "agenda" })`, id)
     expect(plain.result).toMatchObject({ clean: true, findings: [] })
   })
