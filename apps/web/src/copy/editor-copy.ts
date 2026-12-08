@@ -63,3 +63,9 @@ export const refusalCopy = {
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",
 } as const
+
+export const blockCopy = {
+  block: (name: string) => `Block: ${name}`,
+  detached: (name: string) => `Detached the ${name.toLowerCase()} block from its data.`,
+  undo: "Undo",
+} as const

@@ -13,6 +13,7 @@ import { cn } from "@/lib/class-names"
 import { linkCopy } from "@/copy/link-copy"
 import { LayerName } from "./layer-name-edit"
 import { panelTitle } from "./panel-title"
+import { BlockMark } from "./block-mark"
 
 const openChrome = ["text", "link", "fills", "textFill", "border", "geometry"]
 
@@ -229,6 +230,7 @@ export function ElementDesign({
   selectionColors = null,
   layerName,
   onLayerName,
+  block,
 }: {
   model: PanelModel
   picture?: ReactNode
@@ -240,6 +242,7 @@ export function ElementDesign({
   onChange: (control: PanelControl, value: unknown) => void
   layerName?: string
   onLayerName?: (name: string) => void
+  block?: string | undefined
 }) {
   const folds = useFolds()
   const { kind } = model
@@ -253,11 +256,20 @@ export function ElementDesign({
     return modelSection === undefined ? [] : [modelSection]
   })
   const last = sections.length - 1
-  const title =
+  const named =
     layerName !== undefined && onLayerName !== undefined ? (
       <LayerName name={layerName} onRename={onLayerName} />
     ) : (
       panelTitle(model)
+    )
+  const title =
+    block === undefined ? (
+      named
+    ) : (
+      <span className="flex min-w-0 items-center justify-between gap-2">
+        <span className="min-w-0">{named}</span>
+        <BlockMark name={block} />
+      </span>
     )
   return (
     <div

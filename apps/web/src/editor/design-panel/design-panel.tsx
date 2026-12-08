@@ -27,7 +27,7 @@ import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
 import { panelTitle } from "./panel-title"
 import { ThemePicker } from "./design-theme-picker"
-import type { Selection } from "../deck-session/index"
+import { selectionBlock, type Selection } from "../deck-session/index"
 import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
 import type { EditorClient } from "../deck-session/index"
@@ -202,6 +202,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
       model={model}
       palette={palette}
       layerName={layerName}
+      block={selectionBlock(view, ids)}
       onLayerName={
         only === undefined || ids.length !== 1
           ? undefined
