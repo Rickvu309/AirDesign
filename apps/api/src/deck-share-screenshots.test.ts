@@ -1,4 +1,4 @@
-import { doomRoutes, shareRoutes } from "@airdesign/catalog"
+import { doomRoutes, shareRoutes, stampFormat } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { doomViewHost } from "./doom/doom-route.js"
@@ -30,7 +30,7 @@ const sent = { keys: [], images: [] }
 
 it("keeps screenshots only from a tab that may edit the deck", async () => {
   const keep = (who: Person) => stack.post(doomRoutes.screenshots.path, { deck, rev: 1, screenshots: sent }, who)
-  expect(await keep(viewer)).toEqual({ ok: false, refusal: "owner" })
+  expect(await keep(viewer)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
   expect(await keep(editor)).toMatchObject({ ok: true, deck })
   expect(await keep(owner)).toMatchObject({ ok: true, deck })
 })

@@ -35,6 +35,12 @@ export function keepDoom(storage: DoomStorage, keep: (kept: boolean) => void) {
       saving = saving.then(() => wrote).then(keep)
       return saving
     },
+    async written() {
+      for (let at = saving; ; at = saving) {
+        await at
+        if (saving === at) return
+      }
+    },
     async leave() {
       gone = true
       saving = saving.then(() => storage.drop()).catch(() => undefined)

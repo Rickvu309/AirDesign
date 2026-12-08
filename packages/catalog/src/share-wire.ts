@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import * as z from "zod/v4"
 
+import { newerAnswer, newerFormat } from "./deck-format.js"
 import type { WireResult } from "./deck-routes.js"
 import { readDeckName } from "./deck-name.js"
 import { storableText } from "./storable-text.js"
@@ -84,6 +85,8 @@ const refusals = z.object({ ok: z.literal(false), refusal: z.string() })
 
 function decodeAnswer<Shape extends z.ZodType>(shape: Shape): (raw: unknown) => WireResult<z.infer<Shape>> {
   return (raw) => {
+    const stamped = recordOf(raw)
+    if (stamped !== undefined && newerFormat(stamped)) return newerAnswer
     const refused = refusals.safeParse(raw)
     if (refused.success) return refused.data as WireResult<z.infer<Shape>>
     const body = recordOf(raw)

@@ -54,6 +54,8 @@ export type DoomView = {
 }
 
 export type DoomDeck = DoomView & {
+  newer(): boolean
+  saved(): Promise<boolean>
   role(): DeckRole | undefined
   lost(): number
   pending(): readonly doom.Edit[]
@@ -79,7 +81,7 @@ export type DoomDeck = DoomView & {
   reportSelection(selection: { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] } | undefined): void
 }
 
-export type Followed = "stopped" | "gone"
+export type Followed = "stopped" | "gone" | "newer"
 
 export type DoomOptions = {
   readonly source?: "aira"

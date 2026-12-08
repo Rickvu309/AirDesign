@@ -54,6 +54,7 @@ const shownFor: Record<Refusal, Opening["status"]> = {
   stale: "missing",
   server: "missing",
   expired: "missing",
+  newer: "newer",
   edit: "missing",
 }
 
@@ -104,7 +105,7 @@ it.each(answers.map((answer) => [JSON.stringify(answer), answer] as const))(
     const storage = memoryStorage()
     const seen: Opening["status"][] = []
     function Probe(props: { readonly round: number }) {
-      seen.push(useDoomDeck(deck, { remote, storage, measure: () => null }).status)
+      seen.push(useDoomDeck(deck, { remote, storage, measure: () => null, reload: () => false }).status)
       return <i data-round={props.round} />
     }
     const root = createRoot(window.document.createElement("div"))

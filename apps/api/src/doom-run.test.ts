@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes, mcpRoutes, readDeckId } from "@airdesign/catalog"
+import { doomRoutes, mcpRoutes, readDeckId, stampFormat } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
@@ -169,8 +169,12 @@ describe("a run's edits and the values each one replaced", () => {
 
   it("is the owner's alone, and refuses a deck that is not there", async () => {
     const deck = await deckWithRun()
-    expect(await post(doomRoutes.run.path, { deck, run: "run-1" }, stranger)).toEqual({ ok: false, refusal: "owner" })
-    expect(await post(doomRoutes.run.path, { deck: "nothere", run: "run-1" })).toEqual({ ok: false, refusal: "deck" })
+    expect(await post(doomRoutes.run.path, { deck, run: "run-1" }, stranger)).toEqual(
+      stampFormat({ ok: false, refusal: "owner" }),
+    )
+    expect(await post(doomRoutes.run.path, { deck: "nothere", run: "run-1" })).toEqual(
+      stampFormat({ ok: false, refusal: "deck" }),
+    )
   })
 
   it("keeps the replaced values only for an agent's edit", async () => {

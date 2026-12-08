@@ -20,6 +20,7 @@ const notices = {
   "block-edits-dropped": { text: productCopy.blockEditsDropped, action: productCopy.dismiss },
   "text-refused": { text: productCopy.textRefused },
   "set-aside-too-large": { text: productCopy.editSetAsideTooLarge },
+  newer: { text: productCopy.newerVersion, action: productCopy.reload },
 } satisfies Record<string, Shown>
 
 export type ThinNotice = keyof typeof notices

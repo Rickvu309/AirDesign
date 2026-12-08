@@ -1,0 +1,35 @@
+{
+  "check": "checks-doom.md#newer-reload",
+  "covers": [
+    {
+      "file": "packages/catalog/src/deck-format.ts",
+      "names": ["newerFormat"],
+      "digest": "cc070062b292",
+      "blob": "c39870751f421058afbc488385236478d1768127"
+    },
+    {
+      "file": "packages/catalog/src/doom-wire.ts",
+      "names": ["decode"],
+      "digest": "d52943588027",
+      "blob": "fb2e463023cc6407f4bc1563833e3e2534a688e8"
+    },
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["start", "connected"],
+      "digest": "955900636163",
+      "blob": "7b916553f9a3ec37598bc78888808fad8382b058"
+    },
+    {
+      "file": "packages/live/src/doom-storage.ts",
+      "names": ["keepDoom"],
+      "digest": "06cbeddea021",
+      "blob": "de1f6d557505a853eab9f0efefd0f2a12e5e790a"
+    },
+    {
+      "file": "apps/web/src/lib/newer-build.ts",
+      "names": ["reloadOnce", "useNewerReload"],
+      "digest": "d8e7ad91e1e0",
+      "blob": "e0a7ede9240da2cb16ea63d6028992303a6b6cd1"
+    }
+  ]
+}

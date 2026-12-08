@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
+import { reloadOnce } from "@/lib/newer-build"
 import { toldDeck } from "./refusal-told"
 
 export type EditorClient = Pick<
@@ -36,12 +37,15 @@ export type EditorClient = Pick<
   | "clearNotices"
   | "role"
   | "lost"
+  | "newer"
+  | "saved"
 >
 
 export type Opening =
   | { readonly status: "loading" }
   | { readonly status: "missing" }
   | { readonly status: "signed-out" }
+  | { readonly status: "newer" }
   | { readonly status: "ready"; readonly deck: DoomDeck; readonly id: string }
 
 export type OpenOptions = {
@@ -51,6 +55,7 @@ export type OpenOptions = {
   readonly mint?: () => string
   readonly arrived?: (id: string) => void
   readonly measure?: () => doom.Measure | null
+  readonly reload?: () => boolean
 }
 
 const sharedRemote = httpDoomRemote()
@@ -82,7 +87,9 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
         return
       }
       if (!opened.ok) {
-        setOpening({ status: opened.refusal === "session" ? "signed-out" : "missing" })
+        const newer = opened.refusal === "newer"
+        if (newer && (latest.current.reload ?? reloadOnce)()) return
+        setOpening({ status: opened.refusal === "session" ? "signed-out" : newer ? "newer" : "missing" })
         return
       }
       if (fresh) {

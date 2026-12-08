@@ -1,6 +1,6 @@
 import { newDeckTheme } from "@airdesign/taste"
 import { randomBytes } from "node:crypto"
-import { doomRoutes } from "@airdesign/catalog"
+import { doomRoutes, stampFormat } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { elementsOnDeck, foldToJson } from "@airdesign/doom/testing"
@@ -144,7 +144,7 @@ describe("creating a doom deck", () => {
     const again = await post("create", { deck })
     expect(again.json).toMatchObject({ ok: true, deck, rev: 2 })
     const taken = await post("create", { deck }, stranger.cookie)
-    expect(taken.json).toEqual({ ok: false, refusal: "owner" })
+    expect(taken.json).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     expect(await admin.query("select owner from deck.doom where id = $1", [deck])).toMatchObject({
       rows: [{ owner: owner.email }],
     })
@@ -158,8 +158,8 @@ describe("opening a doom deck", () => {
     const opened = await post("open", { deck })
     expect(opened.json).toMatchObject({ ok: true, deck, rev: 2 })
     expect((await foldOf(deck)).nodes.get(startIds.deck)).toMatchObject({ name: "Opened" })
-    expect((await post("open", { deck }, stranger.cookie)).json).toEqual({ ok: false, refusal: "owner" })
-    expect((await post("open", { deck: named() })).json).toEqual({ ok: false, refusal: "deck" })
+    expect((await post("open", { deck }, stranger.cookie)).json).toEqual(stampFormat({ ok: false, refusal: "owner" }))
+    expect((await post("open", { deck: named() })).json).toEqual(stampFormat({ ok: false, refusal: "deck" }))
     expect((await post("open", { deck: "bad id" })).json).toEqual({ ok: false, refusal: "deck" })
   })
 })
@@ -168,7 +168,7 @@ describe("an edit", () => {
   it("lands at the next revision and reads back, in the fold and in the log", async () => {
     const deck = await made()
     const landed = await send(deck, rename("Quarterly"))
-    expect(landed.json).toEqual({ ok: true, deck, rev: 2 })
+    expect(landed.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
     const fold = await foldOf(deck)
     expect(fold.rev).toBe(2)
     expect(fold.nodes.get(startIds.deck)).toMatchObject({ name: "Quarterly" })
@@ -206,7 +206,7 @@ describe("an edit", () => {
     const deck = await made()
     const first = await send(deck, rename("Once"), "same-once")
     const second = await send(deck, rename("Once"), "same-once")
-    expect(first.json).toEqual({ ok: true, deck, rev: 2 })
+    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
     expect(second.json).toEqual(first.json)
     const other = await send(deck, rename("Other"), "next-once")
     expect(other.json).toMatchObject({ rev: 3 })
@@ -267,7 +267,9 @@ describe("an edit", () => {
     expect(first.json).toMatchObject({ ok: true, rev: 2 })
     const before = await foldOf(deck)
     const stale = await send(deck, [{ node: startIds.title, prop: "text", value: words("Late"), base: 1 }])
-    expect(stale.json).toEqual({ ok: false, refusal: "edit", refused: "stale", node: startIds.title, prop: "text" })
+    expect(stale.json).toEqual(
+      stampFormat({ ok: false, refusal: "edit", refused: "stale", node: startIds.title, prop: "text" }),
+    )
     const unbased = await send(deck, [{ node: startIds.title, prop: "text", value: words("None") }])
     expect(unbased.json).toMatchObject({ ok: false, refusal: "edit", refused: "stale" })
     const after = await foldOf(deck)
@@ -286,7 +288,9 @@ describe("an edit", () => {
       { node: inner, prop: "parent", value: at(outer) },
     ])
     const cycle = await send(deck, [{ node: outer, prop: "parent", value: at(inner) }])
-    expect(cycle.json).toEqual({ ok: false, refusal: "edit", refused: "cycle", node: outer, prop: "parent" })
+    expect(cycle.json).toEqual(
+      stampFormat({ ok: false, refusal: "edit", refused: "cycle", node: outer, prop: "parent" }),
+    )
   })
 
   it("refuses an edit that takes the deck past the slide limit with limit, whole", async () => {
@@ -364,11 +368,10 @@ describe("an edit", () => {
 
   it("is the owner's alone", async () => {
     const deck = await made()
-    expect((await send(deck, rename("Mine"), undefined, stranger.cookie)).json).toEqual({
-      ok: false,
-      refusal: "owner",
-    })
-    expect((await send(named(), rename("None"))).json).toEqual({ ok: false, refusal: "deck" })
+    expect((await send(deck, rename("Mine"), undefined, stranger.cookie)).json).toEqual(
+      stampFormat({ ok: false, refusal: "owner" }),
+    )
+    expect((await send(named(), rename("None"))).json).toEqual(stampFormat({ ok: false, refusal: "deck" }))
     expect((await foldOf(deck)).rev).toBe(1)
   })
 
@@ -394,9 +397,11 @@ describe("catching up from a revision", () => {
 
   it("refuses a cursor past the head, a deck that is not the caller's, and a deck that is not there", async () => {
     const deck = await made()
-    expect((await post("since", { deck, rev: 9 })).json).toEqual({ ok: false, refusal: "cursor" })
-    expect((await post("since", { deck, rev: 0 }, stranger.cookie)).json).toEqual({ ok: false, refusal: "owner" })
-    expect((await post("since", { deck: named(), rev: 0 })).json).toEqual({ ok: false, refusal: "deck" })
+    expect((await post("since", { deck, rev: 9 })).json).toEqual(stampFormat({ ok: false, refusal: "cursor" }))
+    expect((await post("since", { deck, rev: 0 }, stranger.cookie)).json).toEqual(
+      stampFormat({ ok: false, refusal: "owner" }),
+    )
+    expect((await post("since", { deck: named(), rev: 0 })).json).toEqual(stampFormat({ ok: false, refusal: "deck" }))
   })
 
   it("holds a waiting catch-up until an edit lands, then answers it", async () => {

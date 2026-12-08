@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto"
 import { readFileSync } from "node:fs"
 
-import { viewTools } from "@airdesign/catalog"
+import { deckFormat, stampFormat, viewTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -95,7 +95,9 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       const [slide] = doom.slidesOf(fold).map((each) => each.id)
       const key = createHash("sha256").update(doom.slideKeyText(fold, slide!)).digest("hex")
       const quiet = await app.callTool({ name: viewTools.since, arguments: { deck, rev: opened.rev, wait: true } })
-      expect(quiet.structuredContent).toEqual({ ok: true, deck, rev: opened.rev, role: "owner", edits: [] })
+      expect(quiet.structuredContent).toEqual(
+        stampFormat({ ok: true, deck, rev: opened.rev, role: "owner", edits: [] }),
+      )
 
       const held = app.callTool({ name: viewTools.since, arguments: { deck, rev: opened.rev, wait: true } })
       const asked = agent.callTool({
@@ -111,7 +113,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
           screenshots: { keys: [{ slide, key }], images: [{ slide, key, type: "image/jpeg", data: shot }] },
         },
       })
-      expect(kept.structuredContent).toEqual({ ok: true, deck, missing: [] })
+      expect(kept.structuredContent).toEqual(stampFormat({ ok: true, deck, missing: [] }))
       const answer = await asked
       expect((answer.content as readonly Block[]).filter((block) => block.type === "image")).toEqual([
         { type: "image", data: shot, mimeType: "image/jpeg" },
@@ -176,23 +178,22 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
     )
     try {
       const asked = { deck, sha256: imageHash }
-      expect((await app.callTool({ name: viewTools.media, arguments: asked })).structuredContent).toEqual({
-        ok: false,
-        refusal: "missing",
-      })
+      expect((await app.callTool({ name: viewTools.media, arguments: asked })).structuredContent).toEqual(
+        stampFormat({ ok: false, refusal: "missing" }),
+      )
       const placed = await ask(base, "POST", "/decks/media/upload", { ...asked, bytes: image.length }, cookie)
       const signed = placed.json as OriginalUpload
       store.put(signed.url, image, signed.headers)
       expect((await app.callTool({ name: viewTools.media, arguments: asked })).structuredContent).toEqual({
+        format: deckFormat,
         ok: true,
         deck,
         sha256: imageHash,
         data: image.toString("base64"),
       })
-      expect((await stranger.callTool({ name: viewTools.media, arguments: asked })).structuredContent).toEqual({
-        ok: false,
-        refusal: "owner",
-      })
+      expect((await stranger.callTool({ name: viewTools.media, arguments: asked })).structuredContent).toEqual(
+        stampFormat({ ok: false, refusal: "owner" }),
+      )
     } finally {
       await agent.close()
       await app.close()

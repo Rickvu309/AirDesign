@@ -2,15 +2,18 @@ import { presentFoldPath, presentMediaPath, presentRoutes } from "@airdesign/cat
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useState } from "react"
 import { presentCopy } from "@/copy/present-copy"
+import { productCopy } from "@/copy/product-copy"
+import { reloadOnce } from "@/lib/newer-build"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 
 export type PresentedDeck = { readonly name: string; readonly view: doom.Doom }
 
-export async function readPresented(token: string): Promise<PresentedDeck | undefined> {
+export async function readPresented(token: string): Promise<PresentedDeck | "newer" | undefined> {
   try {
     const response = await fetch(presentFoldPath(token), { headers: { accept: "application/json" } })
     const answer = presentRoutes.fold.result(await response.json())
+    if (!answer.ok && answer.refusal === "newer") return "newer"
     return answer.ok ? { name: answer.name, view: answer.fold } : undefined
   } catch {
     return undefined
@@ -53,11 +56,11 @@ export function PresentShowing({ token, deck }: { readonly token: string; readon
 }
 
 export function PresentPage({ token }: { readonly token: string }) {
-  const [deck, setDeck] = useState<PresentedDeck | "loading" | "missing">("loading")
+  const [deck, setDeck] = useState<PresentedDeck | "loading" | "missing" | "newer">("loading")
   useEffect(() => {
     let live = true
     void readPresented(token).then((found) => {
-      if (live) setDeck(found ?? "missing")
+      if (live && !(found === "newer" && reloadOnce())) setDeck(found ?? "missing")
     })
     return () => {
       live = false
@@ -67,6 +70,7 @@ export function PresentPage({ token }: { readonly token: string }) {
     if (typeof deck === "object") document.title = deck.name
   }, [deck])
   if (deck === "missing") return <PresentMissing text={presentCopy.missing} />
+  if (deck === "newer") return <PresentMissing text={productCopy.newerVersionPage} />
   if (deck === "loading") return <main className="min-h-dvh bg-stage" data-present-page="loading" />
   return <PresentShowing token={token} deck={deck} />
 }

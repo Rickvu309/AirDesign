@@ -18,6 +18,7 @@ export function useViewDeck<Deck extends DoomView>(
   remote: DoomRemote,
   open: OpenDeck<Deck>,
   closed?: AbortSignal,
+  newer?: () => void,
 ): ViewOpening<Deck> {
   const [opening, setOpening] = useState<ViewOpening<Deck>>({ status: "loading" })
   useEffect(() => {
@@ -27,12 +28,14 @@ export function useViewDeck<Deck extends DoomView>(
       (opened) => {
         if (following.aborted) return
         if (!opened.ok) {
+          if (opened.refusal === "newer") newer?.()
           if (opened.refusal === "deck" || opened.refusal === "owner") setOpening({ status: "missing" })
           else setOpening({ status: opened.refusal === "session" ? "signed-out" : "unavailable" })
           return
         }
         void opened.deck.follow(following).then((followed) => {
           if (!stop.signal.aborted && followed === "gone") setOpening({ status: "missing" })
+          if (!stop.signal.aborted && followed === "newer") newer?.()
         })
         setOpening({ status: "ready", deck: opened.deck })
       },
@@ -41,6 +44,6 @@ export function useViewDeck<Deck extends DoomView>(
       },
     )
     return () => stop.abort()
-  }, [id, remote, open, closed])
+  }, [id, remote, open, closed, newer])
   return opening
 }

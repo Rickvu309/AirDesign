@@ -1,3 +1,4 @@
+import type { DoomRefusal } from "@airdesign/catalog"
 import type { Notice } from "./doom-deck-types.js"
 import type { Queued } from "./doom-queue.js"
 
@@ -13,4 +14,15 @@ export function dropNotices(
     if (!dropped.has(name) || each.follows !== undefined) return []
     return [{ once: name, ...(name === once ? refusal : { refused: "stale" as const, because: once }) }]
   })
+}
+
+export function setAsideBy(answer: DoomRefusal): Omit<Notice, "once"> | undefined {
+  if (answer.refusal === "size" || answer.refusal === "field")
+    return { refused: answer.refusal === "size" ? "limit" : "shape" }
+  if (answer.refusal !== "edit") return undefined
+  return {
+    refused: answer.refused,
+    ...(answer.node === undefined ? {} : { node: answer.node }),
+    ...(answer.prop === undefined ? {} : { prop: answer.prop }),
+  }
 }

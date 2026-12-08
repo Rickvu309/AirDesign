@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http"
 
-import { guestRoutes, presentRoutes } from "@airdesign/catalog"
+import { guestRoutes, presentRoutes, stampFormat } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
 import type { JsonHttp } from "../platform/json-route.js"
@@ -59,7 +59,7 @@ export function presentRouteList<Visit extends PresentVisit>(
         const shown = parsed.ok ? await presentShow(visit.options.deck, parsed) : undefined
         visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])
         visit.res.setHeader("cache-control", "no-store")
-        if (shown?.ok === true) http.sendJson(visit.res, 200, shown)
+        if (shown?.ok === true) http.sendJson(visit.res, 200, stampFormat(shown))
         else http.sendJson(visit.res, 404, { ok: false, refusal: "missing" })
       },
     },
@@ -84,7 +84,7 @@ export function presentRouteList<Visit extends PresentVisit>(
         const shown = parsed.ok ? await guestShow(visit.options.deck, parsed, http.people(visit)) : guestRefused
         visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])
         visit.res.setHeader("cache-control", "no-store")
-        http.sendJson(visit.res, shown.ok ? 200 : 404, shown)
+        http.sendJson(visit.res, shown.ok ? 200 : 404, shown.ok ? stampFormat(shown) : shown)
       },
     },
     {

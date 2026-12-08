@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http"
 
-import { deckRoutes, doomRoutes, viewMedia, type TabSelection } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, stampFormat, viewMedia, type TabSelection } from "@airdesign/catalog"
 
 import type { DeckScreenshots } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
@@ -108,7 +108,11 @@ async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   answer: (parsed: Parsed<R>) => Promise<unknown>,
 ): Promise<unknown> {
   const parsed = read(raw)
-  return parsed.ok ? answer(parsed as Parsed<R>) : parsed
+  return parsed.ok ? stamped(await answer(parsed as Parsed<R>)) : parsed
+}
+
+function stamped(answer: unknown): unknown {
+  return typeof answer === "object" && answer !== null ? stampFormat(answer) : answer
 }
 
 export function doomViewHost(options: DoomOptions, email: string, hold = viewHold) {
@@ -137,6 +141,8 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
 
 export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): readonly PostRoute<Visit>[] {
   const route = http.jsonRoute
+  const deckRoute: typeof route = (served, answer) =>
+    route(served, async (visit, parsed, email) => stamped(await answer(visit, parsed, email)))
   return [
     route(deckRoutes.list, (visit, _parsed, email) => listDecks(visit.options.deck, email)),
     route(deckRoutes.star, (visit, parsed, email) => starDeck(visit.options.deck, parsed, email)),
@@ -149,16 +155,16 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     route(deckRoutes.media, (visit, parsed, email) =>
       downloadMedia(visit.options.deck, parsed, email, visit.options.originals),
     ),
-    route(doomRoutes.create, (visit, parsed, email) =>
+    deckRoute(doomRoutes.create, (visit, parsed, email) =>
       createDoom(visit.options.deck, parsed, email, {}, () =>
         visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
       ),
     ),
-    route(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
-    route(doomRoutes.edit, (visit, parsed, email) => editDoom(visit.options.deck, parsed, email)),
-    route(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
-    route(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
-    route(doomRoutes.since, async (visit, read, email) => {
+    deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.edit, (visit, parsed, email) => editDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
+    deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)
       const signal = http.gone(visit.res)

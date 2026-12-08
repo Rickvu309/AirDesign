@@ -2,7 +2,9 @@ import { guestMediaPath } from "@airdesign/catalog"
 import { useEffect, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { buttonVariants } from "@/components/ui/button"
+import { productCopy } from "@/copy/product-copy"
 import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { reloadOnce } from "@/lib/newer-build"
 import { signInAddress } from "@/account/sign-in-address"
 import { readGuestDeck, type GuestDeck } from "./guest-deck"
 import { SharedDeckPage } from "./shared-deck-page"
@@ -13,14 +15,14 @@ function signIn() {
   window.location.assign(signInAddress(window.location))
 }
 
-function ClosedDeck({ signIn }: { readonly signIn: string }) {
+function ClosedDeck({ signIn, title }: { readonly signIn: string; readonly title: string }) {
   return (
     <main
       data-guest-page="closed"
       className="flex min-h-dvh w-full flex-col items-center bg-canvas px-4 pt-[clamp(48px,14.3svh,132px)] pb-8 text-center text-foreground"
     >
       <AirdesignMark size={40} />
-      <h1 className="mt-5 text-2xl font-semibold tracking-page-title">{sharedDeckCopy.closedTitle}</h1>
+      <h1 className="mt-5 text-2xl font-semibold tracking-page-title">{title}</h1>
       <a href={signIn} className={buttonVariants({ variant: "signature", size: "dialog", className: "mt-6" })}>
         {sharedDeckCopy.signIn}
       </a>
@@ -43,7 +45,10 @@ export function GuestView({
 }) {
   if (guest === "loading")
     return <main aria-busy="true" aria-label={sharedDeckCopy.opening} className="min-h-dvh w-full bg-canvas" />
-  if (!guest.ok) return <ClosedDeck signIn={signIn} />
+  if (!guest.ok)
+    return (
+      <ClosedDeck signIn={signIn} title={guest.newer ? productCopy.newerVersionPage : sharedDeckCopy.closedTitle} />
+    )
   const line =
     guest.role === "can-edit"
       ? sharedDeckCopy.sharedToEdit(guest.owner)
@@ -72,7 +77,7 @@ export function GuestPage({ id, onFailed = signIn }: { readonly id: string; read
     void readGuestDeck(id).then((read) => {
       if (!live) return
       if (read === undefined) onFailed()
-      else setGuest(read)
+      else if (read.ok || read.newer !== true || !reloadOnce()) setGuest(read)
     })
     return () => {
       live = false

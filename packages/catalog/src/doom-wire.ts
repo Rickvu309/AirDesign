@@ -2,6 +2,7 @@ import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import * as z from "zod/v4"
 
+import { newerAnswer, newerFormat } from "./deck-format.js"
 import { readSlideScreenshots, type SlideScreenshots } from "./slide-screenshots-wire.js"
 import {
   type DeckId,
@@ -25,6 +26,7 @@ export const doomRefusals = [
   "stale",
   "server",
   "expired",
+  "newer",
 ] as const
 
 export type DoomRefusal =
@@ -151,6 +153,7 @@ function decode<Value>(
   return (raw) => {
     const body = recordOf(raw)
     if (body === undefined) return payload
+    if (newerFormat(body)) return newerAnswer
     if (body.ok === false) return refusalOf(body)
     const deck = readCapture({ deck: body.deck })
     if (body.ok !== true || !deck.ok) return payload

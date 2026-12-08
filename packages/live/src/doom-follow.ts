@@ -86,6 +86,7 @@ export function followDoom({
         )
         if (signal.aborted) return "stopped"
         if (!answer.ok && (answer.refusal === "deck" || answer.refusal === "owner")) return await leave()
+        if (!answer.ok && answer.refusal === "newer") return "newer"
         if (!answer.ok) {
           if (answer.refusal === "cursor") await resync()
           await backoff()
