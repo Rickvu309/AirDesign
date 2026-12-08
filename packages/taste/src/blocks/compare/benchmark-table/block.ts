@@ -1,8 +1,8 @@
-import { BlockPropertyError, gridMost, items, list, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
+import { BlockPropertyError, gridMost, items, list, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "../../../families/tables/index.js"
 
 const rules = counts({ fewest: 2, most: 11, mostMeasures: 3 })
 const band = "{space.150}"

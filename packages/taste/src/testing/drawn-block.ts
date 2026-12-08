@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { block } from "../catalog/index.js"
 import { slideLineProblems as lineProblems } from "../catalog/slide-line-problems.js"
 import { problemRules } from "../problem-rules.js"
-import type { Format } from "../variables.js"
+import type { Format } from "../variables/index.js"
 
 const measure = doom.measureWith({})
 

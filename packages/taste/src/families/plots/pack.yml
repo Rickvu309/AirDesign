@@ -1,0 +1,27 @@
+dependencies: [packages/taste/src/families/charts, packages/taste/src/parts, packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/maps,
+    packages/taste/src/families/time,
+    packages/taste/src/families/graphs,
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public: [index.ts]
+max_public_names: 35
+max_lines: 1136
+layout: ["*.ts"]
+door:
+  index.ts:
+    group-plot.ts: [groupChart, groupPlot, groupTicks]
+    heat-scale.ts: [HeatScale, heatScale]
+    interval-plot.ts: [endpoint, intervalFrame, intervalRow, intervalTicks, intervalValuePlot, unavailable]
+    measure-history.ts: [History, attentionKey, readHistories]
+    scale-track.ts: [flat, scaleColumn, scaleTrack, trackCentre]
+    series-bars.ts: [barSeries, preferredPlotWidth, seriesBarWidths, seriesBars, seriesCategories]
+    two-measures.ts: [Placed, measurePlot, measuresChart, measuresPlot, quieterSide]
+    whole.ts: [Part, partOrder, wholeOf]

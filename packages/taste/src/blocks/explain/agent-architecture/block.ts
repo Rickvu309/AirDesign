@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, items } from "../../../block-props.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { linkKey } from "../../../families/labels/card-labels.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { stageLayout } from "../../../families/pipelines/stage-layout.js"
-import type { ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { BlockPropertyError, filled, items } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { linkKey } from "../../../families/labels/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { stageLayout } from "../../../families/pipelines/index.js"
+import type { ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 const sampleParts = [
   {

@@ -1,6 +1,6 @@
 import { textFromMarkdown } from "@airdesign/doom"
-import { drawBlock, type Child, type LayoutFrame, type Place, noPadding } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { drawBlock, type Child, type LayoutFrame, type Place, noPadding } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { lightNode } from "../../parts/index.js"
 import type { Rect } from "./poster-routes.js"
 

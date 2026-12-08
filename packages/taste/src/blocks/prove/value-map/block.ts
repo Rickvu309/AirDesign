@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
-import { rampFill } from "../../../ramps.js"
-import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { heatScale } from "../../../families/plots/heat-scale.js"
+import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
+import { rampFill } from "../../../tree/index.js"
+import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { heatScale } from "../../../families/plots/index.js"
 import {
   flat,
   geography,
@@ -15,7 +15,7 @@ import {
   mapPlot,
   regionMark,
   regionsOf,
-} from "../../../families/maps/map.js"
+} from "../../../families/maps/index.js"
 
 const rules = counts({ least: 3 })
 

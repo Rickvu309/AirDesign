@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, points, reference, text } from "../../block-props.js"
+import { choice, emphasis, emphases, points, reference, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { plotFrame } from "../../block-tree.js"
+import { plotFrame } from "../../tree/index.js"
 
 const up = (down: number) => 1 - down
 

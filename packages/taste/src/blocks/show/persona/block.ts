@@ -8,11 +8,11 @@ import {
   list,
   picture,
   counts,
-} from "../../../block-props.js"
-import { type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { none } from "../../../families/tables/table.js"
+} from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { none } from "../../../families/tables/index.js"
 
 const limit = counts({ most: 3, listed: 16 })
 const split = "Move more needs to a findings-and-implications block."

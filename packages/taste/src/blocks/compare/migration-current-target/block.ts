@@ -1,12 +1,12 @@
-import { BlockPropertyError, choice, counts, type Item, items, names, text } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, choice, counts, type Item, items, names, text } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { migrationPoster, poster } from "./poster.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
-import type { PosterMark } from "../../../families/zones/zone-poster-page.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import type { PosterMark } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

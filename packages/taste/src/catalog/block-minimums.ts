@@ -1,9 +1,9 @@
 import type { Theme, Variables } from "@airdesign/doom"
-import type { Kit } from "../parts/define-part.js"
-import { styles } from "../styles.js"
-import { formats, variablesOf } from "../variables.js"
+import type { Kit } from "../parts/index.js"
+import { styles } from "../variables/index.js"
+import { formats, variablesOf } from "../variables/index.js"
 import type { definitions } from "./block-list.js"
-import type { Minimum } from "../families/kit/define-block.js"
+import type { Minimum } from "../families/kit/index.js"
 
 export function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
   const pixels = (value: Minimum["w"]) => {

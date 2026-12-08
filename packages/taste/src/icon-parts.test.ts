@@ -1,13 +1,14 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
-import { kitFor, iconSizes } from "./parts/index.js"
+import { emphases } from "./tree/index.js"
+import { kitFor } from "./parts/index.js"
+import { iconSizes } from "./parts/testing.js"
 import { iconProblems } from "./icon-problems.js"
-import { style, styles, styleText } from "./styles.js"
+import { style, styles, styleText } from "./variables/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { problemsWithoutIcons, withoutIcons } from "./testing/icons.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 const refusal = (name: string, props: Readonly<Record<string, unknown>>) => {
   try {

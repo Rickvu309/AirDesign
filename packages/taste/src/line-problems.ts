@@ -15,8 +15,8 @@ import {
   routeSpots,
 } from "@airdesign/doom"
 
-import { counts } from "./block-props.js"
-import { fixedFacts } from "./fixed-facts.js"
+import { counts } from "./tree/index.js"
+import { fixedFacts } from "./tree/index.js"
 
 export type LineProblem =
   | { readonly code: "line-behind-box"; readonly node: NodeId; readonly with: NodeId }

@@ -1,4 +1,4 @@
-import { choice, emphasis, text } from "../../block-props.js"
+import { choice, emphasis, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 

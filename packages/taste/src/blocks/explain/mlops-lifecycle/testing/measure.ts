@@ -1,4 +1,4 @@
-import { zonePadding } from "../../../../families/pipelines/testing/columns.js"
+import { zonePadding } from "../../../../testing/measures/pipeline-columns.js"
 
 export const mlopsLifecycle = {
   "mlops-lifecycle-zone-padding": zonePadding,

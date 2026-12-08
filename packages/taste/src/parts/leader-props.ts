@@ -1,4 +1,4 @@
-import { choice, emphasis, text } from "../block-props.js"
+import { choice, emphasis, text } from "../tree/index.js"
 
 const sites = choice(["t", "r", "b", "l", "c"], "c")
 

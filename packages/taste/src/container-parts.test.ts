@@ -1,12 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { type Emphasis, emphases } from "./block-props.js"
-import type { Child, LayoutFrame } from "./block-tree.js"
-import type { Kit } from "./parts/define-part.js"
+import { type Emphasis, emphases } from "./tree/index.js"
+import type { Child, LayoutFrame } from "./tree/index.js"
+import type { Kit } from "./parts/index.js"
 import { kitFor } from "./parts/index.js"
 import { drawnPart, type Look, looks } from "./testing/drawn-part.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const fillOf = (stored: doom.Node) => doom.propOf(stored, "fills")?.[0]

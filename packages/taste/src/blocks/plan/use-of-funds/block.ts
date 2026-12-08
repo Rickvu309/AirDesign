@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../../block-tree.js"
-import { number } from "../../../number-property.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../../tree/index.js"
+import { number } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { numberedSliceSeries } from "../../../parts/index.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const

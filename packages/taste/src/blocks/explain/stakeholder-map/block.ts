@@ -8,9 +8,9 @@ import {
   records,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 3, most: 26, groups: 5, links: 12 })
 

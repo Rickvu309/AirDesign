@@ -1,6 +1,6 @@
 import type { Color } from "@airdesign/doom"
-import { emphases } from "../../block-props.js"
-import type { TemplateNode } from "../../block-tree.js"
+import { emphases } from "../../tree/index.js"
+import type { TemplateNode } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { leaderProps } from "../leader-props.js"
 

@@ -1,7 +1,7 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, list, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, list, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ mostLines: 5 })
 const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const

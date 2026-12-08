@@ -1,4 +1,4 @@
-import type { Kit } from "../../../parts/define-part.js"
+import type { Kit } from "../../../parts/index.js"
 
 export function donutCentre(kit: Kit, words: string, span: number, name = "Whole") {
   return kit.part(

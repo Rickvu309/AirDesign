@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { plainAccentIn } from "../../../families/labels/plain-accent.js"
+import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { plainAccentIn } from "../../../families/labels/index.js"
 import {
   endpoint,
   intervalFrame,
@@ -10,8 +10,8 @@ import {
   intervalTicks,
   intervalValuePlot,
   unavailable,
-} from "../../../families/plots/interval-plot.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 2, most: 6, fields: 4 })
 const half = 1 / 2

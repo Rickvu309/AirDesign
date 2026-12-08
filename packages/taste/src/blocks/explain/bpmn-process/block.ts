@@ -1,9 +1,9 @@
-import { type Child, type LayoutFrame, type Place, columnFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { eventOf } from "../../../bpmn-kinds.js"
+import { type Child, type LayoutFrame, type Place, columnFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { eventOf } from "../../../tree/index.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat } from "../../../families/graphs/network.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat } from "../../../families/graphs/index.js"
 
 const split =
   "Split the diagram at a hand-off or use a black-box pool for a participant whose steps are outside the story."

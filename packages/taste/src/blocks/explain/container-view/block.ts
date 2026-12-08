@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { rowsLayout, type RowsInput } from "../../../families/rows/rows-layout.js"
-import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/rows-poster.js"
-import { keyLines, protocolKey, rowsView } from "../../../families/rows/rows-view.js"
+import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { rowsLayout, type RowsInput } from "../../../families/rows/index.js"
+import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
+import { keyLines, protocolKey, rowsView } from "../../../families/rows/index.js"
 
 type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links">
 type Props = { readonly size: RowsSize; readonly zones: RowsInput["zones"]; readonly elements: RowsInput["parts"] }

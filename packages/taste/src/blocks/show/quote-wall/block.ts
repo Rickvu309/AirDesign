@@ -1,9 +1,9 @@
-import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceLine } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceLine } from "../../../families/charts/index.js"
 
 export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
 type Voice = { readonly words: string; readonly person: string; readonly role: string; readonly picture: string }

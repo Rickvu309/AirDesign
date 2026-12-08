@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts } from "../../../block-props.js"
+import { BlockPropertyError, counts } from "../../../tree/index.js"
 import type { MeshElement, MeshLink, MeshOwner, MeshProduct, MeshZone } from "./sample.js"
 
 export const partTypes = ["source", "product", "consumer", "catalogue", "governance", "platform"] as const

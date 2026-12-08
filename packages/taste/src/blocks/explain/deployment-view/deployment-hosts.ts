@@ -1,9 +1,9 @@
-import type { Item } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import type { Item } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
-import type { Refuse, Zone, ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 export type Host = Item<"name" | "icon" | "count", "within">
 export type Instance = Item<"name" | "host" | "type" | "technology" | "each", "icon" | "does">

@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { beside, sides } from "../beside.js"
 import { definePart } from "../define-part.js"
 import { aligns, textBeside, textLayer } from "../text-layer.js"

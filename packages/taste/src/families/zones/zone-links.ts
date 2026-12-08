@@ -1,9 +1,9 @@
 import type { Geometry } from "@airdesign/doom"
-import type { Item } from "../../block-props.js"
-import { type Child, drawBlock, type PartNode } from "../../block-tree.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import type { Kit } from "../../parts/define-part.js"
-import { type CardText, protocolWord } from "../labels/card-labels.js"
+import type { Item } from "../../tree/index.js"
+import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { type CardText, protocolWord } from "../labels/index.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]

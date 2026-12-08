@@ -1,7 +1,7 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { lineEnds, lineLayer } from "../line-layer.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 const directions = ["right", "left", "up", "down"] as const
 const presets = { right: "rightArrow", left: "leftArrow", up: "upArrow", down: "downArrow" } as const

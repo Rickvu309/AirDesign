@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest"
 import { block } from "../../../catalog/index.js"
 import { insurerContexts, insurerRelationships } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
-import { styles } from "../../../styles.js"
-import { formats } from "../../../variables.js"
+import { styles } from "../../../variables/index.js"
+import { formats } from "../../../variables/index.js"
 
 const contexts = insurerContexts.slice(0, 2)
 const pair = (relationship: object) => ({ contexts, relationships: [relationship] })

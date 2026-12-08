@@ -1,6 +1,6 @@
-import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../../../block-props.js"
-import { drawBlock, type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import { drawBlock, type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ roomySteps: 4 })
 

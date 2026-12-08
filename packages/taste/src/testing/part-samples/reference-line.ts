@@ -1,5 +1,5 @@
-import { originBox, plotFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { originBox, plotFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { PartSample } from "./sample.js"
 
 const values = [42, 58, 34, 66]

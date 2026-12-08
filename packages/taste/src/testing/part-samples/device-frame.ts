@@ -1,5 +1,5 @@
-import { columnFrame, drawBlock, originBox, type TemplateNode } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { columnFrame, drawBlock, originBox, type TemplateNode } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 const fixed = { w: "fixed", h: "fixed" } as const

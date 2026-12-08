@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { counts, filled, plotLimit, plottable, type Property } from "./block-props.js"
+import { counts, filled, plotLimit, plottable, type Property } from "./tree/index.js"
 
 type Count = { readonly min: number; readonly max: number }
 

@@ -1,5 +1,5 @@
 import type { Theme, Variables } from "@airdesign/doom"
-import type { Kit } from "../parts/define-part.js"
+import type { Kit } from "../parts/index.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import type { definitions } from "./block-list.js"
 

@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
 import { slideLineProblems } from "./catalog/slide-line-problems.js"
 import { lineProblems } from "./line-problems.js"
-import { style } from "./styles.js"
+import { style } from "./variables/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 

@@ -1,11 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
-import { avatarSizes, initialsOf, kitFor, markShare, maskShapes } from "./parts/index.js"
+import { emphases } from "./tree/index.js"
+import { kitFor } from "./parts/index.js"
+import { avatarSizes, initialsOf, markShare, maskShapes } from "./parts/testing.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { layersOf } from "./testing/layers.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 const photo = "a".repeat(64)
 const textOf = (stored: doom.Node) => doom.propOf(stored, "text")

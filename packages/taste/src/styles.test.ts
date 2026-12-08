@@ -80,7 +80,7 @@ describe("malformed built-in styles", () => {
       default: { ...midnight, colors: { ...midnight.colors, accent1: "6b9bff" } },
     }))
     try {
-      await expect(import("./styles.js")).rejects.toThrow(/midnight\.json.*colors/)
+      await expect(import("./variables/index.js")).rejects.toThrow(/midnight\.json.*colors/)
     } finally {
       vi.doUnmock("../files/procedures/choose-style/styles/midnight.json")
       vi.resetModules()
@@ -98,7 +98,7 @@ describe("malformed built-in styles", () => {
       default: { ...midnight, variants: { ...midnight.variants, loud: patch } },
     }))
     try {
-      await expect(import("./styles.js")).rejects.toThrow(/midnight\.json variant loud/)
+      await expect(import("./variables/index.js")).rejects.toThrow(/midnight\.json variant loud/)
     } finally {
       vi.doUnmock("../files/procedures/choose-style/styles/midnight.json")
       vi.resetModules()

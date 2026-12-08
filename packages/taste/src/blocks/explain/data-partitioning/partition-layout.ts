@@ -6,8 +6,8 @@ import {
   gridFrame,
   noPadding,
   rowFrame,
-} from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+} from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 const rect = (h: number) => ({ x: 0, y: 0, w: 0, h, rotation: 0, flipH: false, flipV: false })
 const flow = { w: "fill", h: "hug" } as const
 const band = (h: number): Place => ({ box: rect(h), sizing: { w: "fill", h: "fixed" } })

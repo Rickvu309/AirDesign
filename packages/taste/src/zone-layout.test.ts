@@ -1,13 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { checkLayout } from "./block-tree.js"
+import { checkLayout } from "./tree/index.js"
 import { block, resolvedTree } from "./catalog/index.js"
-import { zoneLayout, type ZonePart } from "./families/zones/zone-layout.js"
+import { zoneLayout, type ZonePart } from "./families/zones/index.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
 import { sampleOf } from "./testing/samples.js"
-import { formats, variablesOf } from "./variables.js"
-import { styles } from "./styles.js"
+import { formats, variablesOf } from "./variables/index.js"
+import { styles } from "./variables/index.js"
 import { problemRules } from "./problem-rules.js"
 
 const parts = [

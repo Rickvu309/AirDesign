@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { style } from "./styles.js"
+import { style } from "./variables/index.js"
 import { brandColors } from "./testing/brand-colors-art.js"
 
 describe("a brand accent on the consulting and midnight styles", () => {

@@ -3,9 +3,9 @@ import { isRefusal, props } from "@airdesign/doom"
 import detail from "../files/maps/world-detail.json" with { type: "json" }
 import core from "../files/variables/core.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
-import { counts } from "./block-props.js"
-import { fixedFacts } from "./fixed-facts.js"
-import { type MapBounds, type MapRegion, radiansOfDegrees, worldCountries } from "./map-geography.js"
+import { counts } from "./tree/index.js"
+import { fixedFacts } from "./tree/index.js"
+import { type MapBounds, type MapRegion, radiansOfDegrees, worldCountries } from "./tree/index.js"
 
 type Point = { readonly x: number; readonly y: number }
 

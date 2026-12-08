@@ -1,7 +1,7 @@
-import { filled, items, text, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, gridTrack, networkRules } from "../../../families/graphs/network.js"
+import { filled, items, text, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
 
 const limits = counts({ arms: 3, standard: 2, exclusions: 3, reasons: 2 })
 const advice = "Reconcile the counts, split by phase, or use a data table of counts by group and phase."

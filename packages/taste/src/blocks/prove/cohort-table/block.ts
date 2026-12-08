@@ -1,22 +1,13 @@
-import {
-  BlockPropertyError,
-  filled,
-  list,
-  reference,
-  text,
-  whole,
-  type Property,
-  counts,
-} from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { rampFill } from "../../../ramps.js"
-import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { heatReading } from "../../../families/tables/heat-reading.js"
-import { heatScale } from "../../../families/plots/heat-scale.js"
-import { monthOf } from "../../../families/time/month-periods.js"
-import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "../../../families/tables/table.js"
+import { BlockPropertyError, filled, list, reference, text, whole, type Property, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { rampFill } from "../../../tree/index.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { heatReading } from "../../../families/tables/index.js"
+import { heatScale } from "../../../families/plots/index.js"
+import { monthOf } from "../../../families/time/index.js"
+import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "../../../families/tables/index.js"
 
 const rules = {
   ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),

@@ -1,5 +1,5 @@
-import { BlockPropertyError, choice, keysOf, text, counts } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
+import { BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
 import { type TargetRow, targetRows } from "../../../target-rows-property.js"
 import {
   chartFrame,
@@ -10,9 +10,9 @@ import {
   shown,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 2, most: 25 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

@@ -1,11 +1,11 @@
-import { BlockPropertyError } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import { joinLastWords } from "../../../last-words.js"
-import { posterSizes } from "../../../families/zones/poster-marks.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
-import { type PosterMark, zonePosterPage } from "../../../families/zones/zone-poster-page.js"
+import { BlockPropertyError } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import { joinLastWords } from "../../../tree/index.js"
+import { posterSizes } from "../../../families/zones/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
+import { type PosterMark, zonePosterPage } from "../../../families/zones/index.js"
 
 type Refuse = (field: string, note: string) => never
 type Traced = { readonly route: string; readonly faded: readonly string[] }

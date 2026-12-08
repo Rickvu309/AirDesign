@@ -2,7 +2,7 @@ import { resolveVariables } from "@airdesign/doom"
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { keysOf } from "./block-props.js"
+import { keysOf } from "./tree/index.js"
 import { BlockPropertyError, block, blocks, formats, style, styles, variableLayersOf, variablesOf } from "./index.js"
 import { sampleOf } from "./testing/samples.js"
 

@@ -1,7 +1,7 @@
 import { propOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { ukMapLicence, ukRegions } from "../../../map-geography.js"
+import { ukMapLicence, ukRegions } from "../../../tree/index.js"
 import { drawnPart, looks } from "../../../testing/drawn-part.js"
 import { locationMap } from "./block.js"
 

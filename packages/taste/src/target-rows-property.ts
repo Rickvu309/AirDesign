@@ -1,4 +1,4 @@
-import { counts, plotLimit, plottable, type Property, text } from "./block-props.js"
+import { counts, plotLimit, plottable, type Property, text } from "./tree/index.js"
 
 export type TargetRow = readonly [name: string, actual: number | null, target: number | null]
 const row = counts({ fields: 3 })

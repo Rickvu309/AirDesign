@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, keysOf } from "../../../block-props.js"
+import { BlockPropertyError, counts, keysOf } from "../../../tree/index.js"
 import type { Account, Group, Guardrail } from "./sample.js"
 
 export const slide = counts({ groups: 3, ranks: 1, accounts: 6, controls: 9 })

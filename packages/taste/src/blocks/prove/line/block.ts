@@ -1,5 +1,5 @@
-import { BlockPropertyError, names, type Row, series, text, keysOf } from "../../../block-props.js"
-import { niceTicks } from "../../../nice-ticks.js"
+import { BlockPropertyError, names, type Row, series, text, keysOf } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -12,10 +12,10 @@ import {
   suffixMeaning,
   titleMeaning,
   chartValueAxis,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { plotFrame } from "../../../block-tree.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { plotFrame } from "../../../tree/index.js"
 
 export const line = defineBlock({
   name: "line",

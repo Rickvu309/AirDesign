@@ -10,13 +10,13 @@ import {
   level,
   type Property,
   counts,
-} from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../../families/tables/table.js"
-import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../../families/tables/index.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ lines: 12, periods: 6, standardPeriods: 4, precision: 8 })
 const minimum = { w: "{sizing.financialTable.minimum.w}", h: "{sizing.financialTable.minimum.h}" } as const

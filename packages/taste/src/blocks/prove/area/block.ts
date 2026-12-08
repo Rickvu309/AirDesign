@@ -1,5 +1,5 @@
-import { BlockPropertyError, choice, focusIn, names, series, text, keysOf, counts } from "../../../block-props.js"
-import { niceTicks } from "../../../nice-ticks.js"
+import { BlockPropertyError, choice, focusIn, names, series, text, keysOf, counts } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
 import { shades } from "../../../parts/index.js"
 import {
   chartFrame,
@@ -8,10 +8,10 @@ import {
   subtitleMeaning,
   titleMeaning,
   chartValueAxis,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const half = 1 / 2
 const rules = counts({ stacked: 4 })

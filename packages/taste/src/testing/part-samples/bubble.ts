@@ -1,5 +1,5 @@
-import { originBox, rowFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { originBox, rowFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { PartSample } from "./sample.js"
 
 const sizes = [

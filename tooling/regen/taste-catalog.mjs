@@ -14,7 +14,7 @@ const ownFile = new Map([
 export const partFolder = `${taste}/src/parts`
 export const partVariableFolder = `${taste}/files/variables/by-part`
 export const partList = `${partFolder}/list.ts`
-export const partVariables = `${taste}/src/part-variables.ts`
+export const partVariables = `${taste}/src/variables/part-variables.ts`
 export const blockNames = `${taste}/files/blocks/names.json`
 export const needs = ["compare", "explain", "plan", "prove", "show", "state"]
 export const blockList = (need) => `${taste}/src/catalog/by-need/${need}.ts`
@@ -145,7 +145,7 @@ export const catalog = (root) => {
     const own = blocks.filter((block) => block.need === need)
     files.set(
       blockList(need),
-      `${own.some(({ data }) => data) ? 'import { dataBlock } from "../../families/kit/data-block.js"\n' : ""}import { inNeed } from "../../families/kit/define-block.js"\n${own.map(listImport).join("\n")}\n\n${array(
+      `import { ${own.some(({ data }) => data) ? "dataBlock, " : ""}inNeed } from "../../families/kit/index.js"\n${own.map(listImport).join("\n")}\n\n${array(
         `export const ${need} = inNeed("${need}", `,
         own.map(listEntry),
       )})\n`,
@@ -177,7 +177,7 @@ export const catalog = (root) => {
       'import type { VariableLayer } from "@airdesign/doom"',
       "",
       ...variables.map(
-        ({ stem, ident }) => `import ${ident} from "../files/variables/by-part/${stem}.json" with { type: "json" }`,
+        ({ stem, ident }) => `import ${ident} from "../../files/variables/by-part/${stem}.json" with { type: "json" }`,
       ),
       "",
       record(

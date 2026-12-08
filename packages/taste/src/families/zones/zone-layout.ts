@@ -1,7 +1,7 @@
-import { fixedFacts } from "../../fixed-facts.js"
-import { type Item, keysOf } from "../../block-props.js"
-import { type Child, type LayoutFrame, type Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { fixedFacts } from "../../tree/index.js"
+import { type Item, keysOf } from "../../tree/index.js"
+import { type Child, type LayoutFrame, type Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import {
   bandFrames,
   bandGutters,
@@ -14,7 +14,7 @@ import {
   widerRoom,
 } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
-import type { CardText } from "../labels/card-labels.js"
+import type { CardText } from "../labels/index.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"

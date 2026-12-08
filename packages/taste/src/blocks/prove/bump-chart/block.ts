@@ -7,12 +7,12 @@ import {
   text,
   keysOf,
   counts,
-} from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
 const column = counts({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })

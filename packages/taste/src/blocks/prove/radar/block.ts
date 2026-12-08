@@ -1,5 +1,5 @@
-import { beside, type Side } from "../../../parts/beside.js"
-import { textBeside } from "../../../parts/text-layer.js"
+import { beside, type Side } from "../../../parts/index.js"
+import { textBeside } from "../../../parts/index.js"
 
 import {
   BlockPropertyError,
@@ -11,11 +11,11 @@ import {
   series,
   text,
   counts,
-} from "../../../block-props.js"
-import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
+} from "../../../tree/index.js"
+import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { LegendAnchor } from "../../../parts/index.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   awayFrom,
   between,

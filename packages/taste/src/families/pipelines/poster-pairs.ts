@@ -1,8 +1,8 @@
-import type { Child } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import { badge, type BadgeColors, type PosterSizes } from "../zones/poster-marks.js"
-import type { Boxed, Rect } from "../zones/poster-routes.js"
-import { type Channel, laneArrow } from "../zones/zone-links.js"
+import type { Child } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { badge, type BadgeColors, type PosterSizes } from "../zones/index.js"
+import type { Boxed, Rect } from "../zones/index.js"
+import { type Channel, laneArrow } from "../zones/index.js"
 
 export type PairedRoutes = {
   readonly drawn: readonly Child[]

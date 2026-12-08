@@ -1,7 +1,7 @@
-import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../../../block-props.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, gridFrame, originBox } from "../../../block-tree.js"
+import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 
 const sideRules = counts({ most: 6 })
 export const nothingFound = "None identified"

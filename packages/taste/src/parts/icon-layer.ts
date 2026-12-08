@@ -1,4 +1,4 @@
-import { type TemplateNode, originBox } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../tree/index.js"
 
 export function iconLayer(
   name: string,

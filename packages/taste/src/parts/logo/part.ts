@@ -1,5 +1,5 @@
-import { aspect, choice, emphasis, emphases, filled, picture, text } from "../../block-props.js"
-import { originBox, plotFrame, rowFrame, type TemplateNode } from "../../block-tree.js"
+import { aspect, choice, emphasis, emphases, filled, picture, text } from "../../tree/index.js"
+import { originBox, plotFrame, rowFrame, type TemplateNode } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 

@@ -5,7 +5,7 @@ import core from "../files/variables/core.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import { definitions } from "./catalog/block-list.js"
-import { blockVariablesByNeed } from "./variables.js"
+import { blockVariablesByNeed } from "./variables/testing.js"
 
 const blockNeeds = new Map<string, string>([
   ["stage-layout.ts", "explain"],

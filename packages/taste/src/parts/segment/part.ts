@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { fillSettings, rampFills } from "../../ramps.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { fillSettings, rampFills } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { shades } from "../shades.js"
 

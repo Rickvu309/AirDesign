@@ -1,6 +1,6 @@
-import { text } from "../../block-props.js"
-import type { Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { text } from "../../tree/index.js"
+import type { Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 
 export const sourceProperty = text(
   "",

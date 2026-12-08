@@ -2,16 +2,16 @@ import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from 
 import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, isPart, partNamesOf, type TemplateNode } from "./block-tree.js"
+import { checkLayout, partNamesOf, type TemplateNode } from "./tree/index.js"
+import { isPart } from "./tree/testing.js"
 import { definitions } from "./catalog/block-list.js"
 import { blockDefinitions } from "./catalog/index.js"
 import { block, blockOf, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
-import { partVariablesByName } from "./part-variables.js"
-import type { Kit } from "./parts/define-part.js"
-import { kitFor, parts } from "./parts/index.js"
+import { partVariablesByName, blockVariablesByNeed } from "./variables/testing.js"
+import { type Kit, kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
 import { sampleOf } from "./testing/samples.js"
-import { baseVariables, blockVariablesByNeed } from "./variables.js"
+import { baseVariables } from "./variables/index.js"
 
 const wide = formats[0]!.size
 const standard = formats[1]!.size

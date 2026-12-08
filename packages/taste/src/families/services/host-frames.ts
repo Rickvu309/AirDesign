@@ -1,5 +1,5 @@
-import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 
 export function narrowed(kit: Kit, depth: number): Kit {
   const taken = 2 * depth * kit.number("{part.boundary.zone.inset}")

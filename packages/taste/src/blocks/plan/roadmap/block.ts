@@ -1,7 +1,7 @@
-import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   monthOf,
   periodGrid,
@@ -11,7 +11,7 @@ import {
   rowsOf,
   timeGrid,
   wordsOf,
-} from "../../../families/time/month-periods.js"
+} from "../../../families/time/index.js"
 const sides = { t: 0, r: "{space.200}", b: 0, l: "{space.200}" } as const
 const nameColumn = {
   x: 0,

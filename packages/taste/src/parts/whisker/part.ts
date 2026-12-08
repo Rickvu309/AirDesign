@@ -1,7 +1,7 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { orientation } from "../orientation.js"
 import { definePart } from "../define-part.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 const paths = {
   horizontal: { stem: "M0 0.5 L1 0.5", start: "M0 0 L0 1", end: "M1 0 L1 1" },

@@ -4,7 +4,7 @@ import { blockDefinitions } from "../../../catalog/index.js"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { kitFor } from "../../../parts/index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
-import { variablesOf } from "../../../variables.js"
+import { variablesOf } from "../../../variables/index.js"
 
 const name = "service-mesh"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }

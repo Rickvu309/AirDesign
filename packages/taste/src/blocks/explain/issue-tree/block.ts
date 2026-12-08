@@ -1,8 +1,8 @@
-import { BlockPropertyError, type Finding, keysOf, text, counts } from "../../../block-props.js"
+import { BlockPropertyError, type Finding, keysOf, text, counts } from "../../../tree/index.js"
 import { type Branch, branches } from "../../../tree-props.js"
-import { type Child, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { type Child, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 

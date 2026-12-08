@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { iconLayer } from "../icon-layer.js"
 import { textLayer } from "../text-layer.js"
-import { columnFrame, noPadding, rowFrame, type TemplateProps } from "../../block-tree.js"
+import { columnFrame, noPadding, rowFrame, type TemplateProps } from "../../tree/index.js"
 
 const outlines = { default: "text2", emphasised: "accent1", muted: "text2" } as const
 

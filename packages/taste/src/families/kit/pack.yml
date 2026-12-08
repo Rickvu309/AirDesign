@@ -1,0 +1,33 @@
+dependencies: [packages/taste/src/parts, packages/taste/src/tree, packages/taste/src/variables]
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/charts,
+    packages/taste/src/families/labels,
+    packages/taste/src/families/pictures,
+    packages/taste/src/families/tables,
+    packages/taste/src/families/plots,
+    packages/taste/src/families/maps,
+    packages/taste/src/families/time,
+    packages/taste/src/families/graphs,
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public:
+  runtime: [index.ts]
+  testing: [testing.ts]
+max_public_names: 21
+max_lines: 546
+layout: ["*.ts"]
+door:
+  index.ts:
+    data-block.ts: [dataBlock]
+    define-block.ts: [Laid, Minimum, Room, defineBlock, inNeed]
+    families.ts: [Family, families]
+    near-fit.ts: [nearFit, squeezed]
+    slide-jobs.ts: [Evidence, JobEvidence, SlideJob, isSlideJob, jobEvidence, jobMap, jobsOf, slideJobDescriptions]
+  testing.ts:
+    near-fit.ts: [nearMissHeight]

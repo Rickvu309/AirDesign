@@ -1,5 +1,5 @@
 import { isText, type Layer } from "../../../../testing/layers.js"
-import { zoneInset } from "../../../../families/rows/testing/zone-inset.js"
+import { zoneInset } from "../../../../testing/measures/zone-inset.js"
 
 const overlap = (low: number, high: number, otherLow: number, otherHigh: number) =>
   Math.min(high, otherHigh) - Math.max(low, otherLow) > 0

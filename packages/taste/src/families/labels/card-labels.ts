@@ -1,5 +1,5 @@
-import type { Child } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Child } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 
 export type CardText = "bracketed" | "labelled"
 

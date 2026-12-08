@@ -1,13 +1,13 @@
-import { choice, focusIn, rows, text, keysOf, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { choice, focusIn, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { shades } from "../../../parts/index.js"
-import { isStrong, rampFill, type RampStep, rampSteps } from "../../../ramps.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { type Part, partOrder, wholeOf } from "../../../families/plots/whole.js"
+import { isStrong, rampFill, type RampStep, rampSteps } from "../../../tree/index.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { type Part, partOrder, wholeOf } from "../../../families/plots/index.js"
 
 const rules = counts({ parts: 4, ordered: 5 })
 const half = 1 / 2

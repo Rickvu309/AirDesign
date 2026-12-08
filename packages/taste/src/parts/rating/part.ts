@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, level, text } from "../../block-props.js"
+import { choice, emphasis, emphases, level, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { ratingLevels, ratingGlyph } from "../rating-glyph.js"
 

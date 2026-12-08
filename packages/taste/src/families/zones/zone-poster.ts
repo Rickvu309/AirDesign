@@ -1,7 +1,7 @@
-import { drawBlock, type Child, type LayoutFrame } from "../../block-tree.js"
-import { joinLastWords } from "../../last-words.js"
+import { drawBlock, type Child, type LayoutFrame } from "../../tree/index.js"
+import { joinLastWords } from "../../tree/index.js"
 import { lightNode } from "../../parts/index.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import {
   place,
   posterCard,
@@ -15,7 +15,7 @@ import {
 } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
-import { type CardText, labelledWords } from "../labels/card-labels.js"
+import { type CardText, labelledWords } from "../labels/index.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"

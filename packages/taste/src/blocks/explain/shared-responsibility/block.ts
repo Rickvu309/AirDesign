@@ -1,6 +1,6 @@
-import { counts, filled, keysOf, names, text, type Point, type Property } from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { counts, filled, keysOf, names, text, type Point, type Property } from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { azureLayers, azureModels, azureProvider, azureSubtitle, azureTitle, type Layer, type Owner } from "./sample.js"
 import {
   type Box,
@@ -14,11 +14,11 @@ import {
   placed,
   refuser,
   spans,
-} from "../../../families/services/axis-cells.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { rowBox } from "../../../families/services/service-row.js"
+} from "../../../families/services/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { rowBox } from "../../../families/services/index.js"
 
 const most = counts({ layers: 8, models: 4, lines: 2 })
 const owners: readonly Owner[] = ["customer", "shared", "provider"]

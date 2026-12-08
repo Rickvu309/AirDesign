@@ -4,7 +4,7 @@ import { expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { type Appearance, pairingOf } from "./block.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
-import { variablesOf } from "../../../variables.js"
+import { variablesOf } from "../../../variables/index.js"
 
 const name = "migration-current-target"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }

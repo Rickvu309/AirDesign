@@ -1,9 +1,9 @@
-import { BlockPropertyError, counts } from "../../block-props.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, plotFrame } from "../../block-tree.js"
-import { niceTicks, type Ticks } from "../../nice-ticks.js"
-import type { Kit } from "../../parts/define-part.js"
-import { axisTicks, chartFrame, type ExhibitText } from "../charts/chart.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, plotFrame } from "../../tree/index.js"
+import { niceTicks, type Ticks } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { axisTicks, chartFrame, type ExhibitText } from "../charts/index.js"
 
 const half = 1 / 2
 const rules = counts({ labelledTicks: 4 })

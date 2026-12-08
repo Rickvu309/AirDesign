@@ -1,5 +1,5 @@
-import { columnFrame, drawBlock, originBox, type Child, type LayoutFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { columnFrame, drawBlock, originBox, type Child, type LayoutFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { badge, place, posterSizes, posterText } from "./poster-marks.js"
 
 type Line = { readonly text: string; readonly size: "heading" | "small" }

@@ -1,5 +1,5 @@
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   BlockPropertyError,
   filled,
@@ -8,9 +8,9 @@ import {
   keysOf,
   text,
   counts as itemCounts,
-} from "../../../block-props.js"
-import type { ListMarker, Property } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import type { ListMarker, Property } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const counts = itemCounts({ fewest: 3, withSupport: 5, most: 9, leadWords: 20 })
 const order = itemOrder()

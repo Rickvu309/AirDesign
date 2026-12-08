@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, emphasis, emphases, text } from "../../block-props.js"
+import { BlockPropertyError, choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { aligns } from "../text-layer.js"
 import { equationTerms } from "../equation-terms.js"

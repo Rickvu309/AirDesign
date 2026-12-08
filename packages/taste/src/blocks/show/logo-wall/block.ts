@@ -8,11 +8,11 @@ import {
   records,
   text,
   counts,
-} from "../../../block-props.js"
-import { rowFrame, type Child, type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { rowFrame, type Child, type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, listed: 40 })
 const pictureRatio = aspect(1)

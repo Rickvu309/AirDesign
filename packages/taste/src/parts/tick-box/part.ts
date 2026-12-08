@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { columnFrame, originBox, type TemplateNode } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { columnFrame, originBox, type TemplateNode } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const answers = ["to do", "done", "not applicable"] as const

@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, fraction, text } from "../../block-props.js"
+import { choice, emphasis, emphases, fraction, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const tier = definePart({

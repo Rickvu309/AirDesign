@@ -1,7 +1,7 @@
 import type { ColorVar } from "@airdesign/doom"
 
-import { choice, emphasis, text } from "../../block-props.js"
-import { type Child, type TemplateNode, columnFrame, noPadding, rowFrame } from "../../block-tree.js"
+import { choice, emphasis, text } from "../../tree/index.js"
+import { type Child, type TemplateNode, columnFrame, noPadding, rowFrame } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const devices = ["browser", "laptop", "phone", "none"] as const

@@ -1,0 +1,6 @@
+export { avatarSizes, initialsOf } from "./avatar/part.js"
+export { definePart } from "./define-part.js"
+export { iconSizes } from "./icon-badge/part.js"
+export { markShare } from "./logo/part.js"
+export { maskShapes } from "./picture-mask/part.js"
+export { wedge } from "./wedge.js"

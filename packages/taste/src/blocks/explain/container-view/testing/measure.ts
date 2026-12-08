@@ -1,5 +1,5 @@
 import type { Layer } from "../../../../testing/layers.js"
-import { zoneInset } from "../../../../families/rows/testing/zone-inset.js"
+import { zoneInset } from "../../../../testing/measures/zone-inset.js"
 
 function facingGap(one: Layer["box"], two: Layer["box"]): readonly number[] {
   const across = Math.max(one.x, two.x) - Math.min(one.x + one.w, two.x + two.w)

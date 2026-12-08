@@ -1,5 +1,5 @@
-import type { Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { PartSample, SampleNode } from "./sample.js"
 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })

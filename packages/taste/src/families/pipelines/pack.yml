@@ -1,0 +1,20 @@
+dependencies:
+  [
+    packages/taste/src/families/labels,
+    packages/taste/src/families/zones,
+    packages/taste/src/parts,
+    packages/taste/src/tree,
+    packages/taste/src/variables,
+  ]
+enforce_folder_privacy: true
+visible_to: [packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows]
+public: [index.ts]
+max_public_names: 18
+max_lines: 2015
+layout: ["*.ts"]
+door:
+  index.ts:
+    stage-block.ts: [StageBlock, StageInput, buildStageBlock, stageFormOf, stageSize]
+    stage-layout.ts: [StageLayout, StageLayoutInput, labelIn, laneLimit, stageLayout]
+    stage-poster.ts: [stagePoster, stagePosterPage]
+    stage-wires.ts: [longest, longestWords, twoWords]

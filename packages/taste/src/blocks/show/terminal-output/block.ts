@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, text, counts } from "../../../block-props.js"
-import { codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat } from "../../../families/graphs/network.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { codeLines } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat } from "../../../families/graphs/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const limits = counts({ input: 2, output: 12, columns: 64 })
 const rootRow = "/dev/sda1       90% /"

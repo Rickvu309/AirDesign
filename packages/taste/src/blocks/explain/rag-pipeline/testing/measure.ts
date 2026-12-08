@@ -1,4 +1,4 @@
-import { peerGap, zonePadding } from "../../../../families/pipelines/testing/columns.js"
+import { peerGap, zonePadding } from "../../../../testing/measures/pipeline-columns.js"
 import { elementNameSize } from "../../../../testing/measures/stage-names.js"
 
 export const ragPipeline = {

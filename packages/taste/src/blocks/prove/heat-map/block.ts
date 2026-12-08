@@ -9,10 +9,10 @@ import {
   series,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { rampFill } from "../../../ramps.js"
+} from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { rampFill } from "../../../tree/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -21,11 +21,11 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
-import { heatScale } from "../../../families/plots/heat-scale.js"
-import { none as flat, tableGrid } from "../../../families/tables/table.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
+import { heatScale } from "../../../families/plots/index.js"
+import { none as flat, tableGrid } from "../../../families/tables/index.js"
 
 const rules = counts({ fewest: 3, rows: 16, columns: 20 })
 const looks = {

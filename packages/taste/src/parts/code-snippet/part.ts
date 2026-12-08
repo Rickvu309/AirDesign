@@ -1,8 +1,8 @@
-import { BlockPropertyError, choice, emphasis, emphases, list, reference, text, whole } from "../../block-props.js"
-import { type LayoutProps, columnFrame, originBox } from "../../block-tree.js"
+import { BlockPropertyError, choice, emphasis, emphases, list, reference, text, whole } from "../../tree/index.js"
+import { type LayoutProps, columnFrame, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
-import { codeExcerpt, codeLineLimit, codeLines } from "../../code-property.js"
+import { codeExcerpt, codeLineLimit, codeLines } from "../../tree/index.js"
 
 const settings = {
   heights: { regular: "{part.code-snippet.height}", compact: "{part.code-snippet.height.compact}" },

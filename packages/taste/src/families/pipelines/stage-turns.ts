@@ -1,6 +1,6 @@
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import { type Cell, level, type Link } from "./stage-wires.js"
-import type { Channel } from "../zones/zone-links.js"
+import type { Channel } from "../zones/index.js"
 
 export { level }
 

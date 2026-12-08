@@ -1,6 +1,6 @@
-import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
 

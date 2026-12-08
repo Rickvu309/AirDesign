@@ -1,6 +1,6 @@
-import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../block-props.js"
-import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
+import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -9,9 +9,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 3, most: 20 })
 const noData = "No data"

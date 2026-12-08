@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Row, rows, text, keysOf, counts } from "../../../block-props.js"
+import { BlockPropertyError, type Row, rows, text, keysOf, counts } from "../../../tree/index.js"
 import {
   chartFrame,
   conciseTotal,
@@ -9,11 +9,11 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { orderedStrips } from "./ordered-strips.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { plotFrame } from "../../../block-tree.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { plotFrame } from "../../../tree/index.js"
 
 const rules = counts({ fewest: 4, most: 15 })
 const inset = { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" } as const

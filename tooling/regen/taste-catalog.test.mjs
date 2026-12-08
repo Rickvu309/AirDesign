@@ -69,7 +69,7 @@ test("a new block folder is listed under its folder's need, its name kept, and a
     writeCatalog(root)
     assert.equal(
       read(`packages/taste/src/catalog/by-need/plan.ts`),
-      'import { inNeed } from "../../families/kit/define-block.js"\nimport { thirtySixtyNinety } from "../../blocks/plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\n\nexport const plan = inNeed("plan", [thirtySixtyNinety, agenda])\n',
+      'import { inNeed } from "../../families/kit/index.js"\nimport { thirtySixtyNinety } from "../../blocks/plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\n\nexport const plan = inNeed("plan", [thirtySixtyNinety, agenda])\n',
     )
     assert.match(
       read(`${measureFolder}/by-need/plan.ts`),
@@ -111,7 +111,7 @@ test("a block written as a definition file is listed through the data block adap
     writeCatalog(root)
     assert.equal(
       read(`packages/taste/src/catalog/by-need/plan.ts`),
-      'import { dataBlock } from "../../families/kit/data-block.js"\nimport { inNeed } from "../../families/kit/define-block.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\nimport roadmap from "../../blocks/plan/roadmap/block.json" with { type: "json" }\n\nexport const plan = inNeed("plan", [agenda, dataBlock(roadmap)])\n',
+      'import { dataBlock, inNeed } from "../../families/kit/index.js"\nimport { agenda } from "../../blocks/plan/agenda/block.js"\nimport roadmap from "../../blocks/plan/roadmap/block.json" with { type: "json" }\n\nexport const plan = inNeed("plan", [agenda, dataBlock(roadmap)])\n',
     )
     assert.equal(read(blockNames), `{\n  "agenda": "agenda",\n  "roadmap": "roadmap",\n  "zz-old": null\n}\n`)
     assert.deepEqual(catalogStale(root), [])

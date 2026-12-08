@@ -1,9 +1,9 @@
-import { counts, filled, items, text } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { counts, filled, items, text } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import type { ends, tips } from "../../../parts/index.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, networkRules } from "../../../families/graphs/network.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, networkRules } from "../../../families/graphs/index.js"
 
 const limits = counts({ classifiers: 6, links: 7, columns: 3, standard: 2, rows: 2, compactMembers: 4, members: 5 })
 const advice = "Keep the classifiers that explain the behaviour, or split the diagram by code subject."

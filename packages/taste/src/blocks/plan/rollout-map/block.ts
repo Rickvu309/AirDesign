@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, items, rows, text, counts } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, filled, items, rows, text, counts } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
-import { rampFill, rampSteps } from "../../../ramps.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "../../../families/maps/map.js"
+import { rampFill, rampSteps } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "../../../families/maps/index.js"
 
 const rules = counts({ least: 3, areas: 12, sites: 1 })
 const regionCodes = {

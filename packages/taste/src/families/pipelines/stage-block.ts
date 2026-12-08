@@ -1,12 +1,12 @@
-import { choice } from "../../block-props.js"
-import { type LayoutFrame, noPadding } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
-import { place, posterSizes } from "../zones/poster-marks.js"
-import type { Rect as Box } from "../zones/poster-routes.js"
+import { choice } from "../../tree/index.js"
+import { type LayoutFrame, noPadding } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { place, posterSizes } from "../zones/index.js"
+import type { Rect as Box } from "../zones/index.js"
 import { stageLayout, type StageLayoutInput } from "./stage-layout.js"
 import { stagePoster } from "./stage-poster.js"
-import type { Refuse, ZonePart } from "../zones/zone-layout.js"
-import type { ZoneLink } from "../zones/zone-links.js"
+import type { Refuse, ZonePart } from "../zones/index.js"
+import type { ZoneLink } from "../zones/index.js"
 
 export const stageSizes = ["auto", "slide", "poster"] as const
 export const stageSize = choice(stageSizes, "auto")

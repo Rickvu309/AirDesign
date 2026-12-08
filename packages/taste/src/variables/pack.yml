@@ -1,0 +1,30 @@
+dependencies: [packages/taste/files]
+enforce_folder_privacy: true
+public:
+  runtime: [index.ts]
+  testing: [testing.ts]
+max_public_names: 24
+max_lines: 520
+layout: ["*.ts"]
+door:
+  index.ts:
+    needs.ts: [Need, needs]
+    package-files.ts: [filesDir, fs, nodePath]
+    styles.ts:
+      [
+        IconPolicy,
+        Style,
+        StyleText,
+        deckStyle,
+        iconPolicies,
+        newDeckTheme,
+        style,
+        styleMadeFrom,
+        styleOf,
+        styleText,
+        styles,
+      ]
+    variables.ts: [Format, baseVariables, formats, variableLayersOf, variablesOf]
+  testing.ts:
+    part-variables.ts: [partVariablesByName]
+    variables.ts: [blockVariablesByNeed]

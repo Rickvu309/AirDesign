@@ -1,6 +1,6 @@
 import type { Text, TextStyleName } from "@airdesign/doom"
-import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../../block-props.js"
-import { type TemplateNode, columnFrame } from "../../block-tree.js"
+import { BlockPropertyError, choice, emphasis, emphases, filled, text } from "../../tree/index.js"
+import { type TemplateNode, columnFrame } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 

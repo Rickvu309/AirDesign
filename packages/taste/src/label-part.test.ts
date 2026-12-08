@@ -4,7 +4,7 @@ import { block, styles } from "./index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 import { layersOf } from "./testing/layers.js"
 import { sampleOf } from "./testing/samples.js"
-import { formats } from "./variables.js"
+import { formats } from "./variables/index.js"
 
 const runsOf = (drawn: ReturnType<typeof drawnPart>, name: string) =>
   (drawn.layer(name).resolved.text?.lines ?? []).flatMap(({ runs }) => runs.filter(({ text }) => text.trim() !== ""))

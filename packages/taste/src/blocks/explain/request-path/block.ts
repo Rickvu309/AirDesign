@@ -1,14 +1,14 @@
-import { BlockPropertyError, counts, items, type Property, text } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import { joinNumberUnits } from "../../../number-units.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, counts, items, type Property, text } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import { joinNumberUnits } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { shades } from "../../../parts/index.js"
 import { checkoutBudget, checkoutHops, checkoutSample, hop, isTime, pathSizes as sizes, type Time } from "./sample.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/service-row.js"
-import { longest, twoWords } from "../../../families/pipelines/stage-wires.js"
-import { checkLinks, layersOf, ranksOf, type ZoneLink, type ZonePart } from "../../../families/zones/zone-layout.js"
-import { checkPath } from "../../../families/zones/zone-path.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/index.js"
+import { longest, twoWords } from "../../../families/pipelines/index.js"
+import { checkLinks, layersOf, ranksOf, type ZoneLink, type ZonePart } from "../../../families/zones/index.js"
+import { checkPath } from "../../../families/zones/index.js"
 
 type Budget = Time & { readonly allowance?: Time }
 type Segment = Time & {

@@ -1,9 +1,9 @@
-import { BlockPropertyError, choice, filled, text, counts } from "../../../block-props.js"
-import { codeLines } from "../../../code-property.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat } from "../../../families/graphs/network.js"
-import { columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, choice, filled, text, counts } from "../../../tree/index.js"
+import { codeLines } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat } from "../../../families/graphs/index.js"
+import { columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 
 const limits = counts({ lines: 14, regularLines: 8 })
 const advice =

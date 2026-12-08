@@ -1,6 +1,6 @@
 import { type Props, type Theme, type TreeNode, doomFromTree, TreeRefused } from "@airdesign/doom"
 
-import { BlockPropertyError } from "../block-props.js"
+import { BlockPropertyError } from "../tree/index.js"
 
 const undrawable =
   "these values cannot be drawn. If a figure, a running total or the axis around them passes ±1e15, use a larger unit, such as trillions, and name it in the subtitle. Give each series at least one value, and parts that add to more than zero"

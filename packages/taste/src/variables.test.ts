@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import renamed from "../files/variables/renamed.json" with { type: "json" }
 import { formats, styles, variableLayersOf, variablesOf } from "./index.js"
-import { baseVariables } from "./variables.js"
+import { baseVariables } from "./variables/index.js"
 
 const each = (prefix: string, names: readonly (string | number)[]) => names.map((name) => `${prefix}.${String(name)}`)
 const textStyles = ["display", "bigNumber", "title", "heading", "body", "body2", "caption", "label"]

@@ -1,6 +1,6 @@
-import { BlockPropertyError, filled, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const rules = counts({ words: 12 })
 

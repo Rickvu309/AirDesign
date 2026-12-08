@@ -1,6 +1,6 @@
-import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts } from "../../../block-props.js"
-import { type Child, columnFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ reasons: 5, words: 20 })
 const refuse = (field: string, note: string): never => {

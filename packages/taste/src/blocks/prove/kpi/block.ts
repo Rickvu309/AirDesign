@@ -1,7 +1,7 @@
-import { choice, emphases, emphasis, items, keysOf, text, type Emphasis, type Item } from "../../../block-props.js"
-import { type PartNode, type Place, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { choice, emphases, emphasis, items, keysOf, text, type Emphasis, type Item } from "../../../tree/index.js"
+import { type PartNode, type Place, gridFrame, noPadding, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 type Figure = Item<"value" | "label" | "reference">
 

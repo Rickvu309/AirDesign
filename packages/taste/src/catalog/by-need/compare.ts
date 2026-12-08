@@ -1,4 +1,4 @@
-import { inNeed } from "../../families/kit/define-block.js"
+import { inNeed } from "../../families/kit/index.js"
 import { beforeAndAfter } from "../../blocks/compare/before-and-after/block.js"
 import { benchmarkTable } from "../../blocks/compare/benchmark-table/block.js"
 import { comparison } from "../../blocks/compare/comparison/block.js"

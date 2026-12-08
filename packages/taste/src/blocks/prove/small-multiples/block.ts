@@ -1,7 +1,7 @@
-import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { niceTicks, type Ticks } from "../../../nice-ticks.js"
+import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { niceTicks, type Ticks } from "../../../tree/index.js"
 import {
   axisTicks,
   chartFrame,
@@ -9,9 +9,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 4, most: 12, widest: 4, tiers: 3, crowded: 3 })
 type Panel = { readonly key: string; readonly row: number; readonly col: number; readonly at: number }

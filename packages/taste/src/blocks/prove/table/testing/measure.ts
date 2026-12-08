@@ -1,6 +1,6 @@
 import { isText, type Layer } from "../../../../testing/layers.js"
 import { median } from "../../../../testing/measures/marks.js"
-import { tableRows } from "../../../../families/tables/testing/rows.js"
+import { tableRows } from "../../../../testing/measures/table-header.js"
 
 export const table = {
   "table-row-pitch": (layers: readonly Layer[]) => {

@@ -1,6 +1,6 @@
-import { itemOrder, BlockPropertyError, text, counts as itemCounts } from "../../../block-props.js"
-import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { itemOrder, BlockPropertyError, text, counts as itemCounts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 const counts = itemCounts({ points: 6 })
 const none = "None identified"
 

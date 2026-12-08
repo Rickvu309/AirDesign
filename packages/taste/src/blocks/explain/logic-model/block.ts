@@ -1,6 +1,6 @@
-import { itemOrder, filled, keysOf, list, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridFrame, originBox } from "../../../block-tree.js"
+import { itemOrder, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridFrame, originBox } from "../../../tree/index.js"
 
 const rules = counts({ entries: 4, assumptionsRow: 3 })
 const advice = "Keep one model per programme. Use a pipeline for recurring work stages."

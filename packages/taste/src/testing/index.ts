@@ -16,4 +16,4 @@ export {
   units,
 } from "./units.js"
 export { unitUses, type Uses, variablesOfFile } from "./unit-reach.js"
-export { numberUnitPairs } from "../number-units.js"
+export { numberUnitPairs } from "../tree/testing.js"

@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, blockOf } from "./catalog/index.js"
-import { styles } from "./styles.js"
+import { styles } from "./variables/index.js"
 import { sampleOf } from "./testing/samples.js"
-import { formats, variablesOf } from "./variables.js"
+import { formats, variablesOf } from "./variables/index.js"
 
 const forms = [
   { name: "rag-pipeline", poster: false, icons: 6 },

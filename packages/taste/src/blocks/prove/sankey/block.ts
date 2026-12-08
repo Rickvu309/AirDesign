@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
+import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
 import { flowTones } from "../../../parts/index.js"
-import { drawBlock, type Child, plotFrame } from "../../../block-tree.js"
-import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { drawBlock, type Child, plotFrame } from "../../../tree/index.js"
+import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const middle = 1 / 2
 

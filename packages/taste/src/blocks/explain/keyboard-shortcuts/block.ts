@@ -1,8 +1,8 @@
-import { textLayer } from "../../../parts/text-layer.js"
-import { BlockPropertyError, type Item, items, keysOf } from "../../../block-props.js"
-import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { textLayer } from "../../../parts/index.js"
+import { BlockPropertyError, type Item, items, keysOf } from "../../../tree/index.js"
+import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 type Shortcut = Item<"group" | "action" | "keys">
 

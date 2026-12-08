@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../block-props.js"
-import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
-import { sourceLine } from "../../../families/charts/source-line.js"
-import { none } from "../../../families/tables/table.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../tree/index.js"
+import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { sourceLine } from "../../../families/charts/index.js"
+import { none } from "../../../families/tables/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
 const split = "Use a transcript slide or continue the exchange in another conversation block."

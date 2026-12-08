@@ -8,7 +8,7 @@ import {
   keysOf,
   text,
   counts,
-} from "../../../block-props.js"
+} from "../../../tree/index.js"
 import {
   type Child,
   drawBlock,
@@ -17,9 +17,9 @@ import {
   gridFrame,
   originBox,
   rowFrame,
-} from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 3, most: 10, roomyStages: 4 })
 const heights = { "one line": "short", "two lines": "regular" } as const

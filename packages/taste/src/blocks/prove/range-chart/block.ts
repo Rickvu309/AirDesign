@@ -7,10 +7,10 @@ import {
   series,
   text,
   counts,
-} from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   endpoint,
   intervalFrame,
@@ -18,8 +18,8 @@ import {
   intervalRow,
   intervalTicks,
   unavailable,
-} from "../../../families/plots/interval-plot.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 2, most: 6, endpoints: 2 })
 const advice = "Keep the methods the decision rests on and move extra methods to a table."

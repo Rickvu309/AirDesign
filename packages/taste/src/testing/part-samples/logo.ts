@@ -1,5 +1,5 @@
 import { sampleOf } from "../samples.js"
-import type { Kit } from "../../parts/define-part.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 type Logo = { readonly company: string; readonly picture: string; readonly ratio: number }

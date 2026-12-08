@@ -1,4 +1,4 @@
-import { peerGap, zonePadding } from "../../../../families/pipelines/testing/columns.js"
+import { peerGap, zonePadding } from "../../../../testing/measures/pipeline-columns.js"
 
 export const dataPipeline = {
   "data-pipeline-peer-gap": peerGap,

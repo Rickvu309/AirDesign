@@ -1,5 +1,5 @@
-import { originBox } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { originBox } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { sampleOf } from "../samples.js"
 import type { PartSample } from "./sample.js"
 

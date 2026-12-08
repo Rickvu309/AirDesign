@@ -1,5 +1,5 @@
-import { originBox, plotFrame, type TemplateNode } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { originBox, plotFrame, type TemplateNode } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { Case, PartSample } from "./sample.js"
 
 const tickWidths = [440, 480, 520]

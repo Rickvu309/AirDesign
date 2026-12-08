@@ -7,11 +7,11 @@ import {
   text,
   type Property,
   counts,
-} from "../../../block-props.js"
-import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, none, ruledRows } from "../../../families/tables/table.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
+} from "../../../tree/index.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, none, ruledRows } from "../../../families/tables/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
 
 const rules = counts({ fewest: 2, most: 8 })
 const advice =

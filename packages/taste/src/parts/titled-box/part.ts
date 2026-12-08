@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, filled, text } from "../../block-props.js"
+import { choice, emphasis, emphases, filled, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { panelLayer } from "../panel-layer.js"
 import { textLayer } from "../text-layer.js"
-import { columnFrame, noPadding } from "../../block-tree.js"
+import { columnFrame, noPadding } from "../../tree/index.js"
 
 export const titledBox = definePart({
   name: "titled-box",

@@ -1,7 +1,7 @@
-import { items, picture, text, keysOf } from "../../../block-props.js"
-import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { items, picture, text, keysOf } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 function fact(
   kit: Kit,

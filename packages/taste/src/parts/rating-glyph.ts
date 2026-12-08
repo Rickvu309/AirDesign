@@ -1,4 +1,4 @@
-import { type TemplateNode, gridFrame, originBox } from "../block-tree.js"
+import { type TemplateNode, gridFrame, originBox } from "../tree/index.js"
 import { wedge } from "./wedge.js"
 
 const quarters = [

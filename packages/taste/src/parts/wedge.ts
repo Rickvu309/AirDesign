@@ -1,4 +1,4 @@
-import { fixedFacts } from "../fixed-facts.js"
+import { fixedFacts } from "../tree/index.js"
 
 const rules = { precision: fixedFacts.pathRoundingScale, halfStart: fixedFacts.halfArcStartTurn }
 

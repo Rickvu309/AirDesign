@@ -1,8 +1,8 @@
 import { type Para, type Span, type Text, type TextStyleName, textFromMarkdown } from "@airdesign/doom"
 
-import type { Emphasis } from "../block-props.js"
-import { joinLastWords } from "../last-words.js"
-import type { TemplateNode, TemplateProps } from "../block-tree.js"
+import type { Emphasis } from "../tree/index.js"
+import { joinLastWords } from "../tree/index.js"
+import type { TemplateNode, TemplateProps } from "../tree/index.js"
 import type { beside } from "./beside.js"
 
 export const aligns = ["left", "center", "right"] as const

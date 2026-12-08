@@ -1,8 +1,8 @@
 import { familyGuide, needGuide, needMap } from "./catalog/catalog-guides.js"
 import { blockGuide } from "./catalog/index.js"
 import { jobGuide } from "./job-guides.js"
-import { jobMap } from "./families/kit/slide-jobs.js"
-import { filesDir, fs, nodePath } from "./package-files.js"
+import { jobMap } from "./families/kit/index.js"
+import { filesDir, fs, nodePath } from "./variables/index.js"
 
 type GuideFile = {
   readonly path: string

@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, items, keysOf, list, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { flat, scaleColumn } from "../../../families/plots/scale-track.js"
-import { type Column, gridOf, ruledRows } from "../../../families/tables/table.js"
-import { columnFrame } from "../../../block-tree.js"
+import { BlockPropertyError, filled, items, keysOf, list, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { flat, scaleColumn } from "../../../families/plots/index.js"
+import { type Column, gridOf, ruledRows } from "../../../families/tables/index.js"
+import { columnFrame } from "../../../tree/index.js"
 
 const rules = counts({ least: 2, most: 7, levels: 5 })
 const advice = "Split by capability domain, or use maturity ladder to explain the model."

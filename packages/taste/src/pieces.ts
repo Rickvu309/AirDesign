@@ -1,8 +1,8 @@
 import { type TreeNode, type Variables, bindable, misbinding } from "@airdesign/doom"
 
-import { filesDir, fs, nodePath } from "./package-files.js"
-import { style } from "./styles.js"
-import { formats, variablesOf } from "./variables.js"
+import { filesDir, fs, nodePath } from "./variables/index.js"
+import { style } from "./variables/index.js"
+import { formats, variablesOf } from "./variables/index.js"
 
 const piecesDir = () => nodePath().join(filesDir(), "procedures", "kit")
 const pieceName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

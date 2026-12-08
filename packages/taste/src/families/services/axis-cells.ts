@@ -1,6 +1,6 @@
-import { BlockPropertyError } from "../../block-props.js"
-import type { Child, LayoutFrame } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { BlockPropertyError } from "../../tree/index.js"
+import type { Child, LayoutFrame } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { rowBox, rowPlace } from "./service-row.js"
 
 export type Span = { readonly at: number; readonly size: number }

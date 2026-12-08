@@ -1,4 +1,4 @@
-import { list, type Property, text } from "../block-props.js"
+import { list, type Property, text } from "../tree/index.js"
 
 type Term = { readonly kind: "variable" | "upright"; readonly text: string }
 

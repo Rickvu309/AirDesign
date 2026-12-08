@@ -1,4 +1,4 @@
-import { tableBlock } from "../../../families/tables/table.js"
+import { tableBlock } from "../../../families/tables/index.js"
 
 export const planTable = tableBlock({
   name: "plan-table",

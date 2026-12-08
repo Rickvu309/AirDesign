@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { partNamesOf, type TemplateNode } from "./block-tree.js"
+import { partNamesOf, type TemplateNode } from "./tree/index.js"
 import { causeAndEffect } from "./blocks/explain/cause-and-effect/block.js"
 import { dependencyMap } from "./blocks/explain/dependency-map/block.js"
 import { howItWorks } from "./blocks/explain/how-it-works/block.js"

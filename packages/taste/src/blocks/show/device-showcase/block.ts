@@ -7,9 +7,9 @@ import {
   picture,
   records,
   counts,
-} from "../../../block-props.js"
-import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 export const deviceShowcaseRules = counts({ fewest: 2, most: 3, listed: 8 })
 const desktops = ["browser", "laptop"] as const

@@ -1,6 +1,6 @@
-import { choice, keysOf, list, text, counts } from "../block-props.js"
-import { rampFill, ramps, rampSteps } from "../ramps.js"
-import { type LayoutFrame, columnFrame, rowFrame } from "../block-tree.js"
+import { choice, keysOf, list, text, counts } from "../tree/index.js"
+import { rampFill, ramps, rampSteps } from "../tree/index.js"
+import { type LayoutFrame, columnFrame, rowFrame } from "../tree/index.js"
 import { type Kit } from "./define-part.js"
 
 const limits = counts({ bands: 6 })

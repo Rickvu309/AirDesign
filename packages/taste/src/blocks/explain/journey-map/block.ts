@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, none, ruledRows, stacked } from "../../../families/tables/table.js"
+import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, none, ruledRows, stacked } from "../../../families/tables/index.js"
 
 const rules = counts({ phases: 5, actions: 3 })
 const advice =

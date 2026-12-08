@@ -1,7 +1,7 @@
-import { BlockPropertyError, type Item, items, text, counts } from "../../../block-props.js"
-import { columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { ratedRows } from "../../../families/tables/rated-rows.js"
+import { BlockPropertyError, type Item, items, text, counts } from "../../../tree/index.js"
+import { columnFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { ratedRows } from "../../../families/tables/index.js"
 
 const rules = counts({ fewest: 2, most: 8, words: 20 })
 const levels = ["High", "Medium", "Low"] as const

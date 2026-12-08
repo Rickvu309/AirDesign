@@ -1,6 +1,6 @@
-import { choice, counts, emphasis, emphases, list, reference, text, type Property } from "../../block-props.js"
-import { plotPart, originBox } from "../../block-tree.js"
-import { number } from "../../number-property.js"
+import { choice, counts, emphasis, emphases, list, reference, text, type Property } from "../../tree/index.js"
+import { plotPart, originBox } from "../../tree/index.js"
+import { number } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { axisSides, tickMarks, tickSpacing } from "../tick-marks.js"
 

@@ -1,6 +1,6 @@
-import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { columnFrame, gridFrame, type LayoutProps, originBox } from "../../../block-tree.js"
+import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { columnFrame, gridFrame, type LayoutProps, originBox } from "../../../tree/index.js"
 
 const singlePoint = { w: "{sizing.fiveForces.minimum.singlePoint.w}", h: "{sizing.fiveForces.minimum.singlePoint.h}" }
 const twoPoints = { w: "{sizing.fiveForces.minimum.twoPoints.w}", h: "{sizing.fiveForces.minimum.twoPoints.h}" }

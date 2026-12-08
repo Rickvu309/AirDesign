@@ -1,7 +1,7 @@
-import { emphasis, emphases, text } from "../../block-props.js"
+import { emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
-import { noPadding, originBox } from "../../block-tree.js"
+import { noPadding, originBox } from "../../tree/index.js"
 
 export const bpmnPool = definePart({
   name: "bpmn-pool",

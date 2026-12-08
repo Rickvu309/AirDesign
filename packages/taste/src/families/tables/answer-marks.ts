@@ -1,6 +1,6 @@
-import { BlockPropertyError } from "../../block-props.js"
-import type { Child } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { BlockPropertyError } from "../../tree/index.js"
+import type { Child } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { states } from "../../parts/index.js"
 
 export const answers = ["has", "partly", "lacks", "unknown"] as const

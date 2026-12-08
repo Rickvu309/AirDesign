@@ -1,11 +1,11 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { niceTickStep } from "../../../nice-ticks.js"
-import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../../../block-tree.js"
-import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { niceTickStep } from "../../../tree/index.js"
+import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../../../tree/index.js"
+import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const limits = counts({ most: 9, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })
 const widerMinimums = [

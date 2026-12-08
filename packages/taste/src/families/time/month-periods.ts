@@ -1,6 +1,6 @@
-import { BlockPropertyError, counts } from "../../block-props.js"
-import { fixedFacts } from "../../fixed-facts.js"
-import { type Child, type LayoutFrame, gridFrame, noPadding } from "../../block-tree.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, gridFrame, noPadding } from "../../tree/index.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
 
 const rules = {

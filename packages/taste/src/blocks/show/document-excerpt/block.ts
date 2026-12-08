@@ -9,10 +9,10 @@ import {
   type Property,
   text,
   counts,
-} from "../../../block-props.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { pictureBox } from "../../../families/pictures/picture-box.js"
-import { columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
+} from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { pictureBox } from "../../../families/pictures/index.js"
+import { columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 
 const minimum = {
   regular: { w: "{sizing.documentExcerpt.minimum.regular.w}", h: "{sizing.documentExcerpt.minimum.regular.h}" },

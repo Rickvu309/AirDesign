@@ -1,8 +1,8 @@
 import type { Box } from "@airdesign/doom"
-import { counts } from "../../block-props.js"
+import { counts } from "../../tree/index.js"
 import { cutAdvice, type Raw, type Verdict } from "./block-cuts.js"
 import type { NoGutter } from "./rows-lanes.js"
-import { twoWords } from "../pipelines/stage-wires.js"
+import { twoWords } from "../pipelines/index.js"
 
 type Rect = Pick<Box, "x" | "y" | "w" | "h">
 type Entry = Readonly<Record<string, unknown>>

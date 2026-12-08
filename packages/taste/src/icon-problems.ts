@@ -1,7 +1,7 @@
 import { type Doom, type NodeId, childrenOf, deckOf, propOf } from "@airdesign/doom"
 
 import { definitionNamed } from "./catalog/index.js"
-import { deckStyle } from "./styles.js"
+import { deckStyle } from "./variables/index.js"
 
 export type IconProblem = { readonly node: NodeId; readonly code: "icon-off-style"; readonly style: string }
 

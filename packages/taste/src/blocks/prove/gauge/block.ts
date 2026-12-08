@@ -1,7 +1,7 @@
-import { BlockPropertyError, reference, text } from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
-import { number } from "../../../number-property.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, reference, text } from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
+import { number } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -9,8 +9,8 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const block = "gauge"
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

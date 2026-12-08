@@ -1,11 +1,11 @@
-import { drawBlock, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
+import { drawBlock, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { propOf, readNodeId } from "@airdesign/doom"
-import { filled, items, keysOf, names, text, counts } from "../../../block-props.js"
-import type { LayoutFrame, LayoutProps } from "../../../block-tree.js"
+import { filled, items, keysOf, names, text, counts } from "../../../tree/index.js"
+import type { LayoutFrame, LayoutProps } from "../../../tree/index.js"
 import { messageKinds } from "../../../parts/index.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
-import { flat, networkRules } from "../../../families/graphs/network.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { flat, networkRules } from "../../../families/graphs/index.js"
 
 const limit = counts({ participants: 5, messages: 10, headLines: 2, roomyMessages: 6, tracksPerActor: 2 })
 const advice =

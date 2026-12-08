@@ -8,7 +8,7 @@ import {
   text,
   keysOf,
   counts,
-} from "../../../block-props.js"
+} from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -17,10 +17,10 @@ import {
   originBox,
   plotFrame,
   rowFrame,
-} from "../../../block-tree.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { niceTicks } from "../../../nice-ticks.js"
-import type { Kit } from "../../../parts/define-part.js"
+} from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   axisTicks,
   chartHeader,
@@ -30,9 +30,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ most: 35 })
 const orders = ["value", "gap", "given"] as const

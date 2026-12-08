@@ -1,6 +1,6 @@
-import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../../../block-props.js"
-import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../../../tree/index.js"
+import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import {
   digitsOf,
   focusMeaning,
@@ -8,8 +8,8 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 7 })
 const columns = [

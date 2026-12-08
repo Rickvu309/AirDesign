@@ -1,12 +1,12 @@
-import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../../../block-props.js"
-import type { Child } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { niceTicks } from "../../../nice-ticks.js"
-import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
+import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { niceTicks } from "../../../tree/index.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../../families/plots/two-measures.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../../families/plots/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ least: 8, most: 500, named: 12 })
 

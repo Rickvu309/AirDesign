@@ -1,10 +1,10 @@
-import { BlockPropertyError, choice, items, keysOf, text, counts } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, columnFrame, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { dateOf } from "../../../families/time/gantt-calendar.js"
-import { monthOf } from "../../../families/time/month-periods.js"
-import { gridOf, headedGrid, none, shared, stacked } from "../../../families/tables/table.js"
+import { BlockPropertyError, choice, items, keysOf, text, counts } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { dateOf } from "../../../families/time/index.js"
+import { monthOf } from "../../../families/time/index.js"
+import { gridOf, headedGrid, none, shared, stacked } from "../../../families/tables/index.js"
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })

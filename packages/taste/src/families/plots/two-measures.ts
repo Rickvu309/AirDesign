@@ -1,8 +1,8 @@
-import { fixedFacts } from "../../fixed-facts.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, plotFrame, rowFrame } from "../../block-tree.js"
-import type { Ticks } from "../../nice-ticks.js"
-import type { Kit } from "../../parts/define-part.js"
-import { axisTicks, chartFrame, type ExhibitText } from "../charts/chart.js"
+import { fixedFacts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, plotFrame, rowFrame } from "../../tree/index.js"
+import type { Ticks } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
+import { axisTicks, chartFrame, type ExhibitText } from "../charts/index.js"
 export type Placed = { readonly name: string; readonly x: number; readonly y: number; readonly key: string }
 
 export function quieterSide(

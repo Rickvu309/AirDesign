@@ -9,10 +9,10 @@ import {
   keysOf,
   text,
   counts,
-} from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
+} from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock, type Laid } from "../../../families/kit/index.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 

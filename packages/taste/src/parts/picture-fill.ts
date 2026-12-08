@@ -1,5 +1,5 @@
 import type { ColorVar } from "@airdesign/doom"
-import type { TemplateProps } from "../block-tree.js"
+import type { TemplateProps } from "../tree/index.js"
 
 export function pictureFill(
   picture: string,

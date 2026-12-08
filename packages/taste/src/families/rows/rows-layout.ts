@@ -1,12 +1,12 @@
 import type { Box, Point } from "@airdesign/doom"
-import { type Child, type LayoutFrame, type Place } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+import { type Child, type LayoutFrame, type Place } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
 import { gutterLead, reorderable } from "./rows-order.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "../labels/card-labels.js"
-import { checkLinks, keysFor, type Zone, type ZonePart } from "../zones/zone-layout.js"
-import type { ZoneLink } from "../zones/zone-links.js"
+import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "../labels/index.js"
+import { checkLinks, keysFor, type Zone, type ZonePart } from "../zones/index.js"
+import type { ZoneLink } from "../zones/index.js"
 
 type Rect = Pick<Box, "x" | "y" | "w" | "h">
 

@@ -1,12 +1,12 @@
-import { BlockPropertyError, filled, keysOf, text, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { niceTicks, type Ticks } from "../../../nice-ticks.js"
+import { BlockPropertyError, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { niceTicks, type Ticks } from "../../../tree/index.js"
 import { type Plotted, plotted } from "../../../plotted-property.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
-import { measurePlot } from "../../../families/plots/two-measures.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
+import { measurePlot } from "../../../families/plots/index.js"
 
 const rules = counts({ least: 4, most: 11, slots: 9 })
 type Known = readonly [name: string, x: number, y: number]

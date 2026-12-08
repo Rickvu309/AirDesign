@@ -1,8 +1,8 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { fixedFacts } from "../../fixed-facts.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { directions, landings, lineEnds, lineLayer } from "../line-layer.js"
-import { originBox } from "../../block-tree.js"
+import { originBox } from "../../tree/index.js"
 
 const ports = { thirds: fixedFacts.thirdsInWhole }
 

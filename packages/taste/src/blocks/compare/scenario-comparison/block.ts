@@ -1,7 +1,7 @@
-import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../../../block-props.js"
-import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
-import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../../../tree/index.js"
+import { type CardRow, cardColumns } from "../../../families/tables/index.js"
+import { titleMeaning, withTitle } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 4, assumptions: 4 })
 const unmodelled = "Not modelled"

@@ -1,6 +1,6 @@
 import { textFromMarkdown } from "@airdesign/doom"
 
-import { emphasis, emphases, filled, text } from "../../block-props.js"
+import { emphasis, emphases, filled, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const gitTag = definePart({

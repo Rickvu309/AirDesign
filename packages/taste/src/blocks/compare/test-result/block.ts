@@ -12,12 +12,12 @@ import {
   type Point,
   type Series,
   counts,
-} from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
-import { niceTicks } from "../../../nice-ticks.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { cardColumns } from "../../../families/tables/card-columns.js"
+} from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
+import { niceTicks } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { cardColumns } from "../../../families/tables/index.js"
 import {
   axisTicks,
   chartHeader,
@@ -26,8 +26,8 @@ import {
   signed,
   subtitleMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ guardrails: 2 })
 const arms = ["Control", "Treatment"] as const

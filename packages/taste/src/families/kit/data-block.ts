@@ -20,9 +20,9 @@ import {
   type Property,
   records,
   text,
-} from "../../block-props.js"
-import type { LayoutFrame, Place, PartNode } from "../../block-tree.js"
-import type { Kit } from "../../parts/define-part.js"
+} from "../../tree/index.js"
+import type { LayoutFrame, Place, PartNode } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { parts } from "../../parts/index.js"
 import { type BlockDefinition, type BlockSpec, defineBlock } from "./define-block.js"
 

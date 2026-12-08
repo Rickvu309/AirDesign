@@ -1,6 +1,6 @@
-import { choice, emphasis, emphases, fraction, text } from "../../block-props.js"
+import { choice, emphasis, emphases, fraction, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { originBox, plotFrame } from "../../block-tree.js"
+import { originBox, plotFrame } from "../../tree/index.js"
 
 export const progressBar = definePart({
   name: "progress-bar",

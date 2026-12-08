@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
+import { emphases } from "./tree/index.js"
 import { kitFor } from "./parts/index.js"
-import { isStrong, rampFills, ramps, rampSteps } from "./ramps.js"
+import { isStrong, rampFills, ramps, rampSteps } from "./tree/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 
 const cellBox = {

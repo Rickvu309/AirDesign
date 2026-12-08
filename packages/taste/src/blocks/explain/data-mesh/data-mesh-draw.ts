@@ -1,6 +1,6 @@
-import { type Child, drawBlock, type LayoutFrame, type Place } from "../../../block-tree.js"
+import { type Child, drawBlock, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { MeshElement } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
+import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
 import {
   besideHeight,
@@ -9,10 +9,10 @@ import {
   labelledCaption,
   labelledWords,
   marked,
-} from "../../../families/labels/card-labels.js"
+} from "../../../families/labels/index.js"
 import type { Domain } from "./data-mesh-model.js"
-import { rowBox, rowPlace } from "../../../families/services/service-row.js"
-import { laneArrow } from "../../../families/zones/zone-links.js"
+import { rowBox, rowPlace } from "../../../families/services/index.js"
+import { laneArrow } from "../../../families/zones/index.js"
 
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Card = Box & { readonly name: string; readonly props: Readonly<Record<string, string>> }

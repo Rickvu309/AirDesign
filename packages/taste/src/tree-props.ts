@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { type Finding, type Property, choice, findings, text } from "./block-props.js"
+import { type Finding, type Property, choice, findings, text } from "./tree/index.js"
 
 export type Branch = {
   readonly text: string

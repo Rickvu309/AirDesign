@@ -1,0 +1,38 @@
+dependencies: [packages/taste/src/parts, packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/pictures,
+    packages/taste/src/families/tables,
+    packages/taste/src/families/plots,
+    packages/taste/src/families/maps,
+    packages/taste/src/families/time,
+    packages/taste/src/families/graphs,
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public: [index.ts]
+max_public_names: 18
+max_lines: 150
+layout: ["*.ts"]
+door:
+  index.ts:
+    card-labels.ts:
+      [
+        CardText,
+        KindRoom,
+        besideHeight,
+        cardRoom,
+        iconBeside,
+        labelled,
+        labelledCaption,
+        labelledWords,
+        linkKey,
+        marked,
+        protocolWord,
+      ]
+    icon-key.ts: [IconEntry, iconKey]
+    plain-accent.ts: [plainAccent, plainAccentIn]

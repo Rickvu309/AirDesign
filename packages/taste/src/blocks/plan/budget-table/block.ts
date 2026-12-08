@@ -1,8 +1,8 @@
-import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { gridOf, none, readTable, ruledRows, shared, stacked } from "../../../families/tables/table.js"
+import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { gridOf, none, readTable, ruledRows, shared, stacked } from "../../../families/tables/index.js"
 
 const budgetRules = counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 })
 const figure = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(e?)$/u

@@ -1,8 +1,8 @@
-import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding } from "../../block-tree.js"
-import { decimalPlaces } from "../../decimal-places.js"
-import type { Ticks } from "../../nice-ticks.js"
-import type { Kit } from "../../parts/define-part.js"
+import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding } from "../../tree/index.js"
+import { decimalPlaces } from "../../tree/index.js"
+import type { Ticks } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import { sourceLine } from "./source-line.js"
 
 export const plotLabelHeight = (kit: Kit) =>

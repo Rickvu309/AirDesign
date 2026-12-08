@@ -1,5 +1,5 @@
 import { expect, it } from "vitest"
-import type { LayoutFrame } from "../block-tree.js"
+import type { LayoutFrame } from "../tree/index.js"
 import { tableTestKit, tableViolations } from "./table-rows.js"
 
 const kit = tableTestKit({ name: "inventory" })

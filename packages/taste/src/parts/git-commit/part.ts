@@ -1,4 +1,4 @@
-import { emphasis, emphases, text } from "../../block-props.js"
+import { emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const gitCommit = definePart({

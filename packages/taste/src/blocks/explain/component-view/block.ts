@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, type Item, items } from "../../../block-props.js"
-import type { LayoutFrame } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { rowsLayout } from "../../../families/rows/rows-layout.js"
-import { fittingKey, keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/rows-view.js"
-import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { BlockPropertyError, counts, filled, type Item, items } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { rowsLayout } from "../../../families/rows/index.js"
+import { fittingKey, keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
 type Container = Item<"name" | "icon" | "technology", "does">

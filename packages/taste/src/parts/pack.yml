@@ -1,0 +1,40 @@
+dependencies: [packages/taste/src/tree, packages/taste/src/variables]
+enforce_folder_privacy: true
+public:
+  runtime: [index.ts]
+  testing: [testing.ts]
+max_public_names: 30
+max_lines: 8507
+units: ["*"]
+metadata:
+  unit_advice: "a part shares code with another part through a file beside the part folders in packages/taste/src/parts/, never through another part's folder (tooling/boundaries/packs-check.rule.md)"
+layout: ["*.ts", "<part>/part.ts", "<part>/*.ts"]
+door:
+  index.ts:
+    arrow/part.ts: [messageKinds]
+    beside.ts: [Side, beside]
+    define-part.ts: [Kit]
+    delta/part.ts: [directions]
+    device-frame/part.ts: [devices]
+    equation-terms.ts: [equationTerms]
+    kit-for.ts: [kitFor]
+    legend/part.ts: [LegendAnchor, LegendEntry]
+    list.ts: [parts]
+    milestone/part.ts: [reached]
+    node/part.ts: [flowTones, lightNode]
+    operator/part.ts: [signs]
+    rating-glyph.ts: [ratingLevels]
+    shades.ts: [shades]
+    slice/part.ts: [numberedSliceSeries]
+    state-transition/part.ts: [StateSide, stateSides]
+    status-mark/part.ts: [states, stepStates]
+    text-layer.ts: [textBeside, textLayer]
+    tick-box/part.ts: [answers]
+    uml-end/part.ts: [ends, tips]
+  testing.ts:
+    avatar/part.ts: [avatarSizes, initialsOf]
+    define-part.ts: [definePart]
+    icon-badge/part.ts: [iconSizes]
+    logo/part.ts: [markShare]
+    picture-mask/part.ts: [maskShapes]
+    wedge.ts: [wedge]

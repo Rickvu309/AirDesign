@@ -1,5 +1,5 @@
-import { BlockPropertyError, choice, counts, keysOf, text, type Property } from "../../../block-props.js"
-import type { Child, LayoutFrame } from "../../../block-tree.js"
+import { BlockPropertyError, choice, counts, keysOf, text, type Property } from "../../../tree/index.js"
+import type { Child, LayoutFrame } from "../../../tree/index.js"
 import {
   bankDomains,
   bankStatus,
@@ -10,9 +10,9 @@ import {
   type Status,
   type Tone,
 } from "./sample.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import type { Kit } from "../../../parts/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const slide = counts({ domains: 4, capabilities: 8, subcapabilities: 16, rows: 6 })
 const poster = counts({ domains: 4, capabilities: 12, subcapabilities: 24, rows: 9 })

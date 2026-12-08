@@ -1,5 +1,5 @@
 import type { Color, ColorVar } from "@airdesign/doom"
-import { type TemplateNode, originBox } from "../block-tree.js"
+import { type TemplateNode, originBox } from "../tree/index.js"
 
 type PointLook = {
   readonly size: `{${string}}`

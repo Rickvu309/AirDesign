@@ -1,7 +1,7 @@
-import { BlockPropertyError, items, names, text } from "../../../block-props.js"
-import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { pairedFrame } from "../../../families/tables/table.js"
+import { BlockPropertyError, items, names, text } from "../../../tree/index.js"
+import { titleMeaning, withTitle } from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { pairedFrame } from "../../../families/tables/index.js"
 
 export const doAndDont = defineBlock({
   name: "do-and-dont",

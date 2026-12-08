@@ -1,7 +1,7 @@
-import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, text, counts } from "../../../block-props.js"
-import { type Child, columnFrame, noPadding, originBox } from "../../../block-tree.js"
-import type { Kit } from "../../../parts/define-part.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ setupSentences: 2, points: 3 })
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const

@@ -1,7 +1,7 @@
-import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../../../block-props.js"
-import { type Child, gridFrame, noPadding, originBox } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceLine } from "../../../families/charts/source-line.js"
+import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../../../tree/index.js"
+import { type Child, gridFrame, noPadding, originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceLine } from "../../../families/charts/index.js"
 
 type Figure = Item<"figure" | "label", "source" | "icon">
 

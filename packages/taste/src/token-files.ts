@@ -10,7 +10,7 @@ import {
   type VariableLayer,
 } from "@airdesign/doom"
 
-import { variableLayersOf } from "./variables.js"
+import { variableLayersOf } from "./variables/index.js"
 
 export type TokenTree = { readonly [key: string]: unknown }
 type Fields = Readonly<Record<string, unknown>>

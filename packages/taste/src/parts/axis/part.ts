@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { type LayoutFrame, type PartNode, columnFrame, rowFrame } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { type LayoutFrame, type PartNode, columnFrame, rowFrame } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { aligns } from "../text-layer.js"
 

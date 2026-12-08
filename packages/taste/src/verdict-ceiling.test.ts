@@ -2,7 +2,7 @@ import { expect, it } from "vitest"
 
 import { blocksByNeed } from "./catalog/block-list.js"
 import { formats } from "./index.js"
-import { filesDir, fs, nodePath } from "./package-files.js"
+import { filesDir, fs, nodePath } from "./variables/index.js"
 import { cards, sheetsOf } from "./testing/cards.js"
 import { verdictStandingFault } from "./testing/verdict-standing.js"
 import { auditSheet, verdictsOf } from "./testing/verdicts.js"

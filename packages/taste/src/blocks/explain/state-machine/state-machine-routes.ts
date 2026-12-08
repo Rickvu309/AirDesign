@@ -1,6 +1,6 @@
 import type { Point } from "@airdesign/doom"
-import { fixedFacts } from "../../../fixed-facts.js"
-import type { Kit } from "../../../parts/define-part.js"
+import { fixedFacts } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { stateSides, type StateSide } from "../../../parts/index.js"
 
 type Axis = "x" | "y"

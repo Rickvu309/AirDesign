@@ -14,7 +14,7 @@ vi.mock("./catalog/index.js", async (original) => {
   }
 })
 
-const { dataBlock } = await import("./families/kit/data-block.js")
+const { dataBlock } = await import("./families/kit/index.js")
 const { block, placementRules, startRules, style } = await import("./index.js")
 
 let minted = 0

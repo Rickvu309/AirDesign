@@ -3,7 +3,8 @@ import path from "node:path"
 import { parseSync, visitorKeys } from "oxc-parser"
 
 export const tasteDir = "packages/taste/src"
-export const factsFile = `${tasteDir}/fixed-facts.ts`
+export const treeDir = `${tasteDir}/tree`
+export const factsFile = `${treeDir}/fixed-facts.ts`
 export const variableFiles = "packages/taste/files/variables/"
 
 const propertyArguments = new Map([
@@ -210,7 +211,20 @@ export function definitionSources(root) {
       if (each.names.has(name)) return each.names.get(name)
     }
   }
-  const bindingFor = (node) => bindingOf(locations.get(node).scope, node.name)
+  const origin = ({ from, name } = {}) => {
+    const seen = new Set()
+    while (from !== undefined && !seen.has(`${from}:${name}`)) {
+      seen.add(`${from}:${name}`)
+      const entry = resolve(from)?.exports.get(name)
+      if (entry?.from === undefined) break
+      ;({ from, name } = entry)
+    }
+    return { from, name }
+  }
+  const bindingFor = (node) => {
+    const binding = bindingOf(locations.get(node).scope, node.name)
+    return binding?.from === undefined ? binding : { ...binding, ...origin(binding) }
+  }
   const globalName = (node, name) => node?.type === "Identifier" && node.name === name && !bindingFor(node)
   const mathCall = (node) =>
     node.type === "CallExpression" && node.callee.type === "MemberExpression" && globalName(node.callee.object, "Math")
@@ -218,11 +232,11 @@ export function definitionSources(root) {
   const constructorOf = (node) => {
     if (node.callee.type !== "Identifier") return undefined
     const { scope, file } = locations.get(node)
-    const { name, from } = bindingOf(scope, node.callee.name) ?? {}
+    const { name, from } = origin(bindingOf(scope, node.callee.name))
     if (file.where === factsFile && node.callee.name === "facts") return { data: [0], kind: "fact" }
-    if (file.where === `${tasteDir}/block-props.ts` && node.callee.name === "counts" && !from)
+    if (file.where === `${treeDir}/block-props.ts` && node.callee.name === "counts" && !from)
       return { data: [0], kind: "count" }
-    if (!from || path.posix.dirname(from) !== tasteDir) return undefined
+    if (!from || ![tasteDir, treeDir].includes(path.posix.dirname(from))) return undefined
     const property = propertyArguments.get(path.posix.basename(from).replace(/\.ts$/, ".js"))?.[name]
     if (property) return { ...property, kind: name === "counts" ? "count" : "data" }
   }

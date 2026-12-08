@@ -1,0 +1,48 @@
+dependencies:
+  [
+    packages/taste/src/families/charts,
+    packages/taste/src/families/kit,
+    packages/taste/src/parts,
+    packages/taste/src/tree,
+  ]
+enforce_folder_privacy: true
+visible_to:
+  [
+    packages/taste/src/families/plots,
+    packages/taste/src/families/maps,
+    packages/taste/src/families/time,
+    packages/taste/src/families/graphs,
+    packages/taste/src/families/zones,
+    packages/taste/src/families/pipelines,
+    packages/taste/src/families/services,
+    packages/taste/src/families/flows,
+    packages/taste/src/families/rows,
+  ]
+public: [index.ts]
+max_public_names: 39
+max_lines: 1011
+layout: ["*.ts"]
+door:
+  index.ts:
+    answer-marks.ts: [Answer, answerKey, answerMark, answerOf, readAnswer]
+    card-columns.ts: [CardRow, cardColumns]
+    heat-reading.ts: [heatReading]
+    rated-rows.ts: [ratedRows]
+    ruled-rows.ts: [ruledHeading, ruledRows, tableRow, underRule]
+    table-layout.ts: [Column, Grid, Padding, Space, gridOf, none, shared, stacked, tableGrid]
+    table-values.ts: [numberColumn]
+    table.ts:
+      [
+        RuledRow,
+        fitTableWidth,
+        headedGrid,
+        optionsBlock,
+        pairedFrame,
+        plottedRow,
+        readTable,
+        ruledGrid,
+        tableAdvice,
+        tableBlock,
+        tableFrame,
+        tableProps,
+      ]

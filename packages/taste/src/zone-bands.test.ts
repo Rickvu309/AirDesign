@@ -2,12 +2,12 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { resolvedTree } from "./catalog/index.js"
-import { zoneLayout, type ZonePart } from "./families/zones/zone-layout.js"
+import { zoneLayout, type ZonePart } from "./families/zones/index.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
-import { styles } from "./styles.js"
-import { type Format, formats, variablesOf } from "./variables.js"
+import { styles } from "./variables/index.js"
+import { type Format, formats, variablesOf } from "./variables/index.js"
 
 const measure = doom.measureWith({})
 

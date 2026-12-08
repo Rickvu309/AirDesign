@@ -11,7 +11,7 @@ import {
   text,
   type Property,
   type Schema,
-} from "../../block-props.js"
+} from "../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -20,7 +20,7 @@ import {
   columnFrame,
   noPadding,
   rowFrame,
-} from "../../block-tree.js"
+} from "../../tree/index.js"
 import type { Side } from "../beside.js"
 import { scaleKey, scaleKeyProps } from "../scale-key.js"
 import { definePart, type Kit } from "../define-part.js"

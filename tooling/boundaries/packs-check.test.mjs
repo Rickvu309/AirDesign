@@ -43,4 +43,17 @@ same(
   "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml; when a feature needs the names, say why in the pull request body (tooling/boundaries/packs-check.rule.md)",
 )
 
+same(
+  "a block that imports another block is told to share through a family",
+  findingLine({
+    rule: "unit",
+    file: "packages/taste/src/blocks/plan/a/block.ts",
+    line: 1,
+    column: 1,
+    fromPack: "packages/taste",
+    message: "unit a imports b from unit b",
+  }),
+  "packages/taste/src/blocks/plan/a/block.ts:1:1  unit  unit a imports b from unit b; a block shares code with another block through a family: move what both need into packages/taste/src/families/<family>/, the family whose name says what it draws (tooling/boundaries/packs-check.rule.md)",
+)
+
 console.log("packs-check tests passed")

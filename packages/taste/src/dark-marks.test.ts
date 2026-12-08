@@ -2,9 +2,9 @@ import * as doom from "@airdesign/doom"
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
-import { darkMarks } from "./families/rows/dark-marks.js"
-import { styles } from "./styles.js"
-import { formats } from "./variables.js"
+import { darkMarks } from "./families/rows/testing.js"
+import { styles } from "./variables/index.js"
+import { formats } from "./variables/index.js"
 
 const wcagNonTextContrast = 3
 const measure = doom.measureWith({})

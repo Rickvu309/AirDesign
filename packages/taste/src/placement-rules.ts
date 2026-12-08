@@ -2,7 +2,7 @@ import { colorVariable, numberVariable, type PlacementRules } from "@airdesign/d
 
 import core from "../files/variables/core.json" with { type: "json" }
 import { restyledBlocks } from "./restyled-blocks.js"
-import { variablesOf } from "./variables.js"
+import { variablesOf } from "./variables/index.js"
 
 export const placementRules: PlacementRules = {
   variables: variablesOf,

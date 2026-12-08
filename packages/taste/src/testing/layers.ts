@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { block } from "../catalog/index.js"
-import type { Format } from "../variables.js"
+import type { Format } from "../variables/index.js"
 import { sampleOf } from "./samples.js"
 
 export type Layer = {

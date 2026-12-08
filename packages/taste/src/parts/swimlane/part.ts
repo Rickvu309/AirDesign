@@ -1,7 +1,7 @@
-import { choice, emphasis, emphases, filled, text } from "../../block-props.js"
+import { choice, emphasis, emphases, filled, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
-import { columnFrame, originBox, rowFrame } from "../../block-tree.js"
+import { columnFrame, originBox, rowFrame } from "../../tree/index.js"
 
 export const swimlane = definePart({
   name: "swimlane",

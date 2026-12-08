@@ -1,8 +1,8 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, keysOf, names, type Series, series, text } from "../../../block-props.js"
-import { fixedFacts } from "../../../fixed-facts.js"
-import { type Child, plotFrame } from "../../../block-tree.js"
-import { isStrong, rampFill, type RampStep, rampSteps } from "../../../ramps.js"
+import { BlockPropertyError, choice, keysOf, names, type Series, series, text } from "../../../tree/index.js"
+import { fixedFacts } from "../../../tree/index.js"
+import { type Child, plotFrame } from "../../../tree/index.js"
+import { isStrong, rampFill, type RampStep, rampSteps } from "../../../tree/index.js"
 import {
   chartFrame,
   digitsOf,
@@ -10,9 +10,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../../families/charts/chart.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
-import { sourceProperty } from "../../../families/charts/source-line.js"
+} from "../../../families/charts/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { sourceProperty } from "../../../families/charts/index.js"
 
 const block = "diverging-bar"
 const half = 1 / 2

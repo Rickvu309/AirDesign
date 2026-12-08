@@ -1,4 +1,4 @@
-import { filesDir, fs, nodePath } from "../package-files.js"
+import { filesDir, fs, nodePath } from "../variables/index.js"
 import type { Sheet } from "./cards.js"
 import { answerIssues, type ImageDiff, imageHash, validImageDiff } from "./verdict-evidence.js"
 

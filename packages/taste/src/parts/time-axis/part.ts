@@ -1,5 +1,5 @@
-import { choice, emphasis, emphases, text } from "../../block-props.js"
-import { plotPart, columnFrame, originBox, rowFrame } from "../../block-tree.js"
+import { choice, emphasis, emphases, text } from "../../tree/index.js"
+import { plotPart, columnFrame, originBox, rowFrame } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 
 export const timeAxis = definePart({

@@ -1,15 +1,6 @@
-import {
-  BlockPropertyError,
-  choice,
-  type Emphasis,
-  focusIn,
-  items,
-  keysOf,
-  text,
-  counts,
-} from "../../../block-props.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
-import { defineBlock } from "../../../families/kit/define-block.js"
+import { BlockPropertyError, choice, type Emphasis, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import {
   monthOf,
   periodGrid,
@@ -19,8 +10,8 @@ import {
   rowsOf,
   timeGrid,
   wordsOf,
-} from "../../../families/time/month-periods.js"
-import type { Places, Span } from "../../../families/time/time-columns.js"
+} from "../../../families/time/index.js"
+import type { Places, Span } from "../../../families/time/index.js"
 
 const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const forms = ["regular", "compact"] as const

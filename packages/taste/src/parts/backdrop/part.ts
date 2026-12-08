@@ -1,4 +1,4 @@
-import { emphasis, emphases, picture, text } from "../../block-props.js"
+import { emphasis, emphases, picture, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { pictureFill } from "../picture-fill.js"
 
