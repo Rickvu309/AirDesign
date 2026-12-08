@@ -21,6 +21,8 @@ export const validateTable = (table) => {
     if (typeof generator.safe !== "boolean") refuse("say whether it is safe without a decision")
     if (!generator.safe && typeof generator.reason !== "string") refuse("say why it needs a decision")
     if (generator.safe && typeof generator.fix !== "function") refuse("give a safe generator a fix function")
+    if ((generator.whole ?? []).some((file) => !generator.writes.includes(file)))
+      refuse("list in whole only files it writes")
   }
   for (const generator of table)
     for (const need of generator.needs ?? [])

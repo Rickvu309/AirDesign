@@ -59,6 +59,23 @@ describe("the table", () => {
     for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
 
+  it("runs regen --check once, before the box that reuses its verdict for generated files", async () => {
+    const move = rowsOf("MOVE")
+    expect(move.findIndex(({ check }) => check === "regen")).toBeLessThan(
+      move.findIndex(({ check }) => check === "touches"),
+    )
+    let runs = 0
+    const exec = async () => {
+      runs += 1
+      return { status: 0, output: "regen --check: 7 fresh" }
+    }
+    const ctx = { ran: {}, exec }
+    const regen = move.find(({ check }) => check === "regen")
+    expect((await regen.run(ctx)).status).toBe("PASS")
+    expect((await regen.run({ ...ctx, exec: async () => ({ status: 1, output: "" }) })).status).toBe("PASS")
+    expect(runs).toBe(1)
+  })
+
   it("checks every drawing with skiair, and gives every command box a timeout", () => {
     expect(
       rowsOf("MOVE")

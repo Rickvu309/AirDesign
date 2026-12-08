@@ -6,7 +6,7 @@ import path from "node:path"
 import { test } from "node:test"
 import { checkSteps } from "../../scripts/check-steps.mjs"
 import { RegenError, orderGenerators } from "./engine.mjs"
-import { declaredDoors, generators } from "./generators.mjs"
+import { declaredDoors, generators, wholeOutputs } from "./generators.mjs"
 
 const byName = (name) => generators.find((generator) => generator.name === name)
 
@@ -34,6 +34,20 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
       ["timing-records", false],
     ],
   )
+})
+
+test("whole lists only files a clean check proves regen would leave as they are, never one it writes in part or checks loosely", () => {
+  assert.ok(wholeOutputs.includes("docs/packs.md"))
+  assert.ok(wholeOutputs.includes("packages/taste/src/parts/list.ts"))
+  assert.ok(wholeOutputs.includes("packages/doom/src/index.ts"))
+  for (const loose of [
+    "packages/taste/files/blocks/names.json",
+    "packwerk.yml",
+    "pnpm-lock.yaml",
+    ".agents/skills/verify-airdesign/features/README.md",
+    ...byName("timing-records").writes,
+  ])
+    assert.ok(!wholeOutputs.includes(loose), loose)
 })
 
 const repo = (ceiling, entries) => {

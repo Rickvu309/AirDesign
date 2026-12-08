@@ -38,6 +38,7 @@ test("a circle of needs, an unknown need and a repeated name are refused with th
   assert.throws(() => orderGenerators([stub("a"), stub("a")]), /unique name/)
   assert.throws(() => orderGenerators([stub("a", { safe: false })]), /say why it needs a decision/)
   assert.throws(() => orderGenerators([stub("a", { fix: undefined })]), /fix function/)
+  assert.throws(() => orderGenerators([stub("a", { whole: ["out/b.txt"] })]), /list in whole only files it writes/)
 })
 
 test("a plain run picks the generators whose inputs or outputs changed, and every one that needs a decision", () => {

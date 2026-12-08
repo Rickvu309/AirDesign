@@ -63,6 +63,21 @@ test("a new block file is listed under its need and its name kept after one writ
   }
 })
 
+test("a catalog list one byte off what the block files define is stale", () => {
+  const { root, write, read } = scratch()
+  try {
+    writeCatalog(root)
+    const list = `${blockFolder}/by-need/plan.ts`
+    write(list, `${read(list)} `)
+    assert.deepEqual(
+      catalogStale(root).map(({ file }) => file),
+      [list],
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test("a block file that does not export its own name is refused with the fix", () => {
   const { root, write } = scratch()
   try {

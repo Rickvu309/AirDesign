@@ -1,9 +1,17 @@
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { modesChangedIn, onlyRewrites, renamesIn, rewritten, unexplained } from "./prove-touches.mjs"
+import {
+  madeFiles,
+  modesChangedIn,
+  onlyRewrites,
+  renamesIn,
+  rewritten,
+  touches,
+  unexplained,
+} from "./prove-touches.mjs"
 
 const globs = ["apps/web/.oxlintrc.json", "specs/*/covers.json", "scripts/*.mjs"]
 const moves = [["apps/web/src/editor/editor-chrome.tsx", "apps/web/src/editor/slide-list/editor-chrome.tsx"]]
@@ -110,7 +118,11 @@ describe("judging a real diff", () => {
 
   it("passes the cited file a move rewrote", () => {
     const ctx = moved()
-    expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({ explained: ["apps/web/.oxlintrc.json"], left: [] })
+    expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({
+      explained: ["apps/web/.oxlintrc.json"],
+      generated: [],
+      left: [],
+    })
   })
 
   it("still fails a cited file with one more change, and any file that is not cited", () => {
@@ -120,6 +132,7 @@ describe("judging a real diff", () => {
     })
     expect(unexplained(ctx, ["apps/web/.oxlintrc.json", "scripts/other.mjs"])).toEqual({
       explained: [],
+      generated: [],
       left: [
         { file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes more than the moved paths" },
         { file: "scripts/other.mjs", why: "scripts/other.mjs is not on packwerk.yml's cited list" },
@@ -131,7 +144,138 @@ describe("judging a real diff", () => {
     const ctx = moved(() => chmodSync(path.join(repo, "apps/web/.oxlintrc.json"), 0o755))
     expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({
       explained: [],
+      generated: [],
       left: [{ file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes its file mode" }],
     })
+  })
+})
+
+describe("a generated file outside the named packs", () => {
+  let repo
+  afterEach(() => rmSync(repo, { recursive: true, force: true }))
+
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
+    writeFileSync(path.join(repo, file), text)
+  }
+  const page = "docs/packs.md"
+
+  const regenerated = (extra) => {
+    repo = mkdtempSync(path.join(os.tmpdir(), "prove-made-"))
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    write("packwerk.yml", "cited: []\n")
+    write(page, "# Packs\n")
+    write("docs/glossary.md", "# Words\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    const base = git("rev-parse", "HEAD")
+    write(page, "# Packs\n\n- editor/deck-session\n")
+    extra?.()
+    git("add", "-A")
+    git("commit", "-q", "-m", "move")
+    return { repo, base }
+  }
+  const made = (fresh) => ({ fresh, whole: new Set([page]) })
+
+  it("passes a generated file when regen --check is clean", () => {
+    const ctx = regenerated()
+    expect(unexplained(ctx, [page], made(true))).toEqual({ explained: [], generated: [page], left: [] })
+  })
+
+  it("fails a generated file edited by hand or left stale, since regen --check then fails", () => {
+    const ctx = regenerated()
+    expect(unexplained(ctx, [page], made(false)).left).toEqual([
+      { file: page, why: `${page} is generated, and regen --check did not pass` },
+    ])
+  })
+
+  it("fails a file beside a generated one, and a file no generator in the table writes", () => {
+    const ctx = regenerated(() => {
+      write("docs/glossary.md", "# Words\n\nmore\n")
+      write("docs/other.md", "# Other\n")
+    })
+    expect(unexplained(ctx, ["docs/glossary.md", "docs/other.md"], made(true)).left).toEqual([
+      { file: "docs/glossary.md", why: "docs/glossary.md is not on packwerk.yml's cited list" },
+      { file: "docs/other.md", why: "docs/other.md is not on packwerk.yml's cited list" },
+    ])
+  })
+
+  it("fails a generated file whose mode changed, even when its text is fresh", () => {
+    const ctx = regenerated(() => chmodSync(path.join(repo, page), 0o755))
+    expect(unexplained(ctx, [page], made(true)).left).toEqual([{ file: page, why: `${page} changes its file mode` }])
+  })
+
+  it("fails a generated file the change removed", () => {
+    const ctx = regenerated(() => rmSync(path.join(repo, page)))
+    expect(unexplained(ctx, [page], made(true)).left).toEqual([{ file: page, why: `${page} was removed` }])
+  })
+})
+
+describe("what the box counts as generated in this repository", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "../../../..")
+
+  it("asks regen only when a stray file is generated, and reads its verdict", async () => {
+    let asked = 0
+    const regen = async () => {
+      asked += 1
+      return { status: "PASS" }
+    }
+    const ctx = { repo: repoRoot, regen }
+    expect((await madeFiles(ctx, ["docs/glossary.md"])).fresh).toBe(false)
+    expect(asked).toBe(0)
+    expect((await madeFiles(ctx, ["docs/packs.md"])).fresh).toBe(true)
+    expect(asked).toBe(1)
+    const failed = await madeFiles({ repo: repoRoot, regen: async () => ({ status: "FAIL" }) }, ["docs/packs.md"])
+    expect(failed.fresh).toBe(false)
+  })
+
+  it("counts the packs page and each door as generated, and not names.json, which keeps hand renames", async () => {
+    const { whole } = await madeFiles({ repo: repoRoot }, [])
+    expect(whole.has("docs/packs.md")).toBe(true)
+    expect(whole.has("packages/doom/src/index.ts")).toBe(true)
+    expect(whole.has("packages/taste/files/blocks/names.json")).toBe(false)
+    expect(whole.has("packwerk.yml")).toBe(false)
+  })
+})
+
+describe("--base at a branch tip", () => {
+  let repo
+  afterEach(() => rmSync(repo, { recursive: true, force: true }))
+
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
+    writeFileSync(path.join(repo, file), text)
+  }
+  const bin = path.resolve(import.meta.dirname, "../../../../node_modules/.bin/ts-packwerk")
+  const exec = async ([, args]) => {
+    const ran = spawnSync(bin, args.slice(3), { cwd: repo, encoding: "utf8" })
+    return { status: ran.status, output: `${ran.stdout}${ran.stderr}` }
+  }
+
+  it("compares cited files with the fork, the same commit the changed files are listed from", async () => {
+    repo = mkdtempSync(path.join(os.tmpdir(), "prove-fork-"))
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    write("packwerk.yml", 'include:\n  - "packs/**/*.ts"\ncited:\n  - "lint.json"\n')
+    write("packs/a/pack.yml", "public: []\n")
+    write("packs/a/chrome.ts", `export const chrome = ${JSON.stringify("x".repeat(200))}\n`)
+    write("lint.json", lint("packs/a/chrome.ts"))
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    git("switch", "-q", "-c", "move")
+    git("mv", "packs/a/chrome.ts", "packs/a/chrome-bar.ts")
+    write("lint.json", lint("packs/a/chrome-bar.ts"))
+    git("commit", "-qam", "move")
+    git("switch", "-q", "main")
+    write("lint.json", lint("packs/a/chrome.ts", 3))
+    git("commit", "-qam", "main moves on")
+    git("switch", "-q", "move")
+    const verdict = await touches({ repo, base: "main", packs: ["packs/a"], exec })
+    expect(verdict).toEqual({ status: "PASS", evidence: "2 files in packs/a; path rewrites only in lint.json" })
   })
 })

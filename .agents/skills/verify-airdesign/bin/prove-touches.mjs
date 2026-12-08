@@ -58,8 +58,10 @@ export const onlyRewrites = ({ file, base, head, moves, globs }) => {
   return undefined
 }
 
-export const unexplained = (ctx, files) => {
-  if (files.length === 0) return { explained: [], left: [] }
+const noneMade = { fresh: false, whole: new Set() }
+
+export const unexplained = (ctx, files, made = noneMade) => {
+  if (files.length === 0) return { explained: [], generated: [], left: [] }
   const git = (args) =>
     execFileSync("git", args, {
       cwd: ctx.repo,
@@ -78,15 +80,31 @@ export const unexplained = (ctx, files) => {
     }
   }
   const explained = []
+  const generated = []
   const left = []
   for (const file of files) {
+    const isMade = made.whole.has(file)
     const why = modes.has(file)
       ? `${file} changes its file mode`
-      : onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
-    if (why === undefined) explained.push(file)
-    else left.push({ file, why })
+      : isMade
+        ? at("HEAD", file) === undefined
+          ? `${file} was removed`
+          : made.fresh
+            ? undefined
+            : `${file} is generated, and regen --check did not pass`
+        : onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
+    if (why !== undefined) left.push({ file, why })
+    else if (isMade) generated.push(file)
+    else explained.push(file)
   }
-  return { explained, left }
+  return { explained, generated, left }
+}
+
+export const madeFiles = async (ctx, strays) => {
+  const { wholeOutputs } = await import("../../../../tooling/regen/generators.mjs")
+  const whole = new Set(wholeOutputs)
+  const fresh = strays.some((file) => whole.has(file)) && (await ctx.regen?.())?.status === "PASS"
+  return { fresh, whole }
 }
 
 const touchesCommand = (base) => ["pnpm", ["--silent", "exec", "ts-packwerk", "touches", "--base", base]]
@@ -96,7 +114,8 @@ export const touches = async (ctx) => {
   const known = new Set((await loadWorkspace(ctx.repo)).packs.map(({ name }) => name))
   const unknown = ctx.packs.filter((name) => !known.has(name))
   if (unknown.length > 0) return { status: "FAIL", evidence: `--packs names no pack: ${unknown.join(", ")}` }
-  const [command, args] = touchesCommand(ctx.base)
+  const fork = execFileSync("git", ["merge-base", ctx.base, "HEAD"], { cwd: ctx.repo, encoding: "utf8" }).trim()
+  const [command, args] = touchesCommand(fork)
   const ran = await ctx.exec([command, [...args, "--json"]])
   const json = ran.output.slice(ran.output.indexOf("{"))
   if (ran.status !== 0 || !json.startsWith("{")) return { status: "NOT RUN", evidence: `touches: ${tail(ran.output)}` }
@@ -105,7 +124,8 @@ export const touches = async (ctx) => {
   const filesOf = ({ public: open, private: closed }) => [...open, ...closed]
   const extra = packs.filter(({ pack }) => !named.has(pack))
   const strays = [...outside, ...extra.flatMap(filesOf)]
-  const { explained, left } = unexplained(ctx, strays)
+  const made = await madeFiles(ctx, strays)
+  const { explained, generated, left } = unexplained({ ...ctx, base: fork }, strays, made)
   const leftOver = new Set(left.map(({ file }) => file))
   const stillOutside = outside.filter((file) => leftOver.has(file))
   const stillExtra = extra.filter((pack) => filesOf(pack).some((file) => leftOver.has(file)))
@@ -118,8 +138,9 @@ export const touches = async (ctx) => {
     }
   const inNamed = packs.filter(({ pack }) => named.has(pack))
   const rewrites = explained.length > 0 ? `; path rewrites only in ${explained.join(", ")}` : ""
+  const regenerated = generated.length > 0 ? `; generated, with regen --check clean: ${generated.join(", ")}` : ""
   return {
     status: "PASS",
-    evidence: `${String(inNamed.flatMap(filesOf).length)} files in ${inNamed.map(({ pack }) => pack).join(", ") || "no pack"}${rewrites}`,
+    evidence: `${String(inNamed.flatMap(filesOf).length)} files in ${inNamed.map(({ pack }) => pack).join(", ") || "no pack"}${rewrites}${regenerated}`,
   }
 }
