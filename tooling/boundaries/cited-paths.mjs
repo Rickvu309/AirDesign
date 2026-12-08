@@ -7,7 +7,7 @@ import { timingRecords } from "../timings/timings.mjs"
 
 export const glossaryFile = "tooling/oxlint-plugin-airdesign/glossary.json"
 
-const records = [/(^|\/)[\w-]*fixtures\//, /^docs\/adr\//, /^scripts\/red-main-drill\.mjs$/]
+const records = [/(^|\/)[\w-]*fixtures\//, /^docs\/adr\//, /^tooling\/red-main\/red-main-drill\.mjs$/]
 const measuredRecords = timingRecords.map(({ record }) => record)
 
 export const citesPaths = (file) => !records.some((record) => record.test(file)) && !measuredRecords.includes(file)

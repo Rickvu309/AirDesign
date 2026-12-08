@@ -139,7 +139,7 @@ jobs:
       - if: failure() && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/red-main.sh
+        run: bash tooling/red-main/red-main.sh
   design-findings:
     needs: [changes, check]
     if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.design != 'false' }}

@@ -1,10 +1,10 @@
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { failedTests } from "./failed-tests.mjs"
+import { failedTests } from "../../scripts/failed-tests.mjs"
 import { drillGreenRerun } from "./green-rerun-drill.mjs"
 import { fileAddedBetween, greenRerun, rerunCommand, rerunResult } from "./green-rerun.mjs"
-import { replayVariable } from "./property-seed.mjs"
+import { replayVariable } from "../../scripts/property-seed.mjs"
 import { logs, root, same } from "./red-main-replay.mjs"
 
 const replay = { seed: -1896601759, path: "90:0:0:0:0:0:2:2:2:2:3:4:4:4:2:2:1:2:1:1:3:3:1:1:1" }

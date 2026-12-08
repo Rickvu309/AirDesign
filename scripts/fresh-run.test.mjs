@@ -1,6 +1,6 @@
 import { attributionLine } from "./commit-authors.mjs"
 import { failedTests } from "./failed-tests.mjs"
-import { history, logs } from "./red-main-replay.mjs"
+import { history, logs } from "../tooling/red-main/red-main-replay.mjs"
 import { freshRunMark, outsideTheDiff } from "./fresh-run.mjs"
 import { followPull } from "./land-follow.mjs"
 import { fixture, mainRules, ok, same } from "./land-harness.mjs"

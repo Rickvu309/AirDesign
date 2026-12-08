@@ -18,9 +18,9 @@ const toolFiles = new Set([
   "tooling/new-package/new-package.mjs",
   "tooling/deploy/production-commit.mjs",
   "scripts/pull-edit.mjs",
-  "scripts/red-main-revert.mjs",
-  "scripts/red-main-verdict.mjs",
-  "scripts/red-main.sh",
+  "tooling/red-main/red-main-revert.mjs",
+  "tooling/red-main/red-main-verdict.mjs",
+  "tooling/red-main/red-main.sh",
   "tooling/worktrees/worktrees.mjs",
 ])
 const judgeFolders = [".github/workflows/", ".github/actions/", "scripts/", "tooling/"]

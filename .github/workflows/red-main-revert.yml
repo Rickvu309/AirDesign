@@ -63,7 +63,7 @@ jobs:
           GIT_AUTHOR_EMAIL: 193299474+quanvu309@users.noreply.github.com
           GIT_COMMITTER_NAME: Quan Vu
           GIT_COMMITTER_EMAIL: 193299474+quanvu309@users.noreply.github.com
-        run: node scripts/red-main-revert.mjs
+        run: node tooling/red-main/red-main-revert.mjs
 
   green-rerun-drill:
     name: green-rerun-drill
@@ -87,4 +87,4 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           RERUN_RUN: ${{ inputs.rerun_run }}
-        run: node scripts/green-rerun-drill.mjs "$RERUN_RUN"
+        run: node tooling/red-main/green-rerun-drill.mjs "$RERUN_RUN"

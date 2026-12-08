@@ -1,4 +1,4 @@
-import { bodyFaults } from "./pr-body.mjs"
+import { bodyFaults } from "../../scripts/pr-body.mjs"
 import {
   decideIn,
   history,

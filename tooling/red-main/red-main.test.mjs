@@ -9,7 +9,7 @@ const same = (what, actual, expected) => {
     throw new Error(`${what}\n${JSON.stringify(actual, null, 1)}\n${JSON.stringify(expected, null, 1)}`)
   }
 }
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const repository = "Rickvu309/AirDesign"
 
 const fakeBin = fs.mkdtempSync(path.join(os.tmpdir(), "red-main-"))
@@ -20,7 +20,7 @@ fs.writeFileSync(
 )
 const redMainSays = (body, { open = true, existingOnly = false } = {}) => {
   const log = path.join(fakeBin, `log-${body.length}`)
-  const run = spawnSync("bash", [path.join(root, "scripts/red-main.sh")], {
+  const run = spawnSync("bash", [path.join(root, "tooling/red-main/red-main.sh")], {
     encoding: "utf8",
     input: "",
     env: {
