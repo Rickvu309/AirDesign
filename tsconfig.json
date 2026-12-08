@@ -28,6 +28,7 @@
     "scripts/**/*.ts",
     "scripts/**/*.mts",
     "tooling/source-checks/**/*.ts",
+    "tooling/vitest/**/*.mts",
     "tests",
     "*.ts",
     "*.mts"

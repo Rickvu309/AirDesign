@@ -3,9 +3,9 @@ import path from "node:path"
 import { defineConfig } from "vitest/config"
 import { commitVariable } from "./scripts/property-seed.mjs"
 import { requirePinnedNode } from "./scripts/node-version.cjs"
-import { sourceOnly } from "./scripts/source-only.mjs"
+import { sourceOnly } from "./tooling/vitest/source-only.mjs"
 import LongestFirst from "./scripts/vitest-longest-first.mjs"
-import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./scripts/local-vitest-guard.mjs"
+import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./tooling/vitest/local-vitest-guard.mjs"
 import { testFilesByProject } from "./scripts/unit-test-files.mjs"
 
 requirePinnedNode()
@@ -43,7 +43,7 @@ const alias = [
   },
   {
     find: /^fast-check$/,
-    replacement: path.join(import.meta.dirname, "scripts/property-count.mjs"),
+    replacement: path.join(import.meta.dirname, "tooling/vitest/property-count.mjs"),
   },
 ]
 
@@ -59,7 +59,7 @@ export default defineConfig({
     sequence: { sequencer: LongestFirst },
     allowOnly: !process.env.CI,
     env: commit === "" ? {} : { [commitVariable]: commit },
-    setupFiles: ["scripts/vitest-clean-environment.mjs", "scripts/vitest-assertions.mjs"],
+    setupFiles: ["tooling/vitest/vitest-clean-environment.mjs", "tooling/vitest/vitest-assertions.mjs"],
     reporters: ["default", "scripts/vitest-metrics.mjs"],
     projects: [
       {
@@ -78,7 +78,7 @@ export default defineConfig({
             "apps/api/src/testing/postgres-setup.ts",
             "apps/api/src/platform/testing/painted-font-setup.ts",
           ],
-          setupFiles: ["scripts/vitest-api-database.mjs"],
+          setupFiles: ["tooling/vitest/vitest-api-database.mjs"],
         },
       },
       {
@@ -86,7 +86,7 @@ export default defineConfig({
         test: {
           name: "render",
           environment: "jsdom",
-          setupFiles: ["scripts/vitest-act-environment.mjs"],
+          setupFiles: ["tooling/vitest/vitest-act-environment.mjs"],
           include: testFiles.render,
         },
       },

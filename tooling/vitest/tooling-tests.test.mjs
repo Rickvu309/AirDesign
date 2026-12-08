@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { ciSecondsLimit, limitFor, runToolingTests, timed, toolingTests } from "./tooling-tests.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-tooling-tests-"))
 execFileSync("git", ["init", "-q"], { cwd: root })

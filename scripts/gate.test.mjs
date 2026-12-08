@@ -422,7 +422,7 @@ same(
 same("the script-tests step runs only the chosen files", ofName(full, "script-tests"), [
   "script-tests",
   "node",
-  ["scripts/tooling-tests.mjs", "scripts/land.test.mjs"],
+  ["tooling/vitest/tooling-tests.mjs", "scripts/land.test.mjs"],
 ])
 same(
   "a taste or Doom change checks the drawings it reaches if few, an editor change none, and ci every drawing",

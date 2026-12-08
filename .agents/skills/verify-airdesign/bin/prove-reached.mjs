@@ -104,7 +104,7 @@ export async function reachedFiles(ctx) {
     .filter(Boolean)
   const { changeMap, readChangeGraph } = await fromRepo(ctx.repo, "scripts/change-map.mjs")
   const { unitTestFiles } = await fromRepo(ctx.repo, "scripts/unit-test-files.mjs")
-  const { toolingTests } = await fromRepo(ctx.repo, "scripts/tooling-tests.mjs")
+  const { toolingTests } = await fromRepo(ctx.repo, "tooling/vitest/tooling-tests.mjs")
   const unit = new Set(unitTestFiles(ctx.repo))
   const tool = new Set(toolingTests(ctx.repo))
   const listedTests = new Set(answer.tests)

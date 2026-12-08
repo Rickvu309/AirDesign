@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const self = fileURLToPath(import.meta.url)
-const root = path.resolve(path.dirname(self), "..")
+const root = path.resolve(path.dirname(self), "..", "..")
 const mutatedPackages = ["packages/doom/src"]
 const workers = 4
 const listedSurvivors = 50
@@ -62,7 +62,7 @@ const runMutants = async (targets) => {
     mutate: [...targets.map(sourcePattern), "!**/*.test.ts"],
     plugins: ["@stryker-mutator/vitest-runner"],
     testRunner: "vitest",
-    vitest: { configFile: "scripts/mutation.vitest.config.mts", related: true },
+    vitest: { configFile: "tooling/vitest/mutation.vitest.config.mts", related: true },
     coverageAnalysis: "perTest",
     concurrency: workers,
     reporters: [],

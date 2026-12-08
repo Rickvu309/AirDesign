@@ -9,8 +9,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const workflowFile = path.join(root, ".github/workflows/ci.yml")
 
 const workflow = parse(fs.readFileSync(workflowFile, "utf8"))
-const mutation = workflow.jobs.mutation.steps.find((step) => (step.run ?? "").includes("scripts/check-mutation.mjs"))
-const command = "node scripts/check-mutation.mjs --changed-from HEAD^1"
+const mutation = workflow.jobs.mutation.steps.find((step) =>
+  (step.run ?? "").includes("tooling/vitest/check-mutation.mjs"),
+)
+const command = "node tooling/vitest/check-mutation.mjs --changed-from HEAD^1"
 same("the mutation step runs the mutation check once", mutation.run.split(command).length, 2)
 
 const exitOf = (code) =>

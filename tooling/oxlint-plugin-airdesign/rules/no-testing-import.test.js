@@ -145,7 +145,7 @@ expectAccepts(
 )
 expectAccepts(
   "a script may wire the api harness",
-  "scripts/vitest-api-database.mjs",
+  "tooling/vitest/vitest-api-database.mjs",
   `import { harness } from "../apps/api/src/testing/harness.ts"\n`,
   rule,
 )

@@ -225,7 +225,7 @@ jobs:
         run: |
           code=0
           log=$(mktemp)
-          timeout --kill-after=30s 30m node scripts/check-mutation.mjs --changed-from HEAD^1 > "$log" 2>&1 || code=$?
+          timeout --kill-after=30s 30m node tooling/vitest/check-mutation.mjs --changed-from HEAD^1 > "$log" 2>&1 || code=$?
           cat "$log"
           if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
             echo "mutation stopped at its 30 minute limit with no total. It blocks nothing."

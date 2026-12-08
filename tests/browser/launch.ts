@@ -7,7 +7,7 @@ import { onCi, workerOverrideName, workerRefusal } from "../browser-workers.ts"
 const browserHelper = join(process.cwd(), ".agents/skills/verify-airdesign/bin/browser.mjs")
 
 export default async function launch(config: FullConfig): Promise<void> {
-  const { stripInherited } = await import("../../scripts/test-environment.mjs")
+  const { stripInherited } = await import("../../tooling/vitest/test-environment.mjs")
   stripInherited(process.env)
   const refusal = workerRefusal({
     workers: config.workers,

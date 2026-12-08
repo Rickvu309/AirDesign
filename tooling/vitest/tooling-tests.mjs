@@ -2,12 +2,12 @@ import { spawn } from "node:child_process"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { onCi } from "./check-steps.mjs"
+import { onCi } from "../../scripts/check-steps.mjs"
 import { cleanEnvironment } from "./test-environment.mjs"
-import { requirePinnedNode } from "./node-version.cjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { requirePinnedNode } from "../../scripts/node-version.cjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 export const toolingTests = (folder) => [
   "tooling/oxlint-plugin-airdesign/run-tests.js",

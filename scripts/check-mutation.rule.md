@@ -1,3 +1,0 @@
-# Planted faults on changed code are reported
-
-The `mutation` job runs `scripts/check-mutation.mjs`; it warns about survivors and blocks nothing. A crash fails the job and a time limit only warns (`scripts/ci-crashes.test.mjs`).

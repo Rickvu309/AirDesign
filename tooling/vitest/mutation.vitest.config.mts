@@ -1,5 +1,5 @@
 import { mergeConfig } from "vitest/config"
-import checkedConfig from "../vitest.config.mts"
+import checkedConfig from "../../vitest.config.mts"
 
 const instrumentedTestTimeoutMilliseconds = 60_000
 

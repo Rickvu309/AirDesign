@@ -14,7 +14,7 @@ const same = (name, actual, expected) => {
   }
 }
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const inventory = [
   "apps/api/src/oauth.test.ts",
