@@ -1,4 +1,4 @@
-import { bytesOf, limits } from "../model/index.js"
+import { limits } from "../model/index.js"
 
 import {
   type Definition,
@@ -44,6 +44,9 @@ function fields(raw: unknown, field: string, required: readonly string[], option
 
 const text = (raw: unknown, field: string, empty = false): string =>
   typeof raw === "string" && (empty || raw.trim() !== "") ? raw : refuse("definition", field, { code: "text" })
+
+const short = (value: string, field: string): string =>
+  value.length > limits.valueBytes ? refuse("definition", field, { code: "bytes", most: limits.valueBytes }) : value
 
 function whole(raw: unknown, field: string, least: number): number {
   if (typeof raw === "number" && Number.isInteger(raw) && raw >= least) return raw
@@ -115,13 +118,14 @@ function readExpr(record: Readonly<Record<string, unknown>>, field: string, cont
   if (operator === "$item" && record.$item !== true) refuse("definition", at(field, "$item"), oneOf([true]))
   if (operator === "$index" && record.$index !== 0 && record.$index !== 1)
     refuse("definition", at(field, "$index"), oneOf([0, 1]))
-  if (operator === "$format") text(record.$format, at(field, "$format"))
+  if (operator === "$format") short(text(record.$format, at(field, "$format")), at(field, "$format"))
   if (!context.repeat && (operator === "$item" || operator === "$index" || operator === "$format"))
     refuse("definition", at(field, operator), { code: "inside-repeat" })
   if (operator === "$length") inside("$length")
   if (operator !== "$match") return
   const cases = recordOf(record.cases) ?? refuse("definition", at(field, "cases"), { code: "object" })
-  for (const key of Object.keys(cases)) readValue(cases[key], at(at(field, "cases"), key), context, depth + 1)
+  for (const key of Object.keys(cases))
+    readValue(cases[short(key, at(field, "cases"))], at(at(field, "cases"), key), context, depth + 1)
   if (typeof record.$match !== "string") return inside("$match")
   const slot = slotNamed(context, record.$match, at(field, "$match"))
   const missing = slot.type === "choice" ? slot.options.filter((option) => !Object.hasOwn(cases, option)) : []
@@ -152,9 +156,7 @@ function readWhen(raw: unknown, field: string, context: Context): void {
     return void slotNamed(context, fields(record, field, ["present"]).present, at(field, "present"))
   const test = Object.hasOwn(record, "isNot") ? "isNot" : "is"
   const slot = slotNamed(context, fields(record, field, ["slot", test]).slot, at(field, "slot"))
-  const compared = text(record[test], at(field, test), true)
-  if (compared.length > limits.valueBytes || bytesOf(compared) > limits.valueBytes)
-    refuse("definition", at(field, test), { code: "bytes", most: limits.valueBytes })
+  const compared = short(text(record[test], at(field, test), true), at(field, test))
   if (slot.type === "choice" && !slot.options.includes(compared))
     refuse("definition", at(field, test), oneOf(slot.options))
 }

@@ -165,9 +165,28 @@ describe("readDefinition", () => {
       { code: "bytes", most: limits.valueBytes },
     ],
     [
-      "an isNot longer than any text a slot can hold, counted in bytes",
-      withChild({ type: "shape", name: "Row", $when: { slot: "title", isNot: "é".repeat(limits.valueBytes / 2 + 1) } }),
+      "an isNot longer than any text a slot can hold",
+      withChild({ type: "shape", name: "Row", $when: { slot: "title", isNot: "é".repeat(limits.valueBytes + 1) } }),
       "root.children[0].$when.isNot",
+      { code: "bytes", most: limits.valueBytes },
+    ],
+    [
+      "a $format longer than any text a slot can hold",
+      withChild({
+        $repeat: "points",
+        key: ".",
+        node: { type: "shape", name: { $format: "x".repeat(limits.valueBytes + 1) } },
+      }),
+      "root.children[0].node.name.$format",
+      { code: "bytes", most: limits.valueBytes },
+    ],
+    [
+      "a $match case longer than any text a slot can hold",
+      withChild({
+        type: "shape",
+        name: { $match: "title", cases: { short: "a", ["x".repeat(limits.valueBytes + 1)]: "b" } },
+      }),
+      "root.children[0].name.cases",
       { code: "bytes", most: limits.valueBytes },
     ],
     [
@@ -201,8 +220,15 @@ describe("readDefinition", () => {
     expect(readDefinition(raw, parts)).toEqual({ refused: "definition", field, expect: wanted })
   })
 
-  it(`reads a $when compared with text of exactly ${String(limits.valueBytes)} bytes`, () => {
-    const raw = withChild({ type: "shape", name: "Row", $when: { slot: "title", is: "x".repeat(limits.valueBytes) } })
+  it(`reads a $when, $format and $match case of exactly ${String(limits.valueBytes)} characters`, () => {
+    const most = "x".repeat(limits.valueBytes)
+    const raw = withRoot({
+      ...base.root,
+      children: [
+        { type: "shape", name: { $match: "title", cases: { [most]: "b" } }, $when: { slot: "title", is: most } },
+        { $repeat: "points", key: ".", node: { type: "shape", name: { $format: most } } },
+      ],
+    })
     expect(readDefinition(raw, parts)).toBe(raw)
   })
 
