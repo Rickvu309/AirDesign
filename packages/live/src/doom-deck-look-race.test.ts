@@ -236,15 +236,11 @@ it("leaves a hand write that lands before the heal as it was", async () => {
   inFlight.before = async () => {
     inFlight.before = async () => {
       const held = await remote.open({ deck: "replay" })
-      if (!held.ok) throw new Error("no deck")
+      const base = held.ok ? held.fold.revs.get(frame)?.get("bound") : undefined
+      if (base === undefined) throw new Error("no bound frame")
       const writes: readonly doom.Write[] = [
         { node: frame, prop: "radius", value: 7 },
-        {
-          node: frame,
-          prop: "bound",
-          value: { "box.w": "layout.region.body.w" },
-          base: held.fold.revs.get(frame)?.get("bound"),
-        },
+        { node: frame, prop: "bound", value: { "box.w": "layout.region.body.w" }, base },
       ]
       const author = { kind: "person", id: "agent" } as const
       expect(await remote.edit({ deck: "replay", edit: { once: "hand", author, writes } })).toMatchObject({ ok: true })
