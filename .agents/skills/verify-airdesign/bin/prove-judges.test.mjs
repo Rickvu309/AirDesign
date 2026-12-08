@@ -27,8 +27,10 @@ const format = (text, cwd = checkout) =>
     input: text,
     encoding: "utf8",
   })
-const body = "export const one = 1\nexport const two = 2\nexport const three = 3\nexport const four = 4\n"
-const gate = (timings = "./timings.mjs") => `import "${timings}"\n${body}`
+const body =
+  "export const one = 1\nexport const two = 2\nexport const three = 3\nexport const four = 4\nexport const five = 5\nexport const six = 6\nexport const seven = 7\nexport const eight = 8\n"
+const gate = (timings = "./timings.mjs", root = '".."') =>
+  `import "${timings}"\nexport const root = path.resolve(import.meta.dirname, ${root})\n${body}`
 const proveAt = (land = "scripts/land-pull.mjs", gatePath = "scripts/gate.mjs") =>
   `import "../../../../${land}"\nconst boxes = [["pnpm", ["check:boundaries"]], "${gatePath}"]\n`
 
@@ -84,7 +86,7 @@ describe("a change to what judges it", () => {
     write("packwerk.yml", cited("scripts/*.mjs", "apps/web/src/b.tsx"))
   }
 
-  const moveGate = (text = gate("../../scripts/timings.mjs")) => {
+  const moveGate = (text = gate("../../scripts/timings.mjs", '"..", ".."')) => {
     mkdirSync(path.join(repo, "tooling/gate"), { recursive: true })
     git("mv", "scripts/gate.mjs", "tooling/gate/gate.mjs")
     write("tooling/gate/gate.mjs", text)
@@ -249,6 +251,21 @@ describe("a change to what judges it", () => {
       () => moveGate(gate("../../scripts/timings")),
       "tooling/gate/gate.mjs is part of the code that judges this change",
     ],
+    [
+      "a moved judge whose repo root was left as it was, so it names the judge's new folder",
+      () => moveGate(gate("../../scripts/timings.mjs")),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
+    [
+      "a moved judge whose repo root now names a folder above the repo",
+      () => moveGate(gate("../../scripts/timings.mjs", '"..", "..", ".."')),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
+    [
+      "a moved judge whose repo root now names its own folder",
+      () => moveGate(gate("../../scripts/timings.mjs", '"."')),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
   ])("refuses to judge a change to %s", (_name, edit, why) => {
     expect(selfEdit(changed(edit))).toBe(why)
   })
@@ -256,13 +273,17 @@ describe("a change to what judges it", () => {
   it.each([
     ["a move whose path a tool rewrote in a judge and in the cited list", moveA],
     ["a judge moved to its own folder, its imports and the path prove names rewritten", () => moveGate()],
+    [
+      "a moved judge whose repo root walks up one more folder to the same place",
+      () => moveGate(gate("../../scripts/timings.mjs", '"../.."')),
+    ],
     ["two judges moved together, their import of each other unchanged", moveLand],
     ["a judge whose import follows a file moved beside it", moveTimings],
     [
       "judges moved, each import and path rewritten",
       () => {
         moveTimings()
-        moveGate(gate("../timings/timings.mjs"))
+        moveGate(gate("../timings/timings.mjs", '"..", ".."'))
         moveLand()
         write(
           ".agents/skills/verify-airdesign/bin/prove.mjs",

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
-import { commitResolver, followsMoves, importingCode } from "./prove-imports.mjs"
+import { commitResolver, followsMoves, importingCode, resolvedRelatives } from "./prove-imports.mjs"
 import { importClosure, renamesIn, rewritten } from "./prove-touches.mjs"
 
 export const judgeFolders = [
@@ -124,6 +124,10 @@ export const selfEdit = ({ repo, fork }) => {
     if (base === undefined || head === undefined) return false
     const raw = rewritten(base, file, moves)
     const shapes = [...new Set([raw, formatted(repo, file, raw)])]
+    if (was !== file) {
+      const there = resolvedRelatives(head, path.posix.dirname(file))
+      return shapes.some((shape) => resolvedRelatives(shape, path.posix.dirname(was), moves) === there)
+    }
     if (shapes.includes(head)) return true
     if (!importingCode.test(file)) return false
     const resolve = { resolveBase: resolverOf(fork), resolveHead: resolverOf("HEAD") }
