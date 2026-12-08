@@ -253,9 +253,9 @@ const nonValueGridlines: Readonly<Record<string, string>> = {
   "blocks/box-plot.ts": "Median: ",
   "blocks/diverging-bar.ts": "Total rule",
   "blocks/forest-plot.ts": "Pooled separator",
-  "blocks/gantt.ts": "Gridline ",
+  "blocks/plan/gantt/block.ts": "Gridline ",
   "blocks/radar.ts": "Grid: ",
-  "blocks/roadmap.ts": "Gridline ",
+  "blocks/plan/roadmap/block.ts": "Gridline ",
 }
 
 function placedName(props: ts.Expression | undefined, file: ts.SourceFile): string {
