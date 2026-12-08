@@ -175,7 +175,7 @@ export async function smoke({
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [origin] = process.argv.slice(2)
   if (!origin) {
-    console.log("smoke failed at setup: usage is node scripts/smoke.mjs <origin>")
+    console.log("smoke failed at setup: usage is node tooling/deploy/smoke.mjs <origin>")
     process.exit(1)
   }
   const api = await smoke({ origin: origin.replace(/\/+$/, ""), token: process.env.SMOKE_TOKEN })

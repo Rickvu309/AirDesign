@@ -5,7 +5,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const hostsDoc = fileURLToPath(new URL("../docs/hosts.md", import.meta.url))
+const hostsDoc = fileURLToPath(new URL("../../docs/hosts.md", import.meta.url))
 
 const redPicture =
   "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeUlEQVR4nO3PQQkAMAzAwCqpf1ETMxF7HINABFzm7H7dcEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFj13PLIEAOXyUUwAAAABJRU5ErkJggg=="
@@ -148,7 +148,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (command === "serve") await serve(Number(port ?? 8787))
   else if (command === undefined) await recordClaudeCode()
   else {
-    process.stderr.write("Usage: node scripts/host-probe.mjs [serve [port]]\n")
+    process.stderr.write("Usage: node tooling/deploy/host-probe.mjs [serve [port]]\n")
     process.exit(1)
   }
 }

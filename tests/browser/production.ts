@@ -97,7 +97,7 @@ export default async function openProduction(): Promise<() => Promise<void>> {
   })
   await writeFile(production.state, JSON.stringify({ cookies, origins: [] }), { mode: 0o600 })
   const cookie = await sessionCookie(production)
-  const { deckIdFor } = (await import(pathToFileURL(join(process.cwd(), "scripts/smoke.mjs")).href)) as {
+  const { deckIdFor } = (await import(pathToFileURL(join(process.cwd(), "tooling/deploy/smoke.mjs")).href)) as {
     deckIdFor: (token: string) => string
   }
   const kept = new Set([...(await smokeDecks(production, cookie)).all, deckIdFor(token)])

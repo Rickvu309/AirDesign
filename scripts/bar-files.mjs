@@ -16,7 +16,7 @@ const toolFiles = new Set([
   "scripts/land.mjs",
   "scripts/machine-lock.mjs",
   "tooling/new-package/new-package.mjs",
-  "scripts/production-commit.mjs",
+  "tooling/deploy/production-commit.mjs",
   "scripts/pull-edit.mjs",
   "scripts/red-main-revert.mjs",
   "scripts/red-main-verdict.mjs",

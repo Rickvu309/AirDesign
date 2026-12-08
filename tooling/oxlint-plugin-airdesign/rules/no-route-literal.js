@@ -26,7 +26,7 @@ const filenameOf = (context) => String(context.filename ?? context.getFilename?.
 const skipped = (filename) =>
   /\.(test|spec|proof)\.[cm]?[jt]sx?$/.test(filename) ||
   filename.includes("/packages/catalog/") ||
-  filename.endsWith("/scripts/smoke.mjs") ||
+  filename.endsWith("/tooling/deploy/smoke.mjs") ||
   filename.includes("/tooling/oxlint-plugin-airdesign/")
 
 const stringValue = (node) => (node?.type === "Literal" && typeof node.value === "string" ? node.value : undefined)

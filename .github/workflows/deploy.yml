@@ -57,7 +57,7 @@ jobs:
         env:
           APP: ${{ matrix.app }}
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/deploy-commit.mjs >> "$GITHUB_OUTPUT"
+        run: node tooling/deploy/deploy-commit.mjs >> "$GITHUB_OUTPUT"
       - id: commit
         if: steps.choose.outputs.deploy == 'true' && matrix.app != 'api'
         continue-on-error: true
@@ -84,7 +84,7 @@ jobs:
         env:
           SHA: ${{ steps.choose.outputs.sha }}
         run: |
-          node scripts/deploy-commit.mjs --apply
+          node tooling/deploy/deploy-commit.mjs --apply
           echo "deployed=true" >> "$GITHUB_OUTPUT"
       - id: record
         if: "matrix.app == 'web' && steps.choose.outputs.sha != ''"

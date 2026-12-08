@@ -108,7 +108,7 @@ expectAccepts("a test may spell a path", "apps/web/src/decks/home.test.tsx", `ex
 expectAccepts("a proof may spell a path", "apps/web/src/decks/home.proof.ts", `export const p = "/decks/list"\n`, rule)
 expectAccepts(
   "the smoke probe may spell the production paths it calls",
-  "scripts/smoke.mjs",
+  "tooling/deploy/smoke.mjs",
   "export const p = (origin) => `${origin}/decks/list`\n",
   rule,
 )

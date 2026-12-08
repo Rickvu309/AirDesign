@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { deployBranch } from "./deploy-commit.mjs"
+import { deployBranch } from "../tooling/deploy/deploy-commit.mjs"
 
 const hours = 60 * 60 * 1000
 

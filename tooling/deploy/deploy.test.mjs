@@ -2,9 +2,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 
 same(
   "the site and web deploys share one workflow file",
@@ -66,7 +66,11 @@ same(
 )
 same("the deploy checks out the chosen commit", workflow.includes('git checkout --detach "$SHA"'), true)
 same("a run never skips because main moved", workflow.includes("main moved to"), false)
-same("the API moves the green branch without force", workflow.includes("node scripts/deploy-commit.mjs --apply"), true)
+same(
+  "the API moves the green branch without force",
+  workflow.includes("node tooling/deploy/deploy-commit.mjs --apply"),
+  true,
+)
 same("a git push in the workflow is never forced", /git push[^\n]*--force/.test(workflow), false)
 same("the web app publishes the chosen commit for the journey", workflow.includes("name: deployed-commit"), true)
 same("each deploy runs in its own app folder", workflow.includes("working-directory: ${{ matrix.directory }}"), true)
@@ -152,7 +156,7 @@ same("the production journey tests the deployed commit", journeySteps[1].with, {
   ref: "${{ steps.wanted.outputs.sha }}",
   "fetch-depth": 0,
 })
-const waitStep = journeySteps.findIndex((step) => (step.run ?? "").includes("scripts/production-commit.mjs"))
+const waitStep = journeySteps.findIndex((step) => (step.run ?? "").includes("tooling/deploy/production-commit.mjs"))
 same(
   "the production journey waits until the web app and the API serve the deployed commit before it runs",
   waitStep !== -1 && waitStep < journeySteps.findIndex((step) => step.run === "pnpm test:production"),
@@ -161,7 +165,7 @@ same(
 same(
   "the wait reads the deployed commit from its environment, not the event",
   [journeySteps[waitStep].env?.WANTED, journeySteps[waitStep].run, /\$\{\{/.test(journeySteps[waitStep].run)],
-  ["${{ steps.wanted.outputs.sha }}", 'node scripts/production-commit.mjs "$WANTED" web api', false],
+  ["${{ steps.wanted.outputs.sha }}", 'node tooling/deploy/production-commit.mjs "$WANTED" web api', false],
 )
 same("the journey can read the deploy run's artifact", journey.permissions.actions, "read")
 same("deploys in a row queue their journeys", journey.concurrency, {

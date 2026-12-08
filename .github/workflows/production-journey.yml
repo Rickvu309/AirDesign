@@ -56,7 +56,7 @@ jobs:
       - name: wait for the deployed web app and API
         env:
           WANTED: ${{ steps.wanted.outputs.sha }}
-        run: node scripts/production-commit.mjs "$WANTED" web api
+        run: node tooling/deploy/production-commit.mjs "$WANTED" web api
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/playwright
       - run: pnpm --filter '@airdesign/catalog...' run build
