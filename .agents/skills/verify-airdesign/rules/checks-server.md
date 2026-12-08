@@ -2,7 +2,7 @@
 
 ## agents
 
-The server names the agent from its credential, a run holds and stops only its own agent's writes, and an agent never silently overwrites a person's text it did not read. On a Doom deck the run is the agent's turn: a refused call leaves every run where it was, and only a start or a stop ends a run. Leaves out `get_app_state`, structural intents, and one agent running two prompts at once.
+The server names the agent from its credential, a run holds and stops only its own agent's writes, and an agent never silently overwrites a person's text it did not read. On a Doom deck the run is the agent's turn: a refused call leaves every run where it was, and only a start or a stop ends a run. Leaves out `get_app_state`, structural intents, and one agent running two prompts at once. The replay drives the agent tools over an in-memory host: `apps/api/src/agents.test.ts` holds the server naming the agent and hosting its runs (`caller`, `mcpRoute`, `agentHost`), and `apps/api/src/account/admit.test.ts` its call limits. Known gap: no test drives the agent's reads on Postgres (`lastAgentRead`, `rememberAgentRead`, `personRevs`).
 
 ## stop
 

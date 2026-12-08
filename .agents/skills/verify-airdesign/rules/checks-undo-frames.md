@@ -11,7 +11,7 @@ Where the card's own frame is deleted this copies Figma: an undo of framing the 
 - `NeverCoversTheirs`: a turn never writes a parent the other tab wrote last.
 - `NeverStuck`: every press takes a step off its stack.
 
-Leaves out: a first step that drags the card (undo-frames-dragged), nested-frame moves (undo-moves), a deleted card (undo-deleted-frames), the other tab's delete of X after the first press, the boxes the step writes (`invert.test.ts`), frames made around several layers, property writes, offline undo, and agent runs (`invert-run.test.ts`).
+Leaves out: a first step that drags the card (undo-frames-dragged), a frame held by a layer deeper inside it or by a landing into it (`undo-standing.property.test.ts`), nested-frame moves (undo-moves), a deleted card (undo-deleted-frames), the other tab's delete of X after the first press, the boxes the step writes (`invert.test.ts`), frames made around several layers, property writes, offline undo, and agent runs (`invert-run.test.ts`).
 
 ## undo-frames-dragged
 
