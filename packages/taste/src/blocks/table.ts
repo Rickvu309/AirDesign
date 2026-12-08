@@ -4,7 +4,6 @@ import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../block-tr
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
-import type { Need } from "./needs.js"
 import type { JobEvidence } from "./slide-jobs.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 import { type Column, type Space, gridOf, none, shared, stacked, tableGrid } from "./table-layout.js"
@@ -384,7 +383,6 @@ export const tableAdvice =
 export function tableBlock(definition: {
   readonly name: string
   readonly root: string
-  readonly need: Need
   readonly evidence: JobEvidence
   readonly purpose: string
   readonly guidance: string
@@ -395,7 +393,6 @@ export function tableBlock(definition: {
 }) {
   return defineBlock({
     name: definition.name,
-    need: definition.need,
     evidence: definition.evidence,
     purpose: definition.purpose,
     guidance: definition.guidance,
@@ -413,7 +410,6 @@ export function optionsBlock(definition: {
   readonly criteriaShare: `{${string}}`
   readonly name: string
   readonly root: string
-  readonly need: Need
   readonly evidence: JobEvidence
   readonly purpose: string
   readonly guidance: string
@@ -423,7 +419,6 @@ export function optionsBlock(definition: {
 }) {
   return defineBlock({
     name: definition.name,
-    need: definition.need,
     evidence: definition.evidence,
     purpose: definition.purpose,
     guidance: definition.guidance,

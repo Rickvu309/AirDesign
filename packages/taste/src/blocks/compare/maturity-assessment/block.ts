@@ -15,7 +15,6 @@ const levels = list(
 
 export const maturityAssessment = defineBlock({
   name: "maturity-assessment",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Compare current and target maturity by capability on one named ladder.",
   guidance:

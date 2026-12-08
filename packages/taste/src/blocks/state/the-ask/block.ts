@@ -12,7 +12,6 @@ const refuse = (field: string, note: string): never => {
 
 export const theAsk = defineBlock({
   name: "the-ask",
-  need: "state",
   evidence: ["A funding request, costs or expected returns"],
   purpose: "Ask for a sum, a decision or an action.",
   guidance:

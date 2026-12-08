@@ -113,7 +113,6 @@ function goalsOf(measures: readonly Measure[]) {
 
 export const goalsAndMeasures = defineBlock({
   name: "goals-and-measures",
-  need: "plan",
   evidence: ["Success measures or hypotheses under test"],
   purpose: "Say what success means and how far along it is.",
   guidance:

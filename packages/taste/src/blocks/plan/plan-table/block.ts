@@ -4,7 +4,6 @@ export const planTable = tableBlock({
   name: "plan-table",
   root: "Plan",
   rowLabels: true,
-  need: "plan",
   evidence: ["Actions, owners or scope priorities"],
   purpose: "Assign actions and owners.",
   minimum: { w: "{sizing.planTable.minimum.w}" },

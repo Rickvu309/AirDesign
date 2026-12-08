@@ -171,7 +171,6 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
 
 export const ownersTable = defineBlock({
   name: "owners-table",
-  need: "plan",
   evidence: ["Reporting lines, owners or handoffs"],
   purpose: "Show who does, approves and advises on each task.",
   guidance:

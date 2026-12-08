@@ -42,7 +42,6 @@ const advice = "Combine small groups or components as Other, or use stacked colu
 
 export const mekko = defineBlock({
   name: "mekko",
-  need: "prove",
   evidence: ["Several totals split into the same parts"],
   purpose: "Show the relative size of groups and how each group splits into the same additive components.",
   guidance:

@@ -61,7 +61,6 @@ function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lin
 
 export const codeBlock = defineBlock({
   name: "code-block",
-  need: "show",
   evidence: ["An example of a method, code, API exchange or shortcut", "Code, an API exchange or command output"],
   purpose: "Show how a short code excerpt works.",
   guidance:

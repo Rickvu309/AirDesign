@@ -32,7 +32,6 @@ function placesWithin(sites: readonly Sized[], map: Extent) {
 
 export const bubbleMap = defineBlock({
   name: "bubble-map",
-  need: "prove",
   evidence: ["Places on a map"],
   purpose: "Show where totals are concentrated with circles whose area represents the amount.",
   guidance:

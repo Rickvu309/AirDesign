@@ -60,7 +60,6 @@ function arrayOf(key: string, count: number, total: number, shape: Shape): Layou
 
 export const pictogram = defineBlock({
   name: "pictogram",
-  need: "prove",
   evidence: ["A share or count out of a whole", "One total divided into categories or units"],
   purpose: "Show a whole count and its remainder as equal units.",
   guidance:

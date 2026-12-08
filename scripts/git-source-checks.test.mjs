@@ -107,13 +107,13 @@ test("reference order ignores generated projects and configs", () =>
   }))
 test("block scoping ignores generated references", () =>
   repo(({ root, git, put }) => {
-    const block = "packages/taste/src/blocks/example.ts"
+    const block = "packages/taste/src/blocks/state/example/block.ts"
     const generated = "packages/taste/src/generated.ts"
     put(".gitignore", `/${generated}\n`)
     put(block, "")
-    put("packages/taste/src/blocks/by-need/examples.ts", 'import "../example.js"')
-    put(generated, 'import "./blocks/example.js"')
-    assert.deepEqual(blockScopeFor(root, [block])?.needs, new Set(["examples"]))
+    put("packages/taste/src/blocks/by-need/state.ts", 'import "../state/example/block.js"')
+    put(generated, 'import "./blocks/state/example/block.js"')
+    assert.deepEqual(blockScopeFor(root, [block])?.needs, new Set(["state"]))
     git("add", "-f", "--", generated)
     assert.equal(blockScopeFor(root, [block]), undefined)
   }))

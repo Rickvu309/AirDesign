@@ -1,0 +1,348 @@
+import { BlockPropertyError, counts, filled, items, type Item } from "../../../block-props.js"
+import type { Child, LayoutFrame, Place } from "../../../block-tree.js"
+import type { Kit } from "../../../parts/define-part.js"
+import { defineBlock } from "../../define-block.js"
+import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
+
+const initial = "$initial"
+const final = "$final"
+const bounds = counts({ states: 6, transitions: 8 })
+const advice = "Split a larger lifecycle into named state details."
+const signature =
+  "show an event [guard] / effect and initial and final markers. Use flowchart for branching steps without states or cycle for repeating stages."
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
+const fixed = { w: "fixed", h: "fixed" } as const
+const width = { w: "fixed", h: "hug" } as const
+
+type State = Item<"id" | "name">
+type Transition = Item<"from" | "to", "event" | "guard" | "effect">
+
+const refuse = (field: string, message: string): never => {
+  throw new BlockPropertyError(field, `state-machine: ${message}`)
+}
+
+const plain = (value: string) => value.replace(/[\\*[\]+~]/gu, "\\$&").replace(/^(\d+)\. /u, "$1\\. ")
+
+function checkedStates(states: readonly State[]): readonly State[] {
+  const found = new Set([initial, final])
+  return states.map(({ id, name }) => {
+    const key = id.trim()
+    const label = name.trim()
+    if (!filled("").accepts(key) || !filled("").accepts(label))
+      refuse("states", "give each state a stable ID and a name on one input line.")
+    if (found.has(key)) refuse("states", `give each state a unique ID. "${key}" is already used or reserved.`)
+    found.add(key)
+    return { id: key, name: label }
+  })
+}
+
+function checkedEdges(transitions: readonly Transition[], states: readonly State[]): readonly Edge[] {
+  const ids = new Set(states.map(({ id }) => id))
+  const found = new Map<string, number>()
+  let hasSyntax = false
+  const edges = transitions.map(({ from, to, event, guard, effect }) => {
+    const source = from.trim()
+    const target = to.trim()
+    const trigger = event?.trim() ?? ""
+    const condition = guard?.trim() ?? ""
+    const action = effect?.trim() ?? ""
+    if ([trigger, condition, action].some((value) => /[\r\n]/u.test(value)))
+      refuse("transitions", "supply event, guard and effect as separate fields on one input line each.")
+    if (source === final || target === initial)
+      refuse(
+        "transitions",
+        "a final marker has no outgoing transition and an initial marker has no incoming transition.",
+      )
+    if (source !== initial && !ids.has(source)) refuse("transitions", `add a state with ID "${source}".`)
+    if (target !== final && !ids.has(target)) refuse("transitions", `add a state with ID "${target}".`)
+    if (source === initial && (target === final || trigger !== "" || condition !== "" || action !== ""))
+      refuse("transitions", "connect the initial marker to an ordinary state with an unlabelled edge.")
+    hasSyntax ||= trigger !== "" && condition !== "" && action !== ""
+    const words = [trigger, condition === "" ? "" : `[${condition}]`, action === "" ? "" : `/ ${action}`]
+      .filter((word) => word !== "")
+      .map(plain)
+    const pair = `${source} → ${target}`
+    const occurrence = (found.get(pair) ?? 0) + 1
+    found.set(pair, occurrence)
+    return { from: source, to: target, words, name: occurrence === 1 ? pair : `${pair} (${String(occurrence)})` }
+  })
+
+  if (!hasSyntax || !edges.some(({ from }) => from === initial) || !edges.some(({ to }) => to === final))
+    refuse("transitions", signature)
+  if (edges.filter(({ from }) => from === initial).length > 1)
+    refuse("transitions", "the initial marker has exactly one outgoing transition.")
+
+  const reached = new Set([initial])
+  for (const source of reached) for (const edge of edges) if (edge.from === source) reached.add(edge.to)
+  const unreachable = states.find(({ id }) => !reached.has(id))
+  if (unreachable !== undefined)
+    refuse("transitions", `connect "${unreachable.id}" to the lifecycle from the initial marker.`)
+  return edges
+}
+
+function dimension(kit: Kit, count: number) {
+  const columns = Math.min(count, kit.number("{sizing.stateMachine.columns}"))
+  const rows = Math.ceil(count / columns)
+  const edge = kit.number("{sizing.stateMachine.edge}")
+  const dense = rows > 2
+  const stateW = kit.number("{sizing.stateMachine.state.w}")
+  const stateH = kit.number(rows === 1 ? "{sizing.stateMachine.state.h.roomy}" : "{sizing.stateMachine.state.h}")
+  const gapX = kit.number("{sizing.stateMachine.gap.x}")
+  const gapY = kit.number(dense ? "{sizing.stateMachine.gap.y.dense}" : "{sizing.stateMachine.gap.y}")
+  const top = kit.number(
+    rows === 1
+      ? "{sizing.stateMachine.top.single}"
+      : dense
+        ? "{sizing.stateMachine.top.dense}"
+        : "{sizing.stateMachine.top}",
+  )
+  const bottom = kit.number("{sizing.stateMachine.bottom}")
+  const h = top + rows * stateH + (rows - 1) * gapY + bottom
+  const minH = Math.max(kit.number("{sizing.stateMachine.minimum.h}"), h + kit.number("{sizing.stateMachine.chrome}"))
+  const width: Parameters<Kit["number"]>[0] =
+    columns === 2 ? "{sizing.stateMachine.two.w}" : "{sizing.stateMachine.three.w}"
+  return {
+    columns,
+    edge,
+    stateW,
+    stateH,
+    stepX: stateW + gapX,
+    stepY: stateH + gapY,
+    top,
+    width,
+    w: kit.number(width),
+    h,
+    minH,
+  }
+}
+
+const place = (box: Rect): Place => ({ absolute: true, box: { ...origin, ...box }, sizing: fixed })
+
+function wrapId(id: string, w: number, kit: Kit) {
+  if (kit.labelSize(id).w <= w) return id
+  for (const { index } of id.matchAll(/_/gu)) {
+    const after = index + 1
+    const wrapped = `${id.slice(0, after)}\n${id.slice(after)}`
+    if (kit.labelSize(wrapped).w <= w) return wrapped
+  }
+  return id
+}
+
+function statePanel(kit: Kit, { id, name }: State, box: Rect) {
+  const inset = kit.number("{sizing.stateMachine.state.inset}")
+  const w = box.w - 2 * inset
+  const stateId = wrapId(plain(id), w, kit)
+  const stateName = plain(name)
+  const { h: idHeight } = kit.labelSize(stateId)
+  const { h: nameHeight } = kit.labelSize(stateName, "body2", w)
+  const firstLineY = Math.max(0, (box.h - idHeight - nameHeight) / 2)
+  const label = (row: string, text: string, y: number, size: string, emphasis = "default") =>
+    kit.part(
+      "label",
+      { name: `State ${row}: ${id}`, text, size, emphasis },
+      { ...place({ x: inset, y, w, h: 0 }), sizing: width },
+    )
+  return kit.part(
+    "state-outline",
+    { name: `State: ${id}`, emphasis: "emphasised" },
+    {
+      ...place(box),
+      children: [
+        label("ID", stateId, firstLineY, "caption", "muted"),
+        label("name", stateName, firstLineY + idHeight, "subheading"),
+      ],
+    },
+  )
+}
+
+export const stateMachine = defineBlock({
+  name: "state-machine",
+  evidence: ["One object's states and the events that change them"],
+  family: "architecture-diagrams",
+  purpose: "Trace one object's lifecycle through events, guards and terminal markers.",
+  guidance:
+    'Name one object and list up to six states as {id, name} in lifecycle order. Draw up to eight transitions as {from, to, event?, guard?, effect?}, using state IDs, "$initial" for entry and "$final" for completion. Leave the initial edge unlabelled. Give at least one transition all three fields and repeat an ID at both ends for an external self-loop. Use plain guard and effect text without brackets or slashes.',
+  advice,
+  layout: "graph",
+  checkLines: true,
+  minimum: ({ states }, _form, kit) => {
+    const { w, minH } = dimension(kit, states.length)
+    return { w, h: minH }
+  },
+  props: {
+    heading: filled("Stripe card refunds start after capture"),
+    object: filled("Stripe card payment · manual capture and a pending refund"),
+    states: items(
+      ["id", "name"],
+      [
+        { id: "requires_payment_method", name: "Awaiting card" },
+        { id: "requires_capture", name: "Authorized" },
+        { id: "succeeded", name: "Captured" },
+        { id: "refund.pending", name: "Refund pending" },
+        { id: "refund.succeeded", name: "Refunded" },
+      ],
+      { min: 2, max: bounds.states },
+      [],
+      advice,
+    ),
+    transitions: items(
+      ["from", "to"],
+      [
+        { from: initial, to: "requires_payment_method" },
+        {
+          from: "requires_payment_method",
+          to: "requires_payment_method",
+          event: "Decline",
+          guard: "can retry",
+          effect: "Request card",
+        },
+        { from: "requires_payment_method", to: "requires_capture", event: "Authorize", guard: "issuer approves" },
+        { from: "requires_capture", to: "succeeded", event: "Capture", guard: "hold valid" },
+        { from: "succeeded", to: "refund.pending", event: "Request refund", guard: "balance too low" },
+        { from: "refund.pending", to: "refund.succeeded", event: "Confirm refund" },
+        { from: "refund.succeeded", to: final },
+      ],
+      { min: 0, max: bounds.transitions },
+      ["event", "guard", "effect"],
+      advice,
+    ),
+  },
+  variants: [],
+  build: (props, kit) => {
+    const states = checkedStates(props.states)
+    const edges = checkedEdges(props.transitions, states)
+    const geometry = dimension(kit, states.length)
+    const { columns, edge, stateW, stateH, stepX, stepY, top, w, h, minH, width: frameWidth } = geometry
+    const boxes = new Map(
+      states.map(({ id }, index) => {
+        const row = Math.floor(index / columns)
+        const offset = index % columns
+        const col = row % 2 === 0 ? offset : columns - 1 - offset
+        return [id, { x: edge + col * stepX, y: top + row * stepY, w: stateW, h: stateH }]
+      }),
+    )
+    const mark = kit.number("{part.state-notation.marker}")
+    const markerLead = kit.number("{sizing.stateMachine.markerLead}")
+    const first = boxes.get(edges.find(({ from }) => from === initial)!.to)!
+    const sources = edges.filter(({ to }) => to === final).map(({ from }) => boxes.get(from)!)
+    const last = sources.at(-1)!
+    const dotAt = (box: Rect, right: boolean, lead: number): Rect => ({
+      x: right ? box.x + box.w + lead : box.x - mark - lead,
+      y: box.y + (box.h - mark) / 2,
+      w: mark,
+      h: mark,
+    })
+    const initialBox = dotAt(first, false, markerLead)
+    const finalRow = [...boxes.values()].filter((box) => box.y === last.y)
+    const rightOpen = !finalRow.some((box) => box.x > last.x)
+    const leftOpen = !finalRow.some((box) => box.x < last.x)
+    const finalRight = first === last || (rightOpen === leftOpen ? last.x > edge : rightOpen)
+    const finalBox = dotAt(last, finalRight, markerLead)
+    if (initialBox.x === finalBox.x && initialBox.y === finalBox.y)
+      refuse("transitions", "give the entry and completion markers separate state attachments.")
+    boxes.set(initial, initialBox)
+    boxes.set(final, finalBox)
+
+    const routes =
+      routeEdges(edges, boxes, { x: 0, y: 0, w, h }, kit, {
+        lead: kit.number("{sizing.stateMachine.lead}"),
+        gap: kit.number("{sizing.stateMachine.labelGap}"),
+        clearance: kit.number("{sizing.stateMachine.labelClearance}"),
+        loopSpan: kit.number("{sizing.stateMachine.loopSpan}"),
+        loopGap: kit.number("{sizing.stateMachine.loopGap}"),
+        marker: mark,
+        port: kit.number("{sizing.stateMachine.port}"),
+        attempts: kit.number("{sizing.stateMachine.search}"),
+      }) ?? refuse("transitions", `these transitions cannot fit with clear labels and connectors. ${advice}`)
+    const drawNames = new Map(states.map(({ id }) => [id, `State: ${id}`]))
+    const entryName = "Initial dot"
+    const finalName = "Final ring"
+    drawNames.set(initial, entryName)
+    drawNames.set(final, finalName)
+    const labelSlack = kit.number("{sizing.stateMachine.labelSlack}")
+    const labelShift = { left: 0, center: labelSlack / 2, right: labelSlack }
+    const chart: LayoutFrame = {
+      type: "frame",
+      name: "Lifecycle",
+      props: { box: { ...origin, w, h }, sizing: fixed },
+      children: [
+        ...states.map((state) => statePanel(kit, state, boxes.get(state.id)!)),
+        kit.part("state-notation", { name: "Initial", treatment: "initial" }, place(initialBox)),
+        kit.part("state-notation", { name: "Final", treatment: "final" }, place(finalBox)),
+        ...routes.flatMap(({ name, from, to, axis, lane, start, end, label }): Child[] => [
+          kit.part("state-transition", {
+            name: `Transition: ${name}`,
+            from: drawNames.get(from),
+            to: drawNames.get(to),
+            fromSite: start.side,
+            toSite: end.side,
+            departure: start.along,
+            landing: end.along,
+            axis,
+            lane,
+            turn:
+              lane === null ||
+              start.side === end.side ||
+              (axis === "x" ? end.side === "l" || end.side === "r" : end.side === "t" || end.side === "b")
+                ? null
+                : start.point[axis === "x" ? "y" : "x"],
+          }),
+          ...(label === undefined
+            ? []
+            : [
+                kit.part(
+                  "label",
+                  { name: `Transition label: ${name}`, text: label.text, size: "caption", align: label.align },
+                  {
+                    ...place({
+                      ...label.box,
+                      x: label.box.x - labelShift[label.align],
+                      w: label.box.w + labelSlack,
+                      h: 0,
+                    }),
+                    sizing: width,
+                  },
+                ),
+              ]),
+        ]),
+      ],
+    }
+
+    const contents: LayoutFrame = {
+      type: "frame",
+      name: "State machine contents",
+      props: {
+        box: { ...origin, w: frameWidth },
+        sizing: width,
+        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+      },
+      children: [
+        {
+          type: "frame",
+          name: "Lifecycle heading",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "column", gap: "{space.025}", padding: flat, align: "top-left" },
+          },
+          children: [
+            kit.part("header", { name: "Heading", text: props.heading, size: "small" }),
+            kit.part("label", { name: "Object", text: props.object, size: "caption", emphasis: "muted" }),
+          ],
+        },
+        chart,
+        kit.part("state-notation"),
+      ],
+    }
+    return {
+      type: "frame",
+      name: "State machine",
+      props: {
+        box: { ...origin, w: "{layout.region.body.w}", h: minH },
+        sizing: width,
+        layout: { mode: "column", gap: 0, padding: flat, align: "top-center" },
+      },
+      children: [contents],
+    }
+  },
+})

@@ -66,7 +66,6 @@ function cardFrame(work: Work, key: string, kit: Kit): Child {
 
 export const kanban = defineBlock({
   name: "kanban",
-  need: "plan",
   evidence: ["Work items and their current status"],
   purpose: "Show where each piece of work stands.",
   guidance:

@@ -96,7 +96,6 @@ function holder(
 
 export const bumpChart = defineBlock({
   name: "bump-chart",
-  need: "prove",
   evidence: ["Two checkpoints or ranks over time"],
   purpose: "Show how an order changed over time.",
   guidance:

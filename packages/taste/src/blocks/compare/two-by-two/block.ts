@@ -11,7 +11,6 @@ const looks = {
 
 export const twoByTwo = defineBlock({
   name: "two-by-two",
-  need: "compare",
   evidence: ["Two or three measures that position each item"],
   purpose: "Sort by two criteria.",
   guidance:

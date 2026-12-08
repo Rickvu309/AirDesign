@@ -122,7 +122,6 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
 
 export const boxPlot = defineBlock({
   name: "box-plot",
-  need: "prove",
   evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare medians, quartiles and outliers across distributions on one scale.",
   guidance:

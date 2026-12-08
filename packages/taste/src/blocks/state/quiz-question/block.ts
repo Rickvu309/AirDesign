@@ -9,7 +9,6 @@ const strongOrNegative = /\*\*[^*]+\*\*|__[^_]+__|\b(?:not|except|never)\b/giu
 
 export const quizQuestion = defineBlock({
   name: "quiz-question",
-  need: "state",
   evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Check understanding with one question and a short set of answer choices.",
   guidance:

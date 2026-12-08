@@ -33,7 +33,6 @@ function row(name: string, top: "{space.200}" | 0, bottom: "{space.100}" | 0, ch
 
 export const roadmap = defineBlock({
   name: "roadmap",
-  need: "plan",
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show what is delivered in each period.",
   guidance:

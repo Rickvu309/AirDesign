@@ -235,7 +235,6 @@ function scaleSpot(
 
 export const medicalImagePanel = defineBlock({
   name: "medical-image-panel",
-  need: "show",
   evidence: ["Scientific or clinical images with comparable views"],
   purpose: "Compare clinical images of one finding with lettered views and a shared caption.",
   guidance:

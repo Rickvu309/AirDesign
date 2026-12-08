@@ -95,7 +95,6 @@ function windowFrame(
 
 export const thirtySixtyNinety = defineBlock({
   name: "30-60-90",
-  need: "plan",
   evidence: ["Near-term actions or relative horizons"],
   purpose: "Promise what the first 90 days deliver.",
   guidance:

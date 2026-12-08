@@ -4,7 +4,7 @@ import { block, rebuildOf } from "./blocks/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
 import { styles } from "./styles.js"
-import { eventDrivenPoster } from "./testing/event-driven-poster-sample.js"
+import { eventDrivenPoster } from "./blocks/explain/event-driven/testing/poster-sample.js"
 import { observabilityPoster } from "./testing/observability-poster-sample.js"
 import { formats } from "./variables.js"
 

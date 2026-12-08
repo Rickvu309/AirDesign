@@ -276,7 +276,6 @@ function riskGroup(kit: Kit, name: string, words: string, y: number): LayoutFram
 
 export const survivalCurve = defineBlock({
   name: "survival-curve",
-  need: "prove",
   evidence: ["Cohort retention or time until an event"],
   purpose: "Show event-free survival or cumulative incidence with aligned counts at risk.",
   guidance:

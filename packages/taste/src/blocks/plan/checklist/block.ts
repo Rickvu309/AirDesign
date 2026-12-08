@@ -66,7 +66,6 @@ function read(given: readonly Check[]) {
 
 export const checklist = defineBlock({
   name: "checklist",
-  need: "plan",
   evidence: ["Items to cover with completion status", "Work items and their current status"],
   purpose: "Show what is done and what is still to do.",
   guidance:

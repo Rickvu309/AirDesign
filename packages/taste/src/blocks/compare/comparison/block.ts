@@ -37,7 +37,6 @@ function optionHeading(
 
 export const comparison = defineBlock({
   name: "comparison",
-  need: "compare",
   evidence: ["Options or tradeoffs explained in words"],
   purpose: "Compare options.",
   guidance:

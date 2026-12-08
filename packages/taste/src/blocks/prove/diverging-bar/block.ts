@@ -77,7 +77,6 @@ function ordered(rows: readonly Row[], total: string, order: (typeof orders)[num
 
 export const divergingBar = defineBlock({
   name: "diverging-bar",
-  need: "prove",
   evidence: ["Survey responses or category counts for two groups"],
   purpose: "Show survey answers on one scale, from disagree to agree.",
   guidance:

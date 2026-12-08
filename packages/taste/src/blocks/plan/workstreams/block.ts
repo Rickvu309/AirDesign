@@ -52,7 +52,6 @@ type Entry = Bar | Handoff
 
 export const workstreams = defineBlock({
   name: "workstreams",
-  need: "plan",
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show which team works on what at the same time.",
   guidance:

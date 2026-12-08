@@ -4,7 +4,6 @@ import { columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 
 export const pictureAndText = defineBlock({
   name: "picture-and-text",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Set a picture beside the few points that explain it.",
   guidance:

@@ -44,7 +44,6 @@ type Annotation = {
 
 export const peerStrip = defineBlock({
   name: "peer-strip",
-  need: "compare",
   evidence: ["One measure for named groups"],
   purpose: "Show one named peer’s standing on one quantitative measure.",
   guidance:

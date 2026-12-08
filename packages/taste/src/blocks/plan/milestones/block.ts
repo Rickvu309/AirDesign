@@ -88,7 +88,6 @@ const lightOf = (focus: string, label: string): Emphasis =>
 
 export const milestones = defineBlock({
   name: "milestones",
-  need: "plan",
   evidence: ["Key dates, decisions or past events"],
   purpose: "Show the key dates of a plan on one track.",
   guidance:

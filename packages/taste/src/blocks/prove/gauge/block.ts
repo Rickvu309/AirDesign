@@ -73,7 +73,6 @@ function scaleOf(
 
 export const gauge = defineBlock({
   name: "gauge",
-  need: "prove",
   evidence: ["One figure and its benchmark or limits"],
   purpose: "Show one measure against fixed limits.",
   guidance:

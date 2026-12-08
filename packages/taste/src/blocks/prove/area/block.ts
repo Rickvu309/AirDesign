@@ -12,7 +12,6 @@ const forms = ["direct", "key-1", "key-2", "key-3", "key-4"] as const
 
 export const area = defineBlock({
   name: "area",
-  need: "prove",
   evidence: ["Volumes, their parts or a related rate over time"],
   purpose: "Show volume over time.",
   guidance:

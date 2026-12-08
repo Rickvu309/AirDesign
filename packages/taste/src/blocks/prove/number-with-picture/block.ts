@@ -16,7 +16,6 @@ function fact(
 
 export const numberWithPicture = defineBlock({
   name: "number-with-picture",
-  need: "prove",
   evidence: ["A figure and a photo of its subject"],
   purpose: "Give a figure a human face.",
   guidance:

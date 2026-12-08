@@ -55,7 +55,6 @@ const cellOf = (name: string, col: number, content: Child): Child =>
 
 export const situationComplicationResolution = defineBlock({
   name: "situation-complication-resolution",
-  need: "state",
   evidence: ["A problem and a proposed solution"],
   purpose: "Open an argument: where we are, what has changed, what we propose.",
   guidance:

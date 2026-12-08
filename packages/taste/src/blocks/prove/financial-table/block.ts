@@ -77,7 +77,6 @@ function lineLabel({ label, role, unit }: Line, key: string, kit: Kit): Child {
 
 export const financialTable = defineBlock({
   name: "financial-table",
-  need: "prove",
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Read exact financial figures by period in statement order.",
   guidance:

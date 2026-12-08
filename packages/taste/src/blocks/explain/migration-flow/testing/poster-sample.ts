@@ -1,0 +1,88 @@
+import type { Sample } from "../../../../testing/fixture.js"
+
+const part = (
+  name: string,
+  layer: string,
+  lane: string,
+  type: string,
+  technology: string,
+  does: string,
+  icon: string,
+) => ({
+  name,
+  layer,
+  lane,
+  type,
+  technology,
+  does,
+  icon,
+})
+
+export const migrationFlowPoster: Sample = {
+  size: "poster",
+  title: "Invoice files move first, so only the orders database waits for cutover",
+  elements: [
+    part(
+      "invoice files",
+      "On premises",
+      "Before cutover",
+      "Source",
+      "NetApp file share",
+      "18 terabytes of invoices",
+      "aws/corporate-data-center",
+    ),
+    part(
+      "orders",
+      "On premises",
+      "Before cutover",
+      "Source",
+      "Oracle Database 19c",
+      "2.1 terabytes",
+      "aws/corporate-data-center",
+    ),
+    part(
+      "Apache Airflow",
+      "Migration tool",
+      "Before cutover",
+      "Migration tool",
+      "",
+      "Nightly incremental copy",
+      "tech/airflow",
+    ),
+    part(
+      "AWS DMS",
+      "Migration tool",
+      "Before cutover",
+      "Migration tool",
+      "Database Migration Service (DMS)",
+      "Full load, then sync",
+      "aws/dms",
+    ),
+    part("invoices bucket", "Cloud target", "Before cutover", "Target", "Amazon S3", "Holds invoice copies", "aws/s3"),
+    part(
+      "orders replica",
+      "Cloud target",
+      "Before cutover",
+      "Target",
+      "Aurora PostgreSQL",
+      "In sync until cutover",
+      "aws/aurora",
+    ),
+    part(
+      "orders primary",
+      "Cloud target",
+      "After cutover",
+      "Live",
+      "Aurora PostgreSQL",
+      "Serves the orders app",
+      "aws/aurora",
+    ),
+  ],
+  links: [
+    { from: "invoice files", to: "Apache Airflow", says: "Reads changed files", over: "file share" },
+    { from: "orders", to: "AWS DMS", says: "Reads redo logs", over: "LogMiner" },
+    { from: "Apache Airflow", to: "invoices bucket", says: "Writes invoice files", over: "HTTPS" },
+    { from: "AWS DMS", to: "orders replica", says: "Applies changes", over: "stream" },
+    { from: "orders replica", to: "orders primary", says: "Cutover: repoint app", over: "endpoint" },
+  ],
+}

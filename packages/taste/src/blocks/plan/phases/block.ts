@@ -81,7 +81,6 @@ const detail = (
 
 export const phases = defineBlock({
   name: "phases",
-  need: "plan",
   evidence: ["Phases, approvals or progress through a plan"],
   purpose: "Stage a programme over time.",
   guidance:

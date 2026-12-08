@@ -1,5 +1,0 @@
-import type { Fixture } from "../fixture.js"
-
-export const logicModel = {
-  parts: ["titled-box", "flow-arrow", "list-item", "label"],
-} satisfies Fixture

@@ -11,7 +11,6 @@ const words = { has: "Has", partly: "Partly", lacks: "Lacks", unknown: "Not know
 
 export const featureMatrix = defineBlock({
   name: "feature-matrix",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Show which products have which features.",
   guidance:

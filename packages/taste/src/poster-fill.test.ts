@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { ciCdPoster } from "./testing/ci-cd-poster-sample.js"
-import { highAvailabilityPoster } from "./testing/high-availability-poster-sample.js"
+import { highAvailabilityPoster } from "./blocks/explain/high-availability/testing/poster-sample.js"
 import { laidBlock } from "./testing/laid-block.js"
 
 const largest = (texts: readonly (readonly { readonly size: number }[])[]) =>

@@ -89,7 +89,6 @@ function estimateMarks([value, , bounds]: Estimate, key: string, x: number, kit:
 
 export const errorBarChart = defineBlock({
   name: "error-bar-chart",
-  need: "prove",
   evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare estimates and named uncertainty intervals on a shared scale.",
   guidance:

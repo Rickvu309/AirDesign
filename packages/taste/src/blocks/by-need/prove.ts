@@ -1,3 +1,4 @@
+import { inNeed } from "../define-block.js"
 import { area } from "../prove/area/block.js"
 import { bar } from "../prove/bar/block.js"
 import { boxPlot } from "../prove/box-plot/block.js"
@@ -54,7 +55,7 @@ import { varianceChart } from "../prove/variance-chart/block.js"
 import { waffle } from "../prove/waffle/block.js"
 import { waterfall } from "../prove/waterfall/block.js"
 
-export const prove = [
+export const prove = inNeed("prove", [
   area,
   bar,
   boxPlot,
@@ -110,4 +111,4 @@ export const prove = [
   varianceChart,
   waffle,
   waterfall,
-]
+])

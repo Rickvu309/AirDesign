@@ -5,7 +5,6 @@ import { ratingLevels } from "../../../parts/rating.js"
 import type { states } from "../../../parts/status-mark.js"
 import { chartHeader, titleMeaning } from "../../chart.js"
 import { defineBlock, type Minimum } from "../../define-block.js"
-import type { Need } from "../../needs.js"
 import type { JobEvidence } from "../../slide-jobs.js"
 import { gridOf, readTable, ruledRows, underRule, type Column } from "../../table.js"
 
@@ -216,7 +215,6 @@ function scorecardFrame(
 export function scorecardBlock(definition: {
   readonly name: string
   readonly root: string
-  readonly need: Need
   readonly evidence: JobEvidence
   readonly purpose: string
   readonly guidance: string
@@ -225,7 +223,6 @@ export function scorecardBlock(definition: {
 }) {
   return defineBlock({
     name: definition.name,
-    need: definition.need,
     evidence: definition.evidence,
     purpose: definition.purpose,
     guidance: definition.guidance,
@@ -241,7 +238,6 @@ export function scorecardBlock(definition: {
 export const scorecard = scorecardBlock({
   name: "scorecard",
   root: "Scorecard",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Rate a field of items.",
   minimum: { w: "{sizing.scorecard.minimum.w}" },

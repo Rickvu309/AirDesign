@@ -57,7 +57,6 @@ function tileOf(history: History, periods: readonly string[], cell: Cell, kit: K
 
 export const kpiDashboard = defineBlock({
   name: "kpi-dashboard",
-  need: "prove",
   evidence: ["Several headline figures or status measures"],
   purpose: "Give the status of one area at a glance.",
   guidance:

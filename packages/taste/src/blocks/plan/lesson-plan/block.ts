@@ -40,7 +40,6 @@ const activity: Property<Activity> = {
 
 export const lessonPlan = defineBlock({
   name: "lesson-plan",
-  need: "plan",
   evidence: ["Learning outcomes and planned activities"],
   purpose: "Show how a lesson will unfold and how long each activity takes.",
   guidance:

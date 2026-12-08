@@ -9,12 +9,7 @@ const measures = `${sources}testing/measures/`
 const fixtures = `${sources}testing/fixtures/`
 const card = /^packages\/taste\/files\/cards\/([\w-]+)\.json$/
 const inFolder = /^packages\/taste\/src\/blocks\/((?:compare|explain|plan|prove|show|state)\/([\w-]+))\/.+$/
-const blockPaths = [
-  /^packages\/taste\/src\/(?:blocks|testing\/measures|testing\/fixtures)\/([\w-]+)\.ts$/,
-  inFolder,
-  card,
-  /^packages\/taste\/files\/verdicts\/([\w-]+)\/[^/]+\.json$/,
-]
+const blockPaths = [inFolder, card, /^packages\/taste\/files\/verdicts\/([\w-]+)\/[^/]+\.json$/]
 const qualityCardTest = /^packages\/taste\/src\/quality-cards\/([\w-]+)\.test\.ts$/
 
 export const blockScopeFor = (root, changed) => {
@@ -37,23 +32,17 @@ export const blockScopeFor = (root, changed) => {
       return found !== null && file.endsWith("/block.ts") ? [[found[2], found[1]]] : []
     }),
   )
-  const blocks = new Set(names.map((name) => folders.get(name) ?? name))
+  const blocks = new Set(names.map((name) => (name.includes("/") ? name : folders.get(name))))
+  if (blocks.has(undefined)) return undefined
   for (const block of blocks) {
-    const folder = block.includes("/")
-    const owns = code.filter(
-      ([file, source]) => file.startsWith(registry) && source.includes(`"../${block}${folder ? "/block" : ""}.js"`),
-    )
-    if (owns.length !== 1) return undefined
-    const need = path.basename(owns[0][0], ".ts")
-    const reference = folder
-      ? new RegExp(String.raw`["'\x60][^"'\x60\n]*/${block}/[^"'\x60\n]*["'\x60]`)
-      : new RegExp(String.raw`["'\x60][^"'\x60\n]*/${block}(?:\.[cm]?[jt]s)?["'\x60]`)
+    const need = block.split("/")[0]
+    const list = `${registry}${need}.ts`
+    if (!code.some(([file, source]) => file === list && source.includes(`"../${block}/block.js"`))) return undefined
+    const reference = new RegExp(String.raw`["'\x60][^"'\x60\n]*/${block}/[^"'\x60\n]*["'\x60]`)
     const shared = code.some(
       ([file, source]) =>
         !file.startsWith(`${sources}blocks/${block}/`) &&
-        file !== `${registry}${need}.ts` &&
-        file !== `${measures}by-need/${need}.ts` &&
-        file !== `${fixtures}by-need/${need}.ts` &&
+        ![list, `${measures}by-need/${need}.ts`, `${fixtures}by-need/${need}.ts`].includes(file) &&
         !file.endsWith(".test.ts") &&
         reference.test(source),
     )

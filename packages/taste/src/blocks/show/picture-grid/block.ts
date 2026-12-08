@@ -83,7 +83,6 @@ function row(
 
 export const pictureGrid = defineBlock({
   name: "picture-grid",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Show a set of examples as equal picture tiles, each with its label.",
   guidance:

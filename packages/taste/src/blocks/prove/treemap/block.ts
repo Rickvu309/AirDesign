@@ -59,7 +59,6 @@ function readParts(given: readonly Row[], note: string, smallestShare: number): 
 
 export const treemap = defineBlock({
   name: "treemap",
-  need: "prove",
   evidence: ["One total divided into categories or units"],
   purpose: "Show the parts of one whole by size.",
   guidance:

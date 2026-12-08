@@ -91,7 +91,6 @@ function header(kit: Kit, key: string, col: number, words: ReturnType<typeof nam
 
 export const heatMap = defineBlock({
   name: "heat-map",
-  need: "prove",
   evidence: ["A distribution, crossed categories or cohort retention"],
   purpose: "Show a pattern across two sets of categories by colour.",
   guidance:

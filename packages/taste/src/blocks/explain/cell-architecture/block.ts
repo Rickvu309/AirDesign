@@ -1,0 +1,134 @@
+import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
+import type { Kit } from "../../../parts/define-part.js"
+import { titleMeaning } from "../../chart.js"
+import { type Cell, cellKey, cellParts, type Role, type Router } from "./cell-parts.js"
+import { defineBlock } from "../../define-block.js"
+import { bodyFrame, posterPage, stacked, within } from "../../host-frames.js"
+import { zoneLayout } from "../../zone-layout.js"
+
+const slide = counts({ router: 2, roles: 3, cells: 2, parts: 8 })
+const poster = counts({ router: 3, roles: 4, cells: 3, parts: 15 })
+const sizes = ["auto", "slide", "poster"] as const
+
+function refuse(field: string, note: string): never {
+  throw new BlockPropertyError(field, `cell-architecture: ${note}`)
+}
+
+const split = (field: string, note: string): never =>
+  refuse(field, `${note}. To fit it, split it into two diagrams, one per section of the key space`)
+
+const role = (name: string, type: string, technology: string, does: string, over: string, icon: string): Role => ({
+  name,
+  type,
+  technology,
+  does,
+  over,
+  icon,
+})
+
+const router: readonly Router[] = [
+  {
+    name: "Route 53",
+    type: "Cell router",
+    technology: "",
+    does: "Key: customer name",
+    icon: "aws/route-53",
+  },
+]
+
+const roles: readonly Role[] = [
+  role("Orders API", "Service", "AWS Fargate", "Takes orders", "HTTPS", "aws/fargate"),
+  role("Orders table", "Database", "Amazon Aurora", "Stores orders", "SQL", "aws/aurora"),
+]
+
+const cells: readonly Cell[] = [
+  { name: "Cell 1", keys: "Names A–M" },
+  { name: "Cell 2", keys: "Names N–Z" },
+]
+
+type Input = {
+  readonly size: (typeof sizes)[number]
+  readonly router: readonly Router[]
+  readonly roles: readonly Role[]
+  readonly cells: readonly Cell[]
+}
+
+const fits = ({ router, roles, cells }: Input, limits: typeof slide | typeof poster) =>
+  router.length <= limits.router &&
+  roles.length <= limits.roles &&
+  cells.length <= limits.cells &&
+  router.length + roles.length * cells.length <= limits.parts
+
+function formOf(input: Input) {
+  if (input.size === "poster") return "poster"
+  return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
+}
+
+export const cellArchitecture = defineBlock({
+  name: "cell-architecture",
+  evidence: ["Components and the calls between them"],
+  family: "architecture-diagrams",
+  checkLines: true,
+  purpose: "Show a router sending keys to identical cells, and one failed cell.",
+  guidance: [
+    "Use `high-availability` for mirrored zones with no router or blast radius.",
+    `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Key: customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts.`,
+  ].join("\n\n"),
+  layout: "graph",
+  formOf,
+  minimum: { w: "{sizing.cellArchitecture.minimum.w}", h: "{sizing.cellArchitecture.minimum.h}" },
+  props: {
+    size: choice(sizes, "auto"),
+    title: text("Cell 2's database failure stops half the orders", titleMeaning),
+    router: items(["name", "type", "technology", "does"], router, { min: 1, max: poster.router, deferMax: true }, [
+      "icon",
+      "over",
+    ]),
+    roles: items(["name", "type", "technology", "does", "over"], roles, { min: 1, max: poster.roles, deferMax: true }, [
+      "icon",
+    ]),
+    cells: items(["name", "keys"], cells, { min: 2, max: poster.cells, deferMax: true }),
+    failed: text("Cell 2"),
+    failure: text("database down: 50% of orders"),
+  },
+  variants: [],
+  advice: "Use shorter names, fewer roles, or split the key space across two diagrams.",
+  build: (input, kit) => {
+    const { title, router, roles, cells, failed, failure } = input
+    const onPoster = formOf(input) === "poster"
+    if (!onPoster && !fits(input, slide)) refuse("size", "use auto or poster for more cells or roles")
+    if (onPoster && !fits(input, poster))
+      split(
+        "size",
+        `the poster fits up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts`,
+      )
+    const drawn = cellParts({ router, roles, cells, failed, failure }, onPoster ? split : refuse, onPoster)
+    const lay = (page: Kit, form: "slide" | "poster") =>
+      zoneLayout(
+        {
+          parts: drawn.parts,
+          zones: drawn.zones,
+          links: drawn.links,
+          limits: { most: (form === "poster" ? poster.roles : slide.roles) + 1, across: poster.cells },
+          growth: form === "poster" ? 1 : kit.number("{sizing.cellArchitecture.growth}"),
+          neighboursOnly: form === "slide",
+          shaded: drawn.failed,
+          ...(form === "poster" ? { form } : { routing: "lanes" as const }),
+          refuse: form === "poster" ? split : refuse,
+        },
+        page,
+      ).child
+    if (onPoster)
+      return posterPage(kit, "Cell poster", [{ text: title, size: "heading" }], (page) =>
+        stacked(page, [
+          lay(within(page, { w: 0, h: kit.number("{sizing.cellArchitecture.posterKey}") }), "poster"),
+          cellKey(page),
+        ]),
+      )
+    return bodyFrame("Cell architecture", [
+      ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+      lay(kit, "slide"),
+      cellKey(kit),
+    ])
+  },
+})

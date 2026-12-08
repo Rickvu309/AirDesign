@@ -12,7 +12,6 @@ const subtitleMeaning =
 
 export const varianceChart = defineBlock({
   name: "variance-chart",
-  need: "prove",
   evidence: ["Two readings for each group"],
   purpose: "Show where results beat or missed a plan, budget or past period.",
   guidance:

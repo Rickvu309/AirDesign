@@ -12,7 +12,6 @@ const refuse = (field: string, note: string): never => {
 
 export const customerQuote = defineBlock({
   name: "customer-quote",
-  need: "show",
   evidence: ["One voice or corroborating remarks"],
   purpose: "Let a customer make the point in their own words, with their name, role and company.",
   guidance:

@@ -35,7 +35,6 @@ function checked(themes: readonly Theme[]): readonly Theme[] {
 
 export const themes = defineBlock({
   name: "themes",
-  need: "state",
   evidence: ["Categorised findings or parallel points"],
   purpose: "Report what interviews or research found.",
   guidance:

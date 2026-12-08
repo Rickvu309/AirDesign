@@ -88,7 +88,6 @@ function keyUnder(parts: readonly Part[], look: Look, kit: Kit) {
 
 export const compositionBar = defineBlock({
   name: "composition-bar",
-  need: "prove",
   evidence: ["One total divided into categories or units"],
   purpose: "Split one total into its parts.",
   guidance:

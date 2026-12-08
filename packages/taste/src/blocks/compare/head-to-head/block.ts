@@ -84,7 +84,6 @@ function barsOf(
 
 export const headToHead = defineBlock({
   name: "head-to-head",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Compare two rivals on the same measures, with a shared scale within each pair.",
   guidance:

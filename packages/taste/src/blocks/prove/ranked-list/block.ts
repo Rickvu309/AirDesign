@@ -135,7 +135,6 @@ function trackOf(
 
 export const rankedList = defineBlock({
   name: "ranked-list",
-  need: "prove",
   evidence: ["One measure for named groups"],
   purpose: "Rank items on one measure.",
   guidance:

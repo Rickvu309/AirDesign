@@ -134,7 +134,6 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
 
 export const histogram = defineBlock({
   name: "histogram",
-  need: "prove",
   evidence: ["A distribution, crossed categories or cohort retention"],
   purpose: "Show how values are spread across equal ranges.",
   guidance:

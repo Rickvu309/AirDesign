@@ -68,7 +68,6 @@ function candle([date, prices]: Session, x: number, kit: Kit): Child[] {
 
 export const candlestick = defineBlock({
   name: "candlestick",
-  need: "prove",
   evidence: ["Opening, high, low and closing prices"],
   purpose: "Show opening, high, low and closing prices for one instrument in trading order.",
   guidance:

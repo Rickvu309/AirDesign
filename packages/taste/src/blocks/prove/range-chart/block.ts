@@ -52,7 +52,6 @@ function methodsOf(standalone: readonly Series[], takeover: readonly Series[]) {
 
 export const rangeChart = defineBlock({
   name: "range-chart",
-  need: "prove",
   evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare low-to-high estimates across methods on the same value axis against a named reference.",
   guidance:

@@ -8,7 +8,6 @@ const split = "Use takeaways for more findings or the-ask for a separate decisio
 
 export const summaryBox = defineBlock({
   name: "summary-box",
-  need: "state",
   evidence: ["Findings and what they mean"],
   purpose: "Put the situation, the main finding and the ask in one box.",
   guidance:

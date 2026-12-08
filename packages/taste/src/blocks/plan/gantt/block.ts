@@ -91,7 +91,6 @@ function slotOf(
 
 export const gantt = defineBlock({
   name: "gantt",
-  need: "plan",
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show each task's dates on a shared calendar.",
   guidance:

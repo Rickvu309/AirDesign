@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { block } from "./blocks/index.js"
 import { styles } from "./styles.js"
 import { ciCdPoster } from "./testing/ci-cd-poster-sample.js"
-import { migrationFlowPoster } from "./testing/migration-flow-poster-sample.js"
+import { migrationFlowPoster } from "./blocks/explain/migration-flow/testing/poster-sample.js"
 import { formats } from "./variables.js"
 
 const measure = doom.measureWith({})

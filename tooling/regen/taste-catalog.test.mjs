@@ -18,8 +18,7 @@ import {
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 
-const block = (ident, name, need) =>
-  `export const ${ident} = defineBlock({\n  name: "${name}",\n  need: "${need}",\n  purpose: "",\n})\n`
+const block = (ident, name) => `export const ${ident} = defineBlock({\n  name: "${name}",\n  purpose: "",\n})\n`
 
 const scratch = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "regen-taste-"))
@@ -27,9 +26,9 @@ const scratch = () => {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
     fs.writeFileSync(path.join(root, file), text)
   }
-  write(`${blockFolder}/agenda.ts`, block("agenda", "agenda", "plan"))
+  write(`${blockFolder}/plan/agenda/block.ts`, block("agenda", "agenda"))
+  write(`${blockFolder}/plan/agenda/testing/measure.ts`, `export const agenda = {}\n`)
   write(`${blockFolder}/table.ts`, `export function tableBlock() {}\n`)
-  write(`${measureFolder}/agenda.ts`, `export const agenda = {}\n`)
   write(`${partFolder}/bar.ts`, `export const bar = definePart({\n  name: "bar",\n})\n`)
   write(`${partFolder}/kit.ts`, `export type Part = unknown\n`)
   write(`${partVariableFolder}/bar.json`, "{}\n")
@@ -37,17 +36,27 @@ const scratch = () => {
   return { root, write, read: (file) => fs.readFileSync(path.join(root, file), "utf8") }
 }
 
+const inScratch = (run) => {
+  const made = scratch()
+  try {
+    run(made)
+  } finally {
+    fs.rmSync(made.root, { recursive: true, force: true })
+  }
+}
+
 test("this repository's catalog is what its block and part files define", () => {
   assert.deepEqual(catalogStale(repoRoot), [])
 })
 
-test("a new block file is listed under its need and its name kept after one write, and a second write changes nothing", () => {
-  const { root, write, read } = scratch()
-  try {
+test("a new block folder is listed under its folder's need, its name kept, and a second write changes nothing", () =>
+  inScratch(({ root, write, read }) => {
     writeCatalog(root)
-    write(`${blockFolder}/thirty-sixty-ninety.ts`, block("thirtySixtyNinety", "30-60-90", "plan"))
-    write(`${measureFolder}/thirty-sixty-ninety.ts`, `export const thirtySixtyNinety = {}\n`)
-    write(`${fixtureFolder}/thirty-sixty-ninety.ts`, `export const thirtySixtyNinety = {}\n`)
+    const folder = `${blockFolder}/plan/thirty-sixty-ninety`
+    write(`${folder}/block.ts`, block("thirtySixtyNinety", "30-60-90"))
+    write(`${folder}/steps.ts`, `export const steps = []\n`)
+    write(`${folder}/testing/measure.ts`, `export const thirtySixtyNinety = {}\n`)
+    write(`${folder}/testing/fixture.ts`, `export const thirtySixtyNinety = {}\n`)
     assert.deepEqual(
       catalogStale(root).map(({ file }) => file),
       [
@@ -60,81 +69,35 @@ test("a new block file is listed under its need and its name kept after one writ
     writeCatalog(root)
     assert.equal(
       read(`${blockFolder}/by-need/plan.ts`),
-      'import { thirtySixtyNinety } from "../thirty-sixty-ninety.js"\nimport { agenda } from "../agenda.js"\n\nexport const plan = [thirtySixtyNinety, agenda]\n',
-    )
-    assert.match(read(`${measureFolder}/by-need/plan.ts`), /^ {2}"30-60-90": thirtySixtyNinety,\n {2}agenda,$/m)
-    assert.equal(read(blockNames), `{\n  "30-60-90": "30-60-90",\n  "agenda": "agenda",\n  "zz-old": null\n}\n`)
-    assert.deepEqual(catalogStale(root), [])
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true })
-  }
-})
-
-test("a catalog list one byte off what the block files define is stale", () => {
-  const { root, write, read } = scratch()
-  try {
-    writeCatalog(root)
-    const list = `${blockFolder}/by-need/plan.ts`
-    write(list, `${read(list)} `)
-    assert.deepEqual(
-      catalogStale(root).map(({ file }) => file),
-      [list],
-    )
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true })
-  }
-})
-
-test("a block file that does not export its own name is refused with the fix", () => {
-  const { root, write } = scratch()
-  try {
-    write(`${blockFolder}/kpi.ts`, block("kpiBlock", "kpi", "prove"))
-    assert.throws(
-      () => writeCatalog(root),
-      (error) => error instanceof RegenError && /exports kpi/.test(error.message),
-    )
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true })
-  }
-})
-
-test("a block in its need's folder is listed from there, with the measure and fixture in its testing folder", () => {
-  const { root, write, read } = scratch()
-  try {
-    const folder = `${blockFolder}/plan/thirty-sixty-ninety`
-    write(`${folder}/block.ts`, block("thirtySixtyNinety", "30-60-90", "plan"))
-    write(`${folder}/testing/measure.ts`, `export const thirtySixtyNinety = {}\n`)
-    write(`${folder}/testing/fixture.ts`, `export const thirtySixtyNinety = {}\n`)
-    write(`${folder}/steps.ts`, `export const steps = []\n`)
-    writeCatalog(root)
-    assert.equal(
-      read(`${blockFolder}/by-need/plan.ts`),
-      'import { thirtySixtyNinety } from "../plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../agenda.js"\n\nexport const plan = [thirtySixtyNinety, agenda]\n',
+      'import { inNeed } from "../define-block.js"\nimport { thirtySixtyNinety } from "../plan/thirty-sixty-ninety/block.js"\nimport { agenda } from "../plan/agenda/block.js"\n\nexport const plan = inNeed("plan", [thirtySixtyNinety, agenda])\n',
     )
     assert.match(
       read(`${measureFolder}/by-need/plan.ts`),
       /^import \{ thirtySixtyNinety \} from "\.\.\/\.\.\/\.\.\/blocks\/plan\/thirty-sixty-ninety\/testing\/measure\.js"$/m,
     )
+    assert.match(read(`${measureFolder}/by-need/plan.ts`), /^ {2}"30-60-90": thirtySixtyNinety,\n {2}agenda,$/m)
     assert.match(
       read(`${fixtureFolder}/by-need/plan.ts`),
       /^import \{ thirtySixtyNinety \} from "\.\.\/\.\.\/\.\.\/blocks\/plan\/thirty-sixty-ninety\/testing\/fixture\.js"$/m,
     )
-    assert.match(read(blockNames), /"30-60-90": "30-60-90"/)
+    assert.equal(read(blockNames), `{\n  "30-60-90": "30-60-90",\n  "agenda": "agenda",\n  "zz-old": null\n}\n`)
     assert.deepEqual(catalogStale(root), [])
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true })
-  }
-})
+  }))
 
-test("a block whose need field disagrees with its folder is refused with the fix", () => {
-  const { root, write } = scratch()
-  try {
-    write(`${blockFolder}/state/kpi/block.ts`, block("kpi", "kpi", "prove"))
+test("a block file that does not export its own name is refused with the fix", () =>
+  inScratch(({ root, write }) => {
+    write(`${blockFolder}/prove/kpi/block.ts`, block("kpiBlock", "kpi"))
     assert.throws(
       () => writeCatalog(root),
-      (error) => error instanceof RegenError && /move it to blocks\/prove\//.test(error.message),
+      (error) => error instanceof RegenError && /exports kpi/.test(error.message),
     )
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true })
-  }
-})
+  }))
+
+test("a block that writes its own need line is refused, because its folder names the need", () =>
+  inScratch(({ root, write }) => {
+    write(`${blockFolder}/state/kpi/block.ts`, block("kpi", "kpi").replace("  purpose", '  need: "prove",\n  purpose'))
+    assert.throws(
+      () => writeCatalog(root),
+      (error) => error instanceof RegenError && /remove the line/.test(error.message),
+    )
+  }))

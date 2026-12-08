@@ -64,7 +64,6 @@ function takeaway(
 
 export const takeaways = defineBlock({
   name: "takeaways",
-  need: "state",
   evidence: ["Findings and what they mean"],
   purpose: "Sum up a section.",
   guidance:

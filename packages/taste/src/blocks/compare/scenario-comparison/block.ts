@@ -8,7 +8,6 @@ const unmodelled = "Not modelled"
 
 export const scenarioComparison = defineBlock({
   name: "scenario-comparison",
-  need: "compare",
   evidence: ["Costs, returns or outcomes under different assumptions"],
   purpose: "Show one plan's outcome under different assumptions.",
   guidance:

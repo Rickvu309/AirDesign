@@ -9,7 +9,6 @@ const asks = (said: string) => (said.match(/\?/gu) ?? []).length
 
 export const question = defineBlock({
   name: "question",
-  need: "state",
   evidence: ["One opening claim or question"],
   purpose: "Put one question in large type.",
   guidance:

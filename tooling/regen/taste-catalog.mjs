@@ -28,10 +28,8 @@ export const catalogWrites = [
   blockNames,
 ]
 export const catalogInputs = [
-  `${blockFolder}/*.ts`,
-  `${blockFolder}/*/*/*.ts`,
+  `${blockFolder}/*/*/block.ts`,
   `${blockFolder}/*/*/testing/*.ts`,
-  ...perBlockFolders.map((folder) => `${folder}/*.ts`),
   `${partFolder}/*.ts`,
   `${partVariableFolder}/*.json`,
   blockNames,
@@ -49,20 +47,16 @@ const stems = (root, folder, extension) =>
 
 const read = (root, file) => fs.readFileSync(path.join(root, file), "utf8")
 
-const blockOf = (root, file, stem, folderNeed) => {
+const blockOf = (root, need, stem) => {
+  const file = `${blockFolder}/${need}/${stem}/block.ts`
   const ident = camelCase(stem)
   const text = read(root, file)
-  const given = /^ {2}need: "([a-z]+)",$/m.exec(text)?.[1]
-  if (given === undefined && folderNeed === undefined) return []
-  const need = folderNeed ?? given
   const name = /^ {2}name: "([^"]+)",$/m.exec(text)?.[1]
   if (!new RegExp(`^export const ${ident}\\b`, "m").test(text) || name === undefined)
     throw new RegenError(`${file} defines a block, so it exports ${ident} and writes its name: "..." line`)
-  if (!needs.includes(need))
-    throw new RegenError(`${file} gives need "${need}", which is not one of ${needs.join(", ")}`)
-  if (given !== undefined && given !== need)
-    throw new RegenError(`${file} gives need "${given}" but sits in the ${need} folder; move it to blocks/${given}/`)
-  return [{ stem, ident, name, need, folder: folderNeed === undefined ? undefined : `${need}/${stem}` }]
+  if (/^ {2}need: "/m.test(text))
+    throw new RegenError(`${file} writes a need line, but its folder names its need; remove the line`)
+  return { stem, ident, name, need }
 }
 
 const foldersIn = (root, folder) =>
@@ -74,14 +68,12 @@ const foldersIn = (root, folder) =>
         .sort(byText)
     : []
 
-export const blocksIn = (root) => [
-  ...stems(root, blockFolder, ".ts").flatMap((stem) => blockOf(root, `${blockFolder}/${stem}.ts`, stem)),
-  ...needs.flatMap((need) =>
+export const blocksIn = (root) =>
+  needs.flatMap((need) =>
     foldersIn(root, `${blockFolder}/${need}`)
       .filter((stem) => fs.existsSync(path.join(root, blockFolder, need, stem, "block.ts")))
-      .flatMap((stem) => blockOf(root, `${blockFolder}/${need}/${stem}/block.ts`, stem, need)),
-  ),
-]
+      .map((stem) => blockOf(root, need, stem)),
+  )
 
 export const partsIn = (root) =>
   stems(root, partFolder, ".ts").filter((stem) =>
@@ -89,15 +81,13 @@ export const partsIn = (root) =>
   )
 
 const imports = (items, from) => items.map((item) => `import { ${item.ident} } from "${from(item)}"`).join("\n")
-const listPath = ({ stem, folder }) => (folder === undefined ? `../${stem}.js` : `../${folder}/block.js`)
+const listPath = ({ need, stem }) => `../${need}/${stem}/block.js`
 const ownPath =
   (folder) =>
-  ({ stem, folder: own }) =>
-    own === undefined ? `../${stem}.js` : `../../../blocks/${own}/testing/${ownFile.get(folder)}.js`
-const owns = (root, folder, { stem, folder: own }) =>
-  own === undefined
-    ? fs.existsSync(path.join(root, folder, `${stem}.ts`))
-    : fs.existsSync(path.join(root, blockFolder, own, "testing", `${ownFile.get(folder)}.ts`))
+  ({ need, stem }) =>
+    `../../../blocks/${need}/${stem}/testing/${ownFile.get(folder)}.js`
+const owns = (root, folder, { need, stem }) =>
+  fs.existsSync(path.join(root, blockFolder, need, stem, "testing", `${ownFile.get(folder)}.ts`))
 
 const array = (head, idents) => {
   const line = `${head}[${idents.join(", ")}]`
@@ -131,10 +121,10 @@ export const catalog = (root) => {
     const own = blocks.filter((block) => block.need === need)
     files.set(
       blockList(need),
-      `${imports(own, listPath)}\n\n${array(
-        `export const ${need} = `,
+      `import { inNeed } from "../define-block.js"\n${imports(own, listPath)}\n\n${array(
+        `export const ${need} = inNeed("${need}", `,
         own.map(({ ident }) => ident),
-      )}\n`,
+      )})\n`,
     )
     for (const folder of perBlockFolders) {
       const listed = own.filter((block) => owns(root, folder, block))

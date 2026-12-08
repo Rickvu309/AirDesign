@@ -21,7 +21,6 @@ const half = 1 / 2
 
 export const column = defineBlock({
   name: "column",
-  need: "prove",
   evidence: ["One value for each time period"],
   purpose: "Chart values over time.",
   layout: "plot",

@@ -58,7 +58,6 @@ function refused(rows: readonly TargetRow[]) {
 
 export const targetAgainstActual = defineBlock({
   name: "target-against-actual",
-  need: "prove",
   evidence: ["One figure and its benchmark or limits", "Two readings for each group"],
   purpose: "Show performance against plan, item by item.",
   guidance:

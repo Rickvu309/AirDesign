@@ -31,7 +31,6 @@ function screensOf(screens: readonly Entry[]): readonly Screen[] {
 
 export const deviceShowcase = defineBlock({
   name: "device-showcase",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Show a product’s flow as two or three real screens in device outlines, each labelled.",
   guidance: `Say the point in the slide title. Give two or ${String(deviceShowcaseRules.most)} screens in the order of the flow, each the https address of a real screenshot of the product in use, with any real person's data replaced, and a short label that says what the screen shows; labels in one form. Every screen sits in the same outline at one size: browser for web pages, laptop for desktop windows. For one screen use screenshot; for more, pick the steps that make the point or use picture-grid.`,

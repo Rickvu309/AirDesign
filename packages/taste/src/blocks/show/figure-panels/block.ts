@@ -19,7 +19,6 @@ const panelProperty = records({ picture: picture(), caption: text(""), missing: 
 
 export const figurePanels = defineBlock({
   name: "figure-panels",
-  need: "show",
   evidence: ["Scientific or clinical images with comparable views"],
   purpose: "Show a scientific finding across lettered panels with a shared caption.",
   guidance:

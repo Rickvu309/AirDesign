@@ -15,7 +15,6 @@ const sizes = {
 
 export const statStrip = defineBlock({
   name: "stat-strip",
-  need: "prove",
   evidence: ["Several headline figures or status measures"],
   purpose: "Show headline facts of equal weight.",
   guidance:

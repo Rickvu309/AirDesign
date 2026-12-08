@@ -29,7 +29,6 @@ function assumptionNumbers(values: readonly number[]) {
 
 export const sensitivityTable = defineBlock({
   name: "sensitivity-table",
-  need: "prove",
   evidence: ["Costs, returns or outcomes under different assumptions"],
   purpose: "Compare one financial result across two assumptions.",
   guidance:

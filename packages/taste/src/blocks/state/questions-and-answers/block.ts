@@ -33,7 +33,6 @@ function checked(pairs: readonly Pair[]): readonly Pair[] {
 
 export const questionsAndAnswers = defineBlock({
   name: "questions-and-answers",
-  need: "state",
   evidence: ["Meeting topics, timing or questions"],
   purpose: "Answer the questions the audience will ask.",
   guidance:

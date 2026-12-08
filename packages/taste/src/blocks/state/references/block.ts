@@ -7,7 +7,6 @@ const split = "Continue numbering in a references block on the next slide."
 
 export const references = defineBlock({
   name: "references",
-  need: "state",
   evidence: ["A source passage, citations or a required notice"],
   purpose: "List the sources a deck cites in citation order.",
   guidance:
