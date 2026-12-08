@@ -1,13 +1,13 @@
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { readLocal, verdict } from "./bar.mjs"
-import { jobsReachedBy } from "../tooling/test-selection/change-map.mjs"
-import { countersignBody } from "./countersign.mjs"
-import { freshRunComment, freshRunVerdict, postFreshRun, recordRaces, reopenPull } from "./fresh-run.mjs"
-import { failedJobLogs } from "./job-logs.mjs"
-import { failureLines } from "./land-report.mjs"
-import { openIssues } from "./race-issue.mjs"
+import { readLocal, verdict } from "../../scripts/bar.mjs"
+import { jobsReachedBy } from "../test-selection/change-map.mjs"
+import { countersignBody } from "../../scripts/countersign.mjs"
+import { freshRunComment, freshRunVerdict, postFreshRun, recordRaces, reopenPull } from "../../scripts/fresh-run.mjs"
+import { failedJobLogs } from "../../scripts/job-logs.mjs"
+import { failureLines } from "../../scripts/land-report.mjs"
+import { openIssues } from "../../scripts/race-issue.mjs"
 import { recordEndedRaces, recordRun } from "./red-main-records.mjs"
 import { decide } from "./red-main-verdict.mjs"
 import { cleanRead, revertPull, runUrl } from "./red-main-revert-report.mjs"
@@ -430,7 +430,7 @@ export const redMainBot = async ({ repository, event, io }) => {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "..", "..")
   const repository = process.env.GITHUB_REPOSITORY
   const runner = (command, token) => (args, input) => {
     const env = { ...process.env, NO_COLOR: "1", ...(token === undefined ? {} : { GH_TOKEN: token }) }
@@ -452,7 +452,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       return read.why !== undefined || verdict(read).lowers
     },
     redMain: (body, existingOnly = false) =>
-      spawnSync("bash", [path.join(root, "scripts/red-main.sh")], {
+      spawnSync("bash", [path.join(root, "tooling/red-main/red-main.sh")], {
         env: { ...process.env, RED_BODY: body, RED_EXISTING_ONLY: existingOnly ? "1" : "" },
         stdio: "inherit",
       }),

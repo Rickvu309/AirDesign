@@ -73,7 +73,7 @@ const listed = [
   "scripts/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",
-  "scripts/red-main-drill.mjs",
+  "tooling/red-main/red-main-drill.mjs",
   "scripts/gate-block-scope.mjs",
   "scripts/check-steps.mjs",
   "tooling/specs/spec-halves.test.mjs",
@@ -91,7 +91,7 @@ for (const fixtures of [
   "scripts/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",
-  "scripts/red-main-drill.mjs",
+  "tooling/red-main/red-main-drill.mjs",
 ]) {
   same(`${fixtures} holds paths as data and stays off the cited list`, cited(fixtures), false)
 }

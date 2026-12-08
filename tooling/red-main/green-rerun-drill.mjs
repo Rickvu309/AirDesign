@@ -1,12 +1,12 @@
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { jobsReachedBy } from "../tooling/test-selection/change-map.mjs"
+import { jobsReachedBy } from "../test-selection/change-map.mjs"
 import { greenRerun, rerunProcess } from "./green-rerun.mjs"
-import { failedJobLogs } from "./job-logs.mjs"
+import { failedJobLogs } from "../../scripts/job-logs.mjs"
 import { judgeRun } from "./red-main-verdict.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const run = (command) => (args) => {
   const done = spawnSync(command, args, { cwd: root, encoding: "utf8", maxBuffer: 512 * 2 ** 20 })
   return { status: done.status ?? 1, stdout: done.stdout ?? "", stderr: done.stderr ?? "" }

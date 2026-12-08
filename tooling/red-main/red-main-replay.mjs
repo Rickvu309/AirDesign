@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { failureLines } from "./land-report.mjs"
+import { failureLines } from "../../scripts/land-report.mjs"
 import { decide } from "./red-main-verdict.mjs"
 
 export const same = (what, actual, expected) => {
@@ -9,8 +9,8 @@ export const same = (what, actual, expected) => {
     throw new Error(`${what}\n${JSON.stringify(actual, null, 1)}\n${JSON.stringify(expected, null, 1)}`)
   }
 }
-export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const fixture = (name) => fs.readFileSync(path.join(root, "scripts/red-main-fixtures", name), "utf8")
+export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
+const fixture = (name) => fs.readFileSync(path.join(root, "tooling/red-main/red-main-fixtures", name), "utf8")
 export const history = JSON.parse(fixture("history.json"))
 export const repository = "Rickvu309/AirDesign"
 export const culpritNumber = 499

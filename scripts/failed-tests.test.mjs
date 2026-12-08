@@ -32,7 +32,10 @@ same("the failed browser test is named once, with its file and first error", fai
   },
 ])
 
-const pptxExport = fs.readFileSync(new URL("./red-main-fixtures/run-43778249943-corpus.log", import.meta.url), "utf8")
+const pptxExport = fs.readFileSync(
+  new URL("../tooling/red-main/red-main-fixtures/run-43778249943-corpus.log", import.meta.url),
+  "utf8",
+)
 same(
   "the PowerPoint check's browser export spec names its failed test with no indent",
   failedTests(pptxExport).map((test) => [test.file, test.line, test.error]),

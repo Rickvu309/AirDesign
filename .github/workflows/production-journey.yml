@@ -79,7 +79,7 @@ jobs:
         run: |
           RED_BODY="the production journey failed on main at ${WANTED::7}. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           export RED_BODY
-          bash scripts/red-main.sh
+          bash tooling/red-main/red-main.sh
       - if: success() && github.event_name == 'workflow_run'
         continue-on-error: true
         env:

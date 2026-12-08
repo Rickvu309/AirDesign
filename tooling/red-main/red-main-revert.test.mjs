@@ -1,8 +1,8 @@
-import { attributionLine } from "./commit-authors.mjs"
+import { attributionLine } from "../../scripts/commit-authors.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { parse } from "yaml"
-import { bodyFaults } from "./pr-body.mjs"
+import { bodyFaults } from "../../scripts/pr-body.mjs"
 import {
   culpritBody,
   culpritNumber,
@@ -25,7 +25,7 @@ import {
 import { redMainBot, revertBranch } from "./red-main-revert.mjs"
 import { revertPull } from "./red-main-revert-report.mjs"
 import { decide, judgeRun } from "./red-main-verdict.mjs"
-import { titleVerdict } from "./title.mjs"
+import { titleVerdict } from "../../scripts/title.mjs"
 
 const [real, insideFlake, flake] = history.windows
 const gestureSize =
@@ -424,7 +424,7 @@ const rerunDrill = workflow.jobs["green-rerun-drill"]
 same(
   "the green rerun drill gets no secret and no write permission, so any branch may dispatch it",
   [JSON.stringify(rerunDrill).includes("secrets."), rerunDrill.permissions, rerunDrill.steps.at(-1).run],
-  [false, { actions: "read", contents: "read" }, 'node scripts/green-rerun-drill.mjs "$RERUN_RUN"'],
+  [false, { actions: "read", contents: "read" }, 'node tooling/red-main/green-rerun-drill.mjs "$RERUN_RUN"'],
 )
 same("the bot runs when ci completes on main or on a revert branch", workflow.on.workflow_run, {
   workflows: ["ci"],
@@ -453,7 +453,7 @@ same(
 same(
   "the owner's token reaches only the bot's step",
   steps.filter((step) => JSON.stringify(step).includes("secrets.")).map((step) => step.run),
-  ["node scripts/red-main-revert.mjs"],
+  ["node tooling/red-main/red-main-revert.mjs"],
 )
 same("drill runs have their own group, and real revert runs still serialize", workflow.concurrency, {
   group:

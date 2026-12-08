@@ -1,6 +1,6 @@
-import { failedScripts, failedSteps, failedTests, plainLog } from "./failed-tests.mjs"
-import { propertyReplay } from "./property-seed.mjs"
-import { failureExcerpt, raceKey, raceTitle } from "./race-issue.mjs"
+import { failedScripts, failedSteps, failedTests, plainLog } from "../../scripts/failed-tests.mjs"
+import { propertyReplay } from "../../scripts/property-seed.mjs"
+import { failureExcerpt, raceKey, raceTitle } from "../../scripts/race-issue.mjs"
 
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
 const testSteps = new Set(["unit-tests", "script-tests", "browser-tests", "test", "tooling", "browser"])
