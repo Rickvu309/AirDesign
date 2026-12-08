@@ -8,20 +8,20 @@ export type BlocksRead = { readonly decks: number; readonly slides: readonly (re
 type Fact = (read: BlocksRead) => string | undefined
 
 export const asks = [
-  ["slide 1 funnel", "funnel"],
-  ["slide 2 org-chart", "org-chart"],
-  ["slide 3 swot", "swot"],
-  ["slide 4 waterfall", "waterfall"],
-  ["slide 5 risk-matrix", "risk-matrix"],
+  ["slide 1 regions", ["bar", "ranked-list"]],
+  ["slide 2 pricing", ["tiers"]],
+  ["slide 3 spend and sign-ups", ["scatter", "bubble"]],
+  ["slide 4 cloud bill", ["pie", "treemap", "composition-bar"]],
+  ["slide 5 handoffs", ["swimlane-flow"]],
 ] as const
 
 const placed =
-  (at: number, block: string): Fact =>
+  (at: number, blocks: readonly string[]): Fact =>
   (read) => {
     const held = read.slides[at] ?? []
-    return held.includes(block)
+    return held.some((block) => blocks.includes(block))
       ? undefined
-      : `slide ${String(at + 1)} holds ${held.length === 0 ? "no block" : held.join(", ")}, not ${block}`
+      : `slide ${String(at + 1)} holds ${held.length === 0 ? "no block" : held.join(", ")}, not ${blocks.join(" or ")}`
   }
 
 export const facts: Readonly<Record<string, Fact>> = {
