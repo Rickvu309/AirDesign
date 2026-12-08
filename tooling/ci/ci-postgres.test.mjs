@@ -2,11 +2,11 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { stepsOf } from "./check.mjs"
-import { checkSteps } from "./check-steps.mjs"
-import { same } from "./same.mjs"
+import { stepsOf } from "../../scripts/check.mjs"
+import { checkSteps } from "../../scripts/check-steps.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const folder = path.join(root, ".github/workflows")
 const workflows = fs
@@ -51,7 +51,7 @@ for (const { name, steps } of served) {
 const steps = parse(fs.readFileSync(path.join(root, ".github/actions/postgres/action.yml"), "utf8")).runs.steps
 const cache = steps.find((step) => (step.uses ?? "").startsWith("actions/cache@"))
 same("the action keeps PostgreSQL where the tests look for it", cache.with.path, "~/.local/pgsql-18")
-same("a changed install script makes a new copy", cache.with.key.includes("hashFiles('scripts/postgres.sh')"), true)
-const install = steps.find((step) => step.run === "bash scripts/postgres.sh")
+same("a changed install script makes a new copy", cache.with.key.includes("hashFiles('tooling/ci/postgres.sh')"), true)
+const install = steps.find((step) => step.run === "bash tooling/ci/postgres.sh")
 same("the action installs only when the copy is missing", install.if, "steps.postgres.outputs.cache-hit != 'true'")
 same("the cache step is the one the install reads", cache.id, "postgres")

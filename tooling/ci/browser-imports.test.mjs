@@ -11,7 +11,7 @@ const write = (file, source) => {
   mkdirSync(path.dirname(target), { recursive: true })
   writeFileSync(target, source)
 }
-const check = () => spawnSync(process.execPath, ["scripts/browser-imports.mjs", root], { encoding: "utf8" })
+const check = () => spawnSync(process.execPath, ["tooling/ci/browser-imports.mjs", root], { encoding: "utf8" })
 try {
   write("tests/browser/lazy.spec.ts", "export const load = (file: string) => import(file)")
   write("copy.ts", 'export const actualCopy = "kept"')
@@ -70,8 +70,8 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
-const { runCheck } = await import("./check.mjs")
-const { checkSteps } = await import("./check-steps.mjs")
+const { runCheck } = await import("../../scripts/check.mjs")
+const { checkSteps } = await import("../../scripts/check-steps.mjs")
 for (const chosen of [
   checkSteps.cheapGateStages(),
   ...checkSteps.parts().map((part) => checkSteps.stagesFor(part, true)),

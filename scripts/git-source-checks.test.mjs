@@ -158,7 +158,7 @@ test("browser import checking ignores generated entry points", () =>
     put(".gitignore", `/${generated}\n`)
     put(generated, 'import { missing } from "./missing.ts"\nexport const value = missing\n')
     put("tests/browser/source.ts", "export {}\n")
-    const check = () => spawnSync(process.execPath, ["scripts/browser-imports.mjs", root], { encoding: "utf8" })
+    const check = () => spawnSync(process.execPath, ["tooling/ci/browser-imports.mjs", root], { encoding: "utf8" })
     const clean = check()
     assert.equal(clean.status, 0, clean.stderr)
     git("add", "-f", "--", generated)
@@ -211,7 +211,7 @@ test("the boundary fixture runner ignores generated fixtures", () =>
 test("workflow lint ignores generated workflows", () =>
   repo(({ root, git, put }) => {
     const generated = ".github/workflows/generated.yml"
-    const runner = "scripts/actionlint.mjs"
+    const runner = "tooling/ci/actionlint.mjs"
     copied(root, runner)
     copied(root, "scripts/git-files.mjs")
     fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")

@@ -73,7 +73,7 @@ if (timedMetrics["check-duration"] !== "scripts/check.mjs" || "ci-duration" in t
   throw new Error("check-duration is the local check's seconds, timed by scripts/check.mjs")
 if (timedOnCi["ci-duration"] !== ".github/workflows/ci.yml" || "check-duration" in timedOnCi)
   throw new Error("ci-duration is the push run's minutes on main, timed by the ci workflow")
-if (reportedMetrics["time-to-merge"] !== "scripts/ci-failure-report.mjs")
+if (reportedMetrics["time-to-merge"] !== "tooling/ci/ci-failure-report.mjs")
   throw new Error("time-to-merge is a median the failure report prints")
 if (
   reportedMetrics["drag-frame"] !== "tests/browser/editor-speed.spec.ts" ||

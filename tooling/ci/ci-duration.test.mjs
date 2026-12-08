@@ -6,7 +6,7 @@ import path from "node:path"
 import { parse } from "yaml"
 
 const same = (name, actual, expected) => assert.deepEqual(actual, expected, name)
-const workflow = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8"))
+const workflow = parse(fs.readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"))
 const ciSteps = workflow.jobs.ci.steps
 const timing = ciSteps.find((step) => step.name === "ci-duration")
 same("the ci job times the push run on main", timing?.if, "github.event_name == 'push'")

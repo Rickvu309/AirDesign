@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
-import config from "../playwright.config.ts"
-import { runCheck, stepsOf } from "./check.mjs"
-import { checkSteps } from "./check-steps.mjs"
+import config from "../../playwright.config.ts"
+import { runCheck, stepsOf } from "../../scripts/check.mjs"
+import { checkSteps } from "../../scripts/check-steps.mjs"
 
 for (const server of [config.webServer].flat()) {
   assert.match(server.command, /^node tests\/browser\/font-preview\.mjs \d+$/)

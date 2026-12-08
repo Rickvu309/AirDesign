@@ -166,7 +166,7 @@ same(
 )
 same(
   "ci.yml is read by the test that holds its parts",
-  readersOf(real, ".github/workflows/ci.yml").includes("scripts/ci-parts.test.mjs"),
+  readersOf(real, ".github/workflows/ci.yml").includes("tooling/ci/ci-parts.test.mjs"),
   true,
 )
 same(
@@ -224,7 +224,7 @@ same(
 )
 same(
   "a change to ci.yml alone plans the test that holds its parts, as PR 1036's second failure needed",
-  toolingFor([".github/workflows/ci.yml"]).includes("scripts/ci-parts.test.mjs"),
+  toolingFor([".github/workflows/ci.yml"]).includes("tooling/ci/ci-parts.test.mjs"),
   true,
 )
 same("a change nothing reads plans no script test", toolingFor(["apps/web/src/decks/home.tsx"]), [])
