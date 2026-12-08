@@ -1,6 +1,12 @@
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { labelIn, laneLimit, stageLayout, type StageLayout, type StageLayoutInput } from "../../stage-layout.js"
+import {
+  labelIn,
+  laneLimit,
+  stageLayout,
+  type StageLayout,
+  type StageLayoutInput,
+} from "../../../families/pipelines/stage-layout.js"
 import {
   besideHeight,
   cardRoom,
@@ -9,8 +15,8 @@ import {
   labelledWords,
   marked,
 } from "../../../families/labels/card-labels.js"
-import { keysFor, type ZonePart } from "../../zone-layout.js"
-import { laneArrow, type ZoneLink } from "../../zone-links.js"
+import { keysFor, type ZonePart } from "../../../families/zones/zone-layout.js"
+import { laneArrow, type ZoneLink } from "../../../families/zones/zone-links.js"
 
 type Box = StageLayout["cards"] extends ReadonlyMap<string, infer B> ? B : never
 

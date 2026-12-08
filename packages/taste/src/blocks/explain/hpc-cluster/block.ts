@@ -3,7 +3,7 @@ import { type Child, columnFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { bodyFrame, posterPage, stacked, trimmed, within } from "../../host-frames.js"
+import { bodyFrame, posterPage, stacked, trimmed, within } from "../../../families/services/host-frames.js"
 import {
   allocation,
   bus,
@@ -16,7 +16,7 @@ import {
   schedules,
   tiers,
 } from "./hpc-parts.js"
-import { zoneLayout } from "../../zone-layout.js"
+import { zoneLayout } from "../../../families/zones/zone-layout.js"
 
 const slide = counts({ access: 2, partitions: 3, storage: 1 })
 const poster = counts({ access: 4, partitions: 6, storage: 3 })

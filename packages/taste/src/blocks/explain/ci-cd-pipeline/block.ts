@@ -1,10 +1,16 @@
 import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
-import { posterFills } from "../../poster-fill.js"
-import { buildStageBlock, stageFormOf, stageSize, type StageBlock, type StageInput } from "../../stage-block.js"
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { posterFills } from "../../../families/zones/poster-fill.js"
+import {
+  buildStageBlock,
+  stageFormOf,
+  stageSize,
+  type StageBlock,
+  type StageInput,
+} from "../../../families/pipelines/stage-block.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const part = (
   name: string,

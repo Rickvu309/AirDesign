@@ -5,10 +5,10 @@ import type { Kit } from "../../../parts/define-part.js"
 import { shades } from "../../../parts/segment.js"
 import { checkoutBudget, checkoutHops, checkoutSample, hop, isTime, pathSizes as sizes, type Time } from "./sample.js"
 import { defineBlock } from "../../define-block.js"
-import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../service-row.js"
-import { longest, twoWords } from "../../stage-wires.js"
-import { checkLinks, layersOf, ranksOf, type ZoneLink, type ZonePart } from "../../zone-layout.js"
-import { checkPath } from "../../zone-path.js"
+import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/service-row.js"
+import { longest, twoWords } from "../../../families/pipelines/stage-wires.js"
+import { checkLinks, layersOf, ranksOf, type ZoneLink, type ZonePart } from "../../../families/zones/zone-layout.js"
+import { checkPath } from "../../../families/zones/zone-path.js"
 
 type Budget = Time & { readonly allowance?: Time }
 type Segment = Time & {

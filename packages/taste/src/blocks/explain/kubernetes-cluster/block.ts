@@ -1,7 +1,16 @@
 import { BlockPropertyError, choice, counts, items, names, text } from "../../../block-props.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within } from "../../host-frames.js"
+import {
+  beside,
+  bodyFrame,
+  hostFrame,
+  narrowed,
+  posterPage,
+  stacked,
+  trimmed,
+  within,
+} from "../../../families/services/host-frames.js"
 import {
   type Cluster,
   clusterParts,
@@ -12,8 +21,8 @@ import {
 } from "./kubernetes-parts.js"
 import type { LegendEntry } from "../../../parts/legend.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { zoneLayout } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { zoneLayout } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const slide = counts({ roles: 4, services: 2, workloads: 3, pools: 2, namespaces: 2, links: 3 })
 const poster = counts({ roles: 4, services: 3, workloads: 8, pools: 2, namespaces: 2, links: 8 })

@@ -1,6 +1,6 @@
 import { counts, type Property } from "../../../block-props.js"
 import { type RouteTable, type Subnet, vpcRouteTables } from "./sample.js"
-import { distinct, isRecord, isWords, refuser } from "../../axis-cells.js"
+import { distinct, isRecord, isWords, refuser } from "../../../families/services/axis-cells.js"
 
 export const most = counts({ zones: 3, tiers: 4, subnets: 12, tables: 4, routes: 2 })
 export const refuse = refuser("subnet-plan")

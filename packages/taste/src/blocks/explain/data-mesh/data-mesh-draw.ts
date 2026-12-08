@@ -11,8 +11,8 @@ import {
   marked,
 } from "../../../families/labels/card-labels.js"
 import type { Domain } from "./data-mesh-model.js"
-import { rowBox, rowPlace } from "../../service-row.js"
-import { laneArrow } from "../../zone-links.js"
+import { rowBox, rowPlace } from "../../../families/services/service-row.js"
+import { laneArrow } from "../../../families/zones/zone-links.js"
 
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Card = Box & { readonly name: string; readonly props: Readonly<Record<string, string>> }

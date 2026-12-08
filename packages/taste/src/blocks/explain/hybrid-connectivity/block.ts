@@ -6,8 +6,8 @@ import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
 import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ estates: 2, parts: 8, links: 2, path: 2, zones: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

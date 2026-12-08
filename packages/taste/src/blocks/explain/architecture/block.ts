@@ -3,9 +3,17 @@ import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../.
 import type { Kit } from "../../../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../define-block.js"
-import { checkLinks, keysFor, layersOf, ranksOf, zoneLayout, type Zone, type ZonePart } from "../../zone-layout.js"
-import { cardHeightOf, cardsFor } from "../../zone-node-cards.js"
-import { checkPath } from "../../zone-path.js"
+import {
+  checkLinks,
+  keysFor,
+  layersOf,
+  ranksOf,
+  zoneLayout,
+  type Zone,
+  type ZonePart,
+} from "../../../families/zones/zone-layout.js"
+import { cardHeightOf, cardsFor } from "../../../families/zones/zone-node-cards.js"
+import { checkPath } from "../../../families/zones/zone-path.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
 

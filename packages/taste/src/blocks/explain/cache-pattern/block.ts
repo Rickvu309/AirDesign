@@ -1,8 +1,8 @@
 import { BlockPropertyError, choice, items, type Item, text } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../service-row.js"
-import { layersOf, type ZonePart } from "../../zone-layout.js"
+import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/service-row.js"
+import { layersOf, type ZonePart } from "../../../families/zones/zone-layout.js"
 
 const policies = ["cache-aside", "read-through", "write-behind"] as const
 type Policy = (typeof policies)[number]

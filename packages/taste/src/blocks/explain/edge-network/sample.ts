@@ -1,5 +1,5 @@
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 export const sampleParts: readonly ZonePart[] = [
   { name: "Lisbon", layer: "", type: "viewer", technology: "Browser", does: "Requests an object" },

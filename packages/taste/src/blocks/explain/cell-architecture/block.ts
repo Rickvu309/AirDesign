@@ -3,8 +3,8 @@ import type { Kit } from "../../../parts/define-part.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { type Cell, cellKey, cellParts, type Role, type Router } from "./cell-parts.js"
 import { defineBlock } from "../../define-block.js"
-import { bodyFrame, posterPage, stacked, within } from "../../host-frames.js"
-import { zoneLayout } from "../../zone-layout.js"
+import { bodyFrame, posterPage, stacked, within } from "../../../families/services/host-frames.js"
+import { zoneLayout } from "../../../families/zones/zone-layout.js"
 
 const slide = counts({ router: 2, roles: 3, cells: 2, parts: 8 })
 const poster = counts({ router: 3, roles: 4, cells: 3, parts: 15 })

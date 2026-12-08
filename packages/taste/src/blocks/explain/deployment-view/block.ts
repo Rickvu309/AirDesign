@@ -2,9 +2,9 @@ import { BlockPropertyError, choice, counts, items, text } from "../../../block-
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { deploymentKey, deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
-import { bodyFrame, posterPage } from "../../host-frames.js"
-import { zoneLayout } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { bodyFrame, posterPage } from "../../../families/services/host-frames.js"
+import { zoneLayout } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const slide = counts({ instances: 8, hosts: 6, columns: 4, across: 2, links: 8 })
 const poster = counts({ instances: 9, hosts: 12, columns: 9, across: 3, links: 12 })

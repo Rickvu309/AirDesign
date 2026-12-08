@@ -2,10 +2,10 @@ import { BlockPropertyError, counts, filled, items } from "../../../block-props.
 import type { Item } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { rowsLayout, type RowsLink } from "../../rows-layout.js"
-import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../rows-poster.js"
-import { protocolKey, rowsView, wholeEntries } from "../../rows-view.js"
-import type { ZonePart } from "../../zone-layout.js"
+import { rowsLayout, type RowsLink } from "../../../families/rows/rows-layout.js"
+import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/rows-poster.js"
+import { protocolKey, rowsView, wholeEntries } from "../../../families/rows/rows-view.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
 
 type Lane = Item<"name" | "team", "icon">
 type Service = Item<"name" | "layer" | "type" | "technology" | "does", "icon">

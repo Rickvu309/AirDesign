@@ -1,9 +1,17 @@
 import { BlockPropertyError } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { budgeted, cutAdvice, cutCalls, nearMiss, orderCalls, type Raw, type Verdict } from "./block-cuts.js"
-import { dropAdvice, orderAdvice, reorderable, shortLabels } from "./rows-order.js"
+import {
+  budgeted,
+  cutAdvice,
+  cutCalls,
+  nearMiss,
+  orderCalls,
+  type Raw,
+  type Verdict,
+} from "../families/rows/block-cuts.js"
+import { dropAdvice, orderAdvice, reorderable, shortLabels } from "../families/rows/rows-order.js"
 
-export type { Verdict } from "./block-cuts.js"
+export type { Verdict } from "../families/rows/block-cuts.js"
 
 export function heightNote(fault: string, raw: unknown, plain: (props: Raw) => Verdict): string {
   const [, need, holds] = /(\d+) px of height and .*?holds (\d+) px/u.exec(fault) ?? []

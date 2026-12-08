@@ -5,8 +5,8 @@ import type { LegendEntry } from "../../../parts/legend.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { migrationPoster, poster } from "./poster.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { PosterMark } from "../../zone-poster-page.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { PosterMark } from "../../../families/zones/zone-poster-page.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

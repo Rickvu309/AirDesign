@@ -2,8 +2,8 @@ import type { Item } from "../../../block-props.js"
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
-import type { Refuse, Zone, ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import type { Refuse, Zone, ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 export type Router = Item<"name" | "type" | "technology" | "does", "icon" | "over">
 export type Role = Item<"name" | "type" | "technology" | "does" | "over", "icon">

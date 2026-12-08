@@ -2,10 +2,10 @@ import { filled, items, keysOf, names, text } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { type RouteTable, vpcName, vpcRange, vpcSubnets, vpcSubtitle, vpcTiers, vpcTitle, vpcZones } from "./sample.js"
-import { type Box, cellsFrame, heading, placed, roomOf } from "../../axis-cells.js"
+import { type Box, cellsFrame, heading, placed, roomOf } from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { rowBox, rowPlace } from "../../service-row.js"
+import { rowBox, rowPlace } from "../../../families/services/service-row.js"
 import { type Plan, cellKey, checkInput, most, planOf, refuse, routeTables } from "./subnet-plan-model.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

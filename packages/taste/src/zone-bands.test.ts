@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { resolvedTree } from "./blocks/index.js"
-import { zoneLayout, type ZonePart } from "./blocks/zone-layout.js"
+import { zoneLayout, type ZonePart } from "./families/zones/zone-layout.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"

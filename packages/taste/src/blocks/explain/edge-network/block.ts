@@ -11,8 +11,8 @@ import { keyOf, nextRoles, roles, roleMarks, serviceMark, type Role, type Servic
 import { sampleLinks, sampleParts } from "./sample.js"
 import { arrangeLabels, crosses, overlaps, type Point, type Rect, type Size } from "./edge-labels.js"
 import { flat, mapExtent, mapFrame, mapPlot, regionMark } from "../../../families/maps/map.js"
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ parts: 8, links: 6, labelAttempts: 256 })
 type Coordinates = readonly [longitude: number, latitude: number]
