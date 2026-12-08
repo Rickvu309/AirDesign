@@ -148,6 +148,10 @@ describe("the relative paths a moved file names", () => {
     expect(from('path.resolve(here, ".."); spec === ".."')).not.toBe(to('path.resolve(here, ".."); spec === ".."'))
   })
 
+  it("still judges a run of paths that starts behind a comparison", () => {
+    expect(from('[spec === "..", "../land.mjs"]')).not.toBe(to('[spec === "..", "../land.mjs"]'))
+  })
+
   it("follows a folder whose files all moved together", () => {
     expect(from('join(here, "./land-fixtures")')).toBe(to('join(here, "./land-fixtures")'))
     expect(from('join(here, "./other-fixtures")')).not.toBe(to('join(here, "./other-fixtures")'))
