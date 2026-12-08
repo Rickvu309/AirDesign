@@ -5,13 +5,13 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
       "digest": "007d872f6bda",
-      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
+      "blob": "a59ae98e9abc6116e644a2277c27f0e6e5dbce7d"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "4bf0b24f12c4",
-      "blob": "099a6ac853972f7cbfe5f90cb5f353f45be1a1ac"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     },
     {
       "file": "packages/doom/src/history/view-of.ts",

@@ -10,8 +10,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "f0385a8cb11f",
-      "blob": "f8cc0319b34c68a5fdea25cdc9dde302103844e9"
+      "digest": "bb6f3306a2cf",
+      "blob": "4c0f42bd27193d5e629ef76bb83e9fe0cd966660"
     },
     {
       "file": "packages/live/src/doom-reach.ts",

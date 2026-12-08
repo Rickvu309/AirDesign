@@ -11,13 +11,13 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["queueEditOn"],
       "digest": "3ea3732d41d4",
-      "blob": "5f93a0643405b7c097a7ba3374aa35ed64580400"
+      "blob": "ded492087e59c3abbb197eb435e3edcfb94edcbf"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "4bf0b24f12c4",
-      "blob": "099a6ac853972f7cbfe5f90cb5f353f45be1a1ac"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     },
     {
       "file": "packages/doom/src/history/view-of.ts",

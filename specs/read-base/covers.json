@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "f0385a8cb11f",
-      "blob": "f8cc0319b34c68a5fdea25cdc9dde302103844e9"
+      "digest": "bb6f3306a2cf",
+      "blob": "4c0f42bd27193d5e629ef76bb83e9fe0cd966660"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["readGap", "shown", "shownAfter", "queueEdit", "queueEditOn", "dropped"],
-      "digest": "08a570ddedfe",
-      "blob": "5f93a0643405b7c097a7ba3374aa35ed64580400"
+      "digest": "e0db92013422",
+      "blob": "ded492087e59c3abbb197eb435e3edcfb94edcbf"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
