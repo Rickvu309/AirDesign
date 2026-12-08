@@ -74,33 +74,315 @@
     },
     "midnight.briefing.standard": {
       "data": "sha256:55048c971d6c613ab1dce15d99e3cc061286c68711c2dd154da5a5d86c6e5f29",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:8237e0c82ac538ccd9f9a1143a8386350a716d109f5f670cfbfe596b907183ca",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:f558026ad73eff854cad6d72a9af8f9ec472bfe44bc9ce84bdff76eafbf043c8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:b7e44691d1cae921f3c645313839c54faf15a90858709be92e06ac8f7ec579a4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:55048c971d6c613ab1dce15d99e3cc061286c68711c2dd154da5a5d86c6e5f29",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:8237e0c82ac538ccd9f9a1143a8386350a716d109f5f670cfbfe596b907183ca",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Launch\"}",
+          "at": "Long text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"10,000\"}",
+          "at": "Number text#2: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#0: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#1: Sample Value 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Expand\"}",
+          "at": "sample#2: Sample Value 3"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:fe0b78a3c651771bca1e8cbede1f2c2d796ce967354190bbc3cf626dc2a88aa3",

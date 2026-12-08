@@ -4,153 +4,5613 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:3000e08798f2fb43c24f1879c604e06e3a96fd01337a1217cf265b8b2443576c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:0da6ba6a83e646f100f229ff6dffe5dbf74e35be071e6e9a439477b459c0f516",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "clinical.dense.standard": {
       "data": "sha256:2b4c5897945e395504315ae8223eb21e49e9ca92375ec325af19fbce65433aec",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "clinical.dense.wide": {
       "data": "sha256:a21ee6cb08b714fdbfe8137c6fd328b2fe50681b9e36dfc7a112c3469686937c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "clinical.standard": {
       "data": "sha256:2b4c5897945e395504315ae8223eb21e49e9ca92375ec325af19fbce65433aec",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "clinical.wide": {
       "data": "sha256:a21ee6cb08b714fdbfe8137c6fd328b2fe50681b9e36dfc7a112c3469686937c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "consulting.dense.standard": {
       "data": "sha256:ab6e787735fe0428b905899a046546d06228ed152b99e922454caefd27f45559",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:4163a25092831decabd8781ea0a5315d97d699652984f45b964b65b5e57cc161",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:ab6e787735fe0428b905899a046546d06228ed152b99e922454caefd27f45559",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:4163a25092831decabd8781ea0a5315d97d699652984f45b964b65b5e57cc161",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:6efa87291c9d0b330b7a562fb79bf3e005606eb8fe80a93719e87e146823cfbd",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:eb4006004f93dd6156658a528fce8f7c1bb1e22ae23f13a5514618984e7c9655",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:8fbcfe2aa3d026d032c263c9eeb0df4eb7f105f8a41e971e9daa889e2e3427d2",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:06baf1dc619471f7d7f453174e903ebcb8a7c197afd99fd32fe778255f5b472d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:75bc485b9e4587522fe12935e6085f592586c8358c5b1e345b18cdade3a90b8c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:4f0a0e6f2197e55fdcdc0729964d2bc0eb9495dc8be3b302bf3346062dfbd7df",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:494b823d69e5fd0c92e71db947fd0dd8b75b92f2b478b2e2f65122a53f049ca9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:1d7ee7a0c6571b27dd7412e5188310f65b391c770198f65f44f98ca5098bb16e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:75bc485b9e4587522fe12935e6085f592586c8358c5b1e345b18cdade3a90b8c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:4f0a0e6f2197e55fdcdc0729964d2bc0eb9495dc8be3b302bf3346062dfbd7df",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:bcd3ba638f6fabeeb03ee1698d9fa4586a2182d29ce34642924177ed0dba1d9e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.calm.wide": {
       "data": "sha256:35164cdd72b0fba89098ec45414f19bbb883e56806d99a43a520ccec0aa7773f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.dense.standard": {
       "data": "sha256:eb5f42a3368972667112303747b9ff29a5d323f3e63b6c70d78784d95e02b59b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.dense.wide": {
       "data": "sha256:d870f3adc90213bccc89d1f99f143cb42fadd0e5dc0317fe4e58552b066d2f92",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.standard": {
       "data": "sha256:eb5f42a3368972667112303747b9ff29a5d323f3e63b6c70d78784d95e02b59b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "neutral.wide": {
       "data": "sha256:d870f3adc90213bccc89d1f99f143cb42fadd0e5dc0317fe4e58552b066d2f92",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "technical.dense.standard": {
       "data": "sha256:7111061d6cbb3ffc75bd925c4459c41f6371b71fa22ef26acfe33397c5923158",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "technical.dense.wide": {
       "data": "sha256:cec285e7dbeee3bb758a102cce0bb3884f7d74f568ab2921eda1088052889b3f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "technical.standard": {
       "data": "sha256:7111061d6cbb3ffc75bd925c4459c41f6371b71fa22ef26acfe33397c5923158",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     },
     "technical.wide": {
       "data": "sha256:cec285e7dbeee3bb758a102cce0bb3884f7d74f568ab2921eda1088052889b3f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Empty text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "Long text#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"15.2\"}",
+          "at": "Long text#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#0: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#0: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#1: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#1: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,248.75\"}",
+          "at": "Number text#2: Sample Row 1 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"1,213.10\"}",
+          "at": "Number text#2: Sample Row 3 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#0: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Nordics\"}",
+          "at": "sample#0: Sample Row 2 entry 2"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#0: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#1: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#1: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"18.6\"}",
+          "at": "sample#2: Sample Row 1 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"12.4\"}",
+          "at": "sample#2: Sample Row 2 entry 3"
+        }
+      ]
     }
   }
 }

@@ -4,153 +4,2913 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:ba65485d76cb1cc1710835cc42b2f6d04a983fbc4bc921594151afe621f46b19",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:26fe9d5d4771da646b8bd07db41bb9bc0fc1e797a8c63d04f0e4c86b10dbe5e0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "clinical.dense.standard": {
       "data": "sha256:c16ae438100e1abd57c8496d450f9ac2a9944347e434f58a95d9854f2c6fc4ea",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "clinical.dense.wide": {
       "data": "sha256:13770d2d67e3ff43282081abffb1dca29b38d9c224538188e4c69fad46b757a4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "clinical.standard": {
       "data": "sha256:9100aec90109bc02f38f5ceb2a4d08daada4b5f54741d9a4fd0d132baa3f0740",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "clinical.wide": {
       "data": "sha256:7fe218fb7d0d6526893573b04494fc08924801bd6877299ebd2d951eb28fcf28",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "consulting.dense.standard": {
       "data": "sha256:1db09510e424279e3d897b50d521cb504e6975616134fcfae8ac6eb57f2a6489",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:2059590f97d650f3b132696a083b1e8cba40c6fa6a49a8720ddb40124f6e0529",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:f7fcf6de34c5d5e155b84629625cdfb9d04084980a8ad59a14a80e93199e0c40",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:ad5ac9a37d1512ef5b36a3d99ac79ae22e1f00581ad838539899c1c4f2391506",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":39,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:e022d1a4c07a304c201ded91b5ab9915fbcf42123effb97e270bb98cd1a0019b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:25908e477fbd912b10f6609d512c3a9637ef1b97bc19364bbe3d73bb7ee8ed0b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:268a2ee77d8f0992bf659639f1720189e6c19dbc58c8d5049f5477182d7e44f5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:a90040e983b74c91eeb16a19603e4b48e27570c1013f9fa9c72e80dedb5180c8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:1c1a7cbb7e158be20a1b4310dbc3e4088ea4e106c2bfdab20d1db17d13564763",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:964dbe9cb264a23a153e88a3900ee33c34ac4c22a03d91fd5e96efce3bf9df3a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":23}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":34,\"room\":28}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:d4f2c506c5171e1a5aee1ca75dc93080a2bc726d1c876c1a0c2af1dbaa25fa53",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:e783be9fc0ea3f9f7a0ba123df06320f7f71fb02fae8655cadebd8e497e57f07",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:8fb54a4bb7f8ee8bca70b8d604138abea8400f1ba9d2ebddc34f8f3883e67be8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:eb06e1dc67bf6abf993f8f6aef509ca21b7dfaf423666ab193b452c175fa4201",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":28}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":40,\"room\":33}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:8787d441c5093a45ab3e0b784f6616b431ad7363ab479480265827c39bdafffb",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.calm.wide": {
       "data": "sha256:6ce841f5907a8dda602555339a46a8cf006dbed8d23a0f2a0b11a93314de17b1",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.dense.standard": {
       "data": "sha256:c68b4c715fdc5d03a15862db78090181e92633dbc276a5770d8954010e63a3a1",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.dense.wide": {
       "data": "sha256:90ff9730addcd7a806e422acfb211847723c8b96faab6a5496977334a244ce84",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":21}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":33,\"room\":26}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.standard": {
       "data": "sha256:42cf140e6c9e30029464bc5e103a2a25452693856b2319cf7d3c2f18a3879fa7",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "neutral.wide": {
       "data": "sha256:05bea3ee6c5e66345c4d5a53ddd1570e2cff1df833a9ab59f693287f7df4065a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":27}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":38,\"room\":32}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "technical.dense.standard": {
       "data": "sha256:ca599991497b43dc8d1a0cf657fb10a20ec35428a49b82c4a562b9dd5ade309d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "technical.dense.wide": {
       "data": "sha256:14e9de07bdb9057ec0c5d01992a30f804754533652d16f7ae57edf1fe3a8c45a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":19}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":30,\"room\":24}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "technical.standard": {
       "data": "sha256:c32292523d2f4c9a54f04dabcf18d002a183973aeb274122425247721e7dda82",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     },
     "technical.wide": {
       "data": "sha256:0a710f180da7e4386ed8cb692b2c8fa6c59a8f7a448860c80f3222f363bbf45c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":24}",
+          "at": "Empty text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Long text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "Number text: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":35,\"room\":29}",
+          "at": "sample: Sample Quote by"
+        }
+      ]
     }
   }
 }

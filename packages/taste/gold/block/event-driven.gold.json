@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:7aacf643cbd729bb32a76aded2fb815c32bde10190ee496a7c5780144021db8d",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:6cd26cc842b4a5b15be4e083d1c27a77da5f29f0bd1cb6be651a2b0d09ece04a",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:2f22fc2ca99fcb116e65dad54f7265aea8a4010d0563216d0ceafac6daeb73d4",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:b3fac68f4fd0f4fd2ea65959c7064020ad449a59a7ceb4cc53ac692f9109fc80",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:a18ad083a6b76f9e7f1d8071057da6ca3c925db87704b345eecb54001b7cda7c",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:2f16349e0bc2bb921c7515b11c0b3beb914b75dcb464e9223f28c1aabf45d16e",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:fd88261e4e966cf80869048d7f8189aeb67bd7368a8c20cd1dd55abc69868a41",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:9c87403069adbfc9363358ae03dac976c75f4e6ef905842ee73a9c7c0320e5b6",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:b7c7647e8d900c2b3c888058744bc3c98a2faa7db3c1cfcc4fa5bdcb020e9542",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:e3d289d7cf8d3983d415d462b3b98cf311dfe28a4cb65f368eed7f5b5d5f052b",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:be943e51c57ac15d00ad581736a76e4126e81ea1a8aa282a3f97ce438019c274",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:eec7e78acc757abe1b98a43a2259feccd4f69f6765462ba9de8c7066554734ce",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:4940aec907270322d0443bb5150353f198e36f4e822e3e92dbfccb10903cdfdc",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:feb150462060c5e0a547c99e5fa593af44a00d05c726f3adb47aab58ac19eae4",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:434be341f31f2b60595ba7f447336067bd0bdf27118df2c6a936ceca96ddaf83",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "event-driven: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:751b6ab5ede2072880531ee86465d78fd566fea07129c102b37d5babd51d3f01",

@@ -34,43 +34,299 @@
     },
     "consulting.dense.standard": {
       "data": "sha256:03c3b9b46414c30bacb9153955f38fc4adabdaa7ad4f72adee84356faf888743",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:68f7a46a2bb303776affbc3337b71bd8ab3ee4cdb7c87163b2ea3bbf82cb4752",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:41d9d607505000e2c8a52953ea3b72ec5b10a703b691ba6ba20d1abef31caf26",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:ffe3325a67a82268c6a98e7da06aa20dce71c825c657db80cb0a4bdd4bee544b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Consulting\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:0ba1d90585c2bb313d90d175c8c464d108d015093bfe807cde90d90e96601e69",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:687a70e701719a6631d8eeab88c60d2207e8b9674fc7c5655ebe363a4d405592",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:0ba1d90585c2bb313d90d175c8c464d108d015093bfe807cde90d90e96601e69",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:687a70e701719a6631d8eeab88c60d2207e8b9674fc7c5655ebe363a4d405592",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"Editorial\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:46c5778be1b9c0cce8273f48281bbb2fdae9adb5bd11a19297459d9920f0973d",
