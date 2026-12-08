@@ -19,7 +19,7 @@ import { gridElementPresses } from "@/editor/grid-number"
 import { noSelection, type Selection } from "./deck-session/index"
 import { aroundPlaced, geometryOf, type SlideGeometry } from "@/editing/slide-geometry"
 import { gestureFor } from "@/lib/gestures"
-import type { CanvasHandoff } from "./canvas-gestures/canvas-card"
+import type { CanvasHandoff } from "./canvas-gestures/index"
 import { typing } from "./use-canvas-keys"
 import { composing } from "@/lib/composing"
 

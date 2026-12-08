@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, type RefObject } from "react"
 import type { Point } from "@/editing/slide-geometry"
-import { wheelScale, type Size, type Zoom } from "./canvas-gestures/canvas-view"
+import { wheelScale, type Size, type Zoom } from "./canvas-gestures/index"
 
 export function useCanvasWheel({
   stage,

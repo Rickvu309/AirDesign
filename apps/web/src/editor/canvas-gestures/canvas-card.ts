@@ -1,5 +1,5 @@
 import type { MouseEvent, PointerEvent, RefObject } from "react"
-import type { GridCarry } from "../canvas-carry"
+import type { GridCarry } from "./canvas-carry"
 
 export type StoredLogo = { readonly asset: string; readonly name: string; readonly url: string | undefined }
 

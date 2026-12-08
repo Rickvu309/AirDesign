@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { movable, movedBy, moveWrites } from "./move-writes"
+import { movable, movedBy, moveWrites } from "./canvas-gestures/index"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
 
 const size = { w: 1920, h: 1080 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { notesWidth, slideRoom, type SlideSize } from "@/editing/canvas-zoom"
-import { percentOf, scaleOf, type Size, type Zoom } from "./canvas-gestures/canvas-view"
+import { percentOf, scaleOf, type Size, type Zoom } from "./canvas-gestures/index"
 import type { CanvasMeasured, CanvasRoom } from "./use-canvas-room"
 import { useWatchedValue } from "./watched"
 

@@ -16,7 +16,7 @@ import { isEndGrip, lineEndDrag, type EndGrip } from "./line-end-drag"
 import { movedBy } from "./move-writes"
 import type { Flight, GridCarry } from "./canvas-carry"
 import { useCanvasHover } from "./use-canvas-hover"
-import type { CanvasPan } from "./canvas-gestures/use-canvas-pan"
+import type { CanvasPan } from "./use-canvas-pan"
 import { useLayerCarry } from "./use-layer-carry"
 import { useLostPointer } from "./use-lost-pointer"
 import {
@@ -28,13 +28,13 @@ import {
   unitOf,
   type Rect,
   type Selection,
-} from "./deck-session/index"
+} from "../deck-session/index"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
 import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
 import { transformedBy } from "./transform-drag"
-import type { EditorClient } from "./deck-session/index"
+import type { EditorClient } from "../deck-session/index"
 
-import type { Drawn } from "./canvas-gestures/create-intents"
+import type { Drawn } from "./create-intents"
 
 export type Tool = "move" | "hand" | "text" | Drawn
 
