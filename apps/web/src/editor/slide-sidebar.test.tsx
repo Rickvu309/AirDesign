@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { slideChangeAllowed } from "@/editor/slide-menu"
-import { SlideSidebar, thumbSize, type SlideStrip } from "@/editor/slide-sidebar"
+import { slideChangeAllowed } from "./slide-list/index"
+import { SlideSidebar, thumbSize, type SlideStrip } from "./slide-list/index"
 import { nodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
 

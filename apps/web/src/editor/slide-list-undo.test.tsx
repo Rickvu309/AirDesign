@@ -1,7 +1,7 @@
 import { act, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
-import { SlideSidebar, type SlideStrip } from "@/editor/slide-sidebar"
+import { SlideSidebar, type SlideStrip } from "./slide-list/index"
 import { nodeId, type NodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { pickedSlides } from "@/editor/slide-list/grid-selection"
-import { heldOf, livePick, pressedPick, slidePress } from "@/editor/slide-list-pick"
+import { pickedSlides } from "./grid-selection"
+import { heldOf, livePick, pressedPick, slidePress } from "./slide-list-pick"
 
 const ids = ["a", "b", "c", "d", "e", "f"]
 

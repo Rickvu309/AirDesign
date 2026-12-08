@@ -1,8 +1,8 @@
 import { memo, useEffect, type ComponentProps, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { EditorMenuRule } from "./deck-session/index"
-import type { SlideKey } from "@/editor/slide-keys"
+import { EditorMenuRule } from "../deck-session/index"
+import type { SlideKey } from "./slide-keys"
 
 const keys: Record<SlideKey, { readonly label: string; readonly shown: string; readonly shortcuts: string }> = {
   clone: { label: slideListCopy.duplicate, shown: slideListCopy.duplicateKey, shortcuts: "Control+D Meta+D" },

@@ -2,11 +2,11 @@ import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { measureWith, slideStarts } from "@airdesign/doom"
 import { editorCopy } from "@/copy/editor-copy"
-import { layoutPictures } from "@/editor/layout-pictures"
+import { layoutPictures } from "./layout-pictures"
 import { testTheme } from "@airdesign/doom/testing"
 
 let act: typeof import("react").act
-let NewSlideMenu: typeof import("@/editor/new-slide-menu").NewSlideMenu
+let NewSlideMenu: typeof import("./new-slide-menu").NewSlideMenu
 
 let window: Window & typeof globalThis
 let root: Root | null = null
@@ -52,7 +52,7 @@ beforeAll(async () => {
   window.cancelAnimationFrame = globalThis.cancelAnimationFrame
   act = (await import("react")).act
   createRoot = (await import("react-dom/client")).createRoot
-  NewSlideMenu = (await import("@/editor/new-slide-menu")).NewSlideMenu
+  NewSlideMenu = (await import("./new-slide-menu")).NewSlideMenu
 })
 
 afterEach(() => {

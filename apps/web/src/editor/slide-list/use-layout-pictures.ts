@@ -1,7 +1,7 @@
 import { startTransition, useCallback, useState } from "react"
 import * as doom from "@airdesign/doom"
 import { measureDoom } from "@airdesign/render"
-import { readLayoutPictures, warmLayoutPictures, type LayoutPictureSource } from "@/editor/layout-pictures"
+import { readLayoutPictures, warmLayoutPictures, type LayoutPictureSource } from "./layout-pictures"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 
 type Look = {

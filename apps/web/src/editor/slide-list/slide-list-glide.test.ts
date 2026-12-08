@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { slideGlides } from "@/editor/slide-list-glide"
+import { slideGlides } from "./slide-list-glide"
 
 describe("slide list glide", () => {
   it("counts the rows each kept slide travelled and marks a slide that arrived", () => {

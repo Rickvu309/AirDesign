@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { measureWith, slideStarts, type Resolved, type Theme } from "@airdesign/doom"
-import { layoutPictures, readLayoutPictures, warmLayoutPictures, type LayoutPicture } from "@/editor/layout-pictures"
+import { layoutPictures, readLayoutPictures, warmLayoutPictures, type LayoutPicture } from "./layout-pictures"
 import { testTheme } from "@airdesign/doom/testing"
 
 const measure = measureWith({})

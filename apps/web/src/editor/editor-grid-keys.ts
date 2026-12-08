@@ -1,5 +1,5 @@
 import { gestureFor, type GestureId, type KeyLike } from "@/lib/gestures"
-import type { SlideKey } from "@/editor/slide-keys"
+import type { SlideKey } from "./slide-list/index"
 
 export type GridCommand = SlideKey | "open" | "menu"
 

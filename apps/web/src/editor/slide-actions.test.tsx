@@ -2,7 +2,7 @@ import { act } from "react"
 import { createRoot } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { SlideSidebar, type SlideStrip } from "@/editor/slide-sidebar"
+import { SlideSidebar, type SlideStrip } from "./slide-list/index"
 import { nodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
 

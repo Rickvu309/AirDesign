@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { dragOrder, dragPlace, dragTarget } from "@/editor/slide-list-drag"
+import { dragOrder, dragPlace, dragTarget } from "./slide-list-drag"
 
 describe("slide list drag", () => {
   it("lands one dragged slide on the row it is held over", () => {

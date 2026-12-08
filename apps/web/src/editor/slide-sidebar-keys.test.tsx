@@ -1,7 +1,7 @@
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 import { nodeId } from "@airdesign/doom"
-import type { SlideStrip } from "./slide-sidebar"
+import type { SlideStrip } from "./slide-list/index"
 import { stillDeck } from "./testing/doom-fixtures"
 
 const module = "jsdom"
@@ -19,7 +19,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { SlideSidebar } = await import("./slide-sidebar")
+const { SlideSidebar } = await import("./slide-list/index")
 
 afterAll(() => {
   vi.unstubAllGlobals()

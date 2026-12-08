@@ -1,5 +1,5 @@
 import { gridRinged, gridPick, type GridInteraction, type GridStep } from "@/editor/grid-interaction"
-import { prunedPick } from "@/editor/slide-list/grid-selection"
+import { prunedPick } from "./slide-list/index"
 import type { GridRect } from "@/editing/grid-layout"
 
 type MarqueePoint = { readonly x: number; readonly y: number }

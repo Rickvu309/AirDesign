@@ -1,4 +1,4 @@
-import { pickRange, pickToggle, prunedPick, toggledCurrent, type GridPick } from "@/editor/slide-list/grid-selection"
+import { pickRange, pickToggle, prunedPick, toggledCurrent, type GridPick } from "./grid-selection"
 
 export type SlidePress = "only" | "range" | "toggle" | "menu"
 
