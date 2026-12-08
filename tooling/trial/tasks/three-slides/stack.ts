@@ -6,7 +6,16 @@ const verify = ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs"
 
 type MachineLock = { readonly takeMachineLock: (options: { readonly job: string }) => Promise<() => Promise<unknown>> }
 
-const machineLock = path.join(import.meta.dirname, "..", "..", "..", "..", "scripts", "machine-lock.mjs")
+export const machineLock = path.join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "..",
+  "..",
+  "tooling",
+  "check",
+  "machine-lock.mjs",
+)
 
 const takeMachineLock = async (options: { readonly job: string }) =>
   ((await import(machineLock)) as MachineLock).takeMachineLock(options)

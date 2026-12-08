@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { down, forgetSessions, mcpConfig, sessionFileOf, trialFolderOf } from "./stack.ts"
+import { down, forgetSessions, machineLock, mcpConfig, sessionFileOf, trialFolderOf } from "./stack.ts"
 
 const made: string[] = []
 
@@ -19,6 +19,10 @@ afterEach(() => {
 })
 
 describe("the three-slide stack", () => {
+  it("takes the machine lock from a file that exists", () => {
+    expect(existsSync(machineLock), machineLock).toBe(true)
+  })
+
   it("finds the trial folder four levels above a run's workspace", () => {
     const at = workspace()
     expect(trialFolderOf(at)).toBe(path.dirname(path.dirname(path.dirname(path.dirname(at)))))
