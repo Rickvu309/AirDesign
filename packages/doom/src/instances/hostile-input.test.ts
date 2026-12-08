@@ -1,10 +1,10 @@
-import { definitionBytes, definitionLimits, limits, props } from "../model/index.js"
+import { definitionBytes, definitionLimits, isRefusal, limits, props } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
 import type { Definition, Layer, Parts } from "./definition.js"
 import { expand } from "./expand.js"
 import { readDefinition } from "./read-definition.js"
-import { isInstanceFault } from "./refused.js"
+import { isInstanceFault, unsafe } from "./refused.js"
 
 const block = (slots: object, root: object, name = "probe", kind = "block") =>
   ({ definition: name, kind, v: 1, props: slots, root }) as unknown as Definition
@@ -402,5 +402,15 @@ describe("what expand accepts, Doom places and redraws: the five the review foun
     })
     expect(expand(definition, { rows: [{ k: "X/inner:Y" }, { k: "X" }] })).toMatchObject({ field: "rows[0]" })
     expect(expand(definition, { rows: [{ k: "X" }, { k: "Z" }] })).not.toHaveProperty("refused")
+  })
+
+  it("refuses the same characters Doom's readers refuse", () => {
+    const differ: string[] = []
+    for (let code = 0; code <= 0xffff; code += 1) {
+      const each = String.fromCharCode(code)
+      for (const text of [`a${each}b`, `a${each}\udc00b`, `a\ud800${each}b`])
+        if (unsafe(text) !== isRefusal(props.name.read(text))) differ.push(text)
+    }
+    expect(differ).toEqual([])
   })
 })
