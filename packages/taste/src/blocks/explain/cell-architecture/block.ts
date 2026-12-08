@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, counts, items, text } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { type Cell, cellKey, cellParts, type Role, type Router } from "./cell-parts.js"
 import { defineBlock } from "../../define-block.js"
 import { bodyFrame, posterPage, stacked, within } from "../../host-frames.js"

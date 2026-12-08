@@ -1,5 +1,5 @@
-import type { Child, LayoutProps } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
+import type { Child, LayoutProps } from "../../block-tree.js"
+import type { Kit } from "../../parts/define-part.js"
 import type { Grid, Padding } from "./table-layout.js"
 
 export function ruledHeading(

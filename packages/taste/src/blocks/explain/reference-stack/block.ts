@@ -10,8 +10,8 @@ import {
 } from "../../../block-props.js"
 import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame, type Place } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { besideHeight, iconBeside } from "../../card-labels.js"
-import { chartHeader, titleMeaning } from "../../chart.js"
+import { besideHeight, iconBeside } from "../../../families/labels/card-labels.js"
+import { chartHeader, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const slide = counts({ bands: 5, rails: 3, chips: 15, across: 3 })

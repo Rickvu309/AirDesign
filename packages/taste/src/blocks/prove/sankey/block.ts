@@ -2,9 +2,9 @@ import { BlockPropertyError, filled, items, keysOf, names, text, type Item, coun
 import { fixedFacts } from "../../../fixed-facts.js"
 import { flowTones } from "../../../parts/node.js"
 import { drawBlock, type Child, plotFrame } from "../../../block-tree.js"
-import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const middle = 1 / 2
 

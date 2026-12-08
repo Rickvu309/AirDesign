@@ -10,7 +10,7 @@ import {
   originBox,
   rowFrame,
 } from "../../../block-tree.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ denominator: 100, columns: 10 })

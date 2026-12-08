@@ -3,9 +3,9 @@ import { number } from "../../../number-property.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, noPadding, originBox, plotFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, shown, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({
   minimumRows: 2,

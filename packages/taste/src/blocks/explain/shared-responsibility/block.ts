@@ -15,7 +15,7 @@ import {
   refuser,
   spans,
 } from "../../axis-cells.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { rowBox } from "../../service-row.js"

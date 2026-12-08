@@ -2,7 +2,14 @@ import { type Child, drawBlock, type LayoutFrame, type Place } from "../../../bl
 import type { MeshElement } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "../../card-labels.js"
+import {
+  besideHeight,
+  cardRoom,
+  iconBeside,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "../../../families/labels/card-labels.js"
 import type { Domain } from "./data-mesh-model.js"
 import { rowBox, rowPlace } from "../../service-row.js"
 import { laneArrow } from "../../zone-links.js"

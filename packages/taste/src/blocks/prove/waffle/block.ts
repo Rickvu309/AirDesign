@@ -3,7 +3,14 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { rampFill, type RampStep, rampSteps } from "../../../ramps.js"
-import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  noteMeaning,
+  shown,
+  subtitleMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ waffles: 4, roomy: 3, colours: 4, side: 10 })

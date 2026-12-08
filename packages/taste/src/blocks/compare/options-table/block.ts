@@ -1,4 +1,4 @@
-import { optionsBlock } from "../../table.js"
+import { optionsBlock } from "../../../families/tables/table.js"
 
 export const optionsTable = optionsBlock({
   name: "options-table",

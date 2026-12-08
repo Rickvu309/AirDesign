@@ -4,7 +4,14 @@ import type { Kit } from "../parts/define-part.js"
 import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
 import { gutterLead, reorderable } from "./rows-order.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "./card-labels.js"
+import {
+  besideHeight,
+  cardRoom,
+  iconBeside,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "../families/labels/card-labels.js"
 import { checkLinks, keysFor, type Zone, type ZonePart } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 

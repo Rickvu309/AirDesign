@@ -1,7 +1,14 @@
 import type { Cell } from "./stage-wires.js"
 import type { Kit } from "../parts/define-part.js"
 import type { Place } from "../block-tree.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "./card-labels.js"
+import {
+  besideHeight,
+  cardRoom,
+  iconBeside,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "../families/labels/card-labels.js"
 import type { ZonePart } from "./zone-layout.js"
 
 export type CardStyle = {

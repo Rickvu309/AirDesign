@@ -12,7 +12,7 @@ import {
 import { type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { none } from "../../table.js"
+import { none } from "../../../families/tables/table.js"
 
 const limit = counts({ most: 3, listed: 16 })
 const split = "Move more needs to a findings-and-implications block."

@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 export const teamRules = counts({ fewest: 2, oneRow: 5, most: 10, listed: 16 })

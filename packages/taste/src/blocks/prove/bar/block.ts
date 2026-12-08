@@ -15,10 +15,16 @@ import {
   suffixMeaning,
   titleMeaning,
   valueScale,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { barSeries, preferredPlotWidth, seriesBarWidths, seriesBars, seriesCategories } from "../../series-bars.js"
-import { sourceProperty } from "../../source-line.js"
+import {
+  barSeries,
+  preferredPlotWidth,
+  seriesBarWidths,
+  seriesBars,
+  seriesCategories,
+} from "../../../families/plots/series-bars.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const variants = ["single", "grouped", "stacked", "100%"] as const
 

@@ -3,7 +3,14 @@ import { BlockPropertyError, choice, keysOf, text, counts } from "../../../block
 import type { Child } from "../../../block-tree.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import { targetRows } from "../../../target-rows-property.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ most: 6, baseRows: 2 })

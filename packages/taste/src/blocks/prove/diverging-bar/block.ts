@@ -3,9 +3,16 @@ import { BlockPropertyError, choice, keysOf, names, type Series, series, text } 
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, plotFrame } from "../../../block-tree.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../../../ramps.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const block = "diverging-bar"
 const half = 1 / 2

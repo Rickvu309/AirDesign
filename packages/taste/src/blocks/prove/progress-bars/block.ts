@@ -1,7 +1,14 @@
 import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../../../block-props.js"
 import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  digitsOf,
+  focusMeaning,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ most: 7 })

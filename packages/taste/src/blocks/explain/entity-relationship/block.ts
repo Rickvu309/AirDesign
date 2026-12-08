@@ -1,7 +1,7 @@
 import { filled, items, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, gridTrack, networkRules } from "../../network.js"
+import { flat, gridTrack, networkRules } from "../../../families/graphs/network.js"
 
 const limits = counts({ entities: 6, across: 3, fields: 5, links: 7, twoEntityTracks: 3, threeEntityTracks: 5 })
 const advice =

@@ -19,9 +19,17 @@ import {
   rowFrame,
 } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "../../chart.js"
+import {
+  chartHeader,
+  focusMeaning,
+  lit,
+  printed,
+  suffixMeaning,
+  titleMeaning,
+  valueScale,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ most: 11 })
 const orders = ["most first", "least first"] as const

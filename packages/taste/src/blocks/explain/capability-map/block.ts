@@ -11,7 +11,7 @@ import {
   type Tone,
 } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const slide = counts({ domains: 4, capabilities: 8, subcapabilities: 16, rows: 6 })

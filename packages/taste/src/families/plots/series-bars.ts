@@ -1,10 +1,10 @@
-import { BlockPropertyError, keysOf, names, series, type Series } from "../block-props.js"
-import { type LayoutFrame, type PartNode, plotFrame } from "../block-tree.js"
-import { fixedFacts } from "../fixed-facts.js"
-import type { Kit } from "../parts/define-part.js"
-import type { LegendAnchor } from "../parts/legend.js"
-import { rampFill, rampSteps, isStrong } from "../ramps.js"
-import { digitsOf, shown, plotLabelHeight, valueScale, zeroAxis } from "./chart.js"
+import { BlockPropertyError, keysOf, names, series, type Series } from "../../block-props.js"
+import { type LayoutFrame, type PartNode, plotFrame } from "../../block-tree.js"
+import { fixedFacts } from "../../fixed-facts.js"
+import type { Kit } from "../../parts/define-part.js"
+import type { LegendAnchor } from "../../parts/legend.js"
+import { rampFill, rampSteps, isStrong } from "../../ramps.js"
+import { digitsOf, shown, plotLabelHeight, valueScale, zeroAxis } from "../charts/chart.js"
 
 export const seriesCategories = names(
   ["North", "Central", "South"],

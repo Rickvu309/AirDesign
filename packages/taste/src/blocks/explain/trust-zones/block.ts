@@ -2,7 +2,7 @@ import { BlockPropertyError, counts, items, text } from "../../../block-props.js
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { zoneLayout } from "../../zone-layout.js"
 import type { ZoneLink } from "../../zone-links.js"

@@ -1,7 +1,7 @@
 import { drawBlock, type LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
-import { flat, hug } from "../../map.js"
+import { flat, hug } from "../../../families/maps/map.js"
 
 export const roles = ["viewer", "pop", "regional-cache", "origin"] as const
 export type Role = (typeof roles)[number]

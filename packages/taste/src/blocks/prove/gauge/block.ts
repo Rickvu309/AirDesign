@@ -2,7 +2,14 @@ import { BlockPropertyError, reference, text } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import { number } from "../../../number-property.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const block = "gauge"

@@ -11,10 +11,10 @@ import {
   suffixMeaning,
   titleMeaning,
   valueScale,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { barSeries, seriesBars, seriesCategories } from "../../series-bars.js"
-import { sourceProperty } from "../../source-line.js"
+import { barSeries, seriesBars, seriesCategories } from "../../../families/plots/series-bars.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 import { plotFrame } from "../../../block-tree.js"
 
 const half = 1 / 2

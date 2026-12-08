@@ -1,5 +1,5 @@
 import { focusIn, items, text } from "../../../block-props.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 

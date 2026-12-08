@@ -4,11 +4,11 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, rowFrame, gridFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { rampFill } from "../../../ramps.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { heatScale, type HeatScale } from "../../heat-scale.js"
-import { none, stacked } from "../../table.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
+import { heatScale, type HeatScale } from "../../../families/plots/heat-scale.js"
+import { none, stacked } from "../../../families/tables/table.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = {
   days: fixedFacts.daysPerWeek,

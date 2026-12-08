@@ -1,9 +1,17 @@
 import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../block-props.js"
 import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  noteMeaning,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ fewest: 3, most: 20 })
 const noData = "No data"

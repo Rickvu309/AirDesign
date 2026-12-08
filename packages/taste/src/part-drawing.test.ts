@@ -20,6 +20,8 @@ const sourcesIn = (folder: string) => {
     .map((file) => ({ file: `${folder}/${file}`, source: readFileSync(`${dir}/${file}`, "utf8") }))
 }
 
+const drawn = [...sourcesIn("blocks"), ...sourcesIn("families")]
+
 const definitions: ReadonlySet<unknown> = new Set(parts)
 const drawingCode = (value: unknown) => typeof value === "function" || definitions.has(value)
 
@@ -308,7 +310,7 @@ function axisOffenders({ file, source }: Source): string[] {
 describe("layers come from parts or explicit block drawings", () => {
   it("keeps variable data imports out of blocks and parts", () => {
     const folder = fileURLToPath(new URL("../files/variables/", import.meta.url))
-    const offenders = [...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(({ file, source }) => {
+    const offenders = [...drawn, ...sourcesIn("parts")].flatMap(({ file, source }) => {
       const from = fileURLToPath(new URL(file, import.meta.url))
       return ts
         .preProcessFile(source, true)
@@ -319,7 +321,7 @@ describe("layers come from parts or explicit block drawings", () => {
     expect(offenders.sort()).toEqual([])
   })
 
-  it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
+  it.each(drawn.filter(({ file }) => file !== "blocks/index.ts"))(
     "keeps drawing inside its boundary in $file",
     async ({ file, source }) => {
       expect(await blockDrawingOffenders({ file, source })).toEqual([])
@@ -345,7 +347,7 @@ describe("layers come from parts or explicit block drawings", () => {
   })
 
   it("assembles numeric ticks and gridlines through value-axis", () => {
-    expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual([])
+    expect([...drawn, ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual([])
   })
 
   it("rejects standalone gridlines and ticks on a positioning map", () => {
@@ -355,7 +357,7 @@ describe("layers come from parts or explicit block drawings", () => {
   })
 
   it("only reads settings for parts the block places", () => {
-    expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual([])
+    expect(blockSettingsOffenders(drawn)).toEqual([])
   }, 15_000)
 
   it("reports a legend setting read when the block draws its own legend", () => {

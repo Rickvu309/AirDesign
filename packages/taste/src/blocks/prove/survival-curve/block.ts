@@ -2,11 +2,11 @@ import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, 
 import { fixedFacts } from "../../../fixed-facts.js"
 import type { Child, LayoutFrame, Place } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { plotLabelHeight, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { plotLabelHeight, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { groupChart } from "../../group-plot.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
-import { plottedRow } from "../../table.js"
+import { groupChart } from "../../../families/plots/group-plot.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
+import { plottedRow } from "../../../families/tables/table.js"
 
 const rules = counts({
   labelLetters: 17,

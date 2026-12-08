@@ -3,7 +3,7 @@ import type { Item } from "../block-props.js"
 import { type Child, drawBlock, type PartNode } from "../block-tree.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
-import { type CardText, protocolWord } from "./card-labels.js"
+import { type CardText, protocolWord } from "../families/labels/card-labels.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]

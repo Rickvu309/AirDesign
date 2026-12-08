@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, counts, items, names, text } from "../../../block-props.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within } from "../../host-frames.js"
 import {

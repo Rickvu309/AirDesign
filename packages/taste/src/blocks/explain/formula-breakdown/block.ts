@@ -2,7 +2,7 @@ import { filled, items, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { equationTerms } from "../../../parts/equation.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const limits = counts({ quantities: 6, twoColumns: 4, wideColumns: 3 })
 const advice =

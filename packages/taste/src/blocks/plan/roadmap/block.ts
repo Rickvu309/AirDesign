@@ -2,7 +2,16 @@ import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text,
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "../../month-periods.js"
+import {
+  monthOf,
+  periodGrid,
+  periodName,
+  periods,
+  periodsOf,
+  rowsOf,
+  timeGrid,
+  wordsOf,
+} from "../../../families/time/month-periods.js"
 const sides = { t: 0, r: "{space.200}", b: 0, l: "{space.200}" } as const
 const nameColumn = {
   x: 0,

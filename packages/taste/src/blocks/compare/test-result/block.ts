@@ -17,8 +17,16 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { cardColumns } from "../../card-columns.js"
-import { axisTicks, chartHeader, digitsOf, shown, signed, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { cardColumns } from "../../../families/tables/card-columns.js"
+import {
+  axisTicks,
+  chartHeader,
+  digitsOf,
+  shown,
+  signed,
+  subtitleMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ guardrails: 2 })

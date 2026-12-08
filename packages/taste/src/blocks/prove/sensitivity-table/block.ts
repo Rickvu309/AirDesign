@@ -2,9 +2,9 @@ import { BlockPropertyError, filled, list, reference, text, counts } from "../..
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { number } from "../../../number-property.js"
-import { digitsOf, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "../../table.js"
+import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "../../../families/tables/table.js"
 
 const rules = counts({ smallRows: 3, wideFrom: 7, fewest: 2, most: 7 })
 const minimumHeights = [

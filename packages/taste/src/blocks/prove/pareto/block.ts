@@ -3,9 +3,9 @@ import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from ".
 import { fixedFacts } from "../../../fixed-facts.js"
 import { niceTickStep } from "../../../nice-ticks.js"
 import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../../../block-tree.js"
-import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const limits = counts({ most: 9, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })
 const widerMinimums = [

@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Entry, filled, keysOf, records, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 export const caseCardRules = counts({ most: 2, mostWords: 23, listed: 6 })

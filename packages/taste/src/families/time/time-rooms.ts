@@ -1,6 +1,6 @@
-import { fixedFacts } from "../fixed-facts.js"
-import type { Kit } from "../parts/define-part.js"
-import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../block-tree.js"
+import { fixedFacts } from "../../fixed-facts.js"
+import type { Kit } from "../../parts/define-part.js"
+import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../../block-tree.js"
 
 export const calendar = { year: fixedFacts.monthsPerYear, quarter: fixedFacts.monthsPerQuarter }
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

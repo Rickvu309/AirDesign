@@ -2,11 +2,20 @@ import { BlockPropertyError, choice, filled, reference, rows, text, counts } fro
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import { rampFill } from "../../../ramps.js"
-import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
-import { heatScale } from "../../heat-scale.js"
-import { flat, geography, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "../../map.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
+import { heatScale } from "../../../families/plots/heat-scale.js"
+import {
+  flat,
+  geography,
+  hug,
+  mapExtent,
+  mapFrame,
+  mapPlot,
+  regionMark,
+  regionsOf,
+} from "../../../families/maps/map.js"
 
 const rules = counts({ least: 3 })
 

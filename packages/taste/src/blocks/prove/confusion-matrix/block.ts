@@ -2,11 +2,11 @@ import { BlockPropertyError, filled, list, names, reference, text, counts } from
 import { type Child, type LayoutFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { rampFill } from "../../../ramps.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { heatReading } from "../../heat-reading.js"
-import { heatScale } from "../../heat-scale.js"
-import { none, ruledGrid, stacked, type RuledRow } from "../../table.js"
+import { heatReading } from "../../../families/tables/heat-reading.js"
+import { heatScale } from "../../../families/plots/heat-scale.js"
+import { none, ruledGrid, stacked, type RuledRow } from "../../../families/tables/table.js"
 
 const rules = counts({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
 const advice = "Use a table of the most common errors or show a smaller matrix and name the subset."

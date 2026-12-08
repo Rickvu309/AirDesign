@@ -3,9 +3,9 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { plotted } from "../../../plotted-property.js"
 import { rampFill, rampSteps } from "../../../ramps.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { none as flat, tableGrid } from "../../table.js"
+import { none as flat, tableGrid } from "../../../families/tables/table.js"
 
 const rules = counts({ most: 12, perCell: 3, baseRows: 6 })
 const minimumHeights = [

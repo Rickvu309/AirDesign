@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../block-props.js"
 import { defineBlock, type Laid } from "../../define-block.js"
-import { sourceLine } from "../../source-line.js"
-import { none } from "../../table.js"
+import { sourceLine } from "../../../families/charts/source-line.js"
+import { none } from "../../../families/tables/table.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 
 const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })

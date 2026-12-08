@@ -16,7 +16,7 @@ import type { Rect as Box } from "./poster-routes.js"
 import { pairedRoutes } from "./poster-pairs.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import { stageColumn, stageGrid, type StageLayoutInput } from "./stage-layout.js"
-import { type KindRoom, labelledWords } from "./card-labels.js"
+import { type KindRoom, labelledWords } from "../families/labels/card-labels.js"
 import { keysFor, type ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow } from "./zone-links.js"
 

@@ -2,10 +2,10 @@ import { BlockPropertyError, choice, filled, names, text, counts } from "../../.
 import { columnFrame, rowFrame } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { sized, type Sized } from "../../../plotted-property.js"
-import { subtitleMeaning, titleMeaning } from "../../chart.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
-import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../map.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
+import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../../families/maps/map.js"
 
 const rules = counts({ least: 2, most: 30, named: 6 })
 const printed = new Intl.NumberFormat("en-GB", {

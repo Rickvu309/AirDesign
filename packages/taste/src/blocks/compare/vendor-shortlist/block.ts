@@ -11,8 +11,8 @@ import {
 } from "../../../block-props.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { ratingLevels } from "../../../parts/rating.js"
-import { type CardRow, cardColumns } from "../../card-columns.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ most: 3, findings: 2 })

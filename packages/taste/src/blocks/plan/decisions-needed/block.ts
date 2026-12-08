@@ -2,7 +2,7 @@ import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../b
 import { type Child, type LayoutFrame, columnFrame, gridFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, ruledRows, stacked, underRule } from "../../table.js"
+import { gridOf, ruledRows, stacked, underRule } from "../../../families/tables/table.js"
 
 type Decision = Item<"decision" | "options" | "decides" | "date">
 

@@ -1,7 +1,7 @@
 import type { Item } from "../../../block-props.js"
 import { type Child, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { iconBeside } from "../../card-labels.js"
+import { iconBeside } from "../../../families/labels/card-labels.js"
 import { beside } from "../../host-frames.js"
 import type { Refuse, Zone, ZonePart } from "../../zone-layout.js"
 import type { ZoneLink } from "../../zone-links.js"

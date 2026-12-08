@@ -3,10 +3,10 @@ import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "
 import { niceTicks, type Ticks } from "../../../nice-ticks.js"
 import { type Plotted, plotted } from "../../../plotted-property.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
-import { measurePlot } from "../../two-measures.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
+import { measurePlot } from "../../../families/plots/two-measures.js"
 
 const rules = counts({ least: 4, most: 11, slots: 9 })
 type Known = readonly [name: string, x: number, y: number]

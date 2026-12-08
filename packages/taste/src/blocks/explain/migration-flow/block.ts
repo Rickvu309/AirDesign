@@ -1,5 +1,5 @@
 import { BlockPropertyError, counts, filled, items } from "../../../block-props.js"
-import { linkKey } from "../../card-labels.js"
+import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
 import { buildStageBlock, stageFormOf, stageSize, type StageBlock, type StageInput } from "../../stage-block.js"
 import type { ZonePart } from "../../zone-layout.js"

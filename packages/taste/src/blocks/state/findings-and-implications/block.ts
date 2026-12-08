@@ -11,7 +11,7 @@ import {
 import { type Child, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, ruledRows, shared } from "../../table.js"
+import { gridOf, ruledRows, shared } from "../../../families/tables/table.js"
 
 const rules = counts({ fewest: 2, most: 6, findingWords: 25, implicationWords: 30, points: 3 })
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const

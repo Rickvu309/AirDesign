@@ -2,9 +2,9 @@ import { BlockPropertyError, choice, items, keysOf, text, counts } from "../../.
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, originBox } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { dateOf } from "../../gantt-calendar.js"
-import { monthOf } from "../../month-periods.js"
-import { gridOf, headedGrid, none, shared, stacked } from "../../table.js"
+import { dateOf } from "../../../families/time/gantt-calendar.js"
+import { monthOf } from "../../../families/time/month-periods.js"
+import { gridOf, headedGrid, none, shared, stacked } from "../../../families/tables/table.js"
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })

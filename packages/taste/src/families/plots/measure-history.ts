@@ -1,9 +1,9 @@
-import { BlockPropertyError, keysOf, type Point, counts } from "../block-props.js"
-import type { Measure } from "../measure-property.js"
-import { type LayoutFrame, rowFrame } from "../block-tree.js"
-import type { directions } from "../parts/delta.js"
-import type { Kit } from "../parts/define-part.js"
-import { digitsOf, shown } from "./chart.js"
+import { BlockPropertyError, keysOf, type Point, counts } from "../../block-props.js"
+import type { Measure } from "../../measure-property.js"
+import { type LayoutFrame, rowFrame } from "../../block-tree.js"
+import type { directions } from "../../parts/delta.js"
+import type { Kit } from "../../parts/define-part.js"
+import { digitsOf, shown } from "../charts/chart.js"
 
 const rules = counts({ trendPoints: 3 })
 const percent = "%"

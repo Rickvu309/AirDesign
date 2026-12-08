@@ -1,7 +1,7 @@
 import { aspect, filled, keysOf, picture, spots, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame, rowFrame } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { pictureBox } from "../../picture-box.js"
+import { pictureBox } from "../../../families/pictures/picture-box.js"
 
 const minimum = {
   regular: { w: "{sizing.annotatedPicture.minimum.regular.w}", h: "{sizing.annotatedPicture.minimum.regular.h}" },

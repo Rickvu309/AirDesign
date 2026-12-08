@@ -12,7 +12,7 @@ import {
   haldenTitle,
 } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { type Control, poster, refuse, said, slide, type Scope, type Tree, treeOf } from "./landing-zone-tree.js"
 

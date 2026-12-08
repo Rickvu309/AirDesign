@@ -1,4 +1,4 @@
-import type { LayoutProps } from "../block-tree.js"
+import type { LayoutProps } from "../../block-tree.js"
 
 export type Span = { readonly from: number; readonly to: number }
 export type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>

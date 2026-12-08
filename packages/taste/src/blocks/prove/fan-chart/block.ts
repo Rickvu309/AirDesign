@@ -13,9 +13,15 @@ import {
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import { rampFill, rampSteps } from "../../../ramps.js"
-import { chartFrame, chartTimeAxis, plotLabelHeight, subtitleMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  chartTimeAxis,
+  plotLabelHeight,
+  subtitleMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 })
 const coverage = whole(90, 90)

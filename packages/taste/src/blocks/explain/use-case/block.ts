@@ -2,7 +2,7 @@ import { counts, filled, items, type Item } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 import { type Association, type Relation, placeUseCases } from "./use-case-layout.js"
 
 const slide = counts({ columns: 2, shortRows: 2, tallRows: 3, goalsMin: 3, goalsMax: 6, actorsMax: 3 })

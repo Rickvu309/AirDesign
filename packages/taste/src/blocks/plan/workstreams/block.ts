@@ -10,8 +10,17 @@ import {
 } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "../../month-periods.js"
-import type { Places, Span } from "../../time-columns.js"
+import {
+  monthOf,
+  periodGrid,
+  periodName,
+  periods,
+  periodsOf,
+  rowsOf,
+  timeGrid,
+  wordsOf,
+} from "../../../families/time/month-periods.js"
+import type { Places, Span } from "../../../families/time/time-columns.js"
 
 const rules = counts({ fewestTeams: 2, mostTeams: 6 })
 const forms = ["regular", "compact"] as const

@@ -4,9 +4,9 @@ import { type Child, type LayoutFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { formats } from "../../../variables.js"
 import { defineBlock } from "../../define-block.js"
-import { attentionKey, type History, readHistories } from "../../measure-history.js"
-import { type RuledRow, ruledGrid, stacked } from "../../table.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
+import { attentionKey, type History, readHistories } from "../../../families/plots/measure-history.js"
+import { type RuledRow, ruledGrid, stacked } from "../../../families/tables/table.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ fewest: 3, most: 18 })
 const atLeast = "≥ "
