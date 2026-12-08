@@ -9,8 +9,8 @@ import {
 import { flushSync } from "react-dom"
 import { composing } from "@/lib/composing"
 import { slideNumberLabel } from "@/lib/slide-numbering"
-import { dragOrder, dragPlace, dragTarget, type SlideDrag } from "@/editor/slide-list-drag"
-import { glideRows, rowPitch, slideGlides, slideRows } from "@/editor/slide-list-glide"
+import { dragOrder, dragPlace, dragTarget, type SlideDrag } from "./slide-list-drag"
+import { glideRows, rowPitch, slideGlides, slideRows } from "./slide-list-glide"
 
 const slop = 4
 const edge = 40

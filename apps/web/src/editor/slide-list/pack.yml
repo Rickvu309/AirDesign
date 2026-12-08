@@ -1,0 +1,30 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/editing,
+    apps/web/src/editor/deck-session,
+    apps/web/src/lib,
+    packages/doom#runtime,
+    packages/doom#testing,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    agent-arrival.tsx: [AgentArrival]
+    editor-chrome.tsx: [DeckTitle, GridHead, GridHeadProps, HeadRow, HeadRule, Island, PanelHead, SidebarHead]
+    grid-selection.ts: [GridPick, pickAll, pickRange, pickToggle, pickedSlides, prunedPick, toggledCurrent]
+    screen-fit.ts: [useCompactEditor, useFingerPointer]
+    skipped-slide.tsx: [SkippedSlide]
+    slide-keys.ts: [SlideKey]
+    slide-list-pick.ts: [PickAt, SetStep, setStepOf, turnedPick]
+    slide-menu.tsx: [SlideMenu, SlideMenuAnchor, SlideMenuSet, slideChangeAllowed]
+    slide-set-actions.ts: [setMoveAt, slideSetAction]
+    slide-sidebar.tsx: [SlideSidebar, SlideStrip, slideThumbWidth, thumbSize, useSlideSay]
+    template-pill.tsx: [PillLine, TemplateModePill, pillClear, pillFit]
+    use-latest-callback.ts: [useLatestCallback]
+    use-slide-strip.tsx: [EditorStrip, addAfterKey, useSlideStrip]
+max_public_names: 45
+max_lines: 2800

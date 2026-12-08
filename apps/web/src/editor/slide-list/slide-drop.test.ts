@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { droppedAt } from "@/editor/slide-drop"
+import { droppedAt } from "./slide-drop"
 
 describe("dropping held slides in the slide list", () => {
   it("ignores a drop that leaves every slide where it was, at any slide", () => {

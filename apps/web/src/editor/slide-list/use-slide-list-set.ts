@@ -1,21 +1,13 @@
 import { limits } from "@airdesign/doom"
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { droppedAt, slideMoveMessage } from "@/editor/slide-drop"
-import { pickedSlides, type GridPick } from "@/editor/slide-list/grid-selection"
-import {
-  heldOf,
-  livePick,
-  pressedPick,
-  setStepOf,
-  turnedPick,
-  type SetStep,
-  type SlidePress,
-} from "@/editor/slide-list-pick"
-import type { SlideKey } from "@/editor/slide-keys"
-import type { SlideMenuSet } from "@/editor/slide-menu"
-import { setMoveAt, slideSetAction } from "@/editor/slide-set-actions"
-import type { SlideStrip } from "@/editor/slide-sidebar"
+import { droppedAt, slideMoveMessage } from "./slide-drop"
+import { pickedSlides, type GridPick } from "./grid-selection"
+import { heldOf, livePick, pressedPick, setStepOf, turnedPick, type SetStep, type SlidePress } from "./slide-list-pick"
+import type { SlideKey } from "./slide-keys"
+import type { SlideMenuSet } from "./slide-menu"
+import { setMoveAt, slideSetAction } from "./slide-set-actions"
+import type { SlideStrip } from "./slide-sidebar"
 
 export function useSlideListSet(
   strip: SlideStrip,

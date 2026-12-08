@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import { SlidePaint, useIcons } from "@airdesign/render"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { LayoutChoice, ListedStart } from "@/editing/slide-layout"
-import type { LayoutPicture, LayoutPictureSource } from "@/editor/layout-pictures"
+import type { LayoutPicture, LayoutPictureSource } from "./layout-pictures"
 import { composing } from "@/lib/composing"
 
 const thumbWidth = 84

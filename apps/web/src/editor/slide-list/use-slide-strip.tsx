@@ -4,7 +4,7 @@ import { slideNumber } from "@/lib/slide-numbering"
 import { useCallback, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { slideThumbWidth, type SlideStrip } from "@/editor/slide-sidebar"
+import { slideThumbWidth, type SlideStrip } from "@/editor/slide-list/slide-sidebar"
 import { TypedThumb, type TypingPreview } from "../deck-session/index"
 import {
   addSlide,
@@ -18,7 +18,7 @@ import { refusalText, tellRefusal } from "../deck-session/index"
 import { skipSaid, skipWrites } from "../deck-session/index"
 import { useDeckSize, type EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
-import { useLayoutPictures } from "../use-layout-pictures"
+import { useLayoutPictures } from "./use-layout-pictures"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
 

@@ -9,10 +9,10 @@ import {
   type ReactNode,
 } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import type { SlideKey } from "@/editor/slide-keys"
-import { SlideMenu, type SlideMenuSet } from "@/editor/slide-menu"
-import { slidePress, type SlidePress } from "@/editor/slide-list-pick"
-import { SkippedSlide } from "@/editor/slide-list/skipped-slide"
+import type { SlideKey } from "./slide-keys"
+import { SlideMenu, type SlideMenuSet } from "./slide-menu"
+import { slidePress, type SlidePress } from "./slide-list-pick"
+import { SkippedSlide } from "./skipped-slide"
 import { cn } from "@/lib/class-names"
 import { slideNumberLabel } from "@/lib/slide-numbering"
 

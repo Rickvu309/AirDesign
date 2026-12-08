@@ -1,8 +1,8 @@
 import { limits } from "@airdesign/doom"
 import { toast } from "@/components/ui/toast"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import type { SlideKey } from "@/editor/slide-keys"
-import type { SlideStrip } from "@/editor/slide-sidebar"
+import type { SlideKey } from "./slide-keys"
+import type { SlideStrip } from "./slide-sidebar"
 
 export function setMoveAt(held: readonly number[], count: number, change: "up" | "down"): number | null {
   const first = held[0]

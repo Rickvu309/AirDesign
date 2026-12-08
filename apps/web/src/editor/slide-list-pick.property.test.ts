@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { setStepOf, turnedPick, type PickAt, type SetStep } from "./slide-list-pick"
+import { setStepOf, turnedPick, type PickAt, type SetStep } from "./slide-list/index"
 
 const order = fc.uniqueArray(fc.constantFrom("a", "b", "c", "d", "e"), { minLength: 1, maxLength: 5 })
 

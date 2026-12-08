@@ -1,5 +1,5 @@
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { dragOrder, keptOf } from "@/editor/slide-list-drag"
+import { dragOrder, keptOf } from "./slide-list-drag"
 
 export function droppedAt(count: number, held: readonly number[], at: number): number | null {
   const drag = { count, held: held.toSorted((a, b) => a - b) }
