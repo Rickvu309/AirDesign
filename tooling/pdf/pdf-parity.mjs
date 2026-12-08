@@ -283,7 +283,7 @@ export async function browserPictures(list, fonts, assets) {
 
 export async function pdfPictures(list, fonts, assets) {
   const { writePdf, loadSubsetter } = await packageBuild(repo, "@airdesign/pdf")
-  const { decodePicture } = await import("../apps/api/src/picture/picture-decode.ts")
+  const { decodePicture } = await import("../../apps/api/src/picture/picture-decode.ts")
   const { paintedIcon } = await packageBuild(repo, "@airdesign/render")
   const { size } = list[0]
   if (list.some((scene) => scene.size.w !== size.w || scene.size.h !== size.h))
