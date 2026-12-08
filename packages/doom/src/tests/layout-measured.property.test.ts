@@ -1,9 +1,9 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { bakeLayout } from "../layout/bake-layout.js"
-import { type TreeNode, TreeRefused, doomFromTree } from "../history/doom-tree.js"
-import { propOf } from "../model/doom-walk.js"
-import { solveLayout } from "../layout/solve-layout.js"
+import { bakeLayout } from "../layout/index.js"
+import { type TreeNode, TreeRefused, doomFromTree } from "../history/index.js"
+import { propOf } from "../model/index.js"
+import { solveLayout } from "../layout/index.js"
 import { column, measure, padding, plainTheme, row, spot, words } from "../testing/doom-fixtures-art.js"
 import { land } from "../testing/sample-deck.js"
 

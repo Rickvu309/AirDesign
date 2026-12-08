@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { applyEdit } from "../history/apply-edit.js"
-import type { Author, Doom, Landed, Write } from "../model/doom.js"
-import { nodeId, rev } from "../model/ids.js"
-import { replacedBy } from "../history/invert-run.js"
-import { isRefusal } from "../model/refusal.js"
+import { applyEdit } from "../history/index.js"
+import type { Author, Doom, Landed, Write } from "../model/index.js"
+import { nodeId, rev } from "../model/index.js"
+import { replacedBy } from "../history/index.js"
+import { isRefusal } from "../model/index.js"
 import { box, create, ids, person, sampleDeck } from "../testing/sample-deck.js"
 import { measure } from "../testing/doom-fixtures-art.js"
-import { undo } from "../history/undo.js"
+import { undo } from "../history/index.js"
 
 const other: Author = { kind: "person", id: "other" }
 const by = { author: person, once: "undo", measure, owned: new Set<never>() }

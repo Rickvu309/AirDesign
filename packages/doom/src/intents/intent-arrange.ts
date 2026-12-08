@@ -1,18 +1,18 @@
-import { orderKeyBetween, type OrderKey } from "../model/order-key.js"
+import { orderKeyBetween, type OrderKey } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import { type Draft, Stop, add, fitKind, keysAfter, living, onwards, put, stop } from "./intent-draft.js"
 import { compileSet } from "./intent-set.js"
 import { moveSlides, removeSlide } from "./intent-slide.js"
-import { moveToSlide, slidePlace } from "../history/move-to-slide.js"
-import { isRefusal } from "../model/refusal.js"
+import { moveToSlide, slidePlace } from "../history/index.js"
+import { isRefusal } from "../model/index.js"
 import { sidesOf } from "./intent-look.js"
 import { defaultsOf } from "./intent-place.js"
-import type { NodeId } from "../model/ids.js"
-import type { Layout } from "../model/layout.js"
-import type { Node } from "../model/doom.js"
-import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../model/doom-walk.js"
-import type { End } from "../model/geometry.js"
-import { measureWith } from "../layout/measure.js"
+import type { NodeId } from "../model/index.js"
+import type { Layout } from "../model/index.js"
+import type { Node } from "../model/index.js"
+import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../model/index.js"
+import type { End } from "../model/index.js"
+import { measureWith } from "../layout/index.js"
 import {
   type Matrix,
   apply,
@@ -23,11 +23,11 @@ import {
   invert,
   multiply,
   unfittedBox,
-} from "../model/matrix.js"
-import { wrapRotation } from "../model/angle.js"
-import { boundsOf, cornersOf, placeBoxes } from "../layout/place-slide.js"
-import type { Box, LayoutBox, Point } from "../model/resolved.js"
-import { solveLayout } from "../layout/solve-layout.js"
+} from "../model/index.js"
+import { wrapRotation } from "../model/index.js"
+import { boundsOf, cornersOf, placeBoxes } from "../layout/index.js"
+import type { Box, LayoutBox, Point } from "../model/index.js"
+import { solveLayout } from "../layout/index.js"
 
 type Op<K extends Intent["op"]> = Extract<Intent, { op: K }>
 type Boxes = ReadonlyMap<NodeId, LayoutBox> | undefined

@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { foldToJson, readFold } from "../model/fold-json.js"
+import { foldToJson, readFold } from "../model/index.js"
 import type { NodeId } from "../index.js"
 import { ids, sampleDeck } from "../testing/sample-deck.js"
 

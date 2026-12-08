@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intents/intent-read.js"
+import type { Intent } from "../intents/index.js"
 import { agentDeck, build, compiled, lastChild, minter } from "../testing/agent-fixtures.js"
 import { agent, ids, tryLand } from "../testing/sample-deck.js"
-import { propOf } from "../model/doom-walk.js"
+import { propOf } from "../model/index.js"
 import { applyEdit, deckOf, isRefusal, measureWith, rev, solveLayout, type Doom, type Landed } from "../index.js"
-import { invert } from "../history/invert.js"
+import { invert } from "../history/index.js"
 
 const slide = ids.slide
 const text = (more: Record<string, unknown> = {}): Intent =>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, type Theme, TreeRefused, props, solveLayout } from "../index.js"
-import type { PlotPlace, Scale } from "../model/layout.js"
-import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
+import type { PlotPlace, Scale } from "../model/index.js"
+import { type TreeNode, doomFromTree } from "../history/index.js"
 import { block, label, measure, padding, plainTheme, spot } from "../testing/doom-fixtures-art.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

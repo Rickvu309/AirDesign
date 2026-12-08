@@ -1,19 +1,19 @@
-import { applyEdit } from "../history/apply-edit.js"
-import { deckOf as deckLook } from "../model/deck-of.js"
-import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../model/doom-walk.js"
-import { type Author, type Doom, type Node, type Write, emptyDoom } from "../model/doom.js"
-import { type NodeId, readNodeId, rev } from "../model/ids.js"
-import { type LayoutProblem, type ProblemRules, layoutProblems } from "../findings/layout-problems.js"
-import { limits } from "../model/limits.js"
-import type { Measure } from "../layout/measure.js"
-import type { Paint } from "../model/paint.js"
-import type { Geometry } from "../model/geometry.js"
-import type { Layout, PlotPlace } from "../model/layout.js"
+import { applyEdit } from "../history/index.js"
+import { deckOf as deckLook } from "../model/index.js"
+import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../model/index.js"
+import { type Author, type Doom, type Node, type Write, emptyDoom } from "../model/index.js"
+import { type NodeId, readNodeId, rev } from "../model/index.js"
+import { type LayoutProblem, type ProblemRules, layoutProblems } from "../findings/index.js"
+import { limits } from "../model/index.js"
+import type { Measure } from "../layout/index.js"
+import type { Paint } from "../model/index.js"
+import type { Geometry } from "../model/index.js"
+import type { Layout, PlotPlace } from "../model/index.js"
 import { type Axes, axisPlace, dataPath, rescaleOf } from "./redact-chart.js"
 import { freshIds } from "./fresh-ids.js"
-import type { Bound, NodeType, PropName } from "../model/props.js"
-import type { Theme } from "../model/theme.js"
-import { isRefusal } from "../model/refusal.js"
+import type { Bound, NodeType, PropName } from "../model/index.js"
+import type { Theme } from "../model/index.js"
+import { isRefusal } from "../model/index.js"
 import { type Secrets, fitsName, fitsPart, leaks, secretsOf } from "./redact-secrets.js"
 import {
   type Draw,
@@ -22,8 +22,8 @@ import {
   placeholderMaker,
   shortened,
 } from "./placeholder-words.js"
-import { solveLayout } from "../layout/solve-layout.js"
-import type { Text } from "../model/text.js"
+import { solveLayout } from "../layout/index.js"
+import type { Text } from "../model/index.js"
 
 export type Paragraphs = readonly (readonly string[])[]
 export type RedactText = { readonly node: NodeId; readonly slide: number | null; readonly paragraphs: Paragraphs }

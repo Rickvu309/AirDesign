@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { doomFromTree } from "../history/doom-tree.js"
-import { placeBox, placeSlide } from "../layout/place-slide.js"
+import { doomFromTree } from "../history/index.js"
+import { placeBox, placeSlide } from "../layout/index.js"
 import { measure, plainTheme, row, spot } from "../testing/doom-fixtures-art.js"
 
 const turned = (x: number, y: number, w: number, h: number, rotation: number) => ({ ...spot(x, y, w, h), rotation })

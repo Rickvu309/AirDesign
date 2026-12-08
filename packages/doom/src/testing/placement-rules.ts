@@ -1,5 +1,5 @@
-import type { VariablesOf } from "../model/bound.js"
-import type { Defaults, PlacementRules } from "../intents/placement-rules.js"
+import type { VariablesOf } from "../model/index.js"
+import type { Defaults, PlacementRules } from "../intents/index.js"
 import { slideColors } from "./picture-card-art.js"
 
 export const defaults: Defaults = {

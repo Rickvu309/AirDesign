@@ -1,32 +1,24 @@
-import { deckOf } from "../model/deck-of.js"
-import type { NodeId } from "../model/ids.js"
-import { childrenOf, parentOf } from "../model/doom-walk.js"
-import type { Rect } from "../model/geometry.js"
+import { deckOf } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { childrenOf, parentOf } from "../model/index.js"
+import type { Rect } from "../model/index.js"
 import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { windowOn } from "./layout-line-crossing.js"
-import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "../model/matrix.js"
+import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "../model/index.js"
 import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
 import type { Measure } from "./measure.js"
-import { scalePath } from "../model/path-scale.js"
+import { scalePath } from "../model/index.js"
 import { textArea } from "./preset-geometry.js"
-import type { StrokeStyle } from "../model/paint.js"
-import type { PropName, Props } from "../model/props.js"
+import type { StrokeStyle } from "../model/index.js"
+import type { PropName, Props } from "../model/index.js"
 import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js"
 import { resolveText } from "./resolve-text.js"
 import { labelText, plateOf } from "./line-label.js"
 import { clearLabel, meets, rectAround } from "./place-line-label.js"
-import type {
-  Box,
-  LayoutBox,
-  Point,
-  Resolved,
-  ResolvedGeometry,
-  ResolvedPaint,
-  ResolvedText,
-} from "../model/resolved.js"
-import type { Node, Doom } from "../model/doom.js"
+import type { Box, LayoutBox, Point, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "../model/index.js"
+import type { Node, Doom } from "../model/index.js"
 import { solveLayout } from "./solve-layout.js"
-import type { Theme } from "../model/theme.js"
+import type { Theme } from "../model/index.js"
 
 type Context = {
   readonly doom: Doom

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { doomFromTree } from "../history/doom-tree.js"
-import type { End } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
+import { doomFromTree } from "../history/index.js"
+import type { End } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
 import { resolveSlide } from "../index.js"
-import type { Point } from "../model/resolved.js"
+import type { Point } from "../model/index.js"
 import { measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
 
 type Route = "straight" | "elbow" | "curve"

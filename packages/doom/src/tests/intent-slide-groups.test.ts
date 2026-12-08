@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intents/intent-read.js"
-import { compileIntent } from "../intents/intent-compile.js"
+import type { Intent } from "../intents/index.js"
+import { compileIntent } from "../intents/index.js"
 import { compiled, minter } from "../testing/agent-fixtures.js"
 import {
   applyEdit,
@@ -18,7 +18,7 @@ import {
   type OrderKey,
   type Write,
 } from "../index.js"
-import { invert } from "../history/invert.js"
+import { invert } from "../history/index.js"
 import { agent, once } from "../testing/sample-deck.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"

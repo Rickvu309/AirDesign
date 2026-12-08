@@ -1,7 +1,7 @@
-import type { Doom, Node, Write } from "../model/doom.js"
-import { descendantsOf, parentOf, propOf } from "../model/doom-walk.js"
-import type { NodeId, Rev } from "../model/ids.js"
-import { readWriteKey } from "../model/read-write.js"
+import type { Doom, Node, Write } from "../model/index.js"
+import { descendantsOf, parentOf, propOf } from "../model/index.js"
+import type { NodeId, Rev } from "../model/index.js"
+import { readWriteKey } from "../model/index.js"
 
 export function linkedInserts(writes: readonly Write[]): ReadonlySet<NodeId> {
   const created = new Set(writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))

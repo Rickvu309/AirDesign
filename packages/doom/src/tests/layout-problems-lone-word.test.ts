@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
-import { doomFromTree, type TreeNode } from "../history/doom-tree.js"
-import { layoutProblems, type ProblemRules } from "../findings/layout-problems.js"
-import { textStyleNames, type TextStyleName } from "../model/text.js"
+import { doomFromTree, type TreeNode } from "../history/index.js"
+import { layoutProblems, type ProblemRules } from "../findings/index.js"
+import { textStyleNames, type TextStyleName } from "../model/index.js"
 
 const rules: ProblemRules = { onHeight: 1080, readable: 1 }
 

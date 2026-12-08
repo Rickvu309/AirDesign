@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { applyMatrix, nodeId, type Box, type Doom, type NodeId } from "../index.js"
-import { invert } from "../history/invert.js"
-import { worldMatrix } from "../history/replant.js"
+import { invert } from "../history/index.js"
+import { worldMatrix } from "../history/index.js"
 import { box, create, ids, land, place, revOf, sampleDeck, tryLand } from "../testing/sample-deck.js"
 import { step } from "../testing/invert-edit.js"
 

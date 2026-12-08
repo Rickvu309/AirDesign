@@ -1,0 +1,153 @@
+dependencies: []
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 297
+max_lines: 5427
+door:
+  index.ts:
+    angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
+    bound.ts: [VariablesOf, fieldValue, reboundAfter, staleBindings, unboundWrites]
+    changing-writes.ts: [changingWrites, sameValue]
+    color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
+    deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
+    delta-map.ts: [deltaOver]
+    doom-walk.ts:
+      [
+        boxOf,
+        carryDeck,
+        childrenOf,
+        deckNode,
+        descendantsOf,
+        flows,
+        holdsText,
+        isLaidOut,
+        isLive,
+        lockedIn,
+        onDeck,
+        parentOf,
+        propOf,
+        rowsOf,
+        siblingOrder,
+        slideOf,
+        slideRowAt,
+        slidesOf,
+        upFrom,
+        zeroBox,
+      ]
+    doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Run, RunUndo, Write, emptyDoom]
+    fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
+    geometry.ts:
+      [Arrow, Channel, End, Geometry, Rect, cardinalities, lineArrowheads, pathLimit, readGeometry, readPathData]
+    graphemes.ts: [fontSamples, graphemes]
+    ids.ts: [NodeId, Rev, nodeId, readNodeId, readRev, rev]
+    intent-arrow.ts: [arrowField, startArrowField]
+    intent-crop.ts: [cropField]
+    intent-end.ts: [IntentEnd, endSchema, readEnd]
+    intent-fields.ts: [Field, choice, field, flag, number, string]
+    intent-ids.ts: [idSchema, readAfter, readGroup, readId]
+    intent-inner-shadow.ts: [innerShadowFields]
+    intent-insert.ts: [insertField, insertLinkedRun]
+    intent-link.ts: [linkField]
+    intent-look-types.ts: [IntentBox, IntentFill, IntentGradient, IntentLook]
+    intent-slide-look.ts: [slideLookFields]
+    kind-fields.ts: [LayerKind, LookVerb, NodeKind, layerKinds, lookFieldsOf, nodeKinds, unfitField]
+    language.ts: [languageField]
+    layer-kind.ts: [kindOf]
+    layout.ts: [Align9, AxisPlace, GraphPlace, Layout, PlotPlace, Scale, Sizing, Track]
+    limits.ts: [bytesOf, limits]
+    line-end-holder.ts: [holdsLineEnd]
+    link.ts: [readLinkAddress, withScheme]
+    linked-block.ts: [detachingWrites, keptByHand]
+    list-numbers.ts: [listNumbers]
+    live-runs.ts: [liveRuns, runsOf]
+    markdown.ts: [textFromMarkdown, textToMarkdown]
+    matrix.ts: [Matrix, apply, artMatrix, boxMatrix, contentMatrix, fitShift, identity, invert, multiply, unfittedBox]
+    notes-text.ts: [notesText]
+    order-key.ts: [OrderKey, orderKeyBetween]
+    paint.ts:
+      [
+        Color,
+        ColorVar,
+        Effect,
+        EffectStyleName,
+        Hex,
+        ImagePaint,
+        IntentColor,
+        Paint,
+        Px,
+        Sides,
+        StrokeStyle,
+        colorVars,
+        effectStyleNames,
+        paletteColorVars,
+        px,
+        readColor as readColorFromPaint,
+        readHex,
+        readPaint,
+        size,
+      ]
+    painted-face.ts: [WeightName, familyOf, paintedFace, paintedWeight, storedFace, weightNames, weightOf]
+    parent-landing.ts: [ParentFate, parentLanding]
+    path-scale.ts: [scalePath]
+    picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides, cropWindow]
+    props.ts: [Bound, NodeType, PropName, Props, WriteKey, accepts, holds, nodeTypes, props, readDeckSize]
+    read-kit.ts:
+      [
+        FieldFault,
+        Reader,
+        boolean,
+        colorMatching,
+        detailOf,
+        finite,
+        list,
+        literal,
+        matching,
+        object,
+        union,
+        variant,
+        words,
+        wrongForm,
+      ]
+    read-write.ts: [readEdit, readWrite, readWriteIn, readWriteKey]
+    refusal.ts: [Expectation, Refusal, isRefusal, refusalKinds, refuse]
+    resolved.ts:
+      [
+        Box,
+        GroupFit,
+        LayoutBox,
+        Plate,
+        Point,
+        Resolved,
+        ResolvedEffect,
+        ResolvedFace,
+        ResolvedGeometry,
+        ResolvedGlyph,
+        ResolvedLine,
+        ResolvedPaint,
+        ResolvedRun,
+        ResolvedText,
+      ]
+    sibling-keys.ts: [Keyed, siblingKeys]
+    slide-key.ts: [slideKeyText]
+    stroke-dash.ts: [strokeDash]
+    text-faces.ts: [Face, FaceNeeds, doomFaces]
+    text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
+    text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, readText, textLimits, textStyleNames]
+    theme.ts: [Theme, ThemeKey, parseTheme, readTheme, textFont, themeKeys, themeValueAt, withThemeValue]
+    utf8.ts: [utf8Bytes, utf8Text]
+    variables.ts:
+      [
+        VariableLayer,
+        Variables,
+        bindable,
+        bindingGroups,
+        boundValue,
+        categoryOf,
+        colorVariable,
+        misbinding,
+        numberVariable,
+        oldVariableNames,
+        resolveVariables,
+        themeVariables,
+        variableCategories,
+      ]

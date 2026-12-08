@@ -1,7 +1,7 @@
 import { type NodeId, type Doom, type Write, nodeId } from "../index.js"
-import { type OrderKey, orderKeyBetween } from "../model/order-key.js"
+import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import { box, ids, land, sampleDeck, textOf } from "./sample-deck.js"
-import { parentOf } from "../model/doom-walk.js"
+import { parentOf } from "../model/index.js"
 import { started } from "./agent-fixtures.js"
 
 export const more = {

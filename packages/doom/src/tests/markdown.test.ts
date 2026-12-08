@@ -1,8 +1,8 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { hex } from "../testing/sample-deck.js"
-import { readText } from "../model/text.js"
-import { textFromMarkdown, textToMarkdown } from "../model/markdown.js"
+import { readText } from "../model/index.js"
+import { textFromMarkdown, textToMarkdown } from "../model/index.js"
 
 const read = (markdown: string) => textFromMarkdown(markdown, "body")
 

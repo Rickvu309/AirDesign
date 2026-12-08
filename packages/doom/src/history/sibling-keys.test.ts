@@ -1,12 +1,12 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { applyEdit } from "./apply-edit.js"
-import { type Doom, type Write, emptyDoom } from "../model/doom.js"
-import { childrenOf, parentOf } from "../model/doom-walk.js"
-import { type NodeId, nodeId, rev } from "../model/ids.js"
-import { type OrderKey, orderKeyBetween } from "../model/order-key.js"
-import { isRefusal } from "../model/refusal.js"
-import { siblingKeys } from "../model/sibling-keys.js"
+import { type Doom, type Write, emptyDoom } from "../model/index.js"
+import { childrenOf, parentOf } from "../model/index.js"
+import { type NodeId, nodeId, rev } from "../model/index.js"
+import { type OrderKey, orderKeyBetween } from "../model/index.js"
+import { isRefusal } from "../model/index.js"
+import { siblingKeys } from "../model/index.js"
 
 const parent = nodeId("deck:1")
 

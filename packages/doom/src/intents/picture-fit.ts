@@ -1,4 +1,4 @@
-import type { Natural } from "../model/picture-crop.js"
+import type { Natural } from "../model/index.js"
 
 export type Room = { readonly w: number; readonly h: number }
 

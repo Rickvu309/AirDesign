@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { limits } from "../model/limits.js"
+import { limits } from "../model/index.js"
 import { hex } from "../testing/sample-deck.js"
-import { intentsSchema, readIntent, type Intent } from "../intents/intent-read.js"
+import { intentsSchema, readIntent, type Intent } from "../intents/index.js"
 import { testTheme } from "../testing/theme.js"
 
 const json = (value: unknown) => JSON.parse(JSON.stringify(value))

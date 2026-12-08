@@ -1,9 +1,9 @@
 import type { Direction, Intent } from "./intent-read.js"
 import { type Draft, living, stop } from "./intent-draft.js"
-import type { NodeId } from "../model/ids.js"
-import type { Doom, Write } from "../model/doom.js"
-import { childrenOf, parentOf } from "../model/doom-walk.js"
-import { type Keyed, siblingKeys } from "../model/sibling-keys.js"
+import type { NodeId } from "../model/index.js"
+import type { Doom, Write } from "../model/index.js"
+import { childrenOf, parentOf } from "../model/index.js"
+import { type Keyed, siblingKeys } from "../model/index.js"
 
 function reordered(order: readonly NodeId[], chosen: ReadonlySet<NodeId>, direction: Direction): NodeId[] {
   const next = [...order]

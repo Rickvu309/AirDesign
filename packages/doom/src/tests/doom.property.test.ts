@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
-import { orderKeyBetween } from "../model/order-key.js"
+import { orderKeyBetween } from "../model/index.js"
 import { minter, runName, started, titledSlide } from "../testing/agent-fixtures.js"
 import { agentBatches, resolveRefs } from "../testing/intents.js"
 import { richDeck } from "../testing/rich-deck.js"
@@ -25,10 +25,10 @@ import {
   type Text,
   type Write,
 } from "../index.js"
-import { invert } from "../history/invert.js"
-import { type Intent, readIntent } from "../intents/intent-read.js"
-import { compileIntents } from "../intents/intent-edit.js"
-import { foldToJson } from "../model/fold-json.js"
+import { invert } from "../history/index.js"
+import { type Intent, readIntent } from "../intents/index.js"
+import { compileIntents } from "../intents/index.js"
+import { foldToJson } from "../model/index.js"
 import { agent, box, create, ids, once, person, revOf, sampleDeck, textOf, tryLand } from "../testing/sample-deck.js"
 import { valuesOf } from "../testing/values-of.js"
 import { placement } from "../testing/placement-rules.js"

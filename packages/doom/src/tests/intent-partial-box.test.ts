@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { type Intent, readIntent } from "../intents/intent-read.js"
+import { type Intent, readIntent } from "../intents/index.js"
 import { build } from "../testing/agent-fixtures.js"
 import { more, richDeck } from "../testing/rich-deck.js"
 import { ids } from "../testing/sample-deck.js"
-import { propOf } from "../model/doom-walk.js"
-import type { Doom } from "../model/doom.js"
+import { propOf } from "../model/index.js"
+import type { Doom } from "../model/index.js"
 
 const read = (raw: Record<string, unknown>): Intent => {
   const change = readIntent(raw)

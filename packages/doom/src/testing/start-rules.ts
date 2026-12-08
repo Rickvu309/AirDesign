@@ -1,4 +1,4 @@
-import type { SlideContent, StartRules } from "../intents/start-rules.js"
+import type { SlideContent, StartRules } from "../intents/index.js"
 import { gridPiece } from "./grid-piece.js"
 
 export const starts: StartRules = {

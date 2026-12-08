@@ -1,6 +1,6 @@
-import type { Rect } from "../model/geometry.js"
+import type { Rect } from "../model/index.js"
 import { distanceToSegment } from "./preset-geometry.js"
-import type { Point } from "../model/resolved.js"
+import type { Point } from "../model/index.js"
 
 type Segment = {
   readonly from: Point

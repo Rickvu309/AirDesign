@@ -1,4 +1,4 @@
-import type { ProblemRules } from "../findings/layout-problems.js"
+import type { ProblemRules } from "../findings/index.js"
 
 export const rules: ProblemRules = {
   onHeight: 1080,

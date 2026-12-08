@@ -1,4 +1,4 @@
-import { limits } from "../model/limits.js"
+import { limits } from "../model/index.js"
 import { cleanSvg } from "./svg-clean.js"
 
 export const mediaTypes = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"] as const

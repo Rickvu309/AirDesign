@@ -6,8 +6,8 @@ import { presetSpecial } from "./preset-special.js"
 import { presetConnectors } from "./preset-connectors.js"
 import { presetGuides } from "./preset-guides.js"
 import { presetPath, type PresetRule, type Shade } from "./preset-rule.js"
-import type { Point } from "../model/resolved.js"
-import type { Geometry } from "../model/geometry.js"
+import type { Point } from "../model/index.js"
+import type { Geometry } from "../model/index.js"
 
 export type Shaped = { readonly kind: string; readonly name?: string; readonly adjust?: readonly number[] }
 export type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

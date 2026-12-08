@@ -1,0 +1,29 @@
+dependencies: [packages/doom/src/model]
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 71
+max_lines: 7291
+door:
+  index.ts:
+    arrowhead.ts: [Arrowhead, arrowhead, isCardinality]
+    bake-layout.ts: [bakeLayout, bakeTextLayers]
+    graph-routes.ts: [laneRoom]
+    layout-arrowheads.ts: [PlacedArrowhead, arrowLabelClearance, placeArrowheads]
+    layout-line-crossing.ts: [StrokeRoute, barCrosses, routeAxisAt, routeCrosses, strokeCrosses, strokeRoute]
+    line-baseline.ts: [lineBaseline]
+    line-breaks.ts: [FontFace, FontWidths, fontFace, splitsWord]
+    line-ends.ts: [lineRoute, routeDistance, routeSpots]
+    line-label.ts: [labelStyle, spotAlong]
+    measure.ts: [Measure, MeasureLayout, MeasureProbe, charsByFace, measureWith, measureWithLayout, textLooks]
+    outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath]
+    path-fades.ts: [FadeStep, pathFadeSteps]
+    path-segments.ts: [pathSegments]
+    place-slide.ts: [Bounds, PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide]
+    preset-geometry.ts:
+      [Site, adjustDefaults, boxAroundWords, presetHolds, presetOutline, shapeGeometry, shapeNames, siteSpot, textArea]
+    refit-box.ts: [refitBox]
+    resolve-paint.ts: [resolvePaints]
+    resolve-slide.ts: [resolveSlide, slideBackground]
+    solve-layout.ts: [solveLayout]
+    text-ellipsis.ts: [paragraphCuts]
+    text-estimate.ts: [estimateAdvance, textHeight, wrappedLines]

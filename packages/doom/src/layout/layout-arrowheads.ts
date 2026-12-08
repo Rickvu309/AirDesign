@@ -1,8 +1,8 @@
 import { arrowhead, isCardinality } from "./arrowhead.js"
 import { strokeRoute, touchesInk } from "./layout-line-crossing.js"
-import type { Rect } from "../model/geometry.js"
+import type { Rect } from "../model/index.js"
 import { inside } from "./preset-geometry.js"
-import type { Point, ResolvedGeometry } from "../model/resolved.js"
+import type { Point, ResolvedGeometry } from "../model/index.js"
 
 export type PlacedArrowhead = {
   readonly box: Rect

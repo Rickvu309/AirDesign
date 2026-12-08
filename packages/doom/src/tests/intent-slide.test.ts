@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intents/intent-read.js"
-import { compileIntent } from "../intents/intent-compile.js"
+import type { Intent } from "../intents/index.js"
+import { compileIntent } from "../intents/index.js"
 import { build, compiled, minter, started } from "../testing/agent-fixtures.js"
 import { more, richDeck } from "../testing/rich-deck.js"
 import {
@@ -18,7 +18,7 @@ import {
   type Write,
 } from "../index.js"
 import { agent, create, ids, land, once, theme } from "../testing/sample-deck.js"
-import { parentOf, propOf, slidesOf } from "../model/doom-walk.js"
+import { parentOf, propOf, slidesOf } from "../model/index.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 import { testTheme } from "../testing/theme.js"

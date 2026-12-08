@@ -1,5 +1,5 @@
-import type { Intent } from "../intents/intent-read.js"
-import type { NodeId } from "../model/ids.js"
+import type { Intent } from "../intents/index.js"
+import type { NodeId } from "../model/index.js"
 import { gridPiece } from "./grid-piece.js"
 
 const title = (slide: NodeId, text: string): Intent => ({

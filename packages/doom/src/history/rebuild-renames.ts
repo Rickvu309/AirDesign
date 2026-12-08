@@ -1,4 +1,4 @@
-import { sameValue } from "../model/changing-writes.js"
+import { sameValue } from "../model/index.js"
 
 type Fields = Readonly<Record<string, unknown>>
 type Rename = readonly [was: string, wanted: string]

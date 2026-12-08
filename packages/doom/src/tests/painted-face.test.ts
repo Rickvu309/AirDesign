@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import type { FontWidths } from "../layout/line-breaks.js"
+import type { FontWidths } from "../layout/index.js"
 import { type Text, measureWith } from "../index.js"
-import { familyOf, paintedFace, storedFace } from "../model/painted-face.js"
+import { familyOf, paintedFace, storedFace } from "../model/index.js"
 import { textOf, theme } from "../testing/sample-deck.js"
 
 const plain = {

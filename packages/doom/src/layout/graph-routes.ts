@@ -1,9 +1,9 @@
-import type { Channel, End } from "../model/geometry.js"
-import type { NodeId } from "../model/ids.js"
-import type { GraphPlace, Layout } from "../model/layout.js"
+import type { Channel, End } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import type { GraphPlace, Layout } from "../model/index.js"
 import type { Site } from "./preset-geometry.js"
-import { parentOf, propOf, upFrom } from "../model/doom-walk.js"
-import type { Doom, Node } from "../model/doom.js"
+import { parentOf, propOf, upFrom } from "../model/index.js"
+import type { Doom, Node } from "../model/index.js"
 
 export type Graph = Extract<Layout, { mode: "graph" }>
 export type Size = { readonly w: number; readonly h: number }

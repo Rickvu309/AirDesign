@@ -1,12 +1,12 @@
-import type { NodeId } from "../model/ids.js"
-import type { Box, LayoutBox, Point } from "../model/resolved.js"
-import type { Doom } from "../model/doom.js"
-import { parentOf, propOf } from "../model/doom-walk.js"
+import type { NodeId } from "../model/index.js"
+import type { Box, LayoutBox, Point } from "../model/index.js"
+import type { Doom } from "../model/index.js"
+import { parentOf, propOf } from "../model/index.js"
 import { curvePoints, elbowPoints, type RouteEnd, type Side } from "./line-route.js"
 import { type GraphRoute, graphRoute } from "./graph-routes.js"
 import { spotAlong, spotCrossing } from "./line-label.js"
 import { distanceToSegment, outlineRings, type Shaped, type Site, siteSpot } from "./preset-geometry.js"
-import type { Props } from "../model/props.js"
+import type { Props } from "../model/index.js"
 
 type Line = Extract<NonNullable<Props["geometry"]>, { kind: "line" }>
 

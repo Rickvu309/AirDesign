@@ -1,8 +1,8 @@
-import { resolveColor } from "../model/color.js"
-import type { Effect, Paint, Px } from "../model/paint.js"
-import type { Props } from "../model/props.js"
-import type { ResolvedEffect, ResolvedPaint } from "../model/resolved.js"
-import type { Theme } from "../model/theme.js"
+import { resolveColor } from "../model/index.js"
+import type { Effect, Paint, Px } from "../model/index.js"
+import type { Props } from "../model/index.js"
+import type { ResolvedEffect, ResolvedPaint } from "../model/index.js"
+import type { Theme } from "../model/index.js"
 
 export function resolvePaints(paints: readonly Paint[] | undefined, theme: Theme): readonly ResolvedPaint[] {
   return (paints ?? []).flatMap((paint): ResolvedPaint[] => {

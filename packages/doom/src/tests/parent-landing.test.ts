@@ -12,8 +12,8 @@ import {
   type Edit,
   type Write,
 } from "../index.js"
-import { invert } from "../history/invert.js"
-import { parentLanding, type ParentFate } from "../model/parent-landing.js"
+import { invert } from "../history/index.js"
+import { parentLanding, type ParentFate } from "../model/index.js"
 import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "../testing/sample-deck.js"
 
 const slide2 = nodeId("t:8")

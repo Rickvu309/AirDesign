@@ -1,5 +1,5 @@
 import { presetOutline } from "./preset-geometry.js"
-import type { Resolved } from "../model/resolved.js"
+import type { Resolved } from "../model/index.js"
 
 type Line = Extract<NonNullable<Resolved["geometry"]>, { kind: "line" }>
 

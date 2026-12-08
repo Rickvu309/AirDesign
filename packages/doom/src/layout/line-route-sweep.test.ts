@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { endOnShape } from "./line-ends.js"
 import { elbowPoints, type RouteEnd, type Side } from "./line-route.js"
 import type { Shaped, Site } from "./preset-geometry.js"
-import type { Point } from "../model/resolved.js"
+import type { Point } from "../model/index.js"
 
 type Rings = readonly (readonly Point[])[]
 type Shaped_ = RouteEnd & {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import type { NodeId } from "../model/ids.js"
-import { freeLineEnds } from "../history/freed-line-ends.js"
+import type { NodeId } from "../model/index.js"
+import { freeLineEnds } from "../history/index.js"
 import { orderKeyBetween, replacedBy, type Doom, type Write } from "../index.js"
-import { invert } from "../history/invert.js"
-import { invertRun } from "../history/invert-run.js"
+import { invert } from "../history/index.js"
+import { invertRun } from "../history/index.js"
 import { measure } from "../testing/doom-fixtures-art.js"
 import { attached, deck, deletedUnfreed, detach, lineOf, startOf, step } from "../testing/line-end-fixtures.js"
 

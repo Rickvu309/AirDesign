@@ -1,9 +1,9 @@
-import type { Doom } from "../model/doom.js"
-import { boxOf, childrenOf } from "../model/doom-walk.js"
-import type { NodeId } from "../model/ids.js"
-import { type Matrix, apply, boxMatrix, contentMatrix, identity } from "../model/matrix.js"
+import type { Doom } from "../model/index.js"
+import { boxOf, childrenOf } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
+import { type Matrix, apply, boxMatrix, contentMatrix, identity } from "../model/index.js"
 import type { Measure } from "./measure.js"
-import type { LayoutBox, Point } from "../model/resolved.js"
+import type { LayoutBox, Point } from "../model/index.js"
 import { solveLayout } from "./solve-layout.js"
 
 export type Bounds = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }

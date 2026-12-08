@@ -1,6 +1,6 @@
-import { channels, contrastRatio, type Rgb } from "../model/color.js"
-import type { Hex } from "../model/paint.js"
-import type { Theme } from "../model/theme.js"
+import { channels, contrastRatio, type Rgb } from "../model/index.js"
+import type { Hex } from "../model/index.js"
+import type { Theme } from "../model/index.js"
 
 export const accentContrast = { text: 4.5, fill: 3 } as const
 

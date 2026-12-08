@@ -1,6 +1,6 @@
-import { propOf } from "../model/doom-walk.js"
-import type { Layout } from "../model/layout.js"
-import type { Node } from "../model/doom.js"
+import { propOf } from "../model/index.js"
+import type { Layout } from "../model/index.js"
+import type { Node } from "../model/index.js"
 
 type Grid = Extract<Layout, { mode: "grid" }>
 

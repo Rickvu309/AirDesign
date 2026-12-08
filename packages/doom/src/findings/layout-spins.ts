@@ -1,4 +1,4 @@
-import type { Rect } from "../model/geometry.js"
+import type { Rect } from "../model/index.js"
 
 export type Spin = { readonly rotation: number; readonly cx: number; readonly cy: number }
 

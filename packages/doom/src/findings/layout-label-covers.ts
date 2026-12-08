@@ -1,6 +1,6 @@
-import type { NodeId } from "../model/ids.js"
-import { readNodeId } from "../model/ids.js"
-import type { Rect } from "../model/geometry.js"
+import type { NodeId } from "../model/index.js"
+import { readNodeId } from "../model/index.js"
+import type { Rect } from "../model/index.js"
 import type { LayoutProblem } from "./layout-problems.js"
 
 export type LabelCover = { readonly line: NodeId; readonly over: string }
