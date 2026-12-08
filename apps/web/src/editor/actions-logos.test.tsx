@@ -104,3 +104,40 @@ it("says why no logo came back only when nothing else matches", async () => {
     await act(async () => busy.root.unmount())
   }
 })
+
+it("keeps Enter on the icon it highlighted when a logo arrives late", async () => {
+  search.current = { state: "idle" }
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const run = { icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn(), stored: () => [], reuse: vi.fn() }
+  const panel = () => createElement(ActionsPanel, { run, finish: vi.fn(), onFeedback: vi.fn() })
+  await act(async () => root.render(panel()))
+  await act(async () => {
+    await import("@airdesign/catalog/icon-search")
+  })
+  const input = host.querySelector("input")!
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set?.call(input, "rocket")
+    input.dispatchEvent(new window.Event("input", { bubbles: true }))
+  })
+  const highlighted = () => window.document.getElementById(input.getAttribute("aria-activedescendant") ?? "")
+  try {
+    expect(highlighted()?.getAttribute("data-icon")).toBe("lucide/rocket")
+    const file = new File(["<svg/>"], "Rocket.svg", { type: "image/svg+xml" })
+    search.current = {
+      state: "found",
+      logos: [{ id: "e".repeat(64), name: "Rocket", from: "logos", kind: "logo", file, url: "blob:rocket" }],
+    }
+    await act(async () => root.render(panel()))
+    expect(host.querySelector("[data-logo-option]")).not.toBeNull()
+    expect(highlighted()?.getAttribute("data-icon")).toBe("lucide/rocket")
+    await act(async () => {
+      input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))
+    })
+    expect(run.icon).toHaveBeenCalledWith("rocket")
+    expect(run.picture).not.toHaveBeenCalled()
+  } finally {
+    await act(async () => root.unmount())
+  }
+})
