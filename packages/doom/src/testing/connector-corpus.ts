@@ -1,4 +1,4 @@
-import type { TreeNode, TreeSlide } from "../doom-tree.js"
+import type { TreeNode, TreeSlide } from "../history/doom-tree.js"
 import type { End, Geometry } from "../geometry.js"
 import type { NodeId } from "../ids.js"
 import { spot, words } from "./doom-fixtures-art.js"

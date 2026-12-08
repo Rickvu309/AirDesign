@@ -4,7 +4,7 @@ import { build, lastChild, minter, started, titledSlide } from "../testing/agent
 import type { Doom } from "../doom.js"
 import type { NodeId } from "../ids.js"
 import { propOf } from "../doom-walk.js"
-import { type TreeNode, doomFromTree } from "../doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import { contentAreaOf } from "./intent-place.js"
 import { measureWith } from "../measure.js"
 import { solveLayout } from "../solve-layout.js"

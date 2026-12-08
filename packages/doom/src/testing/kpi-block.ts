@@ -1,4 +1,4 @@
-import type { TreeNode } from "../doom-tree.js"
+import type { TreeNode } from "../history/doom-tree.js"
 import type { ColorVar } from "../paint.js"
 import { spot, words } from "./doom-fixtures-art.js"
 

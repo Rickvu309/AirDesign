@@ -25,7 +25,7 @@ import {
   type Text,
   type Write,
 } from "./index.js"
-import { invert } from "./invert.js"
+import { invert } from "./history/invert.js"
 import { type Intent, readIntent } from "./intents/intent-read.js"
 import { compileIntents } from "./intents/intent-edit.js"
 import { foldToJson } from "./fold-json.js"

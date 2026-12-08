@@ -9,9 +9,9 @@
 \* writer may act once, at any time: move K to the other parent with no new x, as an agent's move does, reorder K inside the
 \* parent it is in, which writes the parent and keeps it, as Ctrl+] does, or write x.
 \* An undo looks at the top step. It writes x when the step or a press that landed wrote it last, and the parent when it is
-\* a drag and wrote the parent last (`invert` in packages/doom/src/invert.ts). When it writes x but not the parent, and
+\* a drag and wrote the parent last (`invert` in packages/doom/src/history/invert.ts). When it writes x but not the parent, and
 \* K no longer sits in the frame the x it would write is measured in, the frame K sat in before the step, it keeps x as it
-\* is (`onStandingLayers` in packages/doom/src/standing-layers.ts), as for a move it leaves out. When it writes the parent
+\* is (`onStandingLayers` in packages/doom/src/history/standing-layers.ts), as for a move it leaves out. When it writes the parent
 \* but not x, because the other writer wrote x since, it writes x too, the x that keeps K seen where it is in the parent it
 \* goes back to. With nothing to write it takes the step off and answers nothing. A press that lands pushes on the other stack a step that writes back what it replaced. A redo does
 \* the same from the redo stack.

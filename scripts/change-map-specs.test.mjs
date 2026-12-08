@@ -18,15 +18,15 @@ const toy = {
 const covered = {
   ...toy,
   specCovers: {
-    doom: { files: ["packages/doom/src/apply-edit.ts"], replays: ["tests/doom-replay.test.ts"] },
+    doom: { files: ["packages/doom/src/history/apply-edit.ts"], replays: ["tests/doom-replay.test.ts"] },
     owner: { files: ["apps/api/src/server.ts"], replays: ["apps/api/src/owner-replay.test.ts"] },
   },
 }
 same(
   "a change to code a spec covers runs model-check for that spec alone, and its replay",
   [
-    changeMap(["packages/doom/src/apply-edit.ts"], covered).parts["model-check"],
-    changeMap(["packages/doom/src/apply-edit.ts"], covered).modelSpecs,
+    changeMap(["packages/doom/src/history/apply-edit.ts"], covered).parts["model-check"],
+    changeMap(["packages/doom/src/history/apply-edit.ts"], covered).modelSpecs,
     changeMap(["apps/api/src/server.ts"], covered).modelSpecs,
     changeMap(["apps/api/src/server.ts"], covered).unitTests.includes("apps/api/"),
   ],

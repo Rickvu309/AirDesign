@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from "vitest"
 import type { Intent } from "./intent-read.js"
 import { intentSession } from "./intent-edit.js"
-import { landCompiled } from "../land.js"
+import { landCompiled } from "../history/land.js"
 import { type Measure, measureWith } from "../measure.js"
 import { agent, ids } from "../testing/sample-deck.js"
 import { agentDeck, minter, runName } from "../testing/agent-fixtures.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 
-vi.mock("../land.js", async (original) => {
-  const real = await original<typeof import("../land.js")>()
+vi.mock("../history/land.js", async (original) => {
+  const real = await original<typeof import("../history/land.js")>()
   return { ...real, landCompiled: vi.fn(real.landCompiled) }
 })
 

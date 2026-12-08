@@ -2,19 +2,19 @@
   "check": "checks-line-ends.md#line-ends",
   "covers": [
     {
-      "file": "packages/doom/src/lost-ends.ts",
+      "file": "packages/doom/src/history/lost-ends.ts",
       "names": ["*"],
       "digest": "3b7dd3d53d7e",
       "blob": "4e0c6c6040df55cca1279149e5a5e1a2583d6d1d"
     },
     {
-      "file": "packages/doom/src/freed-line-ends.ts",
+      "file": "packages/doom/src/history/freed-line-ends.ts",
       "names": ["paintedBack", "freedEnds", "leftBy", "freeLineEnds"],
       "digest": "36f4b92ae417",
       "blob": "0629437204882dbb0110831bcf3b77521372ff53"
     },
     {
-      "file": "packages/doom/src/line-ends-back.ts",
+      "file": "packages/doom/src/history/line-ends-back.ts",
       "names": ["lineEndsBack"],
       "digest": "858ace0058a5",
       "blob": "92d44685740f69d83b2d85ca84cad5bcb4674f52"
@@ -26,7 +26,7 @@
       "blob": "870fba1c0d1cadcf893e8a50531885d0bcfe8b2c"
     },
     {
-      "file": "packages/doom/src/undo.ts",
+      "file": "packages/doom/src/history/undo.ts",
       "names": ["endsOnly", "onStandingOnly", "undo"],
       "digest": "ef632306f50e",
       "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"

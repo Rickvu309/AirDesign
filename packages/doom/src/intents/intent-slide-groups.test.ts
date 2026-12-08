@@ -18,7 +18,7 @@ import {
   type OrderKey,
   type Write,
 } from "../index.js"
-import { invert } from "../invert.js"
+import { invert } from "../history/invert.js"
 import { agent, once } from "../testing/sample-deck.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"

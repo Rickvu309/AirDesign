@@ -25,7 +25,7 @@ const inventory = [
   "packages/agent/src/skill-tools.test.ts",
   "packages/agent/src/taste-fitness.test.ts",
   "packages/doom/src/media/media-bytes.test.ts",
-  "packages/doom/src/undo.test.ts",
+  "packages/doom/src/history/undo.test.ts",
   "packages/taste/src/block-glyphs/a.test.ts",
   "packages/taste/src/block-glyphs/b.test.ts",
   "packages/taste/src/block-style-switch/compare.test.ts",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { applyEdit } from "./apply-edit.js"
+import { applyEdit } from "./history/apply-edit.js"
 import { staleBindings } from "./bound.js"
 import { deckOf } from "./deck-of.js"
 import { propOf } from "./doom-walk.js"
@@ -8,7 +8,7 @@ import { compileIntents } from "./intents/intent-edit.js"
 import { readIntent } from "./intents/intent-read.js"
 import { readEdit } from "./read-write.js"
 import type { Intent } from "./intents/intent-read.js"
-import { type Landing, land } from "./land.js"
+import { type Landing, land } from "./history/land.js"
 import { type NodeId, rev } from "./ids.js"
 import { isRefusal } from "./refusal.js"
 import { agent, ids, person, theme } from "./testing/sample-deck.js"
@@ -19,7 +19,7 @@ import { placement, restyledFont, variables } from "./testing/placement-rules.js
 import { starts } from "./testing/start-rules.js"
 import type { Paint } from "./paint.js"
 import type { Theme } from "./theme.js"
-import { undo } from "./undo.js"
+import { undo } from "./history/undo.js"
 
 const restyled: Theme = { ...theme(), fonts: { heading: restyledFont, body: "Inter" } }
 let edits = 0

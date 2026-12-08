@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { doomFromTree } from "./doom-tree.js"
+import { doomFromTree } from "./history/doom-tree.js"
 import { placeBox, placeSlide } from "./place-slide.js"
 import { measure, plainTheme, row, spot } from "./testing/doom-fixtures-art.js"
 

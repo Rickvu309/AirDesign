@@ -1,5 +1,5 @@
-import { applyEdit } from "../apply-edit.js"
-import { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "../doom-tree.js"
+import { applyEdit } from "../history/apply-edit.js"
+import { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "../history/doom-tree.js"
 import type { Doom, Write } from "../doom.js"
 import { type NodeId, rev } from "../ids.js"
 import type { Paint } from "../paint.js"

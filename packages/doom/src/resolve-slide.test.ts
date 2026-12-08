@@ -11,7 +11,7 @@ import {
   slideBackground,
 } from "./index.js"
 import { block, column, label, measure, plainTheme, row, spot, swatches } from "./testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "./doom-tree.js"
+import { type TreeNode, doomFromTree } from "./history/doom-tree.js"
 
 function resolved(children: readonly TreeNode[], theme: Theme = plainTheme, slideProps = {}) {
   const grown = doomFromTree({ theme, slides: [{ children, props: slideProps }] })

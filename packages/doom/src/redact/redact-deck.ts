@@ -1,4 +1,4 @@
-import { applyEdit } from "../apply-edit.js"
+import { applyEdit } from "../history/apply-edit.js"
 import { deckOf as deckLook } from "../deck-of.js"
 import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../doom-walk.js"
 import { type Author, type Doom, type Node, type Write, emptyDoom } from "../doom.js"

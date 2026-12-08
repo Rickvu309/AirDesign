@@ -5,7 +5,7 @@ import { more, richDeck } from "../testing/rich-deck.js"
 import type { Doom } from "../doom.js"
 import { ids } from "../testing/sample-deck.js"
 import { propOf } from "../doom-walk.js"
-import { invert } from "../invert.js"
+import { invert } from "../history/invert.js"
 import { step } from "../testing/invert-edit.js"
 
 const slide = ids.slide

@@ -1,6 +1,6 @@
 ---- MODULE UndoTurns ----
 \* The turn an undo leaves on a card it does not put back into its old frame (`onStandingLayers` in
-\* packages/doom/src/standing-layers.ts), for a person's Ctrl+Z and Ctrl+Y (`invert`) and Undo on an agent run
+\* packages/doom/src/history/standing-layers.ts), for a person's Ctrl+Z and Ctrl+Y (`invert`) and Undo on an agent run
 \* (`invertRun`), beside another tab's turns of the frames above the card, its deletes and an agent's move of the card.
 \* The slide holds frame P, turned 2, with the card K in it, and frame Q, turned 1, which holds frame H. Turns count in
 \* units of 15 degrees and wrap at 24. kp is K's frame (0 the slide, 1 P, 2 H), kr K's turn in that frame, hr and qr the

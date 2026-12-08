@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { type TreeNode, doomFromTree } from "../doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import type { Geometry } from "../geometry.js"
 import { layoutProblems } from "./layout-problems.js"
 import { measure, plainTheme, words } from "../testing/doom-fixtures-art.js"

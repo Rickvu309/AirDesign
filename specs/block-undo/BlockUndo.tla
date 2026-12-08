@@ -1,7 +1,7 @@
 ---- MODULE BlockUndo ----
 \* A person inserted a block while an agent run was running, so the run's guarded set holds the block's layers
 \* (guarded). A compact undo that discards the whole block also drops its ids from every run's guarded set
-\* (discardInsertedBlocks in packages/doom/src/apply-edit.ts), so no run guards a node that is gone.
+\* (discardInsertedBlocks in packages/doom/src/history/apply-edit.ts), so no run guards a node that is gone.
 VARIABLES root, cell, sibling, changed, detached, undo, edit, notice, guarded
 
 vars == <<root, cell, sibling, changed, detached, undo, edit, notice, guarded>>

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { type NodeId, solveLayout } from "./index.js"
-import { doomFromTree } from "./doom-tree.js"
+import { doomFromTree } from "./history/doom-tree.js"
 import { label, measure, plainTheme, row } from "./testing/doom-fixtures-art.js"
 
 it("lays out twice as many siblings with at most two and a half times the work", () => {

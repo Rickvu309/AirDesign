@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
 import { label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "../doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import { layoutProblems } from "./layout-problems.js"
 
 function found(children: readonly TreeNode[]) {

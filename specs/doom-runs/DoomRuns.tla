@@ -8,11 +8,11 @@
 \* A run starts with an id no run used before (applyEdit refuses a start that names a known run), writes one
 \* property once with the property's rev as its base, and stops. Run b starts once run a has started, so the
 \* two may run at once, and writes the text. A person's edit protects the nodes it wrote from each run that is
-\* running when it lands, and from no run that starts later (protect in packages/doom/src/apply-edit.ts). A
+\* running when it lands, and from no run that starts later (protect in packages/doom/src/history/apply-edit.ts). A
 \* write by a run that is not running is fenced. The person writes the text once, and no run holds it back.
 \* Once run a has stopped the person may undo it, once, the way undoRun in packages/live/src/doom-deck.ts
 \* does: a person's edit that puts back, on each property the run wrote whose rev is still the run's, the
-\* value that write replaced (invertRun in packages/doom/src/invert-run.ts). As a person's edit it
+\* value that write replaced (invertRun in packages/doom/src/history/invert-run.ts). As a person's edit it
 \* protects what it writes from a run that is running. Undo reaches back limits.undoDays (7 days): once the
 \* run's edits are older, the run record refuses it as expired (readRunRecord in
 \* apps/api/src/doom/doom-run-record.ts) and the undo changes nothing.

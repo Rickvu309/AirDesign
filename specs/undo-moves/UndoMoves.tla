@@ -9,7 +9,7 @@
 \* the set of the other tab's edits and turned the set of turns that landed, each as bits.
 \* An undo looks at the top step. When its layer's parent was last written by the step or a turn that landed, it
 \* puts back the parent the step replaced, if that frame stands and is not inside the layer, and, while the layer
-\* shows, every frame above it stands too (`onStandingLayers` in packages/doom/src/standing-layers.ts): a layer
+\* shows, every frame above it stands too (`onStandingLayers` in packages/doom/src/history/standing-layers.ts): a layer
 \* that does not show goes back under a deleted frame and comes back with it. Otherwise it takes the step off the
 \* stack and answers nothing, as Figma does nothing for an undo of a move into a frame that is gone. A turn that
 \* lands takes the step off and pushes on the redo stack a step that wrote what it put back. A redo does the same

@@ -8,17 +8,17 @@ max_lines: 22200
 door:
   src/index.ts:
     src/angle.ts: [wrapDegrees, wrapRotation]
-    src/apply-edit.ts: [applyEdit, countsOf, hasDeck, landEdit]
+    src/history/apply-edit.ts: [applyEdit, countsOf, hasDeck, landEdit]
     src/arrowhead.ts: [Arrowhead, arrowhead, isCardinality]
     src/bake-layout.ts: [bakeLayout, bakeTextLayers]
     src/bound.ts: [StaleBinding, staleBindings]
     src/starts/brand-color.ts: [accentContrast, accentRatios, brandColor, readableAccent]
     src/changing-writes.ts: [sameValue]
     src/color.ts: [namedColor, readColor, resolveColor, sameColor, tinted]
-    src/copy-writes.ts: [Clipboard, Copies, copiedMove, duplicateWrites, pasteWrites]
-    src/deck-name-from-title.ts: [deckNameFollows]
+    src/history/copy-writes.ts: [Clipboard, Copies, copiedMove, duplicateWrites, pasteWrites]
+    src/history/deck-name-from-title.ts: [deckNameFollows]
     src/deck-of.ts: [deckName, deckOf, deckTexts]
-    src/doom-tree.ts: [Grown, TreeNode, TreeRefused, TreeSlide, doomFromTree]
+    src/history/doom-tree.ts: [Grown, TreeNode, TreeRefused, TreeSlide, doomFromTree]
     src/doom-walk.ts:
       [
         childrenOf,
@@ -38,7 +38,7 @@ door:
       ]
     src/doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Write, emptyDoom]
     src/fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
-    src/freed-line-ends.ts: [freedEnds, lostBy, mayLeaveDeck]
+    src/history/freed-line-ends.ts: [freedEnds, lostBy, mayLeaveDeck]
     src/geometry.ts: [End, Geometry, lineArrowheads]
     src/graphemes.ts: [fontSamples, graphemes]
     src/ids.ts: [NodeId, Rev, nodeId, readNodeId, rev]
@@ -49,9 +49,9 @@ door:
     src/intents/intent-read.ts: [Direction, Intent, IntentRefusal, intentsSchema, lookNames, readIntent]
     src/intents/intent-reorder.ts: [reorderWrites]
     src/intents/intent-set.ts: [resolveRoleTarget]
-    src/invert-run.ts: [Replaced, RunEdit, Undone, readRunEdit, replacedBy]
+    src/history/invert-run.ts: [Replaced, RunEdit, Undone, readRunEdit, replacedBy]
     src/kind-fields.ts: [NodeKind, lookFieldsOf, nodeKinds]
-    src/land.ts: [LandBy, Landing, land]
+    src/history/land.ts: [LandBy, Landing, land]
     src/layer-kind.ts: [kindOf as layerKind]
     src/layout-arrowheads.ts: [placeArrowheads]
     src/findings/layout-problems.ts:
@@ -72,9 +72,9 @@ door:
     src/line-ends.ts: [routeDistance, routeSpots]
     src/line-label.ts: [labelStyle, spotAlong]
     src/link.ts: [readLinkAddress]
-    src/live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
+    src/history/live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
     src/live-runs.ts: [liveRuns]
-    src/lost-ends.ts: [leavingRoots, returningRoots]
+    src/history/lost-ends.ts: [leavingRoots, returningRoots]
     src/markdown.ts: [textFromMarkdown, textToMarkdown]
     src/matrix.ts:
       [
@@ -89,7 +89,7 @@ door:
     src/measure.ts: [Measure, MeasureLayout, MeasureProbe, charsByFace, measureWith, measureWithLayout, textLooks]
     src/media/media-bytes.ts:
       [AcceptedMedia, MediaType, PixelSize, acceptedMedia, cleanedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes]
-    src/move-to-slide.ts: [moveToSlide]
+    src/history/move-to-slide.ts: [moveToSlide]
     src/order-key.ts: [OrderKey, orderKeyBetween]
     src/outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath]
     src/paint.ts: [Color, ColorVar, Effect, Hex, ImagePaint, Paint, Sides, StrokeStyle, paletteColorVars]
@@ -117,7 +117,7 @@ door:
     src/intents/slide-placement.ts: [slideGroups]
     src/starts/slide-starts.ts: [SlideStart, slideStartWrites, slideStarts]
     src/solve-layout.ts: [solveLayout]
-    src/standing-layers.ts: [LayerPositions]
+    src/history/standing-layers.ts: [LayerPositions]
     src/intents/start-rules.ts: [SlideContent, StartRules]
     src/stroke-dash.ts: [strokeDash]
     src/media/svg-clean.ts: [svgToInk]
@@ -126,7 +126,7 @@ door:
     src/text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, textLimits]
     src/findings/theme-problems.ts: [ThemeProblem]
     src/theme.ts: [Theme, parseTheme, textFont]
-    src/undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
+    src/history/undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
     src/variables.ts:
       [
         Misbinding,
@@ -142,4 +142,4 @@ door:
         resolveVariables,
         themeVariables,
       ]
-    src/view-of.ts: [onTop, viewOf]
+    src/history/view-of.ts: [onTop, viewOf]

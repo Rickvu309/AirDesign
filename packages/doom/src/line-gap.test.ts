@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { doomFromTree } from "./doom-tree.js"
+import { doomFromTree } from "./history/doom-tree.js"
 import type { End } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import { resolveSlide } from "./index.js"

@@ -18,7 +18,7 @@ import {
 import { accepts, nodeTypes } from "../props.js"
 import { dataPath } from "./redact-chart.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
-import { doomFromTree } from "../doom-tree.js"
+import { doomFromTree } from "../history/doom-tree.js"
 import { measureWith } from "../measure.js"
 import { plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
 import { estimateAdvance } from "../text-estimate.js"

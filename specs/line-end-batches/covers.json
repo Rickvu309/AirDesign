@@ -2,7 +2,7 @@
   "check": "checks-line-ends.md#line-end-batches",
   "covers": [
     {
-      "file": "packages/doom/src/lost-ends.ts",
+      "file": "packages/doom/src/history/lost-ends.ts",
       "names": ["*"],
       "digest": "3b7dd3d53d7e",
       "blob": "4e0c6c6040df55cca1279149e5a5e1a2583d6d1d"

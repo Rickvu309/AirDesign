@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 import { bakeLayout } from "./bake-layout.js"
-import { type TreeNode, TreeRefused, doomFromTree } from "./doom-tree.js"
+import { type TreeNode, TreeRefused, doomFromTree } from "./history/doom-tree.js"
 import { propOf } from "./doom-walk.js"
 import { solveLayout } from "./solve-layout.js"
 import { column, measure, padding, plainTheme, row, spot, words } from "./testing/doom-fixtures-art.js"

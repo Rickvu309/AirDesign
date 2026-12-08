@@ -20,19 +20,19 @@
       "blob": "d67befe2942a34e373d2029ab1a4860de7fb5bff"
     },
     {
-      "file": "packages/doom/src/invert.ts",
+      "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
       "digest": "fbe6f374f6b1",
       "blob": "b87ed62844f28718b07ee7b690ef245e274b5585"
     },
     {
-      "file": "packages/doom/src/standing-layers.ts",
+      "file": "packages/doom/src/history/standing-layers.ts",
       "names": ["onStandingLayers", "landingMoves", "shows", "boxLeftInPlace", "lineLeftInPlace"],
       "digest": "627174a43fc2",
       "blob": "c1a10b7a0d145647bd0a3c9029ac9041531b68c8"
     },
     {
-      "file": "packages/doom/src/undo.ts",
+      "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "2a7ff678ff9a",
       "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
@@ -44,7 +44,7 @@
       "blob": "add2bcf5f4597ec8b4b3350607c7ecd308235c6b"
     },
     {
-      "file": "packages/doom/src/apply-edit.ts",
+      "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
       "digest": "9bb6b08dc9c7",
       "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"

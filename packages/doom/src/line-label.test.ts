@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { layoutProblems, resolveSlide } from "./index.js"
-import { type TreeNode, doomFromTree } from "./doom-tree.js"
+import { type TreeNode, doomFromTree } from "./history/doom-tree.js"
 import type { Geometry } from "./geometry.js"
 import type { Resolved } from "./resolved.js"
 import { advance, label, lineHeight, measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"

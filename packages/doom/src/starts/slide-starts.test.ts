@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { contentAreaOf } from "../intents/intent-place.js"
 import { minter } from "../testing/agent-fixtures.js"
-import { doomFromTree } from "../doom-tree.js"
+import { doomFromTree } from "../history/doom-tree.js"
 import { childrenOf, propOf } from "../doom-walk.js"
 import { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
 import { titleOnlyWrites } from "./slide-placeholders.js"
