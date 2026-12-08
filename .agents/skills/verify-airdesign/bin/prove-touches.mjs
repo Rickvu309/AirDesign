@@ -41,6 +41,16 @@ export const rewritten = (text, file, moves) => {
   return text.replace(pattern, (old) => forms.get(old))
 }
 
+export const modesChangedIn = (raw) => {
+  const words = raw.split("\0")
+  const changed = new Set()
+  for (let at = 0; at + 1 < words.length; at += 2) {
+    const [was, now] = words[at].slice(1).split(" ")
+    if (was !== now && was !== "000000" && now !== "000000") changed.add(words[at + 1])
+  }
+  return changed
+}
+
 export const onlyRewrites = ({ file, base, head, moves, globs }) => {
   if (!isCited(file, globs)) return `${file} is not on packwerk.yml's cited list`
   if (base === undefined || head === undefined) return `${file} was ${base === undefined ? "added" : "removed"}`
@@ -59,6 +69,7 @@ export const unexplained = (ctx, files) => {
     })
   const moves = renamesIn(git(["diff", "-M", "--name-status", "-z", ctx.base, "HEAD"]))
   const globs = citedGlobs(ctx.repo)
+  const modes = modesChangedIn(git(["diff", "--raw", "-z", "--no-renames", ctx.base, "HEAD"]))
   const at = (commit, file) => {
     try {
       return git(["show", `${commit}:${file}`])
@@ -69,7 +80,9 @@ export const unexplained = (ctx, files) => {
   const explained = []
   const left = []
   for (const file of files) {
-    const why = onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
+    const why = modes.has(file)
+      ? `${file} changes its file mode`
+      : onlyRewrites({ file, base: at(ctx.base, file), head: at("HEAD", file), moves, globs })
     if (why === undefined) explained.push(file)
     else left.push({ file, why })
   }

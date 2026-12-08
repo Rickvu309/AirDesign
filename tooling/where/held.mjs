@@ -1,4 +1,6 @@
-const notForMerge = /\b(?:not for merge|do not merge|don't merge|not to be merged)\b/i
+const gap = String.raw`[\s-]+`
+const phrase = `(?:not${gap}for${gap}merge|do${gap}not${gap}merge|don['’]t${gap}merge|not${gap}to${gap}be${gap}merged)`
+const notForMerge = new RegExp(String.raw`(?:^|[.!?:;,–—-]\s+)[\s*_>#[(]*${phrase}\b`, "im")
 
 export const heldPull = (pull) => {
   if (pull === undefined || pull.state !== "OPEN") return undefined
