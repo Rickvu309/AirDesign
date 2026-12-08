@@ -1,29 +1,53 @@
 import { balance } from "./balance.js"
 import { copy } from "./copy.js"
+import { createDeck } from "./create-deck.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
 import { insert } from "./insert.js"
+import { makeTemplate } from "./make-template.js"
 import { move } from "./move.js"
+import { people } from "./people.js"
+import { presentLink } from "./present-link.js"
+import { publishTemplate } from "./publish-template.js"
 import { remove } from "./remove.js"
 import { replace } from "./replace.js"
 import { screenshot } from "./screenshot.js"
+import { share } from "./share.js"
+import { shareLink } from "./share-link.js"
+import { template } from "./template.js"
+import { templateAccess } from "./template-access.js"
+import { templates } from "./templates.js"
 import { ungroup } from "./ungroup.js"
+import { unshare } from "./unshare.js"
 import { update } from "./update.js"
+import { uploadLink } from "./upload-link.js"
 import { variables } from "./variables.js"
 
 export const operations = {
   balance,
   copy,
+  createDeck,
   get,
   group,
   icons,
   insert,
+  makeTemplate,
   move,
+  people,
+  presentLink,
+  publishTemplate,
   remove,
   replace,
   screenshot,
+  share,
+  shareLink,
+  template,
+  templateAccess,
+  templates,
   ungroup,
+  unshare,
   update,
+  uploadLink,
   variables,
 }

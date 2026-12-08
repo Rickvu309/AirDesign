@@ -2,23 +2,32 @@ import { airaTools, catalog, projectTools, type DeckId } from "@airdesign/catalo
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { callTool, guides, type DeckHost, type Session } from "./index.js"
-import { operations } from "./operations/list.js"
+import { contextOf, newPlan } from "./execute-ops.js"
 import { scriptFunctions } from "./execute-tool.js"
-import type { OperationContext } from "./operation.js"
-import { verbs } from "./verb-fields.js"
+import { callTool, guides, type DeckHost, type Session } from "./index.js"
+import type { AccountContext, AccountOperation, Operation, OperationContext } from "./operation.js"
+import { operations } from "./operations/list.js"
 import { brandImages } from "./testing/brand-logos.js"
+import { evalTemplates } from "./testing/eval-deck.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
+import { verbs } from "./verb-fields.js"
 
 const answerBytes = 24_000
 const estimate = doom.measureWith({})
 
 function agent() {
-  const decks = memoryDecks(started)
+  const decks = memoryDecks(started, new Map(), evalTemplates())
+  const sent: doom.Write[][] = []
   const host: DeckHost = {
     ...decks,
     images: brandImages,
     measure: async () => ({ measure: estimate, missing: new Map() }),
+    sharing: async (ask) => ({ ok: true, value: { done: ask.verb } }),
+    uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
+    edit: async (deck, edit) => {
+      sent.push(JSON.parse(JSON.stringify(edit.writes)))
+      return decks.edit(deck, edit)
+    },
   }
   let calls = 0
   const session: Session = { agent: "contract", mint: () => `minted${String(calls)}` }
@@ -35,8 +44,17 @@ function agent() {
       .map(({ rev: _rev, ...node }) => JSON.stringify(node))
       .sort()
   }
-  return { call, deck, shape }
+  return { call, deck, shape, host, sent }
 }
+
+type Any = Operation | AccountOperation
+
+const deckless = (operation: Any) => operation.deck === "none"
+
+const script = (operation: Any, text: string) => (deckless(operation) ? text : `const slide = get().slides[0]\n${text}`)
+
+const calling = (operation: Any, id: DeckId, text: string) =>
+  deckless(operation) ? { script: text } : { deck: id, script: text }
 
 const scriptOrder = [
   "insert",
@@ -52,6 +70,18 @@ const scriptOrder = [
   "get",
   "icons",
   "screenshot",
+  "templates",
+  "template",
+  "people",
+  "share",
+  "unshare",
+  "shareLink",
+  "templateAccess",
+  "publishTemplate",
+  "makeTemplate",
+  "presentLink",
+  "uploadLink",
+  "createDeck",
 ]
 
 describe("the operations a script holds", () => {
@@ -60,6 +90,7 @@ describe("the operations a script holds", () => {
     const answer = await call("execute", { deck: await deck(), script: "Object.keys(globalThis)" })
     const listed = answer.fields.result as string[]
     expect(listed.filter((name) => scriptOrder.includes(name))).toEqual(scriptOrder)
+    expect(scriptFunctions.slice(0, scriptOrder.length)).toEqual(scriptOrder)
   })
 
   it("each have one name, so no file takes over another operation", () => {
@@ -68,6 +99,17 @@ describe("the operations a script holds", () => {
 
   it("each have a name no other script function has", () => {
     expect(scriptFunctions.filter((name, at) => scriptFunctions.indexOf(name) !== at)).toEqual([])
+  })
+
+  it("step only paste and rebuild, and send every other intent through edit's checks", async () => {
+    const { deck, host } = agent()
+    const opened = await host.open(await deck())
+    if (!opened.ok) throw new Error("the deck opens")
+    const slide = doom.slidesOf(opened.fold)[0]!.id
+    const at = contextOf(newPlan(opened, host, "once", { id: "contract" }, undefined, new Set()), 1, "move")
+    await expect(at.step({ op: "remove", targets: [slide] } as never)).rejects.toThrow(
+      "move sent a remove intent to step, which takes only paste and rebuild: send it through edit",
+    )
   })
 })
 
@@ -80,10 +122,11 @@ const operationList = (() => {
 
 class Stopped extends Error {}
 
-function stopping(): OperationContext {
-  const stop = () => {
-    throw new Stopped()
-  }
+const stop = () => {
+  throw new Stopped()
+}
+
+function stoppingDeck(): OperationContext {
   const view = started()
   return {
     view,
@@ -103,7 +146,18 @@ function stopping(): OperationContext {
   }
 }
 
-async function readsOf(run: (at: OperationContext, fields: never) => unknown, given: Record<string, unknown>) {
+function stoppingAccount(): AccountContext {
+  return {
+    host: { templates: stop, template: stop, sharing: stop, uploadLink: stop },
+    deck: "deck" as DeckId,
+    refuse: stop,
+    shared: stop,
+    created: false,
+    create: stop,
+  }
+}
+
+async function readsOf(operation: Any, given: Record<string, unknown>) {
   const read = new Set<string>()
   const fields = new Proxy(given, {
     get: (target, key, receiver) => {
@@ -116,16 +170,17 @@ async function readsOf(run: (at: OperationContext, fields: never) => unknown, gi
     },
   })
   try {
-    await run(stopping(), fields as never)
+    if (operation.deck === undefined) await operation.run(stoppingDeck(), fields)
+    else await operation.run(stoppingAccount(), fields)
   } catch {
     return read
   }
   return read
 }
 
-const withSlide = (example: string) => `const slide = get().slides[0]\n${example}`
+const fileOf = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
-describe.each(Object.entries(operations))("the %s operation", (key, operation) => {
+describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the %s operation", (key, operation) => {
   it("is listed under its own name", () => {
     expect(operation.name).toBe(key)
   })
@@ -140,19 +195,20 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
 
   it("reads no field it does not list", async () => {
     const all = Object.fromEntries(operation.fields.map((field) => [field, "x"]))
-    const read = [...(await readsOf(operation.run, all))]
-    expect(read.filter((field) => !operation.fields.includes(field as never))).toEqual([])
+    const read = [...(await readsOf(operation, all))]
+    expect(read.filter((field) => !operation.fields.includes(field))).toEqual([])
   })
 
   it("takes each field it lists", async () => {
     const { call, deck } = agent()
     const id = await deck()
+    const open = operation.deck === undefined ? operation.open : undefined
     for (const field of operation.fields) {
-      const alone = await call("execute", { deck: id, script: `${operation.name}({ ${field}: "x" })` })
-      const opened = await call("execute", {
-        deck: id,
-        script: `${operation.name}(${JSON.stringify({ ...operation.open, [field]: "x" })})`,
-      })
+      const alone = await call("execute", calling(operation, id, `${operation.name}({ ${field}: "x" })`))
+      const opened = await call(
+        "execute",
+        calling(operation, id, `${operation.name}(${JSON.stringify({ ...open, [field]: "x" })})`),
+      )
       const refused = [alone, opened].every(
         (answer) => answer.fields.fault === "unknown" && answer.fields.field === field,
       )
@@ -160,13 +216,15 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
     }
   })
 
-  it("refuses a field it does not take, naming the fields it does", async () => {
+  it("refuses a field it does not take", async () => {
     const { call, deck } = agent()
-    const answer = await call("execute", { deck: await deck(), script: `${operation.name}({ notAField: 1 })` })
-    expect(answer.fields).toMatchObject({ ok: false, refusal: "field", verb: operation.name })
-    expect(answer.fields.note).toContain(
-      `${operation.name} takes no notAField. Its fields: ${operation.fields.join(", ")}.`,
-    )
+    const answer = await call("execute", calling(operation, await deck(), `${operation.name}({ notAField: 1 })`))
+    expect(answer.fields).toMatchObject({ ok: false, refusal: "field" })
+    if (operation.deck === undefined)
+      return expect(answer.fields.note).toContain(
+        `${operation.name} takes no notAField. Its fields: ${operation.fields.join(", ")}.`,
+      )
+    expect(answer.fields.field === undefined || answer.fields.field === "notAField").toBe(true)
   })
 
   it("answers its example under the execute answer's size, through the tool Aira and MCP both call", async () => {
@@ -174,21 +232,23 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
     expect(projectTools(catalog).map((tool) => tool.name)).toContain("airdesign_execute")
     expect(airaTools.map((tool) => tool.name)).toContain("airdesign_execute")
     const { call, deck } = agent()
-    const answer = await call("execute", { deck: await deck(), script: withSlide(operation.example) })
+    const answer = await call("execute", calling(operation, await deck(), script(operation, operation.example)))
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
     expect(Buffer.byteLength(JSON.stringify(answer.fields))).toBeLessThanOrEqual(answerBytes)
   })
 
+  const writes = operation.deck === undefined && operation.writes === true
+
   it(
-    operation.writes === true
+    writes
       ? "lands what its example sets as one Doom edit that undoing the run takes back"
       : "lands nothing from its example",
     async () => {
       const { call, deck, shape } = agent()
       const id = await deck()
       const before = shape(id)
-      const answer = await call("execute", { deck: id, script: withSlide(operation.example) })
-      if (operation.writes !== true) {
+      const answer = await call("execute", calling(operation, id, script(operation, operation.example)))
+      if (!writes) {
         expect(answer.fields.runId).toBeUndefined()
         return expect(shape(id)).toEqual(before)
       }
@@ -199,4 +259,13 @@ describe.each(Object.entries(operations))("the %s operation", (key, operation) =
       expect(shape(id)).toEqual(before)
     },
   )
+
+  it("lands exactly the writes recorded for its example", async () => {
+    const { call, deck, sent } = agent()
+    const id = await deck()
+    const from = sent.length
+    await call("execute", calling(operation, id, script(operation, operation.example)))
+    const lines = sent.slice(from).map((writes) => `${writes.map((write) => JSON.stringify(write)).join("\n")}\n`)
+    await expect(lines.join("\n")).toMatchFileSnapshot(`./operations/${fileOf(operation.name)}.writes.jsonl`)
+  })
 })

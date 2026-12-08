@@ -1,0 +1,7 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a0"}}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":0,"y":0,"w":1,"h":493,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"sizing","value":{"w":"hug","h":"hug"}}
+{"node":"m20nb81st4y2:1","prop":"layout","value":{"mode":"column","gap":24,"padding":{"t":0,"r":0,"b":0,"l":0},"align":"top-left"}}
+{"node":"n:4","prop":"parent","value":{"id":"m20nb81st4y2:1","at":"a0"}}
+{"node":"n:4","prop":"box","value":{"x":0,"y":0,"w":0,"h":492.8000000000001,"rotation":0,"flipH":false,"flipV":false}}

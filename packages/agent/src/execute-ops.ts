@@ -15,8 +15,8 @@ import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
-import type { OperationContext } from "./operation.js"
-import { operationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
+import { stepped, type OperationContext } from "./operation.js"
+import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
   readonly opened: Opened
@@ -244,7 +244,7 @@ function viewed(plan: Plan): Opened {
   return { ok: true, deck: plan.opened.deck, rev: plan.opened.rev, fold: plan.view }
 }
 
-function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
+export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
   return {
     get view() {
       return plan.view
@@ -254,7 +254,13 @@ function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
     },
     node: (id, field) => nodeOf(plan, op, verb, id, field),
     edit: ({ op: intent, ...raw }) => compile(plan, op, intent as Verb, raw, intent),
-    step: (intent) => step(plan, op, verb, intent),
+    step: async (intent) => {
+      if (!(stepped as readonly string[]).includes(intent.op))
+        throw new Error(
+          `${verb} sent a ${intent.op} intent to step, which takes only ${stepped.join(" and ")}: send it through edit`,
+        )
+      return step(plan, op, verb, intent)
+    },
     refuse: (answer) => stop(plan, op, verb, answer),
     detached: (node) => detachedNote(plan.detached, node),
     screenshot: (slide) => {
@@ -280,7 +286,7 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
-  const operation = operationOf(verb)!
+  const operation = deckOperationOf(verb)!
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)

@@ -33,8 +33,10 @@ export const operationsIn = (root) => {
     const file = `${operationFolder}/${stem}.ts`
     const name = camelCase(stem)
     const text = read(root, file)
-    if (!new RegExp(`^export const ${name} = defineOperation\\(`, "m").test(text))
-      throw new RegenError(`${file} adds an operation, so it exports ${name} = defineOperation({ ... })`)
+    if (!new RegExp(`^export const ${name} = define(?:Account)?Operation\\(`, "m").test(text))
+      throw new RegenError(
+        `${file} adds an operation, so it exports ${name} = defineOperation({ ... }) or defineAccountOperation({ ... })`,
+      )
     if (!new RegExp(`^ {2}name: "${name}",$`, "m").test(text))
       throw new RegenError(`${file} adds the operation ${name}, so it writes its name: "${name}" line`)
     const guideFile = `${operationFolder}/${stem}.md`

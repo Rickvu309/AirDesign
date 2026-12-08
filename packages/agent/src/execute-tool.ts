@@ -1,31 +1,22 @@
-import { readCreateDeck, readExecute, readNamedDeck, shareVerbs, type SlideFormat } from "@airdesign/catalog"
+import { readExecute, readNamedDeck, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { style, styles } from "@airdesign/taste"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
 import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
 import { readAnswer } from "./deck-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runOperation, type Plan } from "./execute-ops.js"
-import { verbs, type Verb } from "./verb-fields.js"
+import type { AccountContext, AccountOperation, Creation } from "./operation.js"
+import { operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
-import { isShareVerb, runShareOp } from "./share-ops.js"
-import { runUploadLink, uploadVerb } from "./upload-link.js"
-import {
-  isTemplateVerb,
-  runTemplateOp,
-  templateImagesMissing,
-  templateMissing,
-  templatePublishFirst,
-  templateVerbs,
-} from "./template-ops.js"
+import { templateImagesMissing, templateMissing } from "./template-ops.js"
 
-export const scriptFunctions: readonly string[] = [...verbs, ...templateVerbs, ...shareVerbs, uploadVerb, "createDeck"]
+export const scriptFunctions: readonly string[] = verbs
 const scripts = scriptPool(scriptFunctions)
 const sharingChanged = "Sharing changed as each call ran."
 
@@ -34,33 +25,50 @@ function opSaid(op: number, verb: string, answer: Answer): { said: string; field
   return { said, fields: { ...answer.fields, op, verb, note: `Operation ${String(op)} (${verb}): ${said}` } }
 }
 
+class Declined extends Error {}
+
+function accountContext(
+  host: DeckHost,
+  deck: DeckId | undefined,
+  refuse: (answer: Answer) => never,
+  shared: () => void,
+  creation: { current?: Creation } = {},
+): AccountContext {
+  return {
+    host,
+    deck,
+    refuse,
+    shared,
+    get created() {
+      return creation.current !== undefined
+    },
+    create: (made) => {
+      creation.current = made
+    },
+  }
+}
+
+const labelled = (operation: AccountOperation, op: number, answer: Answer) =>
+  operation.labels === false
+    ? { said: String(answer.fields.note), fields: answer.fields }
+    : opSaid(op, operation.name, answer)
+
 async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAnswer> {
+  const operation = operationOf(verb)!
   try {
-    if (isTemplateVerb(verb)) {
-      plan.ops += 1
-      const found = await runTemplateOp(plan.host, verb, fields)
-      if (found.ok) return found
-      throw new OpRefused(opSaid(plan.ops, verb, found.answer))
-    }
-    if (isShareVerb(verb)) {
-      plan.ops += 1
-      const done = await runShareOp(plan.host, verb, fields, plan.opened.deck)
-      if (!done.ok) throw new OpRefused(opSaid(plan.ops, verb, done.answer))
-      if (verb !== "people") plan.shared = true
-      return done
-    }
-    if (verb === uploadVerb) {
-      plan.ops += 1
-      const link = await runUploadLink(plan.host, plan.opened.deck, fields)
-      if (!link.ok) throw new OpRefused(opSaid(plan.ops, verb, link.answer))
-      return link
-    }
-    if (verb === "createDeck") {
-      plan.ops += 1
-      const said = "Omit the deck id when calling createDeck."
+    if (operation.deck === undefined) return { ok: true, value: await runOperation(plan, verb as Verb, fields) }
+    plan.ops += 1
+    if (operation.deck === "none") {
+      const said = `Omit the deck id when calling ${verb}.`
       throw new OpRefused({ said, fields: refused("field", { note: said }).fields })
     }
-    return { ok: true, value: await runOperation(plan, verb as Verb, fields) }
+    const refuse = (answer: Answer): never => {
+      throw new OpRefused(labelled(operation, plan.ops, answer))
+    }
+    const shared = () => {
+      plan.shared = true
+    }
+    return { ok: true, value: await operation.run(accountContext(plan.host, plan.opened.deck, refuse, shared), fields) }
   } catch (thrown) {
     if (!(thrown instanceof OpRefused)) throw thrown
     plan.refused = { op: plan.ops, said: thrown.said, answer: thrown.answer }
@@ -191,70 +199,36 @@ function lastEditedSlide(plan: Plan, { after, edit }: doom.IntentEdit): doom.Nod
   return undefined
 }
 
-type Creation = {
-  readonly name: string | undefined
-  readonly theme: doom.Theme | undefined
-  readonly format: SlideFormat | undefined
-  readonly template: string | undefined
-}
-
-async function readCreation(fields: unknown, host: DeckHost): Promise<Creation | Answer> {
-  const parsed = readCreateDeck(fields === undefined ? {} : fields)
-  if (!parsed.ok) {
-    const { ok: _ok, refusal, ...detail } = parsed
-    return refused(refusal, detail)
-  }
-  if (parsed.template !== undefined) {
-    const found = await host.template(parsed.template)
-    if (found.ok && found.template.publishedRev === null)
-      return refused("field", { field: "template", note: templatePublishFirst })
-    if (found.ok) return { name: parsed.name, theme: undefined, format: undefined, template: parsed.template }
-    return found.refusal === "missing"
-      ? refused("field", { field: "template", note: templateMissing })
-      : hostRefused(found)
-  }
-  const chosen = style(parsed.style)
-  if (parsed.style !== undefined && chosen === undefined)
-    return refused("field", { field: "style", fault: "form", form: styles.map(({ id }) => id).join(", ") })
-  return { name: parsed.name, theme: chosen?.theme, format: parsed.format, template: undefined }
-}
-
 async function create(creation: Creation, once: string, host: DeckHost) {
   if (creation.template === undefined) return host.create(creation.name, creation.theme, creation.format, once)
   return host.createFromTemplate(creation.template, creation.name, once)
 }
 
 async function createFromScript(script: string, once: string, host: DeckHost): Promise<Answer> {
-  let creation: Creation | undefined
+  const made: { current?: Creation } = {}
   let failure: Answer | undefined
   let ops = 0
   let shared = false
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
-    if (isShareVerb(verb)) {
-      const done = await runShareOp(host, verb, fields, undefined)
-      if (done.ok) {
-        if (verb !== "people") shared = true
-        return done
-      }
-      failure = told(false, opSaid(ops, verb, done.answer).fields)
-    } else if (isTemplateVerb(verb)) {
-      const found = await runTemplateOp(host, verb, fields)
-      if (found.ok) return found
-      failure = told(false, opSaid(ops, verb, found.answer).fields)
-    } else if (verb !== "createDeck") {
+    const called = operationOf(verb)
+    if (called?.deck === undefined || called.deck === "needed") {
       failure = refused("field", { note: "Send a deck id to read or edit a deck." })
-    } else if (creation !== undefined) {
-      failure = refused("field", { note: "Call createDeck once per script." })
-    } else {
-      const read = await readCreation(fields, host)
-      if (!("fields" in read)) {
-        creation = read
-        return { ok: true, value: undefined }
-      }
-      failure = read
+      return { ok: false, message: String(failure.fields.note) }
     }
-    return { ok: false, message: String(failure.fields.note) }
+    const refuse = (answer: Answer): never => {
+      failure = called.labels === false ? answer : told(false, opSaid(ops, verb, answer).fields)
+      throw new Declined()
+    }
+    const share = () => {
+      shared = true
+    }
+    try {
+      return { ok: true, value: await called.run(accountContext(host, undefined, refuse, share, made), fields) }
+    } catch (thrown) {
+      if (!(thrown instanceof Declined)) throw thrown
+      return { ok: false, message: String(failure!.fields.note) }
+    }
   }
   const end = await scripts.run({ account: host.account, script, operation })
   if (!end.ok) {
@@ -265,6 +239,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   if (failure !== undefined) return failure
   const kept = resultOf(end)
   const logs = end.logs.length === 0 ? {} : { logs: end.logs }
+  const creation = made.current
   if (creation === undefined) {
     if (ops === 0)
       return refused("field", {
@@ -280,11 +255,11 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   }
   const refusal = await unadmitted(host, "deck")
   if (refusal !== undefined) return refusal
-  const made = await create(creation, once, host)
-  if (!made.ok && made.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
-  if (!made.ok && made.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
-  if (!made.ok) return hostRefused(made)
-  const result = readAnswer(made, {})
+  const deck = await create(creation, once, host)
+  if (!deck.ok && deck.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
+  if (!deck.ok && deck.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
+  if (!deck.ok) return hostRefused(deck)
+  const result = readAnswer(deck, {})
   return told(result.ok, {
     ...result.fields,
     ...(creation.template === undefined ? {} : { template: creation.template }),

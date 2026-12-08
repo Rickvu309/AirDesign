@@ -1,14 +1,9 @@
 import { agentTemplateLimits, readTemplateAsk, readTemplatesAsk, type TemplateSummary } from "@airdesign/catalog"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
-import type { DeckHost } from "./deck-host.js"
+import type { AccountHost } from "./operation.js"
 
-export const templateVerbs = ["templates", "template"] as const
-
-export type TemplateVerb = (typeof templateVerbs)[number]
-
-export const isTemplateVerb = (verb: string): verb is TemplateVerb =>
-  (templateVerbs as readonly string[]).includes(verb)
+type TemplateVerb = "templates" | "template"
 
 export const templateMissing =
   "No template with this id is open to you. templates() lists the ones you can use; a Restricted template opens only to the people its owner invites."
@@ -50,7 +45,7 @@ function readTemplate(summary: TemplateSummary) {
   }
 }
 
-export async function runTemplateOp(host: DeckHost, verb: TemplateVerb, fields: unknown): Promise<TemplateOpAnswer> {
+export async function runTemplateOp(host: AccountHost, verb: TemplateVerb, fields: unknown): Promise<TemplateOpAnswer> {
   const sent = fields === undefined ? {} : fields
   if (verb === "templates") {
     const asked = readTemplatesAsk(sent)

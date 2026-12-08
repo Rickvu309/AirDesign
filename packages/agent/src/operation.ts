@@ -1,7 +1,8 @@
+import type { DeckId, SlideFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { Answer } from "./answer.js"
-import type { Opened } from "./deck-host.js"
+import type { DeckHost, Opened } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
 import type { Laid } from "./problems-answer.js"
 
@@ -12,7 +13,7 @@ export type OperationContext = {
   readonly edit: (
     intent: Readonly<Record<string, unknown>> & { readonly op: string },
   ) => Promise<readonly doom.NodeId[]>
-  readonly step: (intent: doom.Intent) => Promise<readonly doom.NodeId[]>
+  readonly step: (intent: Stepped) => Promise<readonly doom.NodeId[]>
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly screenshot: (slide: doom.NodeId) => void
@@ -24,7 +25,43 @@ export type OperationContext = {
   readonly read: () => void
 }
 
+export const stepped = ["paste", "rebuild"] as const
+export type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
+
+export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink">
+
+export type Creation = {
+  readonly name: string | undefined
+  readonly theme: doom.Theme | undefined
+  readonly format: SlideFormat | undefined
+  readonly template: string | undefined
+}
+
+export type AccountContext = {
+  readonly host: AccountHost
+  readonly deck: DeckId | undefined
+  readonly refuse: (answer: Answer) => never
+  readonly shared: () => void
+  readonly created: boolean
+  readonly create: (creation: Creation) => void
+}
+
+export type AccountOperation<Name extends string = string, Field extends string = string> = {
+  readonly name: Name
+  readonly fields: readonly Field[]
+  readonly deck: "optional" | "needed" | "none"
+  readonly labels?: false
+  readonly guide?: string
+  readonly example: string
+  readonly run: (at: AccountContext, fields: unknown) => unknown
+}
+
+export const defineAccountOperation = <const Name extends string, const Field extends string>(
+  operation: AccountOperation<Name, Field>,
+): AccountOperation<Name, Field> => operation
+
 export type Operation<Name extends string = string, Field extends string = string> = {
+  readonly deck?: undefined
   readonly name: Name
   readonly fields: readonly Field[]
   readonly writes?: true

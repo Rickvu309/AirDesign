@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { kindWords } from "./operation.js"
+import { kindWords, type Operation } from "./operation.js"
 import { operations } from "./operations/list.js"
 
 type Registered = keyof typeof operations
@@ -8,6 +8,9 @@ export type Verb = Registered
 
 const registered = Object.values(operations)
 export const operationOf = (verb: string) => registered.find((operation) => operation.name === verb)
+
+const deckOperations: readonly Operation[] = registered.filter((operation) => operation.deck === undefined)
+export const deckOperationOf = (verb: string) => deckOperations.find((operation) => operation.name === verb)
 
 const scriptOrder: readonly string[] = [
   "insert",
@@ -23,6 +26,18 @@ const scriptOrder: readonly string[] = [
   "get",
   "icons",
   "screenshot",
+  "templates",
+  "template",
+  "people",
+  "share",
+  "unshare",
+  "shareLink",
+  "templateAccess",
+  "publishTemplate",
+  "makeTemplate",
+  "presentLink",
+  "uploadLink",
+  "createDeck",
 ]
 const placeOf = (verb: string) => (scriptOrder.includes(verb) ? scriptOrder.indexOf(verb) : scriptOrder.length)
 

@@ -1,0 +1,12 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":120,"y":280,"w":1680,"h":680,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"layout","value":{"mode":"column","gap":24,"padding":{"t":0,"r":0,"b":0,"l":0},"align":"top-left"}}
+{"node":"m20nb81st4y2:2","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"m20nb81st4y2:1","at":"a0"}}
+{"node":"m20nb81st4y2:2","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:2","prop":"sizing","value":{"w":"fill","h":"hug"}}
+{"node":"m20nb81st4y2:2","prop":"text","value":{"chars":"Kept","spans":[],"paras":[{}],"style":"body","resize":"height","alignV":"top"}}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a2"}}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":120,"y":280,"w":1680,"h":43.2,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"parent","value":null}

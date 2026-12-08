@@ -1,17 +1,9 @@
-import {
-  readShareAsk,
-  shareVerbs,
-  templateLimits,
-  type DeckId,
-  type ShareAsk,
-  type ShareVerb,
-} from "@airdesign/catalog"
+import { readShareAsk, templateLimits, type DeckId, type ShareAsk, type ShareVerb } from "@airdesign/catalog"
 
 import { refused } from "./answer.js"
-import type { DeckHost, Shared } from "./deck-host.js"
+import type { Shared } from "./deck-host.js"
 import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
-
-export const isShareVerb = (verb: string): verb is ShareVerb => (shareVerbs as readonly string[]).includes(verb)
+import type { AccountContext, AccountHost } from "./operation.js"
 
 export const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
@@ -48,8 +40,8 @@ function refusedShare(failed: Extract<Shared, { ok: false }>) {
   return refused("store")
 }
 
-export async function runShareOp(
-  host: DeckHost,
+async function runShareOp(
+  host: AccountHost,
   verb: ShareVerb,
   fields: unknown,
   open: DeckId | undefined,
@@ -64,4 +56,11 @@ export async function runShareOp(
   if (host.sharing === undefined) return { ok: false, answer: refused("store") }
   const done = await host.sharing(ask)
   return done.ok ? { ok: true, value: done.value } : { ok: false, answer: refusedShare(done) }
+}
+
+export async function sharedBy(at: AccountContext, verb: ShareVerb, fields: unknown) {
+  const done = await runShareOp(at.host, verb, fields, at.deck)
+  if (!done.ok) return at.refuse(done.answer)
+  if (verb !== "people") at.shared()
+  return done.value
 }

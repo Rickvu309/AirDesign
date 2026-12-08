@@ -1,0 +1,14 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"fills","value":[{"kind":"image","asset":"1010101010101010101010101010101010101010101010101010101010101010","fit":"fit"}]}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Stripe"}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":120,"y":600,"w":300,"h":100,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:2","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a2"}}
+{"node":"m20nb81st4y2:2","prop":"fills","value":[{"kind":"image","asset":"1212121212121212121212121212121212121212121212121212121212121212","fit":"fit"}]}
+{"node":"m20nb81st4y2:2","prop":"name","value":"Slack"}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":520,"y":600,"w":300,"h":100,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":150,"y":600,"w":240,"h":100,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":520,"y":612,"w":300,"h":76,"rotation":0,"flipH":false,"flipV":false}}
