@@ -1,11 +1,9 @@
-import type { IntentLook } from "./intent-look-types.js"
+import { kinds, perKind, tableKinds, type TableKind } from "./kinds.js"
 
-export const layerKinds = ["text", "shape", "line", "path", "frame", "picture", "icon"] as const
+export const layerKinds = ["text", "shape", "line", "path", "frame", "picture", ...tableKinds] as const
 export type LayerKind = (typeof layerKinds)[number]
 export const nodeKinds = ["slide", ...layerKinds] as const
 export type NodeKind = (typeof nodeKinds)[number]
-export type LookField = keyof IntentLook
-
 const common = [
   "box",
   "name",
@@ -19,8 +17,8 @@ const common = [
   "rotation",
   "flip",
   "mask",
-] as const satisfies readonly LookField[]
-const painted = ["fill", "stroke", "strokeWidth", "radius", "dash"] as const satisfies readonly LookField[]
+] as const
+const painted = ["fill", "stroke", "strokeWidth", "radius", "dash"] as const
 const words = [
   "text",
   "insert",
@@ -41,7 +39,7 @@ const words = [
   "spaceAfter",
   "padding",
   "link",
-] as const satisfies readonly LookField[]
+] as const
 
 const labelWords = [
   "text",
@@ -57,13 +55,16 @@ const labelWords = [
   "case",
   "underline",
   "strike",
-] as const satisfies readonly LookField[]
+] as const
 
-export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
-  slide: ["fill", "name", "hidden", "notes", "skipped", "transition"],
-  text: [...common, ...painted, ...words, "shape"],
-  shape: [...common, ...painted, ...words, "shape"],
-  path: [...common, ...painted, ...words, "d", "fillStroke"],
+type TableField = (typeof common)[number] | (typeof kinds)[TableKind]["fields"][number]
+const tableFields = perKind<readonly TableField[]>((kind) => [...common, ...kinds[kind].fields])
+
+const listed = {
+  slide: ["fill", "name", "hidden", "notes", "skipped", "transition"] as const,
+  text: [...common, ...painted, ...words, "shape"] as const,
+  shape: [...common, ...painted, ...words, "shape"] as const,
+  path: [...common, ...painted, ...words, "d", "fillStroke"] as const,
   line: [
     ...common,
     "stroke",
@@ -78,11 +79,14 @@ export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
     "gap",
     ...labelWords,
     "labelAt",
-  ],
-  frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"],
-  picture: [...common, ...painted, "shape", "fit", "crop", "recolor"],
-  icon: [...common, "icon", "stroke", "strokeWidth"],
+  ] as const,
+  frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"] as const,
+  picture: [...common, ...painted, "shape", "fit", "crop", "recolor"] as const,
+  ...tableFields,
 }
+
+export type LookField = (typeof listed)[NodeKind][number]
+export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = listed
 
 const heldOnly: ReadonlySet<LookField> = new Set(["insert"])
 

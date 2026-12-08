@@ -1,4 +1,5 @@
 import type { NodeId } from "./ids.js"
+import { ownsArt } from "./kinds.js"
 import type { PropName, Props } from "./props.js"
 import type { Box, LayoutBox } from "./resolved.js"
 import type { Node, Doom } from "./doom.js"
@@ -134,6 +135,5 @@ export function flows(doom: Doom, id: NodeId): boolean {
 
 export function holdsText(doom: Doom, id: NodeId): boolean {
   const node = doom.nodes.get(id)
-  const kind = propOf(node, "geometry")?.kind
-  return node?.type === "shape" && kind !== "icon"
+  return node?.type === "shape" && !ownsArt(propOf(node, "geometry"))
 }

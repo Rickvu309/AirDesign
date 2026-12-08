@@ -1,4 +1,5 @@
 import type { Arrow, Geometry } from "./geometry.js"
+import type { TableGeometry } from "./kinds.js"
 import type { ImagePaint, Hex, Px, StrokeStyle } from "./paint.js"
 import type { PathBounds } from "./path-scale.js"
 import type { Props } from "./props.js"
@@ -96,7 +97,7 @@ export type ResolvedGeometry =
   | { readonly kind: "ellipse" }
   | { readonly kind: "preset"; readonly name: string; readonly adjust: readonly number[] }
   | (Extract<Geometry, { kind: "path" }> & { readonly bounds?: PathBounds })
-  | { readonly kind: "icon"; readonly name: string }
+  | TableGeometry
   | {
       readonly kind: "line"
       readonly from: Point

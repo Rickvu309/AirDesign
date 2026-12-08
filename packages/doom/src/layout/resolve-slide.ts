@@ -9,6 +9,7 @@ import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
 import type { Measure } from "./measure.js"
 import { scalePath } from "../model/index.js"
 import { textArea } from "./preset-geometry.js"
+import { inKindTable, ownsArt } from "../model/index.js"
 import type { StrokeStyle } from "../model/index.js"
 import type { PropName, Props } from "../model/index.js"
 import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js"
@@ -87,7 +88,7 @@ const shows = (context: Context, node: Node) =>
   resolvePaints(prop(node, "fills"), context.theme).length > 0 ||
   resolvePaints(prop(node, "strokes"), context.theme).length > 0 ||
   (prop(node, "text")?.chars ?? "") !== "" ||
-  prop(node, "geometry")?.kind === "icon"
+  ownsArt(prop(node, "geometry"))
 
 function blockSources(context: Context, parent: NodeId, content: Matrix): Block[] {
   return childrenOf(context.doom, parent).flatMap((node) => {
@@ -221,7 +222,7 @@ function drawnOf(context: Context, node: Node, box: Box, parent: Matrix): Drawn 
 }
 
 function shapeGeometry(geometry: Props["geometry"] | undefined, box: Box): ResolvedGeometry {
-  if (geometry === undefined || geometry.kind === "rect" || geometry.kind === "ellipse" || geometry.kind === "icon")
+  if (geometry === undefined || geometry.kind === "rect" || geometry.kind === "ellipse" || inKindTable(geometry))
     return geometry ?? { kind: "rect" }
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }
   if (geometry.kind === "path") return { ...geometry, ...scalePath(geometry.d, box.w, box.h) }

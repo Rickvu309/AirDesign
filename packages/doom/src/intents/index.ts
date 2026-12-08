@@ -10,7 +10,7 @@ export {
   intentSession,
   intentWrites,
 } from "./intent-edit.js"
-export { lineIcon, uniformAlign, uniformColor } from "./intent-look.js"
+export { uniformAlign, uniformColor } from "./intent-look.js"
 export { contentAreaOf } from "./intent-place.js"
 export { type Direction, type Intent, type IntentRefusal, intentsSchema, lookNames, readIntent } from "./intent-read.js"
 export { reorderWrites } from "./intent-reorder.js"
