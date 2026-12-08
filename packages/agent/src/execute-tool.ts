@@ -25,7 +25,8 @@ import {
   templateVerbs,
 } from "./template-ops.js"
 
-const scripts = scriptPool([...verbs, ...templateVerbs, ...shareVerbs, uploadVerb, "createDeck"])
+export const scriptFunctions: readonly string[] = [...verbs, ...templateVerbs, ...shareVerbs, uploadVerb, "createDeck"]
+const scripts = scriptPool(scriptFunctions)
 const sharingChanged = "Sharing changed as each call ran."
 
 function opSaid(op: number, verb: string, answer: Answer): { said: string; fields: Readonly<Record<string, unknown>> } {

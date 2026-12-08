@@ -113,3 +113,75 @@ test("refuses a bullet file with no operation file beside it, naming it", () => 
     )
   })
 })
+
+const naming =
+  (...words) =>
+  (error) =>
+    error instanceof RegenError && words.every((word) => error.message.includes(word))
+
+test("names two files that make the same operation", () => {
+  inScratch(({ root, write }) => {
+    write(`${operationFolder}/findWords.ts`, operation("findWords"))
+    assert.throws(
+      () => operationsStale(root),
+      naming(`${operationFolder}/find-words.ts`, `${operationFolder}/findWords.ts`),
+    )
+  })
+})
+
+test("refuses an operation named like a function every script already has", () => {
+  for (const [stem, name] of [
+    ["print", "print"],
+    ["parse-int", "parseInt"],
+    ["console", "console"],
+  ])
+    inScratch(({ root, write }) => {
+      write(`${operationFolder}/${stem}.ts`, operation(name))
+      assert.throws(() => operationsStale(root), naming(`${operationFolder}/${stem}.ts`, name))
+    })
+})
+
+const manyBullets = [
+  "# Guide",
+  "",
+  "## Operations",
+  "",
+  "- `findWords({ query })` finds words.",
+  "- `get()` reads.",
+  "- `findWords({ near })` finds words near a layer.",
+  "  - `near`: a layer id.",
+  "- `remove()` removes.",
+  "",
+  "## Look fields",
+  "",
+].join("\n")
+
+test("keeps each of an operation's bullets where the guide has it", () => {
+  inScratch(({ root, write, read }) => {
+    write(executeGuide, manyBullets)
+    write(
+      `${operationFolder}/find-words.md`,
+      "- `findWords({ query })` finds words.\n- `findWords({ near })` finds words near a layer.\n  - `near`: a layer id.\n",
+    )
+    writeOperations(root)
+    assert.equal(read(executeGuide), manyBullets)
+    write(
+      `${operationFolder}/find-words.md`,
+      "- `findWords({ query })` finds the words.\n- `findWords({ near })` finds words near a layer.\n- `findWords({ all })` finds every word.\n",
+    )
+    writeOperations(root)
+    assert.equal(
+      read(executeGuide),
+      manyBullets
+        .replace("finds words.\n", "finds the words.\n")
+        .replace("  - `near`: a layer id.\n", "")
+        .replace("- `remove()` removes.\n", "- `remove()` removes.\n- `findWords({ all })` finds every word.\n"),
+    )
+    write(`${operationFolder}/find-words.md`, "- `findWords({ query })` finds words.\n")
+    writeOperations(root)
+    assert.equal(
+      read(executeGuide),
+      manyBullets.replace("- `findWords({ near })` finds words near a layer.\n  - `near`: a layer id.\n", ""),
+    )
+  })
+})

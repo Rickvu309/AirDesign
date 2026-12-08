@@ -1,19 +1,9 @@
 import * as doom from "@airdesign/doom"
 
+import { kindWords } from "./operation.js"
 import { operations } from "./operations/list.js"
 
-const builtIn = [
-  "insert",
-  "copy",
-  "update",
-  "replace",
-  "move",
-  "group",
-  "ungroup",
-  "balance",
-  "variables",
-  "get",
-] as const
+const builtIn = ["insert", "copy", "update", "replace", "move", "group", "ungroup", "balance"] as const
 type BuiltIn = (typeof builtIn)[number]
 type Registered = keyof typeof operations
 export type Verb = BuiltIn | Registered
@@ -54,8 +44,6 @@ const builtInFields: Readonly<Record<BuiltIn, readonly string[]>> = {
   group: ["target", "targets", ...looks],
   ungroup: ["target"],
   balance: ["targets"],
-  variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
-  get: ["target", "find", "cursor"],
 }
 
 export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
@@ -66,7 +54,6 @@ export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
   >),
 }
 
-export const kindWords = (node: doom.Node) => (node.type === "slide" ? "slide" : doom.layerKind(node))
 const isKind = (kind: unknown): kind is doom.NodeKind => doom.nodeKinds.includes(kind as doom.NodeKind)
 const framed = new Set(doom.lookFieldsOf("update", "frame"))
 const wordsInside: ReadonlySet<string> = new Set(

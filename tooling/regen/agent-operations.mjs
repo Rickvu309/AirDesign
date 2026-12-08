@@ -29,7 +29,7 @@ export const operationsIn = (root) => {
     throw new RegenError(
       `${operationFolder}/${alone[0]} is a bullet with no operation, so add ${alone[0].slice(0, -".md".length)}.ts beside it or delete it`,
     )
-  return stems.map((stem) => {
+  const found = stems.map((stem) => {
     const file = `${operationFolder}/${stem}.ts`
     const name = camelCase(stem)
     const text = read(root, file)
@@ -38,22 +38,40 @@ export const operationsIn = (root) => {
     if (!new RegExp(`^ {2}name: "${name}",$`, "m").test(text))
       throw new RegenError(`${file} adds the operation ${name}, so it writes its name: "${name}" line`)
     const guideFile = `${operationFolder}/${stem}.md`
+    if (scriptGlobals.has(name) || Object.hasOwn(globalThis, name))
+      throw new RegenError(`${file} adds the operation ${name}, but every script already has a function named ${name}`)
     return {
       stem,
+      file,
       name,
-      guide: exists(root, guideFile) ? bulletOf(guideFile, name, read(root, guideFile)) : undefined,
+      bullets: exists(root, guideFile) ? bulletsOf(guideFile, name, read(root, guideFile)) : [],
     }
   })
+  for (const [at, each] of found.entries()) {
+    const twin = found.find((other, before) => before < at && other.name === each.name)
+    if (twin !== undefined)
+      throw new RegenError(
+        `${twin.file} and ${each.file} both make the operation ${each.name}, so rename or delete one`,
+      )
+  }
+  return found
 }
 
-function bulletOf(file, name, text) {
-  const bullet = text.trimEnd()
-  const lines = bullet.split("\n")
-  if (!lines[0].startsWith(`- \`${name}(`) || lines.slice(1).some((line) => !line.startsWith("  ")))
+const scriptGlobals = new Set(["print", "console"])
+
+function bulletsOf(file, name, text) {
+  const lines = text.trimEnd().split("\n")
+  const bullets = []
+  for (const line of lines) {
+    if (line.startsWith("- ")) bullets.push(line)
+    else if (line.startsWith("  ") && bullets.length > 0) bullets[bullets.length - 1] += `\n${line}`
+    else bullets.push(undefined)
+  }
+  if (bullets.length === 0 || bullets.some((bullet) => bullet === undefined || !bullet.startsWith(`- \`${name}(`)))
     throw new RegenError(
-      `${file} is ${name}'s bullet in the execute guide: one line starting "- \`${name}(", then lines indented two spaces`,
+      `${file} holds ${name}'s bullets in the execute guide: each a line starting "- \`${name}(", then lines indented two spaces`,
     )
-  return bullet
+  return bullets
 }
 
 export const listText = (operations) =>
@@ -64,7 +82,7 @@ export const listText = (operations) =>
     "",
   ].join("\n")
 
-const bulletPattern = (name) => new RegExp(`^- \`${name}\\(.*(?:\\n {2}.*)*`, "m")
+const bulletPattern = (name) => new RegExp(`^- \`${name}\\(.*(?:\\n {2}.*)*\\n?`, "gm")
 
 export function withBullets(guide, operations) {
   const start = guide.indexOf(heading)
@@ -73,12 +91,16 @@ export function withBullets(guide, operations) {
   const next = guide.indexOf("\n## ", from)
   const to = next === -1 ? guide.length : next + 1
   let section = guide.slice(from, to)
-  for (const { name, guide: bullet } of operations) {
-    if (bullet === undefined) continue
-    const pattern = bulletPattern(name)
-    section = pattern.test(section)
-      ? section.replace(pattern, () => bullet)
-      : section.replace(/\n*$/, (tail) => `\n${bullet}${tail === "" ? "\n" : tail}`)
+  for (const { name, bullets } of operations) {
+    if (bullets.length === 0) continue
+    let at = 0
+    section = section.replace(bulletPattern(name), () => {
+      const bullet = bullets[at]
+      at += 1
+      return bullet === undefined ? "" : `${bullet}\n`
+    })
+    const left = bullets.slice(at)
+    if (left.length > 0) section = section.replace(/\n*$/, (tail) => `\n${left.join("\n")}${tail === "" ? "\n" : tail}`)
   }
   return `${guide.slice(0, from)}${section}${guide.slice(to)}`
 }
