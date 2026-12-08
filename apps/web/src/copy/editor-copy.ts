@@ -62,6 +62,8 @@ export const refusalCopy = {
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",
+  undoChanged: "Unable to undo this step. Someone else has changed those layers since.",
+  redoChanged: "Unable to redo this step. Someone else has changed those layers since.",
 } as const
 
 export const blockCopy = {

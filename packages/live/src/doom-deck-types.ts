@@ -19,7 +19,7 @@ export type Pushed = Sent | { readonly ok: true; readonly unchanged: true } | Re
 
 export type Turned =
   | Sent
-  | { readonly ok: false; readonly reason: "nothing" }
+  | { readonly ok: false; readonly reason: "nothing" | "changed" }
   | { readonly ok: false; readonly reason: "refused"; readonly refused: doom.Refusal }
 
 type RunStays = {

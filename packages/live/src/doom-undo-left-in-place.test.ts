@@ -132,7 +132,7 @@ describe("an undo that leaves a layer in the frame it was moved to", () => {
     ).toBe(true)
     await fromTheirs([{ node: wrap, prop: "box", value: { ...placed(10), rotation: 45 } }])
     await fromTheirs([{ node: outer, prop: "parent", value: null }])
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     await theirUndo()
     for (const view of [mine.view(), theirs.view()])
       expect([parentOf(view, card), parentOf(view, wrap), doom.propOf(view.nodes.get(card), "box")]).toEqual([
@@ -259,7 +259,7 @@ describe("an undo that leaves a layer in the frame it was moved to", () => {
         ]).ok,
       ).toBe(true)
       await fromTheirs([{ node: outer, prop: "parent", value: null }, ...writes])
-      expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+      expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
       expect([parentOf(mine.view(), line), doom.propOf(mine.view().nodes.get(line), "geometry")]).toEqual([side, freed])
     })
   }

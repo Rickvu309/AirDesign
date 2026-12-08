@@ -432,7 +432,7 @@ export function connected(
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
     if (undone.edit.writes.length === 0) {
       from.pop()
-      return { ok: false, reason: "nothing" }
+      return { ok: false, reason: "changed" }
     }
     const pushed = enqueue(now, undone.edit, () => undone.after)
     if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
