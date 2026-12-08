@@ -196,7 +196,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "check",
     "circle-exclamation-point",
     "x",
-    "doom-deck",
+    "doom-deck-open",
     "usage-load",
     "copy",
     "loader-circle",
