@@ -58,6 +58,7 @@ export const readSame = (ran) => {
   return {
     status: "FAIL",
     evidence: units.length === 0 ? summary : `${summary}: ${units.slice(0, 5).join(", ")}${more}`,
+    ...(units.length > 0 ? { rerun: `pnpm skiair:show ${units[0]}` } : {}),
   }
 }
 

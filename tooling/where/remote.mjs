@@ -1,3 +1,4 @@
+import { heldPull } from "./held.mjs"
 import { jobsReachedBy } from "../../scripts/change-map.mjs"
 import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../../scripts/failed-tests.mjs"
 import { ownedFailure } from "../../scripts/failure-owners.mjs"
@@ -6,7 +7,7 @@ import { failedJobLogs } from "../../scripts/job-logs.mjs"
 
 export class SetupError extends Error {}
 
-const pullFields = "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable"
+const pullFields = "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable,isDraft,body"
 const runFields =
   "[.workflow_runs[] | {id, head: .head_sha, attempt: .run_attempt, status, conclusion, event, createdAt: .created_at, startedAt: .run_started_at, updatedAt: .updated_at}]"
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
@@ -46,6 +47,7 @@ const pullOf = (raw) => ({
   createdAt: raw.createdAt,
   closedAt: raw.closedAt || undefined,
   mergeable: raw.mergeable,
+  ...(heldPull(raw) === undefined ? {} : { held: heldPull(raw) }),
 })
 
 export const pullArgs = ({ repository, branch, number }) =>

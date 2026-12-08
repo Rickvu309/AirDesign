@@ -1,3 +1,4 @@
+import { unlessHeld } from "./held.mjs"
 import { jobsReachedBy } from "../../scripts/change-map.mjs"
 import { pullFiles } from "../../scripts/fresh-run.mjs"
 import { failedJobLogs } from "../../scripts/job-logs.mjs"
@@ -85,7 +86,7 @@ const firstOwned = (failures) =>
 const fixLine = (failure) =>
   `fix ${failure.file ?? failure.step ?? failure.jobs[0]}${failure.name === undefined ? "" : `: ${failure.name}`}, then pnpm gate && pnpm land`
 
-export const verdict = ({ local, pull, ci, failures, fresh }) => {
+const landVerdict = ({ local, pull, ci, failures, fresh }) => {
   const own = local !== undefined
   if (own && local.branch === null) return { exit: 1, next: "no branch is checked out. Make one: git switch -c <name>" }
   if (pull?.state === "MERGED") return { exit: 0, next: own ? "merged. Clean up: pnpm sweep --apply" : "merged" }
@@ -126,6 +127,11 @@ export const verdict = ({ local, pull, ci, failures, fresh }) => {
   if (own && local.dirty.length > 0) return { exit: 0, next: "commit the changes, then pnpm gate" }
   if (own && local.ahead > 0) return { exit: 0, next: 'pnpm gate, then pnpm land --title "<title>" --body-file <file>' }
   return { exit: 0, next: "nothing to do" }
+}
+
+export const verdict = (report) => {
+  const said = landVerdict(report)
+  return { ...said, next: unlessHeld(said.next, report.pull?.held) }
 }
 
 export const buildReport = async ({

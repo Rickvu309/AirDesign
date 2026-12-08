@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -6,8 +6,10 @@ import { pathToFileURL } from "node:url"
 import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
+import { heldPull, unlessHeld } from "../../../../tooling/where/held.mjs"
+import { touches } from "./prove-touches.mjs"
 import { processGroup, withinTimeout } from "./prove-exec.mjs"
-import { batchSize, capSeconds, listCommand, reachedTests, shown } from "./prove-reached.mjs"
+import { batchSize, capSeconds, chunks, listCommand, reachedTests, shown } from "./prove-reached.mjs"
 import {
   lastJson,
   notStarted,
@@ -24,33 +26,6 @@ const here = ".agents/skills/verify-airdesign/bin"
 const cli = `node ${here}/verify-airdesign.mjs`
 const vitest = "node_modules/vitest/vitest.mjs"
 const journey = "block-round-trip"
-
-const touchesCommand = (base) => ["pnpm", ["--silent", "exec", "ts-packwerk", "touches", "--base", base]]
-
-const touches = async (ctx) => {
-  const { loadWorkspace } = await import("ts-packwerk")
-  const known = new Set((await loadWorkspace(ctx.repo)).packs.map(({ name }) => name))
-  const unknown = ctx.packs.filter((name) => !known.has(name))
-  if (unknown.length > 0) return { status: "FAIL", evidence: `--packs names no pack: ${unknown.join(", ")}` }
-  const [command, args] = touchesCommand(ctx.base)
-  const ran = await ctx.exec([command, [...args, "--json"]])
-  const json = ran.output.slice(ran.output.indexOf("{"))
-  if (ran.status !== 0 || !json.startsWith("{")) return { status: "NOT RUN", evidence: `touches: ${tail(ran.output)}` }
-  const { packs, outside } = JSON.parse(json)
-  const named = new Set(ctx.packs)
-  const files = packs.flatMap(({ public: open, private: closed }) => [...open, ...closed])
-  if (outside.length > 0) return { status: "FAIL", evidence: `in no pack: ${outside.join(", ")}` }
-  const extra = packs.filter(({ pack }) => !named.has(pack))
-  if (extra.length > 0)
-    return {
-      status: "FAIL",
-      evidence: `outside --packs: ${extra.map(({ pack, public: open, private: closed }) => `${pack} (${[...open, ...closed][0]})`).join(", ")}`,
-    }
-  return {
-    status: "PASS",
-    evidence: `${String(files.length)} files in ${packs.map(({ pack }) => pack).join(", ") || "no pack"}`,
-  }
-}
 
 const redTest = async (ctx) => {
   const [file, name] = ctx.redTest.split("::")
@@ -95,8 +70,18 @@ const models = async (ctx) => {
   if (tlc.status !== 0) return { status: "FAIL", evidence: `TLC ${step.topics.join(", ")}: ${tail(tlc.output)}` }
   if (step.replays.length === 0)
     return { status: "FAIL", evidence: `TLC passed ${step.topics.join(", ")}, but no replay runs it` }
-  const read = readVitest(await ctx.exec(["node", [vitest, "run", ...step.replays]]))
+  const read = await replayBatches(ctx, step.replays)
   return { ...read, evidence: `${step.topics.join(", ")}: TLC passed, replays ${read.evidence}` }
+}
+
+export const replayBatches = async (ctx, replays) => {
+  const reads = []
+  for (const batch of chunks(replays)) reads.push(readVitest(await ctx.exec(["node", [vitest, "run", ...batch]])))
+  const batches = `${String(replays.length)} files in ${String(reads.length)} batch${reads.length === 1 ? "" : "es"} of ${String(batchSize)}`
+  const worst = reads.find(({ status }) => status === "FAIL") ?? reads.find(({ status }) => status !== "PASS")
+  if (worst !== undefined)
+    return { status: worst.status, evidence: `${batches}: batch ${String(reads.indexOf(worst) + 1)} ${worst.evidence}` }
+  return { status: "PASS", evidence: `${batches}: ${reads.map(({ evidence }) => evidence).join("; ")}` }
 }
 
 const live = async (ctx) => {
@@ -160,7 +145,8 @@ const checks = {
     run: redTest,
   },
   models: {
-    shows: () => "pnpm check:specs <reached topics> && pnpm exec vitest run <their replays>",
+    shows: () =>
+      `pnpm check:specs <reached topics> && pnpm exec vitest run <their replays>, ${String(batchSize)} files at a time`,
     limit: 300,
     run: models,
   },
@@ -231,6 +217,13 @@ export const boxes = [
   ["POWER", "Perf", "first call under 1,000 tokens, answers under byte caps", "review"],
 ].map(([set, box, what, check]) => ({ set, box, what, check }))
 
+export const setFor = {
+  MOVE: "a change that only moves files with ts-packwerk move or split, or narrows a door",
+  STORE: "a change to what a deck saves, edit order, undo, saving, two tabs or offline replay",
+  TOOL: "a change to a tool: prove, regen, where, ts-packwerk, skiair, storm or a check",
+  POWER: "a change to what an agent can call over MCP or in Aira",
+}
+
 export const setNames = [...new Set(boxes.map(({ set }) => set))]
 export const commandSets = setNames.filter((set) =>
   boxes.filter((row) => row.set === set).some((row) => checks[row.check].waitsFor === undefined),
@@ -264,7 +257,8 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
-  if (flags.set === undefined) throw new UsageError(`name a set: --set ${setNames.join("|")}`)
+  if (flags.set === undefined)
+    throw new UsageError(`name a set: --set ${setNames.join("|")}; pnpm prove --list says which set a change needs`)
   flags.set = flags.set.toUpperCase()
   if (!setNames.includes(flags.set)) throw new UsageError(`no set ${flags.set}; the sets are ${setNames.join(", ")}`)
   if (!commandSets.includes(flags.set))
@@ -284,7 +278,7 @@ export const rowsOf = (set) => boxes.filter((row) => row.set === set).map((row) 
 
 export function listSets() {
   return setNames.flatMap((set) => [
-    `${set}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
+    `${set}, for ${setFor[set]}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
     ...rowsOf(set).map((row) => {
       const how = row.waitsFor ? `waits for ${row.waitsFor}` : `${row.shows({})} (timeout ${String(row.limit)} s)`
       return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.misses ? ` [misses ${row.misses}]` : ""}`
@@ -304,7 +298,9 @@ export async function runRow(row, ctx, group = processGroup(ctx.repo)) {
   return withinTimeout(group, row.limit, work)
 }
 
-export const nextCommand = (flags, verdict) => {
+export const nextCommand = (flags, verdict, held) => unlessHeld(unheldNext(flags, verdict), held)
+
+const unheldNext = (flags, verdict) => {
   const again = `pnpm prove --set ${flags.set}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${flags.base ? ` --base ${flags.base}` : ""}${flags.local ? " --local" : ""}`
   const live = flags.live ? `${again} --live` : again
   if (verdict.verdict === "PASS")
@@ -314,6 +310,21 @@ export const nextCommand = (flags, verdict) => {
   if (first.evidence.startsWith("waits for")) return `none: ${first.box} ${first.evidence}`
   if (first.evidence.startsWith("interrupted")) return live
   return first.rerun ?? first.command
+}
+
+const openPull = (repo) => {
+  const ran = spawnSync("gh", ["pr", "view", "--json", "number,state,isDraft,title,body"], {
+    cwd: repo,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    timeout: 20_000,
+  })
+  if (ran.status !== 0) return undefined
+  try {
+    return JSON.parse(ran.stdout)
+  } catch {
+    return undefined
+  }
 }
 
 export async function proveSetCommand(args, { repo, out = process.stdout, err = process.stderr }) {
@@ -403,7 +414,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     say(`NOT RUN ${row.box.padEnd(9)} ${row.what.padEnd(42)} ${why}`)
   }
   const verdict = verdictOf(results)
-  const next = nextCommand(flags, verdict)
+  const next = nextCommand(flags, verdict, verdict.verdict === "PASS" ? heldPull(openPull(repo)) : undefined)
   const seconds = Math.round(results.reduce((sum, each) => sum + (each.seconds ?? 0), 0))
   if (flags.json)
     out.write(

@@ -2,4 +2,4 @@
 
 `bar` labels the PR `lowers-the-bar` (`scripts/bar-files.mjs`) and fails until an agent that did not write it countersigns its head (`scripts/countersign.mjs`).
 
-A raised goal is told from a lowered one by the metric's direction in `metrics.json`. A removed browser spec, journey or feature file counts because it was the proof of a feature a person uses. A rename lowers nothing. The countersign is right only when the feature is still proved elsewhere or the owner asked for the feature to go.
+A raised goal is told from a lowered one by the metric's direction in `metrics.json`. A removed browser spec, journey or feature file counts because it was the proof of a feature a person uses. A rename lowers nothing, and neither does a lint baseline entry renamed, at the same count or lower, to follow the file the same diff moved (`scripts/bar-files.test.mjs`). The countersign is right only when the feature is still proved elsewhere or the owner asked for the feature to go.

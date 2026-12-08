@@ -221,12 +221,15 @@ export const readReasons = ({ text, fork, head, listed }) => {
       generated.add(file.name)
     }
   }
+  const moves = new Map(
+    listed.filter((file) => file.status === "renamed" && file.before != null).map((file) => [file.before, file.name]),
+  )
   return ownerReasons({
     baseMetrics,
     headMetrics: metricsAt(json, head) ?? {},
     changedFiles: changedFiles.filter((file) => !generated.has(file)),
     lowered: listed.flatMap((file) =>
-      lowerings(file, reader(text, fork, head)).map((said) => ({ file: file.name, text: said })),
+      lowerings(file, reader(text, fork, head), moves).map((said) => ({ file: file.name, text: said })),
     ),
     changedScripts: changedFiles
       .filter(packageFile)
