@@ -8,7 +8,7 @@ import { handKeptMessage } from "../scripts/reference-order.mjs"
 import { typecheckProjects } from "../scripts/typecheck.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const generator = path.join(repoRoot, "scripts/new-package.mjs")
+const generator = path.join(repoRoot, "tooling/new-package/new-package.mjs")
 const tsc = path.join(repoRoot, "node_modules/typescript/bin/tsc")
 
 function run(args: string[], cwd: string): { status: number; stdout: string; stderr: string } {
