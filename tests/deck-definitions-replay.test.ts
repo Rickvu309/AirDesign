@@ -10,7 +10,9 @@ const tabA: doom.Author = { kind: "person", id: "tab-a" }
 const tabB: doom.Author = { kind: "person", id: "tab-b" }
 const [deck, row, slide] = [doom.nodeId("deck:1"), doom.nodeId("row:1"), doom.nodeId("slide:1")] as const
 const at = (id: doom.NodeId) => ({ id, at: doom.orderKeyBetween(null, null) })
-const paint = (v: number) => [{ kind: "solid" as const, color: v === 1 ? "#aa0000" : "#0000aa", opacity: 1 }]
+const paint = (v: number) => [
+  { kind: "solid" as const, color: { var: v === 1 ? ("accent1" as const) : ("accent2" as const) }, opacity: 1 },
+]
 const words = (chars: string): doom.Text => ({
   chars,
   spans: [],
@@ -94,8 +96,8 @@ it("replays every order of a definition replace, another tab's prop change, offl
 
   type World = {
     readonly server: doom.Doom
-    readonly a?: Pending
-    readonly b?: Pending
+    readonly a?: Pending | undefined
+    readonly b?: Pending | undefined
     readonly replaced?: { readonly before: doom.Doom; readonly step: doom.Landed }
   }
 
@@ -145,10 +147,10 @@ it("replays every order of a definition replace, another tab's prop change, offl
       const held = doom.propOf(doom.deckNode(now), "definitions") ?? {}
       const nowOrigin = doom.propOf(now.nodes.get(block), "origin")!
       const layer = now.nodes.get(titleLayer)
-      expect(nowOrigin.v ?? 1, edge.action).toBe(next.ver)
-      expect(doom.propOf(layer, "fills"), edge.action).toEqual(paint(next.drawn))
-      expect(doom.propOf(layer, "text")?.chars, edge.action).toBe(next.title)
-      expect(String(nowOrigin.props.title), edge.action).toBe(next.title)
+      expect(nowOrigin.v ?? 1, edge.action).toBe(next.ver as never)
+      expect(doom.propOf(layer, "fills"), edge.action).toEqual(paint(next.drawn as never))
+      expect(doom.propOf(layer, "text")?.chars, edge.action).toBe(next.title as never)
+      expect(String(nowOrigin.props.title), edge.action).toBe(next.title as never)
       const defs = next.defs as readonly number[]
       expect(Object.keys(held).sort(), edge.action).toEqual(defs.map((v) => `deck/card@${String(v)}`).sort())
       const reread = doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(now))))
