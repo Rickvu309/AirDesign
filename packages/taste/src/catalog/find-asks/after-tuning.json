@@ -1,0 +1,22 @@
+[
+  { "ask": "how much each input moves the result", "want": ["tornado"] },
+  { "ask": "revenue split by product line over the years", "want": ["stacked-column"] },
+  { "ask": "progress of a randomised trial from screening to analysis", "want": ["participant-flow"] },
+  { "ask": "countries coloured by growth rate", "want": ["value-map"] },
+  { "ask": "the questions people will ask us, answered", "want": ["questions-and-answers"] },
+  { "ask": "team members to contact at the end", "want": ["contact"] },
+  { "ask": "reinforcing feedback loops", "want": ["causal-loop"] },
+  { "ask": "the price of a stock each day", "want": ["candlestick"] },
+  { "ask": "a league table showing who moved up", "want": ["ranking-table"] },
+  { "ask": "show which classes the model confuses", "want": ["confusion-matrix"] },
+  { "ask": "lessons and how long each activity lasts", "want": ["lesson-plan"] },
+  { "ask": "the services in a product owned by each team", "want": ["microservices-map"] },
+  { "ask": "a numbered walkthrough of solving one problem", "want": ["worked-example"] },
+  { "ask": "options placed on a scale between two extremes", "want": ["spectrum"] },
+  { "ask": "three equal facts in a row", "want": ["stat-strip"] },
+  { "ask": "what interviews told us", "want": ["themes"] },
+  { "ask": "clinical scans with lettered views", "want": ["medical-image-panel"] },
+  { "ask": "one picture covering the whole slide with a headline", "want": ["hero-picture"] },
+  { "ask": "which cloud tenants share resources", "want": ["tenancy-model"] },
+  { "ask": "an equation broken into its parts", "want": ["formula-breakdown"] }
+]

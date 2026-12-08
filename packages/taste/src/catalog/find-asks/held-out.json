@@ -1,0 +1,157 @@
+[
+  { "ask": "chart our quarterly revenue for the last two years", "want": ["column", "line", "area"] },
+  { "ask": "sales by product line, biggest first", "want": ["bar", "ranked-list", "pareto"] },
+  { "ask": "headcount by department", "want": ["bar", "composition-bar", "pie", "treemap"] },
+  { "ask": "how our gross margin has moved since 2019", "want": ["line", "area", "column", "kpi-with-trend"] },
+  {
+    "ask": "which customer segments make up our revenue",
+    "want": ["pie", "composition-bar", "treemap", "stacked-column"]
+  },
+  { "ask": "what drove the change in EBITDA from budget to actual", "want": ["waterfall", "variance-chart"] },
+  { "ask": "churn rate this quarter versus our target", "want": ["kpi", "target-against-actual", "gauge"] },
+  { "ask": "the four numbers the board cares about this month", "want": ["kpi-dashboard", "stat-strip", "kpi"] },
+  { "ask": "does marketing spend predict new signups", "want": ["scatter", "bubble"] },
+  { "ask": "customer satisfaction survey results", "want": ["diverging-bar", "bar"] },
+  { "ask": "how long support tickets take to close", "want": ["histogram", "box-plot"] },
+  { "ask": "website traffic by day of the week over the year", "want": ["calendar-heat-map", "heat-map"] },
+  { "ask": "cost breakdown of our cloud bill", "want": ["treemap", "pie", "composition-bar", "waterfall", "bar"] },
+  { "ask": "revenue by region split into products for each year", "want": ["stacked-column", "mekko"] },
+  { "ask": "signups and conversion rate each month", "want": ["column-with-line"] },
+  { "ask": "P&L for the last three fiscal years", "want": ["financial-table", "table"] },
+  {
+    "ask": "how each sales rep did against quota",
+    "want": ["target-against-actual", "variance-chart", "bar", "progress-bars"]
+  },
+  {
+    "ask": "where we beat and missed budget by cost line",
+    "want": ["variance-chart", "target-against-actual", "budget-table"]
+  },
+  {
+    "ask": "forecast next year's revenue with a best and worst range",
+    "want": ["fan-chart", "range-chart", "scenario-comparison"]
+  },
+  { "ask": "the 20% of defects causing 80% of returns", "want": ["pareto"] },
+  { "ask": "what share of users are on mobile", "want": ["share-box", "pie", "waffle", "composition-bar"] },
+  { "ask": "NPS by country on a map", "want": ["value-map", "bubble-map"] },
+  {
+    "ask": "how a customer order moves from checkout to delivery",
+    "want": ["process-flow", "value-chain", "pipeline", "swimlane-flow", "how-it-works"]
+  },
+  {
+    "ask": "our system architecture for the engineering review",
+    "want": ["architecture", "container-view", "system-context"]
+  },
+  { "ask": "which teams handle each step of onboarding a new client", "want": ["swimlane-flow", "owners-table"] },
+  { "ask": "the main reasons customers cancel", "want": ["fishbone", "cause-and-effect", "issue-tree", "pareto"] },
+  { "ask": "break down why profit fell into its drivers", "want": ["driver-equation", "issue-tree", "waterfall"] },
+  {
+    "ask": "how a user request travels through our backend and the latency at each hop",
+    "want": ["request-path", "sequence-diagram"]
+  },
+  { "ask": "the deployment pipeline from commit to production", "want": ["ci-cd-pipeline", "pipeline"] },
+  {
+    "ask": "how our data warehouse gets its data from source systems",
+    "want": ["data-pipeline", "pipeline", "data-flow"]
+  },
+  { "ask": "the decision process for approving a refund", "want": ["flowchart", "decision-tree"] },
+  { "ask": "the virtuous cycle of more users bringing more sellers", "want": ["causal-loop", "cycle"] },
+  { "ask": "the leadership team structure", "want": ["org-chart", "team-grid"] },
+  {
+    "ask": "how our platform connects partners, suppliers and customers",
+    "want": ["hub-and-spoke", "system-context", "system-landscape"]
+  },
+  { "ask": "how the AI assistant uses tools to answer questions", "want": ["agent-architecture", "rag-pipeline"] },
+  { "ask": "the competitive pressure in the airline industry", "want": ["five-forces"] },
+  { "ask": "the states an invoice goes through from draft to paid", "want": ["state-machine", "process-flow"] },
+  { "ask": "what our company does as a set of business capabilities", "want": ["capability-map"] },
+  { "ask": "timeline of what happened during the outage", "want": ["history-timeline", "timeline"] },
+  { "ask": "root cause of the outage for the post-mortem", "want": ["fishbone", "cause-and-effect", "issue-tree"] },
+  { "ask": "compare our three pricing packages", "want": ["tiers", "comparison", "options-table"] },
+  {
+    "ask": "us versus our biggest competitor on price, speed and support",
+    "want": ["head-to-head", "competitor-grid", "feature-matrix", "comparison"]
+  },
+  {
+    "ask": "which of the four build options should we choose",
+    "want": ["options-table", "weighted-scoring", "comparison", "decision-tree"]
+  },
+  {
+    "ask": "rate candidates for the CTO role on our hiring criteria",
+    "want": ["weighted-scoring", "scorecard", "vendor-shortlist"]
+  },
+  {
+    "ask": "where each of our products sits on price versus quality",
+    "want": ["positioning-map", "two-by-two", "scatter"]
+  },
+  {
+    "ask": "upside, base and downside case for the business plan",
+    "want": ["scenario-comparison", "sensitivity-table"]
+  },
+  {
+    "ask": "how our metrics stack up against industry benchmarks",
+    "want": ["benchmark-table", "peer-strip", "dot-plot"]
+  },
+  { "ask": "our old website versus the redesign", "want": ["before-and-after", "then-and-now"] },
+  {
+    "ask": "how far we are from each of our targets this year",
+    "want": ["gap-analysis", "target-against-actual", "progress-bars", "goals-and-measures"]
+  },
+  { "ask": "the risks to the launch ranked by how likely and how bad", "want": ["risk-matrix", "risk-register"] },
+  { "ask": "must-haves and nice-to-haves for the next release", "want": ["priority-buckets"] },
+  {
+    "ask": "should we build or buy, with the arguments for each",
+    "want": ["pros-and-cons", "comparison", "trade-off-scale", "options-table"]
+  },
+  { "ask": "results of the pricing experiment, control vs variant", "want": ["test-result"] },
+  { "ask": "rank the top ten accounts by revenue", "want": ["ranking-table", "ranked-list", "bar"] },
+  {
+    "ask": "product roadmap for next year by quarter",
+    "want": ["roadmap", "now-next-later", "timeline", "milestones"]
+  },
+  {
+    "ask": "hiring plan: how many engineers we add each quarter",
+    "want": ["resource-plan", "budget-table", "plan-table", "roadmap"]
+  },
+  { "ask": "launch timeline with key dates", "want": ["milestones", "timeline", "gantt"] },
+  { "ask": "who owns each action from today's meeting", "want": ["plan-table", "owners-table", "next-steps"] },
+  {
+    "ask": "the project plan with tasks and their durations",
+    "want": ["gantt", "critical-path", "timeline", "plan-table"]
+  },
+  { "ask": "what we need leadership to decide today", "want": ["decisions-needed", "recommendation", "the-ask"] },
+  { "ask": "the program in three phases over eighteen months", "want": ["phases", "roadmap", "timeline"] },
+  {
+    "ask": "status of each workstream on the migration project",
+    "want": ["progress-tracker", "workstreams", "kanban", "checklist"]
+  },
+  { "ask": "the outline of today's workshop", "want": ["agenda", "lesson-plan"] },
+  {
+    "ask": "parallel tracks of work across design, engineering and marketing",
+    "want": ["workstreams", "swimlane-flow", "gantt"]
+  },
+  { "ask": "our OKRs and how we're tracking", "want": ["goals-and-measures", "progress-bars", "kpi-dashboard"] },
+  { "ask": "photos of the founding team with their titles", "want": ["team-grid", "profile"] },
+  { "ask": "a quote from our biggest customer about the product", "want": ["customer-quote", "quote-wall"] },
+  { "ask": "three of our recent client projects and their results", "want": ["case-card", "card-grid"] },
+  { "ask": "the new mobile app screens", "want": ["device-showcase", "screenshot"] },
+  { "ask": "press coverage we got this year", "want": ["press-mentions", "logo-wall"] },
+  { "ask": "who to contact for questions after the meeting", "want": ["contact", "team-grid"] },
+  { "ask": "the brands that use our product", "want": ["logo-wall"] },
+  { "ask": "our stores on a map", "want": ["location-map", "bubble-map"] },
+  {
+    "ask": "the single most important message of the review",
+    "want": ["statement", "message-with-support", "takeaways"]
+  },
+  {
+    "ask": "the executive summary up front",
+    "want": ["summary-box", "findings-and-implications", "takeaways", "message-with-support"]
+  },
+  { "ask": "what the research findings mean for us", "want": ["findings-and-implications", "themes"] },
+  { "ask": "the questions investors usually ask, with our answers", "want": ["questions-and-answers"] },
+  { "ask": "what we are assuming in this forecast", "want": ["assumptions"] },
+  {
+    "ask": "set up the problem: what changed in the market and what we should do",
+    "want": ["situation-complication-resolution", "problem-and-solution"]
+  },
+  { "ask": "funding we're asking for and what it buys", "want": ["the-ask", "use-of-funds"] }
+]
