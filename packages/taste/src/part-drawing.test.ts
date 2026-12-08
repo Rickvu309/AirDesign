@@ -349,7 +349,7 @@ describe("layers come from parts or explicit block drawings", () => {
   })
 
   it("rejects standalone gridlines and ticks on a positioning map", () => {
-    const file = "blocks/positioning-map.ts"
+    const file = "blocks/compare/positioning-map/block.ts"
     const source = 'kit.part("gridline", { name: "Range guide" }); kit.part("tick")'
     expect(axisOffenders({ file, source })).toEqual([`${file}: gridline`, `${file}: tick`])
   })
