@@ -41,7 +41,10 @@ export function slotValue(slot: Slot, raw: unknown, field: string): unknown {
   }
 }
 
-const keyOf = (key: string): string => key.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+const ascii = /^[\u0000-\u007f]*$/
+const marks = /\p{M}/gu
+const keyOf = (key: string): string =>
+  ascii.test(key) ? key.toLowerCase() : key.replace(marks, "").normalize("NFD").replace(marks, "").toLowerCase()
 
 function readItem(slot: RecordListSlot, raw: unknown, field: string, spent: { bytes: number }): Item {
   const given = recordOf(raw) ?? refuse("props", field, { code: "object" })

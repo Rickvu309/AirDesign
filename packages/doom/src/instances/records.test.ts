@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { limits } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
-import { type Definition, instanceLimits, type Layer } from "./definition.js"
+import { type Definition, instanceLimits, type Layer, type Parts } from "./definition.js"
 import { type Expanded, expand } from "./expand.js"
 import { readDefinition } from "./read-definition.js"
 import { isInstanceFault } from "./refused.js"
@@ -452,5 +452,63 @@ describe("refusing a hostile list of records", () => {
       field: "root",
       expect: { code: "bytes", most: limits.body },
     })
+  })
+})
+
+describe("work that draws nothing", () => {
+  const keys = (count: number, prefix: string) =>
+    Array.from({ length: count }, (_, at) => ({ title: `${prefix}${String(at)}` }))
+  const cardsOf = (most: number, given: readonly object[] = []) => ({
+    type: "list",
+    of: { title: { type: "text", default: "" } },
+    key: "title",
+    default: given,
+    most,
+  })
+  const tooLong = { refused: "definition", field: "root", expect: { code: "bytes", most: limits.body } }
+
+  it(`counts each row a $when hides as one of the ${String(limits.elements)} layers`, () => {
+    const hidden = {
+      $repeat: "cards",
+      key: ".",
+      node: { type: "shape", name: "Row", $when: { slot: "shown", is: "yes" } },
+    }
+    const raw = {
+      definition: "hidden-rows",
+      kind: "block",
+      v: 1,
+      props: {
+        cards: cardsOf(limits.elements),
+        shown: { type: "choice", options: ["no", "yes"], default: "no" },
+      },
+      root: { type: "frame", name: "Rows", children: [hidden, hidden] },
+    }
+    const definition = readDefinition(raw, parts) as Definition
+    expect(expand(definition, { cards: keys(limits.elements, "k") }, parts)).toEqual({
+      refused: "definition",
+      field: "root",
+      expect: { code: "size", most: limits.elements },
+    })
+    expect(isInstanceFault(expand(definition, { cards: keys(limits.elements / 2 - 1, "k") }, parts))).toBe(false)
+  })
+
+  it(`counts the values a part made from data reads on each use toward the ${String(limits.body)} bytes`, () => {
+    const inner = {
+      definition: "inner",
+      kind: "part",
+      v: 1,
+      props: { cards: cardsOf(limits.elements, keys(limits.elements, "d")) },
+      root: { type: "frame", name: "Inner" },
+    } as unknown as Definition
+    const withInner: Parts = (name) => (name === "inner" ? inner : parts(name))
+    const raw = {
+      definition: "outer",
+      kind: "block",
+      v: 1,
+      props: { rows: cardsOf(limits.elements) },
+      root: { type: "frame", name: "Rows", children: [{ $repeat: "rows", key: ".", node: { $part: "inner" } }] },
+    }
+    const definition = readDefinition(raw, withInner) as Definition
+    expect(expand(definition, { rows: keys(300, "r") }, withInner)).toEqual(tooLong)
   })
 })
