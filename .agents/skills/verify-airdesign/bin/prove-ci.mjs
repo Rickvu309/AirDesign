@@ -1,4 +1,4 @@
-import { readPull, requiredState } from "../../../../scripts/land-pull.mjs"
+import { readPull, requiredState } from "../../../../tooling/land-pull/land-pull.mjs"
 import { failedJobsArgs, findPull, repositoryOf } from "../../../../tooling/where/remote.mjs"
 import { ghRunner } from "../../../../tooling/where/where.mjs"
 

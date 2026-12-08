@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { failureLines } from "../../scripts/land-report.mjs"
+import { failureLines } from "../land-follow/land-report.mjs"
 import { decide } from "./red-main-verdict.mjs"
 
 export const same = (what, actual, expected) => {

@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { packOf } from "ts-packwerk"
 import { detachedRun } from "../worktrees/detach.mjs"
-import { changedOnBranch, conflictsWithMain, currentBranch, dirtyFiles, succeeds } from "../../scripts/land-git.mjs"
+import { changedOnBranch, conflictsWithMain, currentBranch, dirtyFiles, succeeds } from "../land-pull/land-git.mjs"
 import { checkSlots, machineLockFolder } from "../check/machine-lock.mjs"
 
 const watched = /(?:^|\/)scripts\/(check|gate|land)\.mjs$/

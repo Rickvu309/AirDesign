@@ -24,7 +24,7 @@ same("a mutation run that finished passes its step", exitOf(0), 0)
 same("a mutation run that crashed fails its step", exitOf(1), 1)
 same("a mutation run that hit its time limit warns and passes", [exitOf(124), exitOf(137)], [0, 0])
 
-const fixturePath = path.join(root, "scripts/land-fixtures/job-mutation-dry-run-timeout.log")
+const fixturePath = path.join(root, "tooling/land/land-fixtures/job-mutation-dry-run-timeout.log")
 const printing = (file, code) =>
   spawnSync(
     "bash",
@@ -45,5 +45,5 @@ same(
   timedOut.stdout.includes("Initial test run timed out!"),
   true,
 )
-const crashLog = path.join(root, "scripts/land-fixtures/job-mutation-test-runner-crashed.log")
+const crashLog = path.join(root, "tooling/land/land-fixtures/job-mutation-test-runner-crashed.log")
 same("a first run whose test runner crashed fails its step", printing(crashLog, 1).status, 1)

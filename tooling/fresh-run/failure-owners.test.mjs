@@ -1,7 +1,7 @@
 import { failedTests } from "../../scripts/failed-tests.mjs"
 import { outsideTheDiff } from "./fresh-run.mjs"
 import { journeysSpec } from "./failure-owners.mjs"
-import { fixture, same } from "../../scripts/land-harness.mjs"
+import { fixture, same } from "../land/land-harness.mjs"
 import { raceTitle } from "./race-issue.mjs"
 
 const browserJob = { name: "check (browser 2/4)", log: fixture("job-playwright-failed.log") }

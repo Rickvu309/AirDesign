@@ -2,8 +2,8 @@ import { attributionLine } from "../gate/commit-authors.mjs"
 import { failedTests } from "../../scripts/failed-tests.mjs"
 import { history, logs } from "../red-main/red-main-replay.mjs"
 import { freshRunMark, outsideTheDiff } from "./fresh-run.mjs"
-import { followPull } from "../../scripts/land-follow.mjs"
-import { fixture, mainRules, ok, same } from "../../scripts/land-harness.mjs"
+import { followPull } from "../land-follow/land-follow.mjs"
+import { fixture, mainRules, ok, same } from "../land/land-harness.mjs"
 import { forceTheGap } from "./race-issue.mjs"
 
 const browserLog = fixture("job-playwright-failed.log")

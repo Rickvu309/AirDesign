@@ -9,7 +9,7 @@ const unchecked = uncheckedPushes(root, pushed)
 const refused = knowsMain(root)
   ? [
       ...(await import("./commit-authors.mjs")).pushRefusals(root, pushed),
-      ...(await import("../../scripts/linear-branch.mjs")).pushFaults(root, pushed),
+      ...(await import("../land-pull/linear-branch.mjs")).pushFaults(root, pushed),
     ]
   : []
 for (const line of refused) console.error(line)

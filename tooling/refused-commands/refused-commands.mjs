@@ -322,7 +322,7 @@ const refusals = {
   commit: {
     kind: "commit",
     message:
-      'Refused: this commit skips the pre-commit hook. The hook only formats what parses and refuses nothing, so commit through it. For work in progress, run `git commit -m wip`; before `pnpm land`, fold it into one commit with `node scripts/linear-branch.mjs --rebuild --message "<title>"`.',
+      'Refused: this commit skips the pre-commit hook. The hook only formats what parses and refuses nothing, so commit through it. For work in progress, run `git commit -m wip`; before `pnpm land`, fold it into one commit with `node tooling/land-pull/linear-branch.mjs --rebuild --message "<title>"`.',
   },
   push: {
     kind: "push",

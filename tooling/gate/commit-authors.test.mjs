@@ -93,8 +93,8 @@ for (const file of [
   "tooling/gate/checked.mjs",
   "tooling/gate/commit-authors.mjs",
   "scripts/git-files.mjs",
-  "scripts/land-git.mjs",
-  "scripts/linear-branch.mjs",
+  "tooling/land-pull/land-git.mjs",
+  "tooling/land-pull/linear-branch.mjs",
   "tooling/gate/pre-push.mjs",
 ]) {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
