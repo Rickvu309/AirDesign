@@ -2,7 +2,8 @@ import { keysOf } from "../block-props.js"
 import { type Child, type LayoutFrame, columnFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import type { Kit } from "../parts/define-part.js"
-import { type Column, gridOf, ruledRows, stacked, underRule } from "./table.js"
+import { ruledRows, underRule } from "./ruled-rows.js"
+import { type Column, gridOf, stacked } from "./table-layout.js"
 
 const gutter = "{space.200}"
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const

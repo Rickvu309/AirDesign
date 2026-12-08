@@ -7,9 +7,9 @@ import {
   placing,
   type PartDrawing,
   type PartNode,
-} from "./parts/kit.js"
+} from "./part-node.js"
 
-export { isPart, partNamesOf, type PartNode } from "./parts/kit.js"
+export { isPart, partNamesOf, type PartNode } from "./part-node.js"
 
 type Alias = `{${string}}`
 type WithAliases<T> = T extends readonly (infer Item)[]

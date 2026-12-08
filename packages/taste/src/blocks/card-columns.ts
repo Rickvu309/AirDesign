@@ -1,6 +1,6 @@
 import { type Child, type LayoutFrame, type LayoutProps, columnFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { tableGrid } from "./table.js"
+import { tableGrid } from "./table-layout.js"
 
 export type CardRow = {
   readonly name: string
