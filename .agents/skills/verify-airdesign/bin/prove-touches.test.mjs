@@ -123,6 +123,7 @@ describe("judging a real diff", () => {
     expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({
       explained: ["apps/web/.oxlintrc.json"],
       generated: [],
+      followed: [],
       left: [],
     })
   })
@@ -135,11 +136,44 @@ describe("judging a real diff", () => {
     expect(unexplained(ctx, ["apps/web/.oxlintrc.json", "scripts/other.mjs"])).toEqual({
       explained: [],
       generated: [],
+      followed: [],
       left: [
         { file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes more than the moved paths" },
-        { file: "scripts/other.mjs", why: "scripts/other.mjs is not on packwerk.yml's cited list" },
+        {
+          file: "scripts/other.mjs",
+          why: "scripts/other.mjs is not on packwerk.yml's cited list, and changes more than imports that follow a moved file",
+        },
       ],
     })
+  })
+
+  it("passes a test outside the packs whose only change is an import that follows the move", () => {
+    const ctx = moved(() =>
+      write("tests/chrome.test.ts", 'import { chrome } from "../apps/web/src/editor/slide-list-chrome.js"\n'),
+    )
+    git("checkout", "-q", "HEAD~1")
+    write("tests/chrome.test.ts", 'import { chrome } from "../apps/web/src/editor/editor-chrome.js"\n')
+    git("add", "-A")
+    git("commit", "-q", "-m", "base with test")
+    const base = git("rev-parse", "HEAD")
+    git("mv", "apps/web/src/editor/editor-chrome.tsx", "apps/web/src/editor/slide-list-chrome.tsx")
+    write("tests/chrome.test.ts", 'import { chrome } from "../apps/web/src/editor/slide-list-chrome.js"\n')
+    git("add", "-A")
+    git("commit", "-q", "-m", "move")
+    expect(unexplained({ ...ctx, base }, ["tests/chrome.test.ts"])).toEqual({
+      explained: [],
+      generated: [],
+      followed: ["tests/chrome.test.ts"],
+      left: [],
+    })
+    write("tests/chrome.test.ts", 'import { chrome as c } from "../apps/web/src/editor/slide-list-chrome.js"\n')
+    git("commit", "-q", "-am", "rename binding")
+    expect(unexplained({ ...ctx, base }, ["tests/chrome.test.ts"]).left).toEqual([
+      {
+        file: "tests/chrome.test.ts",
+        why: "tests/chrome.test.ts is not on packwerk.yml's cited list, and changes more than imports that follow a moved file",
+      },
+    ])
   })
 
   it("fails a cited file whose text is a pure rewrite but whose mode changed", () => {
@@ -147,6 +181,7 @@ describe("judging a real diff", () => {
     expect(unexplained(ctx, ["apps/web/.oxlintrc.json"])).toEqual({
       explained: [],
       generated: [],
+      followed: [],
       left: [{ file: "apps/web/.oxlintrc.json", why: "apps/web/.oxlintrc.json changes its file mode" }],
     })
   })
@@ -184,7 +219,7 @@ describe("a generated file outside the named packs", () => {
 
   it("passes a generated file when regen --check is clean", () => {
     const ctx = regenerated()
-    expect(unexplained(ctx, [page], made(true))).toEqual({ explained: [], generated: [page], left: [] })
+    expect(unexplained(ctx, [page], made(true))).toEqual({ explained: [], generated: [page], followed: [], left: [] })
   })
 
   it("fails a generated file edited by hand or left stale, since regen --check then fails", () => {
@@ -272,7 +307,7 @@ describe("a generated file whose generator or shape this change also touched", (
 
   it("passes a door with its lines reordered, and fails one with a comment or an import attribute", () => {
     const reordered = changed(() => write(door, lines.split("\n").toReversed().join("\n").slice(1) + "\n"))
-    expect(unexplained(reordered, [door], made)).toEqual({ explained: [], generated: [door], left: [] })
+    expect(unexplained(reordered, [door], made)).toEqual({ explained: [], generated: [door], followed: [], left: [] })
     for (const text of [
       `// @ts-nocheck\n${lines}`,
       `/// <reference types="node" />\n${lines}`,
