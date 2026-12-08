@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 16
-max_lines: 967
+max_lines: 996
 door:
   index.ts:
     layout-contrast.ts: [slideBase]
@@ -13,6 +13,7 @@ door:
         ProblemRules,
         layoutProblems,
         missingGlyphsIn,
+        slideLayoutChecked,
         slideLayoutProblems,
         touchedSlides,
         unmeasuredTexts,

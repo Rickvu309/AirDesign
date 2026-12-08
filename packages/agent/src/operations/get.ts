@@ -2,7 +2,9 @@ import * as doom from "@airdesign/doom"
 
 import { readForAgent } from "../agent-read.js"
 import { refused } from "../answer.js"
-import { readAnswer } from "../deck-read.js"
+import { chosenSlides, readAnswer } from "../deck-read.js"
+import { layoutChecked } from "../budget.js"
+import { handBack } from "../hand-back.js"
 import { defineOperation, kindWords, type OperationContext } from "../operation.js"
 import { listed } from "../problems-answer.js"
 import { readNodes } from "../read-nodes.js"
@@ -14,7 +16,11 @@ async function deckRead(at: OperationContext, find: unknown, cursor: unknown) {
   }
   const slides = doom.slidesOf(at.view).map((slide) => slide.id)
   const laid = query.find === undefined ? await at.laid(slides) : undefined
-  const answered = readAnswer(at.opened, query, laid)
+  const large = at.view.nodes.size >= layoutChecked.turn
+  if (large) await handBack()
+  const picked = query.find === undefined ? chosenSlides(at.opened, query) : undefined
+  if (large) await handBack()
+  const answered = readAnswer(at.opened, query, laid, picked)
   if (!answered.ok) at.refuse(answered)
   const { ok: _ok, problems, ...deck } = answered.fields
   return { kind: "deck", ...deck, problems: problems ?? [] }
@@ -25,6 +31,7 @@ async function nodeRead(at: OperationContext, target: unknown) {
   const slide = node.type === "slide" ? node.id : doom.slideOf(at.view, node.id)
   if (slide === undefined) at.refuse(refused("dead", { field: "target", node: node.id }))
   const laid = await at.laid([slide])
+  if (at.view.nodes.size >= layoutChecked.turn) await handBack()
   const inside = new Set([node.id, ...doom.descendantsOf(at.view, node.id).map((each) => each.id)])
   const lines = readForAgent(at.view, [slide], laid.boxes, node.type === "slide" ? undefined : node.id).split("\n")
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
@@ -44,7 +51,7 @@ async function nodeRead(at: OperationContext, target: unknown) {
     problems: listed(
       laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
     ),
-    ...(laid.layout === "measured" ? {} : { measured: false }),
+    ...(laid.layout === "measured" && laid.heavy === undefined ? {} : { measured: false }),
   }
 }
 

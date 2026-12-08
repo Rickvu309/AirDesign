@@ -43,7 +43,7 @@ it("hands other packs only the Doom names they import", () => {
     readLinkAddress readNodeId readRunEdit readRuns readStoredNode reboundWrites redactDeck redactable refitBox refusalKinds
     reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables restyles returningRoots rev revsToJson
     roundedRectPath routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot
-    slideBackground slideClone slideGroups slideKeyText slideLayoutProblems slideOf slidesOf solveLayout spotAlong
+    slideBackground slideClone slideGroups slideKeyText slideLayoutChecked slideLayoutProblems slideOf slidesOf solveLayout spotAlong
     staleBindings storedFace storedShape strokeDash styleWrite svgToInk textArea textFont textFromMarkdown textLimits
     textLooks textToMarkdown themeProblems themeVariables tinted touchedSlides undo unfittedBox uniformAlign uniformColor
     unmeasuredTexts viewOf wrapDegrees wrapRotation`.split(/\s+/),

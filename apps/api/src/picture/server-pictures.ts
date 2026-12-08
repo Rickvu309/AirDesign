@@ -1,5 +1,5 @@
 import { type ChildProcess, fork } from "node:child_process"
-import { readFileSync, realpathSync } from "node:fs"
+import { readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -94,6 +94,8 @@ export class ServerPictures {
   private sent: doom.Doom | undefined
   private running: { readonly job: Job; readonly stop: () => void } | undefined
   private readonly waiting: Job[] = []
+  private readonly served = new Map<string, number>()
+  private turns = 0
   private readonly held = new Map<string, string>()
   private heldBytes = 0
   private idle: NodeJS.Timeout | undefined
@@ -119,7 +121,7 @@ export class ServerPictures {
     if (layers > this.limits.layers)
       return Promise.resolve(heavy(slide, `${counted(layers)} layers, at most ${counted(this.limits.layers)}`))
     const mine = this.waiting.filter((job) => job.account === account).length
-    if (this.waiting.length >= this.limits.waiting || mine >= this.limits.waitingPerAccount)
+    if (mine >= this.limits.waitingPerAccount || (mine > 0 && this.waiting.length >= this.limits.waiting))
       return Promise.resolve(busy(slide))
     const { size } = doom.deckOf(fold)
     const scale = Math.min(1, this.limits.width / size.w, this.limits.height / size.h)
@@ -185,6 +187,9 @@ export class ServerPictures {
     })
     child.unref()
     child.channel?.unref()
+    try {
+      writeFileSync(`/proc/${String(child.pid)}/oom_score_adj`, "1000")
+    } catch {}
     child.on("message", (message: FromPainter) => {
       const running = this.running
       if (running === undefined || this.child !== child) return
@@ -241,10 +246,10 @@ export class ServerPictures {
   private pump(): void {
     if (this.running !== undefined) return
     clearTimeout(this.idle)
-    let job = this.waiting.shift()
+    let job = this.next()
     while (job !== undefined && this.now() - job.queued > this.limits.waitMs) {
       job.resolve(busy(job.slide))
-      job = this.waiting.shift()
+      job = this.next()
     }
     if (job === undefined) {
       this.idle = setTimeout(() => this.stopChild(), this.limits.idleMs)
@@ -292,6 +297,20 @@ export class ServerPictures {
         bytes: screenshotBytes,
       },
     } satisfies ToPainter)
+  }
+
+  private next(): Job | undefined {
+    const turn = (job: Job) => this.served.get(job.account) ?? -1
+    const job = this.waiting.reduce<Job | undefined>(
+      (first, each) => (first === undefined || turn(each) < turn(first) ? each : first),
+      undefined,
+    )
+    if (job === undefined) return undefined
+    this.waiting.splice(this.waiting.indexOf(job), 1)
+    for (const account of this.served.keys())
+      if (!this.waiting.some((each) => each.account === account)) this.served.delete(account)
+    this.served.set(job.account, (this.turns += 1))
+    return job
   }
 
   private finish(job: Job, made: Made): void {

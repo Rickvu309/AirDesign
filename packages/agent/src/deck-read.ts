@@ -47,11 +47,11 @@ type Query = {
   readonly find?: string | undefined
 }
 
-type Chosen =
+export type Chosen =
   | { readonly ok: true; readonly chosen: readonly doom.NodeId[]; readonly next: doom.NodeId | undefined }
   | { readonly ok: false; readonly result: Answer }
 
-function chosenSlides(opened: Opened, query: Query): Chosen {
+export function chosenSlides(opened: Opened, query: Query): Chosen {
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)
   const detail = doom.readNodeId(query.detail)
   const detailSlide =
@@ -74,10 +74,10 @@ function chosenSlides(opened: Opened, query: Query): Chosen {
   return { ok: true, chosen, next: wanted[chosen.length] }
 }
 
-export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
+export function readAnswer(opened: Opened, query: Query, laid?: Laid, given?: Chosen): Answer {
   const detail = doom.readNodeId(query.detail)
   if (query.find !== undefined) return foundAnswer(opened, query.find, detail)
-  const picked = chosenSlides(opened, query)
+  const picked = given ?? chosenSlides(opened, query)
   if (!picked.ok) return picked.result
   const { chosen, next } = picked
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)

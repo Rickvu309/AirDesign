@@ -37,10 +37,17 @@ type Box = {
   readonly w: number
   readonly h: number
   readonly local: Matrix
+  readonly area: Area
   readonly disc?: { readonly centre: Point; readonly slack: number }
 }
+export type LineCheck = {
+  readonly everyPair?: boolean
+  readonly tally?: { work: number; readonly limit: number }
+}
+type Area = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
 
 const allowedCrossings = counts({ slide: 0, poster: 9 })
+const checkWork = counts({ segment: 8, crossing: 200 })
 const tolerance = fixedFacts.connectorTolerance
 const near = (a: number, b: number) => Math.abs(a - b) <= tolerance
 const same = (a: Point, b: Point) => near(a.x, b.x) && near(a.y, b.y)
@@ -48,6 +55,23 @@ const vector = (from: Point, to: Point): Point => ({ x: to.x - from.x, y: to.y -
 const cross = (a: Point, b: Point) => a.x * b.y - a.y * b.x
 const segmentsOf = (points: readonly Point[]): readonly Segment[] =>
   points.slice(1).map((to, index) => [points[index]!, to])
+
+function areaOf(points: readonly Point[], grown = 0): Area {
+  const xs = points.map(({ x }) => x)
+  const ys = points.map(({ y }) => y)
+  return {
+    left: Math.min(...xs) - grown,
+    top: Math.min(...ys) - grown,
+    right: Math.max(...xs) + grown,
+    bottom: Math.max(...ys) + grown,
+  }
+}
+
+const apart = (a: Area, b: Area) =>
+  a.right < b.left - tolerance ||
+  b.right < a.left - tolerance ||
+  a.bottom < b.top - tolerance ||
+  b.bottom < a.top - tolerance
 
 function geometryOf(doom: Doom, layers: readonly Resolved[]) {
   const boxes = new Map<NodeId, Box>()
@@ -84,6 +108,14 @@ function geometryOf(doom: Doom, layers: readonly Resolved[]) {
           w: box.w,
           h: box.h,
           local: invertMatrix(frame),
+          area: areaOf(
+            [
+              { x: 0, y: 0 },
+              { x: box.w, y: 0 },
+              { x: 0, y: box.h },
+              { x: box.w, y: box.h },
+            ].map((corner) => applyMatrix(frame, corner)),
+          ),
           ...(round
             ? {
                 disc: {
@@ -226,18 +258,31 @@ export function lineProblems(
   doom: Doom,
   layers: readonly Resolved[],
   form?: keyof typeof allowedCrossings | "all",
+  { everyPair = false, tally = { work: 0, limit: Number.POSITIVE_INFINITY } }: LineCheck = {},
 ): readonly LineProblem[] {
+  const spent = (units: number) => (tally.work += units) > tally.limit
   const { boxes, obstacles, lines } = geometryOf(doom, layers)
   const problems: LineProblem[] = []
   type Crossing = Extract<LineProblem, { code: "line-crossing" }>
   const crossings = new Map<NodeId | undefined, Crossing[]>()
-  const routes = lines.map((line) => ({ ...line, segments: segmentsOf(line.points) }))
+  const routes = lines.map((line) => {
+    const segments = segmentsOf(line.points)
+    const longest = Math.max(0, ...segments.map(([from, to]) => Math.hypot(to.x - from.x, to.y - from.y)))
+    return { ...line, segments, area: areaOf(line.points), reach: areaOf(line.points, tolerance * longest + tolerance) }
+  })
   for (const [index, line] of routes.entries()) {
     const { id: node, ends, points, segments } = line
     if (segments.length === 0) continue
     const exempt = attached(doom, ends)
+    if (spent(obstacles.length + routes.length - index)) return problems
     for (const box of obstacles)
-      if (!exempt.has(box.id) && !centredOn(segments, box.disc) && segments.some((segment) => throughBox(segment, box)))
+      if (
+        (everyPair || !apart(line.area, box.area)) &&
+        !spent(checkWork.segment * segments.length) &&
+        !exempt.has(box.id) &&
+        !centredOn(segments, box.disc) &&
+        segments.some((segment) => throughBox(segment, box))
+      )
         problems.push({ code: "line-behind-box", node, with: box.id })
     if (line.elbow) {
       const count = bendsOf(segments)
@@ -251,10 +296,13 @@ export function lineProblems(
         problems.push({ code: "line-corner", node, with: box.id })
     }
     for (const other of routes.slice(index + 1)) {
+      if (!everyPair && apart(line.reach, other.reach)) continue
+      if (spent(checkWork.segment * segments.length * other.segments.length)) return problems
       const count = crossingsOf(line, other)
       if (count === 0) continue
       const root = form === undefined ? posterOf(doom, node) : undefined
       const group = root !== undefined && root === posterOf(doom, other.id) ? root : undefined
+      if (spent(checkWork.crossing * count)) return problems
       const faults = crossings.get(group) ?? []
       faults.push({ code: "line-crossing", node, with: other.id, count })
       crossings.set(group, faults)

@@ -71,7 +71,8 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     .filter((each) => holds(each.node) || ("with" in each && holds(each.with)))
     .toSorted((a, b) => rank(a.code) - rank(b.code))
   const unread = (laid.unread ?? []).filter(holds)
-  const measured = laid.layout === "measured"
+  const skipped = laid.heavy ?? []
+  const measured = laid.layout === "measured" && skipped.length < slides.length
   const pictured = laid.pictures !== "unchecked"
   const more: Record<string, number> = {}
   for (const { code } of found.slice(shownProblems)) more[code] = (more[code] ?? 0) + 1
@@ -93,7 +94,7 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
           .replace(/\bn:\d+\b/g, quoted)
   return {
     checked: `${where}: ${measured ? layoutChecks : ""}${measured && pictured ? pictureChecks : ""}${ownChecks}`,
-    clean: measured && pictured && unread.length === 0 && found.length === 0,
+    clean: measured && pictured && unread.length === 0 && skipped.length === 0 && found.length === 0,
     findings: found.slice(0, shownProblems).map(({ code, node, note: said }) => {
       const slide = sketch === undefined ? doom.slideOf(view, node as doom.NodeId) : undefined
       const name = nameOf(node)

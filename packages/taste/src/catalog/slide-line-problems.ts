@@ -1,6 +1,6 @@
 import { type Doom, type NodeId, type Resolved, parentOf, propOf } from "@airdesign/doom"
 
-import { type LineProblem, lineProblems } from "../line-problems.js"
+import { type LineCheck, type LineProblem, lineProblems } from "../line-problems.js"
 import { definitionNamed } from "./index.js"
 
 function checksLines(fold: Doom, node: NodeId): boolean {
@@ -17,8 +17,9 @@ export function slideLineProblems(
   fold: Doom,
   layers: readonly Resolved[],
   scope: "reported" | "all" = "reported",
+  check: LineCheck = {},
 ): readonly LineProblem[] {
-  const problems = lineProblems(fold, layers)
+  const problems = lineProblems(fold, layers, undefined, check)
   return scope === "all"
     ? problems
     : problems.filter((problem) => problem.code !== "line-behind-box" || checksLines(fold, problem.node))

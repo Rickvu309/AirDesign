@@ -334,6 +334,47 @@ describe("the server paints a slide when no tab can", () => {
     expect((await pixels(await second)).format).toBe("jpeg")
   }, 30_000)
 
+  it("serves accounts in turn, so one account's flood holds another's picture behind one slide", async () => {
+    const pictures = painter()
+    const decks = Array.from({ length: 6 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
+    const order: string[] = []
+    const ask = (key: string, at: number, account: string) =>
+      pictures.paint(request(key, decks[at]!.fold, decks[at]!.slide, sources(), account)).then((shot) => {
+        order.push(key)
+        return shot
+      })
+    const flood = [0, 1, 2, 3, 4].map((at) => ask(`deck:flood${String(at)}`, at, "one@example.com"))
+    const other = ask("deck:other", 5, "two@example.com")
+    await Promise.all([...flood, other])
+    expect(order.indexOf("deck:other")).toBe(1)
+    expect((await pixels(await other)).format).toBe("jpeg")
+  }, 30_000)
+
+  it("takes a slide from an account with nothing waiting when three accounts fill the queue", async () => {
+    const pictures = painter()
+    const decks = Array.from({ length: 14 }, (_, at) => deckOf([titled(`Slide ${String(at)}`)]))
+    const accounts = ["a", "a", "a", "a", "a", "b", "b", "b", "b", "c", "c", "c", "c"]
+    const filled = accounts.map((account, at) =>
+      pictures.paint(
+        request(`deck:full${String(at)}`, decks[at]!.fold, decks[at]!.slide, sources(), `${account}@example.com`),
+      ),
+    )
+    const late = pictures.paint(request("deck:late", decks[13]!.fold, decks[13]!.slide, sources(), "d@example.com"))
+    expect((await pixels(await late)).format).toBe("jpeg")
+    expect((await Promise.all(filled)).every((shot) => typeof shot === "string")).toBe(true)
+  }, 60_000)
+
+  it("marks the painter as the process the kernel ends first when memory runs out", async () => {
+    const pictures = painter()
+    const { fold, slide } = deckOf([titled("Kernel order")])
+    expect(typeof (await pictures.paint(request("deck:oom", fold, slide, sources())))).toBe("string")
+    const children = childrenOf(process.pid).filter((pid) =>
+      readFileSync(`/proc/${pid}/cmdline`, "utf8").includes("picture-child"),
+    )
+    expect(children.length).toBeGreaterThan(0)
+    for (const pid of children) expect(readFileSync(`/proc/${pid}/oom_score_adj`, "utf8").trim()).toBe("1000")
+  })
+
   it("gives back every byte after each kill and leaves no painter running", async () => {
     const pictures = painter({ ms: 1_000 })
     const gradients = deckOf(
