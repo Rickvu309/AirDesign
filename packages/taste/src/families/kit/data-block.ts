@@ -34,7 +34,8 @@ function propertyOf(name: string, field: string, slot: Slot): Property<string> {
 }
 
 const ours = (name: string, where: string) =>
-  new Error(
+  new BlockPropertyError(
+    "block",
     `${name}: AirDesign cannot draw this block, a fault in the block itself at ${where}. Your props are fine; use another block.`,
   )
 

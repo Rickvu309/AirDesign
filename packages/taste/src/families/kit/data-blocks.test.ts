@@ -25,7 +25,7 @@ const drawnOrRefusedByProp = (name: string, props: unknown): string => {
     block(name, props, deck)
     return "drawn"
   } catch (error) {
-    if (error instanceof BlockPropertyError) return "refused"
+    if (error instanceof BlockPropertyError && error.field !== "block") return "refused"
     throw error
   }
 }
