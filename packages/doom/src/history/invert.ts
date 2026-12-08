@@ -5,6 +5,7 @@ import { cellsOf, valueIn } from "./invert-run.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts, restoreInsertedBlock } from "./inserted-roots.js"
 import { lineEndsBack } from "./line-ends-back.js"
 import { onStandingLayers } from "./standing-layers.js"
+import { pinnedSince } from "./definition-rules.js"
 
 function depthIn(doom: Doom, node: NodeId): number {
   if (!doom.nodes.has(node)) return doom.nodes.size
@@ -18,7 +19,9 @@ export function invert(before: Doom, after: Doom, edit: Landed, owned: ReadonlyS
   const roots = new Set([...linkedInserts(edit.writes)].filter((node) => !before.nodes.has(node)))
   const { kept } = changedBlockLayers(after, roots, edit.rev, owned)
   const writes: Write[] = []
+  const pinned = pinnedSince(after, [edit], (at) => at === edit.rev || owned.has(at))
   for (const { node, key } of cellsOf(edit)) {
+    if (pinned.has(node)) continue
     const writer = after.revs.get(node)?.get(key)
     if (writer === undefined) continue
     if (writer !== edit.rev && !owned.has(writer)) {

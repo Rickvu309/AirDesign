@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#deck-definitions",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/definition-rules.ts",
+      "names": ["definitionWriteRefusal", "definitionsRefusal", "pinnedSince"],
+      "digest": "2a04fa9c3ad9",
+      "blob": "e554d70d1506d2fd83cff5cc457f9ab7b20fae3a"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["settleDefinitions"],
+      "digest": "69b765e517eb",
+      "blob": "2dd295c2277a6137959c6c67cce83b1610d691bd"
+    },
+    {
+      "file": "packages/doom/src/history/invert.ts",
+      "names": ["invert"],
+      "digest": "514a2d1a89d2",
+      "blob": "5c08be7cba4182f8438085a01482bed49b2f9842"
+    }
+  ]
+}

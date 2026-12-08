@@ -1,6 +1,8 @@
-import type { Node, NodeId, Refusal, Write } from "../model/index.js"
+import type { Doom, Landed, Node, NodeId, Refusal, Rev, Write } from "../model/index.js"
 import {
   type DeckDefinitions,
+  type Props,
+  descendantsOf,
   entryOf,
   fitsDefinitions,
   isDefinitionWriteKey,
@@ -45,4 +47,23 @@ export function definitionsRefusal(
     if (entry !== undefined && held?.[entry] === undefined) return refuse("missing", write.node, "origin")
   }
   return defined && deck !== undefined && !fitsDefinitions(held) ? refuse("limit", deck.id, "definitions") : undefined
+}
+
+export function pinnedSince(
+  now: Doom,
+  edits: readonly Pick<Landed, "writes">[],
+  mine: (at: Rev) => boolean,
+): ReadonlySet<NodeId> {
+  const held = new Set<NodeId>()
+  for (const edit of edits)
+    for (const write of edit.writes) {
+      if (write.prop !== "origin" || held.has(write.node)) continue
+      const named =
+        namedDefinition((write.value as Props["origin"] | null) ?? undefined) ??
+        namedDefinition(propOf(now.nodes.get(write.node), "origin"))
+      const writer = now.revs.get(write.node)?.get("origin")
+      if (named === undefined || writer === undefined || mine(writer)) continue
+      for (const each of [write.node, ...descendantsOf(now, write.node).map(({ id }) => id)]) held.add(each)
+    }
+  return held
 }
