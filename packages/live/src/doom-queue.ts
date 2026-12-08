@@ -120,7 +120,7 @@ export function queueProjection() {
 }
 
 export function appliedOn(view: doom.Doom, edit: doom.Edit): doom.Doom | doom.Refusal {
-  return doom.applyEdit(view, { ...doom.onTop(view, edit), rev: doom.rev(view.rev + 1) })
+  return doom.applyEdit(view, { ...edit, rev: doom.rev(view.rev + 1) })
 }
 
 const compareAndSet = (key: doom.WriteKey): boolean =>
