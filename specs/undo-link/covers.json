@@ -4,26 +4,26 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "f0385a8cb11f",
-      "blob": "f8cc0319b34c68a5fdea25cdc9dde302103844e9"
+      "digest": "bb6f3306a2cf",
+      "blob": "4c0f42bd27193d5e629ef76bb83e9fe0cd966660"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["pressedOn", "relayLanded", "relayDue", "onStanding"],
-      "digest": "3ad9f3a29c34",
-      "blob": "096a2be9c1894367f3aa65744db4fcce982ea7f6"
+      "digest": "805806b094b7",
+      "blob": "bdc1ac8a5112370c6bb9fdc4acab53136d0c7295"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["landed", "releasedBases", "releaseBases"],
       "digest": "3fba2d60a484",
-      "blob": "5f93a0643405b7c097a7ba3374aa35ed64580400"
+      "blob": "ded492087e59c3abbb197eb435e3edcfb94edcbf"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "4bf0b24f12c4",
-      "blob": "099a6ac853972f7cbfe5f90cb5f353f45be1a1ac"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     }
   ]
 }
