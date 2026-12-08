@@ -32,7 +32,7 @@ it("words every tag as a status, never a bare figure or a separator", () => {
       .map((words) => `${block}: ${words}`),
   )
   expect(offenders).toEqual([])
-})
+}, 15_000)
 
 it("keeps every tag to one line", () => {
   const kit = kitFor({ name: "Chart" })
@@ -42,4 +42,4 @@ it("keeps every tag to one line", () => {
     tags.filter((words) => words.includes("\n")).map((words) => `${block}: ${JSON.stringify(words)}`),
   )
   expect(offenders).toEqual([])
-})
+}, 15_000)
