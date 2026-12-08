@@ -1,4 +1,4 @@
-import { doomRoutes, viewMedia, viewTools } from "@airdesign/catalog"
+import { deckFormat, doomRoutes, viewMedia, viewTools } from "@airdesign/catalog"
 import type { DoomRemote } from "@airdesign/live"
 import type { AssetSource } from "@/editing/use-asset-urls"
 import type { ChatHost } from "./chat-host"
@@ -9,9 +9,11 @@ export function chatDoomRemote(chat: Pick<ChatHost, "callTool">): DoomRemote {
   return {
     create: async () => viewOnly,
     edit: async () => viewOnly,
-    open: async (body) => doomRoutes.open.result(await chat.callTool(viewTools.open, body)),
-    since: async (body, signal) => doomRoutes.since.result(await chat.callTool(viewTools.since, body, signal)),
-    screenshots: async (body) => doomRoutes.screenshots.result(await chat.callTool(viewTools.screenshots, body)),
+    open: async (body) => doomRoutes.open.result(await chat.callTool(viewTools.open, { ...body, format: deckFormat })),
+    since: async (body, signal) =>
+      doomRoutes.since.result(await chat.callTool(viewTools.since, { ...body, format: deckFormat }, signal)),
+    screenshots: async (body) =>
+      doomRoutes.screenshots.result(await chat.callTool(viewTools.screenshots, { ...body, format: deckFormat })),
   }
 }
 

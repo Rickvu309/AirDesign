@@ -8,6 +8,7 @@ import { ask, postgresInfo, serve, signInByCode } from "./harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload } from "../index.js"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import { startIds } from "../doom/doom-start.js"
+import type { Track } from "../signals/signals.js"
 
 export type Person = { readonly email: string; readonly cookie: string }
 export type Answer = Record<string, any>
@@ -19,7 +20,9 @@ export function words(chars: string) {
   return { chars, spans: [], paras: [{}], style: "title", resize: "height", alignV: "top" }
 }
 
-export async function sharingStack(options: { readonly mint?: () => string; readonly draw?: doom.Draw } = {}) {
+export async function sharingStack(
+  options: { readonly mint?: () => string; readonly draw?: doom.Draw; readonly track?: Track } = {},
+) {
   const info = await postgresInfo()
   const session = openPool(info.session, "sharing-session")
   const deck = openPool(info.deck, "sharing-deck")

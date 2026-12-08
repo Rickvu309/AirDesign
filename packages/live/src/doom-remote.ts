@@ -1,6 +1,7 @@
 import {
   readDeckId,
   doomRoutes,
+  formatHeaders,
   type DeckId,
   type DoomCaught,
   type DoomLanded,
@@ -54,7 +55,7 @@ export async function post(path: string, body: unknown, signal?: AbortSignal): P
   const response = await fetch(path, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...formatHeaders },
     body: JSON.stringify(body),
     ...(signal === undefined ? {} : { signal }),
   })

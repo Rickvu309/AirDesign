@@ -1,3 +1,4 @@
+import { deckFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { renderToStaticMarkup } from "react-dom/server"
@@ -91,12 +92,12 @@ describe("reading a guest deck", () => {
     ).toBeUndefined()
   })
 
-  it("asks for the deck by id on the guest route", async () => {
+  it("asks for the deck by id on the guest route, naming this code's deck format", async () => {
     const asked: string[] = []
-    await readGuestDeck("deck1", async (path) => {
-      asked.push(String(path))
+    await readGuestDeck("deck1", async (path, init) => {
+      asked.push(String(path), String(new Headers(init?.headers).get("x-airdesign-format")))
       return new Response("{}", { status: 404 })
     })
-    expect(asked).toEqual(["/decks/guest/fold?deck=deck1"])
+    expect(asked).toEqual(["/decks/guest/fold?deck=deck1", String(deckFormat)])
   })
 })

@@ -24,7 +24,7 @@ beforeAll(async () => {
     listen,
     now: () => now,
     track: (email, signal) => {
-      if (signal.event === "feedback_sent") feedbackEvents.push({ email, ...signal.properties })
+      if (signal.event === "feedback_sent" && email !== undefined) feedbackEvents.push({ email, ...signal.properties })
     },
     commit: "abc123",
     publicOrigin: "https://app.example",

@@ -159,9 +159,11 @@ export {
   nodeTypes,
   props,
   readDeckSize,
+  storedShape,
 } from "./props.js"
 export {
   type FieldFault,
+  type ReadShape,
   type Reader,
   boolean,
   colorMatching,

@@ -23,6 +23,7 @@ const events = [
     properties: { tool: "airdesign_execute", ok: false, client: "Example Client", refusal: "script" },
   },
   { event: "feedback_sent", properties: { from: "agent" } },
+  { event: "deck_client", properties: { format: "none", surface: "app" } },
 ] satisfies readonly Signal[]
 
 afterEach(() => {
@@ -31,7 +32,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("sends exactly the nine personless event payloads", () => {
+it("sends exactly the ten personless event payloads", () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
   vi.stubGlobal("fetch", fetch)
   const timeout = vi.spyOn(AbortSignal, "timeout")
@@ -126,4 +127,31 @@ it("finishes waiting at two seconds when a send never settles", async () => {
   await vi.advanceTimersByTimeAsync(1)
   expect(finished).toHaveBeenCalledOnce()
   await drained
+})
+
+it("counts an older client by its number and where it asked from, and a visitor with no account as no one", () => {
+  const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
+  vi.stubGlobal("fetch", fetch)
+  const track = createSignals({ key, secret, internalEmails: email })
+  track(undefined, { event: "deck_client", properties: { format: "0", surface: "guest" } })
+  for (const properties of [
+    { format: "1.5", surface: "app" },
+    { format: "none", surface: "agent" },
+    { format: "none", surface: "app", deck: "d1" },
+  ])
+    track(email, { event: "deck_client", properties } as never)
+  expect(fetch.mock.calls.map(([, options]) => JSON.parse(String(options?.body)))).toEqual([
+    {
+      api_key: key,
+      event: "deck_client",
+      distinct_id: "airdesign-api",
+      properties: {
+        format: "0",
+        surface: "guest",
+        internal: false,
+        $process_person_profile: false,
+        $geoip_disable: true,
+      },
+    },
+  ])
 })

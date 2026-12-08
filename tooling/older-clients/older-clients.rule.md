@@ -1,0 +1,5 @@
+# `pnpm older-clients` answers whether a tab older than the deck format still asks for decks
+
+Every deck request a tab sends names its deck format in the `x-airdesign-format` header (the chat deck view sends `format` in its view tool body). When the number is missing or lower than the server's `deckFormat`, the API records one `deck_client` server event with the format and the surface (`app`, `chat`, `present`, `guest`) and nothing else. Agents over MCP and Aira never reach those paths and are never counted. A request on current code records nothing.
+
+The repo has no PostHog read key, so `pnpm older-clients [--hours N]` prints the HogQL to run with the PostHog connector's `execute-sql` or in PostHog's SQL editor. No rows over the window means no older tab is following a deck. Run it before merging a change that raises `deckFormat` because Doom stores something new. `tooling/older-clients/older-clients.test.mjs` holds the query's shape, its window, and the format it reads from `packages/catalog/src/deck-format.ts`.

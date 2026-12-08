@@ -1,6 +1,6 @@
 import { limits } from "./limits.js"
 import { type Color, type Px, type Sides, readColor, readSides, px, size } from "./paint.js"
-import { type Reader, boolean, finite, integer, list, literal, object, reject, words } from "./read-kit.js"
+import { type Reader, boolean, finite, integer, list, literal, object, reject, shaped, words } from "./read-kit.js"
 import { readLink } from "./link.js"
 import type { NodeId } from "./ids.js"
 
@@ -115,7 +115,7 @@ function linesIn(chars: string): number {
   return lines
 }
 
-export const readText: Reader<Text> = (raw) => {
+export const readText: Reader<Text> = shaped((raw) => {
   const text = readFrame(raw)
   if (text.paras.length !== linesIn(text.chars)) return reject()
   let at = 0
@@ -126,4 +126,4 @@ export const readText: Reader<Text> = (raw) => {
   }
   if (text.spans.length > 0 && at !== text.chars.length) return reject()
   return text
-}
+}, readFrame)
