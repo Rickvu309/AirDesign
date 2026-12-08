@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { expect, it } from "vitest"
 import { foldToJson, readFold } from "./fold-json.js"
 import type { NodeId } from "./index.js"
-import { ids, sampleDeck } from "./sample-deck.js"
+import { ids, sampleDeck } from "./testing/sample-deck.js"
 
 type Stored = { nodes: Record<string, { parent?: { id: string; at: string } | null }> }
 

@@ -4,7 +4,7 @@ import { compileIntent } from "./intent-compile.js"
 import { agentDeck, build, lastChild, minter } from "./testing/agent-fixtures.js"
 import { more, richDeck } from "./testing/rich-deck.js"
 import { propOf } from "./doom-walk.js"
-import { ids, land } from "./sample-deck.js"
+import { ids, land } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

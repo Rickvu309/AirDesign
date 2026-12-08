@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { theme } from "./sample-deck.js"
+import { theme } from "./testing/sample-deck.js"
 import { testTheme } from "./testing/theme.js"
 
 describe("effect styles", () => {

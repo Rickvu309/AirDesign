@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { textFromMarkdown } from "./markdown.js"
-import { theme } from "./sample-deck.js"
+import { theme } from "./testing/sample-deck.js"
 import { textHeight, wrappedLines } from "./text-estimate.js"
 
 const words = theme()

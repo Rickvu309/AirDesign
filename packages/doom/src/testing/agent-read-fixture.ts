@@ -1,4 +1,4 @@
-import { hex, ids } from "../sample-deck.js"
+import { hex, ids } from "./sample-deck.js"
 import { apply, build } from "./agent-fixtures.js"
 import { more, richDeck } from "./rich-deck.js"
 

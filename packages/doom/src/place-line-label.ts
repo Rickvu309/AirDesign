@@ -1,6 +1,6 @@
 import { arrowLabelClearance, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { strokeRoute, windowOn } from "./layout-line-crossing.js"
-import type { Rect } from "./layout-problems.js"
+import type { Rect } from "./geometry.js"
 import { plateOf, shareAlong } from "./line-label.js"
 import type { Point } from "./resolved.js"
 

@@ -100,7 +100,7 @@ try {
   git(origin, "config", "user.name", "t")
   fs.writeFileSync(path.join(origin, "packages/doom/src/theme.ts"), `export const ink = "${ink}"\n`)
   fs.writeFileSync(path.join(origin, "packages/doom/src/theme.test.ts"), `export const red = "${red}"\n`)
-  fs.writeFileSync(path.join(origin, "packages/doom/src/sample-deck.ts"), `export const red = "${red}"\n`)
+  fs.writeFileSync(path.join(origin, "packages/doom/src/testing/sample-deck.ts"), `export const red = "${red}"\n`)
   fs.writeFileSync(path.join(origin, "packages/doom/src/testing/board-deck.ts"), `export const red = "${red}"\n`)
   fs.writeFileSync(path.join(origin, "scripts/doom-never-knows.json"), '{\n  "theme.ts": 1\n}\n')
   git(origin, "add", "-A")

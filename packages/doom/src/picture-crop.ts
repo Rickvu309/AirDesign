@@ -1,6 +1,11 @@
-import type { Natural } from "./intent-draft.js"
 import type { ImagePaint } from "./paint.js"
 
+export type Natural = {
+  readonly width: number
+  readonly height: number
+  readonly alpha?: boolean
+  readonly vector?: boolean
+}
 export type ImageCrop = NonNullable<ImagePaint["crop"]>
 export type CropSides = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
 

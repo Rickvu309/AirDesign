@@ -4,11 +4,10 @@ import type { InnerLook } from "./intent-inner-shadow.js"
 import type { SlideLook } from "./intent-slide-look.js"
 import type { WeightName } from "./painted-face.js"
 import type { Arrow } from "./geometry.js"
-import type { ColorVar, EffectStyleName, Hex, Px, Sides } from "./paint.js"
+import type { EffectStyleName, IntentColor, Px, Sides } from "./paint.js"
 import type { CropSides } from "./picture-crop.js"
 import type { TextStyleName } from "./text.js"
 
-export type IntentColor = ColorVar | `${ColorVar}${"+" | "-"}${number}` | Hex
 export type IntentGradient = {
   readonly gradient: readonly IntentColor[]
   readonly angle?: number

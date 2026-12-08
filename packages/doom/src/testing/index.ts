@@ -1,4 +1,4 @@
-export type { IntentColor } from "../intent-read.js"
+export type { IntentColor } from "../paint.js"
 export { compileIntent } from "../intent-compile.js"
 export { compileIntents } from "../intent-edit.js"
 export type { Run } from "../doom.js"

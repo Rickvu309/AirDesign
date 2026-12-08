@@ -13,7 +13,7 @@ import {
   type Write,
 } from "./index.js"
 import { runsOf } from "./live-runs.js"
-import { create, ids, land, once, person, sampleDeck } from "./sample-deck.js"
+import { create, ids, land, once, person, sampleDeck } from "./testing/sample-deck.js"
 
 const claude = (run: string, name?: string): Author => ({
   kind: "agent",

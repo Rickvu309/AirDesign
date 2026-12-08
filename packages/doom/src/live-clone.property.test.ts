@@ -19,7 +19,7 @@ import {
 } from "./index.js"
 import { deckNode } from "./doom-walk.js"
 import { richDeck } from "./testing/rich-deck.js"
-import { tryLand } from "./sample-deck.js"
+import { tryLand } from "./testing/sample-deck.js"
 
 const measure = measureWith({})
 

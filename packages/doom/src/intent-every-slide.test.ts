@@ -5,7 +5,7 @@ import { compileIntent } from "./intent-compile.js"
 import { agentDeck, build, minter, started } from "./testing/agent-fixtures.js"
 import { propOf, slidesOf } from "./doom-walk.js"
 import type { Doom } from "./doom.js"
-import { ids, land, sampleDeck } from "./sample-deck.js"
+import { ids, land, sampleDeck } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

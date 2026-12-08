@@ -3,7 +3,7 @@ import { limits } from "./limits.js"
 import { isRefusal, nodeId, props, readEdit, rev, type NodeType, type PropName } from "./index.js"
 import { accepts } from "./props.js"
 import { readWrite } from "./read-write.js"
-import { box, hex, ids, person, place, sampleDeck, textOf, theme } from "./sample-deck.js"
+import { box, hex, ids, person, place, sampleDeck, textOf, theme } from "./testing/sample-deck.js"
 
 const doom = sampleDeck()
 

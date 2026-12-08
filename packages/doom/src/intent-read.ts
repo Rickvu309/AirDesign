@@ -1,4 +1,4 @@
-import type { IntentBox, IntentColor, IntentFill, IntentLook } from "./intent-look-types.js"
+import type { IntentBox, IntentFill, IntentLook } from "./intent-look-types.js"
 import { languageField } from "./language.js"
 import { readAngle, readRotation } from "./angle.js"
 import { arrowField, startArrowField } from "./intent-arrow.js"
@@ -18,6 +18,7 @@ import {
   type ColorVar,
   type EffectStyleName,
   type Hex,
+  type IntentColor,
   type Px,
   type Sides,
   colorVars,
@@ -51,7 +52,8 @@ import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "./props.js"
 import type { Variables } from "./variables.js"
 
-export type { IntentBox, IntentColor, IntentFill, IntentGradient, IntentLook } from "./intent-look-types.js"
+export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "./intent-look-types.js"
+export type { IntentColor } from "./paint.js"
 
 export type DeckLook = {
   readonly name?: string

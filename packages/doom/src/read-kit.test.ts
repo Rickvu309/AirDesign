@@ -3,7 +3,7 @@ import { readIntent } from "./intent-read.js"
 import { readColor } from "./paint.js"
 import { detailOf, finite, object } from "./read-kit.js"
 import { readWrite } from "./read-write.js"
-import { ids, sampleDeck, textOf } from "./sample-deck.js"
+import { ids, sampleDeck, textOf } from "./testing/sample-deck.js"
 
 const doom = sampleDeck()
 

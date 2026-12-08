@@ -1,7 +1,7 @@
 import { deckOf } from "./deck-of.js"
 import type { NodeId } from "./ids.js"
 import { childrenOf, parentOf } from "./doom-walk.js"
-import type { Rect } from "./layout-problems.js"
+import type { Rect } from "./geometry.js"
 import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { windowOn } from "./layout-line-crossing.js"
 import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "./matrix.js"

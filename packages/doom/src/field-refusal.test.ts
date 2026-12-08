@@ -4,7 +4,7 @@ import { type Intent, readIntent } from "./intent-read.js"
 import { compileIntent } from "./intent-compile.js"
 import { minter } from "./testing/agent-fixtures.js"
 import { richDeck } from "./testing/rich-deck.js"
-import { hex, ids, land } from "./sample-deck.js"
+import { hex, ids, land } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

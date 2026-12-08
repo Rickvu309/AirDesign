@@ -3,7 +3,7 @@ import { readIntent, type Intent } from "./intent-read.js"
 import { compileIntent } from "./intent-compile.js"
 import { agentDeck, build, minter } from "./testing/agent-fixtures.js"
 import { propOf } from "./doom-walk.js"
-import { ids, theme } from "./sample-deck.js"
+import { ids, theme } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

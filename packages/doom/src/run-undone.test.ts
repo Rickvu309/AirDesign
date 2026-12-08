@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { applyEdit, isRefusal, readEdit, readRuns, rev, runsToJson, type Author, type Doom } from "./index.js"
-import { ids, land, once, person, sampleDeck } from "./sample-deck.js"
+import { ids, land, once, person, sampleDeck } from "./testing/sample-deck.js"
 
 const claude: Author = { kind: "agent", id: "claude", run: "c1", name: "Claude Code" }
 

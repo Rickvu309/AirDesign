@@ -1,4 +1,4 @@
-import type { Natural } from "./intent-draft.js"
+import type { Natural } from "./picture-crop.js"
 
 export type Room = { readonly w: number; readonly h: number }
 

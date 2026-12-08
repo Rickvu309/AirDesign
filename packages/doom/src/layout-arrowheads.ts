@@ -1,6 +1,6 @@
 import { arrowhead, isCardinality } from "./arrowhead.js"
 import { strokeRoute, touchesInk } from "./layout-line-crossing.js"
-import type { Rect } from "./layout-problems.js"
+import type { Rect } from "./geometry.js"
 import { inside } from "./preset-geometry.js"
 import type { Point, ResolvedGeometry } from "./resolved.js"
 

@@ -3,7 +3,7 @@ import { copiedMove, duplicateWrites } from "./copy-writes.js"
 import { childrenOf, parentOf, propOf } from "./doom-walk.js"
 import { nodeId } from "./ids.js"
 import { orderKeyBetween } from "./order-key.js"
-import { box, create, ids, land, sampleDeck } from "./sample-deck.js"
+import { box, create, ids, land, sampleDeck } from "./testing/sample-deck.js"
 
 const minted = () => {
   let count = 0

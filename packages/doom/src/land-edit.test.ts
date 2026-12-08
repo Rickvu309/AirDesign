@@ -4,7 +4,7 @@ import { orderKeyBetween } from "./order-key.js"
 import { countsOf, hasDeck, isRefusal, landEdit, leavingRoots, nodeId, returningRoots, rev } from "./index.js"
 import type { Counts, Landing } from "./apply-edit.js"
 import type { Landed, Node, NodeId, Refusal, Doom, Write } from "./index.js"
-import { create, ids, once, person, place, sampleDeck } from "./sample-deck.js"
+import { create, ids, once, person, place, sampleDeck } from "./testing/sample-deck.js"
 import { elementsOnDeck } from "./testing/elements-on-deck.js"
 
 const pool = {

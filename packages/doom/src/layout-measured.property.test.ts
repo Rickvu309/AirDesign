@@ -5,7 +5,7 @@ import { type TreeNode, TreeRefused, doomFromTree } from "./doom-tree.js"
 import { propOf } from "./doom-walk.js"
 import { solveLayout } from "./solve-layout.js"
 import { column, measure, padding, plainTheme, row, spot, words } from "./testing/doom-fixtures-art.js"
-import { land } from "./sample-deck.js"
+import { land } from "./testing/sample-deck.js"
 
 const phrase = fc
   .array(fc.constantFrom("Revenue", "grew", "in", "every", "region", "across", "Q3", "margins", "held"), {
