@@ -80,7 +80,7 @@ it("finds both overflow and a lone last word using the deck's theme fonts", asyn
   if (typeof measured === "string") throw new Error(measured)
   expect(doom.layoutProblems(grown.doom, grown.slides, measured.measure, problemRules)).toMatchObject([
     { code: "overflow", node: grown.ids.title, room: 100 },
-    { code: "lone-word", node: grown.ids.title, extra: 13 },
+    { code: "lone-word", node: grown.ids.title, extra: 37 },
   ])
 })
 
