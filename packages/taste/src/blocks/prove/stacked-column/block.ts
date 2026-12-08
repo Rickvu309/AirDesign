@@ -1,7 +1,6 @@
 import { BlockPropertyError, choice, names, series, text, keysOf } from "../../../block-props.js"
 import { fixedFacts } from "../../../fixed-facts.js"
-import type { LegendAnchor } from "../../../parts/legend.js"
-import { shades } from "../../../parts/segment.js"
+import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
   chartFrame,
   zeroAxis,

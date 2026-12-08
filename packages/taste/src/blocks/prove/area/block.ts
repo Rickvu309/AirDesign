@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, focusIn, names, series, text, keysOf, counts } from "../../../block-props.js"
 import { niceTicks } from "../../../nice-ticks.js"
-import { shades } from "../../../parts/segment.js"
+import { shades } from "../../../parts/index.js"
 import {
   chartFrame,
   noteMeaning,

@@ -2,7 +2,7 @@ import { drawBlock, columnFrame, gridFrame, originBox, rowFrame } from "../../..
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../../../block-props.js"
 import type { LayoutFrame, LayoutProps } from "../../../block-tree.js"
-import { messageKinds } from "../../../parts/arrow.js"
+import { messageKinds } from "../../../parts/index.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock, type Laid } from "../../../families/kit/define-block.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"

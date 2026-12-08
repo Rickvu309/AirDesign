@@ -1,4 +1,4 @@
-import type { LegendAnchor } from "../../../parts/legend.js"
+import type { LegendAnchor } from "../../../parts/index.js"
 import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../../../block-props.js"
 import {
   drawBlock,

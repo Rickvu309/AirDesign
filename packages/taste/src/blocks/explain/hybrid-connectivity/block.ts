@@ -1,6 +1,6 @@
 import { choice, counts, items, names, text, type Item } from "../../../block-props.js"
 import type { Kit } from "../../../parts/define-part.js"
-import type { LegendEntry } from "../../../parts/legend.js"
+import type { LegendEntry } from "../../../parts/index.js"
 import { protocolWord } from "../../../families/labels/card-labels.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../../families/kit/define-block.js"

@@ -3,7 +3,7 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../../block-tree.js"
 import { number } from "../../../number-property.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { numberedSliceSeries } from "../../../parts/slice.js"
+import { numberedSliceSeries } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 
 const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })

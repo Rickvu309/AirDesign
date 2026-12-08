@@ -1,6 +1,6 @@
 import { filled, items, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
-import { equationTerms } from "../../../parts/equation.js"
+import { equationTerms } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 import { flat, networkRules } from "../../../families/graphs/network.js"
 

@@ -272,7 +272,7 @@ function placedName(props: ts.Expression | undefined, file: ts.SourceFile): stri
 }
 
 function axisOffenders({ file, source }: Source): string[] {
-  if (file === "parts/value-axis.ts") return []
+  if (file === "parts/value-axis/part.ts") return []
   const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
   const found: string[] = []
   let guide = nonValueGridlines[file]

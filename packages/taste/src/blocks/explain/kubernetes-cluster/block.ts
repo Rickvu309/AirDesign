@@ -19,7 +19,7 @@ import {
   type Service,
   type Workload,
 } from "./kubernetes-parts.js"
-import type { LegendEntry } from "../../../parts/legend.js"
+import type { LegendEntry } from "../../../parts/index.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { zoneLayout } from "../../../families/zones/zone-layout.js"
 import type { ZoneLink } from "../../../families/zones/zone-links.js"

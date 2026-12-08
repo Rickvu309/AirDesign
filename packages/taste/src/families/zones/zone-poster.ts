@@ -1,6 +1,6 @@
 import { drawBlock, type Child, type LayoutFrame } from "../../block-tree.js"
 import { joinLastWords } from "../../last-words.js"
-import { lightNode } from "../../parts/node.js"
+import { lightNode } from "../../parts/index.js"
 import type { Kit } from "../../parts/define-part.js"
 import {
   place,

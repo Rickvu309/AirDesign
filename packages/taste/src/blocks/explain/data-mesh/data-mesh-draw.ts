@@ -1,7 +1,7 @@
 import { type Child, drawBlock, type LayoutFrame, type Place } from "../../../block-tree.js"
 import type { MeshElement } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
-import type { LegendEntry } from "../../../parts/legend.js"
+import type { LegendEntry } from "../../../parts/index.js"
 import {
   besideHeight,
   cardRoom,

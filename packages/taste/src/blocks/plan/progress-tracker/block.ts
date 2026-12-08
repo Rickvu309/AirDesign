@@ -1,6 +1,6 @@
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import type { stepStates } from "../../../parts/status-mark.js"
+import type { stepStates } from "../../../parts/index.js"
 import { BlockPropertyError, filled, keysOf, names, text, counts } from "../../../block-props.js"
 import { defineBlock } from "../../../families/kit/define-block.js"
 

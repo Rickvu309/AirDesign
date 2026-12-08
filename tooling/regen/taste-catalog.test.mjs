@@ -29,7 +29,7 @@ const scratch = () => {
   write(`${blockFolder}/plan/agenda/block.ts`, block("agenda", "agenda"))
   write(`${blockFolder}/plan/agenda/testing/measure.ts`, `export const agenda = {}\n`)
   write(`${blockFolder}/table.ts`, `export function tableBlock() {}\n`)
-  write(`${partFolder}/bar.ts`, `export const bar = definePart({\n  name: "bar",\n})\n`)
+  write(`${partFolder}/bar/part.ts`, `export const bar = definePart({\n  name: "bar",\n})\n`)
   write(`${partFolder}/kit.ts`, `export type Part = unknown\n`)
   write(`${partVariableFolder}/bar.json`, "{}\n")
   write(blockNames, `{\n  "agenda": "agenda",\n  "zz-old": null\n}\n`)

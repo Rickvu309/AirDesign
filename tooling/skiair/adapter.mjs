@@ -80,7 +80,7 @@ function unitsOfFile() {
   for (const file of ["start-content.ts", "start-rules.ts", "placement-rules.ts"]) owned.set(src + file, starts)
   for (const { kind, name } of allUnits)
     if (kind === "part") {
-      owned.set(`${src}parts/${name}.ts`, [`part/${name}`])
+      owned.set(`${src}parts/${name}/part.ts`, [`part/${name}`])
       owned.set(`${src}testing/part-samples/${name}.ts`, [`part/${name}`])
     }
   return owned

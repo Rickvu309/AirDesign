@@ -4,7 +4,7 @@ import { asPart, keepNumberUnits, partNamesOf, type PartNode } from "../part-nod
 import { deckStyle, newDeckTheme } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import type { Group, Kit } from "./define-part.js"
-import type { directNameWidth, legendNames, seriesKeyEntryWidth } from "./legend.js"
+import type { directNameWidth, legendNames, seriesKeyEntryWidth } from "./legend/part.js"
 
 export type Part = {
   readonly name: string

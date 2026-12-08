@@ -52,8 +52,8 @@ it("rejects a part placement by a simple part", () => {
 
 it("keeps kit construction in the part registry", () => {
   const folder = new URL("./parts/", import.meta.url)
-  const offenders = readdirSync(folder)
-    .filter((file) => file.endsWith(".ts") && file !== "index.ts")
+  const offenders = readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && file !== "index.ts")
     .filter((file) => {
       const source = readFileSync(new URL(file, folder), "utf8")
       const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
@@ -62,7 +62,7 @@ it("keeps kit construction in the part registry", () => {
           ts.isImportDeclaration(node) &&
           node.importClause?.isTypeOnly !== true &&
           ts.isStringLiteral(node.moduleSpecifier) &&
-          (node.moduleSpecifier.text === "./kit.js" || node.moduleSpecifier.text === "./index.js"),
+          ["./kit.js", "./index.js", "../kit.js", "../index.js"].includes(node.moduleSpecifier.text),
       )
     })
   expect(offenders).toEqual([])
@@ -71,7 +71,7 @@ it("keeps kit construction in the part registry", () => {
 it("draws gridlines, reference lines and step lines with one rectangle builder", () => {
   const roles = ["gridline", "reference-line", "step-line"]
   const copied = roles.filter((role) => {
-    const source = readFileSync(new URL(`./parts/${role}.ts`, import.meta.url), "utf8")
+    const source = readFileSync(new URL(`./parts/${role}/part.ts`, import.meta.url), "utf8")
     const file = ts.createSourceFile(role, source, ts.ScriptTarget.Latest)
     function drawsRectangle(node: ts.Node): boolean {
       return (

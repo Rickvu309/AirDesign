@@ -10,7 +10,7 @@ import {
   type TemplateNode,
 } from "../block-tree.js"
 
-import type { LegendEntry, LegendGroups, LegendPlacement, LegendSampleSize } from "./legend.js"
+import type { LegendEntry, LegendGroups, LegendPlacement, LegendSampleSize } from "./legend/part.js"
 import type { IconPolicy } from "../styles.js"
 
 type PartSchema = Schema & { readonly emphasis: typeof emphasis }

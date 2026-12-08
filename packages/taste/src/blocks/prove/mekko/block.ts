@@ -1,4 +1,4 @@
-import type { LegendAnchor } from "../../../parts/legend.js"
+import type { LegendAnchor } from "../../../parts/index.js"
 import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../../../block-props.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type LayoutFrame, columnFrame, plotFrame } from "../../../block-tree.js"
