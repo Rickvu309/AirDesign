@@ -46,18 +46,22 @@ export function runBoundBack(
 export function boundInFold(before: Doom, after: Doom, landed: Landed): ReadonlyMap<NodeId, Bound | null> {
   const settled = new Map<NodeId, Bound | null>()
   const unbinds = !landed.writes.some((write) => restyles(before, write))
-  for (const id of new Set(landed.writes.map((write) => write.node))) {
+  const byNode = new Map<NodeId, Landed["writes"][number][]>()
+  for (const write of landed.writes) {
+    const held = byNode.get(write.node)
+    if (held === undefined) byNode.set(write.node, [write])
+    else held.push(write)
+  }
+  for (const [id, writes] of byNode) {
     const was = before.nodes.get(id)
     const now = after.nodes.get(id)
     if (was === undefined || now === undefined) continue
-    const binding = landed.writes.findLast((write) => write.node === id && write.prop === "bound")
+    const binding = writes.findLast((write) => write.prop === "bound")
     const read = before.revs.get(id)?.get("bound")
     if (binding?.base !== undefined && (read === undefined || binding.base >= read)) continue
     const held = propOf(was, "bound")
     if (held === undefined && binding === undefined) continue
-    const wrote = new Set<string>(
-      landed.writes.flatMap((write) => (write.node === id && write.prop !== "bound" ? [write.prop] : [])),
-    )
+    const wrote = new Set<string>(writes.flatMap((write) => (write.prop === "bound" ? [] : [write.prop])))
     if (binding !== undefined && binding.base === undefined && wrote.size === 0) continue
     const asked = binding === undefined ? undefined : ((binding.value ?? {}) as Bound)
     const fields = [...new Set([...Object.keys(asked ?? {}), ...Object.keys(held ?? {})])]
