@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { changedFiles } from "./git-files.mjs"
+import { changedFiles } from "../../scripts/git-files.mjs"
 
 const walk = (node, visit, names = []) => {
   if (!node || typeof node !== "object") return
@@ -126,7 +126,7 @@ export const scanCopyLiterals = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const { existing, faults } = scanCopyLiterals(root)
   console.log(`Product copy literals in tests: ${existing} (existing counted; additions refused)`)
   for (const fault of faults) console.error(fault)

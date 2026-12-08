@@ -27,6 +27,7 @@
     "apps/api/src/source-hooks.ts",
     "scripts/**/*.ts",
     "scripts/**/*.mts",
+    "tooling/source-checks/**/*.ts",
     "tests",
     "*.ts",
     "*.mts"

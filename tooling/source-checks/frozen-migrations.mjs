@@ -1,14 +1,14 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-await import("../apps/api/src/source-hooks.ts")
-const { recordFrozenMigrations } = await import("../apps/api/src/platform/frozen-migrations.ts")
-export const { migrations } = await import("../apps/api/src/platform/migrations.ts")
+await import("../../apps/api/src/source-hooks.ts")
+const { recordFrozenMigrations } = await import("../../apps/api/src/platform/frozen-migrations.ts")
+export const { migrations } = await import("../../apps/api/src/platform/migrations.ts")
 
 export const runFrozenMigrations = (argv, current = migrations, file = undefined) => {
   if (argv.length > 0) {
     throw new Error(
-      "usage: node scripts/frozen-migrations.mjs (appends unrecorded migrations only and never rewrites existing hashes)",
+      "usage: node tooling/source-checks/frozen-migrations.mjs (appends unrecorded migrations only and never rewrites existing hashes)",
     )
   }
   const { appended, total } = recordFrozenMigrations(current, file)

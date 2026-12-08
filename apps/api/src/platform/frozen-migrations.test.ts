@@ -39,7 +39,7 @@ describe("frozen migrations", () => {
     const expectedMessage =
       `Migration 3 sql differs from its recorded sha256 in apps/api/src/platform/frozen-migrations.json. ` +
       `A shipped migration must not be edited, including whitespace or formatting, because the exact sql string is hashed; ` +
-      `add a new migration with the next id (${String(nextId)}) instead, then run node scripts/frozen-migrations.mjs to record it.`
+      `add a new migration with the next id (${String(nextId)}) instead, then run node tooling/source-checks/frozen-migrations.mjs to record it.`
 
     const editedStatement = migrations.map((migration) =>
       migration.id === 3
@@ -61,7 +61,7 @@ describe("frozen migrations", () => {
     }
     expect(() => checkFrozenMigrations([...migrations, eighth])).toThrow(
       `Migration ${String(eighth.id)} is not recorded in apps/api/src/platform/frozen-migrations.json yet. ` +
-        `Run node scripts/frozen-migrations.mjs to append it.`,
+        `Run node tooling/source-checks/frozen-migrations.mjs to append it.`,
     )
   })
 
@@ -105,7 +105,7 @@ describe("frozen migrations", () => {
     expect(() => recordFrozenMigrations(editedThirdAndAppended, file)).toThrow(
       `Migration 3 sql differs from its recorded sha256 in apps/api/src/platform/frozen-migrations.json. ` +
         `A shipped migration must not be edited, including whitespace or formatting, because the exact sql string is hashed; ` +
-        `add a new migration with the next id (${String(eighth.id + 1)}) instead, then run node scripts/frozen-migrations.mjs to record it.`,
+        `add a new migration with the next id (${String(eighth.id + 1)}) instead, then run node tooling/source-checks/frozen-migrations.mjs to record it.`,
     )
     expect(readFileSync(file, "utf8")).toBe(originalText)
 

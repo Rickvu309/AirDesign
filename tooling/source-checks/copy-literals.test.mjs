@@ -127,7 +127,7 @@ const stale = 'page.getByText("Returns you to claude.ai. Uses your weekly usage.
 const replayFault = literalFaults("tests/browser/consent.spec.ts", "", stale, replayWords)[0]
 assert.match(replayFault, /Import claudeConnect.footer/)
 console.log(`031e0607 replay: ${replayFault}`)
-const migrated = fs.readFileSync(new URL("../tests/browser/consent.spec.ts", import.meta.url), "utf8")
+const migrated = fs.readFileSync(new URL("../../tests/browser/consent.spec.ts", import.meta.url), "utf8")
 const consentWords = new Map(
   [...replayWords].filter(([, owner]) => owner.export.endsWith(".footer") || owner.export === "refusedConnect"),
 )

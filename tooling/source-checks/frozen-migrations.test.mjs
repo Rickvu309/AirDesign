@@ -3,9 +3,9 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { defaultFrozenMigrationsFile, readFrozenMigrations } from "../apps/api/src/platform/frozen-migrations.ts"
+import { defaultFrozenMigrationsFile, readFrozenMigrations } from "../../apps/api/src/platform/frozen-migrations.ts"
 import { migrations, runFrozenMigrations } from "./frozen-migrations.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const scriptPath = fileURLToPath(new URL("./frozen-migrations.mjs", import.meta.url))
 
@@ -29,7 +29,7 @@ try {
   throws(
     "rejects flags such as --update",
     () => runFrozenMigrations(["--update"], migrations, copy),
-    /^usage: node scripts\/frozen-migrations\.mjs/,
+    /^usage: node tooling\/source-checks\/frozen-migrations\.mjs/,
   )
 
   same(
@@ -61,7 +61,11 @@ try {
 
   const cliFlag = spawnSync(process.execPath, [scriptPath, "--update"], { encoding: "utf8" })
   same("cli exits non-zero when given flags", cliFlag.status, 1)
-  same("cli prints usage on stderr", cliFlag.stderr.includes("usage: node scripts/frozen-migrations.mjs"), true)
+  same(
+    "cli prints usage on stderr",
+    cliFlag.stderr.includes("usage: node tooling/source-checks/frozen-migrations.mjs"),
+    true,
+  )
   console.log("frozen-migrations tests passed")
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

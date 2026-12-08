@@ -1,5 +1,5 @@
 import { copyCompilerHost, copyReaders, readersOf, unusedCopy } from "./dead-copy.mjs"
-import { importsOf } from "./related-tests.mjs"
+import { importsOf } from "../../scripts/related-tests.mjs"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { createRequire } from "node:module"
@@ -452,7 +452,7 @@ const flagValue = (argv, flag) => {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const argv = process.argv.slice(2)
   if (argv.includes("--copy")) {
     const unread = deadCopy(root)

@@ -6,7 +6,7 @@ import { parseSync } from "oxc-parser"
 
 export const webSource = "apps/web/src"
 export const appEntry = `${webSource}/main.tsx`
-export const knownFile = "scripts/screen-pages-known.json"
+export const knownFile = "tooling/source-checks/screen-pages-known.json"
 
 const source = /\.(?:tsx?|mts)$/
 const test = /\.test\.[cm]?[jt]sx?$/
@@ -240,7 +240,7 @@ export const webSources = (root) =>
   )
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../.."))
   const known = JSON.parse(fs.readFileSync(path.join(root, knownFile), "utf8")).known
   const faults = screenFaults(screenFaultReads(webSources(root)), known)
   for (const fault of faults) console.error(fault)
