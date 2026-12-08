@@ -9,7 +9,7 @@ door:
     intent-compile.ts: [compileIntent]
     intent-draft.ts: [Reading]
     intent-edit.ts: [Bake, IntentEdit, IntentSession, IntentWrites, compileIntents, intentSession, intentWrites]
-    intent-look.ts: [lineIcon, uniformAlign, uniformColor]
+    intent-look.ts: [uniformAlign, uniformColor]
     intent-place.ts: [contentAreaOf]
     intent-read.ts: [Direction, Intent, IntentRefusal, intentsSchema, lookNames, readIntent]
     intent-reorder.ts: [reorderWrites]

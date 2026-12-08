@@ -75,6 +75,7 @@ export { type IntentBox, type IntentFill, type IntentGradient, type IntentLook }
 export { slideLookFields } from "./intent-slide-look.js"
 export {
   type LayerKind,
+  type LookField,
   type LookVerb,
   type NodeKind,
   layerKinds,
@@ -82,6 +83,8 @@ export {
   nodeKinds,
   unfitField,
 } from "./kind-fields.js"
+export { lineIcon } from "./kind-icon.js"
+export { type TableKind, inKindTable, kindRecord, kinds, ownsArt } from "./kinds.js"
 export { languageField } from "./language.js"
 export { kindOf } from "./layer-kind.js"
 export {

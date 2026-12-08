@@ -3,7 +3,8 @@ import { type Draft, type Values, Stop, fitKind, living, put, stop } from "./int
 import { kindOf } from "../model/index.js"
 import type { NodeKind } from "../model/index.js"
 import { insertLinkedRun } from "../model/index.js"
-import { askedArrow, iconName, labelOfLook, layoutOf, lineIcon, surfaceOf, textOfLook } from "./intent-look.js"
+import { askedArrow, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
+import { inKindTable, kindRecord, ownsArt } from "../model/index.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "../model/index.js"
@@ -62,7 +63,10 @@ function setEverySlide(draft: Draft, intent: SetIntent, role: string): void {
 
 function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | undefined {
   const geometry = propOf(node, "geometry")
-  if (intent.icon !== undefined && geometry?.kind === "icon") return { kind: "icon", name: iconName(intent.icon) }
+  if (inKindTable(geometry)) {
+    const shape = kindRecord(geometry.kind).update(geometry, intent).geometry
+    return shape === undefined ? undefined : ({ kind: geometry.kind, ...shape } as Geometry)
+  }
   if (geometry?.kind === "path" && (intent.d !== undefined || intent.fillStroke !== undefined)) {
     return {
       ...geometry,
@@ -93,11 +97,11 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
   }
 }
 
-function familyPaint(node: Node, intent: SetIntent): SetIntent {
+function kindLook(node: Node, intent: SetIntent): SetIntent {
   const geometry = propOf(node, "geometry")
-  if (intent.icon === undefined || intent.stroke !== undefined || geometry?.kind !== "icon") return intent
-  const line = lineIcon(intent.icon)
-  return line === lineIcon(geometry.name) ? intent : { ...intent, stroke: line ? "accent1" : "none" }
+  if (!inKindTable(geometry)) return intent
+  const look = kindRecord(geometry.kind).update(geometry, intent).look
+  return look === undefined ? intent : { ...intent, ...look }
 }
 
 export function compileSet(draft: Draft, given: SetIntent): void {
@@ -105,7 +109,7 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     stop("shape", undefined, "insert", "needs", { code: "needs-text" })
   if (given.target.startsWith("*.")) return setEverySlide(draft, given, given.target.slice(2))
   const node = targetNode(draft, given.target)
-  const intent = familyPaint(node, given)
+  const intent = kindLook(node, given)
   if (node.type !== "slide" && node.type !== "frame" && node.type !== "shape")
     stop("shape", node.id, "target", "form", { code: "copyable-node" })
   fitKind("update", kindOf(node) as NodeKind, intent, node.id)
@@ -122,8 +126,7 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     effects: propOf(node, "effects"),
   }
   const geometry = propOf(node, "geometry")
-  const stroked =
-    geometry?.kind === "line" || geometry?.kind === "icon" || geometry?.kind === "path" ? "center" : "inside"
+  const stroked = geometry?.kind === "line" || geometry?.kind === "path" || ownsArt(geometry) ? "center" : "inside"
   const current = now.text
   if (intent.insert !== undefined && intent.text !== undefined)
     stop("shape", node.id, "insert", "form", { code: "insert-or-text" })

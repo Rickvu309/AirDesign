@@ -1,4 +1,5 @@
 import { type NodeId, readNodeId } from "./ids.js"
+import { type TableGeometry, kinds, tableKinds } from "./kinds.js"
 import { type Px, px } from "./paint.js"
 import {
   type Reader,
@@ -35,7 +36,7 @@ export type Geometry =
   | { readonly kind: "ellipse" }
   | { readonly kind: "preset"; readonly name: string; readonly adjust?: readonly number[] }
   | { readonly kind: "path"; readonly d: string; readonly fillStroke?: boolean }
-  | { readonly kind: "icon"; readonly name: string }
+  | TableGeometry
   | {
       readonly kind: "line"
       readonly start: End
@@ -57,12 +58,16 @@ const readEnd: Reader<End> = oneOf<End>(
 
 const readArrow = literal<Arrow>(lineArrowheads)
 
+const tableReaders = Object.fromEntries(tableKinds.map((kind) => [kind, kinds[kind].geometry])) as {
+  readonly [K in keyof typeof kinds]: (typeof kinds)[K]["geometry"]
+}
+
 export const readGeometry: Reader<Geometry> = variant("kind", {
   rect: object({}),
   ellipse: object({}),
   preset: object({ name: matching(/^[A-Za-z0-9]+$/, 40) }, { adjust: list(finite(-1_000_000, 1_000_000), 12) }),
   path: object({ d: readPathData }, { fillStroke: boolean }),
-  icon: object({ name: matching(/^[a-z0-9-]+\/[a-z0-9-]+$/, 80) }),
+  ...tableReaders,
   line: object(
     {
       start: readEnd,

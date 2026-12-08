@@ -1,19 +1,9 @@
 import type { Intent, IntentLook } from "./intent-read.js"
 import type { LayerKind } from "../model/index.js"
+import { type TableKind, kindRecord } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
-import {
-  askedArrow,
-  iconName,
-  lineIcon,
-  labelOfLook,
-  layoutOf,
-  solid,
-  surfaceOf,
-  textOfLook,
-  turnOf,
-  type Now,
-} from "./intent-look.js"
+import { askedArrow, labelOfLook, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
 import type { StartRules } from "./start-rules.js"
 import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
@@ -233,21 +223,20 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
   create(draft, "shape", card, { ...picture, box: { ...zeroBox, x: inset, y: inset, w: box.w, h: box.h } })
 }
 
-function addIcon(draft: Draft, parent: Node, intent: Add): void {
-  if (intent.icon === undefined) stop("shape", undefined, "icon", "missing", { code: "named-icon" })
-  const area = areaFor(draft, parent, intent.box)
-  const { iconSide, strokeWeight } = defaultsOf(draft)
-  const side = Math.min(iconSide, area.w, area.h)
-  const box = givenBox(intent, { ...area, w: side }, side)
-  const weight = Math.max(strokeWeight, Math.round(Math.min(box.w, box.h) / draft.placement.iconStrokeDivisor))
-  const name = iconName(intent.icon)
-  const look = lineIcon(name)
-    ? { ...intent, stroke: intent.stroke ?? "accent1", strokeWidth: intent.strokeWidth ?? weight }
-    : intent
-  create(draft, "shape", parent.id, {
-    ...surfaced(draft, look, {}, "center"),
-    box,
-    geometry: { kind: "icon", name },
+function addTableKind(draft: Draft, parent: Node, intent: Add, kind: TableKind): void {
+  kindRecord(kind).insert({
+    look: intent,
+    area: () => areaFor(draft, parent, intent.box),
+    defaults: defaultsOf(draft),
+    placement: draft.placement,
+    box: (area, h) => givenBox(intent, area, h),
+    place: (look, box, shape) =>
+      void create(draft, "shape", parent.id, {
+        ...surfaced(draft, look, {}, "center"),
+        box,
+        geometry: { kind, ...shape } as Geometry,
+      }),
+    refuse: (field, fault, expect) => stop("shape", undefined, field, fault, expect),
   })
 }
 
@@ -273,7 +262,7 @@ function compileKind(draft: Draft, parent: Node, slide: Node, intent: Add, start
       return addFrame(draft, parent, intent)
     case "picture":
       return addPicture(draft, parent, intent)
-    case "icon":
-      return addIcon(draft, parent, intent)
+    default:
+      return addTableKind(draft, parent, intent, intent.kind)
   }
 }

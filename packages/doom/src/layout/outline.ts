@@ -1,4 +1,5 @@
 import { presetOutline } from "./preset-geometry.js"
+import { inKindTable } from "../model/index.js"
 import type { Resolved } from "../model/index.js"
 
 type Line = Extract<NonNullable<Resolved["geometry"]>, { kind: "line" }>
@@ -48,7 +49,7 @@ export function outlineOf(node: Resolved): Outline {
   }
   if (geometry.kind === "path") return { fill: geometry.d, stroke: [geometry.d] }
   if (geometry.kind === "line") return { fill: null, stroke: [routePath(geometry)] }
-  if (geometry.kind === "icon") return nothing
+  if (inKindTable(geometry)) return nothing
   const paths = presetOutline(geometry.name, w, h, geometry.adjust)
   if (paths === null) {
     const d = roundedRectPath(w, h, node.radius)

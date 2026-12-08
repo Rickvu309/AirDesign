@@ -11,7 +11,7 @@ import { type Field, choice, field, flag, number, string } from "../model/index.
 import { innerShadowFields } from "../model/index.js"
 import { slideLookFields } from "../model/index.js"
 import { idSchema, readAfter, readGroup, readId } from "../model/index.js"
-import { type LayerKind, type NodeKind, layerKinds, nodeKinds } from "../model/index.js"
+import { type LayerKind, type LookField, type NodeKind, layerKinds, nodeKinds } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import type { TreeNode } from "../history/index.js"
 import {
@@ -124,7 +124,7 @@ const boxSides = { x: px(), y: px(), w: size, h: size }
 
 type LookFields = { readonly [K in keyof IntentLook]-?: Field<Exclude<IntentLook[K], undefined>> }
 
-const lookFields: LookFields = {
+const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   language: languageField,
   d: field(
     {
