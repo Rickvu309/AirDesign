@@ -1,0 +1,271 @@
+{
+  "purposes": {
+    "measure": {
+      "says": [
+        "revenue",
+        "sales",
+        "cost",
+        "spend",
+        "expense",
+        "price",
+        "margin",
+        "profit",
+        "ebitda",
+        "income",
+        "earnings",
+        "churn",
+        "users",
+        "signups",
+        "subscribers",
+        "traffic",
+        "visitors",
+        "headcount",
+        "conversion",
+        "retention",
+        "volume",
+        "orders",
+        "bookings",
+        "arr",
+        "mrr",
+        "nps",
+        "rate",
+        "metric",
+        "kpi",
+        "percent",
+        "percentage",
+        "growth",
+        "salary",
+        "satisfaction",
+        "roi"
+      ],
+      "needs": ["prove"]
+    },
+    "across-categories": {
+      "says": [
+        "region",
+        "country",
+        "market",
+        "department",
+        "product",
+        "segment",
+        "channel",
+        "category",
+        "group",
+        "store",
+        "branch",
+        "rep",
+        "competitor",
+        "division",
+        "city"
+      ],
+      "evidence": [
+        "One measure for named groups",
+        "Two readings for each group",
+        "Survey responses or category counts for two groups",
+        "Rates or shares by region",
+        "Several totals split into the same parts",
+        "A distribution, crossed categories or cohort retention"
+      ]
+    },
+    "over-time": {
+      "says": [
+        "month",
+        "monthly",
+        "quarter",
+        "quarterly",
+        "year",
+        "yearly",
+        "annual",
+        "week",
+        "weekly",
+        "daily",
+        "trend",
+        "since",
+        "grew",
+        "grow",
+        "period",
+        "ytd",
+        "yoy",
+        "decade"
+      ],
+      "jobs": ["trend"],
+      "evidence": [
+        "One value for each time period",
+        "Exact figures, budgets or capacity by period",
+        "Staffing demand and capacity by period"
+      ]
+    },
+    "part-of-whole": {
+      "says": [
+        "share",
+        "split",
+        "breakdown",
+        "mix",
+        "makeup",
+        "composition",
+        "portion",
+        "proportion",
+        "part",
+        "whole",
+        "total"
+      ],
+      "evidence": [
+        "One total divided into categories or units",
+        "Several totals split into the same parts",
+        "A share or count out of a whole",
+        "Volumes, their parts or a related rate over time"
+      ]
+    },
+    "relationship": {
+      "says": ["relationship", "correlation", "correlate", "predict", "versus"],
+      "evidence": ["Two or three measures that position each item"]
+    },
+    "ranking": {
+      "says": ["rank", "ranking", "top", "biggest", "largest", "highest", "lowest", "league", "leader"],
+      "evidence": ["One measure for named groups", "Two checkpoints or ranks over time"]
+    },
+    "offer": {
+      "says": ["pricing", "package", "tier", "edition", "subscription", "offer", "bundle"],
+      "evidence": ["Levels of an offer or positions on one scale"]
+    },
+    "against-target": {
+      "says": ["target", "quota", "actual", "benchmark"],
+      "evidence": ["One figure and its benchmark or limits", "Two readings for each group"]
+    },
+    "drivers": {
+      "says": ["driver", "drove", "drive", "why", "reason", "cause", "bridge"],
+      "evidence": ["A result and its measured or possible drivers", "Two totals and the changes between them"]
+    },
+    "distribution": {
+      "says": [
+        "distribution",
+        "spread",
+        "range",
+        "variation",
+        "outlier",
+        "median",
+        "average",
+        "typical",
+        "uncertainty"
+      ],
+      "evidence": [
+        "Estimates with uncertainty or distributions",
+        "A distribution, crossed categories or cohort retention"
+      ]
+    },
+    "breakdown": {
+      "says": ["framework", "model", "factor", "element"],
+      "jobs": ["breakdown"]
+    },
+    "process": {
+      "says": [
+        "step",
+        "process",
+        "flow",
+        "workflow",
+        "procedure",
+        "stage",
+        "journey",
+        "lifecycle",
+        "pipeline",
+        "onboarding",
+        "handoff",
+        "sequence",
+        "travel",
+        "move"
+      ],
+      "jobs": ["process"]
+    },
+    "structure": {
+      "says": [
+        "structure",
+        "hierarchy",
+        "org",
+        "organisation",
+        "organization",
+        "reports",
+        "layer",
+        "stack",
+        "tree",
+        "level",
+        "component",
+        "architecture",
+        "nested"
+      ],
+      "evidence": [
+        "Reporting lines, owners or handoffs",
+        "Nested, stacked or ranked levels",
+        "Components and the calls between them",
+        "Parent goals, hypotheses or connected concepts",
+        "A system and the people or systems outside it"
+      ]
+    },
+    "schedule": {
+      "says": [
+        "when",
+        "date",
+        "schedule",
+        "deadline",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "h1",
+        "h2",
+        "launch",
+        "timeline",
+        "milestone"
+      ],
+      "jobs": ["timeline"]
+    },
+    "people": {
+      "says": ["people", "team", "founder", "leadership", "staff", "employee", "member", "person", "who"],
+      "jobs": ["team"]
+    },
+    "voice": {
+      "says": ["quote", "testimonial", "said", "say", "feedback", "voice", "interview", "press"],
+      "jobs": ["quote"]
+    },
+    "showcase": {
+      "says": ["photo", "picture", "image", "screen", "screenshot", "app", "demo", "logo", "map", "example"],
+      "jobs": ["showcase"]
+    },
+    "decision": {
+      "says": ["decide", "decision", "approve", "recommend", "choose", "choice", "pick", "select", "should"],
+      "jobs": ["recommendation"]
+    },
+    "headline": {
+      "says": ["headline", "kpi", "glance", "status", "number", "figure"],
+      "jobs": ["key-number"]
+    },
+    "opening": {
+      "says": ["open", "opening", "cover", "intro", "introduce", "message", "problem"],
+      "jobs": ["title"]
+    },
+    "outline": {
+      "says": ["agenda", "outline", "topic", "cover", "objective", "question", "faq"],
+      "jobs": ["agenda"]
+    },
+    "comparison": {
+      "says": ["compare", "comparison", "versus", "vs", "option", "alternative", "against"],
+      "jobs": ["comparison"]
+    }
+  },
+  "lifts": {
+    "style": [
+      "look",
+      "style",
+      "theme",
+      "colour",
+      "color",
+      "font",
+      "typeface",
+      "palette",
+      "brand",
+      "dark",
+      "light",
+      "feel"
+    ],
+    "guide": ["rule", "guide", "guidance", "advice", "tip", "write", "writing", "check", "avoid", "mistake", "sure"]
+  }
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { type FindKind, findUnits } from "./find.js"
+import { blockDefinitions } from "./block-names.js"
+import { closeOf, type FindKind, findIndex, findScored } from "./find.js"
 import afterTuning from "./find-asks/after-tuning.json" with { type: "json" }
 import heldOut from "./find-asks/held-out.json" with { type: "json" }
 import reviewed from "./find-asks/reviewed.json" with { type: "json" }
@@ -8,31 +9,53 @@ import tuned from "./find-asks/tuned.json" with { type: "json" }
 
 type Ask = { readonly ask: string; readonly kind?: string; readonly want: readonly string[] }
 
+const hitsFor = ({ ask, kind }: Ask) => findScored(ask, kind as FindKind | undefined).slice(0, 5)
+
 function placed(asks: readonly Ask[]) {
-  const at = asks.map(({ ask, kind, want }) => {
-    const names = findUnits(ask, kind as FindKind | undefined)
+  const at = asks.map((each) => {
+    const names = hitsFor(each)
       .slice(0, 3)
-      .map((unit) => unit.name)
-    if (want.length === 0) return names.length === 0 ? 0 : -1
-    return names.findIndex((name) => want.includes(name))
+      .map(({ unit }) => unit.name)
+    if (each.want.length === 0) return names.length === 0 ? 0 : -1
+    return names.findIndex((name) => each.want.includes(name))
   })
   return { first: at.filter((each) => each === 0).length, topThree: at.filter((each) => each >= 0).length }
 }
 
 describe("find on asks kept apart", () => {
   it("places the author's tuned asks", () => {
-    expect(placed(tuned)).toEqual({ first: 74, topThree: 81 })
+    expect(placed(tuned)).toEqual({ first: 77, topThree: 81 })
   })
 
   it("places the author's asks written after tuning", () => {
-    expect(placed(afterTuning)).toEqual({ first: 17, topThree: 19 })
+    expect(placed(afterTuning)).toEqual({ first: 18, topThree: 19 })
   })
 
   it("places the first reviewer's asks", () => {
-    expect(placed(reviewed)).toEqual({ first: 42, topThree: 52 })
+    expect(placed(reviewed)).toEqual({ first: 43, topThree: 58 })
   })
 
   it("places the held-out asks no ranking change was tuned on", () => {
-    expect(placed(heldOut)).toEqual({ first: 40, topThree: 51 })
+    expect(placed(heldOut)).toEqual({ first: 51, topThree: 63 })
+  })
+
+  it("puts a unit of the wrong need first with a clear margin only for the asks it names", () => {
+    const needs = new Map(
+      findIndex().units.map(({ unit }) => [
+        unit.name,
+        unit.kind === "block" ? blockDefinitions.get(unit.name)!.need : unit.kind,
+      ]),
+    )
+    const sure = [...tuned, ...afterTuning, ...reviewed, ...heldOut].flatMap((each: Ask) => {
+      const hits = hitsFor(each)
+      const [top] = hits
+      if (top === undefined || each.want.length === 0 || closeOf(hits) > 1) return []
+      const wanted = new Set(each.want.map((name) => needs.get(name)))
+      return wanted.has(needs.get(top.unit.name)) ? [] : [`${each.ask}: ${top.unit.name}`]
+    })
+    expect(sure).toEqual([
+      "make sure the numbers add up: waffle",
+      "how long support tickets take to close: lesson-plan",
+    ])
   })
 })

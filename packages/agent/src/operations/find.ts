@@ -1,5 +1,5 @@
 import { bytesOf } from "@airdesign/doom"
-import { findKinds, type FindKind, findUnits } from "@airdesign/taste"
+import { closeOf, findKinds, type FindKind, findScored } from "@airdesign/taste"
 
 import { told } from "../answer.js"
 import { foundBytes, foundShown } from "../budget.js"
@@ -30,13 +30,13 @@ export const find = defineOperation({
         }),
       )
     if (kind !== undefined && !isKind(kind)) return { found: [], more: 0, next: otherKind(kind) }
-    const units = findUnits(query, kind)
-    if (units.length === 0) return { found: [], more: 0, next: kitNext }
-    const found: (typeof units)[number][] = []
-    for (const unit of units.slice(0, foundShown)) {
-      if (bytesOf(JSON.stringify([...found, unit])) > foundBytes) break
-      found.push(unit)
+    const hits = findScored(query, kind)
+    if (hits.length === 0) return { found: [], more: 0, next: kitNext }
+    const shown: (typeof hits)[number][] = []
+    for (const hit of hits.slice(0, foundShown)) {
+      if (bytesOf(JSON.stringify([...shown, hit].map(({ unit }) => unit))) > foundBytes) break
+      shown.push(hit)
     }
-    return { found, more: units.length - found.length }
+    return { found: shown.map(({ unit }) => unit), close: closeOf(shown), more: hits.length - shown.length }
   },
 })
