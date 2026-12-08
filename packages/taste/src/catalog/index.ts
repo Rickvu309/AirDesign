@@ -19,6 +19,7 @@ import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
+import { limitOf } from "./block-room.js"
 import { newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
@@ -285,14 +286,6 @@ type Choice = { readonly tree: TreeNode; readonly laid?: Measured; readonly leve
 
 function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
-}
-
-function limitOf(fills: Definition["fills"], variables: Variables) {
-  const [w, h, name] =
-    fills === "slide"
-      ? ["layout.slide.w", "layout.slide.h", "the slide"]
-      : ["layout.region.body.w", "layout.region.body.h", "a slide's body"]
-  return { w: Number(variables[w]), h: Number(variables[h]), name }
 }
 
 function faultIn(

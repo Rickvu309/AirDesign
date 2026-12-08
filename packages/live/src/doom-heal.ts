@@ -1,5 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
+import type { Synced } from "./doom-deck-types.js"
+import { offline } from "./doom-reach.js"
 
 export const restyling = (before: doom.Doom, edit: Pick<doom.Edit, "writes">): boolean =>
   edit.writes.some((write) => before.nodes.get(write.node)?.type === "deck" && doom.restyles(write.prop))
@@ -22,4 +24,52 @@ export function healWrites(fold: doom.Doom): readonly doom.Write[] {
     return bound === undefined || base === undefined ? [] : [{ node, prop: "bound", value: bound, base }]
   })
   return rebound.length === 0 ? [] : [...rebound, ...kept]
+}
+
+type Sent = { readonly ok: true; readonly rev: number } | { readonly ok: false }
+
+export type HealBy = {
+  readonly server: () => doom.Doom
+  readonly edits: () => boolean
+  readonly send: (edit: doom.Edit) => Promise<Sent>
+  readonly once: () => string
+  readonly author: doom.Author
+  readonly reach: (rev: number) => Promise<boolean>
+  readonly catchUp: () => Promise<unknown>
+  readonly thrown: (once: string, error: unknown) => Synced
+}
+
+export function healerOf(by: HealBy) {
+  let due = false
+  let tries = 0
+  const owe = () => {
+    due = true
+    tries = 0
+  }
+  return {
+    due: () => due,
+    folded: (before: doom.Doom, edit: doom.Edit) => (restyling(before, edit) ? owe() : undefined),
+    reopened: (before: doom.Doom, after: doom.Doom) => (restyled(before, after) ? owe() : undefined),
+    async heal(): Promise<Synced | undefined> {
+      due = false
+      const fold = by.server()
+      const writes = by.edits() ? healWrites(fold) : []
+      if (writes.length === 0) return undefined
+      const edit: doom.Edit = { once: by.once(), author: by.author, writes, readBase: fold.rev }
+      let answer
+      try {
+        answer = await by.send(edit)
+      } catch (error) {
+        due = true
+        return by.thrown(edit.once, error)
+      }
+      if (answer.ok) return (await by.reach(answer.rev).catch(() => false)) ? undefined : offline
+      tries += 1
+      if (tries < 3) {
+        due = true
+        await by.catchUp().catch(() => undefined)
+      }
+      return undefined
+    },
+  }
 }

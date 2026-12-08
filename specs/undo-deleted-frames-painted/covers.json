@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "43728bf18c54",
-      "blob": "a0545a504e094d741ee887c9b4516c4930acd3da"
+      "digest": "a39af3a1d4a5",
+      "blob": "2fb6582c34afe0123bdd6ff6cf8a46eef42a3019"
     },
     {
       "file": "packages/live/src/doom-steps.ts",
@@ -46,8 +46,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
-      "digest": "ac178da6edf3",
-      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
+      "digest": "d1921300e79f",
+      "blob": "a59ae98e9abc6116e644a2277c27f0e6e5dbce7d"
     }
   ]
 }

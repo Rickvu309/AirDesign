@@ -15,9 +15,9 @@
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
-      "names": ["guardRun", "landEdit", "protect"],
-      "digest": "5b6b00b6a0b6",
-      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
+      "names": ["landEdit", "protect"],
+      "digest": "5a0f52160b04",
+      "blob": "a59ae98e9abc6116e644a2277c27f0e6e5dbce7d"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
@@ -42,6 +42,12 @@
       "names": ["intentSession"],
       "digest": "e37081575dfb",
       "blob": "e566d3c9bea66786f65e4f9cbc0d3c72eed81b77"
+    },
+    {
+      "file": "packages/doom/src/history/run-guard.ts",
+      "names": ["guardRun"],
+      "digest": "7b39158ee8c0",
+      "blob": "9b6d96526b050f36d1d7bf0ad3eb3f48d178961c"
     }
   ]
 }
