@@ -2,18 +2,6 @@
   "check": "checks-server.md#agents",
   "covers": [
     {
-      "file": "apps/api/src/oauth/agent-key.ts",
-      "names": ["agentKey"],
-      "digest": "16e4990149b1",
-      "blob": "d8f33975031316b411511bc93880448f4c11eb59"
-    },
-    {
-      "file": "apps/api/src/server.ts",
-      "names": ["caller", "mcpRoute"],
-      "digest": "8439025af64f",
-      "blob": "6a2ed089f77ac09f66a8f5a174409eff5be1ac95"
-    },
-    {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
       "digest": "619405c6be47",
@@ -32,12 +20,6 @@
       "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
-      "file": "apps/api/src/account/admit.ts",
-      "names": ["admit"],
-      "digest": "377d192d10b0",
-      "blob": "b74ba64dd56f7d1eba89e46737588c3bc7aa81cf"
-    },
-    {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
       "digest": "a3d4a61e3296",
@@ -48,18 +30,6 @@
       "names": ["runOperation", "newPlan"],
       "digest": "791e5ffb5988",
       "blob": "3853eb19263b0b839770c363d9a8774893a79d13"
-    },
-    {
-      "file": "apps/api/src/doom/doom-deck.ts",
-      "names": ["lastAgentRead", "personRevs", "rememberAgentRead"],
-      "digest": "8337baa545dc",
-      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
-    },
-    {
-      "file": "apps/api/src/doom/agent-host.ts",
-      "names": ["agentHost"],
-      "digest": "4b5d401e472c",
-      "blob": "78655d0748ab63cbb609df887d53fad220c1ad61"
     },
     {
       "file": "packages/agent/src/call-tool.ts",

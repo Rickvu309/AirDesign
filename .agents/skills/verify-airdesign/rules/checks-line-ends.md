@@ -2,7 +2,7 @@
 
 ## line-ends
 
-Across two tabs, no line end names a deleted shape, every delete lands, and an undo puts a freed end back on its shape. A freed end may land a few pixels from where the other tab saw it; the owner accepts that. Leaves out frames, a removal and undo queued together, and agent runs.
+Across two tabs, no line end names a deleted shape, every delete lands, and an undo puts a freed end back on its shape. A freed end may land a few pixels from where the other tab saw it; the owner accepts that. Leaves out frames, an attached layer deeper inside a moved layer (`lost-ends.property.test.ts`, `freed-where-painted.property.test.ts`), a removal and undo queued together, and agent runs.
 
 Known limits:
 
