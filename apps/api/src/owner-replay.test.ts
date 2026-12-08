@@ -131,6 +131,7 @@ describe("only a deck's members act on it", () => {
           { action: "Exchange", account: "b" },
           { action: "TokenCall", account: "b", generation: 1, deck: "deckA" },
           { action: "TokenCall", account: "b", generation: 1, deck: "deckB" },
+          { action: "CookieCall", account: "a", deck: "deckB", tool: "read" },
           { action: "TokenCall", account: "b", generation: 1, deck: "deckB", claim: "a" },
           { action: "ReplayRotated", account: "a" },
           { action: "TokenRefused", account: "a", generation: 2, deck: "deckA" },
