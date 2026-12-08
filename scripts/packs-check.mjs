@@ -21,7 +21,7 @@ const rootMessage = (message) => {
 }
 
 const budgetMessage = (item) =>
-  `${item.message}; or, when a feature needs the names, raise max_public_names in ${item.file} and say why in the pull request body (scripts/packs-check.rule.md)`
+  `${item.message}; when a feature needs the names, say why in the pull request body (scripts/packs-check.rule.md)`
 
 const messageOf = (item) => {
   if (item.rule === "layout" && item.fromPack === ".") return rootMessage(item.message)
