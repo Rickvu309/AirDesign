@@ -96,6 +96,7 @@ async function namedImage(
   kept: Kept,
 ): Promise<NamedImage> {
   if (/^[0-9a-f]{64}$/.test(name)) {
+    if (images.originals === undefined) return { ok: false, refusal: "store" }
     const size = await storedPixelSize(db, deck, name, images.originals)
     return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...size }
   }

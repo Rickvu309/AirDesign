@@ -43,6 +43,11 @@ export async function pictureSizes(
         : [],
     ),
   )
-  const unread = new Set(assets.filter((asset) => found.get(asset)?.ok !== true))
-  return { sizes, unread, unchecked: false }
+  const gone = (asset: string) => {
+    const image = found.get(asset)
+    return image !== undefined && !image.ok && image.refusal === "absent"
+  }
+  const unread = new Set(assets.filter(gone))
+  const unchecked = assets.some((asset) => found.get(asset)?.ok !== true && !gone(asset))
+  return { sizes, unread, unchecked }
 }

@@ -19,7 +19,7 @@ const large = "b".repeat(64)
 const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
 const blank = () => doom.doomFromTree({ theme: themeOf("consulting"), slides: [{ children: [] }] }).doom
 
-function agent(start: () => doom.Doom = blank, blind: readonly string[] = []) {
+function agent(start: () => doom.Doom = blank, blind: readonly string[] = [], miss: "absent" | "store" = "absent") {
   const decks = memoryDecks(start)
   const seeing: DeckHost = {
     ...decks,
@@ -30,7 +30,7 @@ function agent(start: () => doom.Doom = blank, blind: readonly string[] = []) {
           (name) =>
             [
               name,
-              name === large ? { ok: true, asset: name, width: 2400, height: 1800 } : { ok: false, refusal: "absent" },
+              name === large ? { ok: true, asset: name, width: 2400, height: 1800 } : { ok: false, refusal: miss },
             ] as const,
         ),
       ),
@@ -91,6 +91,15 @@ describe("findings never answers clean for what it did not see", () => {
     const { run, deck } = agent(photo, ["images"])
     const found = (await run("findings()", (await deck()).id)).result as Found
     expect(found.clean).toBe(false)
+    expect(found.checked).not.toContain("pictures")
+    expect(found.note).toContain("Pictures went unchecked")
+  })
+
+  it("does not call a picture missing when the store failed to answer, and does not call the deck clean", async () => {
+    const { run, deck } = agent(photo, [], "store")
+    const found = (await run("findings()", (await deck()).id)).result as Found
+    expect(found.clean).toBe(false)
+    expect(found.findings.map((each) => each.code)).not.toContain("missing-image")
     expect(found.checked).not.toContain("pictures")
     expect(found.note).toContain("Pictures went unchecked")
   })

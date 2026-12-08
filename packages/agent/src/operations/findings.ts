@@ -37,7 +37,7 @@ const layoutChecks = "overflow, overlap, off-slide, small text, broken and lone 
 const pictureChecks = "pictures, "
 const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
-  pictures: "Pictures went unchecked: this server cannot read picture files.",
+  pictures: "Pictures went unchecked: the server could not read picture files.",
 }
 const ownChecks = "icons, and colours, type sizes and fonts off the deck's own"
 
