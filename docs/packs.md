@@ -305,7 +305,6 @@ flowchart TD
   p_packages_doom --> p_packages_doom_src_starts
   p_packages_doom --> p_packages_doom_src_media
   p_packages_doom --> p_packages_doom_src_redact
-  p_packages_doom --> p_packages_doom_src_instances
   p_packages_doom_src_findings --> p_packages_doom_src_layout
   p_packages_doom_src_findings --> p_packages_doom_src_model
   p_packages_doom_src_history --> p_packages_doom_src_layout
@@ -382,7 +381,7 @@ flowchart TD
 | `docs` | none | none | none | none | every pack |
 | `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom | none | every pack |
 | `packages/catalog` | model | src/index.ts, src/icon-names.ts, src/icon-search.ts, src/testing/icon-corpus.ts, src/undo-copy.ts | none | none | every pack |
-| `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/starts, packages/doom/src/media, packages/doom/src/redact, packages/doom/src/instances | none | every pack |
+| `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/starts, packages/doom/src/media, packages/doom/src/redact | none | every pack |
 | `packages/doom/src/findings` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/history` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/instances` | none | index.ts | packages/doom/src/model | none | every pack; folder private |

@@ -52,11 +52,6 @@ same(
   adapter.reach(["packages/taste/src/blocks/plan/agenda/block.ts"]),
   ["block/agenda", ...starts].sort(),
 )
-same(
-  "a block's definition file reaches that block and the slide starts, which place blocks",
-  adapter.reach(["packages/taste/src/blocks/state/statement/block.json"]),
-  ["block/statement", ...starts].sort(),
-)
 same("a kit piece reaches itself", adapter.reach(["packages/taste/files/procedures/kit/cloud-zone.json"]), [
   "kit/cloud-zone",
 ])

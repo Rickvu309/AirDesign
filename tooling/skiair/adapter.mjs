@@ -50,8 +50,6 @@ const registries = new Set(
   ].map((file) => src + file),
 )
 
-const dataBlock = /^packages\/taste\/src\/blocks\/[^/]+\/[^/]+\/block\.json$/
-
 const sourceFiles = (folder) =>
   readdirSync(path.join(repo, folder), { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".ts") && !notDrawn.test(entry.name))
@@ -78,12 +76,6 @@ function unitsOfFile() {
   for (const file of sourceFiles(`${src}blocks`))
     for (const [, name] of readFileSync(path.join(repo, file), "utf8").matchAll(/defineBlock\(\{\s*name: "([^"]+)"/g))
       if (byId.has(`block/${name}`)) owned.set(file, [...(owned.get(file) ?? []), `block/${name}`])
-  for (const entry of readdirSync(path.join(repo, `${src}blocks`), { recursive: true, withFileTypes: true })) {
-    const file = path.relative(repo, path.join(entry.parentPath, entry.name))
-    if (!entry.isFile() || !dataBlock.test(file)) continue
-    const { definition } = JSON.parse(readFileSync(path.join(repo, file), "utf8"))
-    if (byId.has(`block/${definition}`)) owned.set(file, [`block/${definition}`])
-  }
   const starts = allUnits.filter(({ kind }) => kind === "start").map(({ id }) => id)
   for (const file of ["start-content.ts", "start-rules.ts", "placement-rules.ts"]) owned.set(src + file, starts)
   for (const { kind, name } of allUnits)
@@ -128,7 +120,7 @@ function reachOne(file) {
   if (notDrawn.test(file)) return []
   if (drawsAll.some((each) => file.startsWith(each))) return everything
   if (!file.startsWith(taste) || file.startsWith(`${taste}gold/`)) return []
-  if (file.startsWith(src)) return file.endsWith(".ts") || dataBlock.test(file) ? sourceReach(file) : everything
+  if (file.startsWith(src)) return file.endsWith(".ts") ? sourceReach(file) : everything
   const kit = /^packages\/taste\/files\/procedures\/kit\/([^/]+)\.json$/.exec(file)
   if (kit !== null) return [`kit/${kit[1]}`]
   const variables = testing.variablesOfFile(file)

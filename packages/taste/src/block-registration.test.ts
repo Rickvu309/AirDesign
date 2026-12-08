@@ -8,7 +8,7 @@ import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
 
 const moduleFiles = (folder: string) =>
   readdirSync(new URL(folder, import.meta.url))
-    .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && file !== "index.ts")
+    .filter((file) => file.endsWith(".ts") && file !== "index.ts")
     .map((file) => `${folder}${file}`)
 
 const blockFolderFiles = (name: string) =>
@@ -89,11 +89,6 @@ describe("block registration", () => {
     const names = listed.map(({ name }) => name)
     expect(listed.filter((block) => block.need !== need).map(({ name }) => name)).toEqual([])
     expect(names).toEqual(inNameOrder(names))
-  })
-
-  it("gives every block, written as code or as a definition file, a name no other block holds", () => {
-    const names = definitions.map(({ name }) => name)
-    expect(names.filter((name, at) => names.indexOf(name) !== at)).toEqual([])
   })
 
   it("lists every measures file in the list of its block's need", async () => {

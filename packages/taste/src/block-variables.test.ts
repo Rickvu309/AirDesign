@@ -27,11 +27,7 @@ for (const need of new Set(definitions.map(({ need }) => need))) {
   const folder = new URL(`./blocks/${need}/`, import.meta.url)
   if (!existsSync(folder)) continue
   for (const file of readdirSync(folder, { recursive: true, encoding: "utf8" }))
-    if (
-      (file.endsWith(".ts") || file.endsWith("/block.json")) &&
-      !file.endsWith(".test.ts") &&
-      !file.includes("/testing/")
-    )
+    if (file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.includes("/testing/"))
       read(need, new URL(file, folder))
 }
 

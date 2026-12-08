@@ -14,8 +14,7 @@ const themes = `${taste}/src/blocks/state/themes`
 
 test("edits anywhere in a block's folder, and its card, check only its need", () => {
   for (const changed of [
-    [`${statement}/block.json`, `${statement}/testing/measure.ts`, `${statement}/testing/fixture.ts`],
-    [`${themes}/block.ts`],
+    [`${statement}/block.ts`, `${statement}/testing/measure.ts`, `${statement}/testing/fixture.ts`],
     [`${themes}/block.test.ts`],
     [`${taste}/files/cards/statement.json`],
   ])

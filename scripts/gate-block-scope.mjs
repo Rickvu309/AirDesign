@@ -15,7 +15,7 @@ const qualityCardTest = /^packages\/taste\/src\/quality-cards\/([\w-]+)\.test\.t
 export const blockScopeFor = (root, changed) => {
   const names = changed.map((file) => blockPaths.map((pattern) => pattern.exec(file)?.[1]).find(Boolean))
   if (names.length === 0 || names.includes(undefined)) return undefined
-  const files = worktreeFiles(root, [`:(glob)${sources}**/*.ts`, `:(glob)${sources}blocks/*/*/block.json`])
+  const files = worktreeFiles(root, [`:(glob)${sources}**/*.ts`])
   if (
     changed.some((file) => {
       const name = card.exec(file)?.[1]
@@ -29,7 +29,7 @@ export const blockScopeFor = (root, changed) => {
   const folders = new Map(
     files.flatMap((file) => {
       const found = inFolder.exec(file)
-      return found !== null && /\/block\.(ts|json)$/.test(file) ? [[found[2], found[1]]] : []
+      return found !== null && file.endsWith("/block.ts") ? [[found[2], found[1]]] : []
     }),
   )
   const blocks = new Set(names.map((name) => (name.includes("/") ? name : folders.get(name))))
@@ -37,9 +37,8 @@ export const blockScopeFor = (root, changed) => {
   for (const block of blocks) {
     const need = block.split("/")[0]
     const list = `${registry}${need}.ts`
-    const listed = (source) =>
-      source.includes(`"../../blocks/${block}/block.js"`) || source.includes(`"../../blocks/${block}/block.json"`)
-    if (!code.some(([file, source]) => file === list && listed(source))) return undefined
+    if (!code.some(([file, source]) => file === list && source.includes(`"../../blocks/${block}/block.js"`)))
+      return undefined
     const reference = new RegExp(String.raw`["'\x60][^"'\x60\n]*/${block}/[^"'\x60\n]*["'\x60]`)
     const shared = code.some(
       ([file, source]) =>

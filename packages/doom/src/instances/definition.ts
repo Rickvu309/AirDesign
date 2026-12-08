@@ -27,10 +27,7 @@ export type Expr =
 
 export type Value = string | number | boolean | null | Expr | readonly Value[] | { readonly [key: string]: Value }
 
-export type When =
-  | { readonly present: string }
-  | { readonly slot: string; readonly is: string }
-  | { readonly slot: string; readonly isNot: string }
+export type When = { readonly present: string } | { readonly slot: string; readonly is: string }
 
 export type LayerNode = {
   readonly type: "frame" | "shape"
