@@ -39,7 +39,7 @@ same("the refusal names the failing count", refused.startsWith("96 failing verdi
 same(
   "it says what main did and what to do",
   refused.includes(
-    "main changed taste parts after CI; rebase, re-render with `node scripts/judge-blocks.mjs drawings`, re-judge or bind the part size through partBindings",
+    "main changed taste parts after CI; rebase, re-render with `node tooling/judge/judge-blocks.mjs drawings`, re-judge or bind the part size through partBindings",
   ),
   true,
 )

@@ -4,13 +4,13 @@ import os from "node:os"
 import path from "node:path"
 
 import { copyFolder, planBatches, writeJudgeFiles } from "./judge-blocks.mjs"
-import { conditionOf } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { conditionOf } from "../../packages/taste/src/testing/verdict-evidence.ts"
 import { imageOf, judgeText, requested } from "./judge-sheet.mjs"
 
 const root = mkdtempSync(path.join(os.tmpdir(), "judge-self-check-test-"))
 process.on("exit", () => rmSync(root, { recursive: true, force: true }))
 
-const checkout = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
+const checkout = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..")
 const kpi = {
   block: "kpi",
   format: "wide",
@@ -35,7 +35,7 @@ const writeJudge = (final, sheets) => {
 
 const assertSelfChecked = (staged, final) => {
   const text = readFileSync(path.join(staged, "judge.md"), "utf8")
-  const command = `node ${checkout}/scripts/judge-blocks.mjs record . answers.json --vendor <vendor> --model <model> --dry-run`
+  const command = `node ${checkout}/tooling/judge/judge-blocks.mjs record . answers.json --vendor <vendor> --model <model> --dry-run`
   assert.ok(text.includes(command), `judge.md for ${final} lacks the self-check command`)
   assert.match(text, /from the folder that holds this file/)
   assert.ok(!text.includes(final), `judge.md for ${final} names its own folder`)
@@ -70,7 +70,7 @@ writeFileSync(
   path.join(legacy, "judge.md"),
   legacyText.replace(
     /```sh\n[^\n]*\n```/,
-    `\`\`\`sh\nnode ${checkout}/scripts/judge-blocks.mjs record ${legacy} <your answer file> --vendor <vendor> --model <model> --dry-run\n\`\`\``,
+    `\`\`\`sh\nnode ${checkout}/tooling/judge/judge-blocks.mjs record ${legacy} <your answer file> --vendor <vendor> --model <model> --dry-run\n\`\`\``,
   ),
 )
 

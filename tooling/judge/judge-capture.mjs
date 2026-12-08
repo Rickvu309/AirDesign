@@ -23,7 +23,7 @@ export async function withRun(checkout, drive, noBuild = false) {
 
 export function captureShots(checkout, run, request) {
   verifying(checkout, ["doctor", run])
-  const shots = path.join(checkout, "scripts/judge-shots.mjs")
+  const shots = path.join(checkout, "tooling/judge/judge-shots.mjs")
   process.stderr.write(
     verifying(checkout, ["journey", run, shots], { ...process.env, JUDGE_SHOTS: JSON.stringify(request) }),
   )

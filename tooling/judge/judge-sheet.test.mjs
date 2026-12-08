@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 
-import { conditionOf } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { conditionOf } from "../../packages/taste/src/testing/verdict-evidence.ts"
 import { judgeText } from "./judge-sheet.mjs"
 
 const alone = { block: "kpi", format: "wide", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }
@@ -16,7 +16,7 @@ assert.match(judgeText([alone], conditionOf), /A bare denial such as "No stacked
 assert.match(judgeText([alone], conditionOf), /Write evidence specific to this image/)
 
 const listCard = JSON.parse(
-  readFileSync(new URL("../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
 )
 const unordered = listCard.rules.find(({ id }) => id === "list-item-unordered")
 const numbered = { ...alone, block: "list", variant: "number", rules: [unordered] }

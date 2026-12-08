@@ -12,7 +12,7 @@ export const verdictFault = ({ failing, ceiling }) => {
     failing === undefined
       ? "failing verdict pairs (the count did not finish)"
       : `${failing} failing verdict ${failing === 1 ? "pair" : "pairs"} (ceiling ${ceiling})`
-  return `${count}: main changed taste parts after CI; rebase, re-render with \`node scripts/judge-blocks.mjs drawings\`, re-judge or bind the part size through partBindings. See ${verdictTest}`
+  return `${count}: main changed taste parts after CI; rebase, re-render with \`node tooling/judge/judge-blocks.mjs drawings\`, re-judge or bind the part size through partBindings. See ${verdictTest}`
 }
 
 export const readCounts = (text) => {

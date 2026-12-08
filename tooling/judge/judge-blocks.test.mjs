@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 
 import { commitFolder, judgingCommit, planBatches, restamped, sheetsFor } from "./judge-blocks.mjs"
-import { answerIssues, conditionOf } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { answerIssues, conditionOf } from "../../packages/taste/src/testing/verdict-evidence.ts"
 import { pngHash, recordAnswers, writeJson } from "./judge-record.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 
@@ -248,7 +248,7 @@ assert.deepEqual(rejudged.history[1].answers, updated.answers)
 
 const unavailable = { answer: "n/a", evidence: "No number row is shown." }
 const listCard = JSON.parse(
-  readFileSync(new URL("../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../packages/taste/files/cards/list-item.json", import.meta.url), "utf8"),
 )
 const unordered = listCard.rules.find(({ id }) => id === "list-item-unordered")
 const numbered = { ...alone, block: "list", variant: "number", rules: [unordered] }

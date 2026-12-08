@@ -9,23 +9,23 @@ import { anchorsAt, freezeOrder, readOrder, recordGrades, tally, writeBlindFolde
 import { contactSheets } from "./judge-images.mjs"
 import { partCatalog } from "./judge-parts.mjs"
 import { pngHash, readJson, writeJson } from "./judge-record.mjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 
-export const polishUsage = `  node scripts/judge-blocks.mjs parts
+export const polishUsage = `  node tooling/judge/judge-blocks.mjs parts
       lists parts in use, most-used first, with the blocks that use them
-  node scripts/judge-blocks.mjs part-pages <folder> [part ...]
-  node scripts/judge-blocks.mjs sheets <folder> [block ...]
+  node tooling/judge/judge-blocks.mjs part-pages <folder> [part ...]
+  node tooling/judge/judge-blocks.mjs sheets <folder> [block ...]
       captures part grids or block sheets and individual images in consulting, light, wide
-  node scripts/judge-blocks.mjs freeze <folder>
+  node tooling/judge/judge-blocks.mjs freeze <folder>
       freezes the current part and block order in order.json
-  node scripts/judge-blocks.mjs grade <folder> --anchors <dir> [--seed <seed>] [--order <dir>] [--parts <dir>] [--blocks <dir>]
+  node tooling/judge/judge-blocks.mjs grade <folder> --anchors <dir> [--seed <seed>] [--order <dir>] [--parts <dir>] [--blocks <dir>]
       makes blind grading batches. Supply capture folders to grade only those captures; with neither, draw everything.
       Reuse the folder from freeze via --order when grading again.
-  node scripts/judge-blocks.mjs record-grades <folder> <answers.json> --vendor <vendor> --model <model>
+  node tooling/judge/judge-blocks.mjs record-grades <folder> <answers.json> --vendor <vendor> --model <model>
       records a judge's answers saved directly in their original batch folder
-  node scripts/judge-blocks.mjs tally <folder>
+  node tooling/judge/judge-blocks.mjs tally <folder>
       reports frozen-order grades and Ready counts, or gives the before-and-after decision
-  node scripts/judge-blocks.mjs compare <folder> --before <commit> --after <commit> [part ...] [--blocks a,b,...] [--anchors <dir>] [--seed <seed>]
+  node tooling/judge/judge-blocks.mjs compare <folder> --before <commit> --after <commit> [part ...] [--blocks a,b,...] [--anchors <dir>] [--seed <seed>]
       draws both commits and makes blind comparisons. Use block--variant for a named sample.
       Supply anchors to guide both sides' grades.`
 

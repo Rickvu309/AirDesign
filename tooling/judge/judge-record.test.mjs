@@ -5,7 +5,7 @@ import path from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
-import { answerIssues, templatedEvidence } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { answerIssues, templatedEvidence } from "../../packages/taste/src/testing/verdict-evidence.ts"
 import { assertJudgeVendor } from "./judge-models.mjs"
 import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJson } from "./judge-record.mjs"
 import { imageOf, requested, sheetName } from "./judge-sheet.mjs"
@@ -97,7 +97,7 @@ await test("legacy model ids validate historical verdicts but cannot record new 
   }
 })
 test("every filed verdict names the vendor for its model", () => {
-  const folder = fileURLToPath(new URL("../packages/taste/files/verdicts/", import.meta.url))
+  const folder = fileURLToPath(new URL("../../packages/taste/files/verdicts/", import.meta.url))
   const files = globSync("**/*.json", { cwd: folder })
   assert.ok(files.length > 0, "expected filed verdicts")
   for (const file of files) {

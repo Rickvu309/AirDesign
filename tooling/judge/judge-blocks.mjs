@@ -7,28 +7,28 @@ import { pngHash, readJson, recordAnswers, renameModel, retireVerdicts, writeJso
 import { commitFolder, copyFolder, refuseOccupied } from "./judge-folder.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 import { drawings, formatOf, restamp } from "./judge-restamp.mjs"
-import { packageBuild } from "./package-build.mjs"
+import { packageBuild } from "../../scripts/package-build.mjs"
 import { polish, polishUsage } from "./judge-polish.mjs"
 import { captureShots, withRun } from "./judge-capture.mjs"
 
 export { commitFolder, copyFolder } from "./judge-folder.mjs"
 export { firstDifference, judgingCommit, restamped } from "./judge-restamp.mjs"
 
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
 ${polishUsage}
-  node scripts/judge-blocks.mjs render <folder> [block or block--variant ...] [--format <wide|standard>] [--variant <name>]
+  node tooling/judge/judge-blocks.mjs render <folder> [block or block--variant ...] [--format <wide|standard>] [--variant <name>]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
-  node scripts/judge-blocks.mjs migrate <output-folder> <provenance.json> <fresh-render-root>
+  node tooling/judge/judge-blocks.mjs migrate <output-folder> <provenance.json> <fresh-render-root>
       carries a verdict when its drawing is unchanged and each fresh PNG is within the pixel tolerance of the judged
       one, binds it to the fresh PNG with the diff, and freezes the remaining judge requests
-  node scripts/judge-blocks.mjs reask <pairs.json>
+  node tooling/judge/judge-blocks.mjs reask <pairs.json>
       audits the current ledger and writes rejected rule-and-image pairs grouped by block
-  node scripts/judge-blocks.mjs render-pairs <folder> <pairs.json> [--need <need>] [--no-build]
+  node tooling/judge/judge-blocks.mjs render-pairs <folder> <pairs.json> [--need <need>] [--no-build]
       draws only the requested images and freezes one judge folder per need under <folder>
-  node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model> [--dry-run] [--answers-outside]
+  node tooling/judge/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model> [--dry-run] [--answers-outside]
       checks a judge's answers cover every rule in every image and writes
       packages/taste/files/verdicts/<block>/<model>.json for each block in the folder
       --dry-run writes nothing and prints each refused answer with its reasons as JSON
@@ -40,17 +40,17 @@ ${polishUsage}
       the pair, the judge, the reasons and the judges who settled it
       --decides <rule id> --reason <text> records a third judge's answers on one rule where the recorded judges
       split yes and no; the file notes decidedBy "majority", the judges and the reason, and the gate takes the majority
-  node scripts/judge-blocks.mjs copy-folder <from> <to> [--move]
+  node tooling/judge/judge-blocks.mjs copy-folder <from> <to> [--move]
       copies a frozen judge folder without its answers.json, points manifest.json at the copy and rewrites
       judge.md's self-check; --move removes <from> after; never copy or move a judge folder with cp or mv
-  node scripts/judge-blocks.mjs rename-model <block> --from <model> --to <model> --reason <text>
+  node tooling/judge/judge-blocks.mjs rename-model <block> --from <model> --to <model> --reason <text>
       gives a judge's verdicts on <block> the model id the provider reports, keeping vendor and answers;
       the change is logged in each verdict's history
-  node scripts/judge-blocks.mjs retire <sheet> <judge-model> --reason <text>
+  node tooling/judge/judge-blocks.mjs retire <sheet> <judge-model> --reason <text>
       retires a judge's whole verdict file on <sheet> (a block, or block--variant, as the verdict files are named):
       its answers and image bindings move to one history entry with a retired item per style and rule, and the
       file is left current and empty, so the sheet counts no answers from that judge until it judges again
-  node scripts/judge-blocks.mjs restamp [--judged-at <commit>]
+  node tooling/judge/judge-blocks.mjs restamp [--judged-at <commit>]
       lays out each stale verdict's block with the code that wrote its answers. The same drawing takes today's
       definition, as does a change limited to new no-break spaces with identical painted line breaks across
       looks and formats. A strict subset takes today's checklist digest if judges from at least two vendors
@@ -58,7 +58,7 @@ ${polishUsage}
       The drawing must also keep its rendered PNG binding current.
       --judged-at names the code judged for verdicts written on commits not on origin/main, such as the
       branch tip before a rebase
-  node scripts/judge-blocks.mjs drawings <checkout> [block ...] [--format <wide|standard>]
+  node tooling/judge/judge-blocks.mjs drawings <checkout> [block ...] [--format <wide|standard>]
       prints each block's laid-out drawing in every style from the build in <checkout>, as restamp reads it
       --variant <name> selects a named sample`
 

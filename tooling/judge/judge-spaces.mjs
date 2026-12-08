@@ -55,7 +55,7 @@ export function paintedProofs(repo, run) {
         run(
           process.execPath,
           [
-            path.join(repo, "scripts/judge-painted.mjs"),
+            path.join(repo, "tooling/judge/judge-painted.mjs"),
             checkout,
             JSON.stringify({ variant: variant ?? undefined, includeDrawings }),
             ...names,

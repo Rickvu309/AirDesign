@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { packageBuild, packageFolder } from "./package-build.mjs"
+import { packageBuild, packageFolder } from "../../scripts/package-build.mjs"
 
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const [checkout, selection, ...names] = process.argv.slice(2)
 const { variant = undefined, includeDrawings = [] } = JSON.parse(selection) ?? {}
 const shown = ({ id: _id, children, ...layer }) => ({ ...layer, children: children.map(shown) })
