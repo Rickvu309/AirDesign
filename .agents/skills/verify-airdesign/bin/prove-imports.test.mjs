@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { followsMoves, resolverAt } from "./prove-imports.mjs"
+import { followsMoves, resolvedRelatives, resolverAt } from "./prove-imports.mjs"
 
 const old = "apps/web/src/editor/grid-view.tsx"
 const now = "apps/web/src/editor/grid/grid-view.tsx"
@@ -122,5 +122,26 @@ describe("a file outside the named packs whose imports follow a move", () => {
   it("fails a file the diff added or removed", () => {
     expect(judge(parity, undefined, rest)).toBe("was added")
     expect(judge(parity, rest, undefined)).toBe("was removed")
+  })
+})
+
+describe("the relative paths a moved file names", () => {
+  const from = (text) =>
+    resolvedRelatives(text, "scripts", [["scripts/land-fixtures/a.log", "tooling/land/land-fixtures/a.log"]])
+  const to = (text) => resolvedRelatives(text, "tooling/land")
+
+  it("reads a root one folder up and a root two folders up as the same place", () => {
+    expect(from('resolve(here, "..")')).toBe(to('resolve(here, "..", "..")'))
+    expect(from('resolve(here, "..")')).not.toBe(to('resolve(here, "..")'))
+  })
+
+  it("leaves a lone dot alone, since a split or a join names no path", () => {
+    expect(from('name.split(".")')).toBe(to('name.split(".")'))
+    expect(from('name.split(".")')).toBe('name.split(".")')
+  })
+
+  it("follows a folder whose files all moved together", () => {
+    expect(from('join(here, "./land-fixtures")')).toBe(to('join(here, "./land-fixtures")'))
+    expect(from('join(here, "./other-fixtures")')).not.toBe(to('join(here, "./other-fixtures")'))
   })
 })
