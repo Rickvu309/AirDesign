@@ -219,15 +219,20 @@ export function connected(
 
   const ownedRevs = (onces: Iterable<string>) => ownedAt(view(), onces)
 
+  let reworked = 0
+
   async function standOnly(once: string): Promise<boolean | "again"> {
     const fold = server
     const pending = queue
-    const kept = await onStanding(fold, pending, turned, once, measure(), options.slices)
+    const slices = reworked < 3 ? options.slices : { ...options.slices, now: () => 0 }
+    const kept = await onStanding(fold, pending, turned, once, measure(), slices)
     if (gone) return true
     if (server !== fold || queue !== pending) {
+      reworked += 1
       relaid.delete(once)
       return "again"
     }
+    reworked = 0
     if (kept === undefined) return false
     queue = kept.queue
     forget(kept.gone)
