@@ -330,3 +330,11 @@ export function themeVariables(theme: Theme): VariableLayer {
     ...Object.fromEntries(effectStyleNames.map((name) => [`shadow.${name}`, theme.effectStyles[name]])),
   }
 }
+
+const mayBeNegative: ReadonlySet<string> = new Set(["layout", "letterSpacing", "chart"])
+
+export function fitsVariable(name: string, value: unknown): boolean {
+  const category = categoryOf(name)
+  if (category === undefined || !fitsKind(value, category.kinds)) return false
+  return mayBeNegative.has(category.name) || typeof value !== "number" || value >= 0
+}

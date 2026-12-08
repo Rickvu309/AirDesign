@@ -14,8 +14,8 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const given = pasteBox(rawBox)
   if ("fields" in given) at.refuse(given)
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
-    expanded(at, "block", String(name), ({ theme, size }) =>
-      block(name, props, { theme, size, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
+    expanded(at, "block", String(name), ({ theme, size, values }) =>
+      block(name, props, { theme, size, values, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
     )
   const into = at.node(parent, "parent")
   const placed = given.box === undefined ? blockFreeBox(at.view, into.id, String(name), drawn()) : { box: given.box }

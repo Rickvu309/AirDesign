@@ -10,8 +10,8 @@ export const copy = defineOperation({
   writes: true,
   example: "copy({ targets: get({ target: slide }).children })",
   run: async (at, fields) => {
-    const { theme, size } = doom.deckOf(at.view)
-    const paste = readPaste(fields, variablesOf(theme, size))
+    const { theme, size, values } = doom.deckOf(at.view)
+    const paste = readPaste(fields, variablesOf(theme, size, values))
     if (paste === undefined) return roots(at, await at.edit({ ...targeted(fields), op: "copy" }))
     if ("fields" in paste) return at.refuse(paste)
     const parent = at.node(fields.parent, "parent")

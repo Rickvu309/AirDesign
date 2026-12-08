@@ -1,4 +1,5 @@
 import {
+  type DeckValues,
   type End,
   type NodeId,
   type Props,
@@ -174,7 +175,12 @@ function checkJoins(frame: TemplateNode): void {
         )
 }
 
-type Deck = { readonly theme: Theme; readonly size: Props["size"]; readonly free?: number }
+type Deck = {
+  readonly theme: Theme
+  readonly size: Props["size"]
+  readonly values?: DeckValues | undefined
+  readonly free?: number
+}
 type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
@@ -239,8 +245,8 @@ function resolvedWith(owner: string, frame: TemplateNode, variables: Variables):
   })
 }
 
-export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }: Deck): TreeNode {
-  return resolvedWith(owner, frame, variablesOf(theme, size))
+export function resolvedTree(owner: string, frame: TemplateNode, { theme, size, values }: Deck): TreeNode {
+  return resolvedWith(owner, frame, variablesOf(theme, size, values))
 }
 
 export function linkedTree(
@@ -265,7 +271,7 @@ export function linkedTree(
 type Draw = ((form: string, width?: number, level?: number) => TreeNode) & { readonly levels: number }
 
 function drawing(definition: Definition, raw: unknown, deck: Deck, by = 1): Draw {
-  const variables = variablesOf(deck.theme, deck.size)
+  const variables = variablesOf(deck.theme, deck.size, deck.values)
   const squeeze = by === 1 || definition.spacing === undefined ? {} : squeezed(variables, definition.spacing, by)
   const kit = kitFor(definition, { theme: deck.theme, variables, squeeze })
   const kits = [...definition.fillsOf(raw, kit), kit]
@@ -305,12 +311,12 @@ function faultIn(
   return first === undefined ? undefined : problemWords(fold, first)
 }
 
-function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, definition: Definition): Measured {
+function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Deck, definition: Definition): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
-  const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
+  const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
 }
 
@@ -363,7 +369,7 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
   const choose = chooser(definition, drawing(definition, raw, deck), deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
-  const variables = variablesOf(deck.theme, deck.size)
+  const variables = variablesOf(deck.theme, deck.size, deck.values)
   if ((room.w ?? Infinity) < width) {
     const kit = kitFor(definition, { theme: deck.theme, variables })
     const minimum = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), variables)
@@ -449,7 +455,7 @@ export function filledKit(
   raw: unknown,
   { room = {}, ...deck }: Deck & { readonly room?: Room },
 ) {
-  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size) })
+  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
   const kits = [...definition.fillsOf(raw, kit), kit]
   if (kits.length === 1) return kit
   try {

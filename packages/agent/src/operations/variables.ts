@@ -25,8 +25,8 @@ export const variables = defineOperation({
       if (!made.ok) return at.refuse(made.refusal)
       await at.edit({ colors: made.accents, op: "variables" })
     }
-    const { theme, size } = doom.deckOf(at.view)
-    const named = Object.entries(variablesOf(theme, size)).filter(([name]) => !(name in doom.oldVariableNames))
+    const { theme, size, values } = doom.deckOf(at.view)
+    const named = Object.entries(variablesOf(theme, size, values)).filter(([name]) => !(name in doom.oldVariableNames))
     return { ...themeValues(theme), ...Object.fromEntries(named) }
   },
 })

@@ -112,7 +112,7 @@ function placed(inside: Size, size: Size, at: { readonly x: number; readonly y: 
 function onTop(view: doom.Doom, inside: Size, size: Size, anchor: Box | undefined): Box {
   if (anchor === undefined) return placed(inside, size, centeredIn(inside, size))
   const deck = doom.deckOf(view)
-  const nudge = placementRules.defaults(deck.theme, deck.size).gap
+  const nudge = placementRules.defaults(deck.theme, deck.size, deck.values).gap
   return placed(inside, size, { x: anchor.x + nudge, y: anchor.y + nudge })
 }
 

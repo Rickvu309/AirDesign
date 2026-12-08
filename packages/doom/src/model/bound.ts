@@ -5,10 +5,15 @@ import type { Doom, Node, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
 import { type Bound, type PropName, props } from "./props.js"
 import { isRefusal } from "./refusal.js"
+import type { DeckValues } from "./deck-values.js"
 import type { Theme } from "./theme.js"
 import { boundValue, type Variables } from "./variables.js"
 
-export type VariablesOf = (theme: Theme, size: { readonly w: number; readonly h: number }) => Variables
+export type VariablesOf = (
+  theme: Theme,
+  size: { readonly w: number; readonly h: number },
+  values?: DeckValues,
+) => Variables
 
 export type StaleBinding = {
   readonly node: NodeId
@@ -19,6 +24,9 @@ export type StaleBinding = {
 }
 
 type Values = Readonly<Record<string, unknown>>
+
+export const restyles = (prop: string): boolean =>
+  prop === "size" || prop.startsWith("theme") || prop.startsWith("values.")
 
 const propOfField = (field: string): string => field.split(".")[0]!
 const insideOf = (field: string): readonly string[] => field.split(".").slice(1)
@@ -80,7 +88,7 @@ export function reboundWrites(doom: Doom, variables: Variables, only?: ReadonlyS
 }
 
 const restyling = (doom: Doom, write: Write): boolean =>
-  doom.nodes.get(write.node)?.type === "deck" && (write.prop === "size" || write.prop.startsWith("theme"))
+  doom.nodes.get(write.node)?.type === "deck" && restyles(write.prop)
 
 export function reboundAfter(
   fold: Doom,
@@ -91,8 +99,8 @@ export function reboundAfter(
   const restyled = writes.some((write) => restyling(fold, write))
   const rebinding = new Set(writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])))
   if (!restyled && rebinding.size === 0) return []
-  const { theme, size } = deckOf(after)
-  return reboundWrites(after, variablesOf(theme, size), restyled ? undefined : rebinding).map((write) => {
+  const { theme, size, values } = deckOf(after)
+  return reboundWrites(after, variablesOf(theme, size, values), restyled ? undefined : rebinding).map((write) => {
     const base =
       props[write.prop as PropName].conflict === "base" ? fold.revs.get(write.node)?.get(write.prop) : undefined
     return base === undefined ? write : { ...write, base }

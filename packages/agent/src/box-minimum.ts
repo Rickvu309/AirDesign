@@ -44,8 +44,8 @@ export function resizedBelowMinimum(view: doom.Doom, intent: doom.Intent): Answe
     if (node === undefined) continue
     const block = doom.propOf(node, "origin")?.block
     const name = block ?? doom.propOf(node, "name") ?? node.id
-    const { theme, size } = doom.deckOf(view)
-    const layout = block === undefined ? undefined : { block, variables: variablesOf(theme, size) }
+    const { theme, size, values } = doom.deckOf(view)
+    const layout = block === undefined ? undefined : { block, variables: variablesOf(theme, size, values) }
     const short = belowMinimum(name, doom.propOf(node, "sizing"), intent.box, layout)
     if (short !== undefined) return short
   }

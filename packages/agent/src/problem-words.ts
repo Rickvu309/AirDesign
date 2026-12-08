@@ -143,8 +143,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
 }
 
 export function isMonoFont(fold: doom.Doom, font: string): boolean {
-  const { theme, size } = doom.deckOf(fold)
-  return doom.familyOf(font) === variablesOf(theme, size)["font.mono"]
+  const { theme, size, values } = doom.deckOf(fold)
+  return doom.familyOf(font) === variablesOf(theme, size, values)["font.mono"]
 }
 
 export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>

@@ -59,7 +59,7 @@ function outermost(source: doom.Doom): readonly doom.Node[] {
 }
 
 export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
-  const { theme, size } = doom.deckOf(source)
+  const { theme, size, values } = doom.deckOf(source)
   let minted = 0
   const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
   let view = source
@@ -87,7 +87,7 @@ export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
     const rebuilt = view
     for (const props of [jittered(sample, draw, undefined), sample]) {
       try {
-        const { base, next } = rebuildOf(origin, props, { theme, size, room })
+        const { base, next } = rebuildOf(origin, props, { theme, size, values, room })
         const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
           mint,
           placement: placementRules,

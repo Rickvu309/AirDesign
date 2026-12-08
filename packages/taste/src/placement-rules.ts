@@ -7,8 +7,8 @@ import { variablesOf } from "./variables/index.js"
 export const placementRules: PlacementRules = {
   variables: variablesOf,
   restyle: restyledBlocks,
-  defaults: (theme, size) => {
-    const variables = variablesOf(theme, size)
+  defaults: (theme, size, values) => {
+    const variables = variablesOf(theme, size, values)
     const number = (name: string) => numberVariable(variables, name)
     return {
       gap: number("gap.group"),

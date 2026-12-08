@@ -24,12 +24,12 @@ function placeholdersOf(
   start: SlideStart,
   slide: NodeId,
   mint: () => NodeId,
-  { theme, size }: DeckLook,
+  { theme, size, values }: DeckLook,
   placement: PlacementRules,
   starts: StartLayout,
 ) {
   if (start === "blank") return []
-  const defaults = placement.defaults(theme, size)
+  const defaults = placement.defaults(theme, size, values)
   return start === "title"
     ? titleSlideWrites(slide, mint, size, starts, defaults)
     : titleOnlyWrites(slide, mint, size, starts, defaults)

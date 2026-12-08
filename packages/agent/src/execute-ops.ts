@@ -189,8 +189,8 @@ async function compile(
   raw: Readonly<Record<string, unknown>>,
   intent: string = verb,
 ) {
-  const { theme, size } = doom.deckOf(plan.view)
-  const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size))
+  const { theme, size, values } = doom.deckOf(plan.view)
+  const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size, values))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
   const short = resizedBelowMinimum(plan.view, read)
   if (short !== undefined) stop(plan, op, verb, short)

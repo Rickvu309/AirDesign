@@ -9,7 +9,7 @@ import { lineEndsBack } from "./line-ends-back.js"
 import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
-import { entryOf, isDefinitionWriteKey } from "../model/index.js"
+import { entryOf, isDefinitionWriteKey, isValueWriteKey, valueOf } from "../model/index.js"
 import { pinnedSince } from "./definition-rules.js"
 import { runBoundBack } from "./bound-in-fold.js"
 import type { Bound } from "../model/index.js"
@@ -48,7 +48,9 @@ export function valueIn(node: Node | undefined, key: WriteKey): unknown {
     ? themeValueAt((node as { theme: Theme }).theme, key as ThemeKey)
     : isDefinitionWriteKey(key)
       ? propOf(node, "definitions")?.[entryOf(key)]
-      : (node as Record<string, unknown>)[key as PropName]
+      : isValueWriteKey(key)
+        ? propOf(node, "values")?.[valueOf(key)]
+        : (node as Record<string, unknown>)[key as PropName]
   return value ?? null
 }
 

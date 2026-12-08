@@ -1,4 +1,11 @@
-import { resolveVariables, type Theme, themeVariables, type VariableLayer, type Variables } from "@airdesign/doom"
+import {
+  type DeckValues,
+  resolveVariables,
+  type Theme,
+  themeVariables,
+  type VariableLayer,
+  type Variables,
+} from "@airdesign/doom"
 
 import compare from "../../files/variables/by-need/compare.json" with { type: "json" }
 import explain from "../../files/variables/by-need/explain.json" with { type: "json" }
@@ -51,7 +58,7 @@ const fallback = style("neutral")!
 
 const styleBehind = (theme: Theme) => styleOf(theme) ?? styleMadeFrom(theme)
 
-export function variableLayersOf(theme: Theme, size: Size): readonly VariableLayer[] {
+export function variableLayersOf(theme: Theme, size: Size, values: DeckValues = {}): readonly VariableLayer[] {
   const found = styleBehind(theme)
   const variant = found?.style.variants.find(({ name }) => name === found.variant)
   return [
@@ -60,6 +67,7 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},
     themeVariables(theme),
+    values,
     legacyBindings,
   ]
 }
@@ -68,7 +76,21 @@ const resolved = new WeakMap<Theme, Map<string, Variables>>()
 const byThemeValue = new Map<string, Variables>()
 const maxThemeCache = formats.length * styles.reduce((sum, each) => sum + 1 + each.variants.length, 1)
 
-export function variablesOf(theme: Theme, size: Size): Variables {
+const withValues = new WeakMap<DeckValues, Map<string, Variables>>()
+
+function ownVariables(theme: Theme, size: Size, values: DeckValues): Variables {
+  let byLook = withValues.get(values)
+  if (byLook === undefined) withValues.set(values, (byLook = new Map<string, Variables>()))
+  const key = `${String(size.w)}x${String(size.h)}\0${JSON.stringify(theme)}`
+  const known = byLook.get(key)
+  if (known !== undefined) return known
+  const made = resolveVariables(variableLayersOf(theme, size, values)).variables
+  byLook.set(key, made)
+  return made
+}
+
+export function variablesOf(theme: Theme, size: Size, values?: DeckValues): Variables {
+  if (values !== undefined) return ownVariables(theme, size, values)
   let bySize = resolved.get(theme)
   if (bySize === undefined) resolved.set(theme, (bySize = new Map<string, Variables>()))
   const key = `${String(size.w)}x${String(size.h)}`

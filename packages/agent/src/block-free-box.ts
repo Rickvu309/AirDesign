@@ -23,8 +23,8 @@ export function blockFreeBox(
   drawn: doom.TreeNode,
 ): Placed | Answer {
   const { box, sizing, origin } = drawn.props as Partial<doom.Props>
-  const { theme, size } = doom.deckOf(view)
-  const listed = blockOf(name, variablesOf(theme, size), theme)
+  const { theme, size, values } = doom.deckOf(view)
+  const listed = blockOf(name, variablesOf(theme, size, values), theme)
   if (origin?.form === "poster" && box !== undefined) {
     const placed = wholeSlide(view, parent, name)
     if (!("box" in placed)) return placed
