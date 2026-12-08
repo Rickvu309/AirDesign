@@ -15,7 +15,6 @@ const linesOf = (said: string) =>
 
 export const calloutBox = defineBlock({
   name: "callout-box",
-  need: "state",
   evidence: ["Assumptions or a caveat that qualifies the decision"],
   purpose: "Flag a caveat or a key fact beside the content it qualifies.",
   guidance:

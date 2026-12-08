@@ -85,7 +85,6 @@ function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
 
 export const nowNextLater = defineBlock({
   name: "now-next-later",
-  need: "plan",
   evidence: ["Near-term actions or relative horizons"],
   purpose: "Show priorities by time horizon.",
   guidance:

@@ -92,7 +92,6 @@ const daysOf = (days: number) => `${shownDays.format(days)} ${days === 1 ? "day"
 
 export const criticalPath = defineBlock({
   name: "critical-path",
-  need: "plan",
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show which tasks determine when a scheduled milestone can be reached.",
   guidance:

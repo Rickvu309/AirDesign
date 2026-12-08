@@ -1,0 +1,259 @@
+import { BlockPropertyError, choice, items, names, counts } from "../../../block-props.js"
+import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree.js"
+import type { Kit } from "../../../parts/define-part.js"
+import { architectureIcons, architectureZones } from "./architecture-icons.js"
+import { defineBlock } from "../../define-block.js"
+import { checkLinks, keysFor, layersOf, ranksOf, zoneLayout, type Zone, type ZonePart } from "../../zone-layout.js"
+import { cardHeightOf, cardsFor } from "../../zone-node-cards.js"
+import { checkPath } from "../../zone-path.js"
+
+const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
+
+const entered = { ...noPadding, t: "{space.100}" } as const
+
+const poster = counts({ layers: 16, across: 8, elements: 20, links: 26, path: 20, zones: 14 })
+const sizes = ["auto", "slide", "poster"] as const
+type Counts = {
+  readonly size: (typeof sizes)[number]
+  readonly elements: readonly ZonePart[]
+  readonly links: readonly unknown[]
+  readonly path: readonly string[]
+  readonly zones: readonly Zone[]
+}
+
+function fitsCounts({ elements, links, path, zones }: Counts, limits: typeof rules | typeof poster) {
+  return (
+    elements.length <= limits.elements &&
+    links.length <= limits.links &&
+    path.length <= limits.path &&
+    zones.length <= limits.zones
+  )
+}
+
+function fits(input: Counts, limits: typeof rules | typeof poster, layers: number) {
+  const rows = input.elements.map(({ layer }) => layer.trim())
+  return (
+    fitsCounts(input, limits) &&
+    new Set(rows).size <= layers &&
+    rows.every((layer) => rows.filter((name) => name === layer).length <= limits.across)
+  )
+}
+
+function formOf(input: Counts) {
+  if (input.size === "poster") return "poster"
+  const fitsSlide = fits(input, rules, input.zones.length === 0 ? rules.layers : rules.zoned)
+  return input.size === "auto" && !fitsSlide ? "poster" : undefined
+}
+
+const refuse = (field: string, note: string): never => {
+  throw new BlockPropertyError(field, `architecture: ${note}`)
+}
+
+function keyOf(kit: Kit, path: boolean, zoned: boolean): Child {
+  const entries = [
+    { part: "arrow", words: "Call or data flow: what [how]" },
+    ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
+    { part: "swatch", props: { mark: "group" }, words: zoned ? "Where parts run (cloud, network or subnet)" : "Layer" },
+  ]
+  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
+}
+
+export const architecture = defineBlock({
+  name: "architecture",
+  evidence: ["Components and the calls between them"],
+  family: "architecture-diagrams",
+  checkLines: true,
+  purpose: "Show a system's running parts in layers and the calls between them.",
+  guidance: [
+    "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
+    `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links; give those links \`says\` for the Steps panel.`,
+    'Link only neighbouring layers. Keep one link per pair, from caller to receiver. Give the protocol in `over`. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
+    architectureZones,
+    architectureIcons,
+  ].join("\n\n"),
+  layout: "graph",
+  formOf,
+  minimum: { w: "{sizing.architecture.minimum.w}" },
+  props: {
+    size: choice(sizes, "auto"),
+    elements: items(
+      ["name", "layer", "type", "technology", "does"],
+      [
+        {
+          name: "Web shop",
+          layer: "Clients",
+          type: "Web app",
+          technology: "React",
+          does: "Shows the catalogue and basket",
+        },
+        {
+          name: "Mobile app",
+          layer: "Clients",
+          type: "Mobile app",
+          technology: "Kotlin",
+          does: "Lets shoppers reorder",
+        },
+        { name: "Orders API", layer: "Services", type: "API", technology: "Node.js", does: "Prices and books orders" },
+        { name: "Orders DB", layer: "Data", type: "Database", technology: "PostgreSQL", does: "Holds orders" },
+        {
+          name: "Ledger",
+          layer: "Data",
+          type: "Database",
+          technology: "PostgreSQL",
+          does: "Records each payment once",
+        },
+      ],
+      { min: 2, max: poster.elements, deferMax: true },
+      ["icon"],
+    ),
+    links: items(
+      ["from", "to", "over"],
+      [
+        { from: "Web shop", to: "Orders API", says: "Places orders", over: "HTTPS" },
+        { from: "Mobile app", to: "Orders API", says: "Places orders", over: "HTTPS" },
+        { from: "Orders API", to: "Orders DB", says: "Reads and writes orders", over: "SQL" },
+        { from: "Orders API", to: "Ledger", says: "Records payments", over: "SQL" },
+      ],
+      { min: 1, max: poster.links, deferMax: true },
+      ["says"],
+      "Give says to name what the link does. With zones, says is optional.",
+    ),
+    path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: poster.path, deferMax: true }),
+    zones: items(["name", "icon"], [], { min: 0, max: poster.zones, deferMax: true }, ["within"]),
+  },
+  variants: [],
+  advice: "Let fewer links leave or reach one part, or split the system over two slides.",
+  build: (input, kit) => {
+    const { elements, links, path, zones } = input
+    if (formOf(input) === "poster") {
+      const split = (field: string, note: string): never => {
+        const middle = Math.floor(elements.length / 2)
+        const before = elements[middle - 1]?.name ?? "the entry tier"
+        const after = elements[middle]?.name ?? "the data tier"
+        return refuse(
+          field,
+          `${note}. To fit it, split it into two diagrams between "${before}" and "${after}" and use a handoff in both.`,
+        )
+      }
+      if (!fits(input, poster, poster.layers))
+        split("size", `the poster fits up to ${poster.elements} parts and ${poster.zones} zones`)
+      return zoneLayout(
+        {
+          parts: elements,
+          zones,
+          links,
+          path,
+          limits: { most: poster.layers, across: poster.across },
+          growth: 1,
+          form: "poster",
+          cards: "bracketed",
+          refuse: split,
+        },
+        kit,
+      ).child
+    }
+    if (!fitsCounts(input, rules)) refuse("size", "use auto or poster for a larger system")
+
+    if (zones.length > 0) {
+      const { child } = zoneLayout(
+        {
+          parts: elements,
+          zones,
+          links,
+          path,
+          limits: { most: rules.zoned, across: rules.across },
+          growth: kit.number("{sizing.architecture.growth}"),
+          neighboursOnly: true,
+          routing: "lanes",
+          cards: "bracketed",
+          refuse,
+        },
+        kit,
+      )
+      return columnFrame(
+        "Architecture",
+        {
+          box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
+          sizing: { w: "fixed", h: "fixed" },
+          gap: "{gap.group}",
+          align: "center-center",
+        },
+        [child, ...(path.length < 2 ? [] : [keyOf(kit, true, true)])],
+      )
+    }
+    const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
+    const rankOf = ranksOf(elements, layers)
+    checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse })
+    checkPath(path, links, refuse)
+    const keyFor = keysFor(elements, layers)
+    const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, "bracketed")
+    const cardsIn = cardsFor(
+      elements,
+      path,
+      keyFor,
+      { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } },
+      kit,
+      undefined,
+      [],
+      "bracketed",
+    )
+    const bands = layers.map((layer, rank) =>
+      kit.part(
+        "boundary",
+        { name: keyFor(layer) },
+        {
+          sizing: { w: "fill", h: "hug" },
+          graph: { rank },
+          children: [
+            rowFrame(
+              `${keyFor(layer)} cards`,
+              {
+                sizing: { w: "fill", h: "hug" },
+                gap: "{gap.group}",
+                padding: rank === 0 ? noPadding : entered,
+                align: "center-center",
+              },
+              cardsIn(layer),
+            ),
+          ],
+        },
+      ),
+    )
+    const lines = links.map(({ from, to, says = "", over }) =>
+      kit.part("arrow", {
+        name: `${keyFor(from)} to ${keyFor(to)}`,
+        from: keyFor(from),
+        to: keyFor(to),
+        label: `${says.trim()} [${over.trim()}]`,
+        direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
+      }),
+    )
+    return columnFrame(
+      "Architecture",
+      {
+        box: originBox("{layout.region.body.w}", 0),
+        sizing: { w: "fixed", h: "hug", minH: height },
+        gap: "{gap.related}",
+      },
+      [
+        {
+          type: "frame",
+          name: "System",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: {
+              mode: "graph",
+              direction: "down",
+              arrange: "ranks",
+              rankGap: "{space.300}",
+              gap: "{gap.group}",
+              padding: noPadding,
+            },
+          },
+          children: [...bands, ...lines],
+        },
+        keyOf(kit, path.length > 1, false),
+      ],
+    )
+  },
+})

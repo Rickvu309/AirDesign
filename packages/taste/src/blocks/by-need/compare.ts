@@ -1,3 +1,4 @@
+import { inNeed } from "../define-block.js"
 import { beforeAndAfter } from "../compare/before-and-after/block.js"
 import { benchmarkTable } from "../compare/benchmark-table/block.js"
 import { comparison } from "../compare/comparison/block.js"
@@ -29,7 +30,7 @@ import { twoByTwo } from "../compare/two-by-two/block.js"
 import { vendorShortlist } from "../compare/vendor-shortlist/block.js"
 import { weightedScoring } from "../compare/weighted-scoring/block.js"
 
-export const compare = [
+export const compare = inNeed("compare", [
   beforeAndAfter,
   benchmarkTable,
   comparison,
@@ -60,4 +61,4 @@ export const compare = [
   twoByTwo,
   vendorShortlist,
   weightedScoring,
-]
+])

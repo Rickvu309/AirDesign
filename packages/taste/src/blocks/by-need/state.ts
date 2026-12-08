@@ -1,3 +1,4 @@
+import { inNeed } from "../define-block.js"
 import { assumptions } from "../state/assumptions/block.js"
 import { calloutBox } from "../state/callout-box/block.js"
 import { definition } from "../state/definition/block.js"
@@ -23,7 +24,7 @@ import { textColumns } from "../state/text-columns/block.js"
 import { theAsk } from "../state/the-ask/block.js"
 import { themes } from "../state/themes/block.js"
 
-export const state = [
+export const state = inNeed("state", [
   assumptions,
   calloutBox,
   definition,
@@ -48,4 +49,4 @@ export const state = [
   textColumns,
   theAsk,
   themes,
-]
+])

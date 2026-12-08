@@ -2,7 +2,7 @@ import { expect, it } from "vitest"
 import { formats, styles } from "../index.js"
 import { cards, sheetsOf } from "./cards.js"
 import { layersOf } from "./layers.js"
-import { processFlow } from "./measures/process-flow.js"
+import { processFlow } from "../blocks/explain/process-flow/testing/measure.js"
 import { variantsOf } from "./samples.js"
 
 const planned: readonly (readonly [string, string])[] = [

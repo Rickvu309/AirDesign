@@ -45,7 +45,6 @@ function similar(parts: readonly Part[], dominant: number, spread: number): bool
 
 export const pie = defineBlock({
   name: "pie",
-  need: "prove",
   evidence: ["One total divided into categories or units"],
   purpose: "Show the parts of one total.",
   guidance:

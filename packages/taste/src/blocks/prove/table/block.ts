@@ -6,7 +6,6 @@ import { tableAdvice, tableFrame, tableProps } from "../../table.js"
 
 export const table = defineBlock({
   name: "table",
-  need: "prove",
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Look up exact values.",
   layout: "grid",

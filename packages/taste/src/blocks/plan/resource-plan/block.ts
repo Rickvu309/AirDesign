@@ -24,7 +24,6 @@ const sum = (values: readonly (number | null)[]): number | null =>
 
 export const resourcePlan = defineBlock({
   name: "resource-plan",
-  need: "plan",
   evidence: ["Exact figures, budgets or capacity by period", "Staffing demand and capacity by period"],
   purpose: "Show resource demand and capacity by period.",
   guidance:

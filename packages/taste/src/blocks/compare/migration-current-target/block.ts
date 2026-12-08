@@ -231,7 +231,6 @@ function keysOf(used: readonly Status[], kit: Kit): readonly Child[] {
 
 export const migrationCurrentTarget = defineBlock({
   name: "migration-current-target",
-  need: "compare",
   evidence: ["Current and target architecture with stable part IDs and change marks"],
   family: "architecture-diagrams",
   checkLines: true,

@@ -55,7 +55,6 @@ function cardOf(kit: Kit, example: Example, key: string, at: number, columns: nu
 
 export const cardGrid = defineBlock({
   name: "card-grid",
-  need: "show",
   evidence: ["Products or features with names and short descriptions"],
   purpose: "Show products or examples as equal cards, each a picture, a title and one line.",
   guidance:

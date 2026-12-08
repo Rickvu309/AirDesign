@@ -28,7 +28,6 @@ function swing(row: { readonly outcomes: readonly number[] }) {
 
 export const tornado = defineBlock({
   name: "tornado",
-  need: "prove",
   evidence: ["Costs, returns or outcomes under different assumptions"],
   purpose: "Show which inputs an outcome is most sensitive to when they change one at a time.",
   guidance:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { dynamicViewPoster } from "./testing/dynamic-view-poster-sample.js"
+import { dynamicViewPoster } from "./blocks/explain/dynamic-view/testing/poster-sample.js"
 import { laidBlock } from "./testing/laid-block.js"
 
 const largest = (texts: readonly (readonly { readonly size: number }[])[]) =>

@@ -35,7 +35,6 @@ function ordered(values: readonly (number | undefined)[]): boolean {
 
 export const rankingTable = defineBlock({
   name: "ranking-table",
-  need: "compare",
   evidence: ["One measure for named groups"],
   purpose: "Show a league table and who moved.",
   guidance:

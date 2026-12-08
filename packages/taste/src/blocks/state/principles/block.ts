@@ -70,7 +70,6 @@ const column = (
 
 export const principles = defineBlock({
   name: "principles",
-  need: "state",
   evidence: ["Actions, owners or scope priorities"],
   purpose: "State the rules a plan follows.",
   guidance:

@@ -18,7 +18,6 @@ const amountOf = (said: string) => {
 
 export const benchmarkTable = defineBlock({
   name: "benchmark-table",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Show where each item stands against one standard per measure.",
   guidance:

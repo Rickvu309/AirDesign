@@ -176,7 +176,7 @@ const pinCommit = [
   "packages/taste/files/variables/by-part/map-pin.json",
   "",
 ].join("\n")
-const tastePull = "packages/taste/src/blocks/edge-network.ts\n"
+const tastePull = "packages/taste/src/blocks/explain/edge-network/block.ts\n"
 const passingGate = { status: 0, output: "ok lint 1s\n", log: "/scratch/recheck/x.log" }
 
 const staled = replay({

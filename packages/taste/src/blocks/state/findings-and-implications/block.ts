@@ -63,7 +63,6 @@ function meaningOf(kit: Kit, key: string, implication: string, marker: ListMarke
 
 export const findingsAndImplications = defineBlock({
   name: "findings-and-implications",
-  need: "state",
   evidence: ["Findings and what they mean"],
   purpose: "Turn findings into what they mean for the audience.",
   guidance:

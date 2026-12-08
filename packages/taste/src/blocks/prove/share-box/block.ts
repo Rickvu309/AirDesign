@@ -4,7 +4,6 @@ import { columnFrame, originBox, plotFrame, rowFrame } from "../../../block-tree
 
 export const shareBox = defineBlock({
   name: "share-box",
-  need: "prove",
   evidence: ["A share or count out of a whole", "One total divided into categories or units"],
   purpose: "Show part of a whole.",
   guidance: "Write the share as a figure in the label.",

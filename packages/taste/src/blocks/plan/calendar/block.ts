@@ -26,7 +26,6 @@ function calendarDay(field: string, date: string, name: string) {
 
 export const calendar = defineBlock({
   name: "calendar",
-  need: "plan",
   evidence: ["Events or observations by day"],
   purpose: "Show scheduled events in the dates of one month or week.",
   layout: "grid",

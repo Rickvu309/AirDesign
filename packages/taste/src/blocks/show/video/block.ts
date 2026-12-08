@@ -63,7 +63,6 @@ function clipFrame(poster: string, clip: string) {
 
 export const video = defineBlock({
   name: "video",
-  need: "show",
   evidence: ["A clip or a sequence of scenes"],
   purpose: "Show a clip as the evidence: a poster frame with a play mark, its caption and length.",
   guidance:

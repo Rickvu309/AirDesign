@@ -222,7 +222,6 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
 
 export const budgetTable = defineBlock({
   name: "budget-table",
-  need: "plan",
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:

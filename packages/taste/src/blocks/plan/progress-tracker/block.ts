@@ -71,7 +71,6 @@ function stepIndicator(kit: Kit, labels: readonly string[], at: number): LayoutF
 
 export const progressTracker = defineBlock({
   name: "progress-tracker",
-  need: "plan",
   evidence: ["Phases, approvals or progress through a plan"],
   purpose: "Report where a plan stands.",
   guidance:

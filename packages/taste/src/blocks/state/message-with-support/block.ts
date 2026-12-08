@@ -16,7 +16,6 @@ const headingLines = counts({ "one line": 1, "two lines": 2, "three lines": 3 })
 
 export const messageWithSupport = defineBlock({
   name: "message-with-support",
-  need: "state",
   evidence: ["Findings and what they mean"],
   purpose: "Back one claim with a few supports.",
   guidance:

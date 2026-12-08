@@ -29,7 +29,6 @@ const seriesPlot = (kit: Kit) => ({
 
 export const bar = defineBlock({
   name: "bar",
-  need: "prove",
   evidence: ["One measure for named groups"],
   purpose: "Rank categories. Compare multiple series across categories with horizontal bars.",
   guidance:

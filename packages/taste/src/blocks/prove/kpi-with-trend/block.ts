@@ -54,7 +54,6 @@ function spanRow(key: string, periods: readonly string[], kit: Kit): LayoutFrame
 
 export const kpiWithTrend = defineBlock({
   name: "kpi-with-trend",
-  need: "prove",
   evidence: ["A latest value and earlier readings", "One or more measures across many periods"],
   purpose: "Show a level with its history.",
   guidance:

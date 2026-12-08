@@ -91,7 +91,6 @@ function readRows(groups: readonly string[], given: readonly Series[]) {
 
 export const butterfly = defineBlock({
   name: "butterfly",
-  need: "prove",
   evidence: ["Survey responses or category counts for two groups"],
   purpose: "Compare the shape of two groups across the same categories.",
   guidance:

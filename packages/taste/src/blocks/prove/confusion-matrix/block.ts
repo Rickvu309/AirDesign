@@ -38,7 +38,6 @@ const axis = (kit: Kit, name: string, text: string, align: "left" | "center" = "
 
 export const confusionMatrix = defineBlock({
   name: "confusion-matrix",
-  need: "prove",
   evidence: ["Predicted and actual class counts"],
   purpose: "Show which classes a classifier gets right and which it confuses.",
   guidance:

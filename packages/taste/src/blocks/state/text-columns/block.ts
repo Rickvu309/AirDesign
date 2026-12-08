@@ -47,7 +47,6 @@ function checked(columns: readonly Column[]): readonly Column[] {
 
 export const textColumns = defineBlock({
   name: "text-columns",
-  need: "state",
   evidence: ["Categorised findings or parallel points"],
   purpose: "Set two to four parallel ideas side by side.",
   guidance:

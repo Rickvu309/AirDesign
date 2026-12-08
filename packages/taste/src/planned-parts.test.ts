@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 
 import { partNamesOf, type TemplateNode } from "./block-tree.js"
-import { causeAndEffect } from "./blocks/cause-and-effect.js"
-import { dependencyMap } from "./blocks/dependency-map.js"
-import { howItWorks } from "./blocks/how-it-works.js"
+import { causeAndEffect } from "./blocks/explain/cause-and-effect/block.js"
+import { dependencyMap } from "./blocks/explain/dependency-map/block.js"
+import { howItWorks } from "./blocks/explain/how-it-works/block.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
 import { planDeviations } from "./testing/planned-parts/deviations.js"

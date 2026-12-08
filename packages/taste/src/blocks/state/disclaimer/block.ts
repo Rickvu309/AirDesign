@@ -7,7 +7,6 @@ const split = "Use another disclaimer block on a dedicated slide if the required
 
 export const disclaimer = defineBlock({
   name: "disclaimer",
-  need: "state",
   evidence: ["A source passage, citations or a required notice"],
   purpose: "Present a cautionary or legal notice with a clear scope.",
   guidance:

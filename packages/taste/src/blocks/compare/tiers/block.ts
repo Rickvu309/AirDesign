@@ -54,7 +54,6 @@ function featuresOf(kit: Kit, features: string, below: string | undefined, marke
 
 export const tiers = defineBlock({
   name: "tiers",
-  need: "compare",
   evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Present the levels of one offer for a buyer to pick one.",
   guidance:

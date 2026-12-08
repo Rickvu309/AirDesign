@@ -41,7 +41,6 @@ function checked(hypotheses: readonly Hypothesis[]): readonly Hypothesis[] {
 
 export const hypothesis = defineBlock({
   name: "hypothesis",
-  need: "state",
   evidence: ["Success measures or hypotheses under test"],
   purpose: "Show what is being tested and where each test stands.",
   guidance:

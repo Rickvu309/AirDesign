@@ -7,13 +7,11 @@ import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import { definitions } from "./blocks/block-list.js"
 import { blockVariablesByNeed } from "./variables.js"
 
-const blockNeeds = new Map<string, string>(
-  definitions.map(({ name, need }) => [name === "30-60-90" ? "thirty-sixty-ninety.ts" : `${name}.ts`, need]),
-)
-blockNeeds.set("stage-layout.ts", "explain")
-blockNeeds.set("stage-poster.ts", "explain")
-blockNeeds.set("stage-bands.ts", "explain")
-blockNeeds.set("stage-wires.ts", "explain")
+const blockNeeds = new Map<string, string>([
+  ["stage-layout.ts", "explain"],
+  ["stage-poster.ts", "explain"],
+  ["stage-wires.ts", "explain"],
+])
 const readers = new Map<string, Set<string>>()
 
 const read = (owner: string, file: URL) => {

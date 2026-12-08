@@ -94,7 +94,6 @@ function cellsOf(
 
 export const beforeAndAfter = defineBlock({
   name: "before-and-after",
-  need: "compare",
   evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show one subject before and after.",
   guidance:

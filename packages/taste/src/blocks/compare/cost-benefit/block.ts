@@ -97,7 +97,6 @@ function nameFrame(kit: Kit, { key, name, range, tone }: Slot, at: number): Chil
 
 export const costBenefit = defineBlock({
   name: "cost-benefit",
-  need: "compare",
   evidence: ["A funding request, costs or expected returns", "Costs, returns or outcomes under different assumptions"],
   purpose: "Show what an investment costs, what it returns and the net.",
   guidance:

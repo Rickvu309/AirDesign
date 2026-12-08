@@ -21,7 +21,6 @@ type Option = {
 
 export const weightedScoring = defineBlock({
   name: "weighted-scoring",
-  need: "compare",
   evidence: ["A shortlist with comparable criteria", "Alternatives with comparable criteria"],
   purpose: "Score a shortlist on weighted criteria into one total each.",
   guidance:

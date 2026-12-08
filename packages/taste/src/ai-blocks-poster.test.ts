@@ -4,8 +4,8 @@ import { block, rebuildOf } from "./blocks/index.js"
 import { lineProblems } from "./line-problems.js"
 import { problemRules } from "./problem-rules.js"
 import { styles } from "./styles.js"
-import { multiAgentSystemPoster } from "./testing/multi-agent-system-poster-sample.js"
-import { ragPipelinePoster } from "./testing/rag-pipeline-poster-sample.js"
+import { multiAgentSystemPoster } from "./blocks/explain/multi-agent-system/testing/poster-sample.js"
+import { ragPipelinePoster } from "./blocks/explain/rag-pipeline/testing/poster-sample.js"
 import { formats } from "./variables.js"
 
 const [wide, standard] = formats

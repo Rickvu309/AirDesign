@@ -62,7 +62,6 @@ function agendaItem(
 
 export const agenda = defineBlock({
   name: "agenda",
-  need: "plan",
   evidence: ["Meeting topics, timing or questions"],
   purpose: "Say what the meeting or the deck covers.",
   guidance:

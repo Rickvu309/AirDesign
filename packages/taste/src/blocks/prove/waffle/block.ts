@@ -151,7 +151,6 @@ function under(kit: Kit, key: string, waffle: Waffle, categories: readonly strin
 
 export const waffle = defineBlock({
   name: "waffle",
-  need: "prove",
   evidence: ["A share or count out of a whole", "One total divided into categories or units"],
   purpose: "Make one whole-number percentage easy to feel.",
   guidance:

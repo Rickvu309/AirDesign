@@ -20,7 +20,6 @@ function fitTurns({ drawn }: Laid) {
 
 export const conversation = defineBlock({
   name: "conversation",
-  need: "show",
   evidence: ["A conversation in speaking order"],
   purpose: "Show a short exchange in the order people spoke.",
   guidance:

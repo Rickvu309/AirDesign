@@ -32,7 +32,6 @@ function kindOf(cells: readonly string[]): Kind {
 
 export const competitorGrid = defineBlock({
   name: "competitor-grid",
-  need: "compare",
   evidence: ["Alternatives with comparable criteria"],
   purpose: "Map where each competitor stands on what matters.",
   guidance:

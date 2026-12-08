@@ -5,7 +5,6 @@ import { defineBlock } from "../../define-block.js"
 const rules = counts({ fewest: 3, most: 7 })
 export const spectrum = defineBlock({
   name: "spectrum",
-  need: "compare",
   evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Place options along one scale between two opposite ends.",
   guidance:

@@ -4,7 +4,6 @@ import { columnFrame, noPadding, originBox, rowFrame } from "../../../block-tree
 
 export const pictureWithCaption = defineBlock({
   name: "picture-with-caption",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Show one picture as the evidence, with the line that says what it shows.",
   guidance:

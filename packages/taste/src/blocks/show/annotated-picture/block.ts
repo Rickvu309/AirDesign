@@ -12,7 +12,6 @@ const rules = counts({ notes: 6 })
 
 export const annotatedPicture = defineBlock({
   name: "annotated-picture",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Point to features in one picture and explain them in a numbered key.",
   guidance:

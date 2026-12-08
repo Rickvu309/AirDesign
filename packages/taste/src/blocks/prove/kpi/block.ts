@@ -32,7 +32,6 @@ function metric(
 
 export const kpi = defineBlock({
   name: "kpi",
-  need: "prove",
   evidence: ["One figure and its benchmark or limits"],
   purpose: "Benchmark a metric or a few related metrics.",
   layout: "sequence",

@@ -22,7 +22,6 @@ function headOf(kit: Kit, { name, date }: Generation, now: boolean): readonly Ch
 
 export const thenAndNow = defineBlock({
   name: "then-and-now",
-  need: "compare",
   evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show how one subject evolved to today.",
   guidance:

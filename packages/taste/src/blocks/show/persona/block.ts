@@ -35,7 +35,6 @@ const points = (caption: string, words: readonly string[], kit: Kit, marker: Lis
 
 export const persona = defineBlock({
   name: "persona",
-  need: "show",
   evidence: ["Stakeholder influence or a representative user's needs"],
   purpose: "Show the design needs of one typical user through a fictional person.",
   guidance:

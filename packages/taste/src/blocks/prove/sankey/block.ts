@@ -112,7 +112,6 @@ function network(
 
 export const sankey = defineBlock({
   name: "sankey",
-  need: "prove",
   evidence: ["Volumes that drop off or move between stages", "Stage counts, drop-off or flows between stages"],
   purpose: "Trace a conserved quantity through stages from source to destination.",
   guidance:

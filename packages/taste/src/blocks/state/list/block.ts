@@ -32,7 +32,6 @@ function itemLines(items: readonly string[], marker: ListMarker): string {
 
 export const list = defineBlock({
   name: "list",
-  need: "state",
   evidence: ["Categorised findings or parallel points"],
   purpose: "List points of equal weight.",
   guidance:

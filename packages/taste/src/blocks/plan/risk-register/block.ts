@@ -96,7 +96,6 @@ function registerFrame(risks: readonly (Risk & { readonly level: string })[], ki
 
 export const riskRegister = defineBlock({
   name: "risk-register",
-  need: "plan",
   evidence: ["Risks, impact and mitigation owners"],
   purpose: "Show who acts on each risk and how.",
   guidance:

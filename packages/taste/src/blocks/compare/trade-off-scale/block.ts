@@ -35,7 +35,6 @@ const props = {
 
 export const tradeOffScale = defineBlock<typeof props>({
   name: "trade-off-scale",
-  need: "compare",
   evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Name one choice between two opposing priorities and show what it trades away.",
   guidance:

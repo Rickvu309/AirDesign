@@ -69,7 +69,6 @@ function nameOf(name: string, key: string, form: Form, kit: Kit): Child {
 
 export const dotPlot = defineBlock({
   name: "dot-plot",
-  need: "prove",
   evidence: ["One measure for named groups"],
   purpose: "Compare values, gaps or ranges row by row on one scale.",
   guidance:

@@ -25,7 +25,6 @@ type Step = {
 
 export const waterfall = defineBlock({
   name: "waterfall",
-  need: "prove",
   evidence: ["Two totals and the changes between them"],
   purpose: "Bridge two totals.",
   guidance:

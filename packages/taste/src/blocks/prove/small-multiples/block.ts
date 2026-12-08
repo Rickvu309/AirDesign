@@ -128,7 +128,6 @@ function panelOf(
 
 export const smallMultiples = defineBlock({
   name: "small-multiples",
-  need: "prove",
   evidence: ["One or more measures across many periods"],
   purpose: "Compare the trend of many categories without tangled lines.",
   guidance:

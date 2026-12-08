@@ -60,7 +60,6 @@ function listing(
 
 export const apiExample = defineBlock({
   name: "api-example",
-  need: "show",
   evidence: ["An example of a method, code, API exchange or shortcut", "Code, an API exchange or command output"],
   purpose: "Show one API request beside the response it returns.",
   guidance:

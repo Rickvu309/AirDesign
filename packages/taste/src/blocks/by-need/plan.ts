@@ -1,3 +1,4 @@
+import { inNeed } from "../define-block.js"
 import { thirtySixtyNinety } from "../plan/thirty-sixty-ninety/block.js"
 import { agenda } from "../plan/agenda/block.js"
 import { budgetTable } from "../plan/budget-table/block.js"
@@ -24,7 +25,7 @@ import { timeline } from "../plan/timeline/block.js"
 import { useOfFunds } from "../plan/use-of-funds/block.js"
 import { workstreams } from "../plan/workstreams/block.js"
 
-export const plan = [
+export const plan = inNeed("plan", [
   thirtySixtyNinety,
   agenda,
   budgetTable,
@@ -50,4 +51,4 @@ export const plan = [
   timeline,
   useOfFunds,
   workstreams,
-]
+])

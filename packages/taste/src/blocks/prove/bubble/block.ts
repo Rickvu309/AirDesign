@@ -13,7 +13,6 @@ type Bubble = Placed & { readonly size: number | null }
 
 export const bubble = defineBlock({
   name: "bubble",
-  need: "prove",
   evidence: ["Two or three measures that position each item"],
   purpose: "Show three measures per item: two by position and the one that matters by bubble area.",
   guidance:

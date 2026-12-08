@@ -130,7 +130,6 @@ function readGroups(histories: readonly History[]): readonly string[] {
 
 export const sparklineTable = defineBlock({
   name: "sparkline-table",
-  need: "prove",
   evidence: ["One or more measures across many periods"],
   purpose: "Report many measures, each with its trend.",
   guidance:

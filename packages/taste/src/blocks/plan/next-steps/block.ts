@@ -99,7 +99,6 @@ function fitSteps({ drawn }: Laid) {
 
 export const nextSteps = defineBlock({
   name: "next-steps",
-  need: "plan",
   evidence: ["Actions, owners or scope priorities", "Near-term actions or relative horizons"],
   purpose: "End with the actions that start the work.",
   guidance:

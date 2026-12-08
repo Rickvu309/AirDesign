@@ -44,7 +44,6 @@ function bucketOf(kit: Kit, title: string, said: readonly string[], prop: string
 
 export const priorityBuckets = defineBlock({
   name: "priority-buckets",
-  need: "compare",
   evidence: ["Actions, owners or scope priorities"],
   purpose: "Sort one scope into Must, Should, Could and Won't have.",
   guidance:

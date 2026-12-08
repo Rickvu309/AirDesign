@@ -18,7 +18,6 @@ const missing = "x"
 
 export const gapAnalysis = defineBlock({
   name: "gap-analysis",
-  need: "compare",
   evidence: ["Two readings for each group"],
   purpose: "Show how far each outcome is from its target.",
   guidance:

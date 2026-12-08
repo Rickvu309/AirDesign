@@ -55,7 +55,6 @@ const regionOf = (device: (typeof devices)[number]) =>
 
 export const screenshot = defineBlock({
   name: "screenshot",
-  need: "show",
   evidence: ["Photos or screens of the real thing"],
   purpose: "Show the real product's screen, with up to two short callouts.",
   guidance:

@@ -52,7 +52,6 @@ const passage: Property<Passage> = {
 
 export const documentExcerpt = defineBlock({
   name: "document-excerpt",
-  need: "show",
   evidence: ["Exact words from documents or press coverage", "A source passage, citations or a required notice"],
   purpose: "Box up to two passages in a source page and show their exact words at reading size.",
   guidance:

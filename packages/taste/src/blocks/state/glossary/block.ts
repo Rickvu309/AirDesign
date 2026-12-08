@@ -72,7 +72,6 @@ function columnOf(
 
 export const glossary = defineBlock({
   name: "glossary",
-  need: "state",
   evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Give the meanings of the terms used in the deck.",
   guidance:

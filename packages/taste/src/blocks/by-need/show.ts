@@ -1,3 +1,4 @@
+import { inNeed } from "../define-block.js"
 import { annotatedPicture } from "../show/annotated-picture/block.js"
 import { apiExample } from "../show/api-example/block.js"
 import { cardGrid } from "../show/card-grid/block.js"
@@ -27,7 +28,7 @@ import { teamGrid } from "../show/team-grid/block.js"
 import { terminalOutput } from "../show/terminal-output/block.js"
 import { video } from "../show/video/block.js"
 
-export const show = [
+export const show = inNeed("show", [
   annotatedPicture,
   apiExample,
   cardGrid,
@@ -56,4 +57,4 @@ export const show = [
   teamGrid,
   terminalOutput,
   video,
-]
+])

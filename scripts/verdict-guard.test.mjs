@@ -7,7 +7,10 @@ const pin = {
   files: ["packages/taste/files/variables/by-part/map-pin.json"],
 }
 const editor = { sha: "e05168b79", subject: "Keep the editor Saving", files: ["apps/web/src/editor/save-status.ts"] }
-const block = ["packages/taste/src/blocks/edge-network.ts", "packages/taste/files/verdicts/edge-network.json"]
+const block = [
+  "packages/taste/src/blocks/explain/edge-network/block.ts",
+  "packages/taste/files/verdicts/edge-network.json",
+]
 
 same(
   "a taste pull request meeting a main that changed taste parts is rechecked",

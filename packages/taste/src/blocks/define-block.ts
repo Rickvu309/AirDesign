@@ -36,7 +36,6 @@ function withDefaults(
 
 export type BlockSpec<S extends Schema, F extends string> = {
   readonly name: string
-  readonly need: Need
   readonly evidence: JobEvidence
   readonly family?: Family
   readonly purpose: string
@@ -64,6 +63,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
 }
 
 export interface BlockDefinition<S extends Schema, F extends string> extends Omit<BlockSpec<S, F>, "build" | "forms"> {
+  readonly need: Need
   readonly forms: readonly string[]
   readonly variantProps: readonly VariantPreset[]
   fillsOf(raw: unknown, kit: Kit): readonly Kit[]
@@ -107,7 +107,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     )
   }
   let defaults: Values<S> | undefined
-  return {
+  const block: Omit<BlockDefinition<S, F>, "need"> = {
     ...definition,
     forms,
     get variantProps() {
@@ -134,4 +134,10 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       return { frame, props, chosenForm: definition.formOf?.(props) }
     },
   }
+  return block as BlockDefinition<S, F>
+}
+
+export function inNeed<const B extends readonly { readonly need: Need }[]>(need: Need, blocks: B): B {
+  for (const block of blocks) Object.assign(block, { need })
+  return blocks
 }

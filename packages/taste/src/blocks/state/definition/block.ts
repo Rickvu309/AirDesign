@@ -11,7 +11,6 @@ const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== ""
 
 export const definition = defineBlock({
   name: "definition",
-  need: "state",
   evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Introduce a word the deck relies on.",
   guidance:

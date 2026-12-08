@@ -9,7 +9,6 @@ const hugged = { sizing: { w: "fill", h: "hug" } } as const
 
 export const mythAndFact = defineBlock({
   name: "myth-and-fact",
-  need: "compare",
   evidence: ["Paired examples of behaviour or beliefs to correct"],
   purpose: "Correct common beliefs with the facts.",
   guidance:

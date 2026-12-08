@@ -125,7 +125,6 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
 
 export const useOfFunds = defineBlock({
   name: "use-of-funds",
-  need: "plan",
   evidence: ["A funding request, costs or expected returns", "Exact figures, budgets or capacity by period"],
   purpose: "State the raise and show how the proceeds will be spent.",
   guidance:

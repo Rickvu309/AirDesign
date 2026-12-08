@@ -5,7 +5,6 @@ import { pairedFrame } from "../../table.js"
 
 export const doAndDont = defineBlock({
   name: "do-and-dont",
-  need: "compare",
   evidence: ["Paired examples of behaviour or beliefs to correct"],
   purpose: "Give guidance by contrast.",
   guidance:

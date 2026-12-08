@@ -17,7 +17,6 @@ const half = 1 / 2
 
 export const pareto = defineBlock({
   name: "pareto",
-  need: "prove",
   evidence: ["A result and its measured or possible drivers"],
   purpose: "Rank causes and show how much of the total the leading causes account for.",
   guidance:

@@ -84,7 +84,6 @@ const monthWidth = "{sizing.cohortTable.month.w}"
 
 export const cohortTable = defineBlock({
   name: "cohort-table",
-  need: "prove",
   evidence: ["Cohort retention or time until an event", "A distribution, crossed categories or cohort retention"],
   purpose: "Compare retention by starting cohort and month since entry.",
   guidance:

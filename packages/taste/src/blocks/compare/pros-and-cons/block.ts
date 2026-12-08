@@ -33,7 +33,6 @@ function side(kit: Kit, name: string, heading: string, points: readonly string[]
 
 export const prosAndCons = defineBlock({
   name: "pros-and-cons",
-  need: "compare",
   evidence: ["Options or tradeoffs explained in words"],
   purpose: "Weigh one choice.",
   guidance:

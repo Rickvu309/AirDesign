@@ -19,7 +19,6 @@ import { plotFrame } from "../../../block-tree.js"
 
 export const line = defineBlock({
   name: "line",
-  need: "prove",
   evidence: ["One or more measures across many periods"],
   purpose: "Show a trend over many periods.",
   guidance:

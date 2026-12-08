@@ -52,7 +52,6 @@ function headerOf(title: string, subtitle: string, kit: Kit): readonly Child[] {
 
 export const progressBars = defineBlock({
   name: "progress-bars",
-  need: "prove",
   evidence: ["Several headline figures or status measures"],
   purpose: "Show how far along several goals are.",
   guidance:

@@ -41,7 +41,6 @@ const band: Property<Band> = {
 
 export const fanChart = defineBlock({
   name: "fan-chart",
-  need: "prove",
   evidence: ["A forecast and its uncertainty"],
   purpose: "Show a projection and the range of future outcomes it allows for.",
   guidance:

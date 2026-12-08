@@ -13,7 +13,6 @@ const refuse = (field: string, reason: string): never => {
 
 export const terminalOutput = defineBlock({
   name: "terminal-output",
-  need: "show",
   evidence: ["Code, an API exchange or command output"],
   purpose: "Show a shell command, its output, and the value to copy or check.",
   guidance:
