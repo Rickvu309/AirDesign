@@ -1,0 +1,176 @@
+import { describe, expect, it } from "vitest"
+
+import type { Definition, Layer } from "./definition.js"
+import { type Expanded, expand } from "./expand.js"
+import { readDefinition } from "./read-definition.js"
+import { isInstanceFault } from "./refused.js"
+import { definitions, parts, partsWith, prototypeTrees } from "./testing/definitions.js"
+
+function expanded(definition: Definition, given: object = {}, lookup = parts): Expanded {
+  const result = expand(definition, given, lookup)
+  if (isInstanceFault(result)) throw new Error(JSON.stringify(result))
+  return result
+}
+
+const layersOf = (layer: Layer): readonly Layer[] => [layer, ...(layer.children ?? []).flatMap(layersOf)]
+
+describe("the prototype's ten definitions", () => {
+  it.each(Object.keys(definitions))("%s reads as a definition", (name) => {
+    expect(readDefinition(definitions[name], parts)).toBe(definitions[name])
+  })
+
+  const cases = Object.entries(prototypeTrees).flatMap(([name, drawn]) =>
+    drawn.map(({ given, tree }) => [name, given, tree] as const),
+  )
+
+  it.each(cases)("%s expands as the prototype drew it, given %j", (name, given, tree) => {
+    const want = layersOf(tree)
+    const got = layersOf(expanded(definitions[name]!, given).layer)
+    expect(got.map((layer) => layer.name)).toEqual(want.map((layer) => layer.name))
+    got.forEach((layer, index) => expect(layer).toEqual(want[index]))
+  })
+
+  it("gives every slot its value after defaults, for the caller's origin", () => {
+    expect(expanded(definitions.statement!, { statement: "We need $20M" }).props).toEqual({
+      kicker: "The ask",
+      statement: "We need $20M",
+      support: "Payback in 26 months at today's Nordic store margins",
+    })
+  })
+
+  it("keys each repeated row by its item", () => {
+    const strip = expanded(definitions["kit-logo-strip"]!, { logos: ["Acme", "Globex"] }).layer
+    expect(strip.children?.map((row) => [row.key, row.name])).toEqual([
+      ["logos:Acme", "Cell 1"],
+      ["logos:Globex", "Cell 2"],
+    ])
+  })
+})
+
+describe("slot values", () => {
+  it.each([
+    ["hero-picture", { headline: " " }, "headline", { code: "filled" }],
+    ["hero-picture", { headline: "Two\nlines" }, "headline", { code: "one-line" }],
+    ["hero-picture", { side: "left" }, "side", { code: "one-of", options: ["bottom", "top"] }],
+    ["hero-picture", { title: "x" }, "title", { code: "one-of", options: ["picture", "kicker", "headline", "side"] }],
+    [
+      "kit-logo-strip",
+      { logos: Array.from({ length: 7 }, (_, at) => `Logo ${String(at)}`) },
+      "logos",
+      { code: "list", least: 0, most: 6 },
+    ],
+    ["kit-logo-strip", { logos: ["Acme", 3] }, "logos[1]", { code: "text" }],
+    ["kit-logo-strip", { logos: ["Acme", "Globex", "Acme"] }, "logos[2]", { code: "distinct" }],
+    ["picture-with-caption", { caption: "" }, "caption", { code: "filled" }],
+  ])("refuses %s given %j", (name, given, field, wanted) => {
+    expect(expand(definitions[name]!, given, parts)).toEqual({ refused: "props", field, expect: wanted })
+  })
+
+  const limited: Definition = {
+    definition: "limited",
+    kind: "piece",
+    v: 1,
+    props: {
+      length: { type: "text", default: "2:06", pattern: "\\d+:\\d\\d" },
+      title: { type: "text", default: "Short title", words: 3 },
+      steps: { type: "list", of: { type: "text", default: "" }, default: ["One", "Two"], least: 2, most: 4 },
+    },
+    root: { type: "frame", name: { $slot: "title" } },
+  }
+
+  it.each([
+    [{ length: "two minutes" }, "length", { code: "pattern", pattern: "\\d+:\\d\\d" }],
+    [{ title: "A title of five words" }, "title", { code: "words", most: 3 }],
+    [{ steps: ["One"] }, "steps", { code: "list", least: 2, most: 4 }],
+  ])("holds a slot's limits: %j", (given, field, wanted) => {
+    expect(readDefinition(limited)).toBe(limited)
+    expect(expand(limited, given)).toEqual({ refused: "props", field, expect: wanted })
+  })
+
+  it("takes an empty value where a pattern slot is not required", () => {
+    expect(expanded(limited, { length: "" }).props.length).toBe("")
+  })
+})
+
+describe("variants", () => {
+  const quote: Definition = {
+    definition: "quote",
+    kind: "block",
+    v: 1,
+    props: {
+      mode: { type: "choice", options: ["plain", "loud"], default: "plain" },
+      words: { type: "text", default: "Ship it" },
+      by: { type: "text", default: "" },
+    },
+    variants: { mode: { loud: { words: "SHIP IT", by: "The owner" } } },
+    root: { type: "frame", name: { $match: "mode", cases: { plain: { $slot: "words" }, loud: { $slot: "by" } } } },
+  }
+
+  it("fills a variant's preset when its choice slot selects it, and given values win", () => {
+    expect(readDefinition(quote)).toBe(quote)
+    expect(expanded(quote, { mode: "loud" }).props).toEqual({ mode: "loud", words: "SHIP IT", by: "The owner" })
+    expect(expanded(quote, { mode: "loud", by: "The team" }).layer.name).toBe("The team")
+    expect(expanded(quote).props).toEqual({ mode: "plain", words: "Ship it", by: "" })
+  })
+})
+
+describe("parts drawn from definitions", () => {
+  const badge: Definition = {
+    definition: "badge",
+    kind: "part",
+    v: 1,
+    props: { label: { type: "text", default: "New" } },
+    root: {
+      type: "frame",
+      name: "Badge",
+      props: { text: { $slot: "label" } },
+      children: [{ type: "shape", name: "Dot" }],
+    },
+  }
+  const card: Definition = {
+    definition: "card-with-badge",
+    kind: "block",
+    v: 1,
+    props: { label: { type: "text", default: "Beta" } },
+    root: {
+      type: "frame",
+      name: "Card",
+      children: [
+        {
+          $part: "badge",
+          props: { label: { $slot: "label" } },
+          place: { sizing: { w: "hug" } },
+          children: [{ type: "shape", name: "Tail" }],
+        },
+      ],
+    },
+  }
+
+  it("expands a part's definition with its props, its place on the root and the node's children after its own", () => {
+    const lookup = partsWith({ badge })
+    expect(readDefinition(card, lookup)).toBe(card)
+    expect(expanded(card, {}, lookup).layer).toEqual({
+      type: "frame",
+      name: "Card",
+      children: [
+        {
+          type: "frame",
+          name: "Badge",
+          props: { text: "Beta", sizing: { w: "hug" } },
+          children: [
+            { type: "shape", name: "Dot" },
+            { type: "shape", name: "Tail" },
+          ],
+        },
+      ],
+    })
+  })
+
+  it("refuses a part the lookup no longer holds when it expands", () => {
+    expect(expand(card, {}, parts)).toEqual({
+      refused: "definition",
+      field: "badge",
+      expect: { code: "known-part" },
+    })
+  })
+})

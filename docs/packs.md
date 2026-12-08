@@ -77,6 +77,7 @@ flowchart TD
   p_docs["docs"]
   p_packages_doom_src_findings["packages/doom/src/findings"]
   p_packages_doom_src_history["packages/doom/src/history"]
+  p_packages_doom_src_instances["packages/doom/src/instances"]
   p_packages_doom_src_intents["packages/doom/src/intents"]
   p_packages_doom_src_layout["packages/doom/src/layout"]
   p_packages_doom_src_media["packages/doom/src/media"]
@@ -308,6 +309,7 @@ flowchart TD
   p_packages_doom_src_findings --> p_packages_doom_src_model
   p_packages_doom_src_history --> p_packages_doom_src_layout
   p_packages_doom_src_history --> p_packages_doom_src_model
+  p_packages_doom_src_instances --> p_packages_doom_src_model
   p_packages_doom_src_intents --> p_packages_doom_src_findings
   p_packages_doom_src_intents --> p_packages_doom_src_history
   p_packages_doom_src_intents --> p_packages_doom_src_layout
@@ -382,6 +384,7 @@ flowchart TD
 | `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/starts, packages/doom/src/media, packages/doom/src/redact | none | every pack |
 | `packages/doom/src/findings` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/history` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
+| `packages/doom/src/instances` | none | index.ts | packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/intents` | none | index.ts | packages/doom/src/findings, packages/doom/src/history, packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/layout` | none | index.ts | packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/media` | none | index.ts | packages/doom/src/model | none | every pack; folder private |
