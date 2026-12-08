@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { handKeptMessage, handKeptReferences, unbuiltDependencies, workspaceRoot } from "./reference-order.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-references-"))
 execFileSync("git", ["init", "-q"], { cwd: root })
@@ -55,7 +55,7 @@ try {
   same("a project another tool builds is left alone", unbuiltDependencies(root), [])
   same(
     "in the repo, every project tsc -b builds reaches each workspace package it depends on",
-    unbuiltDependencies(path.resolve(import.meta.dirname, "..")),
+    unbuiltDependencies(path.resolve(import.meta.dirname, "..", "..")),
     [],
   )
 } finally {

@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { drifted } from "../tooling/specs/spec-sync.mjs"
-import { timingRecords } from "./timings.mjs"
+import { drifted } from "../specs/spec-sync.mjs"
+import { timingRecords } from "../../scripts/timings.mjs"
 
 export const glossaryFile = "tooling/oxlint-plugin-airdesign/glossary.json"
 
@@ -191,7 +191,7 @@ export const citedPathFaults = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."))
   const faults = citedPathFaults(root)
   for (const fault of faults) console.error(fault)
   if (faults.length > 0) process.exit(1)

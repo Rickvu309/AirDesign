@@ -348,7 +348,7 @@ describe("what the box counts as generated in this repository", () => {
       "tooling/regen/engine.mjs",
       "tooling/regen/generators.mjs",
       "tooling/regen/taste-catalog.mjs",
-      "scripts/packs-check.mjs",
+      "tooling/boundaries/packs-check.mjs",
       "package.json",
       "pnpm-lock.yaml",
     ])

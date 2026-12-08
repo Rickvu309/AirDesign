@@ -9,17 +9,17 @@ import { topics } from "../tooling/specs/check-specs.mjs"
 import { replays } from "./spec-replays.mjs"
 import { coveredSpecs } from "../tooling/specs/spec-sync.mjs"
 import { readChangeGraph } from "./change-map.mjs"
-import { doomOffences } from "./doom-never-knows.mjs"
-import { hookHeavyFaults } from "./hook-heavy-import.mjs"
+import { doomOffences } from "../tooling/boundaries/doom-never-knows.mjs"
+import { hookHeavyFaults } from "../tooling/boundaries/hook-heavy-import.mjs"
 import { browserFaults } from "./metrics.mjs"
 import { specFiles } from "./spec-seconds.mjs"
 import { ruleGaps } from "../tooling/rules/bug-rule.mjs"
 import { blockScopeFor } from "./gate-block-scope.mjs"
-import { unbuiltDependencies } from "./reference-order.mjs"
+import { unbuiltDependencies } from "../tooling/boundaries/reference-order.mjs"
 import { specTimeoutFaults } from "../tooling/specs/spec-timeouts.mjs"
-import { todoCount } from "./todo-ceiling.mjs"
+import { todoCount } from "../tooling/boundaries/todo-ceiling.mjs"
 import { toolingTests } from "../tooling/vitest/tooling-tests.mjs"
-import { typecheckProjects } from "./typecheck.mjs"
+import { typecheckProjects } from "../tooling/boundaries/typecheck.mjs"
 import { typedValues } from "./typed-values.mjs"
 import { unitTestFiles } from "./unit-test-files.mjs"
 
@@ -191,7 +191,7 @@ test("the boundary fixture runner ignores generated fixtures", () =>
   repo(({ root, git, put }) => {
     const fixture = "tooling/boundary-fixtures/sample"
     const generated = "tooling/boundary-fixtures/generated/expect.json"
-    const runner = "scripts/check-boundaries.mjs"
+    const runner = "tooling/boundaries/check-boundaries.mjs"
     copied(root, runner)
     copied(root, "scripts/git-files.mjs")
     fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")

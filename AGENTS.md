@@ -122,7 +122,7 @@ Most changes need no doc. Agents read the code.
 
 ## Code taste
 
-- Doom is mechanism: geometry, the edit format and its guards. It never knows a host, a reader's words or taste (`scripts/doom-never-knows.mjs`). A look is data in `packages/taste`.
+- Doom is mechanism: geometry, the edit format and its guards. It never knows a host, a reader's words or taste (`tooling/boundaries/doom-never-knows.mjs`). A look is data in `packages/taste`.
 - A person and an agent change a deck through the same Doom edits. Never build a second write path for agents.
 - Charts and diagrams are blocks built from ordinary layers, never a special node kind.
 - Extend before you build a parallel version. Remove dead code before you add new code. A guard is a fix only when the state it handles is legitimate; otherwise fix the first place that went wrong.

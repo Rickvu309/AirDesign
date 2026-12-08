@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript-api"
 import { referenceFolders, workspaceRoot } from "./reference-order.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 export const typescriptFile = /\.(?:ts|tsx|mts|cts)$/
 export const projectConfig = /(?:^|\/)tsconfig[^/]*\.json$/

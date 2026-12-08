@@ -3,9 +3,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
-export const ceilingFile = "scripts/doom-never-knows.json"
+export const ceilingFile = "tooling/boundaries/doom-never-knows.json"
 
 const formulaFiles = /^preset-[a-z-]+\.ts$/
 const supportFiles = /(?:\.test\.ts|(?:^|\/)testing\/.*)$/
@@ -202,6 +202,6 @@ const run = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."))
   process.exitCode = run(root)
 }

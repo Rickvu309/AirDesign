@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { hookHeavyFaults } from "./hook-heavy-import.mjs"
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const withTempRepo = (files) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-hook-heavy-"))

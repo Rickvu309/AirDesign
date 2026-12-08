@@ -4,8 +4,8 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { handKeptMessage } from "../scripts/reference-order.mjs"
-import { typecheckProjects } from "../scripts/typecheck.mjs"
+import { handKeptMessage } from "../tooling/boundaries/reference-order.mjs"
+import { typecheckProjects } from "../tooling/boundaries/typecheck.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const generator = path.join(repoRoot, "tooling/new-package/new-package.mjs")
@@ -121,7 +121,7 @@ describe("new:package", () => {
 
   it("fails an unsorted reference list and says to sort it by path", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "airdesign-reference-order-"))
-    const checker = path.join(repoRoot, "scripts/reference-order.mjs")
+    const checker = path.join(repoRoot, "tooling/boundaries/reference-order.mjs")
     try {
       writeCopy(dir)
       writeFileSync(

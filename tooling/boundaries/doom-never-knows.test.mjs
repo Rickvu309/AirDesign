@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { checkSteps } from "./check-steps.mjs"
+import { checkSteps } from "../../scripts/check-steps.mjs"
 import { ceilingFaults, countsByFile, doomOffences, offences, readCeiling } from "./doom-never-knows.mjs"
 
 const hex = (digits) => `#${digits}`
@@ -74,7 +74,7 @@ assert.match(belowExisting.faults[0], /below ceiling 2/)
 
 const clearedFile = ceilingFaults({ found: [], ceiling: { "theme.ts": 1 }, base: { "theme.ts": 1 } })
 assert.deepEqual(clearedFile.exceeded, [])
-assert.match(clearedFile.faults[0], /Remove it from scripts\/doom-never-knows\.json/)
+assert.match(clearedFile.faults[0], /Remove it from tooling\/boundaries\/doom-never-knows\.json/)
 
 const raisedCeiling = ceilingFaults({ found: planted, ceiling: { "theme.ts": 1 }, base: {} })
 assert.match(raisedCeiling.faults[0], /above origin\/main \(0\)/)
@@ -95,7 +95,7 @@ try {
   const clone = path.join(temp, "clone")
   fs.mkdirSync(path.join(origin, "packages/doom/src/testing"), { recursive: true })
   fs.mkdirSync(path.join(origin, "packages/doom/src/instances/testing"), { recursive: true })
-  fs.mkdirSync(path.join(origin, "scripts"), { recursive: true })
+  fs.mkdirSync(path.join(origin, "tooling/boundaries"), { recursive: true })
   git(origin, "init", "-q", "-b", "main")
   git(origin, "config", "user.email", "t@example.com")
   git(origin, "config", "user.name", "t")
@@ -105,7 +105,7 @@ try {
   fs.writeFileSync(path.join(origin, "packages/doom/src/testing/board-deck.ts"), `export const red = "${red}"\n`)
   fs.writeFileSync(path.join(origin, "packages/doom/src/instances/testing/cards.ts"), `export const red = "${red}"\n`)
   fs.writeFileSync(path.join(origin, "packages/doom/src/instances/testing/card.json"), `{ "fill": "${red}" }\n`)
-  fs.writeFileSync(path.join(origin, "scripts/doom-never-knows.json"), '{\n  "theme.ts": 1\n}\n')
+  fs.writeFileSync(path.join(origin, "tooling/boundaries/doom-never-knows.json"), '{\n  "theme.ts": 1\n}\n')
   git(origin, "add", "-A")
   git(origin, "commit", "-q", "-m", "initial ceiling")
   git(temp, "clone", "-q", origin, clone)
@@ -123,14 +123,17 @@ try {
   assert.ok(withPlanted.stderr.includes(red))
   assert.match(withPlanted.stderr, /above ceiling 0/)
 
-  fs.writeFileSync(path.join(clone, "scripts/doom-never-knows.json"), '{\n  "clean.ts": 1,\n  "theme.ts": 1\n}\n')
+  fs.writeFileSync(
+    path.join(clone, "tooling/boundaries/doom-never-knows.json"),
+    '{\n  "clean.ts": 1,\n  "theme.ts": 1\n}\n',
+  )
   const raised = runCli()
   assert.equal(raised.status, 1)
   assert.match(raised.stderr, /above origin\/main \(0\)/)
 
   fs.rmSync(path.join(clone, "packages/doom/src/clean.ts"))
   fs.writeFileSync(path.join(clone, "packages/doom/src/theme.ts"), "export const ok = 1\n")
-  fs.writeFileSync(path.join(clone, "scripts/doom-never-knows.json"), "{}\n")
+  fs.writeFileSync(path.join(clone, "tooling/boundaries/doom-never-knows.json"), "{}\n")
   const shrunk = runCli()
   assert.equal(shrunk.status, 0, shrunk.stderr)
   assert.match(shrunk.stdout, /Doom knows no host, words or taste/)

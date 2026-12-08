@@ -12,10 +12,10 @@ import {
   markdownFaults,
   repoIndex,
 } from "./cited-paths.mjs"
-import { drifted } from "../tooling/specs/spec-sync.mjs"
-import { same } from "./same.mjs"
+import { drifted } from "../specs/spec-sync.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const tracked = execFileSync("git", ["-C", root, "ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean)
 const index = repoIndex(tracked)
 const read = (file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), "utf8") : null)

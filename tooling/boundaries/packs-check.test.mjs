@@ -1,9 +1,9 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { checkPacks, findingLine } from "./packs-check.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 same("the packs pass their rules and the page is current", await checkPacks(root), { status: 0, lines: [] })
 same("a stale page fails", await checkPacks(root, { page: "COMMANDS.md" }), {
   status: 1,
@@ -21,7 +21,7 @@ const finding = (fromPack, file) => ({
 same(
   "a file outside every nested pack is told that only a root config file joins the root layout",
   findingLine(finding(".", "newtool/helper.ts")),
-  "newtool/helper.ts:0:0  layout  newtool/helper.ts is not in .'s layout; only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (scripts/packs-check.rule.md); run ts-packwerk where newtool/helper.ts",
+  "newtool/helper.ts:0:0  layout  newtool/helper.ts is not in .'s layout; only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (tooling/boundaries/packs-check.rule.md); run ts-packwerk where newtool/helper.ts",
 )
 same(
   "a file outside a nested pack's layout keeps the tool's words",
@@ -40,7 +40,7 @@ same(
     message:
       "packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml",
   }),
-  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml; when a feature needs the names, say why in the pull request body (scripts/packs-check.rule.md)",
+  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml; when a feature needs the names, say why in the pull request body (tooling/boundaries/packs-check.rule.md)",
 )
 
 console.log("packs-check tests passed")

@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { authored, grownFiles, sizeFault, specifierBytes, tokenLimit, tokensOf } from "./file-size.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 same("the limit is five thousand tokens", tokenLimit, 5000)
 same("four bytes make one token", [tokensOf(0), tokensOf(4), tokensOf(5), tokensOf(20000)], [0, 1, 2, 5000])
@@ -126,7 +126,7 @@ const run = () => {
   try {
     return {
       status: 0,
-      output: execFileSync(process.execPath, ["scripts/file-size.mjs", repo], {
+      output: execFileSync(process.execPath, ["tooling/boundaries/file-size.mjs", repo], {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
       }),

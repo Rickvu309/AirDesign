@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
-import { knowsMain } from "./checked.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { knowsMain } from "../../scripts/checked.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const skip = new Set(["node_modules", "dist", ".git"])
 
@@ -61,7 +61,7 @@ export const mainCeiling = (root) => {
 }
 
 const run = () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const main = mainCeiling(root)
   if (main.missing) {
     console.error("origin/main is missing, so the pack_todo baseline cannot be compared")

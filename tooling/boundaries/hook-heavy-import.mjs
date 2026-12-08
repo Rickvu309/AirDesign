@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const roots = ["apps", "packages", "tests"]
 const skipDirs = new Set(["node_modules", "dist", "fixtures", "boundary-fixtures", "test-results"])
@@ -167,7 +167,7 @@ export const hookHeavyFaults = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const faults = hookHeavyFaults(root)
   if (faults.length > 0) {
     console.error(faults.join("\n"))
