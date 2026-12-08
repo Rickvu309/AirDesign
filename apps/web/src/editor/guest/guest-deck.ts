@@ -1,4 +1,4 @@
-import { guestFoldPath, guestRoutes } from "@airdesign/catalog"
+import { formatHeaders, guestFoldPath, guestRoutes } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 
 export type GuestDeck =
@@ -13,7 +13,7 @@ export type GuestDeck =
 
 export async function readGuestDeck(deck: string, send: typeof fetch = fetch): Promise<GuestDeck | undefined> {
   try {
-    const response = await send(guestFoldPath(deck), { headers: { accept: "application/json" } })
+    const response = await send(guestFoldPath(deck), { headers: { accept: "application/json", ...formatHeaders } })
     const answer = guestRoutes.fold.result(await response.json())
     if (!answer.ok && answer.refusal === "newer") return { ok: false, newer: true }
     if (!answer.ok) return response.status === 404 && answer.refusal === "deck" ? { ok: false } : undefined

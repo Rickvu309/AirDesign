@@ -8,6 +8,7 @@ import {
   object,
   oneOf,
   rememberExpectation,
+  shaped,
   variant,
   words,
 } from "./read-kit.js"
@@ -85,8 +86,10 @@ rememberExpectation(readHex, { code: "hex" })
 const readColorVar = object({ var: literal(colorVars) }, { tint: finite(-1, 1) })
 const readAnyColor = oneOf<Color>(readHex, readColorVar)
 const readVarColor = oneOf<Color>(readColorVar)
-export const readColor: Reader<Color> = (raw) =>
-  typeof raw === "object" && raw !== null ? readVarColor(raw) : readAnyColor(raw)
+export const readColor: Reader<Color> = shaped(
+  (raw) => (typeof raw === "object" && raw !== null ? readVarColor(raw) : readAnyColor(raw)),
+  readAnyColor,
+)
 
 export const readSides: Reader<Sides> = object({ t: size, r: size, b: size, l: size })
 

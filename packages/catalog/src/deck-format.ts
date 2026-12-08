@@ -11,3 +11,18 @@ export function newerFormat(body: Readonly<Record<string, unknown>>): boolean {
 export function stampFormat<Answer extends object>(answer: Answer): Answer & { readonly format: number } {
   return { ...answer, format: deckFormat }
 }
+
+export const formatHeader = "x-airdesign-format"
+
+export const formatHeaders: Readonly<Record<string, string>> = { [formatHeader]: String(deckFormat) }
+
+export type ClientFormat = number | "none"
+
+export function clientFormat(raw: unknown): ClientFormat {
+  if (typeof raw === "number") return Number.isSafeInteger(raw) && raw >= 0 ? raw : "none"
+  return typeof raw === "string" && /^\d{1,6}$/.test(raw) ? Number(raw) : "none"
+}
+
+export function olderClient(format: ClientFormat): boolean {
+  return format === "none" || format < deckFormat
+}

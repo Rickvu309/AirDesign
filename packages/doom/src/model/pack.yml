@@ -1,7 +1,7 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 297
+max_public_names: 299
 max_lines: 5427
 door:
   index.ts:
@@ -90,10 +90,11 @@ door:
     parent-landing.ts: [ParentFate, parentLanding]
     path-scale.ts: [scalePath]
     picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides, cropWindow]
-    props.ts: [Bound, NodeType, PropName, Props, WriteKey, accepts, holds, nodeTypes, props, readDeckSize]
+    props.ts: [Bound, NodeType, PropName, Props, WriteKey, accepts, holds, nodeTypes, props, readDeckSize, storedShape]
     read-kit.ts:
       [
         FieldFault,
+        ReadShape,
         Reader,
         boolean,
         colorMatching,

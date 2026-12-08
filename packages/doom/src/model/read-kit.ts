@@ -68,7 +68,7 @@ export function accepting<T>(expect: Expectation, read: Reader<T>): Reader<T> {
     }
   }
   rememberExpectation(reader, expect)
-  return reader
+  return describe(reader, () => shapeOf(read))
 }
 
 export function colorMatching(pattern: RegExp, max: number, expect: Expectation): Reader<string> {
@@ -93,6 +93,25 @@ export function wrongForm(expect: Expectation): never {
 const held = new WeakMap<Reader<unknown>, Expectation>()
 const genericExpectation = new Set(["object", "list"])
 const requiredOf = new WeakMap<Reader<unknown>, readonly string[]>()
+
+export type ReadShape = string | number | boolean | readonly ReadShape[] | { readonly [key: string]: ReadShape }
+
+const shapes = new WeakMap<Reader<unknown>, () => ReadShape>()
+
+function describe<R extends Reader<unknown>>(read: R, shape: () => ReadShape): R {
+  shapes.set(read, shape)
+  return read
+}
+
+export function shapeOf(read: Reader<unknown>): ReadShape {
+  const made = shapes.get(read)
+  if (made !== undefined) return made()
+  return (held.get(read) as ReadShape | undefined) ?? "custom"
+}
+
+export function shaped<T>(read: Reader<T>, as: Reader<unknown>): Reader<T> {
+  return describe(read, () => shapeOf(as))
+}
 
 export function rememberExpectation(read: Reader<unknown>, expect: Expectation): void {
   held.set(read, expect)
@@ -171,7 +190,7 @@ export const words = (maxBytes: number, minLength = 0): Reader<string> => {
     return raw.length * 3 > maxBytes && bytesOf(raw) > maxBytes ? reject("limit") : raw
   }
   rememberExpectation(read, empty)
-  return read
+  return describe(read, () => ({ string: maxBytes, min: minLength }))
 }
 
 export type Json = null | boolean | number | string | readonly Json[] | JsonObject
@@ -190,7 +209,10 @@ function readJson(raw: unknown, depth: number): Json {
   )
 }
 
-export const jsonObject: Reader<JsonObject> = (raw) => readJson(plain(raw), 0) as JsonObject
+export const jsonObject: Reader<JsonObject> = describe(
+  (raw) => readJson(plain(raw), 0) as JsonObject,
+  () => ({ json: jsonDepth }),
+)
 
 export const matching = (pattern: RegExp, maxLength: number, expect?: Expectation): Reader<string> => {
   const read: Reader<string> = (raw) =>
@@ -200,7 +222,7 @@ export const matching = (pattern: RegExp, maxLength: number, expect?: Expectatio
         ? reject()
         : wrong(expect)
   if (expect !== undefined) rememberExpectation(read, expect)
-  return read
+  return describe(read, () => ({ matching: pattern.source, max: maxLength }))
 }
 
 export const literal = <const V extends string>(values: readonly V[]): Reader<V> => {
@@ -227,7 +249,7 @@ export const list = <T>(item: Reader<T>, max: number, min = 0): Reader<readonly 
     })
   }
   rememberExpectation(read, min === 0 ? { code: "list" } : expect)
-  return read
+  return describe(read, () => ({ list: shapeOf(item), max, min }))
 }
 
 export const pair = <T>(item: Reader<T>): Reader<readonly [T, T]> => {
@@ -236,7 +258,7 @@ export const pair = <T>(item: Reader<T>): Reader<readonly [T, T]> => {
     return [naming("0", () => item(raw[0])), naming("1", () => item(raw[1]))]
   }
   rememberExpectation(read, { code: "pair" })
-  return read
+  return describe(read, () => ({ pair: shapeOf(item) }))
 }
 
 export const quad = <T>(item: Reader<T>): Reader<readonly [T, T, T, T]> => {
@@ -250,7 +272,7 @@ export const quad = <T>(item: Reader<T>): Reader<readonly [T, T, T, T]> => {
     ]
   }
   rememberExpectation(read, { code: "quad" })
-  return read
+  return describe(read, () => ({ quad: shapeOf(item) }))
 }
 
 function branchScore(raw: Record<string, unknown>, reader: Reader<unknown>, thrown: Reject): number {
@@ -285,7 +307,7 @@ export function oneOf<T>(...readers: readonly Reader<T>[]): Reader<T> {
     if (expect !== undefined && kind === "shape") throw new Reject("shape", undefined, "form", expect)
     return reject(kind)
   }
-  return read
+  return describe(read, () => ({ oneOf: readers.map(shapeOf) }))
 }
 
 export function union<T>(expect: Expectation, readers: readonly Reader<T>[]): Reader<T> {
@@ -332,21 +354,25 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
     return built as Required<R> & Optional<O>
   }
   requiredOf.set(read, requiredKeys)
-  return read
+  return describe(read, () => ({
+    object: Object.fromEntries(keys.map((key, at) => [at < needed ? key : `${key}?`, shapeOf(readers[at]!)])),
+  }))
 }
 
-export const keyed =
-  <const K extends string, T>(keys: readonly K[], item: Reader<T>): Reader<Readonly<Record<K, T>>> =>
-  (raw) => {
-    const found = plain(raw)
-    if (Object.keys(found).length !== keys.length) reject()
-    const read: Partial<Record<K, T>> = {}
-    for (const key of keys) {
-      if (!Object.hasOwn(found, key)) reject()
-      read[key] = item(found[key])
-    }
-    return read as Readonly<Record<K, T>>
-  }
+export const keyed = <const K extends string, T>(keys: readonly K[], item: Reader<T>): Reader<Readonly<Record<K, T>>> =>
+  describe(
+    (raw: unknown): Readonly<Record<K, T>> => {
+      const found = plain(raw)
+      if (Object.keys(found).length !== keys.length) reject()
+      const read: Partial<Record<K, T>> = {}
+      for (const key of keys) {
+        if (!Object.hasOwn(found, key)) reject()
+        read[key] = item(found[key])
+      }
+      return read as Readonly<Record<K, T>>
+    },
+    () => ({ keyed: [...keys], item: shapeOf(item) }),
+  )
 
 type Variants<Tag extends string> = Readonly<Record<string, Reader<object>>> & { readonly [K in Tag]?: never }
 
@@ -355,7 +381,7 @@ export function variant<const Tag extends string, V extends Variants<Tag>>(
   variants: V,
 ): Reader<{ [N in keyof V & string]: { readonly [T in Tag]: N } & ReturnType<V[N]> }[keyof V & string]> {
   const accepted: Expectation = { code: "one-of", options: Object.keys(variants) }
-  return (raw) => {
+  const read = (raw: unknown) => {
     const found = recordOf(raw)
     if (found === undefined) throw new Reject("shape", tag, "form", { code: "object" })
     const name = found[tag]
@@ -365,4 +391,8 @@ export function variant<const Tag extends string, V extends Variants<Tag>>(
     const { [tag]: _tag, ...rest } = found
     return { [tag]: name, ...variants[name]!(rest) } as never
   }
+  return describe(read, () => ({
+    variant: tag,
+    of: Object.fromEntries(Object.entries(variants).map(([name, each]) => [name, shapeOf(each)])),
+  }))
 }

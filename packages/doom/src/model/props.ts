@@ -42,6 +42,9 @@ import {
   quad,
   Reject,
   reject,
+  type ReadShape,
+  shaped,
+  shapeOf,
   words,
 } from "./read-kit.js"
 import { readLink } from "./link.js"
@@ -184,13 +187,13 @@ const refusing =
   }
 
 function spec<K extends PropName>(reader: Reader<Props[K]>, conflict: PropSpec<K>["conflict"] = "last"): PropSpec<K> {
-  return { read: refusing(reader), conflict }
+  return { read: shaped(refusing(reader), reader), conflict }
 }
 
 const readOrder: Reader<OrderKey> = (raw) => readOrderKey(raw) ?? reject()
 const readId: Reader<NodeId> = (raw) => readNodeId(raw) ?? reject()
 const readParent = object({ id: readId, at: readOrder })
-const readOptionalParent: Reader<Props["parent"]> = (raw) => (raw === null ? null : readParent(raw))
+const readOptionalParent: Reader<Props["parent"]> = shaped((raw) => (raw === null ? null : readParent(raw)), readParent)
 const corner = px(0, 100_000)
 const readBox = object({
   x: px(),
@@ -218,10 +221,12 @@ const readBound: Reader<Bound> = (raw) => {
 export const props: { readonly [K in PropName]: PropSpec<K> } = {
   type: spec(literal(nodeTypes)),
   parent: spec(readOptionalParent),
-  name: spec((raw) => {
-    const name = readName(raw)
-    return name.trim() === "" ? reject() : name
-  }),
+  name: spec(
+    shaped((raw) => {
+      const name = readName(raw)
+      return name.trim() === "" ? reject() : name
+    }, readName),
+  ),
   hidden: spec(boolean),
   locked: spec(boolean),
   box: spec(readBox),
@@ -252,4 +257,12 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   language: spec(readLanguage),
   origin: spec(readOrigin),
   bound: spec(readBound),
+}
+
+export function storedShape(): ReadShape {
+  return {
+    layers: Object.fromEntries(nodeTypes.map((type) => [type, [...accepts[type]]])),
+    holds: Object.fromEntries(nodeTypes.map((type) => [type, [...holds[type]]])),
+    props: Object.fromEntries(Object.entries(props).map(([name, each]) => [name, shapeOf(each.read)])),
+  }
 }

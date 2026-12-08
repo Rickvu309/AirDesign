@@ -10,6 +10,7 @@ export type { Crash }
 const text = (value: unknown): value is string => typeof value === "string"
 const number = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
 const boolean = (value: unknown): value is boolean => typeof value === "boolean"
+const clientFormat = (value: unknown): value is string => typeof value === "string" && /^(none|\d{1,6})$/.test(value)
 const refusal = (value: unknown): value is string => typeof value === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(value)
 
 const allowed = {
@@ -22,6 +23,10 @@ const allowed = {
   mcp_connected: { client: text },
   mcp_tool_called: { tool: text, ok: boolean, client: text, refusal },
   feedback_sent: { from: (value: unknown) => value === "person" || value === "agent" },
+  deck_client: {
+    format: clientFormat,
+    surface: (value: unknown) => value === "app" || value === "chat" || value === "present" || value === "guest",
+  },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
 type Name = keyof typeof allowed
@@ -42,7 +47,7 @@ type Exact<Given extends Signal> = Given extends Signal
     }
   : never
 
-export type Track = <Given extends Signal>(email: string, signal: Given & Exact<Given>) => void
+export type Track = <Given extends Signal>(email: string | undefined, signal: Given & Exact<Given>) => void
 
 type Settings = {
   readonly key?: string | undefined
@@ -132,11 +137,11 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
     if (!permitted(signal)) return
     keep(
       send(signal.event, {
-        distinct_id: accountId(secret, email),
+        distinct_id: email === undefined ? apiDistinctId : accountId(secret, email),
         ...(signal.timestamp === undefined ? {} : { timestamp: new Date(signal.timestamp).toISOString() }),
         properties: {
           ...signal.properties,
-          internal: isInternal(email),
+          internal: email === undefined ? false : isInternal(email),
           $process_person_profile: false,
           $geoip_disable: true,
         },

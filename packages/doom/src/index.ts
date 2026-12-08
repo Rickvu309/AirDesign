@@ -270,6 +270,7 @@ export {
   slidesOf,
   staleBindings,
   storedFace,
+  storedShape,
   strokeDash,
   styleWrite,
   textFont,

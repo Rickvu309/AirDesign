@@ -11,6 +11,7 @@ import {
   oneOf,
   pair,
   reject,
+  shaped,
   variant,
 } from "./read-kit.js"
 
@@ -85,10 +86,12 @@ const readAlign: Reader<Align9> = literal<Align9>([
 const datumLimit = 1e15
 const datum = finite(-datumLimit, datumLimit)
 
-const readLinear: Reader<{ readonly min: number; readonly max: number }> = (raw) => {
-  const scale = object({ min: datum, max: datum })(raw)
+const readLinearPair = object({ min: datum, max: datum })
+
+const readLinear: Reader<{ readonly min: number; readonly max: number }> = shaped((raw) => {
+  const scale = readLinearPair(raw)
   return scale.min < scale.max && Number.isFinite((4 * datumLimit) / (scale.max - scale.min)) ? scale : reject()
-}
+}, readLinearPair)
 
 const readScale: Reader<Scale> = variant("kind", {
   band: object({ count: integer(1, 1_000), share: finite(0, 1) }, { max: size }),
@@ -119,11 +122,11 @@ const sizeMode = literal(["fixed", "hug", "fill"] as const)
 
 const readSizes = object({ w: sizeMode, h: sizeMode }, { minW: size, maxW: size, minH: size, maxH: size })
 
-export const readSizing: Reader<Sizing> = (raw) => {
+export const readSizing: Reader<Sizing> = shaped((raw) => {
   const sizing = readSizes(raw)
   const { minW = 0, maxW = Infinity, minH = 0, maxH = Infinity } = sizing
   return minW <= maxW && minH <= maxH ? sizing : reject()
-}
+}, readSizes)
 
 export const readCell: Reader<Cell> = object(
   { row: integer(0, 999), col: integer(0, 999) },

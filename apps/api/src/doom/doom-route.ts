@@ -1,6 +1,15 @@
-import type { ServerResponse } from "node:http"
+import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { deckRoutes, doomRoutes, stampFormat, viewMedia, type TabSelection } from "@airdesign/catalog"
+import {
+  clientFormat,
+  deckRoutes,
+  doomRoutes,
+  formatHeader,
+  olderClient,
+  stampFormat,
+  viewMedia,
+  type TabSelection,
+} from "@airdesign/catalog"
 
 import type { DeckScreenshots } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
@@ -21,7 +30,22 @@ type DoomVisit = {
     readonly track: Track
     readonly originals?: OriginalStore | undefined
   }
+  readonly req: IncomingMessage
   readonly res: ServerResponse
+}
+
+type Surface = "app" | "chat" | "present" | "guest"
+
+export function countClient(track: Track, email: string | undefined, raw: unknown, surface: Surface): void {
+  const format = clientFormat(raw)
+  if (olderClient(format)) track(email, { event: "deck_client", properties: { format: String(format), surface } })
+}
+
+function fromChat(options: DoomOptions, email: string, raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return raw
+  const { format, ...body } = raw as Record<string, unknown>
+  countClient(options.track, email, format, "chat")
+  return body
 }
 
 type DoomHttp<Visit> = JsonHttp<Visit> & { readonly gone: (res: ServerResponse) => AbortSignal }
@@ -118,12 +142,12 @@ function stamped(answer: unknown): unknown {
 export function doomViewHost(options: DoomOptions, email: string, hold = viewHold) {
   return {
     open: (raw: unknown) =>
-      answerRead(doomRoutes.open.read, raw, (parsed) => {
+      answerRead(doomRoutes.open.read, fromChat(options, email, raw), (parsed) => {
         options.screenshots.sawView(email)
         return openDoom(options.deck, parsed, email)
       }),
     since: (raw: unknown, signal: AbortSignal) =>
-      answerRead(doomRoutes.since.read, raw, async (read) => {
+      answerRead(doomRoutes.since.read, fromChat(options, email, raw), async (read) => {
         options.screenshots.sawView(email)
         const parsed = await painting(options, read, email)
         const held =
@@ -133,7 +157,9 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
         return held ?? unheldSince(options, parsed, email)
       }),
     screenshots: (raw: unknown) =>
-      answerRead(doomRoutes.screenshots.read, raw, (parsed) => keptScreenshots(options, parsed, email)),
+      answerRead(doomRoutes.screenshots.read, fromChat(options, email, raw), (parsed) =>
+        keptScreenshots(options, parsed, email),
+      ),
     media: (raw: unknown) =>
       answerRead(viewMedia.read, raw, (parsed) => mediaBytes(options.deck, parsed, email, options.originals)),
   }
@@ -142,7 +168,10 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
 export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): readonly PostRoute<Visit>[] {
   const route = http.jsonRoute
   const deckRoute: typeof route = (served, answer) =>
-    route(served, async (visit, parsed, email) => stamped(await answer(visit, parsed, email)))
+    route(served, async (visit, parsed, email) => {
+      countClient(visit.options.track, email, visit.req.headers[formatHeader], "app")
+      return stamped(await answer(visit, parsed, email))
+    })
   return [
     route(deckRoutes.list, (visit, _parsed, email) => listDecks(visit.options.deck, email)),
     route(deckRoutes.star, (visit, parsed, email) => starDeck(visit.options.deck, parsed, email)),

@@ -1,3 +1,4 @@
+import { deckFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
@@ -18,6 +19,7 @@ vi.mock("@airdesign/doom", async (original) => {
 
 let answer: () => Promise<{ status: number; json: () => Promise<unknown> }>
 const fetched: string[] = []
+const formats: (string | null)[] = []
 
 const jsdom = "jsdom"
 const { JSDOM } = await import(jsdom)
@@ -31,8 +33,9 @@ for (const name of ["window", "document", "HTMLElement", "Element", "Node", "Mut
 for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
   vi.stubGlobal(name, Reflect.get(window, name).bind(window))
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
-vi.stubGlobal("fetch", (path: string) => {
+vi.stubGlobal("fetch", (path: string, init?: RequestInit) => {
   fetched.push(path)
+  formats.push(new Headers(init?.headers).get("x-airdesign-format"))
   return answer()
 })
 const { createRoot } = await import("react-dom/client")
@@ -77,6 +80,7 @@ it("shows a dark page while the deck loads, then a plain line when the link is o
   try {
     expect(view.state()).toBe("loading")
     expect(fetched.at(-1)).toBe(`/decks/present/fold?token=${token}`)
+    expect(formats.at(-1)).toBe(String(deckFormat))
     await act(async () => reply({ status: 404, json: async () => ({ ok: false, refusal: "missing" }) }))
     await settle()
     expect(view.state()).toBe("missing")

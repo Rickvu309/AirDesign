@@ -17,6 +17,7 @@
     "rules": "node tooling/rules/rules.mjs",
     "sweep": "node scripts/sweep.mjs",
     "where": "node tooling/where/where.mjs",
+    "older-clients": "node tooling/older-clients/older-clients.mjs",
     "dead-code": "node tooling/source-checks/dead-code.mjs",
     "detach": "node scripts/detach.mjs",
     "new:package": "node tooling/new-package/new-package.mjs",

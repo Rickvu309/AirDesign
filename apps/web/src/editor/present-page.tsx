@@ -1,4 +1,4 @@
-import { presentFoldPath, presentMediaPath, presentRoutes } from "@airdesign/catalog"
+import { formatHeaders, presentFoldPath, presentMediaPath, presentRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useState } from "react"
 import { presentCopy } from "@/copy/present-copy"
@@ -11,7 +11,7 @@ export type PresentedDeck = { readonly name: string; readonly view: doom.Doom }
 
 export async function readPresented(token: string): Promise<PresentedDeck | "newer" | undefined> {
   try {
-    const response = await fetch(presentFoldPath(token), { headers: { accept: "application/json" } })
+    const response = await fetch(presentFoldPath(token), { headers: { accept: "application/json", ...formatHeaders } })
     const answer = presentRoutes.fold.result(await response.json())
     if (!answer.ok && answer.refusal === "newer") return "newer"
     return answer.ok ? { name: answer.name, view: answer.fold } : undefined
