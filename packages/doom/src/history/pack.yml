@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 70
-max_lines: 2807
+max_lines: 2811
 door:
   index.ts:
     apply-edit.ts:

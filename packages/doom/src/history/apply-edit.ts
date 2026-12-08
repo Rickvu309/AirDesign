@@ -2,7 +2,6 @@ import type { RevisionKey } from "../model/index.js"
 import { limits } from "../model/index.js"
 import type { NodeId, Rev } from "../model/index.js"
 import { type NodeType, type PropName, holds, props } from "../model/index.js"
-import { sameValue } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
@@ -18,6 +17,7 @@ import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
 import { boundInFold } from "./bound-in-fold.js"
+import { holdsAlready } from "./holds-already.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -205,11 +205,6 @@ function guardRun(work: Working, landed: Landed): Refusal | undefined {
   }
   if (landed.runUndo?.run === author.run && run?.agent === author.id) return undefined
   return run?.phase === "running" && run.agent === author.id ? undefined : refuse("run-fenced")
-}
-
-function holdsAlready(node: Node, read: Write): boolean {
-  if (read.prop.startsWith("theme") || read.blockUndo !== undefined) return false
-  return sameValue((node as unknown as Readonly<Record<string, unknown>>)[read.prop] ?? null, read.value ?? null)
 }
 
 function write(
