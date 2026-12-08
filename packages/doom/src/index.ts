@@ -7,6 +7,7 @@ export {
   layoutProblems,
   missingGlyphsIn,
   pictureProblems,
+  slideLayoutChecked,
   slideLayoutProblems,
   themeProblems,
   touchedSlides,

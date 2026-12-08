@@ -12,6 +12,9 @@ import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "../layout/
 import { type LabelCover, labelCovers } from "./layout-label-covers.js"
 import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
+import { judgeKids, type Placed } from "./layout-overlaps.js"
+import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
+import { spend, type Tally, wasStopped } from "./layout-tally.js"
 import type { Measure } from "../layout/index.js"
 import { boxAroundWords, textArea } from "../layout/index.js"
 import { resolveSlide, slideBackground } from "../layout/index.js"
@@ -50,16 +53,7 @@ export type ProblemRules = {
 
 const spill = 1
 const pastEdge = 1
-const crossing = 3
 const barLabelClearance = 4
-
-type Placed = {
-  readonly node: Resolved
-  readonly box: Rect
-  readonly inks: readonly Rect[]
-  readonly content: Rect | null
-  readonly bounds: Rect
-}
 
 type Slide = {
   readonly doom: Doom
@@ -75,40 +69,11 @@ type Slide = {
   readonly strokes: LayoutStroke[]
   readonly areas: Map<string, Rect>
   readonly covers: LabelCover[]
+  readonly tally: Tally
+  readonly everyPair: boolean
 }
 
 const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.rules.onHeight
-
-const right = (rect: Rect) => rect.x + rect.w
-const bottom = (rect: Rect) => rect.y + rect.h
-
-function union(rects: readonly Rect[]): Rect | null {
-  if (rects.length === 0) return null
-  const x = Math.min(...rects.map((rect) => rect.x))
-  const y = Math.min(...rects.map((rect) => rect.y))
-  return { x, y, w: Math.max(...rects.map(right)) - x, h: Math.max(...rects.map(bottom)) - y }
-}
-
-function clipped(a: Rect, b: Rect): Rect {
-  const x = Math.max(a.x, b.x)
-  const y = Math.max(a.y, b.y)
-  return { x, y, w: Math.min(right(a), right(b)) - x, h: Math.min(bottom(a), bottom(b)) - y }
-}
-
-const expanded = ({ x, y, w, h }: Rect, by: number): Rect => ({
-  x: x - by,
-  y: y - by,
-  w: w + by * 2,
-  h: h + by * 2,
-})
-
-function meet(a: Rect, b: Rect): Rect | null {
-  const shared = clipped(a, b)
-  return shared.w >= crossing && shared.h >= crossing ? shared : null
-}
-
-const contains = (outer: Rect, inner: Rect) =>
-  outer.x <= inner.x && outer.y <= inner.y && right(outer) >= right(inner) && bottom(outer) >= bottom(inner)
 
 const written = (line: ResolvedLine) => line.runs.some((run) => run.text.trim() !== "")
 
@@ -138,6 +103,8 @@ function paintedArea(node: Resolved, box: Rect): readonly Rect[] {
 }
 
 function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: readonly Spin[], faded = 1): Placed {
+  const lineCount = node.text?.lines.length ?? 0
+  spend(slide.tally, 10 + (lineCount === 0 ? 0 : 4 * (lineCount + 1) * slide.backings.length))
   const box = { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h }
   const chain = [...ancestors, { rotation: node.box.rotation, cx: box.x + box.w / 2, cy: box.y + box.h / 2 }]
   const alpha = faded * node.opacity
@@ -157,7 +124,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const laid = node.children.map((kid) =>
     place(slide, kid, box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0), chain, alpha),
   )
-  judgeKids(slide, laid)
+  judgeKids(slide.found, laid, slide.tally, slide.everyPair)
   const measured = node.text !== null && !unread(slide, node.id)
   const lines = node.text === null || !measured ? [] : node.text.lines.filter(written)
   const inked = lines.map((line) => ({ ink: mapRect(chain, inkOf(line, box.x, box.y)), runs: line.runs }))
@@ -176,6 +143,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
     placeRule(slide, id, node, box, chain)
   }
   const inks = [...ownInk, ...laid.flatMap((kid) => kid.inks)]
+  spend(slide.tally, inks.length + laid.length)
   const frame = mapRect(chain, box)
   const line = node.geometry?.kind === "line"
   const content = line
@@ -229,16 +197,26 @@ const opaque = (backing: Backing) =>
   backing.exact && backing.alpha >= 1 && backing.paints.some((paint) => paint.kind === "solid" && paint.opacity >= 1)
 
 function judgeStrokes(slide: Slide): void {
+  const reaches = slide.letters.map(({ inks, label }) =>
+    union(label === null ? inks : [...inks, expanded(label.box, barLabelClearance)]),
+  )
   for (const { id: line, code, route, heads = [], attached, under } of slide.strokes) {
+    const reach = union([...(route === null ? [] : [route.box]), ...heads.map((head) => head.box)])
     const crosses = code === "rule-crosses-text" ? routeCrosses : strokeCrosses
+    spend(slide.tally, slide.backings.length + slide.letters.length)
     const over = slide.backings.slice(under).filter(opaque)
-    const seen = (area: Rect) => !over.some((cover) => contains(cover.area, area))
+    const seen = (area: Rect) => {
+      spend(slide.tally, 2 * over.length)
+      return !over.some((cover) => contains(cover.area, area))
+    }
     const headCrosses = (ink: Rect) =>
       heads.some((head) => {
         const area = clipped(ink, head.box)
         return area.w > 0 && area.h > 0 && head.overlaps(ink) && seen(area)
       })
-    for (const { id: text, inks, label } of slide.letters) {
+    for (const [at, { id: text, inks, label }] of slide.letters.entries()) {
+      if (!slide.everyPair && line !== text && apartFrom(reach, reaches[at] ?? null)) continue
+      spend(slide.tally, 8 * inks.length * (1 + heads.length))
       const shaft = line !== text && !attached.has(text)
       const ownHead = line === text && label !== null && headCrosses(expanded(label.box, arrowLabelClearance))
       if (
@@ -291,6 +269,7 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
   const stored = slide.doom.nodes.get(node.id as NodeId)
   const text = stored === undefined ? undefined : propOf(stored, "text")
   if (stored === undefined || text === undefined || node.text === null) return
+  spend(slide.tally, 3_000 + 4 * text.chars.length + 40 * node.text.lines.length)
   const geometry = propOf(stored, "geometry")
   if (measured && geometry?.kind !== "line") {
     const area = textArea(geometry, box.w, box.h)
@@ -331,40 +310,6 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
   if (sizes.length > 0 && size < min) slide.found.push({ code: "small-text", node: stored.id, size, min })
 }
 
-function crossed(back: Placed, front: Placed): Rect | null {
-  const meets: Rect[] = []
-  const add = (a: readonly Rect[], b: readonly Rect[]) => {
-    for (const one of a)
-      for (const two of b) {
-        const shared = meet(one, two)
-        if (shared !== null) meets.push(shared)
-      }
-  }
-  add(back.inks, front.inks)
-  if (front.content !== null) add(back.inks, [front.content])
-  const frontInk = union(front.inks)
-  if (back.content !== null && frontInk !== null && !contains(back.content, frontInk)) add(front.inks, [back.content])
-  return union(meets)
-}
-
-const rounded = (rect: Rect): Rect => ({
-  x: Math.round(rect.x),
-  y: Math.round(rect.y),
-  w: Math.round(rect.w),
-  h: Math.round(rect.h),
-})
-
-function judgeKids(slide: Slide, kids: readonly Placed[]): void {
-  if (kids.every(({ inks }) => inks.length === 0)) return
-  for (const [at, back] of kids.entries())
-    for (const front of kids.slice(at + 1)) {
-      const area = crossed(back, front)
-      if (area === null) continue
-      const [node, other] = back.inks.length > 0 ? [back.node.id, front.node.id] : [front.node.id, back.node.id]
-      slide.found.push({ code: "overlap", node: node as NodeId, with: other as NodeId, area: rounded(area) })
-    }
-}
-
 function coversSlide(slide: Slide, top: Placed): boolean {
   const { box, node } = top
   return (
@@ -388,16 +333,21 @@ function judgeEdges(slide: Slide, top: Placed): void {
   slide.found.push({ code: "off-slide", node: top.node.id as NodeId, past, whole })
 }
 
-export function slideLayoutProblems(
+export type LayoutCheck = { readonly limit?: number; readonly everyPair?: boolean }
+export type LayoutChecked = { readonly problems: readonly LayoutProblem[] | "stopped"; readonly work: number }
+
+export function slideLayoutChecked(
   doom: Doom,
   id: NodeId,
   layers: readonly Resolved[],
   measure: Measure,
   rules: ProblemRules,
   missing: MissingGlyphs = new Map(),
-): readonly LayoutProblem[] {
+  { limit = Number.POSITIVE_INFINITY, everyPair = false }: LayoutCheck = {},
+): LayoutChecked {
   const { theme, size } = deckOf(doom)
   const found: LayoutProblem[] = []
+  const tally: Tally = { work: 0, limit }
   const slide: Slide = {
     doom,
     theme,
@@ -412,13 +362,33 @@ export function slideLayoutProblems(
     strokes: [],
     areas: new Map(),
     covers: [],
+    tally,
+    everyPair,
   }
-  const tops = layers.map((node) => place(slide, node, 0, 0, []))
-  judgeKids(slide, tops)
-  found.push(...labelCovers(slide.covers, slide.areas, found))
-  judgeStrokes(slide)
-  for (const top of tops) judgeEdges(slide, top)
-  return found
+  try {
+    const tops = layers.map((node) => place(slide, node, 0, 0, []))
+    judgeKids(found, tops, tally, everyPair)
+    spend(tally, slide.covers.length + found.length)
+    found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
+    judgeStrokes(slide)
+    for (const top of tops) judgeEdges(slide, top)
+  } catch (error) {
+    if (wasStopped(error)) return { problems: "stopped", work: tally.work }
+    throw error
+  }
+  return { problems: found, work: tally.work }
+}
+
+export function slideLayoutProblems(
+  doom: Doom,
+  id: NodeId,
+  layers: readonly Resolved[],
+  measure: Measure,
+  rules: ProblemRules,
+  missing: MissingGlyphs = new Map(),
+): readonly LayoutProblem[] {
+  const { problems } = slideLayoutChecked(doom, id, layers, measure, rules, missing)
+  return problems === "stopped" ? [] : problems
 }
 
 export function layoutProblems(

@@ -5,6 +5,7 @@ export {
   type ProblemRules,
   layoutProblems,
   missingGlyphsIn,
+  slideLayoutChecked,
   slideLayoutProblems,
   touchedSlides,
   unmeasuredTexts,

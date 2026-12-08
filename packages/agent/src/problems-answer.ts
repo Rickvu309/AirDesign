@@ -1,18 +1,26 @@
 import * as doom from "@airdesign/doom"
 import { iconProblems, lineProblems, problemRules } from "@airdesign/taste"
 
-import { namedIds, shownProblems } from "./budget.js"
+import { layoutChecked, namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
+import { type Turns, turns } from "./hand-back.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
 
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
+export type Heavy = {
+  readonly slide: doom.NodeId
+  readonly texts?: number
+  readonly chars?: number
+  readonly connectors?: number
+}
 export type Problems = {
   readonly problems: readonly Problem[]
   readonly layout: Layout
   readonly unread?: readonly doom.NodeId[]
+  readonly heavy?: readonly Heavy[]
   readonly pictures?: "unchecked"
 }
 export type Laid = Problems & { readonly boxes?: ReadonlyMap<doom.NodeId, doom.Box> }
@@ -41,6 +49,8 @@ function namesOf(nodes: readonly doom.NodeId[]): string {
   return heads.length === 0 ? tail : `${heads.join(", ")} and ${tail}`
 }
 
+const counted = (count: number) => count.toLocaleString("en")
+
 const words = {
   edit: "Each problem names what is off on a slide or off the deck's own choices, and the fix: fix it unless the person asked for it.",
   read: "Each problem names what is off on the slides read, and the fix: fix it unless the person asked for it.",
@@ -49,6 +59,22 @@ const words = {
   unread: (nodes: readonly doom.NodeId[]) => {
     const one = nodes.length === 1
     return `${namesOf(nodes)} ${one ? "has a character" : "have characters"} the deck's fonts lack, so ${one ? "its" : "their"} overflow and overlap are unknown. Check ${one ? "it" : "them"} by eye, or change the font or the ${one ? "character" : "characters"}.`
+  },
+  heavy: (slides: readonly Heavy[]) => {
+    const why = slides
+      .slice(0, namedIds)
+      .map(({ slide, texts, chars, connectors }) =>
+        texts !== undefined
+          ? `${slide} has ${counted(texts)} text layers, more than the ${counted(layoutChecked.texts)} checked on one slide`
+          : chars !== undefined
+            ? `${slide} has ${counted(chars)} characters of text, more than the ${counted(layoutChecked.chars)} checked on one slide`
+            : connectors !== undefined
+              ? `${slide} has ${counted(connectors)} lines, more than the ${counted(layoutChecked.connectors)} checked on one slide`
+              : `${slide} has too many layers on and over its text to compare in time`,
+      )
+    const more = slides.length - why.length
+    const one = slides.length === 1
+    return `The layout went unchecked on ${one ? "one slide" : `${String(slides.length)} slides`}: ${why.join("; ")}${more > 0 ? `; and ${String(more)} more` : ""}. Overflow and overlap there are unknown: split ${one ? "it" : "them"} across slides or remove layers.`
   },
   unchecked: {
     fonts: "the deck's fonts could not be read",
@@ -64,7 +90,9 @@ export function layoutWords(problems: Problems): readonly string[] {
   if (problems.layout === "untouched") return []
   if (problems.layout !== "measured") return [unchecked(problems.layout)]
   const unread = problems.unread ?? []
-  if (unread.length > 0) return [words.unread(unread)]
+  const heavy = problems.heavy ?? []
+  if (unread.length > 0 || heavy.length > 0)
+    return [...(unread.length > 0 ? [words.unread(unread)] : []), ...(heavy.length > 0 ? [words.heavy(heavy)] : [])]
   return problems.problems.some((found) => layoutCodes.has(found.code)) ? [] : [words.clear]
 }
 
@@ -98,6 +126,7 @@ type SlideCheck = {
   readonly layout: readonly Found[]
   readonly pictured: readonly Found[]
   readonly unread: readonly doom.NodeId[]
+  readonly heavy?: Heavy
 }
 
 const layersHeld = 50_000
@@ -155,6 +184,82 @@ function keep(key: string, check: SlideCheck): void {
   }
 }
 
+function weighed(
+  fold: doom.Doom,
+  slide: doom.NodeId,
+  layers: readonly doom.NodeId[],
+): { readonly heavy: Heavy } | { readonly chars: number } {
+  let texts = 0
+  let chars = 0
+  let connectors = 0
+  for (const id of layers) {
+    const node = fold.nodes.get(id)
+    if (doom.propOf(node, "geometry")?.kind === "line") connectors += 1
+    const text = doom.propOf(node, "text")
+    if (text === undefined) continue
+    texts += 1
+    chars += text.chars.length
+  }
+  if (texts > layoutChecked.texts) return { heavy: { slide, texts } }
+  if (chars > layoutChecked.chars) return { heavy: { slide, chars } }
+  if (connectors > layoutChecked.connectors) return { heavy: { slide, connectors } }
+  return { chars }
+}
+
+type Fresh = { readonly slide: doom.NodeId; readonly layers: readonly doom.NodeId[] }
+
+function measuredTogether(fresh: readonly (Fresh & { readonly chars: number })[]): readonly (readonly Fresh[])[] {
+  const groups: Fresh[][] = []
+  let room = 0
+  for (const { chars, ...each } of fresh) {
+    if (groups.length === 0 || chars > room) {
+      groups.push([])
+      room = layoutChecked.chars
+    }
+    groups.at(-1)!.push(each)
+    room -= chars
+  }
+  return groups
+}
+
+type Measured = Exclude<Awaited<ReturnType<NonNullable<DeckHost["measure"]>>>, Unmeasured>
+type Pictures = Awaited<ReturnType<typeof pictureSizes>>
+
+async function checkSlide(
+  fold: doom.Doom,
+  slide: doom.NodeId,
+  { measure, missing }: Measured,
+  pictures: Pictures,
+  look: Look,
+  turn: Turns,
+): Promise<SlideCheck> {
+  const boxes = doom.solveLayout(fold, slide, measure)
+  const held = heldOf(fold, slide)
+  const unread = () => doom.unmeasuredTexts(fold, [slide], missing)
+  if (fold.nodes.get(slide)?.type !== "slide") return { look, held, boxes, layout: [], pictured: [], unread: unread() }
+  const layers = doom.resolveSlide(fold, slide, measure, boxes)
+  const dense = { look, held, boxes, layout: [], pictured: [], unread: [], heavy: { slide } }
+  turn.spend(held.length)
+  await turn.give()
+  const { limit } = layoutChecked
+  const laid = doom.slideLayoutChecked(fold, slide, layers, measure, problemRules, missing, { limit })
+  if (laid.problems === "stopped") return dense
+  turn.spend(held.length)
+  await turn.give()
+  const tally = { work: 0, limit }
+  const lines = lineProblems(fold, layers, "reported", { tally })
+  turn.spend(held.length)
+  if (tally.work > tally.limit) return dense
+  return {
+    look,
+    held,
+    boxes,
+    layout: [...laid.problems, ...lines],
+    pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
+    unread: unread(),
+  }
+}
+
 export async function layoutOf(
   host: DeckHost,
   deck: DeckId,
@@ -174,50 +279,55 @@ export async function layoutOf(
       found.set(slide, check)
       keep(key, check)
     }
-    const fresh = slides.filter((slide) => !found.has(slide))
+    const heavy: Heavy[] = []
+    const fresh = slides.flatMap((slide) => {
+      if (found.has(slide)) return []
+      const layers = [slide, ...doom.descendantsOf(fold, slide).map(({ id }) => id)]
+      const weight = weighed(fold, slide, layers)
+      if ("heavy" in weight) heavy.push(weight.heavy)
+      return "heavy" in weight ? [] : [{ slide, layers, chars: weight.chars }]
+    })
     let blind = false
     if (fresh.length > 0) {
-      const measured = await host.measure(
-        [fold],
-        undefined,
-        undefined,
-        fresh.flatMap((slide) => [slide, ...doom.descendantsOf(fold, slide).map(({ id }) => id)]),
+      const pictures = await pictureSizes(
+        host,
+        deck,
+        fold,
+        fresh.map(({ slide }) => slide),
       )
-      if (typeof measured === "string") return { problems: offStyle, layout: measured }
-      const { measure, missing } = measured
-      const pictures = await pictureSizes(host, deck, fold, fresh)
       if (pictures.unchecked) blind = true
-      for (const slide of fresh) {
-        const boxes = doom.solveLayout(fold, slide, measure)
-        const isSlide = fold.nodes.get(slide)?.type === "slide"
-        const layers = isSlide ? doom.resolveSlide(fold, slide, measure, boxes) : undefined
-        const check: SlideCheck = {
-          look,
-          held: heldOf(fold, slide),
-          boxes,
-          layout:
-            layers === undefined
-              ? []
-              : [
-                  ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
-                  ...lineProblems(fold, layers),
-                ],
-          pictured:
-            layers === undefined
-              ? []
-              : doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
-          unread: doom.unmeasuredTexts(fold, [slide], missing),
-        }
-        found.set(slide, check)
-        if (
-          isSlide &&
-          !reachesOut(check.held) &&
-          imageAssets(fold, [slide]).every((asset) => pictures.sizes.has(asset))
+      const turn = turns(layoutChecked.turn)
+      for (const group of measuredTogether(fresh)) {
+        await turn.give()
+        const measured = await host.measure(
+          [fold],
+          undefined,
+          undefined,
+          group.flatMap(({ layers }) => layers),
         )
-          keep(`${deck}/${slide}`, check)
+        if (typeof measured === "string") return { problems: offStyle, layout: measured }
+        for (const { slide } of group) {
+          await turn.give()
+          const check = await checkSlide(fold, slide, measured, pictures, look, turn)
+          found.set(slide, check)
+          if (
+            fold.nodes.get(slide)?.type === "slide" &&
+            !reachesOut(check.held) &&
+            imageAssets(fold, [slide]).every((asset) => pictures.sizes.has(asset))
+          )
+            keep(`${deck}/${slide}`, check)
+        }
       }
     }
-    const each = slides.map((slide) => found.get(slide)!)
+    const each = slides.flatMap((slide) => {
+      const check = found.get(slide)
+      return check === undefined ? [] : [check]
+    })
+    const skipped = slides.flatMap((slide) => {
+      const check = found.get(slide)
+      const weight = heavy.find((each) => each.slide === slide)
+      return check?.heavy !== undefined ? [check.heavy] : weight === undefined ? [] : [weight]
+    })
     return {
       problems: [
         ...worded(fold, [...each.flatMap(({ layout }) => layout), ...each.flatMap(({ pictured }) => pictured)]),
@@ -226,6 +336,7 @@ export async function layoutOf(
       layout: "measured",
       boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
       unread: each.flatMap(({ unread }) => unread),
+      ...(skipped.length === 0 ? {} : { heavy: skipped }),
       ...(blind ? { pictures: "unchecked" as const } : {}),
     }
   } catch {

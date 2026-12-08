@@ -9,17 +9,27 @@ export function labelCovers(
   covers: readonly LabelCover[],
   areas: ReadonlyMap<string, Rect>,
   found: readonly LayoutProblem[],
+  everyPair = false,
 ): readonly LayoutProblem[] {
+  const known = new Set(
+    covers.length === 0
+      ? []
+      : found.flatMap((each) =>
+          each.code === "overlap" ? [`${each.node} ${each.with}`, `${each.with} ${each.node}`] : [],
+        ),
+  )
   return covers.flatMap(({ line, over }) => {
     const plate = areas.get(line)
     const under = areas.get(over)
     const other = readNodeId(over)
-    const known = found.some(
-      (each) =>
-        each.code === "overlap" &&
-        ((each.node === line && each.with === other) || (each.node === other && each.with === line)),
-    )
-    if (plate === undefined || under === undefined || other === undefined || known) return []
+    const met = everyPair
+      ? found.some(
+          (each) =>
+            each.code === "overlap" &&
+            ((each.node === line && each.with === other) || (each.node === other && each.with === line)),
+        )
+      : known.has(`${line} ${other}`)
+    if (plate === undefined || under === undefined || other === undefined || met) return []
     const x = Math.max(plate.x, under.x)
     const y = Math.max(plate.y, under.y)
     const w = Math.min(plate.x + plate.w, under.x + under.w) - x
