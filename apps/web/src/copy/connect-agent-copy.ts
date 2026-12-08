@@ -33,7 +33,7 @@ export function connectedOf(agent: string): string {
   return `${agent} is connected`
 }
 
-export type PromptAgent = "claude-code" | "codex" | "antigravity"
+type PromptAgent = "claude-code" | "codex" | "antigravity"
 
 export function setupPromptOf(agent: PromptAgent, address: string): string {
   switch (agent) {
