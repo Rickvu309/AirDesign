@@ -308,7 +308,7 @@ const rows = [
     name: "typed-values",
     kind: "rule",
     command: "node",
-    args: ["scripts/typed-values.mjs"],
+    args: ["tooling/source-checks/typed-values.mjs"],
     gate: { order: 21 },
   },
   {
