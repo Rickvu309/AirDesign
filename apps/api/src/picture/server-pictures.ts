@@ -15,7 +15,7 @@ export const pictureLimits = {
   heapMb: 512,
   memoryMb: 1_024,
   waiting: 12,
-  waitingPerAccount: 2,
+  waitingPerAccount: 4,
   waitMs: 15_000,
   idleMs: 60_000,
   heldBytes: 32_000_000,
