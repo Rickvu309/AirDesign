@@ -2,6 +2,7 @@ import "./test-home.ts"
 import { existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
+import { runCli } from "./cli.ts"
 import { keepEnvironment, project, run, trial } from "./fixture.ts"
 
 vi.setConfig({ testTimeout: 30_000 })
@@ -53,6 +54,26 @@ describe("setup errors", () => {
     const linked = await run(dir, "run", "task.json", "--arms", "a,b", "--out", "link/deeper/out")
     expect(linked.code).toBe(2)
     expect(linked.err).toContain("CLAUDE.md sits above the run folder")
+  })
+
+  it("refuses an --out a reboot wipes and names a place that lasts", async () => {
+    const dir = project({ arms: { a: {} } })
+    for (const [out, root] of [
+      ["/tmp/trial-x", "/tmp"],
+      ["/var/tmp/a/b", "/var/tmp"],
+      ["/dev/shm/trial-x", "/dev/shm"],
+    ]) {
+      const err: string[] = []
+      const code = await runCli(
+        ["noise", "task.json", "--arm", "a", "--out", out!, "--dry-run"],
+        { out: () => {}, err: (line) => err.push(line) },
+        { cwd: dir },
+      )
+      expect([code, err.join("\n")]).toEqual([
+        2,
+        `--out ${out} sits under ${root}, which a reboot wipes; pass a folder that lasts, such as ~/trials/fake`,
+      ])
+    }
   })
 
   it("names the setup command that failed", async () => {

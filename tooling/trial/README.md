@@ -25,11 +25,13 @@ A verdict needs 5 finished runs per arm; below that trial prints numbers and no 
 
 ## Where a trial lives
 
-Give `--out` a folder outside every repository, such as `~/trials/<name>`. trial refuses a folder under a `CLAUDE.md` or `.claude` folder, because every run's agent would read it. It allows the `.claude` folder in your home, though Claude Code reads that one too, rules and skills included, so every run of both arms sees the same extra instructions. The same `--out` again finishes a stopped trial and never runs a finished run twice.
+Give `--out` a folder outside every repository, such as `~/trials/<name>`. trial refuses a folder under `/tmp`, `/var/tmp` or `/dev/shm`, because a reboot wipes it, and a folder under a `CLAUDE.md`, `CLAUDE.local.md` or `.claude` folder other than your home's, so no instructions above a run can reach its agent. The same `--out` again finishes a stopped trial and never runs a finished run twice.
 
-The three-slide task makes one detached worktree per arm in `<out>/checkouts/<arm>` from the commit its ref names when the arm first runs, and installs and builds it under the machine queue. Each run starts that checkout's verify stack, signs a fresh person in, and its teardown stops the stack and deletes the session cookie, on Ctrl-C too. After a hard kill, the next trial start stops that stack and the next run deletes its cookie. `pnpm sweep` lists those checkouts once their trial has stopped and they sat three hours untouched, and `pnpm sweep --apply` removes them.
+The three-slide task makes one detached worktree per arm in `<out>/checkouts/<arm>` from the commit its ref names when the arm first runs, and installs and builds it under the machine queue. `plan.json` pins each arm to the commit its first run was built from, and a resume rebuilds at that commit even if the ref moved. `show` refuses an arm whose runs ran on different commits. Each run starts that checkout's verify stack, signs a fresh person in, and its teardown stops the stack and deletes the session cookie, on Ctrl-C too. After a hard kill, the next trial start stops that stack and the next run deletes its cookie. `pnpm sweep` lists those checkouts once every run of their trial finished, or its folder holds a file named `abandoned`, and they sat three hours untouched. `pnpm sweep --apply` removes them.
 
 ## What the agent gets
+
+Claude Code reads only what the arm's setup put in the run's folder: its `CLAUDE.md`, the rules and local settings in its `.claude` folder, and its `.mcp.json`. It reads none of your own `.claude` folder, loads no claude.ai connectors, and skips the skills in the run's own `.claude` folder.
 
 Each run gets a fresh private home under the system temp folder. It holds a copy of your Claude login only while the agent runs, and nothing else of yours. The agent's environment holds only the path, locale and terminal variables, the `TRIAL_*` variables, the arm's `env` and what `agent.pass` names. The task's own commands get your full environment.
 
@@ -37,4 +39,4 @@ Each run gets a fresh private home under the system temp folder. It holds a copy
 
 ## Writing a task
 
-Copy the three-slide task. `pnpm trial run <task> --arms <a>,<b> --dry-run` names any field that is wrong and what it takes. Every command gets `TRIAL_TASK_DIR`, `TRIAL_WORKSPACE`, `TRIAL_ARM`, `TRIAL_SLOT`, `TRIAL_INDEX` and `TRIAL_ATTEMPT`. A run passes when the agent exits 0 and every check exits 0.
+Copy the three-slide task. `pnpm trial run <task> --arms <a>,<b> --dry-run` names any field that is wrong and what it takes. Every command gets `TRIAL_TASK_DIR`, `TRIAL_WORKSPACE`, `TRIAL_ARM`, `TRIAL_SLOT`, `TRIAL_INDEX`, `TRIAL_ATTEMPT` and `TRIAL_HEAD_FILE`. A setup that builds from a commit writes that commit to `TRIAL_HEAD_FILE`. Once an arm is pinned, its setup also gets `TRIAL_COMMIT` and must build that commit. A run passes when the agent exits 0 and every check exits 0.

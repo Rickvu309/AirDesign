@@ -227,12 +227,35 @@ const running = (lock) => {
   }
 }
 
+const finishedRun = (slot) => {
+  try {
+    return fs
+      .readdirSync(slot)
+      .some(
+        (attempt) =>
+          JSON.parse(fs.readFileSync(path.join(slot, attempt, "record.json"), "utf8")).outcome?.kind === "done",
+      )
+  } catch {
+    return false
+  }
+}
+
+const complete = (trial) => {
+  try {
+    const { slots = [] } = JSON.parse(fs.readFileSync(path.join(trial, "plan.json"), "utf8"))
+    return slots.every((slot) => finishedRun(path.join(trial, "runs", slot.id)))
+  } catch {
+    return false
+  }
+}
+
 export const finishedTrial = (worktree) => {
   const trial = path.dirname(path.dirname(worktree))
   return (
     path.basename(path.dirname(worktree)) === "checkouts" &&
     fs.existsSync(path.join(trial, "plan.json")) &&
-    !running(path.join(trial, "lock"))
+    !running(path.join(trial, "lock")) &&
+    (fs.existsSync(path.join(trial, "abandoned")) || complete(trial))
   )
 }
 

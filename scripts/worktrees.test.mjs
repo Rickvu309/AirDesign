@@ -242,13 +242,27 @@ const trialFolder = path.join(folder, "trial")
 fs.mkdirSync(path.join(trialFolder, "checkouts", "main"), { recursive: true })
 const trialCheckout = path.join(trialFolder, "checkouts", "main")
 same("a checkouts folder with no trial plan beside it is no trial's", finishedTrial(trialCheckout), false)
-fs.writeFileSync(path.join(trialFolder, "plan.json"), "{}\n")
-same("a checkout of a trial with a plan and no lock is finished", finishedTrial(trialCheckout), true)
+fs.writeFileSync(
+  path.join(trialFolder, "plan.json"),
+  JSON.stringify({ slots: [{ id: "01-main" }, { id: "02-change" }] }),
+)
+const finishRun = (slot, attempt, kind) => {
+  fs.mkdirSync(path.join(trialFolder, "runs", slot, attempt), { recursive: true })
+  fs.writeFileSync(path.join(trialFolder, "runs", slot, attempt, "record.json"), JSON.stringify({ outcome: { kind } }))
+}
+finishRun("01-main", "1", "done")
+finishRun("02-change", "1", "void")
+same("a checkout of a trial stopped halfway is kept for its resume", finishedTrial(trialCheckout), false)
+fs.writeFileSync(path.join(trialFolder, "abandoned"), "")
+same("a checkout of a stopped trial its folder marks abandoned goes", finishedTrial(trialCheckout), true)
+fs.rmSync(path.join(trialFolder, "abandoned"))
+finishRun("02-change", "2", "done")
+same("a checkout of a trial with every run finished and no lock goes", finishedTrial(trialCheckout), true)
 fs.writeFileSync(path.join(trialFolder, "lock"), `${process.pid}\n`)
 same("a checkout of a trial whose lock holder runs is kept", finishedTrial(trialCheckout), false)
 const gone = execFileSync(process.execPath, ["-e", "console.log(process.pid)"], { encoding: "utf8" }).trim()
 fs.writeFileSync(path.join(trialFolder, "lock"), `${gone}\n`)
-same("a checkout of a trial whose lock holder died is finished", finishedTrial(trialCheckout), true)
+same("a checkout of a finished trial whose lock holder died goes", finishedTrial(trialCheckout), true)
 same("a folder elsewhere is no trial checkout", finishedTrial(path.join(trialFolder, "other", "main")), false)
 
 git(root, "branch", "green", "main")

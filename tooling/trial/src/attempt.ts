@@ -71,7 +71,8 @@ const prepare = async (label: string, command: string | undefined, step: Step, d
   }
 }
 
-const gitHead = async (step: Step): Promise<string | undefined> => {
+const headOf = async (step: Step, file: string): Promise<string | undefined> => {
+  if (existsSync(file)) return readFileSync(file, "utf8").trim() || undefined
   if (!existsSync(path.join(step.workspace, ".git"))) return undefined
   const ran = await exec({
     file: "git",
@@ -99,6 +100,7 @@ export type AttemptInput = {
   readonly attempt: number
   readonly folder: string
   readonly runner: Runner
+  readonly pin?: string
   readonly now: Clock
   readonly say: (line: string) => void
 }
@@ -122,10 +124,12 @@ export const runAttempt = async (input: AttemptInput): Promise<RunRecord> => {
     TRIAL_SLOT: slot.id,
     TRIAL_INDEX: String(slot.index),
     TRIAL_ATTEMPT: String(attempt),
+    TRIAL_HEAD_FILE: path.join(folder, "head"),
+    ...(input.pin === undefined ? {} : { TRIAL_COMMIT: input.pin }),
     ...arm.env,
   }
   const parent = parentEnv()
-  const place = { state, home, tmp, parent, given }
+  const place = { workspace, state, home, tmp, parent, given }
   const run = `${newMark()}:`
   const step: Step = { workspace, env: { ...parent, ...given }, ms: task.stepMinutes * 60_000, mark: run }
   const { teardown } = task
@@ -165,7 +169,7 @@ const statusOf = (cut: CutReason | undefined, exit: number | null, checks: reado
   cut !== undefined ? "cut" : exit === 0 && checks.every((each) => each.passed) ? "passed" : "failed"
 
 const measure = async (
-  { task, arm, slot, attempt, folder, runner, now }: AttemptInput,
+  { task, arm, slot, attempt, folder, runner, pin, now }: AttemptInput,
   step: Step,
   place: Place,
   run: string,
@@ -173,7 +177,11 @@ const measure = async (
 ): Promise<RunRecord> => {
   await prepare("setup", task.setup, step, folder)
   await prepare("arm-setup", arm.setup, step, folder)
-  const head = await gitHead(step)
+  const head = await headOf(step, path.join(folder, "head"))
+  if (pin !== undefined && head !== pin)
+    throw new SetupError(
+      `setup built ${head ?? "no named commit"} for arm ${arm.name}, but this trial pinned it to ${pin}`,
+    )
   const startedAt = new Date().toISOString()
   const load = Math.round((loadavg()[0] ?? 0) * 10) / 10
   const launch = runner.launch(task, place)
