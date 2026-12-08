@@ -103,7 +103,7 @@ describe("a tree drawn from data goes through Doom's readers before it is used",
   ])("reports %s as a fault of the block, naming the layer and field", (_, title) => {
     expect(() => built(title)).toThrow(ourFault)
     expect(() => built(title)).toThrow(/Title\.text/u)
-    expect(() => built(title)).not.toThrow(BlockPropertyError)
+    expect(() => built(title)).toThrow(expect.objectContaining({ field: "block" }))
   })
 })
 
@@ -121,7 +121,9 @@ describe("a fault in a definition is reported as the block's, not the caller's",
     })
     expect(() => broken.build({ title: "Why now" }, kitFor(broken))).toThrow(ourFault)
     expect(() => broken.build({ title: "Why now" }, kitFor(broken))).toThrow(/root\.children\[0\]\.\$when\.present/u)
-    expect(() => broken.build({ title: "Why now" }, kitFor(broken))).not.toThrow(BlockPropertyError)
+    expect(() => broken.build({ title: "Why now" }, kitFor(broken))).toThrow(
+      expect.objectContaining({ field: "block" }),
+    )
   })
 
   it("reports a value the definition has no case for as the caller's prop, naming it", () => {
