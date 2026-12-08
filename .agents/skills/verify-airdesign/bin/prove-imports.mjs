@@ -53,6 +53,24 @@ export const resolverAt = (files, read) => {
   }
 }
 
+export const commitResolver = (git, at) => {
+  const resolvers = new Map()
+  return (commit) => {
+    if (!resolvers.has(commit)) {
+      const tracked = new Set(
+        git(["ls-tree", "-r", "-z", commit])
+          .split("\0")
+          .map((row) => row.slice(row.indexOf("\t") + 1)),
+      )
+      resolvers.set(
+        commit,
+        resolverAt(tracked, (file) => at(commit, file)),
+      )
+    }
+    return resolvers.get(commit)
+  }
+}
+
 const readImports = (text, file, resolve, follow) => {
   const imports = []
   const shape = text.replace(specifiers, (_, word, gap, quote, spec) => {
@@ -63,18 +81,23 @@ const readImports = (text, file, resolve, follow) => {
   return { shape, imports }
 }
 
-export const followsMoves = ({ file, base, head, moves, resolveBase, resolveHead }) => {
+const nodeLoads = /\.[cm]?js$/
+const stem = (file) => path.posix.basename(file).replace(/\..*$/, "")
+
+export const followsMoves = ({ file, was = file, base, head, moves, resolveBase, resolveHead }) => {
   const why = "changes more than imports that follow a moved file"
   if (base === undefined || head === undefined) return `was ${base === undefined ? "added" : "removed"}`
   const moved = new Map(moves)
-  const before = readImports(base, file, resolveBase, (target) => moved.get(target) ?? target)
+  const before = readImports(base, was, resolveBase, (target) => moved.get(target) ?? target)
   const after = readImports(head, file, resolveHead, (target) => target)
   if (before.shape !== after.shape || before.imports.length !== after.imports.length) return why
   const followed = before.imports.every(({ spec, target }, at) => {
     const now = after.imports[at]
-    if (spec === now.spec) return true
-    const was = resolveBase(file, spec)
-    return target !== undefined && now.target === target && moved.has(was)
+    if (spec === now.spec && (was === file || now.target === target)) return true
+    const reached = resolveBase(was, spec)
+    if (target === undefined || now.target !== target || (was === file && !moved.has(reached))) return false
+    if (!nodeLoads.test(file)) return true
+    return path.posix.basename(now.spec) === path.posix.basename(spec).replace(stem(reached), stem(target))
   })
   return followed ? undefined : why
 }

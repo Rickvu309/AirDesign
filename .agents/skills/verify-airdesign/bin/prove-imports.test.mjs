@@ -110,6 +110,15 @@ describe("a file outside the named packs whose imports follow a move", () => {
     expect(judge(parity, base, head)).toBe(fails)
   })
 
+  it("passes a moved file whose import walks to the same file from its new folder, and fails one that reaches another", () => {
+    const was = parity
+    const file = "apps/web/src/parity/agent-parity.test.ts"
+    const base = `import { Deck } from "./decks/deck"${rest}`
+    const moved = (head) => followsMoves({ file, was, base, head, moves, resolveBase, resolveHead })
+    expect(moved(`import { Deck } from "../decks/deck"${rest}`)).toBeUndefined()
+    expect(moved(`import { Deck } from "../editor/editor"${rest}`)).toBe(fails)
+  })
+
   it("fails a file the diff added or removed", () => {
     expect(judge(parity, undefined, rest)).toBe("was added")
     expect(judge(parity, rest, undefined)).toBe("was removed")
