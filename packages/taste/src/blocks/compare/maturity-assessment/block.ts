@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, items, keysOf, list, counts } from "../../../block-props.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, scaleColumn } from "../../scale-track.js"
-import { type Column, gridOf, ruledRows } from "../../table.js"
+import { flat, scaleColumn } from "../../../families/plots/scale-track.js"
+import { type Column, gridOf, ruledRows } from "../../../families/tables/table.js"
 import { columnFrame } from "../../../block-tree.js"
 
 const rules = counts({ least: 2, most: 7, levels: 5 })

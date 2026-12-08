@@ -13,10 +13,10 @@ import {
 } from "../../../block-props.js"
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../table.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
+import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../../families/tables/table.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ lines: 12, periods: 6, standardPeriods: 4, precision: 8 })
 const minimum = { w: "{sizing.financialTable.minimum.w}", h: "{sizing.financialTable.minimum.h}" } as const

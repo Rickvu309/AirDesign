@@ -1,6 +1,6 @@
 import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../../../block-props.js"
 import { defineBlock } from "../../define-block.js"
-import { none } from "../../table.js"
+import { none } from "../../../families/tables/table.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 
 const limit = counts({ fewest: 2, most: 5, words: 20, listed: 16 })

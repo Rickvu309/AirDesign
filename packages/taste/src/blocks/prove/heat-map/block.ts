@@ -13,11 +13,19 @@ import {
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { rampFill } from "../../../ramps.js"
-import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  noteMeaning,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
-import { heatScale } from "../../heat-scale.js"
-import { none as flat, tableGrid } from "../../table.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
+import { heatScale } from "../../../families/plots/heat-scale.js"
+import { none as flat, tableGrid } from "../../../families/tables/table.js"
 
 const rules = counts({ fewest: 3, rows: 16, columns: 20 })
 const looks = {

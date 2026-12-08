@@ -1,4 +1,4 @@
-import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../../block-tree.js"
 
 export type Grid = (kind: "head" | "body" | "last") => LayoutProps
 

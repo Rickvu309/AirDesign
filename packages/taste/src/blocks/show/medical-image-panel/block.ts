@@ -14,7 +14,7 @@ import {
 import { drawBlock, type LayoutFrame, type Place, columnFrame, plotFrame, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { pictureBox } from "../../picture-box.js"
+import { pictureBox } from "../../../families/pictures/picture-box.js"
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const letters = "abcd"

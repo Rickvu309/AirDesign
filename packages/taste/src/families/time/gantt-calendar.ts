@@ -1,5 +1,5 @@
-import { BlockPropertyError, counts } from "../block-props.js"
-import { fixedFacts } from "../fixed-facts.js"
+import { BlockPropertyError, counts } from "../../block-props.js"
+import { fixedFacts } from "../../fixed-facts.js"
 
 const rules = {
   year: fixedFacts.monthsPerYear,

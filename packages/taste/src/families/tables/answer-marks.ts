@@ -1,7 +1,7 @@
-import { BlockPropertyError } from "../block-props.js"
-import type { Child } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
-import type { states } from "../parts/status-mark.js"
+import { BlockPropertyError } from "../../block-props.js"
+import type { Child } from "../../block-tree.js"
+import type { Kit } from "../../parts/define-part.js"
+import type { states } from "../../parts/status-mark.js"
 
 export const answers = ["has", "partly", "lacks", "unknown"] as const
 export type Answer = (typeof answers)[number]

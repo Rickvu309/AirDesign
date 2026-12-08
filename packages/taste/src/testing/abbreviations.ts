@@ -1,4 +1,4 @@
-import { labelledWords } from "../blocks/card-labels.js"
+import { labelledWords } from "../families/labels/card-labels.js"
 
 const wordPattern = /[A-Za-z][A-Za-z0-9]*/g
 const capitalRun = /[A-Z]{2}/

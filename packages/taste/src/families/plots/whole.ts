@@ -1,6 +1,6 @@
-import { BlockPropertyError, choice, type Row } from "../block-props.js"
-import { fixedFacts } from "../fixed-facts.js"
-import { digitsOf, ordered, shown } from "./chart.js"
+import { BlockPropertyError, choice, type Row } from "../../block-props.js"
+import { fixedFacts } from "../../fixed-facts.js"
+import { digitsOf, ordered, shown } from "../charts/chart.js"
 
 export const partOrder = choice(["ranked", "given"], "ranked")
 

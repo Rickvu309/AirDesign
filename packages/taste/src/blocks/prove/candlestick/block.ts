@@ -1,10 +1,10 @@
 import { BlockPropertyError, filled, list, type Property, text, counts } from "../../../block-props.js"
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { subtitleMeaning, titleMeaning } from "../../chart.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
-import { groupChart, groupTicks } from "../../group-plot.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
+import { groupChart, groupTicks } from "../../../families/plots/group-plot.js"
 
 const rules = counts({ fewest: 2, most: 60, labelled: 4, fields: 4 })
 const advice = "Use fewer periods, aggregate to a larger valid trading period, or use a closing-price line."

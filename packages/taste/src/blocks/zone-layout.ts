@@ -14,7 +14,7 @@ import {
   widerRoom,
 } from "./zone-bands.js"
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
-import type { CardText } from "./card-labels.js"
+import type { CardText } from "../families/labels/card-labels.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"

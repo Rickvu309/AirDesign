@@ -3,7 +3,15 @@ import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { calendar, type Dated, insetOf, monthOrQuarter, type Room, roomGrid, roomsOf } from "../../time-rooms.js"
+import {
+  calendar,
+  type Dated,
+  insetOf,
+  monthOrQuarter,
+  type Room,
+  roomGrid,
+  roomsOf,
+} from "../../../families/time/time-rooms.js"
 
 const rules = counts({ fewest: 3, most: 12 })
 const yearPattern = /^(\d{4})$/

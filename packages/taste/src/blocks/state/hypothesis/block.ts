@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Item, items, text, counts } from "../../../block-props.js"
 import { defineBlock } from "../../define-block.js"
-import { ratedRows } from "../../rated-rows.js"
+import { ratedRows } from "../../../families/tables/rated-rows.js"
 
 const rules = counts({ most: 7, words: 20 })
 const statuses = ["Not yet tested", "Testing", "Supported", "Rejected"] as const

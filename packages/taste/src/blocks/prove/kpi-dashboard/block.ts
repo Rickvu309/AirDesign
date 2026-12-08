@@ -3,7 +3,7 @@ import { measures } from "../../../measure-property.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { attentionKey, type History, readHistories } from "../../measure-history.js"
+import { attentionKey, type History, readHistories } from "../../../families/plots/measure-history.js"
 
 const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
 const inset = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const

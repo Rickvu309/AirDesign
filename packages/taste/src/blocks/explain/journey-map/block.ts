@@ -2,7 +2,7 @@ import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } f
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, none, ruledRows, stacked } from "../../table.js"
+import { gridOf, none, ruledRows, stacked } from "../../../families/tables/table.js"
 
 const rules = counts({ phases: 5, actions: 3 })
 const advice =

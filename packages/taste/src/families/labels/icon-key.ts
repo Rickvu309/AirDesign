@@ -1,5 +1,5 @@
-import { type Child, drawBlock, noPadding } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
+import { type Child, drawBlock, noPadding } from "../../block-tree.js"
+import type { Kit } from "../../parts/define-part.js"
 
 export type IconEntry = { readonly icon: string; readonly words: string }
 

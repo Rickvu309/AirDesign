@@ -30,9 +30,9 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceLine, sourceProperty } from "../../source-line.js"
+import { sourceLine, sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ most: 35 })
 const orders = ["value", "gap", "given"] as const

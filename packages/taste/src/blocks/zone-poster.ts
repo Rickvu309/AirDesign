@@ -15,7 +15,7 @@ import {
 } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
-import { type CardText, labelledWords } from "./card-labels.js"
+import { type CardText, labelledWords } from "../families/labels/card-labels.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"

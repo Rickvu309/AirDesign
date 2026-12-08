@@ -3,10 +3,10 @@ import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFra
 import type { Kit } from "../../../parts/define-part.js"
 import { ratingLevels } from "../../../parts/rating.js"
 import type { states } from "../../../parts/status-mark.js"
-import { chartHeader, titleMeaning } from "../../chart.js"
+import { chartHeader, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock, type Minimum } from "../../define-block.js"
 import type { JobEvidence } from "../../slide-jobs.js"
-import { gridOf, readTable, ruledRows, underRule, type Column } from "../../table.js"
+import { gridOf, readTable, ruledRows, underRule, type Column } from "../../../families/tables/table.js"
 
 const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const

@@ -13,7 +13,7 @@ import { type Child, originBox } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { niceTicks } from "../../../nice-ticks.js"
 import { defineBlock } from "../../define-block.js"
-import { scaleColumn, scaleTrack, trackCentre } from "../../scale-track.js"
+import { scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/scale-track.js"
 
 const rules = counts({ least: 2, most: 8 })
 const advice = "Use a dot plot for more peers or a benchmark table for multiple metrics."

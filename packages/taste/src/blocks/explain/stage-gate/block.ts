@@ -20,7 +20,7 @@ import {
 } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { stateOf } from "../../plan/phases/block.js"
+import { stateOf } from "../../../families/time/phase-state.js"
 
 const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 })
 

@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, focusIn, itemOrder, items, text, keysOf } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning, withTitle } from "../../chart.js"
+import { titleMeaning, withTitle } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 const box = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const sizing = { w: "fixed", h: "hug" } as const

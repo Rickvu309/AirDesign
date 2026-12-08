@@ -10,9 +10,9 @@ import {
   shown,
   suffixMeaning,
   titleMeaning,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ fewest: 2, most: 25 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

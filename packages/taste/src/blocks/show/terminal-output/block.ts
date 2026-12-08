@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, text, counts } from "../../../block-props.js"
 import { codeLines } from "../../../code-property.js"
 import { defineBlock } from "../../define-block.js"
-import { flat } from "../../network.js"
+import { flat } from "../../../families/graphs/network.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 
 const limits = counts({ input: 2, output: 12, columns: 64 })

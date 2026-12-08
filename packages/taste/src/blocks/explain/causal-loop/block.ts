@@ -2,7 +2,7 @@ import { items, text, counts } from "../../../block-props.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const rules = counts({ variables: 9, loops: 3, links: 12 })
 const rings = counts({ triangle: 3, regularNodes: 8, columns: 3, wideColumns: 4, sharedColumns: 5 })

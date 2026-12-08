@@ -8,9 +8,9 @@ import {
   type Property,
   counts,
 } from "../../../block-props.js"
-import { subtitleMeaning, titleMeaning } from "../../chart.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, none, ruledRows } from "../../table.js"
+import { gridOf, none, ruledRows } from "../../../families/tables/table.js"
 import { columnFrame, originBox } from "../../../block-tree.js"
 
 const rules = counts({ fewest: 2, most: 8 })

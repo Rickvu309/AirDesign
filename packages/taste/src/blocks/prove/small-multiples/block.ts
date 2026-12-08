@@ -2,9 +2,16 @@ import { BlockPropertyError, names, type Series, series, text, keysOf, counts } 
 import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { niceTicks, type Ticks } from "../../../nice-ticks.js"
-import { axisTicks, chartFrame, noteMeaning, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  axisTicks,
+  chartFrame,
+  noteMeaning,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ fewest: 4, most: 12, widest: 4, tiers: 3, crowded: 3 })
 type Panel = { readonly key: string; readonly row: number; readonly col: number; readonly at: number }

@@ -1,8 +1,17 @@
 import { BlockPropertyError, choice, keysOf, rows, text, counts } from "../../../block-props.js"
 import { type Child, gridFrame, originBox, plotFrame } from "../../../block-tree.js"
-import { chartFrame, zeroAxis, digitsOf, order, signed, suffixMeaning, titleMeaning, valueScale } from "../../chart.js"
+import {
+  chartFrame,
+  zeroAxis,
+  digitsOf,
+  order,
+  signed,
+  suffixMeaning,
+  titleMeaning,
+  valueScale,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ fewest: 2, most: 30 })
 const noValue = "n/a"

@@ -1,8 +1,8 @@
 import { BlockPropertyError, gridMost, list, text, counts } from "../../../block-props.js"
 import { type Child, originBox, rowFrame } from "../../../block-tree.js"
-import { type Answer, answerKey, answerMark, readAnswer } from "../../answer-marks.js"
+import { type Answer, answerKey, answerMark, readAnswer } from "../../../families/tables/answer-marks.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "../../table.js"
+import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "../../../families/tables/table.js"
 
 const rules = counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10 })
 const band = "{space.100}"

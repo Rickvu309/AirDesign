@@ -3,7 +3,7 @@ import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
 import { type Box, type Commit, type Placed, type Pointer, placeGraph } from "./git-graph-layout.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const slide = counts({ branches: 6, tracks: 4, commits: 12, parents: 3, tags: 3, shortId: 7 })
 const alternative = "Use timeline for dated events on one axis."

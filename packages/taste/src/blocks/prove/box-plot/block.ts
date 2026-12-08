@@ -2,10 +2,10 @@ import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, 
 import { fixedFacts } from "../../../fixed-facts.js"
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { subtitleMeaning, titleMeaning } from "../../chart.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { groupChart, groupPlot, groupTicks } from "../../group-plot.js"
-import { sourceProperty } from "../../source-line.js"
+import { groupChart, groupPlot, groupTicks } from "../../../families/plots/group-plot.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ most: 8, listed: 64, groupFields: 3, summaryFields: 5, outliers: 7, baseGroups: 4 })
 const minimumWidths = [

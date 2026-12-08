@@ -1,4 +1,4 @@
-import { protocolWord } from "./card-labels.js"
+import { protocolWord } from "../families/labels/card-labels.js"
 import type { Kit } from "../parts/define-part.js"
 import type { keysFor, ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow } from "./zone-links.js"

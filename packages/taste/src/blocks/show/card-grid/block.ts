@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { titleMeaning } from "../../chart.js"
+import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 
 export const cardGridRules = counts({ fewest: 2, oneRow: 4, most: 6, columnsInTwoRows: 3, listed: 12 })

@@ -52,8 +52,8 @@ function tableBuilt<D extends { build: (raw: unknown, kit: Kit, form?: string) =
   }
 }
 
-vi.mock("../blocks/ruled-rows.js", async (original) => {
-  const actual = await original<typeof import("../blocks/ruled-rows.js")>()
+vi.mock("../families/tables/ruled-rows.js", async (original) => {
+  const actual = await original<typeof import("../families/tables/ruled-rows.js")>()
   return {
     ...actual,
     ruledHeading: (...[kit, ...args]: Parameters<typeof actual.ruledHeading>) =>
@@ -65,16 +65,16 @@ vi.mock("../blocks/ruled-rows.js", async (original) => {
   }
 })
 
-vi.mock("../blocks/table-layout.js", async (original) => {
-  const actual = await original<typeof import("../blocks/table-layout.js")>()
+vi.mock("../families/tables/table-layout.js", async (original) => {
+  const actual = await original<typeof import("../families/tables/table-layout.js")>()
   return {
     ...actual,
     tableGrid: (...args: Parameters<typeof actual.tableGrid>) => tableFrame(actual.tableGrid(...args)),
   }
 })
 
-vi.mock("../blocks/table.js", async (original) => {
-  const actual = await original<typeof import("../blocks/table.js")>()
+vi.mock("../families/tables/table.js", async (original) => {
+  const actual = await original<typeof import("../families/tables/table.js")>()
   return {
     ...actual,
     plottedRow: (...[kit, ...args]: Parameters<typeof actual.plottedRow>) =>

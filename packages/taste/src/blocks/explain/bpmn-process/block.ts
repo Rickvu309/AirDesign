@@ -3,7 +3,7 @@ import type { Kit } from "../../../parts/define-part.js"
 import { eventOf } from "../../../bpmn-kinds.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
 import { defineBlock } from "../../define-block.js"
-import { flat } from "../../network.js"
+import { flat } from "../../../families/graphs/network.js"
 
 const split =
   "Split the diagram at a hand-off or use a black-box pool for a participant whose steps are outside the story."

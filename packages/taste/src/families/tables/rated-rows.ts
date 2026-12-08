@@ -1,7 +1,7 @@
-import { keysOf } from "../block-props.js"
-import { type Child, type LayoutFrame, columnFrame } from "../block-tree.js"
-import type { states } from "../parts/status-mark.js"
-import type { Kit } from "../parts/define-part.js"
+import { keysOf } from "../../block-props.js"
+import { type Child, type LayoutFrame, columnFrame } from "../../block-tree.js"
+import type { states } from "../../parts/status-mark.js"
+import type { Kit } from "../../parts/define-part.js"
 import { ruledRows, underRule } from "./ruled-rows.js"
 import { type Column, gridOf, stacked } from "./table-layout.js"
 

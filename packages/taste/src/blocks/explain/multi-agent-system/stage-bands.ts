@@ -1,7 +1,14 @@
 import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { labelIn, laneLimit, stageLayout, type StageLayout, type StageLayoutInput } from "../../stage-layout.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "../../card-labels.js"
+import {
+  besideHeight,
+  cardRoom,
+  iconBeside,
+  labelledCaption,
+  labelledWords,
+  marked,
+} from "../../../families/labels/card-labels.js"
 import { keysFor, type ZonePart } from "../../zone-layout.js"
 import { laneArrow, type ZoneLink } from "../../zone-links.js"
 

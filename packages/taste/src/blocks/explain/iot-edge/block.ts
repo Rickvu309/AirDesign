@@ -2,7 +2,7 @@ import { BlockPropertyError, choice, counts, filled, items, text } from "../../.
 import { type LayoutFrame, noPadding } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { joinLastWords } from "../../../last-words.js"
-import { linkKey } from "../../card-labels.js"
+import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
 import { place } from "../../poster-marks.js"
 import type { Rect } from "../../poster-routes.js"

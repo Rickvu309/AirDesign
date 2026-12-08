@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Item, items, keysOf, list, text, counts } from "../../../block-props.js"
 import { type Child, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { type CardRow, cardColumns } from "../../card-columns.js"
+import { type CardRow, cardColumns } from "../../../families/tables/card-columns.js"
 import { defineBlock } from "../../define-block.js"
 
 const rules = counts({ fewest: 2, most: 3, aspects: 5 })

@@ -1,7 +1,7 @@
 import { aspect, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { pictureBox } from "../../picture-box.js"
+import { pictureBox } from "../../../families/pictures/picture-box.js"
 const letters = "ABCDEF"
 const rules = counts({ fewest: 2, standard: 4, columns: 3 })
 const panelShare = "{layout.region.figurePanels.panelShare}"

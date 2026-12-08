@@ -1,6 +1,6 @@
 import { counts, filled, items, type Values } from "../../../block-props.js"
 import { eventOf, processKinds } from "../../../bpmn-kinds.js"
-import { networkRules } from "../../network.js"
+import { networkRules } from "../../../families/graphs/network.js"
 
 const advice = "Use swimlane-flow for task ownership, or flowchart for plain branching."
 const { named, joined, refuse } = networkRules("bpmn-process", advice)

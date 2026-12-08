@@ -11,7 +11,7 @@ import {
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { plainAccent } from "../../plain-accent.js"
+import { plainAccent } from "../../../families/labels/plain-accent.js"
 
 const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>

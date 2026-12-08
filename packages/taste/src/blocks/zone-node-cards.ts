@@ -9,7 +9,7 @@ import {
   labelledCaption,
   labelledWords,
   marked,
-} from "./card-labels.js"
+} from "../families/labels/card-labels.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
 
 export const shownName = ({ name, text = "" }: ZonePart) => (text.trim() === "" ? name : text)

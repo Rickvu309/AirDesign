@@ -1,7 +1,7 @@
 import { BlockPropertyError, items, keysOf, counts, text } from "../../../block-props.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { gridOf, ruledRows, shared } from "../../table.js"
+import { gridOf, ruledRows, shared } from "../../../families/tables/table.js"
 
 const rules = counts({ most: 5 })
 const sides = ["Myth", "Fact"] as const

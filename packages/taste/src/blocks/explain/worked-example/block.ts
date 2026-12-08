@@ -1,7 +1,7 @@
 import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../block-props.js"
 import { type LayoutFrame, originBox } from "../../../block-tree.js"
 import { defineBlock } from "../../define-block.js"
-import { flat } from "../../network.js"
+import { flat } from "../../../families/graphs/network.js"
 
 const count = counts({ min: 2, max: 6 })
 const advice = "Split at a meaningful intermediate result and repeat it at the start of the continuation."

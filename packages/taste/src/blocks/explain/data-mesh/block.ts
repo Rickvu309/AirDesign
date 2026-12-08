@@ -10,7 +10,7 @@ import {
   retailZones,
 } from "./sample.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartHeader, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { drawBand, drawWires, drawZone, keyOf, sizesOf } from "./data-mesh-draw.js"
 import { type Plan, posterPlan, slidePlan } from "./data-mesh-forms.js"

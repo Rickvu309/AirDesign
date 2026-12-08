@@ -10,9 +10,16 @@ import {
 } from "../../../block-props.js"
 import { type Child, plotFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ most: 15, lit: 4 })
 const rooms = {

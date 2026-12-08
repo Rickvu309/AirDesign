@@ -2,11 +2,11 @@ import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from 
 import type { Child } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { niceTicks } from "../../../nice-ticks.js"
-import { subtitleMeaning, titleMeaning } from "../../chart.js"
+import { subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
 import { defineBlock } from "../../define-block.js"
-import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../two-measures.js"
-import { sourceProperty } from "../../source-line.js"
+import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../../families/plots/two-measures.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 
 const rules = counts({ least: 8, most: 500, named: 12 })
 

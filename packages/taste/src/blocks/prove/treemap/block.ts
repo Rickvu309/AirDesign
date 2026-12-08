@@ -9,10 +9,10 @@ import {
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { orderedStrips } from "./ordered-strips.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 import { plotFrame } from "../../../block-tree.js"
 
 const rules = counts({ fewest: 4, most: 15 })

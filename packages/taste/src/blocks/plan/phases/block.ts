@@ -12,6 +12,7 @@ import {
 import { type Child, drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock, type Laid } from "../../define-block.js"
+import { stateOf } from "../../../families/time/phase-state.js"
 const band = { mode: "row", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 const under = { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 
@@ -50,8 +51,6 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
   props: { sizing: { w: "fill", h: "hug" }, layout: band },
   children,
 })
-
-export const stateOf = (at: number, now: number) => (now < 0 ? "" : at < now ? "Done" : at === now ? "Now" : "Later")
 
 const standing = (dates: string, dated: boolean, state: string) =>
   [state, dated ? (dates.trim() === "" ? toBeConfirmed : dates) : ""].filter((each) => each !== "").join(" · ")

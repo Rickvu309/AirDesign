@@ -12,9 +12,9 @@ import {
   suffixMeaning,
   titleMeaning,
   chartValueAxis,
-} from "../../chart.js"
+} from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { sourceProperty } from "../../source-line.js"
+import { sourceProperty } from "../../../families/charts/source-line.js"
 import { plotFrame } from "../../../block-tree.js"
 
 export const line = defineBlock({

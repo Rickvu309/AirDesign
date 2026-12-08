@@ -3,7 +3,7 @@ import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../bl
 import type { Kit } from "../../../parts/define-part.js"
 import type { ends, tips } from "../../../parts/uml-end.js"
 import { defineBlock } from "../../define-block.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const limits = counts({ classifiers: 6, links: 7, columns: 3, standard: 2, rows: 2, compactMembers: 4, members: 5 })
 const advice = "Keep the classifiers that explain the behaviour, or split the diagram by code subject."

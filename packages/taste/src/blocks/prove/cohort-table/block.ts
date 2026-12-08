@@ -11,12 +11,12 @@ import {
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../../block-tree.js"
 import { rampFill } from "../../../ramps.js"
-import { digitsOf, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { heatReading } from "../../heat-reading.js"
-import { heatScale } from "../../heat-scale.js"
-import { monthOf } from "../../month-periods.js"
-import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "../../table.js"
+import { heatReading } from "../../../families/tables/heat-reading.js"
+import { heatScale } from "../../../families/plots/heat-scale.js"
+import { monthOf } from "../../../families/time/month-periods.js"
+import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "../../../families/tables/table.js"
 
 const rules = {
   ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),

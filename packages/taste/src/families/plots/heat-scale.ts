@@ -1,5 +1,5 @@
-import { fixedFacts } from "../fixed-facts.js"
-import { type Ramp, type RampStep, rampSteps } from "../ramps.js"
+import { fixedFacts } from "../../fixed-facts.js"
+import { type Ramp, type RampStep, rampSteps } from "../../ramps.js"
 
 const rules = {
   decimal: fixedFacts.decimalBase,

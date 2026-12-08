@@ -5,7 +5,7 @@ import type { LayoutFrame, LayoutProps } from "../../../block-tree.js"
 import { messageKinds } from "../../../parts/arrow.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock, type Laid } from "../../define-block.js"
-import { flat, networkRules } from "../../network.js"
+import { flat, networkRules } from "../../../families/graphs/network.js"
 
 const limit = counts({ participants: 5, messages: 10, headLines: 2, roomyMessages: 6, tracksPerActor: 2 })
 const advice =

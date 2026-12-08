@@ -14,7 +14,7 @@ import {
 } from "../../../block-props.js"
 import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../block-tree.js"
 import type { LegendAnchor } from "../../../parts/legend.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../chart.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import {
   awayFrom,

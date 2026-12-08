@@ -1,6 +1,6 @@
 import { textFromMarkdown } from "@airdesign/doom"
 
-import { type Child, drawBlock, type TemplateNode } from "../block-tree.js"
+import { type Child, drawBlock, type TemplateNode } from "../../block-tree.js"
 
 export function plainAccent(label: TemplateNode, markdown: string): Child {
   const text = label.props?.text
