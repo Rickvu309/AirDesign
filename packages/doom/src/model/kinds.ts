@@ -21,7 +21,7 @@ export type KindUpdate<G> = { readonly geometry?: G; readonly look?: Partial<Int
 
 export type KindRecord<G> = {
   readonly geometry: Reader<G>
-  readonly fields: readonly string[]
+  readonly fields: readonly (keyof IntentLook)[]
   readonly ownArt: boolean
   readonly insert: (kit: KindInsert<G>) => void
   readonly update: (geometry: G, look: IntentLook) => KindUpdate<G>
@@ -30,7 +30,11 @@ export type KindRecord<G> = {
 export const kinds = { icon: iconKind }
 
 export type TableKind = keyof typeof kinds
-type Shape<K extends TableKind> = (typeof kinds)[K] extends KindRecord<infer G> ? G : never
+type Shape<K extends TableKind> = K extends TableKind
+  ? (typeof kinds)[K] extends KindRecord<infer G>
+    ? G
+    : never
+  : never
 export type TableGeometry = { [K in TableKind]: { readonly kind: K } & Shape<K> }[TableKind]
 
 export const tableKinds = Object.keys(kinds) as TableKind[]
