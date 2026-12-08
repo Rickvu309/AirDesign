@@ -2,13 +2,13 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-await import("../apps/api/src/source-hooks.ts")
-const { brandQuery } = await import("../packages/catalog/src/logo-wire.ts")
-const { findLogos, logoFinder } = await import("../apps/api/src/doom/brand-logo.ts")
-const { nodeNet } = await import("../apps/api/src/platform/image-fetch.ts")
-const { pageNet } = await import("../apps/api/src/platform/site-icons.ts")
+await import("../../apps/api/src/source-hooks.ts")
+const { brandQuery } = await import("../../packages/catalog/src/logo-wire.ts")
+const { findLogos, logoFinder } = await import("../../apps/api/src/doom/brand-logo.ts")
+const { nodeNet } = await import("../../apps/api/src/platform/image-fetch.ts")
+const { pageNet } = await import("../../apps/api/src/platform/site-icons.ts")
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const corpus = JSON.parse(fs.readFileSync(path.join(root, "apps/api/src/platform/logo-corpus.json"), "utf8")).domains
 const runs = Number(process.env.LOGO_CORPUS_RUNS ?? 3)
 const out = process.argv[2]

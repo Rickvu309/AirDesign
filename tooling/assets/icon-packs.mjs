@@ -8,8 +8,8 @@ import zlib from "node:zlib"
 import YAML from "yaml"
 import { compiledIcon } from "./icon-svg.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const lists = path.join(root, "scripts/icon-packs")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+const lists = path.join(root, "tooling/assets/icon-packs")
 export const paintFolder = path.join(root, "packages/render/src/icon-packs")
 export const indexFolder = path.join(root, "packages/catalog/src/icon-packs")
 export const packs = ["aws", "gcp", "azure", "k8s", "tech"]

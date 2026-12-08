@@ -96,7 +96,7 @@ writeFileSync(
 
 writeFileSync(sourcePath, `export function packageId(): string {\n  return "${packageName}"\n}\n`)
 
-const oxfmt = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../node_modules/.bin/oxfmt")
+const oxfmt = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../node_modules/.bin/oxfmt")
 const formatted = spawnSync(oxfmt, ["--write", packageJsonPath, packageTsconfigPath, sourcePath], {
   cwd: root,
   encoding: "utf8",

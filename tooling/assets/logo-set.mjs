@@ -8,8 +8,8 @@ import zlib from "node:zlib"
 import { optimize } from "svgo"
 import YAML from "yaml"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const lists = path.join(root, "scripts/logo-set")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+const lists = path.join(root, "tooling/assets/logo-set")
 export const setFolder = path.join(root, "apps/api/logos")
 export const setFile = path.join(setFolder, "logo-set.json.gz")
 export const sourcesFile = path.join(setFolder, "sources.json")
@@ -332,9 +332,9 @@ export async function buildSet(log = console.log) {
   const pinned = sources()
   const removed = removedBrands()
   const removedWords = new Set(removed.map(({ word }) => word))
-  const { packageBuild } = await import("./package-build.mjs")
+  const { packageBuild } = await import("../../scripts/package-build.mjs")
   const doom = await packageBuild(root, "@airdesign/doom")
-  const { cutToInk } = await import("../apps/api/src/platform/picture-ink.ts")
+  const { cutToInk } = await import("../../apps/api/src/platform/picture-ink.ts")
   const found = {
     logos: iconifyLogos(await tarball("logos", pinned.logos)),
     svgl: svglLogos(gitFiles("svgl", pinned.svgl)),

@@ -3,12 +3,14 @@ import { homedir } from "node:os"
 import path from "node:path"
 import { promisify } from "node:util"
 import { fileURLToPath } from "node:url"
-import { listenForInterrupt } from "../../.agents/skills/verify-airdesign/bin/interruptions.mjs"
+import { listenForInterrupt } from "../../../.agents/skills/verify-airdesign/bin/interruptions.mjs"
 import { briefs, briefText } from "./briefs.mjs"
 import { newFolder, readJson, writeJson } from "./files.mjs"
 
 const exec = promisify(execFile)
-const verify = fileURLToPath(new URL("../../.agents/skills/verify-airdesign/bin/verify-airdesign.mjs", import.meta.url))
+const verify = fileURLToPath(
+  new URL("../../../.agents/skills/verify-airdesign/bin/verify-airdesign.mjs", import.meta.url),
+)
 const journey = fileURLToPath(new URL("./journey.mjs", import.meta.url))
 
 const sessionModelVariables = new Set(["ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN"])
