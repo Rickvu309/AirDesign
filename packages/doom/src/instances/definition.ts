@@ -4,7 +4,6 @@ export type TextSlot = {
   readonly required?: true
   readonly lines?: 1
   readonly words?: number
-  readonly pattern?: string
 }
 export type IconSlot = { readonly type: "icon"; readonly default: string }
 export type PictureSlot = { readonly type: "picture" }
@@ -76,12 +75,11 @@ export type Part = Definition | DrawPart
 export type Parts = (name: string) => Part | undefined
 
 export type InstanceExpect =
-  | { readonly code: "object" | "present" | "text" | "filled" | "one-line" | "finite-number" }
+  | { readonly code: "object" | "present" | "text" | "filled" | "one-line" | "finite-number" | "plain-key" }
   | { readonly code: "distinct" | "slot-name" | "inside-repeat" | "repeat-key" | "one-root" | "known-part" }
-  | { readonly code: "words" | "depth" | "size" | "name" | "pattern-source"; readonly most: number }
+  | { readonly code: "words" | "depth" | "size" | "bytes" | "name"; readonly most: number }
   | { readonly code: "whole-number"; readonly least: number; readonly most?: number }
   | { readonly code: "list"; readonly least: number; readonly most: number }
-  | { readonly code: "pattern"; readonly pattern: string }
   | { readonly code: "one-of"; readonly options: readonly (string | number | boolean)[] }
   | { readonly code: "cases"; readonly missing: readonly string[] }
   | { readonly code: "no-cycle"; readonly loop: readonly string[] }
@@ -92,4 +90,4 @@ export type InstanceFault = {
   readonly expect: InstanceExpect
 }
 
-export const instanceLimits = { depth: 32, patternLength: 200 } as const
+export const instanceLimits = { depth: 32 } as const

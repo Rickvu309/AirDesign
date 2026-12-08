@@ -1,6 +1,7 @@
+import { limits } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
-import type { Definition, Layer } from "./definition.js"
+import { type Definition, instanceLimits, type Layer } from "./definition.js"
 import { type Expanded, expand } from "./expand.js"
 import { readDefinition } from "./read-definition.js"
 import { isInstanceFault } from "./refused.js"
@@ -71,7 +72,6 @@ describe("slot values", () => {
     kind: "piece",
     v: 1,
     props: {
-      length: { type: "text", default: "2:06", pattern: "\\d+:\\d\\d" },
       title: { type: "text", default: "Short title", words: 3 },
       steps: { type: "list", of: { type: "text", default: "" }, default: ["One", "Two"], least: 2, most: 4 },
     },
@@ -79,16 +79,11 @@ describe("slot values", () => {
   }
 
   it.each([
-    [{ length: "two minutes" }, "length", { code: "pattern", pattern: "\\d+:\\d\\d" }],
     [{ title: "A title of five words" }, "title", { code: "words", most: 3 }],
     [{ steps: ["One"] }, "steps", { code: "list", least: 2, most: 4 }],
   ])("holds a slot's limits: %j", (given, field, wanted) => {
     expect(readDefinition(limited)).toBe(limited)
     expect(expand(limited, given)).toEqual({ refused: "props", field, expect: wanted })
-  })
-
-  it("takes an empty value where a pattern slot is not required", () => {
-    expect(expanded(limited, { length: "" }).props.length).toBe("")
   })
 })
 
@@ -171,6 +166,74 @@ describe("parts drawn from definitions", () => {
       refused: "definition",
       field: "badge",
       expect: { code: "known-part" },
+    })
+  })
+})
+
+describe("hostile definitions", () => {
+  const listed = (node: unknown): Definition =>
+    ({
+      definition: "listed",
+      kind: "block",
+      v: 1,
+      props: { items: { type: "list", of: { type: "text", default: "" }, default: [], most: 10_000 } },
+      root: { type: "frame", name: "List", children: [{ $repeat: "items", key: ".", node }] },
+    }) as Definition
+  const items = (count: number) => Array.from({ length: count }, (_, at) => `Item ${String(at)}`)
+
+  it("writes an item as it is where a format names its key", () => {
+    const definition = listed({ type: "shape", name: { $format: "{n}. {key}" } })
+    expect(readDefinition(definition)).toBe(definition)
+    expect(expanded(definition, { items: ["$&", "$`$'"] }).layer.children?.map((each) => each.name)).toEqual([
+      "1. $&",
+      "2. $`$'",
+    ])
+  })
+
+  it(`refuses a repeat that would copy more than ${String(limits.body)} bytes of props`, () => {
+    const definition = listed({ type: "shape", name: { $item: true }, props: { note: "x".repeat(1_000) } })
+    expect(readDefinition(definition)).toBe(definition)
+    expect(expand(definition, { items: items(1_000) })).toEqual({
+      refused: "definition",
+      field: "root",
+      expect: { code: "bytes", most: limits.body },
+    })
+  })
+
+  it("refuses a text slot copied past the byte limit", () => {
+    const definition = listed({ type: "shape", name: { $item: true }, props: { text: { $item: true } } })
+    const long = (at: number) => `${String(at)} ${"x".repeat(100_000)}`
+    expect(expand(definition, { items: Array.from({ length: 10 }, (_, at) => long(at)) })).toMatchObject({
+      expect: { code: "bytes" },
+    })
+  })
+
+  it(`counts the layers a code part draws toward the ${String(limits.elements)}`, () => {
+    const crowd: Definition = { definition: "crowd", kind: "block", v: 1, props: {}, root: { $part: "crowd" } }
+    const drawsMany = () => ({
+      type: "frame" as const,
+      name: "Crowd",
+      children: Array.from({ length: limits.elements }, () => ({ type: "shape" as const, name: "Dot" })),
+    })
+    expect(expand(crowd, {}, (name) => (name === "crowd" ? drawsMany : undefined))).toEqual({
+      refused: "definition",
+      field: "root",
+      expect: { code: "size", most: limits.elements },
+    })
+  })
+
+  it(`refuses a chain of parts longer than ${String(instanceLimits.depth)} without overflowing the stack`, () => {
+    const link = (at: number): Definition => ({
+      definition: `c${String(at)}`,
+      kind: "part",
+      v: 1,
+      props: {},
+      root: at === 20_000 ? { type: "frame", name: "End" } : { $part: `c${String(at + 1)}` },
+    })
+    expect(expand(link(0), {}, (name) => link(Number(name.slice(1))))).toEqual({
+      refused: "definition",
+      field: `c${String(instanceLimits.depth)}`,
+      expect: { code: "depth", most: instanceLimits.depth },
     })
   })
 })

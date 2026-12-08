@@ -10,7 +10,7 @@ import {
   type TextSlot,
 } from "./definition.js"
 import { at, caught, oneOf, recordOf, refuse } from "./refused.js"
-import { patternOf, slotValue } from "./slot-values.js"
+import { slotValue } from "./slot-values.js"
 
 type Context = {
   readonly name: string
@@ -18,11 +18,12 @@ type Context = {
   readonly parts: Parts | undefined
   readonly repeat: boolean
   readonly count: { nodes: number }
+  readonly done: Set<string>
 }
 
 const slotName = /^[a-z][A-Za-z0-9]*$/
 const slotTypes = ["text", "icon", "picture", "choice", "list"]
-const textLimits = ["required", "lines", "words", "pattern"]
+const textLimits = ["required", "lines", "words"]
 const exprCompanions: Readonly<Record<string, readonly string[]>> = {
   $slot: ["else"],
   $item: ["else"],
@@ -54,25 +55,11 @@ function fits(slot: Slot, raw: unknown, field: string): void {
   if (fault !== undefined) refuse("definition", fault.field, fault.expect)
 }
 
-function compiles(pattern: string): boolean {
-  try {
-    patternOf(pattern)
-    return true
-  } catch {
-    return false
-  }
-}
-
 function textSlot(record: Readonly<Record<string, unknown>>, field: string): TextSlot {
   if (record.required !== undefined && record.required !== true)
     refuse("definition", at(field, "required"), oneOf([true]))
   if (record.lines !== undefined && record.lines !== 1) refuse("definition", at(field, "lines"), oneOf([1]))
   if (record.words !== undefined) whole(record.words, at(field, "words"), 1)
-  if (record.pattern !== undefined) {
-    const pattern = text(record.pattern, at(field, "pattern"))
-    if (pattern.length > instanceLimits.patternLength || !compiles(pattern))
-      refuse("definition", at(field, "pattern"), { code: "pattern-source", most: instanceLimits.patternLength })
-  }
   const slot = record as TextSlot
   fits(slot, text(record.default, at(field, "default"), true), at(field, "default"))
   return slot
@@ -141,6 +128,12 @@ function readExpr(record: Readonly<Record<string, unknown>>, field: string, cont
   if (missing.length > 0) refuse("definition", at(field, "cases"), { code: "cases", missing })
 }
 
+function plainKeys(record: Readonly<Record<string, unknown>>, field: string): readonly string[] {
+  const keys = Object.keys(record)
+  if (keys.includes("__proto__")) refuse("definition", at(field, "__proto__"), { code: "plain-key" })
+  return keys
+}
+
 function readValue(raw: unknown, field: string, context: Context, depth: number): void {
   if (depth > instanceLimits.depth) return refuse("definition", field, { code: "depth", most: instanceLimits.depth })
   if (typeof raw === "number" && !Number.isFinite(raw)) return refuse("definition", field, { code: "finite-number" })
@@ -148,8 +141,9 @@ function readValue(raw: unknown, field: string, context: Context, depth: number)
   if (Array.isArray(raw))
     return raw.forEach((each: unknown, index) => readValue(each, at(field, index), context, depth + 1))
   const record = raw as Readonly<Record<string, unknown>>
-  if (Object.keys(record).some((key) => key.startsWith("$"))) return readExpr(record, field, context, depth)
-  for (const key of Object.keys(record)) readValue(record[key], at(field, key), context, depth + 1)
+  const keys = plainKeys(record, field)
+  if (keys.some((key) => key.startsWith("$"))) return readExpr(record, field, context, depth)
+  for (const key of keys) readValue(record[key], at(field, key), context, depth + 1)
 }
 
 function readWhen(raw: unknown, field: string, context: Context): void {
@@ -163,11 +157,19 @@ function readWhen(raw: unknown, field: string, context: Context): void {
 
 function readRecordOfValues(raw: unknown, field: string, context: Context, depth: number): void {
   const record = recordOf(raw) ?? refuse("definition", field, { code: "object" })
-  for (const key of Object.keys(record)) readValue(record[key], at(field, key), context, depth + 1)
+  for (const key of plainKeys(record, field)) readValue(record[key], at(field, key), context, depth + 1)
 }
 
-function definitionLoop(start: Definition, parts: Parts, chain: readonly string[]): readonly string[] | undefined {
+function definitionLoop(
+  start: Definition,
+  chain: readonly string[],
+  field: string,
+  context: Context,
+): readonly string[] | undefined {
   if (chain.includes(start.definition)) return [...chain, start.definition]
+  if (context.done.has(start.definition)) return undefined
+  if (chain.length >= instanceLimits.depth)
+    return refuse("definition", field, { code: "depth", most: instanceLimits.depth })
   const stack = [start.root as DefinitionNode]
   for (let node = stack.pop(); node !== undefined; node = stack.pop()) {
     if ("$repeat" in node) {
@@ -176,18 +178,20 @@ function definitionLoop(start: Definition, parts: Parts, chain: readonly string[
     }
     stack.push(...(node.children ?? []))
     if (!("$part" in node)) continue
-    const part = parts(node.$part)
-    const loop = typeof part === "object" ? definitionLoop(part, parts, [...chain, start.definition]) : undefined
+    const part = context.parts?.(node.$part)
+    const loop =
+      typeof part === "object" ? definitionLoop(part, [...chain, start.definition], field, context) : undefined
     if (loop !== undefined) return loop
   }
+  context.done.add(start.definition)
   return undefined
 }
 
 function readPart(name: string, field: string, context: Context): void {
   const part = context.parts?.(name)
   if (part === undefined) return refuse("definition", field, { code: "known-part" })
-  if (typeof part === "function" || context.parts === undefined) return
-  const loop = definitionLoop(part, context.parts, [context.name])
+  if (typeof part === "function") return
+  const loop = definitionLoop(part, [context.name], field, context)
   if (loop !== undefined) refuse("definition", field, { code: "no-cycle", loop })
 }
 
@@ -269,9 +273,9 @@ export function readDefinition(raw: unknown, parts?: Parts): Definition | Instan
     whole(record.v, "v", 1)
     const slots = readSlots(record.props)
     if (record.variants !== undefined) readVariants(record.variants, slots)
-    if (record.block !== undefined && recordOf(record.block) === undefined)
-      refuse("definition", "block", { code: "object" })
-    readNode(record.root, "root", { name, slots, parts, repeat: false, count: { nodes: 0 } }, 1, true)
+    const context = { name, slots, parts, repeat: false, count: { nodes: 0 }, done: new Set<string>() }
+    if (record.block !== undefined) readRecordOfValues(record.block, "block", context, 0)
+    readNode(record.root, "root", context, 1, true)
     return raw as Definition
   })
 }
