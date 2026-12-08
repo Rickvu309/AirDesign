@@ -3,9 +3,9 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { assertJar, checkSpecsTogether, chosenTopics, jarPath, javaBin, readableTrace, topics } from "./check-specs.mjs"
-import * as runsView from "../specs/doom-runs/view.mjs"
+import * as runsView from "../../specs/doom-runs/view.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const source = fs.readFileSync(path.join(root, "specs/doom-runs/DoomRuns.tla"), "utf8")
 const guard = "  /\\ Protect(TRUE, FALSE)\n"
 const opened = "  /\\ Protect(TRUE, TRUE)\n"

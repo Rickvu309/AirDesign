@@ -65,7 +65,7 @@ assert.deepEqual(
 const lines = driftLines(changed).join("\n")
 assert.match(lines, /^spec-drift demo: undoOrder in src\/order\.ts changed since the spec was synced\.$/m)
 assert.match(lines, /pnpm check:specs demo/)
-assert.match(lines, /node scripts\/spec-sync\.mjs --sync demo/)
+assert.match(lines, /node tooling\/specs\/spec-sync\.mjs --sync demo/)
 assert.match(lines, new RegExp(`What moved: git diff ${seeded.blob} src/order\\.ts`))
 
 write("src/order.ts", order("rows.slice(2)", "2", "undoAll"))

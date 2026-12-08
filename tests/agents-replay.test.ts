@@ -4,7 +4,7 @@ import { catalog, projectTools, readDeckId, type DeckId } from "@airdesign/catal
 import * as doom from "@airdesign/doom"
 import { callTool, type DeckHost, type Answer } from "@airdesign/agent"
 import { describe, expect, it } from "vitest"
-import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
+import { assertJar, jarPath, topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/agents/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { edgesBySource, parseDot, type Graph } from "./spec-graph.js"

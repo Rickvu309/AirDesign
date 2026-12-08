@@ -10,7 +10,7 @@ import {
 } from "@airdesign/live"
 import { expect, it, vi } from "vitest"
 import { reloadOnce } from "../apps/web/src/lib/newer-build.js"
-import { topics } from "../scripts/check-specs.mjs"
+import { topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/newer-reload/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { parseListDot, type ListGraph } from "./spec-graph.js"

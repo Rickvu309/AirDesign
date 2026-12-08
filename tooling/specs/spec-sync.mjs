@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
 import { cacheRoot, specKey, topics } from "./check-specs.mjs"
-import { changedFiles, worktreeFiles } from "./git-files.mjs"
+import { changedFiles, worktreeFiles } from "../../scripts/git-files.mjs"
 
 const whole = "*"
 
@@ -130,7 +130,7 @@ export const driftLines = (moved) => {
     }
     if (own.some((entry) => entry.reason === "changed")) {
       lines.push(
-        `  Read .agents/skills/verify-airdesign/rules/${own[0].check}, replay the model against the code (pnpm check:specs ${spec}, then its replay test), then run node scripts/spec-sync.mjs --sync ${spec}.`,
+        `  Read .agents/skills/verify-airdesign/rules/${own[0].check}, replay the model against the code (pnpm check:specs ${spec}, then its replay test), then run node tooling/specs/spec-sync.mjs --sync ${spec}.`,
       )
     }
   }
@@ -188,7 +188,7 @@ export const syncSpec = (root, spec, { cache = cacheRoot() } = {}) => {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "..", "..")
   const [mode, value] = process.argv.slice(2)
   try {
     if (mode === "--sync") console.log(syncSpec(root, value))

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { stepsOf } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
-import { tlaHash } from "./check-specs.mjs"
+import { tlaHash } from "../tooling/specs/check-specs.mjs"
 import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")

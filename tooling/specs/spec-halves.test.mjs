@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { halfFaults, readHalves } from "./spec-halves.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 assert.deepEqual(halfFaults(root), [])
 
@@ -69,4 +69,4 @@ assert.deepEqual(halfFaults(scratch, halves), [
 ])
 
 fs.rmSync(path.join(scratch, "specs/doom-runs-notes"), { recursive: true })
-assert.deepEqual(halfFaults(scratch, halves), ["scripts/spec-halves.json: specs/doom-runs-notes has no model"])
+assert.deepEqual(halfFaults(scratch, halves), ["tooling/specs/spec-halves.json: specs/doom-runs-notes has no model"])

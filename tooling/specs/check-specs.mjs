@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 import { halfFaults } from "./spec-halves.mjs"
 
 export const tlaHash = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
@@ -356,7 +356,7 @@ export const topics = (root) => {
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   try {
-    const root = path.resolve(path.dirname(self), "..")
+    const root = path.resolve(path.dirname(self), "..", "..")
     const java = javaBin()
     const jar = jarPath()
     assertJar(jar)

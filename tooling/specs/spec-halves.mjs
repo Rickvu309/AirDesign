@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 
-export const halvesFile = "scripts/spec-halves.json"
+export const halvesFile = "tooling/specs/spec-halves.json"
 
 export const readHalves = (root) => JSON.parse(fs.readFileSync(path.join(root, halvesFile), "utf8"))
 

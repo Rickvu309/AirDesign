@@ -12,7 +12,7 @@ import {
   markdownFaults,
   repoIndex,
 } from "./cited-paths.mjs"
-import { drifted } from "./spec-sync.mjs"
+import { drifted } from "../tooling/specs/spec-sync.mjs"
 import { same } from "./same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")

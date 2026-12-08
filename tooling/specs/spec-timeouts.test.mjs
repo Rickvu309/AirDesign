@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { specTimeoutFaults } from "./spec-timeouts.mjs"
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const withTempRepo = (files, run) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-spec-timeouts-"))

@@ -67,7 +67,7 @@ const models = async (ctx) => {
   const { proofPlan } = await import("./prove-plan.mjs")
   const step = proofPlan(await readFacts(ctx.repo, ctx.base)).steps.find(({ kind }) => kind === "model-check")
   if (step === undefined) return { status: "NOT RUN", evidence: "no TLA+ model covers the changed files" }
-  const tlc = await ctx.exec(["node", ["scripts/check-specs.mjs", ...step.topics]])
+  const tlc = await ctx.exec(["node", ["tooling/specs/check-specs.mjs", ...step.topics]])
   if (tlc.status !== 0) return { status: "FAIL", evidence: `TLC ${step.topics.join(", ")}: ${tail(tlc.output)}` }
   if (step.replays.length === 0)
     return { status: "FAIL", evidence: `TLC passed ${step.topics.join(", ")}, but no replay runs it` }

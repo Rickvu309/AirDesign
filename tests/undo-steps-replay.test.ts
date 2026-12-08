@@ -4,7 +4,7 @@ import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { createDoomDeck, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
 import { describe, expect, it } from "vitest"
-import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
+import { assertJar, jarPath, topics } from "../tooling/specs/check-specs.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { parseDot, type Graph } from "./spec-graph.js"
 

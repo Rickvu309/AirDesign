@@ -3,7 +3,7 @@ import { spawn } from "node:child_process"
 export function dumpTopics(
   found: readonly { name: string; topic: string; spec: string; config: string }[],
 ): Promise<readonly { name: string; graph: string; output: string }[]> {
-  const specifier = new URL("../scripts/check-specs.mjs", import.meta.url).href
+  const specifier = new URL("../tooling/specs/check-specs.mjs", import.meta.url).href
   return Promise.all(
     found.map(
       (topic) =>

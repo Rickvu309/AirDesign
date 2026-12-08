@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
-import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
+import { assertJar, jarPath, topics } from "../tooling/specs/check-specs.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { edgesBySource, parseDot } from "./spec-graph.js"
 

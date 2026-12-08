@@ -6,7 +6,7 @@ import { readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
+import { assertJar, jarPath, topics } from "../tooling/specs/check-specs.mjs"
 import * as usageView from "../specs/usage/view.mjs"
 import * as oauthView from "../specs/oauth/view.mjs"
 
