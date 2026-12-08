@@ -7,7 +7,7 @@ import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
 import { heldPull, unlessHeld } from "../../../../tooling/where/held.mjs"
-import { refuseSelfEdit } from "./prove-judges.mjs"
+import { judgesBox } from "./prove-judges.mjs"
 import { touches } from "./prove-touches.mjs"
 import { processGroup, withinTimeout } from "./prove-exec.mjs"
 import { batchSize, capSeconds, chunks, listCommand, reachedTests, shown } from "./prove-reached.mjs"
@@ -117,6 +117,11 @@ const regenOnce = (ctx) => {
 }
 
 const checks = {
+  judges: {
+    shows: (ctx) => `git diff <fork with ${short(ctx)}> HEAD, read against the code that judges`,
+    limit: 60,
+    run: judgesBox,
+  },
   touches: {
     shows: (ctx) =>
       `pnpm exec ts-packwerk touches --base <fork with ${short(ctx)}>; a generated file outside --packs passes when regen --check is clean`,
@@ -203,6 +208,7 @@ const checks = {
 }
 
 export const boxes = [
+  ["MOVE", "Judge", "does not edit the code that judges it", "judges"],
   ["MOVE", "Shape", "no generated file stale", "regen"],
   ["MOVE", "Shape", "touches only the named packs", "touches"],
   ["MOVE", "Shape", "pack boundaries", "boundaries"],
@@ -210,6 +216,7 @@ export const boxes = [
   ["MOVE", "Tests", "reached tests pass", "reached"],
   ["MOVE", "Perf", "deck view bundle grows 0.5% at most", "bundle"],
   ["MOVE", "Live", "place, recolour, prop, undo and redo, PDF", "journey"],
+  ["STORE", "Judge", "does not edit the code that judges it", "judges"],
   ["STORE", "Tests", "reached tests pass", "reached"],
   ["STORE", "Perf", "MCP answer byte caps", "answerBytes"],
   ["STORE", "Perf", "Doom edit-cost guard", "editCost"],
@@ -365,8 +372,6 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     err.write("prove: commit or remove your changes first; prove proves HEAD, and git status shows more\n")
     return 2
   }
-  const refused = refuseSelfEdit({ flags, repo, base, git, out })
-  if (refused !== undefined) return refused
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
   const ctx = { ...flags, repo, base, git, scratch, ran: {} }

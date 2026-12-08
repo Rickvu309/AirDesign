@@ -54,7 +54,16 @@ describe("the verdict", () => {
 describe("the table", () => {
   it("gives every box of MOVE and STORE a check, and TOOL and POWER only reviews and trials", () => {
     expect(commandSets).toEqual(["MOVE", "STORE"])
-    expect(rowsOf("MOVE").map(({ box }) => box)).toEqual(["Shape", "Shape", "Shape", "Look", "Tests", "Perf", "Live"])
+    expect(rowsOf("MOVE").map(({ box }) => box)).toEqual([
+      "Judge",
+      "Shape",
+      "Shape",
+      "Shape",
+      "Look",
+      "Tests",
+      "Perf",
+      "Live",
+    ])
     for (const set of ["TOOL", "POWER"]) expect(rowsOf(set).every((row) => row.waitsFor !== undefined)).toBe(true)
     for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
