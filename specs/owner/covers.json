@@ -16,14 +16,20 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "832931923ded",
-      "blob": "a4bb6c838656f3c55a9c7a5ebf7d67910528a6df"
+      "digest": "8439025af64f",
+      "blob": "6a2ed089f77ac09f66a8f5a174409eff5be1ac95"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "08ce26ce3a32",
-      "blob": "0c2872a2ea7be51d983e5069b492057f4f57c35b"
+      "digest": "4b5d401e472c",
+      "blob": "78655d0748ab63cbb609df887d53fad220c1ad61"
+    },
+    {
+      "file": "apps/api/src/doom/deck-cache.ts",
+      "names": ["DeckCache"],
+      "digest": "6900f80eeb8a",
+      "blob": "44bd749a8d1b4aedeb245434f1b7d9083b417e17"
     },
     {
       "file": "apps/api/src/doom/doom-route.ts",
@@ -44,8 +50,8 @@
         "listSql",
         "spendOnce"
       ],
-      "digest": "d325c6a743c0",
-      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+      "digest": "fde43b60fe3e",
+      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
     },
     {
       "file": "apps/api/src/doom/media.ts",

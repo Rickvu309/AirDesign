@@ -4,26 +4,26 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["landEdit"],
-      "digest": "0581abaa0cdb",
-      "blob": "083e95de49d711ce2353dbdd1aea6dee17474a9c"
+      "digest": "baa776d7b515",
+      "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
       "file": "packages/doom/src/read-write.ts",
       "names": ["readEdit"],
       "digest": "b3e7759f8578",
-      "blob": "55c90b443f818532e8fc8d8553269548be3bba67"
+      "blob": "4816ce217d6f9f81e971bebabdba02cd75d91319"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "9092ff0593b5",
-      "blob": "8f2ec0a89d48a1092498599ee8078426b28521df"
+      "digest": "37d31f75a922",
+      "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
       "names": ["catchDoom", "foldCaught"],
       "digest": "067a4545ad8e",
-      "blob": "d55ee1f884a0b4043c7dc346606fae9cd0b64317"
+      "blob": "6477369a9803e70e5a952789e7db08606bad7adf"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
@@ -35,7 +35,7 @@
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
       "digest": "a8f1c7156b34",
-      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
     },
     {
       "file": "packages/doom/src/land.ts",

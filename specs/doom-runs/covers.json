@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "guardRun", "write", "protect"],
-      "digest": "7e9e351edfe1",
-      "blob": "083e95de49d711ce2353dbdd1aea6dee17474a9c"
+      "digest": "6b1215eced1f",
+      "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
       "file": "packages/doom/src/invert-run.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["createDoomDeck", "connected"],
-      "digest": "7dbc08124b3f",
-      "blob": "8f2ec0a89d48a1092498599ee8078426b28521df"
+      "digest": "aa7a2204bfa1",
+      "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
     },
     {
       "file": "packages/doom/src/undo.ts",

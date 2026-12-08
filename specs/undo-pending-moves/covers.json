@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["takesBackDelete", "write", "staysDeleted", "landEdit"],
-      "digest": "a39eb6b58d1c",
-      "blob": "083e95de49d711ce2353dbdd1aea6dee17474a9c"
+      "digest": "7f14f10e8939",
+      "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

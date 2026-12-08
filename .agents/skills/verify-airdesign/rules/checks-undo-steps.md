@@ -12,7 +12,18 @@ This copies Figma: an undo of your edit to a layer someone else deleted does not
 
 Known gap: a write to a layer inside a deleted group is not refused, so its undo lands where no one sees it.
 
-Leaves out: refusals other than `missing` (`doom-undo-steps.test.ts`), nested-frame moves (undo-moves), offline undo (undo-offline), the other tab restoring the layer after the step is gone (as in Figma, the step stays gone), the network and queue, multi-flush typing (`doom-undo-unchanged.test.ts`, `doom-undo-chain.test.ts`), and agent runs (doom-runs).
+Leaves out: steps that make or delete their own layer (undo-own-layer), refusals other than `missing` (`doom-undo-steps.test.ts`), nested-frame moves (undo-moves), offline undo (undo-offline), the other tab restoring the layer after the step is gone (as in Figma, the step stays gone), the network and queue, multi-flush typing (`doom-undo-unchanged.test.ts`, `doom-undo-chain.test.ts`), and agent runs (doom-runs).
+
+## undo-own-layer
+
+Run `pnpm check:specs undo-own-layer`.
+
+The same stacks and rules as undo-steps, where the person's step makes the title or types in it and deletes it in one edit. An undo puts the title back before it writes its text and deletes it last, so the step is never refused as `missing`.
+
+- `NeverStuck`: a step that deletes its own layer never holds the steps under it.
+- `NeverLosesAStep` and `NeverCoversTheirs`: as in undo-steps.
+
+Leaves out: what undo-steps leaves out, and steps that write only standing layers (undo-steps).
 
 ## undo-moves
 

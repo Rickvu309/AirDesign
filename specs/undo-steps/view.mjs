@@ -1,6 +1,5 @@
 const steps = {
-  PersonStep:
-    "the person nudges the card, changes the title's text, the card's box or both in one step, types in the title and deletes it in one step, or makes the title and nudges the card in one step",
+  PersonStep: "the person nudges the card, or changes the title's text, the card's box or both in one step",
   OtherWrite: "another tab changes the title's text or the card's box",
   OtherDelete: "another tab deletes the title",
   Undo: "the person presses Ctrl+Z",
@@ -34,4 +33,4 @@ export const group = (v) => {
 export const colors = { Opened: "blue", Stepped: "teal", Deleted: "red", Turning: "orange" }
 
 export const title =
-  "Undo and redo on one device beside another tab: neither a deleted layer nor a step that deletes its own layer holds the steps below it"
+  "Undo and redo on one device beside another tab: a layer another tab deleted never holds the steps below it"
