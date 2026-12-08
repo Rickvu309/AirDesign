@@ -2,10 +2,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
-import { worktreeFiles } from "./git-files.mjs"
-import { same } from "./same.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const files = worktreeFiles(root)
 const folders = new Set(
   files.flatMap((file) => {
@@ -37,7 +37,9 @@ const unreal = (text, known = new Set(files)) =>
 
 same(
   "a path that names no tracked file or folder is found",
-  unreal('const a = "scripts/cited-list.test.mjs"\nconst b = "packages/x/src/y.test.ts"\nconst c = "packages/*/src"\n'),
+  unreal(
+    'const a = "tooling/boundaries/cited-list.test.mjs"\nconst b = "packages/x/src/y.test.ts"\nconst c = "packages/*/src"\n',
+  ),
   ["packages/x/src/y.test.ts"],
 )
 
@@ -67,7 +69,7 @@ same(
 const listed = [
   "scripts/failed-tests.test.mjs",
   "scripts/land-report.test.mjs",
-  "scripts/doom-never-knows.test.mjs",
+  "tooling/boundaries/doom-never-knows.test.mjs",
   "scripts/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",
@@ -85,7 +87,7 @@ same(
 for (const fixtures of [
   "scripts/failed-tests.test.mjs",
   "scripts/land-report.test.mjs",
-  "scripts/doom-never-knows.test.mjs",
+  "tooling/boundaries/doom-never-knows.test.mjs",
   "scripts/git-source-checks.test.mjs",
   "scripts/premerge-recheck.test.mjs",
   "scripts/verdict-guard.test.mjs",

@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { knowsMain } from "./checked.mjs"
+import { knowsMain } from "../../scripts/checked.mjs"
 
 export const ceilingFile = "packages/taste/files/verdict-ceiling.json"
 const ceilingTest = "packages/taste/src/verdict-ceiling.test.ts"
@@ -76,7 +76,7 @@ const report = (root, final) => {
 }
 
 const run = () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const { report: reporting, final } = reportArguments(process.argv.slice(2))
   return reporting ? report(root, final) : checkCeiling(root)
 }

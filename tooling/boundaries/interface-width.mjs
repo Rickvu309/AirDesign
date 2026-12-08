@@ -72,7 +72,7 @@ export const unusedExports = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const unused = unusedExports(root)
   if (unused.length > 0) {
     console.error(unused.join("\n"))

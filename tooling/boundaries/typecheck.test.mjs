@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 import { leftOut, typecheckProjects } from "./typecheck.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-typecheck-"))
 execFileSync("git", ["init", "-q"], { cwd: root })
@@ -66,7 +66,7 @@ try {
   same("a tooling project is built like a package", typecheckProjects(root).includes("./tooling/checker"), true)
   same("so its tsconfig and files are reached", leftOut(root, tracked), [])
 
-  const repo = path.resolve(import.meta.dirname, "..")
+  const repo = path.resolve(import.meta.dirname, "..", "..")
   same("in the repo, pnpm typecheck reaches every tsconfig and TypeScript file", leftOut(repo, worktreeFiles(repo)), [])
 } finally {
   fs.rmSync(root, { recursive: true, force: true })

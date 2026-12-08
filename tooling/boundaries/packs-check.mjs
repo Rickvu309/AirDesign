@@ -2,7 +2,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { runCli } from "ts-packwerk"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 export const packsPage = "docs/packs.md"
 
 const run = async (argv) => {
@@ -13,7 +13,7 @@ const run = async (argv) => {
 }
 
 const rootAdvice =
-  "only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (scripts/packs-check.rule.md)"
+  "only a config file a tool needs there joins the root pack.yml layout, and source goes in a pack (tooling/boundaries/packs-check.rule.md)"
 
 const rootMessage = (message) => {
   const parts = message.split("; ")
@@ -21,7 +21,7 @@ const rootMessage = (message) => {
 }
 
 const budgetMessage = (item) =>
-  `${item.message}; when a feature needs the names, say why in the pull request body (scripts/packs-check.rule.md)`
+  `${item.message}; when a feature needs the names, say why in the pull request body (tooling/boundaries/packs-check.rule.md)`
 
 const messageOf = (item) => {
   if (item.rule === "layout" && item.fromPack === ".") return rootMessage(item.message)

@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { generators } from "../tooling/regen/generators.mjs"
-import { workingTree } from "./checked.mjs"
-import { changedFiles, renamedFiles } from "./git-files.mjs"
+import { generators } from "../regen/generators.mjs"
+import { workingTree } from "../../scripts/checked.mjs"
+import { changedFiles, renamedFiles } from "../../scripts/git-files.mjs"
 
 export const tokenLimit = 5000
 
@@ -74,7 +74,7 @@ export const grownFiles = (root) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
+  const root = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."))
   const faults = grownFiles(root).flatMap((grown) => sizeFault(grown) ?? [])
   for (const fault of faults) console.error(fault)
   if (faults.length > 0) process.exit(1)

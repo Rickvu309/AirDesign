@@ -2,9 +2,9 @@ import { readFile } from "node:fs/promises"
 import { execFile } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const fixturesDir = path.join(root, "tooling/boundary-fixtures")
 const tsc = path.join(root, "node_modules/typescript/bin/tsc")
 
