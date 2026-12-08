@@ -4,11 +4,11 @@ import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live
 import { expect, it, vi } from "vitest"
 import { refusalCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { deleteSlides } from "./slide-intents"
+import { deleteSlides } from "./deck-session/index"
 
 vi.mock("@/components/ui/toast", () => ({ toast: { refusal: () => undefined } }))
 
-const { toldDeck } = await import("./refusal-told")
+const { toldDeck } = await import("./deck-session/index")
 
 const id = doom.nodeId
 const [deckNode, row, first, second, holder, inner] = ["p:1", "p:2", "p:3", "p:4", "p:5", "p:6"].map(id) as [

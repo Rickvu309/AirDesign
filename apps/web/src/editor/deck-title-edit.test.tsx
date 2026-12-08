@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it, vi } from "vitest"
-import { DeckTitleEdit } from "./deck-title-edit"
+import { DeckTitleEdit } from "./deck-session/index"
 import { productCopy } from "@/copy/product-copy"
 import type { ReactNode } from "react"
 

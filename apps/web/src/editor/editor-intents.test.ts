@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { notesText } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
-import { intentWrites, madeOf, removeIntents } from "./editor-intents"
+import { intentWrites, madeOf, removeIntents } from "./deck-session/index"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 
 const minter = () => {

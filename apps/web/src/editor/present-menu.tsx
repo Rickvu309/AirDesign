@@ -4,7 +4,7 @@ import { DropdownMenu, DropdownMenuItem, DropdownMenuTrigger } from "@/component
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { presentCopy } from "@/copy/present-copy"
 import { PresentButton } from "@/present/present-button"
-import { EditorMenuAction, EditorMenuContent, EditorMenuRule } from "./deck-session/editor-menu"
+import { EditorMenuAction, EditorMenuContent, EditorMenuRule } from "./deck-session/index"
 import { type PresentLinkState, usePresentLink } from "./present-link"
 
 type Link = ReturnType<typeof usePresentLink>

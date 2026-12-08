@@ -25,8 +25,8 @@ vi.mock("./slide-list/use-slide-strip", async (actual) => {
   const real = await actual<typeof import("./slide-list/use-slide-strip")>()
   return { ...real, useSlideStrip: hooks.counted("useSlideStrip", real.useSlideStrip) }
 })
-vi.mock("./use-agent-slide", async (actual) => {
-  const real = await actual<typeof import("./use-agent-slide")>()
+vi.mock("./deck-session/use-agent-slide", async (actual) => {
+  const real = await actual<typeof import("./deck-session/index")>()
   return { ...real, useAgentSlide: hooks.counted("useAgentSlide", real.useAgentSlide) }
 })
 

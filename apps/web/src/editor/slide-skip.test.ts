@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { landed } from "./testing/doom-fixtures"
-import { skipSaid, skipWrites } from "./slide-skip"
+import { skipSaid, skipWrites } from "./deck-session/index"
 import { invert, testTheme } from "@airdesign/doom/testing"
 
 function twoSlides() {

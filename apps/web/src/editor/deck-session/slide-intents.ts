@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "./deck-session/grid-move"
+import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "./grid-move"
 import { compiledIntents, intentWrites, madeOf } from "./editor-intents"
 import { placementRules, startContent, startRules } from "@airdesign/taste"
 

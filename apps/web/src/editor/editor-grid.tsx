@@ -33,7 +33,7 @@ import {
   type GridInteraction,
 } from "@/editor/grid-interaction"
 import { gridEntryOf } from "@/editor/grid-hit"
-import type { Selection } from "@/editor/deck-session/selection"
+import type { Selection } from "./deck-session/index"
 import { useGridEditing } from "@/editor/use-grid-editing"
 import type { ActionRun, CanvasCard } from "@/editor/canvas-gestures/canvas-card"
 import { gridLayout, gridMove, gridSpacing } from "@/editing/grid-layout"
@@ -45,7 +45,7 @@ import { gridGripsShown, gridPaintMargin, gridShown, type GridView } from "@/edi
 import { GridSlideMenu } from "@/editor/grid-slide-menu"
 import { useSlideSay } from "@/editor/slide-sidebar"
 import type { EditorStrip } from "@/editor/slide-list/use-slide-strip"
-import { useDoomView } from "@/editor/use-deck"
+import { useDoomView } from "./deck-session/index"
 import { useGridCamera } from "@/editor/use-grid-camera"
 import { useGridCarry } from "@/editor/use-grid-carry"
 import { useGridDrag } from "@/editor/use-grid-drag"

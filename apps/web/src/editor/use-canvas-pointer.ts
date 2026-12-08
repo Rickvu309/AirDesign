@@ -28,11 +28,11 @@ import {
   unitOf,
   type Rect,
   type Selection,
-} from "./deck-session/selection"
+} from "./deck-session/index"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
 import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
 import { transformedBy } from "./transform-drag"
-import type { EditorClient } from "./use-deck"
+import type { EditorClient } from "./deck-session/index"
 
 import type { Drawn } from "./canvas-gestures/create-intents"
 

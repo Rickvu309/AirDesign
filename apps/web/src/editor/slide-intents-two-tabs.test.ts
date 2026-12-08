@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { gridAnchor, gridMovePlacement, type GridMoveSide } from "./deck-session/grid-move"
-import { addSlide, deleteSlides, duplicateSlides, moveSlides, moveSlideGroups } from "./slide-intents"
+import { gridAnchor, gridMovePlacement, type GridMoveSide } from "./deck-session/index"
+import { addSlide, deleteSlides, duplicateSlides, moveSlides, moveSlideGroups } from "./deck-session/index"
 import { landed } from "./testing/doom-fixtures"
 import { grouped, minter, undone } from "./testing/grouped-deck"
 
