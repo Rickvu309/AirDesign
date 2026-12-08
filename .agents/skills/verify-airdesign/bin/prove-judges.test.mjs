@@ -120,6 +120,17 @@ describe("a change to what judges it", () => {
     expect(withFormatter(reflowed())).toBeUndefined()
   })
 
+  it("still passes a moved path in a judge the formatter would rewrap but nobody rewrapped", () => {
+    expect(
+      withFormatter(() => {
+        mkdirSync(path.join(repo, path.dirname(deepA)), { recursive: true })
+        git("mv", "apps/web/src/a.tsx", deepA)
+        write("scripts/land-git.mjs", landGit(deepA))
+        write("packwerk.yml", cited("scripts/*.mjs", deepA))
+      }),
+    ).toBeUndefined()
+  })
+
   it("refuses a rewrapped judge that changes anything else", () => {
     expect(withFormatter(reflowed("another note"))).toBe(
       "scripts/land-git.mjs is part of the code that judges this change",

@@ -122,11 +122,12 @@ export const selfEdit = ({ repo, fork }) => {
     const base = at(fork, was)
     const head = at("HEAD", file)
     if (base === undefined || head === undefined) return false
-    const paths = formatted(repo, file, rewritten(base, file, moves))
-    if (paths === head) return true
+    const raw = rewritten(base, file, moves)
+    const shapes = [...new Set([raw, formatted(repo, file, raw)])]
+    if (shapes.includes(head)) return true
     if (!importingCode.test(file)) return false
     const resolve = { resolveBase: resolverOf(fork), resolveHead: resolverOf("HEAD") }
-    return followsMoves({ file, was, base: paths, head, moves, ...resolve }) === undefined
+    return shapes.some((paths) => followsMoves({ file, was, base: paths, head, moves, ...resolve }) === undefined)
   }
   const onlyMoved = (file) => followsOnly(movedTo.get(file) ?? file)
   for (const file of changed) {
