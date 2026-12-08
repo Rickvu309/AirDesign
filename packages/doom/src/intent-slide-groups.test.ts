@@ -19,7 +19,7 @@ import {
   type Write,
 } from "./index.js"
 import { invert } from "./invert.js"
-import { agent, once } from "./sample-deck.js"
+import { agent, once } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 import { testTheme } from "./testing/theme.js"

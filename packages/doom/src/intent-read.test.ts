@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { limits } from "./limits.js"
-import { hex } from "./sample-deck.js"
+import { hex } from "./testing/sample-deck.js"
 import { intentsSchema, readIntent, type Intent } from "./intent-read.js"
 import { testTheme } from "./testing/theme.js"
 

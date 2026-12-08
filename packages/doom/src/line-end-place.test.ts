@@ -6,7 +6,7 @@ import type { NodeId } from "./ids.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import { orderKeyBetween, type Doom, type Measure } from "./index.js"
 import { invert } from "./invert.js"
-import { agent, once } from "./sample-deck.js"
+import { agent, once } from "./testing/sample-deck.js"
 import { block, label, measure, padding, plainTheme, row, spot } from "./testing/doom-fixtures-art.js"
 import {
   attached,

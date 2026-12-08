@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { expect, it } from "vitest"
 import { slideOf } from "./doom-walk.js"
 import { applyEdit, isRefusal, nodeId, rev, type Doom, type Landed, type NodeId, type Write } from "./index.js"
-import { agent, create, ids, land, once, place, sampleDeck, textOf } from "./sample-deck.js"
+import { agent, create, ids, land, once, place, sampleDeck, textOf } from "./testing/sample-deck.js"
 
 const other = nodeId("t:8")
 const layers = [ids.slide, ids.card, ids.side, ids.title, ids.caption] as const

@@ -30,6 +30,7 @@ export const paletteColorVars = [
 export const colorVars = [...paletteColorVars, ...signedColorVars] as const
 export type ColorVar = (typeof colorVars)[number]
 export type Hex = `#${string}`
+export type IntentColor = ColorVar | `${ColorVar}${"+" | "-"}${number}` | Hex
 export type Px = number
 export type Sides = { readonly t: Px; readonly r: Px; readonly b: Px; readonly l: Px }
 export type Color = Hex | { readonly var: ColorVar; readonly tint?: number }

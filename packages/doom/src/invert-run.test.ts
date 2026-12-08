@@ -15,7 +15,20 @@ import {
   rev,
 } from "./index.js"
 import { invertRun } from "./invert-run.js"
-import { box, create, hex, ids, once, person, place, revOf, sampleDeck, textOf, theme, tryLand } from "./sample-deck.js"
+import {
+  box,
+  create,
+  hex,
+  ids,
+  once,
+  person,
+  place,
+  revOf,
+  sampleDeck,
+  textOf,
+  theme,
+  tryLand,
+} from "./testing/sample-deck.js"
 import { valuesOf } from "./testing/values-of.js"
 
 const runA: Author = { kind: "agent", id: "aira", run: "a" }

@@ -5,6 +5,7 @@ import { charsByFace } from "./measure.js"
 import { deckOf } from "./deck-of.js"
 import type { Doom, Write } from "./doom.js"
 import { descendantsOf, propOf, slideOf, slidesOf } from "./doom-walk.js"
+import type { Rect } from "./geometry.js"
 import { readNodeId, type NodeId } from "./ids.js"
 import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-contrast.js"
 import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "./layout-line-crossing.js"
@@ -19,8 +20,6 @@ import type { Resolved, ResolvedLine } from "./resolved.js"
 import type { Text } from "./text.js"
 import { paragraphCuts } from "./text-ellipsis.js"
 import type { Theme } from "./theme.js"
-
-export type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 export type LayoutProblem = { readonly node: NodeId } & (
   | {

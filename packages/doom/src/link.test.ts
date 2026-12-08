@@ -3,7 +3,7 @@ import { compileIntents } from "./intent-edit.js"
 import { agentDeck, minter } from "./testing/agent-fixtures.js"
 import { readLinkAddress } from "./index.js"
 import { readWrite } from "./read-write.js"
-import { agent, ids, sampleDeck, textOf } from "./sample-deck.js"
+import { agent, ids, sampleDeck, textOf } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 

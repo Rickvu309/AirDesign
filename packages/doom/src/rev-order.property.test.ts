@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 import { applyEdit, isRefusal, rev, type Doom, type NodeId, type Write } from "./index.js"
-import { agent, box, ids, once, person, sampleDeck } from "./sample-deck.js"
+import { agent, box, ids, once, person, sampleDeck } from "./testing/sample-deck.js"
 
 const writes: fc.Arbitrary<readonly Write[]> = fc.array(
   fc.oneof(

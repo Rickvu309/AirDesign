@@ -17,7 +17,7 @@ import {
   type OrderKey,
   type Write,
 } from "./index.js"
-import { agent, create, ids, land, once, theme } from "./sample-deck.js"
+import { agent, create, ids, land, once, theme } from "./testing/sample-deck.js"
 import { parentOf, propOf, slidesOf } from "./doom-walk.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"

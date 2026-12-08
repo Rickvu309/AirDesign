@@ -20,7 +20,7 @@ import {
   textOf,
   theme,
   tryLand,
-} from "./sample-deck.js"
+} from "./testing/sample-deck.js"
 
 const refusedWith = (result: unknown, refused: string, node?: string, prop?: string) => {
   expect(isRefusal(result)).toBe(true)

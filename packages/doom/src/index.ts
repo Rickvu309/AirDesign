@@ -42,7 +42,6 @@ export { type End, type Geometry, lineArrowheads } from "./geometry.js"
 export { fontSamples, graphemes } from "./graphemes.js"
 export { type NodeId, type Rev, nodeId, readNodeId, rev } from "./ids.js"
 export { inkBox, inkDrawSize } from "./ink-box.js"
-export { type Natural } from "./intent-draft.js"
 export {
   type Bake,
   type IntentEdit,
@@ -128,7 +127,7 @@ export {
 export { familyOf, paintedFace, storedFace } from "./painted-face.js"
 export { type FadeLevel, type FadeStep, pathFadeSteps } from "./path-fades.js"
 export { type PathSegment, pathSegments } from "./path-segments.js"
-export { type ImageCrop, coverCrop, cropSides } from "./picture-crop.js"
+export { type ImageCrop, type Natural, coverCrop, cropSides } from "./picture-crop.js"
 export { pictureFit } from "./picture-fit.js"
 export { type PictureProblem, pictureProblems } from "./picture-problems.js"
 export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"

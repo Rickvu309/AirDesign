@@ -14,7 +14,7 @@ import type { Doom, Write } from "./doom.js"
 import { type NodeId, rev } from "./ids.js"
 import { land } from "./land.js"
 import { isRefusal } from "./refusal.js"
-import { ids, person } from "./sample-deck.js"
+import { ids, person } from "./testing/sample-deck.js"
 import { undo } from "./undo.js"
 
 const spotAt = { x: 300, y: 200 }

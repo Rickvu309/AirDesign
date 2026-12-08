@@ -4,7 +4,8 @@ import type { Author, Doom, Node, Write } from "./doom.js"
 import { deckNode, descendantsOf, propOf, slidesOf } from "./doom-walk.js"
 import { rev, type NodeId } from "./ids.js"
 import { isRefusal } from "./refusal.js"
-import type { StartRules } from "./start-rules.js"
+
+export type DeckNameRules = { readonly deckName: string; readonly title: { readonly chars: string } }
 
 const author: Author = { kind: "person", id: "deck-name" }
 
@@ -17,7 +18,7 @@ function firstTitleOf(doom: Doom): { readonly id: NodeId | undefined; readonly c
 
 const nameOf = (chars: string): string => [...(chars.split("\n")[0] ?? "").trim()].slice(0, limits.name).join("").trim()
 
-const isBlank = (name: unknown, starts: StartRules): boolean => name === undefined || name === starts.deckName
+const isBlank = (name: unknown, starts: DeckNameRules): boolean => name === undefined || name === starts.deckName
 
 function appliedOnce(doom: Doom, writes: readonly Write[]): Doom | undefined {
   const stamped = writes.map((write) => {
@@ -28,7 +29,7 @@ function appliedOnce(doom: Doom, writes: readonly Write[]): Doom | undefined {
   return isRefusal(after) ? undefined : after
 }
 
-function nameFollowsTitle(deck: Node, starts: StartRules): boolean {
+function nameFollowsTitle(deck: Node, starts: DeckNameRules): boolean {
   const flag = propOf(deck, "nameFollows")
   return flag ?? isBlank(propOf(deck, "name"), starts)
 }
@@ -36,7 +37,7 @@ function nameFollowsTitle(deck: Node, starts: StartRules): boolean {
 export function nameFromTitleWrites(
   doom: Doom,
   writes: readonly Write[],
-  starts: StartRules,
+  starts: DeckNameRules,
   applied?: Doom,
 ): readonly Write[] {
   const deck = deckNode(doom)
@@ -68,7 +69,7 @@ export function nameFromTitleWrites(
   return [based("name", name), ...flag]
 }
 
-export function deckNameFollows(doom: Doom, starts: StartRules): boolean {
+export function deckNameFollows(doom: Doom, starts: DeckNameRules): boolean {
   const deck = deckNode(doom)
   return deck !== undefined && nameFollowsTitle(deck, starts)
 }

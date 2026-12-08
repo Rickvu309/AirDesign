@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { type Intent, readIntent } from "./intent-read.js"
 import { build } from "./testing/agent-fixtures.js"
 import { more, richDeck } from "./testing/rich-deck.js"
-import { ids } from "./sample-deck.js"
+import { ids } from "./testing/sample-deck.js"
 import { propOf } from "./doom-walk.js"
 import type { Doom } from "./doom.js"
 

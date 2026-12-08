@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { expect, it } from "vitest"
 import { onDeck, upFrom } from "./doom-walk.js"
 import { isRefusal, nodeId, type Doom, type NodeId, type Write } from "./index.js"
-import { create, ids, place, sampleDeck, tryLand } from "./sample-deck.js"
+import { create, ids, place, sampleDeck, tryLand } from "./testing/sample-deck.js"
 
 type Made = { readonly type: "shape" | "frame"; readonly under: number; readonly removed: boolean }
 

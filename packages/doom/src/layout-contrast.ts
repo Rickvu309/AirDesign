@@ -1,5 +1,5 @@
 import { channels, contrastRatio, over, type Rgb } from "./color.js"
-import type { Rect } from "./layout-problems.js"
+import type { Rect } from "./geometry.js"
 import type { ResolvedPaint, ResolvedRun } from "./resolved.js"
 
 export type Contrast = { readonly min: number; readonly large: { readonly size: number; readonly min: number } }

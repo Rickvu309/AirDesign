@@ -14,6 +14,7 @@ import {
   variant,
 } from "./read-kit.js"
 
+export type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type End =
   | { readonly x: Px; readonly y: Px }
   | { readonly node: NodeId; readonly site: "t" | "r" | "b" | "l" | "c"; readonly along?: number }

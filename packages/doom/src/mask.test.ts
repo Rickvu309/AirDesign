@@ -15,7 +15,7 @@ import {
   type TreeNode,
 } from "./index.js"
 import { started } from "./testing/agent-fixtures.js"
-import { agent, once } from "./sample-deck.js"
+import { agent, once } from "./testing/sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 import { testTheme } from "./testing/theme.js"

@@ -1,21 +1,20 @@
 import { applyEdit } from "./apply-edit.js"
 import { type VariablesOf, reboundAfter, unboundWrites } from "./bound.js"
 import { changingWrites } from "./changing-writes.js"
-import { nameFromTitleWrites } from "./deck-name-from-title.js"
+import { type DeckNameRules, nameFromTitleWrites } from "./deck-name-from-title.js"
 import type { Author, Doom, Edit, Write } from "./doom.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import { type Rev, rev } from "./ids.js"
 import { detachingWrites } from "./linked-block.js"
 import type { Measure } from "./measure.js"
 import { type Refusal, isRefusal } from "./refusal.js"
-import type { StartRules } from "./start-rules.js"
 import { onTop } from "./view-of.js"
 
 export type LandBy = {
   readonly author: Author
   readonly once: string
   readonly measure: Measure
-  readonly starts: StartRules
+  readonly starts: DeckNameRules
   readonly readBase?: Rev
   readonly phase?: "start" | "stop"
   readonly seen?: Doom

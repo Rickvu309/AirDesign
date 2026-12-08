@@ -4,7 +4,7 @@ import type { Doom, Write } from "../doom.js"
 import { type NodeId, rev } from "../ids.js"
 import type { Paint } from "../paint.js"
 import { isRefusal } from "../refusal.js"
-import { textOf } from "../sample-deck.js"
+import { textOf } from "./sample-deck.js"
 import type { Span, Text } from "../text.js"
 import { column, padding, plainTheme, row, spot } from "./doom-fixtures-art.js"
 

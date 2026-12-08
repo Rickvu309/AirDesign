@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import type { Intent } from "./intent-read.js"
 import { agentDeck, build, lastChild, minter } from "./testing/agent-fixtures.js"
 import { childrenOf, propOf } from "./doom-walk.js"
-import { ids } from "./sample-deck.js"
+import { ids } from "./testing/sample-deck.js"
 import { measureWith, solveLayout } from "./index.js"
 
 const slide = ids.slide

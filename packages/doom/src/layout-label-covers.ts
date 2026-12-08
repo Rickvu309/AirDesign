@@ -1,6 +1,7 @@
 import type { NodeId } from "./ids.js"
 import { readNodeId } from "./ids.js"
-import type { LayoutProblem, Rect } from "./layout-problems.js"
+import type { Rect } from "./geometry.js"
+import type { LayoutProblem } from "./layout-problems.js"
 
 export type LabelCover = { readonly line: NodeId; readonly over: string }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { type Layout, type Theme, bakeLayout, layoutProblems, propOf, resolveSlide, solveLayout } from "./index.js"
-import { land } from "./sample-deck.js"
+import { land } from "./testing/sample-deck.js"
 import type { Doom } from "./doom.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Geometry } from "./geometry.js"

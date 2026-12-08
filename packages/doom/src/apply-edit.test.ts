@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest"
 import { orderKeyBetween } from "./order-key.js"
 import { applyEdit, isRefusal, nodeId, rev, type Doom, type Rev } from "./index.js"
-import { box, create, ids, land, once, person, place, revOf, sampleDeck, textOf, tryLand } from "./sample-deck.js"
+import {
+  box,
+  create,
+  ids,
+  land,
+  once,
+  person,
+  place,
+  revOf,
+  sampleDeck,
+  textOf,
+  tryLand,
+} from "./testing/sample-deck.js"
 
 const refusedWith = (result: unknown, refused: string, node?: string, prop?: string) => {
   expect(isRefusal(result)).toBe(true)

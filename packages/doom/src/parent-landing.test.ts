@@ -14,7 +14,7 @@ import {
 } from "./index.js"
 import { invert } from "./invert.js"
 import { parentLanding, type ParentFate } from "./parent-landing.js"
-import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "./sample-deck.js"
+import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "./testing/sample-deck.js"
 
 const slide2 = nodeId("t:8")
 const made = nodeId("t:9")

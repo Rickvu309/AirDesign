@@ -1,4 +1,4 @@
-import type { IntentColor } from "./intent-read.js"
+import type { IntentColor } from "./paint.js"
 import { field } from "./intent-fields.js"
 import type { Px } from "./paint.js"
 import { type Reader, finite, object } from "./read-kit.js"

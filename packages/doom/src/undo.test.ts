@@ -4,7 +4,7 @@ import type { Author, Doom, Landed, Write } from "./doom.js"
 import { nodeId, rev } from "./ids.js"
 import { replacedBy } from "./invert-run.js"
 import { isRefusal } from "./refusal.js"
-import { box, create, ids, person, sampleDeck } from "./sample-deck.js"
+import { box, create, ids, person, sampleDeck } from "./testing/sample-deck.js"
 import { measure } from "./testing/doom-fixtures-art.js"
 import { undo } from "./undo.js"
 
