@@ -10,7 +10,7 @@ export type KindArea = { readonly x: Px; readonly y: Px; readonly w: Px; readonl
 export type KindInsert<G> = {
   readonly look: IntentLook
   readonly area: () => KindArea
-  readonly defaults: { readonly iconSide: Px; readonly strokeWeight: Px }
+  readonly defaults: () => { readonly iconSide: Px; readonly strokeWeight: Px }
   readonly placement: { readonly iconStrokeDivisor: number }
   readonly box: (area: KindArea, h: number) => Box
   readonly place: (look: IntentLook, box: Box, geometry: G) => void

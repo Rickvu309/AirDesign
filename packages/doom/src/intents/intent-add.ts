@@ -1,6 +1,6 @@
 import type { Intent, IntentLook } from "./intent-read.js"
 import type { LayerKind } from "../model/index.js"
-import { type TableKind, kindRecord } from "../model/index.js"
+import { type TableKind, inKindTable, kindRecord } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
 import { askedArrow, labelOfLook, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
@@ -227,7 +227,7 @@ function addTableKind(draft: Draft, parent: Node, intent: Add, kind: TableKind):
   kindRecord(kind).insert({
     look: intent,
     area: () => areaFor(draft, parent, intent.box),
-    defaults: defaultsOf(draft),
+    defaults: () => defaultsOf(draft),
     placement: draft.placement,
     box: (area, h) => givenBox(intent, area, h),
     place: (look, box, shape) =>
@@ -263,6 +263,6 @@ function compileKind(draft: Draft, parent: Node, slide: Node, intent: Add, start
     case "picture":
       return addPicture(draft, parent, intent)
     default:
-      return addTableKind(draft, parent, intent, intent.kind)
+      if (inKindTable(intent)) return addTableKind(draft, parent, intent, intent.kind)
   }
 }
