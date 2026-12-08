@@ -7,7 +7,7 @@ import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 import { blockScopeFor, testsNamingBlocks } from "./gate-block-scope.mjs"
 
-const repoRoot = fileURLToPath(new URL("..", import.meta.url))
+const repoRoot = fileURLToPath(new URL("../..", import.meta.url))
 const taste = "packages/taste"
 const statement = `${taste}/src/blocks/state/statement`
 const themes = `${taste}/src/blocks/state/themes`

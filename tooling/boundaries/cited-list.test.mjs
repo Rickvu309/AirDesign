@@ -74,7 +74,7 @@ const listed = [
   "tooling/land-recheck/premerge-recheck.test.mjs",
   "tooling/land-recheck/verdict-guard.test.mjs",
   "tooling/red-main/red-main-drill.mjs",
-  "scripts/gate-block-scope.mjs",
+  "tooling/gate/gate-block-scope.mjs",
   "tooling/check/check-steps.mjs",
   "tooling/specs/spec-halves.test.mjs",
 ]
@@ -96,7 +96,7 @@ for (const fixtures of [
   same(`${fixtures} holds paths as data and stays off the cited list`, cited(fixtures), false)
 }
 for (const reference of [
-  "scripts/gate-block-scope.mjs",
+  "tooling/gate/gate-block-scope.mjs",
   "tooling/check/check-steps.mjs",
   "tooling/specs/spec-halves.test.mjs",
   ...configs.flatMap((glob) => files.filter((file) => path.posix.matchesGlob(file, glob))),
