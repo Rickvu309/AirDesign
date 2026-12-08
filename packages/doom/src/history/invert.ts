@@ -5,6 +5,7 @@ import { boundBack } from "./bound-in-fold.js"
 import { cellsOf, valueIn } from "./invert-run.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts, restoreInsertedBlock } from "./inserted-roots.js"
 import { lineEndsBack } from "./line-ends-back.js"
+import { linkKeptOff } from "./link-back.js"
 import { onStandingLayers } from "./standing-layers.js"
 import { pinnedSince } from "./definition-rules.js"
 
@@ -46,10 +47,17 @@ export function invert(before: Doom, after: Doom, edit: Landed, owned: ReadonlyS
     }
     writes.push({ node, prop: key, value: valueIn(was, key), base: writer })
   }
-  const measuredIn = new Map(writes.map(({ node }) => [node, parentOf(before.nodes.get(node))?.id ?? null]))
+  const linked = linkKeptOff(
+    after,
+    writes,
+    edit.rev,
+    (at) => at === edit.rev || owned.has(at),
+    (node) => parentOf(before.nodes.get(node))?.id,
+  )
+  const measuredIn = new Map(linked.map(({ node }) => [node, parentOf(before.nodes.get(node))?.id ?? null]))
   const standing = keepInsertedRoots(
     after,
-    onStandingLayers(after, writes, edit.rev, edit.rev, measuredIn, { before, writes: edit.writes }),
+    onStandingLayers(after, linked, edit.rev, edit.rev, measuredIn, { before, writes: edit.writes }),
     (node) => !before.nodes.has(node),
   )
   const moves = standing.filter((each) => each.prop === "parent" && each.value !== null)
