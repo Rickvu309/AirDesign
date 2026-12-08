@@ -81,6 +81,7 @@ export {
   type EditRefusal,
   type WireRefusal,
 } from "./deck-routes.js"
+export { deckFormat, stampFormat, type Newer } from "./deck-format.js"
 export {
   askedOncesLimit,
   heldNodesLimit,

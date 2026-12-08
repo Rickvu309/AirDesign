@@ -27,6 +27,7 @@ import { composing } from "@/lib/composing"
 import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
+import { reloadOnce } from "@/lib/newer-build"
 import { usePageMark } from "@/lib/page-mark"
 import { DeckSaveLine } from "./deck-save-line"
 import { GuestPage } from "@/editor/guest-page"
@@ -44,6 +45,8 @@ const openEditable: OpenDeck<DoomDeck> = async (remote, id) => {
   if (opened.ok) void opened.deck.sync()
   return opened
 }
+
+const reloadNewer = () => void reloadOnce()
 
 const ChatSlide: SlidePicture = (props) => <ViewSlide {...props} picked={[]} onPick={undefined} />
 
@@ -267,7 +270,7 @@ function OpenDeck({
   readonly onSignIn: () => void
   readonly retried: boolean
 }) {
-  const opening = useViewDeck(id, remote, openEditable)
+  const opening = useViewDeck(id, remote, openEditable, undefined, reloadNewer)
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
   useEffect(() => {

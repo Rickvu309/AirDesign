@@ -23,3 +23,7 @@ A guarded edit lands only right after the fold revision it read, and a retried `
 ## follow-retry
 
 An edit the tab keeps is sent again by the follow loop after a refused or lost read and a lost send, with nothing more from the person and no other tab's edit. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
+
+## newer-reload
+
+A tab on older code stops at the first answer newer code stamped, before it reads the deck or an edit in it, and reloads only when no gesture, text edit, agent run or present mode is open and the device holds every unsent edit. It reloads once from a given code: a reload that brings back the same code says so once and stays. No edit is lost, a tab on current code never stops, and every edit lands once the new web bundle ships. Leaves out two tabs, lost answers (follow-retry) and a device that refuses a write.

@@ -30,7 +30,8 @@ import type {
 } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
 import { offline, reachOf } from "./doom-reach.js"
-import { dropNotices } from "./doom-set-aside.js"
+import { watchNewer } from "./doom-newer.js"
+import { dropNotices, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
@@ -82,7 +83,7 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
 }
 
 function connected(
-  remote: DoomRemote,
+  wire: DoomRemote,
   deck: DeckId,
   first: doom.Doom,
   firstQueue: readonly Queued[],
@@ -118,6 +119,12 @@ function connected(
   let asked = 0
   let applied = 0
   const edits = () => role === "owner" || role === "can-edit"
+  let newer = false
+  const remote = watchNewer(wire, () => {
+    if (newer) return
+    newer = true
+    tell()
+  })
 
   const view = () => projection.read(server, queue).view
 
@@ -127,7 +134,7 @@ function connected(
     for (const listener of listeners) listener()
   }
 
-  const { save, leave: leaveStorage } = keepDoom(storage, keep)
+  const { save, written, leave: leaveStorage } = keepDoom(storage, keep)
   let gone = false
 
   async function leave() {
@@ -259,6 +266,7 @@ function connected(
 
   async function drain(): Promise<Synced> {
     for (;;) {
+      if (newer) return { ok: false, reason: "blocked", refusal: "newer" }
       const head = queue[0]
       if (head === undefined) return { ok: true }
       const once = head.edit.once
@@ -304,15 +312,9 @@ function connected(
           continue
         }
       }
-      if (refusal === "edit") {
-        drop(once, {
-          refused: answer.refused,
-          ...(answer.node === undefined ? {} : { node: answer.node }),
-          ...(answer.prop === undefined ? {} : { prop: answer.prop }),
-        })
-      } else if (refusal === "size" || refusal === "field") {
-        drop(once, { refused: refusal === "size" ? "limit" : "shape" })
-      } else if (refusal === "stale" || refusal === "server") return link.failed(once, refusal, true)
+      const aside = setAsideBy(answer)
+      if (aside !== undefined) drop(once, aside)
+      else if (refusal === "stale" || refusal === "server") return link.failed(once, refusal, true)
       else if (refusal === "owner") {
         const access = await since({ deck, rev: server.rev }).catch(() => undefined)
         if (access?.ok === false && (access.refusal === "owner" || access.refusal === "deck")) {
@@ -538,6 +540,11 @@ function connected(
     deck,
     view,
     server: () => server,
+    newer: () => newer,
+    saved: async () => {
+      await written()
+      return kept
+    },
     pending: () => queue.map((each) => each.edit),
     notices: () => notices,
     rebuildNotice: () => rebuildNotice,

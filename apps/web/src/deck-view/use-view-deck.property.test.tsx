@@ -38,6 +38,7 @@ const shownFor: Record<Refusal, ViewOpening["status"]> = {
   size: "unavailable",
   stale: "unavailable",
   server: "unavailable",
+  newer: "unavailable",
   expired: "unavailable",
 }
 

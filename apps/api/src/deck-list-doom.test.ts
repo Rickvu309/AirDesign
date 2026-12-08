@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import { doomRoutes } from "@airdesign/catalog"
+import { doomRoutes, stampFormat } from "@airdesign/catalog"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -142,7 +142,7 @@ describe("starring, trashing and deleting a doom deck", () => {
       author: { kind: "person", id: "tab" },
       writes: [{ node: "s:1", prop: "name", value: "Edited in the trash" }],
     }
-    const gone = { ok: false, refusal: "deck" }
+    const gone = stampFormat({ ok: false, refusal: "deck" })
     expect(await post(doomRoutes.open.path, { deck })).toEqual(gone)
     expect(await post(doomRoutes.create.path, { deck })).toEqual(gone)
     expect(await post(doomRoutes.edit.path, { deck, edit })).toEqual(gone)
@@ -159,7 +159,7 @@ describe("starring, trashing and deleting a doom deck", () => {
     const waiting = post(doomRoutes.since.path, { deck, rev: 1, wait: true })
     await new Promise((resolve) => setTimeout(resolve, 150))
     await post("/decks/trash", { deck })
-    expect(await waiting).toEqual({ ok: false, refusal: "deck" })
+    expect(await waiting).toEqual(stampFormat({ ok: false, refusal: "deck" }))
   })
 
   it("keeps the first trashed time when trashed twice", async () => {
@@ -187,7 +187,9 @@ describe("starring, trashing and deleting a doom deck", () => {
     expect([...listed.decks, ...listed.trash].map((row) => row.deck)).not.toContain(gone)
     const edits = await admin.query("select count(*)::int as count from deck.doom_edit where deck = $1", [gone])
     expect(edits.rows[0]?.count).toBe(0)
-    expect((await post(doomRoutes.open.path, { deck: gone })) as object).toEqual({ ok: false, refusal: "deck" })
+    expect((await post(doomRoutes.open.path, { deck: gone })) as object).toEqual(
+      stampFormat({ ok: false, refusal: "deck" }),
+    )
   })
 
   it("queues the pictures of a deleted deck for removal and drops their rows, also after thirty days", async () => {

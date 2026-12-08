@@ -1,4 +1,4 @@
-import { deckRoutes, doomRoutes, shareRoutes } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, shareRoutes, stampFormat } from "@airdesign/catalog"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { startIds } from "./doom/doom-start.js"
@@ -49,8 +49,8 @@ describe("a deck shared by email", () => {
     expect(await open(viewer, deck)).toMatchObject({ ok: true, deck, rev: 1, role: "can-view" })
     expect(await since(viewer, deck)).toMatchObject({ ok: true, rev: 1 })
     expect(await media(viewer, deck)).toMatchObject({ ok: true, sha256: imageSha })
-    expect(await screenshots(viewer, deck)).toEqual({ ok: false, refusal: "owner" })
-    expect(await stack.retitle(viewer, deck, "Viewer wrote this")).toEqual({ ok: false, refusal: "owner" })
+    expect(await screenshots(viewer, deck)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
+    expect(await stack.retitle(viewer, deck, "Viewer wrote this")).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     expect(await upload(viewer, deck)).toEqual({ ok: false, refusal: "owner" })
     expect((await open(owner, deck)).rev).toBe(1)
   })
@@ -86,16 +86,16 @@ describe("a deck shared by email", () => {
       await upload(stranger, deck),
       await stack.post(shareRoutes.people.path, { deck }, stranger),
     ])
-      expect(answer).toEqual({ ok: false, refusal: "owner" })
+      expect(answer).toMatchObject({ ok: false, refusal: "owner" })
   })
 
   it("takes access back when the owner removes a person or trashes the deck", async () => {
     const deck = await sharedDeck()
     const removed = await stack.post(shareRoutes.unshare.path, { deck, email: viewer.email }, owner)
     expect(removed.people.map((person: { email: string }) => person.email)).toEqual([owner.email, editor.email])
-    expect(await open(viewer, deck)).toEqual({ ok: false, refusal: "owner" })
+    expect(await open(viewer, deck)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     expect(await stack.post(deckRoutes.trash.path, { deck }, owner)).toMatchObject({ ok: true })
-    expect(await open(editor, deck)).toEqual({ ok: false, refusal: "owner" })
+    expect(await open(editor, deck)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     expect((await stack.post(shareRoutes.shared.path, {}, editor)).decks).not.toContainEqual(
       expect.objectContaining({ deck }),
     )
@@ -176,7 +176,7 @@ describe("a deck shared by email", () => {
     const revoked = stack.post(doomRoutes.since.path, { deck, rev, wait: true }, viewer)
     await new Promise((resolve) => setTimeout(resolve, 300))
     await stack.post(shareRoutes.unshare.path, { deck, email: viewer.email }, owner)
-    expect(await revoked).toEqual({ ok: false, refusal: "owner" })
+    expect(await revoked).toEqual(stampFormat({ ok: false, refusal: "owner" }))
   })
 
   it("answers a held follow at once when the tab still holds an older role", async () => {
@@ -231,16 +231,16 @@ describe("a deck shared by email", () => {
 describe("a deck shared by link", () => {
   it("opens to any signed-in account while everyone has the link, at the link's role", async () => {
     const deck = await stack.deckOf(owner)
-    expect(await open(stranger, deck)).toEqual({ ok: false, refusal: "owner" })
+    expect(await open(stranger, deck)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     const viewing = await stack.post(shareRoutes.link.path, { deck, access: "everyone", role: "can-view" }, owner)
     expect(viewing.link).toEqual({ access: "everyone", role: "can-view" })
     expect(await open(stranger, deck)).toMatchObject({ ok: true, role: "can-view" })
-    expect(await stack.retitle(stranger, deck, "Linked")).toEqual({ ok: false, refusal: "owner" })
+    expect(await stack.retitle(stranger, deck, "Linked")).toEqual(stampFormat({ ok: false, refusal: "owner" }))
     await stack.post(shareRoutes.link.path, { deck, access: "everyone", role: "can-edit" }, owner)
     expect(await stack.retitle(stranger, deck, "Linked")).toMatchObject({ ok: true, rev: 2 })
     await stack.post(shareRoutes.link.path, { deck, access: "restricted", role: "can-edit" }, owner)
-    expect(await open(stranger, deck)).toEqual({ ok: false, refusal: "owner" })
-    expect(await stack.retitle(stranger, deck, "Linked")).toEqual({ ok: false, refusal: "owner" })
+    expect(await open(stranger, deck)).toEqual(stampFormat({ ok: false, refusal: "owner" }))
+    expect(await stack.retitle(stranger, deck, "Linked")).toEqual(stampFormat({ ok: false, refusal: "owner" }))
   })
 
   it("gives an email share its own role when the link gives less", async () => {

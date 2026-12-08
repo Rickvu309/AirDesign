@@ -19,7 +19,8 @@ import { ZoomMenu } from "./zoom-menu"
 import { idleRun } from "./actions-popover"
 import { EditorToolbar } from "./editor-toolbar"
 import { EditorToaster } from "./deck-session/index"
-import { ThinNoticeView, type ThinNotice } from "./deck-session/index"
+import { ThinNoticeView } from "./deck-session/index"
+import { useEditorNotice } from "./editor-notice"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { usePresentKeys } from "@/present/present-keys"
 import { cn } from "@/lib/class-names"
@@ -50,14 +51,11 @@ import { useSlideStepKeys } from "./use-slide-step-keys"
 import { useAgentSlide } from "./deck-session/index"
 import { useLatestCallback } from "./use-latest-callback"
 import { useSlideIds } from "./use-slide-ids"
-import { useMediaFlush } from "./deck-session/index"
 import { useGridHistoryKeys } from "./use-grid-history-keys"
 import { addAfterKey, useSlideStrip } from "./slide-list/use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
 import { useDeckSize, useDoomDeck, type EditorClient, type OpenOptions } from "./deck-session/index"
 import { useSaveNotice } from "@/editing/save-shown"
-import { noticeShown } from "./notice-shown"
-import { useRebuildNotice } from "./deck-session/index"
 import { useEditingNow } from "./use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 import { deckName, renameDeck } from "./deck-session/index"
@@ -207,14 +205,13 @@ function Editing({
   )
   usePrintKeyHeld()
   const mode = useTemplateMode(id, start)
-  const pictureRefused = useMediaFlush(id)
-  const rebuild = useRebuildNotice(client)
-  const notice = noticeShown(saveNotice, exporting.failed) ?? rebuild.notice ?? pictureRefused
-  const tryAgain = (failed: ThinNotice) => {
-    if (failed === "block-edits-dropped") rebuild.dismiss()
-    if (failed === "export-capacity") exporting.control.openDialog("export")
-    if (failed === "export-failed" || failed === "export-fonts") exporting.tryAgain()
-  }
+  const { notice, tryAgain } = useEditorNotice(
+    id,
+    client,
+    saveNotice,
+    exporting,
+    airaWorking || textingOn !== undefined || cropping !== null || present.show !== null,
+  )
   const panelHidden = !open || viewOnly
   const pickPanel = (next: ShownPanel) => {
     setPanel(next)
