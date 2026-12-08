@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:7ebcf730369cff9cd7f801573937f3c3c24e221648d803a6ac2af8219678c4c2",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:6bb686efbc2e3c4fbdbb30c5d7d862168a0ba96876a6ec9641b80f2b7c89f4de",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:fcba2598ac46db761e6aa4d23847682a0acf41e936fde8f049baae970f2ac4bd",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:807128f69ddd769b8b3a12e1cf94a06744b7fca82b83d5eef9657ea4f786fe1c",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:2e66a024f4475a4d32d6e0464dbb0887f7b14f56b98e683967fb9cb11c3bced3",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:8c46177ddc6e5c7aeed2921a5b4a29f0d9d871a068fffc727d2fc1fed8771c63",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:82d1691a7dc424157817f2d4aacc4292e1b6627dfd242605e9df8d3b8db6016e",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:e19390da2be4dead2c83ae123e7193fd2ae5f5393a0d8ad3dd64b4fc402ea9d7",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:5a95b19e0e52f68aa94dd8b171f31887b286115fbf235094269884075e60aee9",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:39e34f8213325fac25d6734bba84466423899f6c764eca92464a607737874a9e",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:8ff5b9d8c3960f6b026197a4d4fb70311b6eb32c9653a8e095bd1a882fb6a01e",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:3e025868f2aa20eeeb0290bdc0ab7c45d7084079c6eec5c3510d4780938188d2",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:05a657cac5c0f45ae2ef8e4af1f6d86e2a7e47690b2b41f4ee7d64b312af33d5",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:292c5751d033117a4cb04a779b0b2ee6fefbd9f399b3fa910772efeed4aa13e7",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:15983853133afb7718d219234580ad3fa979760661f57bc64182136e3df1d10e",

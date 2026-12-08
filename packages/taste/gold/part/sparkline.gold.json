@@ -4,153 +4,3663 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:abc609877f50450a4c0dc9b7a87ddc90f9472f295456d098b61865ffc05418aa",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:bbaba09888a310bd333f3f263227ac12f04750f3e18b4864d6b897727914a9b5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "clinical.dense.standard": {
       "data": "sha256:da99941abee4ec3e0b69ca137780c1494c0b3c15b2b1c923aa456be48dd4fcdc",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "clinical.dense.wide": {
       "data": "sha256:181ef9b3ef2413e6a38d9c7e61b27121755339dcd31c6bd8a1eb0a2bc86efc0b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "clinical.standard": {
       "data": "sha256:da99941abee4ec3e0b69ca137780c1494c0b3c15b2b1c923aa456be48dd4fcdc",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "clinical.wide": {
       "data": "sha256:181ef9b3ef2413e6a38d9c7e61b27121755339dcd31c6bd8a1eb0a2bc86efc0b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "consulting.dense.standard": {
       "data": "sha256:0cbaa72bab332c29471ebd0b89eef1d4ce55f34ad6dab45e242e9b06572a3b51",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:945f1eeb8f4eb3b2f287493f71b8ccf0f6e26b3d2cd0b1755c93c5075416f111",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:0cbaa72bab332c29471ebd0b89eef1d4ce55f34ad6dab45e242e9b06572a3b51",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:945f1eeb8f4eb3b2f287493f71b8ccf0f6e26b3d2cd0b1755c93c5075416f111",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:7590f4e8d93cb9104ce8fa5d6e74bfdd25afb0e1f2a4bcbd2bf79c8ab1ad7f4f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:68424d5e36f9a4f8d0e17677665d7667cf53b5f906d6193f22d0f39260b67127",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:587e2201c0a01e0e469cb05e3c5b9688798ef18da3b830ae245b88a1646f4fca",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:132bef34286789bcbadb9b982cba9b952af5a749a346b70b252f950c1084294e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:88bd8ba06313396f28b21b00f2b89bbf68864a7126a01fe9c44ff2c5c3977a36",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:d54541e9a06f06a45b4323de100f9bbef72ebe4ec698b88ce6b7fee8d7a88dc2",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:848e12efb2b5c3f7475c07bf68bca439e281ef9832b716747f4db71a3235b607",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:5fc659e444a25563dc5ca964c74dc20f50ee0c367a87641921104836555d0101",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:88bd8ba06313396f28b21b00f2b89bbf68864a7126a01fe9c44ff2c5c3977a36",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:d54541e9a06f06a45b4323de100f9bbef72ebe4ec698b88ce6b7fee8d7a88dc2",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":130,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":168,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":102,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":140,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":349,\"w\":147,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:1404471980292812921422e02dccd3be025edc7aac121a972e7d52323876f16a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.calm.wide": {
       "data": "sha256:350ac1382a9f07a7d50f0fd83f15328ca2513955b234d5e535e41d6756748412",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.dense.standard": {
       "data": "sha256:e8eed9dda01e261ae922a2c76ae196ee975cb15a242c5e0cc79ecf8d8a5c914d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.dense.wide": {
       "data": "sha256:1d4fa70e1c364e863b4543b2e18f0e38fdd5dcf47d8432403e9ad6953267912e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.standard": {
       "data": "sha256:e8eed9dda01e261ae922a2c76ae196ee975cb15a242c5e0cc79ecf8d8a5c914d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "neutral.wide": {
       "data": "sha256:1d4fa70e1c364e863b4543b2e18f0e38fdd5dcf47d8432403e9ad6953267912e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "technical.dense.standard": {
       "data": "sha256:e447d212bb8c4b80f6ae2d8dace3610e43cecb8f50ced84c5f3bdfc0c46aaa5f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":128,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":165,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "technical.dense.wide": {
       "data": "sha256:1a3a9bd3cdd98ad9fbc698c04a231aeb476f6c91cf42c102bddf0bd1d6ef663e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":128,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":165,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "technical.standard": {
       "data": "sha256:e447d212bb8c4b80f6ae2d8dace3610e43cecb8f50ced84c5f3bdfc0c46aaa5f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":128,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":165,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     },
     "technical.wide": {
       "data": "sha256:1a3a9bd3cdd98ad9fbc698c04a231aeb476f6c91cf42c102bddf0bd1d6ef663e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":128,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":165,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":100,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":137,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":342,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
     }
   }
 }

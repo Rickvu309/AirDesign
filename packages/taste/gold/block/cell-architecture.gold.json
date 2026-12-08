@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:43fb76b9b46c56b1d5c8342c8efdce2831afefcf276151e9e2e626a7903d8916",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:513f04c03e0d4f560470e3060dbfda444eb351ff7a292a53518495e9e98470f8",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:866ddec3536457efff46ed93046e503bd1ee0fbbfefd5a617831b6136cf53bd0",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:9c8b2dbda4b016c74cf7b7835f8ffe6553c502f6b91ad3e513eed8d3e06af83d",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:c0049f5e2def1c046b05c5d46af88ef89afc6637cb26aea7f1b7d9f934b88656",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:f5fd7604b097d178cdaddb1bcf8afcb4150c2be10384b35adf20db085059aa3a",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:ee7125ccc42da8bbe080397f82724a7b52dbabbd13005b095872a5c613bb2772",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:f64d7d7bd9f057b41b5d05ce661b31a079207808265886d7303f8754117da8f7",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:57b49d0be5022fe1e45cc4865ef63a32de3cb0fb8c0c723e38f5c4f2e9f6123f",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:a836bb0a79edc1cb0ec0518d835d8a7d90765a130eacefaa06b39326d222d94b",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:a9f1fc11aab0cde88a8f66bcc21633819fe0d0b0cda332f06f782bb03f72f316",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:da21db978393fc2dc35a11c13eb6c45a282d104f2fa3027898307265bdbeeecb",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:6e3c913126bc85514ca0a134dfc37fb8d74102cf64d2156b947535a1319a9709",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:6031bdc403809f1ecf9069ef791da6b56a62c20a35ba8502cc5442bb7b2bde15",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:7d2f7f57f65cd64be1912d59a9d996fac682524d881cc61106306366d6293478",

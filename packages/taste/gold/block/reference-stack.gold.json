@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:e173dbe8fddbb5791d89e8f1c0312d36528da98644d6d503a6299b766acf93ed",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:d3c9e55b314d565805435161a91960cae502d4d7b4e8d2dfaf0115dfd24c461c",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:13118ee4dc13ffb1ea4f6f025e7d7563977e611a284f4238ae9fff5d6af97115",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:da6946634d965ea61a6a83f0371c90fe0e14f849358bc07e23191b75cfa5151d",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:7f6b32e573c095934afffe4cb7a8523c5ef50304a7b159474a18dd5d40e5670c",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:08a3a0b7a1fd3dc2ddde63cfb8fc78c7e98baa20a0da82cf4dcf69e962b9c6e3",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:dd54b1ae0f52cb40eee7699c190768892b95ce4c76fb7dbae0a1bdbd7f9bb623",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:a1d3919e3de7ac8506ad665667d414ebbaf8188c7408a62dfd0762e1b8183f8a",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:85e92eaf3c9d34def523014e33220b0d9dc6cf15ad77fa8ce90fb35dbeef00bb",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:0e7a6930ff11c1ecbab778ceb572cec32f1a02f9fb33b17cf0d5a1a80062ea3c",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:02673d5db438349f7191960914e94eeaefa1ccac3b009c9940464a47a731f99c",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:a4a6c2ed47557f5de978d08eef2a60559317c59d3315266cd16ab70ec9d737e3",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:2e93cf9c62f3614341be798ef3f1bcfcf4d315974994e5670bf7f960970bb910",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:ef2cedd05da1cbf44efcd6ddda469065f58d99958a90d2cd271244e26a132024",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:75ff93c0288f4987c7058d26620de5fd09634648673cca9ea7d18d9c31e589d6",

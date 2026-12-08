@@ -74,33 +74,1125 @@
     },
     "midnight.briefing.standard": {
       "data": "sha256:89dd7c383f5de9f6f41c15c664ca1276081dd7da7633bae0702ceed641ccc8cb",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:c5613e3e77e1068ef77ac72d84ef71483db2188410521652f0cde2295f58d367",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:35eab8ea8a38e5e5291cb42510b5963cd55008d823a352ad3fcf7ba5856b6eaa",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:5d5f665b0bb773c643b280a96589fb4e83323f2ec57588e27387bfcf440c84e5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:89dd7c383f5de9f6f41c15c664ca1276081dd7da7633bae0702ceed641ccc8cb",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:c5613e3e77e1068ef77ac72d84ef71483db2188410521652f0cde2295f58d367",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Empty text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Empty text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Long text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "Number text#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#0: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#0: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#1: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Source\"}",
+          "at": "sample#2: Sample Source"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:f233c70a5fb11556fb153b76fc731f279aef32248275c7244c53c42ee9b58167",

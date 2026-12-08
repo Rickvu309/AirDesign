@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:dce4ea0f2a51d8f54d7dcabf83260ee5b4b1e043ea84010c3fc5ee8ad9d459bd",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:6770b8bf127c4d6139edb34207f18ce9345544eb7ceaaecaa7b10dca027f81df",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:f5242666f8304936344f32d19dc375384712048b8979781b62d5c48e3cfa5a00",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:07bbbe74ae0fa8435a29e80a4a5cf7e4bec1e0df29aba68c44426b05d8de5548",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:dabfe2d2cbac8d23c6bf88c7f63177e2c5da4659510c03f4b4696f528a17408a",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:009dc965a2771f3185208523f74054c8878575e39c4cd9e3ba5a75883b154a95",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:90aaf201fc056f8f4efb8ab9fea0f198d63a2a478f553ab379f9026f603064e7",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:468372ddc32edb7168ef362b3b417d58d89d8616b5c21f005c5d3bfe0e19d625",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:60866972ab5fffd9d8be0e35f286a55ec4b3b94fb4eef5e10ec2dcfab4004b0b",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:162ab2616d970694604b55a28320231daafc7554601370aba8889377508f60c6",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:78e8ee486708c228cb3916f66292ac664ee71fa39d39159784955139179ef9b0",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:d2ab3d87a67e09f3886ab7016b27a3008f95d7ed011a530e7ef4e407072c8ee7",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:2b8a4e5d7a0fde9f611169451f04dc232011545c66e7fdf0fec633b29dd89026",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:9d2757393d73b99429990f784b2eb2a30bbacfed7738f8feef3d9ccf7bdb0103",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:69c11f887ec17f704f1b5684a4a19fb4a56cb6826aaf4b3ba1c633a9ed290480",

@@ -157,8 +157,15 @@
     "poster": {
       "clinical.contrast.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.contrast.wide": {
         "data": "sha256:88ea5809f41d84fc56b0a7a6875380292a9a8b2c92305fe25ae9831379968e57",
@@ -167,8 +174,15 @@
       },
       "clinical.dense.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.dense.wide": {
         "data": "sha256:4642a56ba5a962b91118a8d0fd0a8eb29a45abdef0e3e5238d348c17b0959539",
@@ -177,8 +191,15 @@
       },
       "clinical.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "clinical.wide": {
         "data": "sha256:5dea685ee11cdad63cd0cd8cf13b7a1fbf9598b36f86fb1090948ae4289e8f79",
@@ -187,8 +208,15 @@
       },
       "consulting.dense.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.dense.wide": {
         "data": "sha256:3a94911e18212f3f48c87b82ed5bc54e300d07d4ce8212b1749e52eac80d2f49",
@@ -197,8 +225,15 @@
       },
       "consulting.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "consulting.wide": {
         "data": "sha256:f3d2cffaaf7505482d5b6dfb5abe977b9b2ec9b7f7a34ccd60766972eccb628e",
@@ -207,8 +242,15 @@
       },
       "editorial.research.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.research.wide": {
         "data": "sha256:633c0aeb513dd6000f294700949e5565038492e372739afb34ba7c0700e085b3",
@@ -217,8 +259,15 @@
       },
       "editorial.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "editorial.wide": {
         "data": "sha256:633c0aeb513dd6000f294700949e5565038492e372739afb34ba7c0700e085b3",
@@ -227,8 +276,15 @@
       },
       "midnight.briefing.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.briefing.wide": {
         "data": "sha256:e13f737f5105802edbec6d67f0cdb6fd0ecf895537ced881f8fa1098f3f86c16",
@@ -237,8 +293,15 @@
       },
       "midnight.growth.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.growth.wide": {
         "data": "sha256:278f3e4d69d4493aeec6497cd0103338c779e9e1f25e6e972946a9b5c0ad02dd",
@@ -247,8 +310,15 @@
       },
       "midnight.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "midnight.wide": {
         "data": "sha256:278f3e4d69d4493aeec6497cd0103338c779e9e1f25e6e972946a9b5c0ad02dd",
@@ -257,8 +327,15 @@
       },
       "neutral.calm.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.calm.wide": {
         "data": "sha256:64e3f5dc242019cd5b90a74d01fae4d0ccde1fead93456ddb088dda033900a5b",
@@ -267,8 +344,15 @@
       },
       "neutral.dense.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.dense.wide": {
         "data": "sha256:8bca4c97d48fd95d5a8257782cb5378ed0b01c09f77dccb1839edac783462edc",
@@ -277,8 +361,15 @@
       },
       "neutral.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "neutral.wide": {
         "data": "sha256:64e3f5dc242019cd5b90a74d01fae4d0ccde1fead93456ddb088dda033900a5b",
@@ -287,8 +378,15 @@
       },
       "technical.dense.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "technical.dense.wide": {
         "data": "sha256:7930a240e63898b34b3b898421f0620c81c638ca36e29f06126a9ae68499c770",
@@ -297,8 +395,15 @@
       },
       "technical.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair adoption",
-        "at": "2026-12-07"
+        "by": "skiair-findings: findings join gold, data same as gold",
+        "at": "2026-12-08",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
       },
       "technical.wide": {
         "data": "sha256:008aaae536edbf0b8f7d7380fa62993b0f07b9ebc9ba6eddfbdb39182355df53",

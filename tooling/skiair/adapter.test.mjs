@@ -28,6 +28,14 @@ same(
   JSON.parse(readFileSync(new URL(`../../${goldFolder}/part/axis.gold.json`, import.meta.url), "utf8")).unit,
   "part/axis",
 )
+same(
+  "a drawing carries the findings taste finds in it, so gold holds them",
+  adapter.draw({ id: "part/tile" }, { id: "consulting.wide" }).findings.map(({ code, at }) => [code, at]),
+  [
+    ["overflow", "Long text#0: Sample Tile"],
+    ["overflow", "Long text#1: Sample Tile"],
+  ],
+)
 same("a change no drawing reads reaches no unit", adapter.reach(["apps/web/src/editing/pack.yml", "AGENTS.md"]), [])
 same(
   "a test, a card or a gold file reaches no unit",

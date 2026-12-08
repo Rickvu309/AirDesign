@@ -4,153 +4,363 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:6bada8b4873357d7c11a3d85eb892bec614b9c50f8375056643bdf59ba3fefaa",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:3bfa1931a9f7a66aba94d47092a95e5df0490a300446e6e5ba2ed2f104ef180a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "clinical.dense.standard": {
       "data": "sha256:1f76d9e701b749a8875c40378d54517e807722ac52c993b9b2be10ce5757f737",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "clinical.dense.wide": {
       "data": "sha256:0e8505a381dde841b00330e532341f92d7b8a4777147f15f2e7650db72099101",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "clinical.standard": {
       "data": "sha256:1f76d9e701b749a8875c40378d54517e807722ac52c993b9b2be10ce5757f737",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "clinical.wide": {
       "data": "sha256:0e8505a381dde841b00330e532341f92d7b8a4777147f15f2e7650db72099101",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "consulting.dense.standard": {
       "data": "sha256:ca02c812d494c69c24f1e96491c69979224375ce2cab91c01d5c4f3f3a757d34",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:41efce58d32caa5cc34d1de3db47a54cefd6069b0199db71edd2c789df8eee41",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:ca02c812d494c69c24f1e96491c69979224375ce2cab91c01d5c4f3f3a757d34",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:41efce58d32caa5cc34d1de3db47a54cefd6069b0199db71edd2c789df8eee41",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:243b887a56e0c91f79c89dafe264f3f640dfeba518dff1c18356e846fb8b7ce2",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:9438d5a00e5f693bb21dc2b316e7182550ed118e87aeb73a3c9c4b2faddbbd05",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:efddd9a6700d4b69908474ea6219f15e70cc8c9a5061bcf782e4c2504135bb05",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:fbdabb8b14c15846cb25118a582e083a99b325bce256cb87e589dd7ba843f802",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:ba6d25540bd1ff31f79a075b4f9e2b5482e5205683f440ece7b7b03d316f59e8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:09e4d60cca6597e3166b0b6067ffc54e06dacfdb469626301f6eae5bca7b51d9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:48834e772e8ebed1aef315f53b572fad65449e01c107c96468c8524e32fb5156",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:ae9f732262b16af303a832f19e6e1fbd8704f424d49b7a47280900078e14477d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:ba6d25540bd1ff31f79a075b4f9e2b5482e5205683f440ece7b7b03d316f59e8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:09e4d60cca6597e3166b0b6067ffc54e06dacfdb469626301f6eae5bca7b51d9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:8846259fd026271ec62ac4f39474db1156e2fd04528342d6969c769ed50c6c97",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.calm.wide": {
       "data": "sha256:a8a5428a91bfb02b7e71a5672eec7f329cc2b260589eccd5582dd16b61b9260c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.dense.standard": {
       "data": "sha256:4fd4478262f63d5bb5c1acf7518d1e53f1f66f5a134f7fafad786219341999d5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.dense.wide": {
       "data": "sha256:3f5b57e84ac81a6af86b399e6feb20f519ddf1ca1a4979475489122e9e27670e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.standard": {
       "data": "sha256:4fd4478262f63d5bb5c1acf7518d1e53f1f66f5a134f7fafad786219341999d5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "neutral.wide": {
       "data": "sha256:3f5b57e84ac81a6af86b399e6feb20f519ddf1ca1a4979475489122e9e27670e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "technical.dense.standard": {
       "data": "sha256:6a6933b8a8999b96dc972fa63dca4e3d8eec7db8d64b8af67f0954f014c5a4d8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":84,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "technical.dense.wide": {
       "data": "sha256:cc4c2599e2ace7927fc736dc3f6ea1ce59817d65604b8f0be795d546f2561543",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":84,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "technical.standard": {
       "data": "sha256:6a6933b8a8999b96dc972fa63dca4e3d8eec7db8d64b8af67f0954f014c5a4d8",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":84,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     },
     "technical.wide": {
       "data": "sha256:cc4c2599e2ace7927fc736dc3f6ea1ce59817d65604b8f0be795d546f2561543",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":84,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
     }
   }
 }

@@ -25,7 +25,7 @@ export function draw(unit, look) {
   if (found === undefined) throw new Error(`${unit.id} is no unit; run pnpm skiair list`)
   const chosen = lookById.get(look.id)
   if (chosen === undefined) throw new Error(`${look.id} is no look; run pnpm skiair list`)
-  return { data: testing.drawUnit(found, chosen, look.case).data }
+  return testing.drawUnit(found, chosen, look.case)
 }
 
 export const goldPath = (unit) => `${goldFolder}/${unit.id}.gold.json`

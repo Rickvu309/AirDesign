@@ -4,133 +4,845 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:00bf0923300e18b1bea9c43f1cc45f568a366fee88153729ea1f9868abf98b81",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:39a04f86d09a81f3b9d9ec40de7ac5e5f06051e97288ce1341875612a527e9f9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "clinical.dense.standard": {
       "data": "sha256:69ef8302717f071bf0329d2da279eccbda67fd3b60a93f7eb4d137031efe8c87",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "clinical.dense.wide": {
       "data": "sha256:d3853fdf0563cbe9e30c60c4b2a84f2a7b84564648ac7e1fe9eddab7376c2f67",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "clinical.standard": {
       "data": "sha256:69ef8302717f071bf0329d2da279eccbda67fd3b60a93f7eb4d137031efe8c87",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "clinical.wide": {
       "data": "sha256:d3853fdf0563cbe9e30c60c4b2a84f2a7b84564648ac7e1fe9eddab7376c2f67",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "consulting.dense.standard": {
       "data": "sha256:e581615eeba1cd4e41e072643e056d44cc3d4f09d6d7e05c013feee2a6a5369f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "consulting.dense.wide": {
       "data": "sha256:229edd1095b89ffd8bef1fac0493aab16cf0f2193c38eeb5122fd50835cbedb4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "consulting.standard": {
       "data": "sha256:e581615eeba1cd4e41e072643e056d44cc3d4f09d6d7e05c013feee2a6a5369f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "consulting.wide": {
       "data": "sha256:229edd1095b89ffd8bef1fac0493aab16cf0f2193c38eeb5122fd50835cbedb4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "editorial.research.standard": {
       "data": "sha256:0a6c1b0576569589b2698edfd52d03054ee90ea8fc7853fcc07b130bfd67d824",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "editorial.research.wide": {
       "data": "sha256:24f53286b6ff66da68cd715c690dc9140f3e35eeeac77b81c8449bd4466dc4c9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "editorial.standard": {
       "data": "sha256:1362b24073d755feb17c9fcdab6544e42ee1c6d08de6cbe8890529fe0fec9d42",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "editorial.wide": {
       "data": "sha256:b605da351844606586f45c54ebf2b7441f434789fc496257e92a593de8b86af9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:69f5a2e6da34b2286b48d11cb66478d5baa88a5d54f1b60524c414a4b574a72f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:0f5515f4f700b4d36d777347f39625a6efd5821a77c7d0ad7755817c3612dc8d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.growth.standard": {
       "data": "sha256:f910254ad8e6a2b2a2b58710f36c59bfebcfafce64cadd1449c502cc05f29199",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.growth.wide": {
       "data": "sha256:78fc3339b183d8ac6167398c56d8f572244d0b8c18c27596254028eb565873ca",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.standard": {
       "data": "sha256:69f5a2e6da34b2286b48d11cb66478d5baa88a5d54f1b60524c414a4b574a72f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "midnight.wide": {
       "data": "sha256:0f5515f4f700b4d36d777347f39625a6efd5821a77c7d0ad7755817c3612dc8d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First level\"}",
+          "at": "Long text#2: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample Second level\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.calm.standard": {
       "data": "sha256:c0ea6db2bcbac241e0e7d123f278b854765bd92786f5e1aceadc7d0b92cee1a7",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.calm.wide": {
       "data": "sha256:1e27fe11392cdf043a1fc8891dca2e1d03220ce668c13f2ef5d8315377d22a06",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.dense.standard": {
       "data": "sha256:041a6b137f48644ae17bea49557a4124e1e339994fc8dd6835fea81d620a4f5b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.dense.wide": {
       "data": "sha256:1356abffbc5e7b4b82bd1483fc6f26e74472083ab468ba5c2ec0b8013cb6425c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.standard": {
       "data": "sha256:041a6b137f48644ae17bea49557a4124e1e339994fc8dd6835fea81d620a4f5b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "neutral.wide": {
       "data": "sha256:1356abffbc5e7b4b82bd1483fc6f26e74472083ab468ba5c2ec0b8013cb6425c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "by": "skiair-findings: findings join gold, data same as gold",
+      "at": "2026-12-08",
+      "findings": [
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#0: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#1: Sample Label"
+        },
+        {
+          "code": "rule-crosses-text",
+          "message": "{\"with\":\"Sample First drop\"}",
+          "at": "Long text#2: Sample Label"
+        }
+      ]
     },
     "technical.dense.standard": {
       "data": "sha256:613ba3873e273155f72b7b7736ef44517f12b571ffdad3c62f1863303fe134df",
