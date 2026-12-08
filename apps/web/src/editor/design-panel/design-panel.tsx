@@ -207,14 +207,8 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
           ? undefined
           : (name) => client.push([{ node: only, prop: "name", value: name }])
       }
-      picture={
-        shownPicture === null ? null : (
-          <>
-            <PicturePreview src={shownPicture.url} />
-            {brand === undefined ? null : <BrandColor color={brand} onApply={() => applyAccent(brand)} />}
-          </>
-        )
-      }
+      picture={pictured?.kind === "image" ? <PicturePreview src={shownPicture?.url ?? null} /> : null}
+      afterPicture={brand === undefined ? null : <BrandColor color={brand} onApply={() => applyAccent(brand)} />}
       titleActions={
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }
