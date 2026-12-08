@@ -6,7 +6,7 @@ import * as doom from "@airdesign/doom"
 import sharp from "sharp"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { fontShelf, shelfFolder } from "../../../scripts/font-shelf.mjs"
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"

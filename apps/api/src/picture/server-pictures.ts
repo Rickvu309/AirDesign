@@ -30,7 +30,7 @@ export type PictureSources = {
   readonly asset: (sha256: string) => Promise<Uint8Array | undefined>
 }
 
-export type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
 
 export type PictureRequest = {
   readonly account: string
@@ -70,12 +70,12 @@ const unpainted = (slide: doom.NodeId): ServerShot => ({
 })
 
 const ownFile = fileURLToPath(import.meta.url)
-export const childFile = new URL(`./picture-child${extname(ownFile)}`, import.meta.url)
+const childFile = new URL(`./picture-child${extname(ownFile)}`, import.meta.url)
 const fromSource = extname(ownFile) === ".ts"
 const sourceHooks = new URL("../source-hooks.ts", import.meta.url).href
 const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
 
-export function safeAsset(sources: PictureSources, name: string): Promise<Uint8Array | undefined> {
+function safeAsset(sources: PictureSources, name: string): Promise<Uint8Array | undefined> {
   return sha256.test(name) ? sources.asset(name) : Promise.resolve(undefined)
 }
 
