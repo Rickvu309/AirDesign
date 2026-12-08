@@ -79,3 +79,41 @@ it("lets an undo keep a layer a block the edit made holds when someone else has 
   expect(unrestored({ ...mine, seen: placed.rev }, redrawn, redrawn)).toBeUndefined()
   expect(unrestored({ ...mine, seen: placed.rev }, redrawn, left)).toBeUndefined()
 })
+
+it("lets a run's undo leave a block unlinked when someone renamed a layer in it and then deleted it", () => {
+  const origin = { block: "kpi", props: {} }
+  const linked = landed(first, "place", [
+    { node: frame, prop: "origin", value: origin },
+    { node: card, prop: "parent", value: under(frame) },
+  ])
+  const writes = [{ node: frame, prop: "origin" as const, value: null }]
+  const after = landed(linked, "run", writes)
+  const run = [
+    {
+      once: "run",
+      author: { kind: "agent", id: "aira", run: "run1" },
+      rev: after.rev,
+      writes,
+      replaced: [{ node: frame, key: "origin", value: origin, rev: linked.rev }],
+    },
+  ] as const satisfies doom.RunEdit[]
+  const renamed = landed(after, "b1", [{ node: card, prop: "name", value: "Card" }], "b")
+  const gone = landed(renamed, "b2", [{ node: card, prop: "parent", value: null }], "b")
+  const log = [
+    {
+      once: "b1",
+      author: { kind: "person", id: "b" },
+      rev: renamed.rev,
+      writes: [{ node: card, prop: "name", value: "Card" }],
+    },
+    {
+      once: "b2",
+      author: { kind: "person", id: "b" },
+      rev: gone.rev,
+      writes: [{ node: card, prop: "parent", value: null }],
+    },
+  ] as const satisfies doom.Landed[]
+  const stays = { kept: [], left: [], waiting: [] }
+  expect(runUnrestored(run, stays, log, gone, gone)?.detail).toContain(`${frame}/origin`)
+  expect(runUnrestored(run, stays, log, gone, gone, linked)).toBeUndefined()
+})

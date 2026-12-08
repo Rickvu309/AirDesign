@@ -351,7 +351,14 @@ export async function storm(options: Options): Promise<Outcome> {
         }))
       : []
     const log = await server.since({ deck: deckName, rev: edits[0] === undefined ? fold.rev : edits[0].rev - 1 })
-    for (const missed of runUnrestoredAll(edits, result, log.ok ? (log.edits as doom.Landed[]) : [], fold, after))
+    for (const missed of runUnrestoredAll(
+      edits,
+      result,
+      log.ok ? (log.edits as doom.Landed[]) : [],
+      fold,
+      after,
+      folded[0]?.before,
+    ))
       stop({
         rule: "run-undo-restores",
         ...overStale(missed, fold),

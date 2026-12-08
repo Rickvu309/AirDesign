@@ -276,6 +276,7 @@ export function* runUnrestoredAll(
   log: readonly doom.Landed[],
   pressed: doom.Doom,
   after: doom.Doom,
+  started: doom.Doom = pressed,
 ): Generator<Miss> {
   const mine = new Set<number>(edits.map((edit) => edit.rev))
   const first = new Map<string, { readonly cell: doom.Replaced; readonly rev: number }>()
@@ -306,7 +307,8 @@ export function* runUnrestoredAll(
     if (within(pressed, node, whole) || theirs(node, cell.key) || deletedBy(pressed, node, theirs)) continue
     if (made.has(node) && cell.key !== "parent" && !isShown(after, node)) continue
     const now = after.nodes.get(node) as Record<string, unknown> | undefined
-    if (cell.key === "origin" && cell.value !== null && detachedSince(pressed, [pressed, after], node, theirs)) continue
+    if (cell.key === "origin" && cell.value !== null && detachedSince(pressed, [started, pressed, after], node, theirs))
+      continue
     if (cell.key === "parent") {
       if (made.has(node)) {
         if (isShown(after, node)) yield { node, field: "parent", detail: `${node} made by the run still shows` }
