@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "../intent-read.js"
+import type { Intent } from "../intents/intent-read.js"
 import { agentDeck, apply, build, compiled, minter } from "../testing/agent-fixtures.js"
 import { measureWith } from "../measure.js"
 import { solveLayout } from "../solve-layout.js"

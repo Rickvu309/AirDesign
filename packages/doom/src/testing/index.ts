@@ -1,6 +1,6 @@
 export type { IntentColor } from "../paint.js"
-export { compileIntent } from "../intent-compile.js"
-export { compileIntents } from "../intent-edit.js"
+export { compileIntent } from "../intents/intent-compile.js"
+export { compileIntents } from "../intents/intent-edit.js"
 export type { Run } from "../doom.js"
 export type { Tree } from "../doom-tree.js"
 export { foldToJson } from "../fold-json.js"

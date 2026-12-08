@@ -1,4 +1,4 @@
-import type { Intent } from "../intent-read.js"
+import type { Intent } from "../intents/intent-read.js"
 import type { NodeId } from "../ids.js"
 import { gridPiece } from "./grid-piece.js"
 

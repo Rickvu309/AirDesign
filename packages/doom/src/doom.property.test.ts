@@ -26,8 +26,8 @@ import {
   type Write,
 } from "./index.js"
 import { invert } from "./invert.js"
-import { type Intent, readIntent } from "./intent-read.js"
-import { compileIntents } from "./intent-edit.js"
+import { type Intent, readIntent } from "./intents/intent-read.js"
+import { compileIntents } from "./intents/intent-edit.js"
 import { foldToJson } from "./fold-json.js"
 import { agent, box, create, ids, once, person, revOf, sampleDeck, textOf, tryLand } from "./testing/sample-deck.js"
 import { valuesOf } from "./testing/values-of.js"

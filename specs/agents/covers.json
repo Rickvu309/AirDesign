@@ -68,7 +68,7 @@
       "blob": "1dac87eba61bc1084824d2422c3bb4a52916a909"
     },
     {
-      "file": "packages/doom/src/intent-edit.ts",
+      "file": "packages/doom/src/intents/intent-edit.ts",
       "names": ["intentSession"],
       "digest": "a35b4b682711",
       "blob": "80e72a5d3fdf776fc9bd67054716caa50cff6a6d"

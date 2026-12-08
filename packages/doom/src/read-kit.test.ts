@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { readIntent } from "./intent-read.js"
+import { readIntent } from "./intents/intent-read.js"
 import { readColor } from "./paint.js"
 import { detailOf, finite, object } from "./read-kit.js"
 import { readWrite } from "./read-write.js"

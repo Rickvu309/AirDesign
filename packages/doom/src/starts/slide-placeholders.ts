@@ -1,8 +1,8 @@
 import { orderKeyBetween } from "../order-key.js"
 import type { Write } from "../doom.js"
 import type { NodeId } from "../ids.js"
-import type { Defaults } from "../placement-rules.js"
-import type { Placeholder, StartRules } from "../start-rules.js"
+import type { Defaults } from "../intents/placement-rules.js"
+import type { Placeholder, StartRules } from "../intents/start-rules.js"
 import type { Text } from "../text.js"
 
 type Size = { readonly w: number; readonly h: number }

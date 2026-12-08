@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { deckNameFollows, nameFromTitleWrites as derivedWrites } from "./deck-name-from-title.js"
 import { agentDeck, apply, build, minter, runName } from "./testing/agent-fixtures.js"
-import { compileIntents } from "./intent-edit.js"
-import { readIntent } from "./intent-read.js"
+import { compileIntents } from "./intents/intent-edit.js"
+import { readIntent } from "./intents/intent-read.js"
 import { agent, ids } from "./testing/sample-deck.js"
 import { titleSlideWrites } from "./starts/slide-placeholders.js"
 import { applyEdit, isRefusal, orderKeyBetween, rev, type Doom, type NodeId, type Write } from "./index.js"
@@ -12,7 +12,7 @@ import { deckName } from "./deck-of.js"
 import { limits } from "./limits.js"
 import { defaults, placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
-import type { StartRules } from "./start-rules.js"
+import type { StartRules } from "./intents/start-rules.js"
 
 const named = (name: string): Write => ({ node: ids.deck, prop: "name", value: name })
 const follows = (on: boolean): Write => ({ node: ids.deck, prop: "nameFollows", value: on })
