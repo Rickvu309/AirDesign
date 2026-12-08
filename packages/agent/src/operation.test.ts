@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import { callTool, guides, type DeckHost, type Session } from "./index.js"
 import { operations } from "./operations/list.js"
+import { verbs } from "./verb-fields.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
 
 const answerBytes = 24_000
@@ -29,6 +30,35 @@ function agent() {
   }
   return { call, deck, shape }
 }
+
+const scriptOrder = [
+  "insert",
+  "copy",
+  "update",
+  "replace",
+  "move",
+  "remove",
+  "group",
+  "ungroup",
+  "balance",
+  "variables",
+  "get",
+  "icons",
+  "screenshot",
+]
+
+describe("the operations a script holds", () => {
+  it("are listed to the script in the order they had before operations were files", async () => {
+    const { call, deck } = agent()
+    const answer = await call("execute", { deck: await deck(), script: "Object.keys(globalThis)" })
+    const listed = answer.fields.result as string[]
+    expect(listed.filter((name) => scriptOrder.includes(name))).toEqual(scriptOrder)
+  })
+
+  it("each have one name, so no file takes over another operation", () => {
+    expect(verbs.filter((verb, at) => verbs.indexOf(verb) !== at)).toEqual([])
+  })
+})
 
 const withSlide = (example: string) => `const slide = get().slides[0]\n${example}`
 
