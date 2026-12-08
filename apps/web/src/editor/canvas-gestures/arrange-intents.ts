@@ -4,7 +4,7 @@ import { propOf } from "@airdesign/doom"
 import { memberOf } from "./selection-frame"
 import { apply, invert, type SlideGeometry } from "@/editing/slide-geometry"
 import { transformable } from "./transform-drag"
-import { intentWrites, madeOf } from "./deck-session/index"
+import { intentWrites, madeOf } from "../deck-session/index"
 
 export type Arranged = { readonly writes: readonly doom.Write[]; readonly selected: readonly doom.NodeId[] }
 

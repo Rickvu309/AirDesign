@@ -15,6 +15,7 @@ dependencies:
     apps/web/src/present,
     apps/web/src/samples,
     apps/web/src/editor/deck-session,
+    apps/web/src/editor/canvas-gestures,
   ]
 public:
   - editor.tsx

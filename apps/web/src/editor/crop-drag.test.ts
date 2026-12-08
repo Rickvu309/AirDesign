@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { cropDrag, cropShown, type CropGrip } from "./crop-drag"
+import { cropDrag, cropShown, type CropGrip } from "./canvas-gestures/index"
 import { spot, grow } from "./testing/doom-fixtures"
 
 const asset = "a".repeat(64)

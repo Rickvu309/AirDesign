@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { grow, paint, spot } from "./testing/doom-fixtures"
-import { lineEndDrag } from "./line-end-drag"
+import { lineEndDrag } from "./canvas-gestures/index"
 
 const line = (start: unknown, end: unknown) => ({
   type: "shape" as const,

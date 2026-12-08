@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import * as doom from "@airdesign/doom"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
-import { transformedBy, type TransformInput } from "./transform-drag"
+import { transformedBy, type TransformInput } from "./canvas-gestures/index"
 
 const size = { w: 1920, h: 1080 }
 

@@ -1,5 +1,5 @@
 import { DoomCanvas, type CanvasProps } from "./canvas"
-import type { CanvasCard } from "./canvas-gestures/canvas-card"
+import type { CanvasCard } from "./canvas-gestures/index"
 
 export function GridLiveCanvas(
   props: Omit<

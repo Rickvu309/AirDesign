@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 import * as doom from "@airdesign/doom"
-import { rebased, recopied } from "./canvas-gesture"
-import { movedBy } from "./move-writes"
+import { rebased, recopied } from "./canvas-gestures/index"
+import { movedBy } from "./canvas-gestures/index"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
-import { transformedBy } from "./transform-drag"
+import { transformedBy } from "./canvas-gestures/index"
 
 const size = { w: 1920, h: 1080 }
 
