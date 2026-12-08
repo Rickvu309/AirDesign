@@ -30,6 +30,7 @@ import { type Intent, readIntent } from "../intents/index.js"
 import { compileIntents } from "../intents/index.js"
 import { foldToJson } from "../model/index.js"
 import { agent, box, create, ids, once, person, revOf, sampleDeck, textOf, tryLand } from "../testing/sample-deck.js"
+import { sameValue } from "../model/index.js"
 import { valuesOf } from "../testing/values-of.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts as startRules } from "../testing/start-rules.js"
@@ -247,7 +248,7 @@ it("never makes a cycle of parents, and refuses exactly the reparents that would
   )
 })
 
-it("refuses a text write based on an older rev, or on none, and nothing else", () => {
+it("refuses a text write based on an older rev, or on none, unless it holds the text already, and nothing else", () => {
   fc.assert(
     fc.property(
       fc.array(
@@ -273,7 +274,8 @@ it("refuses a text write based on an older rev, or on none, and nothing else", (
               ...(given === undefined ? {} : { base: rev(given) }),
             },
           ])
-          if (base === "older" || base === "none") {
+          const held = sameValue(valueOf(doom, { node: ids.title, prop: "text" }), textOf(chars))
+          if ((base === "older" || base === "none") && !held) {
             expect(result).toMatchObject({
               refused: "stale",
               node: ids.title,

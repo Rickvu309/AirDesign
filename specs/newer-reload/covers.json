@@ -15,9 +15,15 @@
     },
     {
       "file": "packages/live/src/doom-deck.ts",
-      "names": ["start", "connected"],
-      "digest": "955900636163",
-      "blob": "7b916553f9a3ec37598bc78888808fad8382b058"
+      "names": ["connected"],
+      "digest": "25a6c2f29d10",
+      "blob": "045c37292228f158e40ed0458f0dcb29ff26abdd"
+    },
+    {
+      "file": "packages/live/src/doom-deck-open.ts",
+      "names": ["start"],
+      "digest": "f6c7ee81de2c",
+      "blob": "41d5558b073cf44f3d6c53bf5c6055c2545b306a"
     },
     {
       "file": "packages/live/src/doom-storage.ts",

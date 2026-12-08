@@ -4,12 +4,12 @@ import type { Reading } from "./intent-draft.js"
 import type { Measure } from "../layout/index.js"
 import type { PlacementRules } from "./placement-rules.js"
 import type { StartRules } from "./start-rules.js"
-import type { NodeId, Rev } from "../model/index.js"
+import type { NodeId } from "../model/index.js"
 import { rev } from "../model/index.js"
 import { kindOf } from "../model/index.js"
 import { applyStep, countsOf } from "../history/index.js"
 import { changingWrites } from "../model/index.js"
-import { landCompiled } from "../history/index.js"
+import { landCompiled, settledStep } from "../history/index.js"
 import { measureWith } from "../layout/index.js"
 import { isRefusal } from "../model/index.js"
 import type { Author, Edit, Doom, Write } from "../model/index.js"
@@ -63,16 +63,9 @@ export type IntentSession = {
   readonly finish: (measure?: Measure) => IntentEdit | IntentRefusal
 }
 
-function drewOn(drawn: Map<NodeId, Set<Rev>>, writes: readonly Write[], at: Rev): void {
-  for (const write of writes)
-    if (write.prop === "origin") drawn.set(write.node, new Set([...(drawn.get(write.node) ?? []), at]))
-}
-
 export function intentSession(doom: Doom, by: EditBy): IntentSession {
-  const drawn = new Map<NodeId, Set<Rev>>()
   const reading: Reading = {
     read: by.read ?? doom,
-    drawn,
     ...(by.boxes === undefined ? {} : { boxes: by.boxes }),
     ...(by.pictures === undefined ? {} : { pictures: by.pictures }),
     ...(by.measure === undefined ? {} : { measure: by.measure }),
@@ -105,28 +98,28 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       compiled = compileIntent(view, intent, by.mint, by.placement, by.starts, { ...stepReading, measure: baked })
     }
     if ("refused" in compiled) return { ...compiled, at }
+    const settled = settledStep(view, compiled)
     const next = applyStep(view, {
       ...onTop(view, {
         once: `${by.once}#${at}`,
         author: by.author,
-        writes: compiled,
+        writes: settled,
         ...(by.phase !== undefined && at === 0 ? { phase: by.phase } : {}),
       }),
       rev: rev(view.rev + 1),
     })
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
-    drewOn(drawn, compiled, next.rev)
     if (countsOf(next).slides === 0 && countsOf(view).slides > 0) emptied = at
     const before = view
     view = next
     intents.push(intent)
-    writes.push(...compiled)
+    writes.push(...settled)
     ends.push(writes.length)
     const added = compiled.flatMap((write) =>
       write.prop === "type" && !before.nodes.has(write.node) ? [write.node] : [],
     )
     const filled = intent.op === "insert" && added.length === 0 ? compiled[0]?.node : undefined
-    const own = compiled
+    const own = settled
     return {
       view,
       added: filled === undefined ? [...new Set(added)] : [filled],
@@ -199,10 +192,8 @@ export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | 
 const compiler: Author = { kind: "person", id: "intent" }
 
 export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesBy): IntentWrites | IntentRefusal {
-  const drawn = new Map<NodeId, Set<Rev>>()
   const reading: Reading = {
     read: doom,
-    drawn,
     ...(by.boxes === undefined ? {} : { boxes: by.boxes }),
     ...(by.pictures === undefined ? {} : { pictures: by.pictures }),
     ...(by.measure === undefined ? {} : { measure: by.measure }),
@@ -212,13 +203,13 @@ export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesB
   for (const [at, intent] of intents.entries()) {
     const compiled = compileIntent(after, intent, by.mint, by.placement, by.starts, reading)
     if ("refused" in compiled) return { ...compiled, at }
+    const settled = settledStep(after, compiled)
     const next = applyStep(after, {
-      ...onTop(after, { once: `intent#${at}`, author: compiler, writes: compiled }),
+      ...onTop(after, { once: `intent#${at}`, author: compiler, writes: settled }),
       rev: rev(after.rev + 1),
     })
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
-    drewOn(drawn, compiled, next.rev)
-    writes.push(...compiled)
+    writes.push(...settled)
     after = next
   }
   return { writes, after, droppedEdits: droppedEditsOf(writes) }

@@ -1,3 +1,4 @@
+import type { Doom, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
 import { type OrderKey, orderKeyBetween } from "./order-key.js"
 
@@ -45,4 +46,9 @@ function keysInsideTie(siblings: readonly Keyed[], index: number, count: number)
 
 export function siblingKeys(siblings: readonly Keyed[], index: number, count: number): SiblingKeys {
   return keysInsideTie(siblings, index, count) ?? keysAt(siblings, index, count)
+}
+
+export function shiftWrite(doom: Doom, node: NodeId, parent: NodeId, at: OrderKey): Write {
+  const base = doom.revs.get(node)?.get("parent")
+  return { node, prop: "parent", value: { id: parent, at }, ...(base === undefined ? {} : { base }) }
 }

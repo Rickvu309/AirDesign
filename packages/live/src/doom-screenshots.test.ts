@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { screenshotsWantedMilliseconds } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
-import { createDoomDeck } from "./doom-deck.js"
+import { createDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 

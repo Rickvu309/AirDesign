@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { placementRules, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
+import { detachedNote, noteDetached } from "./detached-note.js"
 import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum } from "./box-minimum.js"
@@ -32,6 +33,7 @@ export type Plan = {
   shared?: boolean
   readonly intents: doom.Intent[]
   readonly intentOps: { readonly op: number; readonly verb: Verb }[]
+  readonly detached: Map<doom.NodeId, number>
   readonly changedWrites: Set<doom.Write>
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
@@ -89,6 +91,7 @@ export function newPlan(
     read: false,
     intents: [],
     intentOps: [],
+    detached: new Map(),
     changedWrites: new Set(),
     names: new Map(),
     shots: [],
@@ -174,6 +177,7 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
   plan.intents.push(intent)
   plan.intentOps.push({ op, verb })
   for (const write of stepped.changedWrites) plan.changedWrites.add(write)
+  noteDetached(plan.detached, stepped.changedWrites, op)
   plan.view = stepped.view
   return stepped.added
 }
@@ -252,6 +256,7 @@ function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
     edit: ({ op: intent, ...raw }) => compile(plan, op, intent as Verb, raw, intent),
     step: (intent) => step(plan, op, verb, intent),
     refuse: (answer) => stop(plan, op, verb, answer),
+    detached: (node) => detachedNote(plan.detached, node),
     screenshot: (slide) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
     },

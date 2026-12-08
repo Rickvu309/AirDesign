@@ -74,7 +74,7 @@ describe("two tabs editing one deck", () => {
     const adding = slideAdded(tied, before, minter("c"), "blank")
     const shift = adding.writes.find((write) => write.node === second && write.prop === "parent")
     expect(shift).toMatchObject({ prop: "parent" })
-    expect(shift).not.toHaveProperty("base")
+    expect(shift).toHaveProperty("base")
     const replay = (name: string, ...edits: readonly (readonly doom.Write[])[]) =>
       edits.reduce((server, writes, number) => {
         const next = doom.applyEdit(server, {

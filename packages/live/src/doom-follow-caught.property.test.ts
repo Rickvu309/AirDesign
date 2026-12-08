@@ -2,7 +2,7 @@ import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { expect, it, vi } from "vitest"
-import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
+import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 

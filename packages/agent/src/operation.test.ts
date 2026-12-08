@@ -92,6 +92,7 @@ function stopping(): OperationContext {
     edit: stop,
     step: stop,
     refuse: stop,
+    detached: stop,
     screenshot: stop,
     laid: stop,
     fetches: true,

@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { memoryDoomRemote } from "@airdesign/live"
 import { deckName, start } from "./deck.js"
 import { drawsFrom, type Source } from "./draws.js"
@@ -157,6 +157,25 @@ export async function storm(options: Options): Promise<Outcome> {
     }
   }
 
+  async function foldBefore(once: string, fold: doom.Doom): Promise<doom.Doom | undefined> {
+    const at = fold.onces.get(once)
+    if (at === undefined) return undefined
+    let before = doom.emptyDoom
+    while (before.rev < at - 1) {
+      const log = await server.since({ deck: deckName, rev: before.rev })
+      if (!log.ok || log.edits.length === 0) return undefined
+      for (const raw of log.edits) {
+        const read = doom.readLanded(raw, before)
+        if (doom.isRefusal(read)) return undefined
+        if (read.rev >= at) return before
+        const next = doom.applyEdit(before, read)
+        if (doom.isRefusal(next)) return undefined
+        before = next
+      }
+    }
+    return before
+  }
+
   async function landedOnce(once: string, fold: doom.Doom): Promise<readonly doom.Write[]> {
     const at = fold.onces.get(once)
     const log = at === undefined ? undefined : await server.since({ deck: deckName, rev: at - 1 })
@@ -178,7 +197,13 @@ export async function storm(options: Options): Promise<Outcome> {
     }
     if (!undone.ok || made === undefined) return undone
     const after = await serverFold()
-    const missed = unrestored({ ...made, writes: await landedOnce(made.once, after) }, before, after)
+    const writes = await landedOnce(made.once, after)
+    const landedOn = await foldBefore(made.once, after)
+    const fromView = unrestored({ ...made, writes }, before, after)
+    const missed =
+      fromView === undefined || landedOn === undefined
+        ? fromView
+        : unrestored({ ...made, before: landedOn, writes }, before, after)
     if (missed !== undefined) stop({ rule: "undo-restores", detail: `undo of ${made.once} left ${missed}` })
     schedule.count("probe-undo-restores")
     return undone

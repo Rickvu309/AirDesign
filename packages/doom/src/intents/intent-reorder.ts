@@ -3,7 +3,7 @@ import { type Draft, living, stop } from "./intent-draft.js"
 import type { NodeId } from "../model/index.js"
 import type { Doom, Write } from "../model/index.js"
 import { childrenOf, parentOf } from "../model/index.js"
-import { type Keyed, siblingKeys } from "../model/index.js"
+import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 
 function reordered(order: readonly NodeId[], chosen: ReadonlySet<NodeId>, direction: Direction): NodeId[] {
   const next = [...order]
@@ -57,8 +57,8 @@ export function reorderWrites(view: Doom, ids: readonly NodeId[], direction: Dir
     }
     const original = new Map(keyed(view, order).map((each) => [each.id, each.at]))
     for (const each of siblings) {
-      if (chosen.has(each.id) || original.get(each.id) !== each.at)
-        writes.push({ node: each.id, prop: "parent", value: { id: parent, at: each.at } })
+      if (chosen.has(each.id)) writes.push({ node: each.id, prop: "parent", value: { id: parent, at: each.at } })
+      else if (original.get(each.id) !== each.at) writes.push(shiftWrite(view, each.id, parent, each.at))
     }
   }
   return writes
