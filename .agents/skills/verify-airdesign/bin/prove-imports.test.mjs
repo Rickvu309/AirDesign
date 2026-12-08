@@ -140,6 +140,14 @@ describe("the relative paths a moved file names", () => {
     expect(from('name.split(".")')).toBe('name.split(".")')
   })
 
+  it("leaves a relative string a comparison tests alone, since a prefix check names no path", () => {
+    const check =
+      'spec === ".." || spec !== "./" || spec.startsWith("./") || spec.endsWith("../") || list.includes("../")'
+    expect(from(check)).toBe(check)
+    expect(to(check)).toBe(check)
+    expect(from('path.resolve(here, ".."); spec === ".."')).not.toBe(to('path.resolve(here, ".."); spec === ".."'))
+  })
+
   it("follows a folder whose files all moved together", () => {
     expect(from('join(here, "./land-fixtures")')).toBe(to('join(here, "./land-fixtures")'))
     expect(from('join(here, "./other-fixtures")')).not.toBe(to('join(here, "./other-fixtures")'))

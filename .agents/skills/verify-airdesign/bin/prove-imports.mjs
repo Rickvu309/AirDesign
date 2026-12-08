@@ -66,9 +66,12 @@ const folderMovedTo = (target, moves) => {
   return inside.length > 0 && homes.size === 1 && !homes.has("") ? [...homes][0] : undefined
 }
 
+const compared = /(?:[!=]==\s*|\b(?:startsWith|endsWith|includes)\(\s*)$/
+
 export const resolvedRelatives = (text, folder, moves = []) => {
   const moved = new Map(moves)
-  return text.replace(relativeRun, (run) => {
+  return text.replace(relativeRun, (run, at) => {
+    if (compared.test(text.slice(Math.max(0, at - 16), at))) return run
     const target = path.posix.join(folder, ...[...run.matchAll(/"([^"]*)"/g)].map((piece) => piece[1]))
     if (target.startsWith("..")) return run
     return `"<repo>/${moved.get(target) ?? folderMovedTo(target, moves) ?? target}"`
