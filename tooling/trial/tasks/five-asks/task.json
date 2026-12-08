@@ -1,0 +1,29 @@
+{
+  "name": "five-asks",
+  "prompt": "In AirDesign, make a new deck of exactly five slides, one for each ask below in this order. On each slide place the one AirDesign block that fits the ask best, filled with these facts. Slide 1: how our sales pipeline narrows: 12,000 visitors, 3,100 sign-ups, 900 trials, 240 customers. Slide 2: who reports to whom: Ana Ruiz is CEO; Ben Cole (CFO) and Chi Park (CTO) report to Ana; Dev Rao and Eli Moss report to Chi. Slide 3: our strengths, weaknesses, opportunities and threats in entering Japan, two points each. Slide 4: how profit went from $40M in 2025 to $52M in 2026: price +$15M, costs -$5M, volume +$2M. Slide 5: four risks placed by likelihood and impact: supplier delay (high, high), currency swing (medium, high), staff turnover (high, low), new regulation (low, medium). Finish the run when the deck is done.",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" read" },
+    { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one deck\"" },
+    { "name": "five slides", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"five slides\"" },
+    { "name": "slide 1 funnel", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"slide 1 funnel\"" },
+    { "name": "slide 2 org-chart", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"slide 2 org-chart\"" },
+    { "name": "slide 3 swot", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"slide 3 swot\"" },
+    { "name": "slide 4 waterfall", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"slide 4 waterfall\"" },
+    { "name": "slide 5 risk-matrix", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"slide 5 risk-matrix\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "toolCalls",
+  "stepMinutes": 25,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 15,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1.5", "--max-turns", "60"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}

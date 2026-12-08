@@ -1,0 +1,26 @@
+{
+  "synonyms": {
+    "annual": ["period"],
+    "common": ["share"],
+    "database": ["data", "entity", "record"],
+    "frustrated": ["friction"],
+    "login": ["auth"],
+    "long": ["length"],
+    "mobile": ["device"],
+    "month": ["period"],
+    "monthly": ["period"],
+    "number": ["figure"],
+    "opportunity": ["swot"],
+    "phone": ["device"],
+    "quarter": ["period"],
+    "quarterly": ["period"],
+    "sale": ["funnel"],
+    "ship": ["delivered"],
+    "strength": ["swot"],
+    "threat": ["swot"],
+    "weakness": ["swot"],
+    "week": ["period"],
+    "weekly": ["period"],
+    "year": ["period"]
+  }
+}

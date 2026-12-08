@@ -6,6 +6,8 @@ export const shownProblems = 10
 export const namedIds = 5
 export const imagesPerCall = 10
 export const deckPage = 50
+export const foundShown = 5
+export const foundBytes = 4_000
 
 export const scriptLimits = {
   ms: 20_000,

@@ -5,6 +5,10 @@ description: "Run when choosing a block for a slide: editable blocks by job, wit
 
 # Kit
 
+## Find by words
+
+`find({ query, kind? })` in `airdesign_execute` searches blocks, kit pieces, styles and guides by words, such as `find({ query: "funnel with stages" })`. Each of up to 5 hits in `found` gives its `name`, what it is `for`, the call to `use`, and a block's `props` and `guide`; `more` counts the rest. `kind` is `block`, `piece`, `style` or `guide`. Read the pages below when no hit fits.
+
 ## Choose by slide job
 
 Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for every block that does the job, grouped by the evidence each shows, and two filled examples. Pick the block that fits your evidence and label lengths.

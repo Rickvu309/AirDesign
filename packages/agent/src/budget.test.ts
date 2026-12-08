@@ -5,7 +5,9 @@ import * as budget from "./budget.js"
 it("holds every cap on what one call answers in one place", () => {
   expect({ ...budget }).toEqual({
     deckPage: 50,
+    foundBytes: 4_000,
     foundLines: 400,
+    foundShown: 5,
     imagesPerCall: 10,
     namedIds: 5,
     readBytes: 24_000,

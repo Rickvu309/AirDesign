@@ -1,0 +1,110 @@
+import * as doom from "@airdesign/doom"
+import { blocks } from "@airdesign/taste"
+import { describe, expect, it } from "vitest"
+
+import { callTool, type DeckHost, type Session } from "./index.js"
+import { brandImages } from "./testing/brand-logos.js"
+import { memoryDecks, started } from "./testing/memory-decks.js"
+
+function agent() {
+  const decks = memoryDecks(started)
+  const estimate = doom.measureWith({})
+  const host: DeckHost = {
+    ...decks,
+    images: brandImages,
+    measure: async () => ({ measure: estimate, missing: new Map() }),
+  }
+  let calls = 0
+  const session: Session = { agent: "find", mint: () => `minted${String(calls)}` }
+  const execute = async (script: string, deck?: string) => {
+    session.once = `call${String((calls += 1))}`
+    const answer = await callTool(
+      "airdesign_execute",
+      { script, ...(deck === undefined ? {} : { deck }) },
+      session,
+      host,
+    )
+    return answer.fields as Record<string, unknown>
+  }
+  return { execute }
+}
+
+type Hit = { readonly kind: string; readonly name: string; readonly for: string; readonly use: string }
+type Found = {
+  readonly found: readonly (Hit & Record<string, unknown>)[]
+  readonly more: number
+  readonly next?: string
+}
+
+async function found(script: string): Promise<Found> {
+  const { execute } = agent()
+  const deck = (await execute("createDeck()")).deck as string
+  const answer = await execute(script, deck)
+  expect(answer.ok, JSON.stringify(answer)).toBe(true)
+  return answer.result as Found
+}
+
+describe("find", () => {
+  it("answers the funnel block first for a funnel with stages, with what placing it needs", async () => {
+    const { found: hits } = await found('find({ query: "funnel with stages" })')
+    expect(hits[0]).toMatchObject({
+      kind: "block",
+      name: "funnel",
+      for: "Show drop-off through stages.",
+      use: 'insert({ kind: "block", block: "funnel", parent })',
+      guide: "kit/funnel",
+    })
+    expect(Object.keys(hits[0]!.props as object)).toEqual(["stages"])
+  })
+
+  it("places what it found in the same script", async () => {
+    const { execute } = agent()
+    const deck = (await execute("createDeck()")).deck as string
+    const answer = await execute(
+      'const [funnel] = find({ query: "funnel with stages", kind: "block" }).found\ninsert({ kind: "block", block: funnel.name, parent: get().slides[0] })\nget().layers',
+      deck,
+    )
+    expect(answer.ok, JSON.stringify(answer)).toBe(true)
+    expect(String(answer.result)).toContain("Funnel")
+  })
+
+  it("answers at most five hits under its byte cap and counts the rest", async () => {
+    const answer = await found('find({ query: "compare estimates with uncertainty over time for each group" })')
+    expect(answer.found.length).toBeGreaterThan(0)
+    expect(answer.found.length).toBeLessThanOrEqual(5)
+    expect(Buffer.byteLength(JSON.stringify(answer.found))).toBeLessThanOrEqual(4_000)
+    expect(answer.more).toBeGreaterThan(0)
+  })
+
+  it("narrows to one kind", async () => {
+    const { found: hits } = await found('find({ query: "dark keynote on a big screen", kind: "style" })')
+    expect(hits.map((hit) => hit.kind)).toEqual(hits.map(() => "style"))
+    expect(hits[0]).toMatchObject({ name: "midnight", use: 'variables({ style: "midnight" })' })
+  })
+
+  it("never refuses a search: no match answers an empty list and the guide to read", async () => {
+    expect(await found('find({ query: "qqqq zzzz" })')).toEqual({
+      found: [],
+      more: 0,
+      next: 'Read airdesign_read_skill({ name: "kit" }) to choose a block by the slide\'s job.',
+    })
+    expect(await found('find({ query: "pitch", kind: "template" })')).toMatchObject({
+      found: [],
+      next: "Templates are decks people published: templates({ query }) finds them.",
+    })
+    expect(await found('find({ query: "label", kind: "part" })')).toMatchObject({
+      found: [],
+      next: "kind is block, piece, style, guide, or leave it out to search them all.",
+    })
+  })
+
+  it("finds every block in the catalog by its own purpose", async () => {
+    const { execute } = agent()
+    const deck = (await execute("createDeck()")).deck as string
+    const library = blocks()
+    const asked = JSON.stringify(library.map(({ name, purpose }) => [name, purpose]))
+    const script = `${asked}.filter(([name, query]) => !find({ query, kind: "block" }).found.slice(0, 3).some((hit) => hit.name === name)).map(([name]) => name)`
+    const answer = await execute(script, deck)
+    expect(answer.result).toEqual([])
+  })
+})
