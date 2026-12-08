@@ -9,6 +9,6 @@ export function kindOf(node: Node): string {
   if (geometry?.kind === "line" || geometry?.kind === "path" || inKindTable(geometry)) return geometry.kind
   const fills = propOf(node, "fills") ?? []
   if (fills.some((paint) => paint.kind === "image")) return "picture"
-  const painted = fills.length > 0 || (propOf(node, "strokes") ?? []).length > 0
+  const painted = [...fills, ...(propOf(node, "strokes") ?? [])].some((paint) => paint.visible !== false)
   return propOf(node, "text") !== undefined && !painted ? "text" : "shape"
 }

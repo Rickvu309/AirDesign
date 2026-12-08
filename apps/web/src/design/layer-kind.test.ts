@@ -32,7 +32,7 @@ describe("the word the design panel names a layer with", () => {
     const { doom: view, ids } = doom.doomFromTree({ theme: testTheme, slides: [{ children: layers }] })
     const names = ["caption", "arrow", "quiet", "round", "veiled"]
     const kinds = names.map((name) => wordOf(view, ids[name]!))
-    expect(kinds).toEqual(["picture", "path", "shape", "text", "picture"])
+    expect(kinds).toEqual(["picture", "path", "text", "text", "picture"])
     expect(names.map((name) => doom.layerKind(view.nodes.get(ids[name]!)!))).toEqual(kinds)
   })
 })
