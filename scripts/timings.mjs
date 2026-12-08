@@ -108,16 +108,35 @@ const mainBase = (root) => gitIn(root)(["merge-base", "origin/main", "HEAD"])
 
 export const changedPaths = (root, base = mainBase(root)) => changedFiles(root, base)
 
+const movedKeys = (before, gone, first, deleted) => {
+  const taken = new Set()
+  for (const old of gone) {
+    if (!deleted.has(old)) return undefined
+    const to = first.find(
+      ([file, seconds]) =>
+        !taken.has(file) && seconds === before[old] && path.posix.basename(file) === path.posix.basename(old),
+    )
+    if (to === undefined) return undefined
+    taken.add(to[0])
+  }
+  return taken
+}
+
 export const firstUnitTimings = (root, base) => {
   const git = gitIn(root)
   const before = JSON.parse(git(["show", `${base}:${unitSecondsFile}`]))
   const after = readUnitSeconds(root)
-  if (Object.entries(before).some(([file, seconds]) => after[file] !== seconds)) return {}
+  if (Object.entries(after).some(([file, seconds]) => Object.hasOwn(before, file) && before[file] !== seconds))
+    return {}
   const first = Object.entries(after).filter(([file]) => !Object.hasOwn(before, file))
   if (first.length === 0) return {}
+  const gone = Object.keys(before).filter((file) => !Object.hasOwn(after, file))
+  const moved = movedKeys(before, gone, first, new Set(changedFiles(root, base, { only: "D" })))
+  if (moved === undefined) return {}
   const added = new Set(changedFiles(root, base, { only: "A" }))
   const tests = new Set(unitTestFiles(root))
-  return first.every(([file, seconds]) => added.has(file) && tests.has(file) && Number.isFinite(seconds) && seconds > 0)
+  const timed = (file, seconds) => moved.has(file) || (Number.isFinite(seconds) && seconds > 0)
+  return first.every(([file, seconds]) => added.has(file) && tests.has(file) && timed(file, seconds))
     ? Object.fromEntries(first)
     : {}
 }
