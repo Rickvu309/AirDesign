@@ -23,10 +23,10 @@
 \* where it puts K: a frame, 8 to delete K, or 9 to leave K. A stack is a number in base 8 whose last digit is the
 \* top step's slot: 1 and 2 for the person's steps, 3 to 5 for the step each landed turn pushed.
 \* An undo writes each part of the top step whose last writer is the step or a turn that landed (`invert`). It
-\* leaves out (`onStandingLayers` in packages/doom/src/standing-layers.ts) a move of K into a deleted frame, or,
+\* leaves out (`onStandingLayers` in packages/doom/src/history/standing-layers.ts) a move of K into a deleted frame, or,
 \* while K shows, into a frame under a deleted one, so the undo never hides K; a K that does not show goes back
 \* under the deleted frame and comes back with it, and a deleted K goes back even into the deleted frame itself
-\* (`write` in packages/doom/src/apply-edit.ts), so it comes back when that frame does. It puts K's colour back while K stands or comes back in the same
+\* (`write` in packages/doom/src/history/apply-edit.ts), so it comes back when that frame does. It puts K's colour back while K stands or comes back in the same
 \* undo, whether or not its move lands. With nothing left it takes the step off and answers nothing. A turn that
 \* lands takes the step off and pushes on the other stack the step that puts back what it wrote.
 \* Out of scope: `turn` first drops steps older than `limits.undoDays`, and a tab whose role cannot edit keeps no

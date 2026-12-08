@@ -1,6 +1,6 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { applyEdit } from "./apply-edit.js"
+import { applyEdit } from "./history/apply-edit.js"
 import { type Doom, type Write, emptyDoom } from "./doom.js"
 import { childrenOf, parentOf } from "./doom-walk.js"
 import { type NodeId, nodeId, rev } from "./ids.js"

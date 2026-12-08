@@ -4,7 +4,7 @@ import { agentDeck, build, compiled, lastChild, minter } from "../testing/agent-
 import { agent, ids, tryLand } from "../testing/sample-deck.js"
 import { propOf } from "../doom-walk.js"
 import { applyEdit, deckOf, isRefusal, measureWith, rev, solveLayout, type Doom, type Landed } from "../index.js"
-import { invert } from "../invert.js"
+import { invert } from "../history/invert.js"
 
 const slide = ids.slide
 const text = (more: Record<string, unknown> = {}): Intent =>

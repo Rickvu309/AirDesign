@@ -1,4 +1,4 @@
-import { doomFromTree } from "../doom-tree.js"
+import { doomFromTree } from "../history/doom-tree.js"
 import type { Node } from "../doom.js"
 import { parentOf, propOf } from "../doom-walk.js"
 import type { End } from "../geometry.js"

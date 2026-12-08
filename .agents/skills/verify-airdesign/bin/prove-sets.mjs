@@ -161,10 +161,13 @@ const checks = {
     ...command(() => ["pnpm", ["storm"]], says(/storm: \d+ seeds .*: 0 broke a rule/)),
   },
   editCost: {
-    shows: () => "pnpm exec vitest run packages/doom/src/edit-cost.test.ts apps/api/src/doom-edit-cost.test.ts",
+    shows: () => "pnpm exec vitest run packages/doom/src/intents/edit-cost.test.ts apps/api/src/doom-edit-cost.test.ts",
     limit: 120,
     ...command(
-      () => ["node", [vitest, "run", "packages/doom/src/edit-cost.test.ts", "apps/api/src/doom-edit-cost.test.ts"]],
+      () => [
+        "node",
+        [vitest, "run", "packages/doom/src/intents/edit-cost.test.ts", "apps/api/src/doom-edit-cost.test.ts"],
+      ],
       readVitest,
     ),
   },

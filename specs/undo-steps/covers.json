@@ -8,13 +8,13 @@
       "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
     },
     {
-      "file": "packages/doom/src/invert.ts",
+      "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
       "digest": "fbe6f374f6b1",
       "blob": "b87ed62844f28718b07ee7b690ef245e274b5585"
     },
     {
-      "file": "packages/doom/src/standing-layers.ts",
+      "file": "packages/doom/src/history/standing-layers.ts",
       "names": ["onStandingLayers", "landingMoves", "shows", "heldFrames", "boxLeftInPlace", "lineLeftInPlace"],
       "digest": "f7ee7285c148",
       "blob": "c1a10b7a0d145647bd0a3c9029ac9041531b68c8"
@@ -26,13 +26,13 @@
       "blob": "5643e0478bb395bda98e86f03f9eb34e3a2ee364"
     },
     {
-      "file": "packages/doom/src/undo.ts",
+      "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "2a7ff678ff9a",
       "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
     },
     {
-      "file": "packages/doom/src/land.ts",
+      "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
       "digest": "b0d988f4838a",
       "blob": "5370ffa0f8588645bc341692f068f11c4f08b97e"

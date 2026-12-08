@@ -1,6 +1,6 @@
 import type { Intent } from "../intents/intent-read.js"
 import { compileIntents } from "../intents/intent-edit.js"
-import { applyEdit } from "../apply-edit.js"
+import { applyEdit } from "../history/apply-edit.js"
 import { type DeckLook, deckOf } from "../deck-of.js"
 import type { Author, Doom, Write } from "../doom.js"
 import { type NodeId, rev } from "../ids.js"

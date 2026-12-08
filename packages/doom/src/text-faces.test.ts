@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { doomFaces } from "./index.js"
 import { block, label, plainTheme } from "./testing/doom-fixtures-art.js"
-import { doomFromTree } from "./doom-tree.js"
+import { doomFromTree } from "./history/doom-tree.js"
 
 type Nodes = Parameters<typeof doomFromTree>[0]["slides"][number]["children"]
 const lora = { ...plainTheme, fonts: { heading: "Lora", body: "Inter" } }

@@ -8,12 +8,12 @@
 \* (`changingWrites`). Once the person has a step and before the first press, another tab may write T or C once,
 \* to 1 or 2, so its value is free to equal one the person left. Once the person has a step, it may delete the
 \* title once, at any time the title stands. A deleted layer keeps its properties, but the deck refuses any write
-\* to them (`missing` in packages/doom/src/apply-edit.ts).
+\* to them (`missing` in packages/doom/src/history/apply-edit.ts).
 \* Edits are numbered from 1 in the order they land. wT, wP and wC name the edit that wrote each property
 \* last, others is the set of the other tab's edits and turned the set of turns that landed, each as bits.
 \* An undo looks at the top step. It puts back the value the step replaced on each property the step wrote
 \* whose last writer is the step or a turn that landed, and whose layer still stands or comes back in the same
-\* undo (`invert` in packages/doom/src/invert.ts). Of a layer the step made it puts back only the parent, which
+\* undo (`invert` in packages/doom/src/history/invert.ts). Of a layer the step made it puts back only the parent, which
 \* deletes it. With none, it takes the step off the stack and answers nothing, as Figma does nothing for an
 \* undo of an edit to a layer someone else deleted. Otherwise it writes a move that puts the title back first
 \* and a delete last. The deck refuses the whole turn if a write reaches a deleted layer, and the step stays on

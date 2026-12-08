@@ -2,13 +2,13 @@
   "check": "checks-doom.md#doom-runs",
   "covers": [
     {
-      "file": "packages/doom/src/apply-edit.ts",
+      "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "guardRun", "write", "protect"],
       "digest": "6b1215eced1f",
       "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
     },
     {
-      "file": "packages/doom/src/invert-run.ts",
+      "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun", "replacedBy"],
       "digest": "c02fc2dc8464",
       "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
@@ -20,7 +20,7 @@
       "blob": "004ae4e2fa68fdcf945ba7c81a66858ac760774c"
     },
     {
-      "file": "packages/doom/src/undo.ts",
+      "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "ac7e84afdc05",
       "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"

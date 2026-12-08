@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { label, measure, plainTheme, spot, words } from "../testing/doom-fixtures-art.js"
-import { doomFromTree, type TreeNode } from "../doom-tree.js"
+import { doomFromTree, type TreeNode } from "../history/doom-tree.js"
 import { layoutProblems, type ProblemRules } from "./layout-problems.js"
 import { strictMeasure } from "../testing/strict-layout.js"
 

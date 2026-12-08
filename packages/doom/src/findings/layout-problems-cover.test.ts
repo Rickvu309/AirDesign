@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
 import { block, label, measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "../doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import type { Geometry } from "../geometry.js"
 import { layoutProblems } from "./layout-problems.js"
 

@@ -12,7 +12,7 @@ import {
   type Edit,
   type Write,
 } from "./index.js"
-import { invert } from "./invert.js"
+import { invert } from "./history/invert.js"
 import { parentLanding, type ParentFate } from "./parent-landing.js"
 import { box, create, ids, land, once, person, place, revOf, sampleDeck } from "./testing/sample-deck.js"
 

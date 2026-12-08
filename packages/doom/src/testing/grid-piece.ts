@@ -1,4 +1,4 @@
-import type { TreeNode } from "../doom-tree.js"
+import type { TreeNode } from "../history/doom-tree.js"
 import { spot, words } from "./doom-fixtures-art.js"
 
 export function gridPiece(name: string, rows: readonly (readonly string[])[], w = 1680): TreeNode {

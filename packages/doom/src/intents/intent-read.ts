@@ -13,7 +13,7 @@ import { slideLookFields } from "../intent-slide-look.js"
 import { idSchema, readAfter, readGroup, readId } from "../intent-ids.js"
 import { type LayerKind, type NodeKind, layerKinds, nodeKinds } from "../kind-fields.js"
 import type { NodeId } from "../ids.js"
-import type { TreeNode } from "../doom-tree.js"
+import type { TreeNode } from "../history/doom-tree.js"
 import {
   type ColorVar,
   type EffectStyleName,

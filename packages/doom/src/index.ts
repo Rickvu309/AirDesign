@@ -1,15 +1,15 @@
 export { wrapDegrees, wrapRotation } from "./angle.js"
-export { applyEdit, countsOf, hasDeck, landEdit } from "./apply-edit.js"
+export { applyEdit, countsOf, hasDeck, landEdit } from "./history/apply-edit.js"
 export { type Arrowhead, arrowhead, isCardinality } from "./arrowhead.js"
 export { bakeLayout, bakeTextLayers } from "./bake-layout.js"
 export { type StaleBinding, staleBindings } from "./bound.js"
 export { accentContrast, accentRatios, brandColor, readableAccent } from "./starts/brand-color.js"
 export { sameValue } from "./changing-writes.js"
 export { namedColor, readColor, resolveColor, sameColor, tinted } from "./color.js"
-export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites } from "./copy-writes.js"
-export { deckNameFollows } from "./deck-name-from-title.js"
+export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites } from "./history/copy-writes.js"
+export { deckNameFollows } from "./history/deck-name-from-title.js"
 export { deckName, deckOf, deckTexts } from "./deck-of.js"
-export { type Grown, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
+export { type Grown, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./history/doom-tree.js"
 export {
   childrenOf,
   deckNode,
@@ -37,7 +37,7 @@ export {
   emptyDoom,
 } from "./doom.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
-export { freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
+export { freedEnds, lostBy, mayLeaveDeck } from "./history/freed-line-ends.js"
 export { type End, type Geometry, lineArrowheads } from "./geometry.js"
 export { fontSamples, graphemes } from "./graphemes.js"
 export { type NodeId, type Rev, nodeId, readNodeId, rev } from "./ids.js"
@@ -62,9 +62,9 @@ export {
 } from "./intents/intent-read.js"
 export { reorderWrites } from "./intents/intent-reorder.js"
 export { resolveRoleTarget } from "./intents/intent-set.js"
-export { type Replaced, type RunEdit, type Undone, readRunEdit, replacedBy } from "./invert-run.js"
+export { type Replaced, type RunEdit, type Undone, readRunEdit, replacedBy } from "./history/invert-run.js"
 export { type NodeKind, lookFieldsOf, nodeKinds } from "./kind-fields.js"
-export { type LandBy, type Landing, land } from "./land.js"
+export { type LandBy, type Landing, land } from "./history/land.js"
 export { kindOf as layerKind } from "./layer-kind.js"
 export { placeArrowheads } from "./layout-arrowheads.js"
 export {
@@ -84,9 +84,9 @@ export { holdsLineEnd } from "./line-end-holder.js"
 export { routeDistance, routeSpots } from "./line-ends.js"
 export { labelStyle, spotAlong } from "./line-label.js"
 export { readLinkAddress } from "./link.js"
-export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
+export { deckPictures, imageAssets, liveClone, slideClone } from "./history/live-clone.js"
 export { liveRuns } from "./live-runs.js"
-export { leavingRoots, returningRoots } from "./lost-ends.js"
+export { leavingRoots, returningRoots } from "./history/lost-ends.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
 export {
   type Matrix,
@@ -117,7 +117,7 @@ export {
   mediaTypeOf,
   mediaTypes,
 } from "./media/media-bytes.js"
-export { moveToSlide } from "./move-to-slide.js"
+export { moveToSlide } from "./history/move-to-slide.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"
 export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./outline.js"
 export {
@@ -180,7 +180,7 @@ export { titleSlideWrites } from "./starts/slide-placeholders.js"
 export { slideGroups } from "./intents/slide-placement.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./starts/slide-starts.js"
 export { solveLayout } from "./solve-layout.js"
-export { type LayerPositions } from "./standing-layers.js"
+export { type LayerPositions } from "./history/standing-layers.js"
 export { type SlideContent, type StartRules } from "./intents/start-rules.js"
 export { strokeDash } from "./stroke-dash.js"
 export { svgToInk } from "./media/svg-clean.js"
@@ -189,7 +189,7 @@ export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.
 export { type Para, type Span, type Text, type TextStyleName, paragraphAligns, textLimits } from "./text.js"
 export { type ThemeProblem } from "./findings/theme-problems.js"
 export { type Theme, parseTheme, textFont } from "./theme.js"
-export { type Pressed, type UndoBy, type Undoable, type Undoing, undo } from "./undo.js"
+export { type Pressed, type UndoBy, type Undoable, type Undoing, undo } from "./history/undo.js"
 export {
   type Misbinding,
   type VariableLayer,
@@ -204,4 +204,4 @@ export {
   resolveVariables,
   themeVariables,
 } from "./variables.js"
-export { onTop, viewOf } from "./view-of.js"
+export { onTop, viewOf } from "./history/view-of.js"

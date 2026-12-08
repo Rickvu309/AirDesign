@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { applyEdit } from "../apply-edit.js"
+import { applyEdit } from "../history/apply-edit.js"
 import { intentWrites } from "./intent-edit.js"
 import { compileIntent } from "./intent-compile.js"
 import type { Intent } from "./intent-read.js"
@@ -9,13 +9,13 @@ import { measure, spot, words } from "../testing/doom-fixtures-art.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 import { childrenOf, propOf } from "../doom-walk.js"
-import type { TreeNode } from "../doom-tree.js"
+import type { TreeNode } from "../history/doom-tree.js"
 import type { Doom, Write } from "../doom.js"
 import { type NodeId, rev } from "../ids.js"
-import { land } from "../land.js"
+import { land } from "../history/land.js"
 import { isRefusal } from "../refusal.js"
 import { ids, person } from "../testing/sample-deck.js"
-import { undo } from "../undo.js"
+import { undo } from "../history/undo.js"
 
 const spotAt = { x: 300, y: 200 }
 

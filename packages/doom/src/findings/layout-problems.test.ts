@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "../testing/problem-rules.js"
 import { block, column, label, measure, plainTheme, row, spot } from "../testing/doom-fixtures-art.js"
-import { type TreeNode, doomFromTree } from "../doom-tree.js"
+import { type TreeNode, doomFromTree } from "../history/doom-tree.js"
 import { layoutProblems, touchedSlides, unmeasuredTexts } from "./layout-problems.js"
 
 const filled = { fills: [{ kind: "solid", color: { var: "accent1" } }] }

@@ -2,7 +2,7 @@
   "check": "checks-undo-frames.md#undo-pending-moves",
   "covers": [
     {
-      "file": "packages/doom/src/apply-edit.ts",
+      "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write", "staysDeleted", "landEdit"],
       "digest": "7f14f10e8939",
       "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"
@@ -14,13 +14,13 @@
       "blob": "20502021a1e7ce108e0e6c7b79a97575b49b83a6"
     },
     {
-      "file": "packages/doom/src/invert.ts",
+      "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
       "digest": "fbe6f374f6b1",
       "blob": "b87ed62844f28718b07ee7b690ef245e274b5585"
     },
     {
-      "file": "packages/doom/src/view-of.ts",
+      "file": "packages/doom/src/history/view-of.ts",
       "names": ["onTop"],
       "digest": "46daca20c33c",
       "blob": "a52f0b8c33d536168c5373fbee0200870dc768d6"

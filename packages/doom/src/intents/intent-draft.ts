@@ -11,10 +11,10 @@ import type { Props } from "../props.js"
 import type { Natural } from "../picture-crop.js"
 import type { PlacementRules } from "./placement-rules.js"
 import { type LookVerb, type NodeKind, unfitField } from "../kind-fields.js"
-import { applyStep } from "../apply-edit.js"
+import { applyStep } from "../history/apply-edit.js"
 import { rev } from "../ids.js"
 import { isRefusal } from "../refusal.js"
-import { onTop } from "../view-of.js"
+import { onTop } from "../history/view-of.js"
 
 export type Values = { readonly [K in PropName]?: Props[K] }
 export type Reading = {

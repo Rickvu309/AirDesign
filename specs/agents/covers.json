@@ -26,7 +26,7 @@
       "blob": "15e086ee619d32a7b187b77778f8bcf9e3620bfa"
     },
     {
-      "file": "packages/doom/src/apply-edit.ts",
+      "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
       "digest": "01c297bd9246",
       "blob": "735268ea111c162f420ec0bbcd62ec58e3fc442d"

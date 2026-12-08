@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { Doom } from "../doom.js"
-import { doomFromTree } from "../doom-tree.js"
+import { doomFromTree } from "../history/doom-tree.js"
 import { childrenOf, parentOf, propOf } from "../doom-walk.js"
 import type { NodeId } from "../ids.js"
 import type { Intent } from "./intent-read.js"

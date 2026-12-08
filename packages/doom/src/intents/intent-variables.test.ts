@@ -1,7 +1,7 @@
 import { expect, it } from "vitest"
 import { deckOf } from "../deck-of.js"
 import type { Doom } from "../doom.js"
-import { doomFromTree } from "../doom-tree.js"
+import { doomFromTree } from "../history/doom-tree.js"
 import { propOf, zeroBox } from "../doom-walk.js"
 import { compileIntents } from "./intent-edit.js"
 import { measureWith } from "../measure.js"
@@ -10,7 +10,7 @@ import { person, theme } from "../testing/sample-deck.js"
 import { minter } from "../testing/agent-fixtures.js"
 import { placement, variables } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
-import { undo } from "../undo.js"
+import { undo } from "../history/undo.js"
 
 const wide = { w: 1920, h: 1080 }
 const standard = { w: 1440, h: 1080 }

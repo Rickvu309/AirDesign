@@ -83,7 +83,7 @@ PersonTypes ==
   /\ UNCHANGED <<pa1, pa2, pb1, pb2, readA, readB, overwrote, mixed, stoppedOther>>
 
 \* execute without runId: one call starts a fresh run, writes x, and stops every run of the
-\* same agent that is still running (guardRun in packages/doom/src/apply-edit.ts).
+\* same agent that is still running (guardRun in packages/doom/src/history/apply-edit.ts).
 AgentStarts(g) ==
   LET r == Fresh(g) IN
   /\ phase[r] = "idle"
