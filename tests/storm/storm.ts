@@ -1,29 +1,43 @@
 import * as doom from "@airdesign/doom"
-import { memoryDoomRemote } from "@airdesign/live"
+import { type DoomRemote, memoryDoomRemote } from "@airdesign/live"
 import { deckName, start } from "./deck.js"
 import { drawsFrom, type Source } from "./draws.js"
-import { agentOf, crowdOf, personKinds, type Person } from "./people.js"
+import { agentKinds, blockKinds, plainAgentKinds, plainKinds, type Mix } from "./operations.js"
+import { ledgerOf, type Ledger } from "./ledger.js"
+import { agentOf, crowdOf, type Person } from "./people.js"
 import {
+  handOverwritten,
   lostEdits,
   redoSkipsDeletedLayer,
-  runUnrestored,
+  runUnrestoredAll,
   shownDiff,
+  shownDiffs,
   skippedMoves,
-  strayChange,
-  unrestored,
+  strayChanges,
+  unrestoredAll,
   type Finding,
   type Made,
+  type Miss,
 } from "./rules.js"
+import { checkLanding, foldSide, rebound, staleIn, staleOn } from "./landing.js"
 import { scheduleOf } from "./schedule.js"
+
+export { operations, type Operation } from "./operations.js"
+
+export { rules } from "./rules.js"
 
 export const actors = ["a", "b", "agent"] as const
 
 export type Actor = (typeof actors)[number]
 
+export type Plant = (edit: doom.Edit, fold: doom.Doom, ledger: Ledger) => doom.Edit
+
 export type Options = {
   readonly source: Source
   readonly steps?: number
   readonly actors?: readonly Actor[]
+  readonly mix?: Mix
+  readonly plant?: Plant
 }
 
 export type Outcome = {
@@ -46,8 +60,10 @@ export async function storm(options: Options): Promise<Outcome> {
   const steps = options.steps ?? defaultSteps
   const cast = new Set(options.actors ?? actors)
   const names = (["a", "b"] as const).filter((name) => cast.has(name))
-  const server = memoryDoomRemote(start)
-  if (!(await server.create({ deck: deckName })).ok) throw new Error("The storm deck could not be created.")
+  const ledger = ledgerOf()
+  const plainMix = options.mix === "plain"
+  const personSlots = plainMix ? plainKinds : 2 * plainKinds + blockKinds
+  const agentSlots = plainMix ? plainAgentKinds : agentKinds
   let step = 0
   let finding: Finding | undefined
   const found = (seen: Omit<Finding, "step">) => {
@@ -57,8 +73,10 @@ export async function storm(options: Options): Promise<Outcome> {
     found(seen)
     throw new Stop()
   }
-  const crowd = crowdOf(schedule, server, names, found)
-  const agent = cast.has("agent") ? agentOf(schedule, server) : undefined
+  const server = watched(schedule.count, memoryDoomRemote(start), ledger, found, options.plant)
+  if (!(await server.create({ deck: deckName })).ok) throw new Error("The storm deck could not be created.")
+  const crowd = crowdOf(schedule, server, names, found, ledger)
+  const agent = cast.has("agent") ? agentOf(schedule, server, ledger) : undefined
   const thrown = (reason: unknown) =>
     found({ rule: "never-throws", detail: String((reason as Error | undefined)?.stack ?? reason) })
   process.on("unhandledRejection", thrown)
@@ -86,13 +104,14 @@ export async function storm(options: Options): Promise<Outcome> {
   }
 
   async function act() {
-    const slots = names.length * personKinds + (agent === undefined ? 0 : 2)
+    const slots = names.length * personSlots + (agent === undefined ? 0 : agentSlots)
     const slot = schedule.draw(slots)
     const choice = schedule.draw(1000)
     schedule.note(`step ${String(step)} act`)
-    const person = crowd.people[Math.floor(slot / personKinds)]
-    if (person === undefined) return agent?.act(choice)
-    crowd.act(person, slot % personKinds, choice, agent?.runs ?? [])
+    const person = crowd.people[Math.floor(slot / personSlots)]
+    if (person === undefined) return agent?.act(choice, slot - names.length * personSlots)
+    const local = slot % personSlots
+    crowd.act(person, local < 2 * plainKinds ? local % plainKinds : local - plainKinds, choice, agent?.runs ?? [])
   }
 
   async function rest() {
@@ -121,6 +140,7 @@ export async function storm(options: Options): Promise<Outcome> {
   }
 
   async function converged(when: string): Promise<doom.Doom> {
+    schedule.count("check-copies-converge")
     const fold = await serverFold()
     for (const person of crowd.people) {
       const page = person.page!
@@ -140,12 +160,13 @@ export async function storm(options: Options): Promise<Outcome> {
         })
       const differs = shownDiff(fold, deck.view())
       if (differs !== undefined)
-        stop({ rule: "copies-converge", detail: `${when}: ${page.name} differs at ${differs}` })
+        stop({ rule: "copies-converge", detail: `${when}: ${page.name} differs at ${differs.detail}` })
     }
     return fold
   }
 
   function nothingLost(fold: doom.Doom) {
+    schedule.count("check-edits-kept")
     for (const person of crowd.people) {
       const told = new Set(person.pages.flatMap((page) => (page.deck?.notices() ?? []).map((notice) => notice.once)))
       const lost = lostEdits(person.tracked, fold.onces, told)
@@ -157,23 +178,57 @@ export async function storm(options: Options): Promise<Outcome> {
     }
   }
 
-  async function foldBefore(once: string, fold: doom.Doom): Promise<doom.Doom | undefined> {
-    const at = fold.onces.get(once)
-    if (at === undefined) return undefined
-    let before = doom.emptyDoom
-    while (before.rev < at - 1) {
-      const log = await server.since({ deck: deckName, rev: before.rev })
+  const replayed = new Map<number, { readonly before: doom.Doom; readonly fold: readonly doom.Write[] }>()
+  let replayedTo = doom.emptyDoom
+
+  async function landingsOf(revs: ReadonlySet<number>) {
+    const last = Math.max(...revs)
+    while (replayedTo.rev < last) {
+      const log = await server.since({ deck: deckName, rev: replayedTo.rev })
       if (!log.ok || log.edits.length === 0) return undefined
       for (const raw of log.edits) {
-        const read = doom.readLanded(raw, before)
+        const read = doom.readLanded(raw, replayedTo)
         if (doom.isRefusal(read)) return undefined
-        if (read.rev >= at) return before
-        const next = doom.applyEdit(before, read)
+        const next = doom.applyEdit(replayedTo, read)
         if (doom.isRefusal(next)) return undefined
-        before = next
+        replayed.set(read.rev, { before: replayedTo, fold: foldSide(replayedTo, next, read) })
+        replayedTo = next
       }
     }
-    return before
+    const found = new Map([...revs].flatMap((rev) => (replayed.has(rev) ? [[rev, replayed.get(rev)!] as const] : [])))
+    return found.size === revs.size ? found : undefined
+  }
+
+  async function landingOf(once: string, fold: doom.Doom) {
+    const at = fold.onces.get(once)
+    const landing = at === undefined ? undefined : (await landingsOf(new Set([at])))?.get(at)
+    if (landing === undefined) throw new Error(`The storm could not read the deck around ${once}.`)
+    return landing
+  }
+
+  const overStale = (miss: Miss, ...folds: doom.Doom[]) => {
+    const stale = folds.map((fold) => staleOn(fold, miss.node, miss.field)).find((each) => each !== undefined)
+    return stale === undefined ? { field: miss.field } : { kind: "over-stale-binding", field: stale.field }
+  }
+
+  function boundHeld(fold: doom.Doom) {
+    schedule.count("check-binding-kept")
+    const stale = staleIn(fold)
+    if (stale !== undefined)
+      stop({
+        rule: "binding-kept",
+        kind: "stale",
+        field: stale.field,
+        detail: `${stale.node}/${stale.field} is ${JSON.stringify(stale.value)}, ${stale.name} is ${JSON.stringify(stale.wanted)}`,
+      })
+  }
+
+  function handKept(fold: doom.Doom) {
+    schedule.count("check-write-kept")
+    for (const landing of ledger.landings) {
+      const lost = handOverwritten(ledger.hand.get(landing.once) ?? [], landing, ledger.landings, fold)
+      if (lost !== undefined) stop({ rule: "write-kept", ...lost })
+    }
   }
 
   async function landedOnce(once: string, fold: doom.Doom): Promise<readonly doom.Write[]> {
@@ -186,10 +241,12 @@ export async function storm(options: Options): Promise<Outcome> {
   async function checkedUndo(person: Person, made: Made | undefined) {
     const before = deckOf(person).view()
     const undone = deckOf(person).undo()
+    if (undone.ok) ledger.undos.add(undone.once)
     schedule.note(`-- probe undo -> ${crowd.resultText(undone)}`)
     await rest()
     if (!undone.ok && undone.reason === "refused") {
       const again = deckOf(person).undo()
+      if (again.ok) ledger.undos.add(again.once)
       schedule.note(`-- probe undo again -> ${crowd.resultText(again)}`)
       await rest()
       if (!again.ok && again.reason === "refused" && again.refused.refused === undone.refused.refused)
@@ -198,14 +255,19 @@ export async function storm(options: Options): Promise<Outcome> {
     if (!undone.ok || made === undefined) return undone
     const after = await serverFold()
     const writes = await landedOnce(made.once, after)
-    const landedOn = await foldBefore(made.once, after)
-    const fromView = unrestored({ ...made, writes }, before, after)
-    const missed =
-      fromView === undefined || landedOn === undefined
-        ? fromView
-        : unrestored({ ...made, before: landedOn, writes }, before, after)
-    if (missed !== undefined) stop({ rule: "undo-restores", detail: `undo of ${made.once} left ${missed}` })
-    schedule.count("probe-undo-restores")
+    const landing = await landingOf(made.once, after)
+    for (const missed of unrestoredAll(
+      { ...made, before: landing.before, writes: [...writes, ...landing.fold] },
+      before,
+      after,
+    ))
+      stop({
+        rule: "undo-restores",
+        ...rebound(after, missed),
+        ...overStale(missed, before, landing.before),
+        detail: `undo of ${made.once} left ${missed.detail}`,
+      })
+    schedule.count("check-undo-restores")
     return undone
   }
 
@@ -220,17 +282,23 @@ export async function storm(options: Options): Promise<Outcome> {
     const undone = await checkedUndo(person, top)
     if (!undone.ok) return
     const redone = deckOf(person).redo()
+    if (redone.ok) ledger.undos.add(redone.once)
     schedule.note(`-- probe redo -> ${crowd.resultText(redone)}`)
     await rest()
     if (redone.ok) {
+      schedule.count("check-undo-redo")
       const undid = await landedOnce(undone.once, deckOf(person).view())
-      const differs = shownDiff(before, deckOf(person).view(), skippedMoves(before, undid))
-      if (differs !== undefined) stop({ rule: "undo-redo", detail: `differs at ${differs}` })
+      for (const differs of shownDiffs(before, deckOf(person).view(), skippedMoves(before, undid)))
+        stop({
+          rule: "undo-redo",
+          ...overStale(differs, before),
+          detail: `differs at ${differs.detail}`,
+        })
       return
     }
     if (!redoSkipsDeletedLayer(before, await landedOnce(undone.once, await serverFold())))
       stop({ rule: "undo-redo", detail: `redo after undo answered ${crowd.resultText(redone)}` })
-    schedule.count("probe-redo-skips-deleted-layer")
+    schedule.count("check-undo-redo-skips-deleted-layer")
   }
 
   async function reloadProbe(person: Person) {
@@ -238,18 +306,22 @@ export async function storm(options: Options): Promise<Outcome> {
     crowd.leave(person, "reload")
     schedule.note(`-- probe reload ${person.name}`)
     await rest()
+    schedule.count("check-reload-keeps")
     const differs = shownDiff(shown, deckOf(person).view())
-    if (differs !== undefined) stop({ rule: "reload-keeps", detail: `differs at ${differs}` })
+    if (differs !== undefined) stop({ rule: "reload-keeps", detail: `differs at ${differs.detail}` })
   }
 
   async function runProbe(person: Person, fold: doom.Doom, runs: readonly string[]) {
     const run = runs.find((name) => fold.runs.get(name)?.undone !== true)
     if (run === undefined || server.run === undefined) return
     const answer = await server.run({ deck: deckName, run })
+    const landed = answer.ok ? (answer.edits as doom.RunEdit[]) : []
+    const landings = await landingsOf(new Set(landed.map((edit) => edit.rev)))
+    if (landings === undefined) throw new Error(`The storm could not read the deck around ${run}.`)
+    const folded = landed.map((edit) => landings.get(edit.rev)!)
     const written = new Set<string>()
-    if (answer.ok)
-      for (const edit of answer.edits as doom.Landed[])
-        for (const write of edit.writes) written.add(`${write.node}/${write.prop}`)
+    for (const [at, edit] of landed.entries())
+      for (const write of [...edit.writes, ...folded[at]!.fold]) written.add(`${write.node}/${write.prop}`)
     const pending = deckOf(person).undoRun(run)
     schedule.note(`-- probe undo run ${run}`)
     await rest()
@@ -257,18 +329,35 @@ export async function storm(options: Options): Promise<Outcome> {
     schedule.note(`-- probe undo run -> ${crowd.resultText(result)}`)
     if (!result.ok) return
     const after = await converged("after the run's undo")
-    const stray = strayChange(fold, after, written)
-    if (stray !== undefined) stop({ rule: "run-undo-own", detail: `${run} changed ${stray}` })
+    schedule.count("check-run-undo-own")
+    for (const stray of strayChanges(fold, after, written))
+      stop({
+        rule: "run-undo-own",
+        ...overStale(stray, fold),
+        detail: `${run} changed ${stray.detail}`,
+      })
     const edits = answer.ok
-      ? (answer.edits as doom.RunEdit[]).map((edit, at) => ({
+      ? landed.map((edit, at) => ({
           ...edit,
-          replaced: answer.replaced[at] as doom.Replaced[],
+          replaced: [
+            ...(answer.replaced[at] as doom.Replaced[]),
+            ...folded[at]!.fold.map(({ node }) => ({
+              node,
+              key: "bound" as const,
+              value: doom.propOf(folded[at]!.before.nodes.get(node), "bound") ?? null,
+              rev: folded[at]!.before.revs.get(node)?.get("bound") ?? null,
+            })),
+          ],
         }))
       : []
     const log = await server.since({ deck: deckName, rev: edits[0] === undefined ? fold.rev : edits[0].rev - 1 })
-    const missed = runUnrestored(edits, result, log.ok ? (log.edits as doom.Landed[]) : [], fold, after)
-    if (missed !== undefined) stop({ rule: "run-undo-restores", detail: `${run}: ${missed}` })
-    schedule.count("probe-run-undo-restores")
+    for (const missed of runUnrestoredAll(edits, result, log.ok ? (log.edits as doom.Landed[]) : [], fold, after))
+      stop({
+        rule: "run-undo-restores",
+        ...overStale(missed, fold),
+        detail: `${run}: ${missed.detail}`,
+      })
+    schedule.count("check-run-undo-restores")
   }
 
   try {
@@ -286,6 +375,8 @@ export async function storm(options: Options): Promise<Outcome> {
     await rest()
     let fold = await converged("after the storm")
     nothingLost(fold)
+    handKept(fold)
+    boundHeld(fold)
     const first = crowd.people[0]
     const last = crowd.people.at(-1)
     if (first !== undefined) {
@@ -315,5 +406,33 @@ export async function storm(options: Options): Promise<Outcome> {
     trace: schedule.trace,
     steps: step,
     counts: schedule.counts,
+  }
+}
+
+function watched(
+  count: (name: string) => void,
+  server: DoomRemote,
+  ledger: Ledger,
+  found: (seen: Omit<Finding, "step">) => void,
+  plant: Plant | undefined,
+): DoomRemote {
+  return {
+    ...server,
+    edit(sent) {
+      const before = server.open({ deck: sent.deck })
+      const planted =
+        plant === undefined
+          ? undefined
+          : before.then((was) => (was.ok ? { ...sent, edit: plant(sent.edit, was.fold, ledger) } : sent))
+      const answer = planted === undefined ? server.edit(sent) : planted.then((body) => server.edit(body))
+      const after =
+        planted === undefined ? server.open({ deck: sent.deck }) : answer.then(() => server.open({ deck: sent.deck }))
+      const body = planted ?? Promise.resolve(sent)
+      return Promise.all([before, answer, after, body]).then(([was, landed, now, edited]) => {
+        if (landed.ok && was.ok && now.ok && now.fold.rev > was.fold.rev)
+          checkLanding(count, ledger, edited.edit, now.fold.rev, was.fold, now.fold, found)
+        return landed
+      })
+    },
   }
 }

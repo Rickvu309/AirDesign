@@ -4,8 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
-import { commitVariable } from "../../scripts/property-seed.mjs"
-import { commitOf, failureLine, firstSeed, main, parseArguments, readReplay, UsageError } from "./storm.mjs"
+import { failureLine, fixedSeeds, main, parseArguments, readReplay, ruleOf, traceLine, UsageError } from "./storm.mjs"
 
 const entry = path.join(import.meta.dirname, "storm.mjs")
 const out = fs.mkdtempSync(path.join(os.homedir(), ".cache", "storm-test-"))
@@ -32,6 +31,8 @@ test("reads each option and refuses what cannot be run", () => {
   assert.equal(parseArguments(["--seed", "12", "--trace"]).seed, 12)
   assert.equal(parseArguments(["--minutes", "10", "--seeds", "5"]).minutes, 10)
   assert.equal(parseArguments(["--minutes", "0.5"]).minutes, 0.5)
+  assert.equal(parseArguments(["--mix", "plain", "--seed", "3"]).mix, "plain")
+  assert.equal(parseArguments(["--fault", "stale-width", "--trace"]).fault, "stale-width")
   for (const wrong of [
     ["--seeds"],
     ["--seeds", "many"],
@@ -41,8 +42,13 @@ test("reads each option and refuses what cannot be run", () => {
     ["--seed", "1", "--replay", "x.json"],
     ["--seed", "1", "--minutes", "2"],
     ["--from", "3", "--seed", "4"],
+    ["--from", "3"],
     ["--trace"],
     ["--replay"],
+    ["--fault"],
+    ["--mix", "both"],
+    ["--mix", "plain", "--fault", "x"],
+    ["--fault", "x", "--seed", "2"],
     ["--loud"],
   ])
     assert.throws(() => parseArguments(wrong), UsageError, wrong.join(" "))
@@ -65,6 +71,7 @@ test("answers a usage mistake with one line and exit 2, as text or JSON", async 
 test("a failure line names the check for a fault already on main", () => {
   const line = failureLine({
     rule: "undo-restores",
+    mix: "blocks",
     seed: 42,
     step: 200,
     detail: "undo of a1-1 left w:4/fills",
@@ -72,20 +79,60 @@ test("a failure line names the check for a fault already on main", () => {
     file: "f.json",
   })
   assert.match(line, /fault already on main: pnpm storm --seed 42 in a checkout of origin\/main/)
+  assert.match(
+    failureLine({ rule: "edits-kept", mix: "plain", seed: 3, step: 9, detail: "", sameAs: 2 }),
+    /pnpm storm --mix plain --seed 3/,
+  )
 })
 
-test("picks its first seed from the commit, the way property tests do", () => {
-  assert.equal(commitOf({ [commitVariable]: "abc" }), "abc")
+test("names a fault by rule, kind and field, and each way a saved trace can change", () => {
+  assert.equal(ruleOf({ rule: "undo-restores" }), "undo-restores")
   assert.equal(
-    commitOf({}, () => {
-      throw new Error("no git")
-    }),
-    "",
+    ruleOf({ rule: "write-kept", kind: "call-then-redraw", field: "opacity" }),
+    "write-kept/call-then-redraw on opacity",
   )
-  assert.equal(firstSeed(""), 1)
-  assert.equal(firstSeed("abc"), firstSeed("abc"))
-  assert.notEqual(firstSeed("abc"), firstSeed("abd"))
-  assert.ok(firstSeed("abc") >= 0)
+  const fixed = traceLine({ id: "stale-width", as: "fixed" })
+  assert.match(
+    fixed,
+    /^fixed stale-width: .*looks fixed\..* move the entry from "tracked" to "fixed" with the same trace/,
+  )
+  assert.doesNotMatch(fixed, /delete/)
+  assert.match(fixed, /storm --fault stale-width --trace.*origin\/main.*shrink a new trace/)
+  const failing = traceLine({ id: "stale-width", as: "fixed" }, { failing: true })
+  assert.match(failing, /^stopped stale-width: .*also broke a rule.*Fix those first/)
+  assert.doesNotMatch(failing, /Move the entry/)
+  const other = traceLine({
+    id: "stale-width",
+    as: "other",
+    wanted: "binding-kept/stale on box.w at step 30",
+    finding: { rule: "copy-keeps-source", step: 30, detail: "b3-1: g:2 missing" },
+  })
+  assert.match(
+    other,
+    /now breaks copy-keeps-source at step 30 instead of binding-kept\/stale on box\.w at step 30.*compare pnpm storm --fault stale-width with origin\/main before you touch the entry/,
+  )
+  assert.match(
+    traceLine({
+      id: "look-then-data",
+      as: "again",
+      finding: { rule: "write-kept", kind: "look-then-data", step: 22, detail: "" },
+    }),
+    /^back look-then-data: a trace whose fault was fixed fails again/,
+  )
+})
+
+test("keeps a fixed list of clean seeds for ci and the gate, and hunts from a random seed it prints", async () => {
+  for (const mix of ["blocks", "plain"]) {
+    assert.ok(fixedSeeds[mix].length > 0, mix)
+    assert.equal(new Set(fixedSeeds[mix]).size, fixedSeeds[mix].length, mix)
+  }
+  const hunt = await captured(["--seeds", "1", "--mix", "plain", "--json"])
+  const printed = JSON.parse(hunt.text)
+  assert.equal(hunt.status, 0, hunt.text)
+  assert.ok(Number.isSafeInteger(printed.from))
+  let text = ""
+  await main(["--seeds", "1", "--mix", "plain", "--out", out], { write: (chunk) => (text += chunk), draw: () => 77 })
+  assert.match(text, /seeds from 77 \(hunt; pnpm storm --from 77 runs the same seeds\)/)
 })
 
 test("reads a saved replay or a bare list of draws, and refuses anything else", () => {
@@ -103,11 +150,12 @@ test("runs seeds on the real edit path and gives the same trace for one seed twi
   const run = storm("--seeds", "8", "--from", "1", "--json")
   assert.equal(run.status, 0, run.stdout + run.stderr)
   const result = JSON.parse(run.stdout)
-  assert.equal(result.seeds, 8)
+  assert.equal(result.seeds, 16)
+  assert.deepEqual(Object.keys(result.runs), ["blocks", "plain"])
+  assert.deepEqual(result.traces.broken, [])
+  assert.ok(result.traces.replayed > 0)
   assert.equal(result.from, 1)
   assert.deepEqual(result.failures, [])
-  assert.equal(result.picked, false)
-  assert.doesNotMatch(storm("--seeds", "1", "--from", "1").stdout, /picked by commit/)
   const once = JSON.parse(storm("--seed", "5", "--json").stdout)
   const again = JSON.parse(storm("--seed", "5", "--json").stdout)
   assert.match(once.hash, /^[0-9a-f]{12}$/)
@@ -123,7 +171,7 @@ test("replays the saved draws of a seed to the same trace", () => {
   assert.equal(replayed.draws, seeded.draws)
 })
 
-test("the gate runs storm when the edit path changes, and ci runs it with the source part", async () => {
+test("the gate runs the fixed storm set when the edit path or the blocks it draws change, and ci runs all of it with the source part", async () => {
   const { checkSteps } = await import("../../scripts/check-steps.mjs")
   const chosen = (packages) =>
     checkSteps
@@ -132,7 +180,13 @@ test("the gate runs storm when the edit path changes, and ci runs it with the so
       .map(([name]) => name)
   assert.ok(chosen(["packages/live"]).includes("storm"))
   assert.ok(chosen(["packages/doom"]).includes("storm"))
-  assert.ok(!chosen(["packages/taste", "apps/web"]).includes("storm"))
+  assert.ok(chosen(["packages/taste"]).includes("storm"))
+  assert.ok(!chosen(["packages/agent", "apps/web"]).includes("storm"))
+  const gated = checkSteps
+    .affectedGateStages({ tests: [], tooling: [], packages: ["packages/taste"] })
+    .flat()
+    .find(([name]) => name === "storm")
+  assert.deepEqual(gated[2], ["tooling/storm/storm.mjs"])
   const source = checkSteps
     .stagesFor("source", true)
     .flat()

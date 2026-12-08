@@ -58,3 +58,17 @@ test("treats trailing zeros as absent, since a missing draw is a zero", () => {
   assert.deepEqual(withoutTrailingZeros([0, 3, 0, 0]), [0, 3])
   assert.deepEqual(withoutTrailingZeros([0, 0]), [])
 })
+
+test("keeps only candidates that break the same rule in the same way", async () => {
+  const run = async ({ draws, steps }) => {
+    const used = draws.slice(0, steps)
+    const kind = used.includes(9) ? "look-then-data" : used.includes(7) ? "call-then-redraw" : undefined
+    return { draws: used, finding: kind === undefined ? undefined : { rule: "write-kept", kind } }
+  }
+  const small = await shrink({
+    run,
+    failed: { draws: [7, 3, 9], steps: 3, actors: ["a"], finding: { rule: "write-kept", kind: "look-then-data" } },
+  })
+  assert.deepEqual(small.draws, [9])
+  assert.deepEqual(small.finding, { rule: "write-kept", kind: "look-then-data" })
+})
