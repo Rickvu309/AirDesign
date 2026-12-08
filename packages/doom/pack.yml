@@ -54,7 +54,7 @@ door:
     src/land.ts: [LandBy, Landing, land]
     src/layer-kind.ts: [kindOf as layerKind]
     src/layout-arrowheads.ts: [placeArrowheads]
-    src/layout-problems.ts:
+    src/findings/layout-problems.ts:
       [
         LayoutProblem,
         MissingGlyphs,
@@ -98,7 +98,7 @@ door:
     src/path-segments.ts: [PathSegment, pathSegments]
     src/picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides]
     src/picture-fit.ts: [pictureFit]
-    src/picture-problems.ts: [PictureProblem, pictureProblems]
+    src/findings/picture-problems.ts: [PictureProblem, pictureProblems]
     src/place-slide.ts: [Bounds, Corners, PlacedBox, placeBox]
     src/redact/placeholder-words.ts: [Draw, PlaceholderVocabulary]
     src/placement-rules.ts: [PlacementRules]
@@ -124,7 +124,7 @@ door:
     src/text-faces.ts: [Face, FaceNeeds, doomFaces]
     src/text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
     src/text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, textLimits]
-    src/theme-problems.ts: [ThemeProblem]
+    src/findings/theme-problems.ts: [ThemeProblem]
     src/theme.ts: [Theme, parseTheme, textFont]
     src/undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
     src/variables.ts:

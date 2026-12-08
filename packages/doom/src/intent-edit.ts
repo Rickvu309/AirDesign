@@ -14,7 +14,7 @@ import { measureWith } from "./measure.js"
 import { isRefusal } from "./refusal.js"
 import type { Author, Edit, Doom, Write } from "./doom.js"
 import { onTop } from "./view-of.js"
-import { type ThemeProblem, themeProblems } from "./theme-problems.js"
+import { type ThemeProblem, themeProblems } from "./findings/theme-problems.js"
 
 export type AddedNode = { readonly id: NodeId; readonly change: number; readonly kind: string }
 export type IntentEdit = {

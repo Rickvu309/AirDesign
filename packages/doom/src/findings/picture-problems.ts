@@ -1,10 +1,10 @@
-import { propOf } from "./doom-walk.js"
-import type { Doom } from "./doom.js"
-import { type NodeId, readNodeId } from "./ids.js"
-import type { Natural } from "./picture-crop.js"
+import { propOf } from "../doom-walk.js"
+import type { Doom } from "../doom.js"
+import { type NodeId, readNodeId } from "../ids.js"
+import type { Natural } from "../picture-crop.js"
 import type { ProblemRules } from "./layout-problems.js"
-import type { ImagePaint } from "./paint.js"
-import type { Resolved } from "./resolved.js"
+import type { ImagePaint } from "../paint.js"
+import type { Resolved } from "../resolved.js"
 
 export type PictureProblem = { readonly node: NodeId } & (
   | { readonly code: "missing-image" }
