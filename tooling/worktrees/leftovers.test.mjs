@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { clusterIdle, evidenceIdle, findLeftovers, removeLeftovers } from "./leftovers.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "leftovers-"))
 const children = []

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { deployBranch } from "../tooling/deploy/deploy-commit.mjs"
+import { deployBranch } from "../deploy/deploy-commit.mjs"
 
 const hours = 60 * 60 * 1000
 
@@ -472,7 +472,7 @@ export const bringMainUp = ({ root, base = "origin/main" }) => {
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
   const onCi = process.env.CI === "true" || process.env.CI === "1"
   if (!onCi) {
-    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
+    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..")
     removeStale({ root })
     removeStaleBranches({ root })
     warnStashes({ root })

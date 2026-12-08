@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { packOf } from "ts-packwerk"
-import { detachedRun } from "../../scripts/detach.mjs"
+import { detachedRun } from "../worktrees/detach.mjs"
 import { changedOnBranch, conflictsWithMain, currentBranch, dirtyFiles, succeeds } from "../../scripts/land-git.mjs"
 import { checkSlots, machineLockFolder } from "../../scripts/machine-lock.mjs"
 

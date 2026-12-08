@@ -31,7 +31,7 @@ import { branchBodyFaults, leadFaults } from "./pr-body.mjs"
 import { baseFault } from "./pull-base.mjs"
 import { editLines, editPull, pullEdits } from "./pull-edit.mjs"
 import { restoredLimit, staleFault, staleFiles } from "./stale-tree.mjs"
-import { sweepPull } from "./sweep.mjs"
+import { sweepPull } from "../tooling/worktrees/sweep.mjs"
 import { titleAdvice, titleLimit, titleVerdict } from "./title.mjs"
 
 const valueFlags = ["--pr", "--title", "--body-file"]

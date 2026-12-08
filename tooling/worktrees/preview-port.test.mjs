@@ -3,15 +3,15 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { createServer } from "node:http"
 import os from "node:os"
 import path from "node:path"
-import config from "../playwright.config.ts"
+import config from "../../playwright.config.ts"
 import {
   previewOrigin,
   previewPortLine,
   previewPortName,
   previewPortPattern,
   startingPort,
-} from "../tests/browser/preview-port.ts"
-import { startPreview } from "../tests/browser/preview-server.mjs"
+} from "../../tests/browser/preview-port.ts"
+import { startPreview } from "../../tests/browser/preview-server.mjs"
 
 const hold = (port) =>
   new Promise((resolve, reject) => {

@@ -3,7 +3,7 @@ const toolFiles = new Set([
   "scripts/areas.json",
   "scripts/areas.mjs",
   "scripts/ci-failure-report.mjs",
-  "scripts/detach.mjs",
+  "tooling/worktrees/detach.mjs",
   "scripts/failed-tests.mjs",
   "scripts/github-read.mjs",
   "scripts/job-logs.mjs",
@@ -21,7 +21,7 @@ const toolFiles = new Set([
   "scripts/red-main-revert.mjs",
   "scripts/red-main-verdict.mjs",
   "scripts/red-main.sh",
-  "scripts/worktrees.mjs",
+  "tooling/worktrees/worktrees.mjs",
 ])
 const judgeFolders = [".github/workflows/", ".github/actions/", "scripts/", "tooling/"]
 const speedBudgetFile = "tests/browser/editor-speed-budget.ts"

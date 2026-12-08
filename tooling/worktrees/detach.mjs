@@ -142,7 +142,7 @@ export const usage = "usage: pnpm detach <script> [args]   or   pnpm detach --wa
 
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const [first, ...rest] = process.argv.slice(2)
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "..", "..")
   const say = (line) => console.log(line)
   if (first === "--run") runAndRecord(rest[0], rest.slice(1))
   else if (first === "--wait" && rest.length === 0) process.exit(await waitDetached({ root, say }))
