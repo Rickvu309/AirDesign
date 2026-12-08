@@ -84,7 +84,7 @@ const decodedKinds = {
     fit: "fit",
     make: async () =>
       Buffer.from(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><style>.a{fill:#1f5fbf}.b{fill:#f2a900;opacity:.8}</style><rect class="a" width="400" height="300"/><circle class="b" cx="200" cy="150" r="110"/><rect x="60" y="230" width="280" height="30" rx="6" style="fill:#ffffff"/></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><style>.a{fill:rgb(31,95,191)}.b{fill:rgb(242,169,0);opacity:.8}</style><rect class="a" width="400" height="300"/><circle class="b" cx="200" cy="150" r="110"/><rect x="60" y="230" width="280" height="30" rx="6" style="fill:rgb(255,255,255)"/></svg>`,
       ),
   },
   jpg: {

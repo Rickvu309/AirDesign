@@ -83,7 +83,7 @@ describe("the server paints a slide when no tab can", () => {
     const { fold, slide } = deckOf(
       Array.from({ length: pictureLimits.layers + 1 }, (_, at) => ({
         type: "shape",
-        props: { box: box(at % 1900, 10, 10, 10), fills: [{ kind: "solid", color: "#336699" }] },
+        props: { box: box(at % 1900, 10, 10, 10), fills: [{ kind: "solid", color: { var: "accent1" } }] },
       })),
     )
     const started = performance.now()
@@ -122,7 +122,9 @@ describe("the server paints a slide when no tab can", () => {
 
   it("stops a slide whose painter grows past its memory, and a painter that runs out of heap", async () => {
     const pictures = painter({ ms: 120_000 })
-    const huge = await sharp({ create: { width: 6_000, height: 6_000, channels: 3, background: "#336699" } })
+    const huge = await sharp({
+      create: { width: 6_000, height: 6_000, channels: 3, background: { r: 51, g: 102, b: 153 } },
+    })
       .png()
       .toBuffer()
     const names = Array.from({ length: 12 }, (_, at) => String(at).padStart(64, "a"))
@@ -172,7 +174,7 @@ describe("the server paints a slide when no tab can", () => {
     const red = path.join(folder, "red.png")
     writeFileSync(
       red,
-      await sharp({ create: { width: 200, height: 100, channels: 3, background: "#ff0000" } })
+      await sharp({ create: { width: 200, height: 100, channels: 3, background: { r: 255, g: 0, b: 0 } } })
         .png()
         .toBuffer(),
     )
@@ -234,7 +236,12 @@ describe("the server paints a slide when no tab can", () => {
       { w: 1_080, h: 1_920 },
     ]) {
       const { fold, slide } = deckOf(
-        [{ type: "shape", props: { box: box(0, 0, size.w, size.h), fills: [{ kind: "solid", color: "#336699" }] } }],
+        [
+          {
+            type: "shape",
+            props: { box: box(0, 0, size.w, size.h), fills: [{ kind: "solid", color: { var: "accent1" } }] },
+          },
+        ],
         size,
       )
       const { info } = await pixels(
