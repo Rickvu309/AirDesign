@@ -18,7 +18,7 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Definition Direction Doom
+    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies DeckDefinitions Definition Direction Doom
     Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
     InstanceFault Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Layer LayerPositions Layout
     LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType MissingGlyphs Natural Node NodeId
@@ -29,7 +29,7 @@ it("hands other packs only the Doom names they import", () => {
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
-    copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckPictures deckTexts descendantsOf
+    copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionLimits descendantsOf
     doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom expand familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal labelStyle land
@@ -51,7 +51,7 @@ it("hands other packs only the Doom names they import", () => {
 
 it("hands tests and the bench the Doom names only they import, behind @airdesign/doom/testing", () => {
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
-    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentReadFixture board boardDeckIntents boxMatrix colorVars
+    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentReadFixture applyDefining board boardDeckIntents boxMatrix colorVars
     compileIntent compileIntents corpus defaults elementsOnDeck foldToJson freeLineEnds invert invertRun logoCorpus notesText placeSlide
     placement privacyCorpus seededDraw sharedFoldJson slideOf starts testTheme themeProblems variableCategories`.split(
       /\s+/,
