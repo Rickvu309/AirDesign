@@ -6,11 +6,31 @@ import { defineConfig } from "vite"
 
 const root = path.resolve(import.meta.dirname, "../..")
 const deckView = path.resolve(import.meta.dirname, "deck-view.html")
+const tasteCatalog = `${root}/packages/taste/dist/src/catalog`
+const fullBlockList = /\/packages\/taste\/dist\/src\/catalog\/(block-list|block-names|by-need\/[^/]+)\.js$/
+const blockChunk =
+  /\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.json$|\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.js$/
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: "blocks-on-demand",
+      enforce: "pre",
+      resolveId(source, importer) {
+        if (source !== "./block-names.js" || importer?.startsWith(`${tasteCatalog}/`) !== true) return
+        return path.join(tasteCatalog, "block-names-on-demand.js")
+      },
+      generateBundle(_options, bundle) {
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type !== "chunk") continue
+          const full = Object.keys(chunk.modules).find((id) => fullBlockList.test(id))
+          if (full !== undefined)
+            this.error(`${chunk.fileName} holds ${path.relative(root, full)}: the browser loads blocks on demand`)
+        }
+      },
+    },
     {
       name: "package-source-maps",
       apply: "build",
@@ -72,6 +92,13 @@ export default defineConfig({
       input: {
         index: path.resolve(import.meta.dirname, "index.html"),
         "deck-view": deckView,
+      },
+      output: {
+        chunkFileNames: ({ facadeModuleId }) => {
+          const named = blockChunk.exec(facadeModuleId ?? "")
+          const block = named?.[1] ?? named?.[2]
+          return block === undefined ? "assets/[name]-[hash].js" : `assets/block-${block}-[hash].js`
+        },
       },
     },
   },

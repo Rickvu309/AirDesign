@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { styleOf, styles } from "@airdesign/taste"
 import { fontFamily } from "@airdesign/fonts"
 import { fontsFor } from "@airdesign/render"
-import { useEffect } from "react"
+import { useEffect, useId } from "react"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { designCopy } from "@/copy/design-copy"
 import { cn } from "@/lib/class-names"
@@ -55,18 +55,22 @@ function ThemeThumbnail({ theme, compact = false }: { readonly theme: doom.Theme
 
 export function ThemePicker({
   theme,
+  loading,
   onChoose,
 }: {
   readonly theme: doom.Theme
+  readonly loading: boolean
   readonly onChoose: (id: string) => void
 }) {
   useServedFaces()
   const current = styleOf(theme)?.style
   const name = current?.name ?? designCopy.customTheme
+  const pendingId = useId()
   return (
     <DesignSection title={designCopy.theme}>
       <Select
         modal={false}
+        disabled={loading}
         value={current?.id ?? null}
         onValueChange={(id) => {
           if (id !== null) onChoose(id)
@@ -74,6 +78,7 @@ export function ThemePicker({
       >
         <SelectTrigger
           aria-label={designCopy.chooseTheme(name)}
+          aria-describedby={loading ? pendingId : undefined}
           className="w-full rounded-[var(--shape-control)] border-line bg-background px-2 text-[length:var(--panel-control-size)] hover:bg-muted data-placeholder:text-foreground data-popup-open:bg-muted data-[size=default]:h-9"
         >
           <SelectValue className="min-w-0 gap-2">
@@ -85,6 +90,11 @@ export function ThemePicker({
           alignItemWithTrigger={false}
           className="overscroll-contain text-[length:var(--panel-control-size)] outline-none"
         >
+          {loading ? (
+            <p aria-hidden="true" className="px-2 py-1.5 text-xs text-muted-foreground">
+              {designCopy.themeBlocksPending}
+            </p>
+          ) : null}
           <SelectGroup>
             {themes.map(({ id, name, theme }) => (
               <SelectItem
@@ -102,6 +112,9 @@ export function ThemePicker({
           </SelectGroup>
         </SelectContent>
       </Select>
+      <p id={pendingId} role="status" className="mt-1.5 text-xs text-muted-foreground empty:sr-only">
+        {loading ? designCopy.themeBlocksPending : null}
+      </p>
     </DesignSection>
   )
 }

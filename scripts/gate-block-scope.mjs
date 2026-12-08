@@ -5,6 +5,7 @@ import { worktreeFiles } from "../tooling/shared/git-files.mjs"
 const taste = "packages/taste/"
 const sources = `${taste}src/`
 const registry = `${sources}catalog/by-need/`
+const loaders = `${sources}catalog/block-loaders.ts`
 const measures = `${sources}testing/measures/`
 const fixtures = `${sources}testing/fixtures/`
 const card = /^packages\/taste\/files\/cards\/([\w-]+)\.json$/
@@ -44,7 +45,7 @@ export const blockScopeFor = (root, changed) => {
     const shared = code.some(
       ([file, source]) =>
         !file.startsWith(`${sources}blocks/${block}/`) &&
-        ![list, `${measures}by-need/${need}.ts`, `${fixtures}by-need/${need}.ts`].includes(file) &&
+        ![list, loaders, `${measures}by-need/${need}.ts`, `${fixtures}by-need/${need}.ts`].includes(file) &&
         !file.endsWith(".test.ts") &&
         reference.test(source),
     )

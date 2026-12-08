@@ -21,7 +21,7 @@ import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
 import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
-import { intentWrites } from "../deck-session/index"
+import { intentWrites, useDeckBlocks } from "../deck-session/index"
 import { deckColors, templateColors } from "./design-palette"
 import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
@@ -82,6 +82,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   useServedFaces()
   const { deck, client, slide, selection, onSelection } = props
   const { view, colors, slides } = usePanelView(client, slide)
+  const blocks = useDeckBlocks(client)
   const ids = selection.ids.filter((id) => view.nodes.has(id))
   const painted = useDoomSlide(view, slide, 1)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
@@ -129,9 +130,10 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
               <ThemePicker
                 key={section}
                 theme={theme}
+                loading={blocks.loading}
                 onChoose={(id) => {
                   const next = style(id)?.theme
-                  if (next === undefined) return
+                  if (next === undefined || blocks.held()) return
                   const compiled = intentWrites(client.view(), [{ op: "variables", theme: next }], {
                     mint: client.mint,
                   })
@@ -182,6 +184,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const readable = brandHex === undefined ? undefined : readableAccent(brandHex, theme)
   const brand = readable === theme.colors.accent1.toLowerCase() ? undefined : readable
   const applyAccent = (accent: doom.Hex) => {
+    if (blocks.held()) return
     const compiled = intentWrites(client.view(), [{ op: "variables", colors: { accent1: accent } }], {
       mint: client.mint,
     })
@@ -209,7 +212,11 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
           : (name) => client.push([{ node: only, prop: "name", value: name }])
       }
       picture={pictured?.kind === "image" ? <PicturePreview src={shownPicture?.url ?? null} /> : null}
-      afterPicture={brand === undefined ? null : <BrandColor color={brand} onApply={() => applyAccent(brand)} />}
+      afterPicture={
+        brand === undefined ? null : (
+          <BrandColor color={brand} loading={blocks.loading} onApply={() => applyAccent(brand)} />
+        )
+      }
       titleActions={
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }

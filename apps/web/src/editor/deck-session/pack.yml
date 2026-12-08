@@ -4,6 +4,7 @@ enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
+    deck-blocks.ts: [useDeckBlocks]
     deck-name-edit.ts: [deckName, renameDeck]
     deck-title-edit.tsx: [DeckTitleEdit]
     design-media.ts: [storePicture, useShownPicture]
@@ -29,5 +30,5 @@ door:
     use-media-flush.ts: [flushPictures, useMediaFlush]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
-max_public_names: 60
-max_lines: 1909
+max_public_names: 67
+max_lines: 2165
