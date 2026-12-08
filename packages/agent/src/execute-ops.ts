@@ -1,4 +1,3 @@
-import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
 import {
   block,
@@ -13,19 +12,16 @@ import {
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { balancedBoxes, knowPictures } from "./balance-logos.js"
 import { blockFreeBox } from "./block-free-box.js"
-import { brandAccents, brandEntries } from "./brand-accents.js"
 import { planImages } from "./plan-images.js"
 import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
-import { readAnswer, themeValues } from "./deck-read.js"
 import { withCatalogFonts } from "./font-names.js"
 import { blockIconRefusal, withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
-import { listed } from "./problems-answer.js"
 import { pasteBox, readPaste } from "./kit-paste.js"
-import { laidOnce, readNodes } from "./read-nodes.js"
+import { laidOnce } from "./read-nodes.js"
 import {
   imageName,
   imageProblem,
@@ -39,8 +35,7 @@ import {
 } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { targeted, type OperationContext } from "./operation.js"
-import { styleChoice } from "./style-choice.js"
-import { kindWords, operationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
+import { operationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
   readonly opened: Opened
@@ -375,69 +370,8 @@ async function copy(plan: Plan, op: number, fields: Readonly<Record<string, unkn
   return roots(plan, await step(plan, op, "copy", { op: "paste", parent: parent.id, ...paste }))
 }
 
-async function variables(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  const { style: requested, variant, colors, ...look } = fields
-  const chosen = styleChoice(requested, variant)
-  if ("refusal" in chosen) stop(plan, op, "variables", chosen.refusal)
-  const { plain, brands } = brandEntries(colors)
-  const onlyBrands = brands.length > 0 && Object.keys(plain as object).length === 0
-  const asked = { ...look, ...(colors === undefined || onlyBrands ? {} : { colors: plain }) }
-  if (Object.keys(asked).length > 0 || chosen.theme !== undefined)
-    await compile(plan, op, "variables", { ...asked, ...(chosen.theme === undefined ? {} : { theme: chosen.theme }) })
-  if (brands.length > 0) {
-    const find = (name: string, field: string) => fetched(plan, op, "variables", [name], field)
-    const made = await brandAccents(brands, doom.deckOf(plan.view).theme, find)
-    if (!made.ok) stop(plan, op, "variables", made.refusal)
-    await compile(plan, op, "variables", { colors: made.accents })
-  }
-  const { theme, size } = doom.deckOf(plan.view)
-  const named = Object.entries(variablesOf(theme, size)).filter(([name]) => !(name in doom.oldVariableNames))
-  return { ...themeValues(theme), ...Object.fromEntries(named) }
-}
-
 function viewed(plan: Plan): Opened {
   return { ok: true, deck: plan.opened.deck, rev: plan.opened.rev, fold: plan.view }
-}
-
-async function read(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<string, unknown>>) {
-  if (fields.target === undefined) {
-    const query = {
-      ...(typeof fields.find === "string" ? { find: fields.find } : {}),
-      ...(typeof fields.cursor === "string" ? { cursor: fields.cursor } : {}),
-    }
-    const slides = doom.slidesOf(plan.view).map((slide) => slide.id)
-    const laid =
-      query.find === undefined ? await laidOnce(plan, plan.host, plan.opened.deck, plan.view, slides) : undefined
-    const answered = readAnswer(viewed(plan), query, laid)
-    if (!answered.ok) stop(plan, op, verb, answered)
-    const { ok: _ok, problems, ...deck } = answered.fields
-    return { kind: "deck", ...deck, problems: problems ?? [] }
-  }
-  const node = nodeOf(plan, op, verb, fields.target, "target")
-  const slide = node.type === "slide" ? node.id : doom.slideOf(plan.view, node.id)
-  if (slide === undefined) stop(plan, op, verb, refused("dead", { field: "target", node: node.id }))
-  const laid = await laidOnce(plan, plan.host, plan.opened.deck, plan.view, [slide])
-  const inside = new Set([node.id, ...doom.descendantsOf(plan.view, node.id).map((each) => each.id)])
-  const lines = readForAgent(plan.view, [slide], laid.boxes, node.type === "slide" ? undefined : node.id).split("\n")
-  const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
-  const origin = doom.propOf(node, "origin")
-  return {
-    id: node.id,
-    ...(origin === undefined ? {} : { origin }),
-    kind: kindWords(node),
-    ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h } }),
-    ...(node.type === "slide" ? {} : { parent: doom.parentOf(node)?.id }),
-    children: doom.childrenOf(plan.view, node.id).map((child) => child.id),
-    nodes: readNodes(plan.view, node, laid.boxes),
-    layers: (node.type === "slide"
-      ? lines
-      : lines.filter((line) => inside.has(line.trim().split(" ")[0] as doom.NodeId))
-    ).join("\n"),
-    problems: listed(
-      laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
-    ),
-    ...(laid.layout === "measured" ? {} : { measured: false }),
-  }
 }
 
 async function balance(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
@@ -455,11 +389,19 @@ function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
     get view() {
       return plan.view
     },
+    get opened() {
+      return viewed(plan)
+    },
     node: (id, field) => nodeOf(plan, op, verb, id, field),
     edit: ({ op: intent, ...raw }) => compile(plan, op, verb, raw, intent),
     refuse: (answer) => stop(plan, op, verb, answer),
     screenshot: (slide) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
+    },
+    laid: (slides) => laidOnce(plan, plan.host, plan.opened.deck, plan.view, slides),
+    images: (names, field) => fetched(plan, op, verb, names, field),
+    read: () => {
+      plan.read = true
     },
   }
 }
@@ -494,12 +436,5 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
       return undefined
     case "balance":
       return balance(plan, op, fields)
-    case "variables":
-      return variables(plan, op, fields)
-    case "get": {
-      const value = await read(plan, op, verb, fields)
-      plan.read = true
-      return value
-    }
   }
 }
