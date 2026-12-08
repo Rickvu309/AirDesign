@@ -150,9 +150,11 @@ function readWhen(raw: unknown, field: string, context: Context): void {
   const record = recordOf(raw) ?? refuse("definition", field, { code: "object" })
   if (Object.hasOwn(record, "present"))
     return void slotNamed(context, fields(record, field, ["present"]).present, at(field, "present"))
-  const slot = slotNamed(context, fields(record, field, ["slot", "is"]).slot, at(field, "slot"))
-  const is = text(record.is, at(field, "is"), true)
-  if (slot.type === "choice" && !slot.options.includes(is)) refuse("definition", at(field, "is"), oneOf(slot.options))
+  const test = Object.hasOwn(record, "isNot") ? "isNot" : "is"
+  const slot = slotNamed(context, fields(record, field, ["slot", test]).slot, at(field, "slot"))
+  const compared = text(record[test], at(field, test), true)
+  if (slot.type === "choice" && !slot.options.includes(compared))
+    refuse("definition", at(field, test), oneOf(slot.options))
 }
 
 function readRecordOfValues(raw: unknown, field: string, context: Context, depth: number): void {

@@ -129,6 +129,36 @@ describe("readDefinition", () => {
       { code: "depth", most: instanceLimits.depth },
     ],
     [
+      "a $when with both is and isNot",
+      withChild({ type: "shape", name: "Row", $when: { slot: "title", is: "", isNot: "" } }),
+      "root.children[0].$when.is",
+      { code: "one-of", options: ["slot", "isNot"] },
+    ],
+    [
+      "a $when with neither is nor isNot",
+      withChild({ type: "shape", name: "Row", $when: { slot: "title" } }),
+      "root.children[0].$when.is",
+      { code: "present" },
+    ],
+    [
+      "an isNot on a slot that does not exist",
+      withChild({ type: "shape", name: "Row", $when: { slot: "subtitle", isNot: "" } }),
+      "root.children[0].$when.slot",
+      { code: "one-of", options: ["title", "tone", "points"] },
+    ],
+    [
+      "an isNot on a choice slot with a value outside its options",
+      withChild({ type: "shape", name: "Row", $when: { slot: "tone", isNot: "quiet" } }),
+      "root.children[0].$when.isNot",
+      { code: "one-of", options: ["calm", "loud"] },
+    ],
+    [
+      "an isNot that is not text",
+      withChild({ type: "shape", name: "Row", $when: { slot: "title", isNot: 3 } }),
+      "root.children[0].$when.isNot",
+      { code: "text" },
+    ],
+    [
       "a root that may not be drawn",
       withRoot({ ...base.root, $when: { present: "title" } }),
       "root.$when",

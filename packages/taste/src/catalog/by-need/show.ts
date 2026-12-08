@@ -1,3 +1,4 @@
+import { dataBlock } from "../../families/kit/data-block.js"
 import { inNeed } from "../../families/kit/define-block.js"
 import { annotatedPicture } from "../../blocks/show/annotated-picture/block.js"
 import { apiExample } from "../../blocks/show/api-example/block.js"
@@ -10,7 +11,7 @@ import { customerQuote } from "../../blocks/show/customer-quote/block.js"
 import { deviceShowcase } from "../../blocks/show/device-showcase/block.js"
 import { documentExcerpt } from "../../blocks/show/document-excerpt/block.js"
 import { figurePanels } from "../../blocks/show/figure-panels/block.js"
-import { heroPicture } from "../../blocks/show/hero-picture/block.js"
+import heroPicture from "../../blocks/show/hero-picture/block.json" with { type: "json" }
 import { iconGrid } from "../../blocks/show/icon-grid/block.js"
 import { locationMap } from "../../blocks/show/location-map/block.js"
 import { logoWall } from "../../blocks/show/logo-wall/block.js"
@@ -18,7 +19,7 @@ import { medicalImagePanel } from "../../blocks/show/medical-image-panel/block.j
 import { persona } from "../../blocks/show/persona/block.js"
 import { pictureAndText } from "../../blocks/show/picture-and-text/block.js"
 import { pictureGrid } from "../../blocks/show/picture-grid/block.js"
-import { pictureWithCaption } from "../../blocks/show/picture-with-caption/block.js"
+import pictureWithCaption from "../../blocks/show/picture-with-caption/block.json" with { type: "json" }
 import { pressMentions } from "../../blocks/show/press-mentions/block.js"
 import { profile } from "../../blocks/show/profile/block.js"
 import { quoteWall } from "../../blocks/show/quote-wall/block.js"
@@ -40,7 +41,7 @@ export const show = inNeed("show", [
   deviceShowcase,
   documentExcerpt,
   figurePanels,
-  heroPicture,
+  dataBlock(heroPicture),
   iconGrid,
   locationMap,
   logoWall,
@@ -48,7 +49,7 @@ export const show = inNeed("show", [
   persona,
   pictureAndText,
   pictureGrid,
-  pictureWithCaption,
+  dataBlock(pictureWithCaption),
   pressMentions,
   profile,
   quoteWall,

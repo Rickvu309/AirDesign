@@ -18,11 +18,11 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Direction Doom
+    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Definition Direction Doom
     Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths Geometry Grown Hex ImageCrop ImagePaint
-    Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed LayerPositions Layout
+    InstanceFault Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy Landed Layer LayerPositions Layout
     LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType MissingGlyphs Natural Node NodeId
-    NodeKind NodeType OrderKey Outline Paint Para Paragraphs PictureProblem PixelSize PlacedBox PlaceholderVocabulary
+    NodeKind NodeType OrderKey Outline Paint Para Paragraphs Parts PictureProblem PixelSize PlacedBox PlaceholderVocabulary
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
     Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
     Site SlideContent SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme
@@ -30,15 +30,15 @@ it("hands other packs only the Doom names they import", () => {
     accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
     copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckNode deckOf deckPictures deckTexts descendantsOf
-    doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
+    doomFaces doomFromTree duplicateWrites ellipsePath emptyDoom expand familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
-    intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land
+    intentSession intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize
     mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds
     numberVariable oldVariableNames onDeck onTop orderKeyBetween outlineOf paintedFace
     paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pathFadeSteps pathSegments pictureFit pictureProblems
-    placeArrowheads placeBox presetHolds presetOutline propOf props readColor readEdit readFold
+    placeArrowheads placeBox presetHolds presetOutline propOf props readColor readDefinition readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
     refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots
     rev revsToJson roundedRectPath routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot slideBackground
