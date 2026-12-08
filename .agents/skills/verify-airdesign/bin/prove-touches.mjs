@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
-import { followsMoves, importingCode, resolverAt } from "./prove-imports.mjs"
+import { commitResolver, followsMoves, importingCode } from "./prove-imports.mjs"
 import { tail } from "./prove-readers.mjs"
 
 const toolCited = ["packwerk.yml", "**/pack.yml", "**/pack_todo.yml"]
@@ -123,21 +123,7 @@ export const unexplained = (ctx, files, made = noneMade) => {
     if (edit !== undefined) return `${file} is generated, and this change edits the generator in ${edit}`
     return made.fresh ? undefined : `${file} is generated, and regen --check did not pass`
   }
-  const resolvers = new Map()
-  const resolverOf = (commit) => {
-    if (!resolvers.has(commit)) {
-      const tracked = new Set(
-        git(["ls-tree", "-r", "-z", commit])
-          .split("\0")
-          .map((row) => row.slice(row.indexOf("\t") + 1)),
-      )
-      resolvers.set(
-        commit,
-        resolverAt(tracked, (file) => at(commit, file)),
-      )
-    }
-    return resolvers.get(commit)
-  }
+  const resolverOf = commitResolver(git, at)
   const rewriteWhy = (file) => {
     const [base, head] = [at(ctx.base, file), at("HEAD", file)]
     const why = onlyRewrites({ file, base, head, moves, globs })

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import YAML from "yaml"
+import { commitResolver, followsMoves, importingCode } from "./prove-imports.mjs"
 import { importClosure, renamesIn, rewritten } from "./prove-touches.mjs"
 
 export const judgeFolders = [
@@ -96,11 +97,21 @@ export const selfEdit = ({ repo, fork }) => {
   const basePackage = json(at(fork, "package.json"))
   const scripts = headPackage.scripts ?? {}
   const judges = judgingCode(repo, scripts)
-  const onlyMoved = (file) => {
-    const base = at(fork, file)
+  const resolverOf = commitResolver(git, at)
+  const movedTo = new Map(moves)
+  const movedFrom = new Map(moves.map(([from, to]) => [to, from]))
+  const followsOnly = (file) => {
+    const was = movedFrom.get(file) ?? file
+    const base = at(fork, was)
     const head = at("HEAD", file)
-    return base !== undefined && head !== undefined && rewritten(base, file, moves) === head
+    if (base === undefined || head === undefined) return false
+    const paths = rewritten(base, file, moves)
+    if (paths === head) return true
+    if (!importingCode.test(file)) return false
+    const resolve = { resolveBase: resolverOf(fork), resolveHead: resolverOf("HEAD") }
+    return followsMoves({ file, was, base: paths, head, moves, ...resolve }) === undefined
   }
+  const onlyMoved = (file) => followsOnly(movedTo.get(file) ?? file)
   for (const file of changed) {
     if ((judges.has(file) || inFolders(file)) && !onlyMoved(file))
       return `${file} is part of the code that judges this change`

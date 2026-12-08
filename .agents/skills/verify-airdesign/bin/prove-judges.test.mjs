@@ -19,19 +19,22 @@ const lock = ({ skiair = "aaa", other = "ccc" } = {}) =>
   `packages:\n\n  other@1.0.0:\n    resolution: {integrity: ${other}}\n\n  skiair@0.3.0:\n    resolution: {integrity: ${skiair}}\n\n  ts-packwerk@0.2.1:\n    resolution: {integrity: bbb}\n`
 const cited = (...globs) => `cited:\n${globs.map((glob) => `  - "${glob}"\n`).join("")}`
 const landGit = (to = "apps/web/src/a.tsx") => `export const seen = "${to}"\n`
+const body = "export const one = 1\nexport const two = 2\nexport const three = 3\nexport const four = 4\n"
+const gate = (timings = "./timings.mjs") => `import "${timings}"\n${body}`
+const proveAt = (land = "scripts/land-pull.mjs", gatePath = "scripts/gate.mjs") =>
+  `import "../../../../${land}"\nconst boxes = [["pnpm", ["check:boundaries"]], "${gatePath}"]\n`
 
 const tree = {
-  ".agents/skills/verify-airdesign/bin/prove.mjs":
-    'import "../../../../scripts/land-pull.mjs"\nconst boxes = [["pnpm", ["check:boundaries"]], "scripts/gate.mjs"]\n',
+  ".agents/skills/verify-airdesign/bin/prove.mjs": proveAt(),
   "tooling/regen/regen.mjs": "export const regen = 1\n",
   "tooling/skiair/adapter.mjs": "export const adapter = 1\n",
   "tooling/where/where.mjs": "export const where = 1\n",
   "tooling/storm/storm.mjs": "export const storm = 1\n",
   "tooling/storm/README.md": "storm\n",
-  "scripts/land-pull.mjs": 'import "./land-git.mjs"\n',
+  "scripts/land-pull.mjs": `import "./land-git.mjs"\n${body}`,
   "scripts/land-git.mjs": landGit(),
-  "scripts/gate.mjs": 'import "./timings.mjs"\n',
-  "scripts/timings.mjs": "export const timings = 1\n",
+  "scripts/gate.mjs": gate(),
+  "scripts/timings.mjs": `export const timings = 1\n${body}`,
   "scripts/check-boundaries.mjs": "export const boundaries = 1\n",
   "scripts/bar.mjs": 'import "./bar-files.mjs"\n',
   "scripts/bar-files.mjs": "export const files = 1\n",
@@ -71,6 +74,24 @@ describe("a change to what judges it", () => {
     git("mv", "apps/web/src/a.tsx", "apps/web/src/b.tsx")
     write("scripts/land-git.mjs", landGit("apps/web/src/b.tsx"))
     write("packwerk.yml", cited("scripts/*.mjs", "apps/web/src/b.tsx"))
+  }
+
+  const moveGate = (text = gate("../../scripts/timings.mjs")) => {
+    mkdirSync(path.join(repo, "tooling/gate"), { recursive: true })
+    git("mv", "scripts/gate.mjs", "tooling/gate/gate.mjs")
+    write("tooling/gate/gate.mjs", text)
+    write(".agents/skills/verify-airdesign/bin/prove.mjs", proveAt("scripts/land-pull.mjs", "tooling/gate/gate.mjs"))
+  }
+  const moveLand = () => {
+    mkdirSync(path.join(repo, "tooling/land"), { recursive: true })
+    git("mv", "scripts/land-pull.mjs", "tooling/land/land-pull.mjs")
+    git("mv", "scripts/land-git.mjs", "tooling/land/land-git.mjs")
+    write(".agents/skills/verify-airdesign/bin/prove.mjs", proveAt("tooling/land/land-pull.mjs"))
+  }
+  const moveTimings = () => {
+    mkdirSync(path.join(repo, "tooling/timings"), { recursive: true })
+    git("mv", "scripts/timings.mjs", "tooling/timings/timings.mjs")
+    write("scripts/gate.mjs", gate("../tooling/timings/timings.mjs"))
   }
 
   it("follows imports, named scripts and repo paths from prove, but not from what they import", () => {
@@ -158,12 +179,42 @@ describe("a change to what judges it", () => {
       },
       "scripts/land-git.mjs is part of the code that judges this change",
     ],
+    [
+      "a moved judge with a line added",
+      () => moveGate(`${gate("../../scripts/timings.mjs")}export const more = 1\n`),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
+    [
+      "a moved judge whose import now reaches another file",
+      () => moveGate(gate("../../scripts/other.mjs")),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
+    [
+      "a moved judge whose import is rewritten to the same file another way",
+      () => moveGate(gate("../../scripts/timings")),
+      "tooling/gate/gate.mjs is part of the code that judges this change",
+    ],
   ])("refuses to judge a change to %s", (_name, edit, why) => {
     expect(selfEdit(changed(edit))).toBe(why)
   })
 
   it.each([
     ["a move whose path a tool rewrote in a judge and in the cited list", moveA],
+    ["a judge moved to its own folder, its imports and the path prove names rewritten", () => moveGate()],
+    ["two judges moved together, their import of each other unchanged", moveLand],
+    ["a judge whose import follows a file moved beside it", moveTimings],
+    [
+      "judges moved, each import and path rewritten",
+      () => {
+        moveTimings()
+        moveGate(gate("../timings/timings.mjs"))
+        moveLand()
+        write(
+          ".agents/skills/verify-airdesign/bin/prove.mjs",
+          proveAt("tooling/land/land-pull.mjs", "tooling/gate/gate.mjs"),
+        )
+      },
+    ],
     ["a script no box runs", () => write("scripts/other.mjs", "export const other = 2\n")],
     [
       "a script prove does not name",
