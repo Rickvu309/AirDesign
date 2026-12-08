@@ -139,6 +139,20 @@ describe("the kind table", () => {
     })
   })
 
+  it("hands a record's update the geometry without its kind, so returning it keeps the layer as it was", () => {
+    const placed = build(agentDeck(), iconAt)
+    const made = lastChild(placed, slide)
+    const given: unknown[] = []
+    vi.spyOn(kinds.icon, "update").mockImplementation((geometry) => {
+      given.push(geometry)
+      return { geometry }
+    })
+    const changed = step(placed, compiled(placed, { op: "update", target: made.id, icon: "star" } as Intent))
+    expect(given.length).toBeGreaterThan(0)
+    for (const geometry of given) expect(geometry).toEqual({ name: "aws/lambda" })
+    expect(propOf(changed.after.nodes.get(made.id)!, "geometry")).toEqual({ kind: "icon", name: "aws/lambda" })
+  })
+
   it("types a second kind whose geometry is not icon's", () => {
     type Badge = { readonly label: string; readonly size: string }
     const badge = {
