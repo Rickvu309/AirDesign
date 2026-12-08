@@ -37,6 +37,7 @@ function sideOf(values: Values, i: number): "above" | "below" {
 export const columnWithLine = defineBlock({
   name: "column-with-line",
   need: "prove",
+  evidence: ["Volumes, their parts or a related rate over time"],
   purpose: "Relate a quantity to a rate over time.",
   guidance:
     'Give 3 to 20 periods, one column series and one line series in different units, each named with its measure and unit, such as "Revenue, $M". A second line goes to a second chart on the same periods. A null value needs a note saying why.',

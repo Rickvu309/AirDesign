@@ -59,6 +59,7 @@ function refused(rows: readonly TargetRow[]) {
 export const targetAgainstActual = defineBlock({
   name: "target-against-actual",
   need: "prove",
+  evidence: ["One figure and its benchmark or limits", "Two readings for each group"],
   purpose: "Show performance against plan, item by item.",
   guidance:
     'Give each item its actual and its target in one unit. Leave the actual null when there is no figure yet and the target null when the item has none. When every item shares one target, it draws as one line with the target named. Name the marks in target, such as Plan, Budget or Benchmark. For a measure where lower is better, say "lower is better" in the subtitle. To show only the gaps, use the variance chart.',

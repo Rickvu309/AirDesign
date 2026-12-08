@@ -64,6 +64,7 @@ function clipFrame(poster: string, clip: string) {
 export const video = defineBlock({
   name: "video",
   need: "show",
+  evidence: ["A clip or a sequence of scenes"],
   purpose: "Show a clip as the evidence: a poster frame with a play mark, its caption and length.",
   guidance:
     "Place it on its own slide: the clip fills most of the slide, so the caption names it. Give poster the https address of a frame from the clip that shows its subject, never a black or title frame, and keep its subject clear of the centre where the play mark sits. Give video the clip's https address so a click opens it. Write the caption as one sentence that says what the clip shows or why it matters, and say when it carries captions or has a transcript. Give length as minutes and seconds, such as 2:06. One block holds one clip; several clips go in picture-grid with their posters.",

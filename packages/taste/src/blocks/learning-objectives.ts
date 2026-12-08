@@ -8,6 +8,7 @@ const vague = /^(?:to\s+)?(?:understand|know|appreciate|learn|be familiar with)\
 export const learningObjectives = defineBlock({
   name: "learning-objectives",
   need: "state",
+  evidence: ["Learning outcomes and planned activities"],
   purpose: "Tell learners what they will be able to do by the end of a lesson.",
   guidance:
     "Name the learners and when they will achieve the outcomes in the heading. Start each objective with an observable action verb. State the tool or conditions and how well learners must perform when those details matter. Give two to six distinct objectives in the same grammatical form, up to two lines each.",

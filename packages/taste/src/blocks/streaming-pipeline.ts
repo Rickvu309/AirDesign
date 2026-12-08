@@ -105,6 +105,7 @@ function mapping(elements: readonly ZonePart[], flows: readonly ZoneLink[], kit:
 export const streamingPipeline = defineBlock({
   name: "streaming-pipeline",
   need: "explain",
+  evidence: ["Stream partitions or a work queue and the workers that read them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Map a keyed topic's partitions to the consumer-group members that own them.",

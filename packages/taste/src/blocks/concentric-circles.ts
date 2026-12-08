@@ -56,6 +56,7 @@ function ring(
 export const concentricCircles = defineBlock({
   name: "concentric-circles",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   purpose: "Show levels that sit inside one another.",
   guidance:
     "List the rings from the outermost to the core, each a level that holds the ones inside it: a market inside a larger market, a team inside an organisation. Give two to four rings, each a short name and, if the rings are sizes, its value; set focus to the ring the slide is about. The circles are not drawn to scale: for sizes the reader must compare, use a bar chart. Use a Venn when groups only partly overlap.",

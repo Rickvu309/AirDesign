@@ -92,6 +92,7 @@ function mentionOf(kit: Kit, mention: Mention, key: string, at: number, columns:
 export const pressMentions = defineBlock({
   name: "press-mentions",
   need: "show",
+  evidence: ["Exact words from documents or press coverage"],
   purpose: "Show outside recognition as publication marks, each with the line it printed.",
   guidance: `Give three to ${String(pressRules.most)} mentions that back the claim in the title, each from a named publication or rater: its name, optionally the https address of its masthead with ratio, its width over its height, as text such as "5.2", and line, its own words: the headline as printed, a passage of at most ${String(pressRules.mostWords)} words with an ellipsis (…) for any gap, or the name of the award. Never reword a line. Lines print in quotation marks. When any mention is more than a year old, put the year in every line's publication name, such as "NPR, 2024". Four mentions or fewer sit in one column, more in two.`,
   layout: "grid",

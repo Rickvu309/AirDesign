@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
+import { partVariablesByName } from "./part-variables.js"
+import { parts } from "./parts/list.js"
 import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
 
 const moduleFiles = (folder: string) =>
@@ -17,6 +19,9 @@ type Definition = (typeof definitions)[number]
 
 const isBlock = (value: unknown): value is Definition =>
   typeof value === "object" && value !== null && "need" in value && "build" in value && "minimumOf" in value
+
+const isPart = (value: unknown) =>
+  typeof value === "object" && value !== null && "tier" in value && "group" in value && "build" in value
 
 const isMeasureSet = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" &&
@@ -35,7 +40,7 @@ describe("block registration", () => {
     const unlisted = (await exportsIn(file))
       .flatMap(({ value }) => (isBlock(value) ? [value] : []))
       .filter((block) => listedIn.get(block) !== block.need)
-      .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts`)
+      .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts; run pnpm regen`)
     expect(unlisted).toEqual([])
   })
 
@@ -81,7 +86,7 @@ describe("block registration", () => {
     const listed = new Set(Object.values(listedMeasures).flatMap((each) => Object.values(each)))
     const unlisted = (await exportsOf("./testing/measures/"))
       .filter(({ value }) => isMeasureSet(value) && !listed.has(value))
-      .map(({ file }) => `src/${file} is in no list in src/testing/measures/by-need/`)
+      .map(({ file }) => `src/${file} is in no list in src/testing/measures/by-need/; run pnpm regen`)
     expect(unlisted).toEqual([])
     const misplaced = Object.entries(listedMeasures).flatMap(([need, each]) =>
       Object.keys(each)
@@ -89,6 +94,21 @@ describe("block registration", () => {
         .map((block) => `${block} is measured in src/testing/measures/by-need/${need}.ts`),
     )
     expect(misplaced).toEqual([])
+  })
+
+  it("lists every part file in src/parts/list.ts", async () => {
+    const listed = new Set<unknown>(parts)
+    const unlisted = (await exportsOf("./parts/"))
+      .filter(({ value }) => isPart(value) && !listed.has(value))
+      .map(({ file }) => `src/${file} is not in src/parts/list.ts; run pnpm regen`)
+    expect(unlisted).toEqual([])
+  })
+
+  it("reads every part variables file", () => {
+    const files = readdirSync(new URL("../files/variables/by-part/", import.meta.url)).map((file) =>
+      file.replace(/\.json$/, ""),
+    )
+    expect(Object.keys(partVariablesByName).toSorted()).toEqual(files.toSorted())
   })
 
   it.each(Object.entries(listedMeasures))("keeps the %s measures in name order", (_, listed) => {

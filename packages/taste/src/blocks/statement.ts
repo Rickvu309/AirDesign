@@ -5,6 +5,7 @@ import { columnFrame, originBox } from "../block-tree.js"
 export const statement = defineBlock({
   name: "statement",
   need: "state",
+  evidence: ["One opening claim or question"],
   purpose: "Feature one message.",
   guidance: 'Set `kicker: ""` or `support: ""` to omit that line.',
   layout: "sequence",

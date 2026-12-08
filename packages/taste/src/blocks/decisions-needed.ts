@@ -152,6 +152,7 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
 export const decisionsNeeded = defineBlock({
   name: "decisions-needed",
   need: "plan",
+  evidence: ["A proposed decision and its reasons"],
   purpose: "Ask a group to decide.",
   guidance:
     "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Seven decisions is the most.",

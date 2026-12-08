@@ -138,6 +138,7 @@ function keyOf(kit: Kit, plainTraffic: boolean): Child {
 export const serviceMesh = defineBlock({
   name: "service-mesh",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show calls that run only through each workload's own sidecar proxy.",

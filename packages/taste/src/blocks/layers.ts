@@ -114,6 +114,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number)
 export const layers = defineBlock({
   name: "layers",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   purpose: "Show what sits on what.",
   guidance:
     "List the bands top to bottom, with the foundation last; give each band one kind of part and say, in gives, what it gives to the band above. Keep two to five levels: group finer levels as parts inside one band. Groups put a bracket beside neighbouring bands, such as the ones one team runs.",

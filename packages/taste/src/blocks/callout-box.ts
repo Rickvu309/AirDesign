@@ -16,6 +16,7 @@ const linesOf = (said: string) =>
 export const calloutBox = defineBlock({
   name: "callout-box",
   need: "state",
+  evidence: ["Assumptions or a caveat that qualifies the decision"],
   purpose: "Flag a caveat or a key fact beside the content it qualifies.",
   guidance:
     'Place one callout box on a slide, next to the content it qualifies; a box alone on a slide is a statement. Open with the kind of note, such as Note, Caveat or Important, then the note in up to three short sentences or three points, one a line, fifty words at most. Keep a number inside its sentence; a number that is the slide\'s message belongs in the kpi block. An icon is optional: give one Lucide name, such as triangle-alert, or "" for none.',

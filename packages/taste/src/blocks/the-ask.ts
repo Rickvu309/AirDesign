@@ -13,6 +13,7 @@ const refuse = (field: string, note: string): never => {
 export const theAsk = defineBlock({
   name: "the-ask",
   need: "state",
+  evidence: ["A funding request, costs or expected returns"],
   purpose: "Ask for a sum, a decision or an action.",
   guidance:
     "For a funding ask, give the amount as the figure and say in the ask what it pays for and over what period; give two or three uses, each with its share of the amount, or none when one use fits in the ask. For a decision, leave the figure empty and name what is approved. For an amount not yet set, write a placeholder figure such as $XM. Leave valuation and terms for their own slide.",

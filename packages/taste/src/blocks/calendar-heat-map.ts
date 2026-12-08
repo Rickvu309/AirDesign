@@ -190,6 +190,7 @@ function strip(
 export const calendarHeatMap = defineBlock({
   name: "calendar-heat-map",
   need: "prove",
+  evidence: ["Daily observations with weekday or seasonal patterns", "Events or observations by day"],
   purpose: "See weekday and seasonal patterns in daily observations.",
   guidance:
     "Give one or two calendar years, each with one number per day starting January 1. Use null for a day with no record. Both years use one scale. For a two-date comparison, use table.",

@@ -255,6 +255,7 @@ const guidance = [
 export const rack = defineBlock({
   name: "rack",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Show where equipment mounts in one rack face, by start unit and height.",

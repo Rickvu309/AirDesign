@@ -93,6 +93,7 @@ function zoneLabel(
 export const venn = defineBlock({
   name: "venn",
   need: "explain",
+  evidence: ["Membership shared by two or three groups"],
   purpose: "Show what two or three groups share.",
   guidance: `Name two or three sets, each in a few words, and say in zones what sits where they overlap: in names the sets, joined by " + ", such as "Online + In store". A zone you leave out reads None. Keep set names to ${String(rules.nameChars)} characters and zone words short; with three sets a zone between two of them holds about ${String(rules.sideChars)} characters. Use a two-by-two for two yes-or-no criteria.`,
   layout: "graph",

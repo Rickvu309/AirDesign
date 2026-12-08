@@ -404,7 +404,7 @@ describe("layers come from parts or explicit block drawings", () => {
 
   it("never builds one part from another part's definition", async () => {
     const reached: string[] = []
-    for (const source of sourcesIn("parts").filter(({ file }) => file !== "parts/index.ts"))
+    for (const source of sourcesIn("parts").filter(({ file }) => file !== "parts/index.ts" && file !== "parts/list.ts"))
       reached.push(
         ...(await importedOffenders(
           parseSource(source),

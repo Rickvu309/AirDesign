@@ -58,6 +58,7 @@ function tileOf(history: History, periods: readonly string[], cell: Cell, kit: K
 export const kpiDashboard = defineBlock({
   name: "kpi-dashboard",
   need: "prove",
+  evidence: ["Several headline figures or status measures"],
   purpose: "Give the status of one area at a glance.",
   guidance:
     "Three to eight measures of one objective or area, the most important first and measures that belong together side by side, each a tile with its latest figure, its change and a small chart of its history over the same periods. A measure with a target is compared with it, and a tile that misses its target gets the only mark; with no target a figure is compared with the period before. Set better to down when a lower value is better. Many measures as rows go to sparkline-table; one to four figures to kpi-with-trend.",

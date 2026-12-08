@@ -54,6 +54,7 @@ function agendaItem(
 export const agenda = defineBlock({
   name: "agenda",
   need: "plan",
+  evidence: ["Meeting topics, timing or questions"],
   purpose: "Say what the meeting or the deck covers.",
   guidance:
     "Name each item as the section or discussion it introduces, in the order it comes, two to seven items. For a meeting, give each item its time, who leads it and what it is for, such as Decision or Information; for a deck, leave those empty. Set focus to the topic the next section covers and repeat the agenda before each section.",

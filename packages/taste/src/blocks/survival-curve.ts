@@ -277,6 +277,7 @@ function riskGroup(kit: Kit, name: string, words: string, y: number): LayoutFram
 export const survivalCurve = defineBlock({
   name: "survival-curve",
   need: "prove",
+  evidence: ["Cohort retention or time until an event"],
   purpose: "Show event-free survival or cumulative incidence with aligned counts at risk.",
   guidance:
     "Give percentage estimates as steps from time zero to the last display time. Match every displayed risk time to a supplied count or null per group. Choose distinct line treatments and give censor times in the same unit. Use cumulative incidence for a rising estimate that starts at zero. End display while enough participants remain at risk.",

@@ -73,6 +73,7 @@ const detail = (
 export const phases = defineBlock({
   name: "phases",
   need: "plan",
+  evidence: ["Phases, approvals or progress through a plan"],
   purpose: "Stage a programme over time.",
   guidance:
     "Name each phase with a verb and its object, three to five phases in time order. Set focus to the phase the programme is in now: it is marked Now, the phases before it Done and the rest Later. Write each phase's activities as imperative verb phrases in the same form, one per line, and give each phase its dates. Activities are numbered as steps in order; set marker to bullet when their order does not matter.",

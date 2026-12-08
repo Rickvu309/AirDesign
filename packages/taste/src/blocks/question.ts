@@ -10,6 +10,7 @@ const asks = (said: string) => (said.match(/\?/gu) ?? []).length
 export const question = defineBlock({
   name: "question",
   need: "state",
+  evidence: ["One opening claim or question"],
   purpose: "Put one question in large type.",
   guidance:
     'Ask one open question (what, how, why, which) in the audience\'s own words, ten words or fewer, ending with a question mark. A follow-up line, smaller and beneath it, may carry the context; leave it "" to drop it. Give a section number as the lead when the deck numbers its sections. Several questions with their answers belong in questions-and-answers.',

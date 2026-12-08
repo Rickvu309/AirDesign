@@ -46,6 +46,7 @@ function similar(parts: readonly Part[], dominant: number, spread: number): bool
 export const pie = defineBlock({
   name: "pie",
   need: "prove",
+  evidence: ["One total divided into categories or units"],
   purpose: "Show the parts of one total.",
   guidance:
     'Give two to five parts as shares in percent that add up to 100, with one part clearly larger than the rest. Combine the smallest parts as Other and name an unknown share "Not stated". Parts of similar size, rates and answers that can fall in more than one part go to a bar block. The donut centre names the whole.',

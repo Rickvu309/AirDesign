@@ -62,6 +62,7 @@ function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lin
 export const codeBlock = defineBlock({
   name: "code-block",
   need: "show",
+  evidence: ["An example of a method, code, API exchange or shortcut", "Code, an API exchange or command output"],
   purpose: "Show how a short code excerpt works.",
   guidance:
     'Introduce the excerpt with one sentence that says what to look for. Use a language or file name as the code label. Preserve indentation and show omissions with a comment in the language’s syntax. Break lines at syntactically valid points before they reach 80 characters or run past the box. Give up to two notes, each with its visible line number as text, such as { line: "8", text: "Low numbers first." }.',

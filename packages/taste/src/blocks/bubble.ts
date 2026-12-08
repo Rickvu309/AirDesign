@@ -14,6 +14,7 @@ type Bubble = Placed & { readonly size: number | null }
 export const bubble = defineBlock({
   name: "bubble",
   need: "prove",
+  evidence: ["Two or three measures that position each item"],
   purpose: "Show three measures per item: two by position and the one that matters by bubble area.",
   guidance:
     "Give three items or more, each with two measures by position and a third, zero or more, by area. Say in the title what the size shows. Name in named only the items the message is about. A signed third measure goes on an axis; without a third measure use the scatter block.",

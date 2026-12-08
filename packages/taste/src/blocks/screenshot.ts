@@ -56,6 +56,7 @@ const regionOf = (device: (typeof devices)[number]) =>
 export const screenshot = defineBlock({
   name: "screenshot",
   need: "show",
+  evidence: ["Photos or screens of the real thing"],
   purpose: "Show the real product's screen, with up to two short callouts.",
   guidance:
     "Give picture the https address of a screenshot of the real product, cropped to the part that makes the point, with any real person's data replaced by made-up data or covered by a solid box. The screen fills its outline and trims what does not fit evenly from both sides. Leave device as none for a screen cropped to a detail; set browser, laptop or phone when the picture is a whole web page, desktop window or phone screen, and keep one device across a deck. Say what the screen shows in the caption, or leave it empty when the slide's title says it. Callouts are optional: each is a few words with x and y from 0 to 1 across and down the screen at the detail it names, and two sit on different parts of the screen. A phone takes the box `layout.region.phone.w` by `layout.region.phone.h` and runs off its bottom edge, so place its bottom on the slide's edge or a panel's.",

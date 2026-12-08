@@ -456,6 +456,7 @@ const guidance = [
 export const referenceStack = defineBlock({
   name: "reference-stack",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   family: "architecture-diagrams",
   purpose: "Stack levels of capability with the concerns that cut across all of them.",
   guidance,

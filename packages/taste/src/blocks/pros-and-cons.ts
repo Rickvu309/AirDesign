@@ -34,6 +34,7 @@ function side(kit: Kit, name: string, heading: string, points: readonly string[]
 export const prosAndCons = defineBlock({
   name: "pros-and-cons",
   need: "compare",
+  evidence: ["Options or tradeoffs explained in words"],
   purpose: "Weigh one choice.",
   guidance:
     'One subject, its points for on the left and against on the right, one point per line, at most six a side. Name the subject once: in subject, or in the slide title with subject set to "". Keep the headings a matched pair such as Advantages and Disadvantages. A side with no points reads None identified. Several options scored on shared criteria go to the options table; advice on what to do goes to do and don\'t.',

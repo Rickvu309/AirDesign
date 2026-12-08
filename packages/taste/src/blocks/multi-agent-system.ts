@@ -249,6 +249,7 @@ function posterOf(
 export const multiAgentSystem = defineBlock({
   name: "multi-agent-system",
   need: "explain",
+  evidence: ["An AI system's agents, models, tools and retrieval"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show an orchestrator, specialist agents in lanes, their results and shared memory.",

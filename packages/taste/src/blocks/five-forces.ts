@@ -51,6 +51,7 @@ const hasSecondPoint = (props: Readonly<Record<(typeof forces)[number]["field"],
 export const fiveForces = defineBlock({
   name: "five-forces",
   need: "explain",
+  evidence: ["A model and facts for each of its parts"],
   layout: "graph",
   purpose: "Show which competitive forces put the most pressure on one industry's profits.",
   guidance: `Scope the diagram to one industry and its geography or product boundary. Rate each force strong or weak and name its driver. Set strongest to single out one of the highest-rated forces. Clear the driver or choose unassessed for a force you still need to assess. Use a comparison if the point is just to compare two pressures. ${advice}`,

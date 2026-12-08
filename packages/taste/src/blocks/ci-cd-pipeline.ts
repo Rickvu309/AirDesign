@@ -174,6 +174,7 @@ const formOf = stageFormOf(slide)
 export const ciCdPipeline = defineBlock({
   name: "ci-cd-pipeline",
   need: "explain",
+  evidence: ["One versioned release through its test gates and environments"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Follow one versioned artifact through test gates and promotion across environment lanes.",

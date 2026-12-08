@@ -389,6 +389,7 @@ const guidance = [
 export const landingZone = defineBlock({
   name: "landing-zone",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   family: "architecture-diagrams",
   layout: "graph",
   purpose: "Show how cloud accounts are governed by groups and guardrails inherited from the root.",

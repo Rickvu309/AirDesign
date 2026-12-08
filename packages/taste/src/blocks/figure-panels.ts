@@ -20,6 +20,7 @@ const panelProperty = records({ picture: picture(), caption: text(""), missing: 
 export const figurePanels = defineBlock({
   name: "figure-panels",
   need: "show",
+  evidence: ["Scientific or clinical images with comparable views"],
   purpose: "Show a scientific finding across lettered panels with a shared caption.",
   guidance:
     "Give two to six panels in reading order on 16:9, or up to four on 4:3. Start the caption with the figure's finding. Give each panel a picture and a short description. Use a shared aspect ratio to align the pictures without cutting off their content. Define any symbols and abbreviations in those descriptions or in the figure. If an absent panel is evidence, describe it and give the reason in missing. Provide a credit for reused imagery. For one panel, use annotated-picture or a chart that fits the data.",

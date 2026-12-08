@@ -67,6 +67,7 @@ function read(given: readonly Check[]) {
 export const checklist = defineBlock({
   name: "checklist",
   need: "plan",
+  evidence: ["Items to cover with completion status", "Work items and their current status"],
   purpose: "Show what is done and what is still to do.",
   guidance:
     "Write each item as an action starting with a verb, or each as a question, the same way throughout. Answer each one to do, done or not applicable; an item that does not apply answers not applicable rather than staying unticked. Group the items under short stage headings of at most seven, in the order they are done, and leave the group empty for one ungrouped list.",

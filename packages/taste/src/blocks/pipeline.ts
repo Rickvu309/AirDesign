@@ -13,6 +13,7 @@ function refuse(field: string, note: string): never {
 export const pipeline = defineBlock({
   name: "pipeline",
   need: "explain",
+  evidence: ["Roles and handoffs in a workflow or experience"],
   layout: "graph",
   purpose: "Trace data or work from a named source through each handoff to its destination.",
   guidance:

@@ -97,6 +97,7 @@ function registerFrame(risks: readonly (Risk & { readonly level: string })[], ki
 export const riskRegister = defineBlock({
   name: "risk-register",
   need: "plan",
+  evidence: ["Risks, impact and mitigation owners"],
   purpose: "Show who acts on each risk and how.",
   guidance:
     'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated, Owner to be agreed or Response to be agreed where a field is empty. Eight risks is the most. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',

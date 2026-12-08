@@ -24,6 +24,7 @@ const hug = { w: "fill", h: "hug" } as const
 export const workedExample = defineBlock({
   name: "worked-example",
   need: "explain",
+  evidence: ["An example of a method, code, API exchange or shortcut"],
   purpose: "Teach one method with a problem, numbered transformations, and a result.",
   guidance:
     "Name what to solve for in heading and give the starting expression in problem. Supply two to six steps with equation and operation text. Put each new equation beside the operation that produces it. Use a new line only for a meaningful continuation of a long equation. The last step gives the result. Use check for a brief verification. Add errorStep only to show a wrong expression for discussion.",

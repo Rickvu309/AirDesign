@@ -67,6 +67,7 @@ function formOf(input: Input) {
 export const cellArchitecture = defineBlock({
   name: "cell-architecture",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show a router sending keys to identical cells, and one failed cell.",

@@ -37,6 +37,7 @@ function methodsOf(standalone: readonly Series[], takeover: readonly Series[]) {
 export const rangeChart = defineBlock({
   name: "range-chart",
   need: "prove",
+  evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare low-to-high estimates across methods on the same value axis against a named reference.",
   guidance:
     "Use one outcome and unit for all methods and the reference. Supply standalone and takeover methods separately and give enough detail to distinguish the year, comparable company set, or multiple. Methods stay in the supplied order within their basis. An unavailable endpoint marks the row unavailable.",

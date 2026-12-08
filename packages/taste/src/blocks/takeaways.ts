@@ -57,6 +57,7 @@ function takeaway(
 export const takeaways = defineBlock({
   name: "takeaways",
   need: "state",
+  evidence: ["Findings and what they mean"],
   purpose: "Sum up a section.",
   guidance:
     "Three to five points, each a conclusion its reader should keep in twenty words or fewer. A point's support holds the fact behind it; leave it empty to drop it. Six to nine points take leads only. Use bullets for independent points. Number ranked or sequential points and make the order clear. Give a title if the slide has no other heading.",

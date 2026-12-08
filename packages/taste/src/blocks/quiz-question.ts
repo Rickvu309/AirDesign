@@ -10,6 +10,7 @@ const strongOrNegative = /\*\*[^*]+\*\*|__[^_]+__|\b(?:not|except|never)\b/giu
 export const quizQuestion = defineBlock({
   name: "quiz-question",
   need: "state",
+  evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Check understanding with one question and a short set of answer choices.",
   guidance:
     "Put the full problem and shared wording in the stem. Give three to five independent alternatives of similar length and emphasis, each matching the stem's grammar. Put numbers, dates and other ordered choices in natural order. Use binary for exactly two choices such as true and false. Leave answerKey empty for the prompt, or give its letter to show the correct answer.",

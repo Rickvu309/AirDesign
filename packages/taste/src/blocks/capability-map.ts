@@ -326,6 +326,7 @@ const guidance = [
 export const capabilityMap = defineBlock({
   name: "capability-map",
   need: "explain",
+  evidence: ["Nested, stacked or ranked levels"],
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Map what an enterprise can do as domains, capabilities and subcapabilities.",

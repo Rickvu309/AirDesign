@@ -223,6 +223,7 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
 export const budgetTable = defineBlock({
   name: "budget-table",
   need: "plan",
+  evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:
     "The header gives the currency and unit, such as $ thousand, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, a dash where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",

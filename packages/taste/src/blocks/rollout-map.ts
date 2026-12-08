@@ -142,6 +142,7 @@ function sitePin(sites: readonly Plotted[], extent: ReturnType<typeof mapExtent>
 export const rolloutMap = defineBlock({
   name: "rollout-map",
   need: "plan",
+  evidence: ["Launch phases by region"],
   purpose: "Show where successive launches happen by colouring and labelling regions in phase order.",
   guidance:
     "Map at least three and up to twelve UK ITL1 regions, with a planned phase for at least one region. Give each phase a distinct ID of 1 to 40 lowercase letters, digits or hyphens. The order of phases sets their numbers and colours. Leave a phase date empty when the date is unconfirmed. Give a region null or omit it when its phase is unconfirmed. Use a launch table when geography is only a label.",

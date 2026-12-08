@@ -123,6 +123,7 @@ function boxMarks([, summary, outliers]: Group, key: string, x: number, baseline
 export const boxPlot = defineBlock({
   name: "box-plot",
   need: "prove",
+  evidence: ["Estimates with uncertainty or distributions"],
   purpose: "Compare medians, quartiles and outliers across distributions on one scale.",
   guidance:
     "Use the same units and quartile calculation for every group. With fences, give the outermost observations within 1.5 box heights of the quartiles as whisker endpoints and list observations beyond those fences as outlier points. With extrema, give the minimum and maximum and leave outliers empty. For missing quartiles give null for the summary and no outliers. Use up to eight groups and allow 165 pixels per group plus 160 for the scale and edges.",

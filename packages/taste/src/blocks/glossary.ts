@@ -73,6 +73,7 @@ function columnOf(
 export const glossary = defineBlock({
   name: "glossary",
   need: "state",
+  evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Give the meanings of the terms used in the deck.",
   guidance:
     "Give each preferred term and its meaning. The entries sort alphabetically. Include an abbreviation’s expansion in its meaning, and distinguish multiple senses in their term labels. Leave an unapproved meaning empty to mark it pending. The list fits eight short entries or six two-line entries. Use abbreviations for up to sixteen short expansions in two columns, or definition for a single term.",

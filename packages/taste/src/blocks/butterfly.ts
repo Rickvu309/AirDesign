@@ -92,6 +92,7 @@ function readRows(groups: readonly string[], given: readonly Series[]) {
 export const butterfly = defineBlock({
   name: "butterfly",
   need: "prove",
+  evidence: ["Survey responses or category counts for two groups"],
   purpose: "Compare the shape of two groups across the same categories.",
   guidance:
     "Two groups, one per half, across one list of categories in their natural order, such as age bands of equal width; with no natural order, rank them by one group. Give each group's shares, not counts, when the groups differ in size, and amounts that make up each group, never rates. A missing value prints No data at the zero line. The gap in each category goes to a diverging bar.",

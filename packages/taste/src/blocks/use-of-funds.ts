@@ -126,6 +126,7 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
 export const useOfFunds = defineBlock({
   name: "use-of-funds",
   need: "plan",
+  evidence: ["A funding request, costs or expected returns", "Exact figures, budgets or capacity by period"],
   purpose: "State the raise and show how the proceeds will be spent.",
   guidance:
     "Give one raise amount in a single currency, and two to six distinct uses as [name, amount] pairs in that currency. Say what each use buys. The remaining amount appears as Unallocated. Name the scenario in the heading when comparing separate raises. Leave valuation and deal terms out. Use the ask for an amount without an allocation.",

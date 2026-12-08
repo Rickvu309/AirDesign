@@ -149,6 +149,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
 export const mlopsLifecycle = defineBlock({
   name: "mlops-lifecycle",
   need: "explain",
+  evidence: ["A model's versions from training data to serving and retraining"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Follow a versioned dataset and model through training, registry and serving to retraining.",

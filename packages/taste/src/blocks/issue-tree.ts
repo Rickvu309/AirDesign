@@ -80,6 +80,7 @@ function leafRow(
 export const issueTree = defineBlock({
   name: "issue-tree",
   need: "explain",
+  evidence: ["Parent goals, hypotheses or connected concepts"],
   purpose: "Map hypotheses.",
   guidance:
     "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",

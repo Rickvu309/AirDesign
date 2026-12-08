@@ -34,6 +34,7 @@ function row(name: string, top: "{space.200}" | 0, bottom: "{space.100}" | 0, ch
 export const roadmap = defineBlock({
   name: "roadmap",
   need: "plan",
+  evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show what is delivered in each period.",
   guidance:
     "Group the items into a few themes and name each theme by its outcome. Give each item a start and an end month as YYYY-MM, the end month included; work that overlaps in time gets its own row in its theme. Choose the period so the plan spans 4 to 12 periods. Milestones are single months on their own track. Set focus to the item or milestone the title is about.",

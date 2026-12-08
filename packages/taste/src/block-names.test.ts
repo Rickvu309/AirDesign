@@ -10,7 +10,9 @@ const names: Readonly<Record<string, string | null>> = shipped
 describe("every block name ever shipped", () => {
   it("lists every block today under its own name", () => {
     const missing = definitions.map(({ name }) => name).filter((name) => names[name] !== name)
-    expect(missing, `Add "<name>": "<name>" to ${ledger} in name order. A shipped name is never reused.`).toEqual([])
+    expect(missing, `Run pnpm regen to add "<name>": "<name>" to ${ledger}. A shipped name is never reused.`).toEqual(
+      [],
+    )
   })
 
   it("keeps the names in order, so two pull requests that add blocks change different lines", () => {

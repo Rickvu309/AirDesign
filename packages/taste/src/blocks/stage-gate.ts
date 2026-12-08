@@ -132,6 +132,7 @@ function stageDetail(
 export const stageGate = defineBlock({
   name: "stage-gate",
   need: "explain",
+  evidence: ["Branches, choices or approvals between steps", "Phases, approvals or progress through a plan"],
   purpose: "Show stages in order with the go or no-go decision a project must pass between each pair.",
   guidance:
     'List three to eight stages in time order, each named in the same form, with its activities one per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. Give one gate between each pair of stages, named by the decision it takes ("Budget approval"), with criteria that say what must be shown to pass; a gate whose criteria are open reads Criteria to be agreed. Every gate is a go or no-go decision. Set current to the stage the project is in now: the stages before it read Done and the gates before it Passed. Use phases when there are no decisions between stages, a flowchart when a decision sends work down different paths, and decisions needed when the point is the decisions themselves.',

@@ -40,6 +40,7 @@ const widthFor = (
 export const contextMap = defineBlock({
   name: "context-map",
   need: "explain",
+  evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   layout: "graph",
   purpose: "Show how bounded contexts integrate, each relationship typed with its DDD pattern and roles.",

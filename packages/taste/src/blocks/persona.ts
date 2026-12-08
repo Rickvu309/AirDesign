@@ -36,6 +36,7 @@ const points = (caption: string, words: readonly string[], kit: Kit, marker: Lis
 export const persona = defineBlock({
   name: "persona",
   need: "show",
+  evidence: ["Stakeholder influence or a representative user's needs"],
   purpose: "Show the design needs of one typical user through a fictional person.",
   guidance:
     "Name one realistic fictional user and their role. Say what brings them to the product. Give up to three specific goals and three frustrations that would affect what you build. Add a portrait only when you have one for the persona. Use tentative for an illustrative persona. Use research-based when research supports it. Use findings-and-implications for more needs.",

@@ -6,6 +6,7 @@ import type { states } from "../parts/status-mark.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
+import type { JobEvidence } from "./slide-jobs.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
 import { type Column, type Space, gridOf, none, shared, stacked, tableGrid } from "./table-layout.js"
 import { ruledHeading, ruledRows, underRule } from "./ruled-rows.js"
@@ -384,6 +385,7 @@ export function tableBlock(definition: {
   readonly name: string
   readonly root: string
   readonly need: Need
+  readonly evidence: JobEvidence
   readonly purpose: string
   readonly guidance: string
   readonly minimum: Minimum
@@ -394,6 +396,7 @@ export function tableBlock(definition: {
   return defineBlock({
     name: definition.name,
     need: definition.need,
+    evidence: definition.evidence,
     purpose: definition.purpose,
     guidance: definition.guidance,
     layout: "grid",
@@ -411,6 +414,7 @@ export function optionsBlock(definition: {
   readonly name: string
   readonly root: string
   readonly need: Need
+  readonly evidence: JobEvidence
   readonly purpose: string
   readonly guidance: string
   readonly minimum: Minimum
@@ -420,6 +424,7 @@ export function optionsBlock(definition: {
   return defineBlock({
     name: definition.name,
     need: definition.need,
+    evidence: definition.evidence,
     purpose: definition.purpose,
     guidance: definition.guidance,
     layout: "grid",
@@ -440,6 +445,7 @@ export function optionsBlock(definition: {
 export const table = defineBlock({
   name: "table",
   need: "prove",
+  evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Look up exact values.",
   layout: "grid",
   minimum: { w: "{sizing.table.minimum.w}" },

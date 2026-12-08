@@ -48,6 +48,7 @@ function box(
 export const framework = defineBlock({
   name: "framework",
   need: "explain",
+  evidence: ["A model and facts for each of its parts"],
   purpose: "Apply a named model to a subject, one box per element.",
   guidance: `Name the model and its subject in model. Give every element of the model, in the model's own order, each with up to ${String(rules.points)} findings for this subject, one a line; an element with no finding yet reads ${notAssessed}. Put an element that spans all the others, such as an enabler, in enabler: it draws as one band under them. For strengths, weaknesses, opportunities and threats use the SWOT block.`,
   layout: "grid",

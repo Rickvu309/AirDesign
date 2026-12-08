@@ -23,6 +23,7 @@ function kindOf(cells: readonly string[]): Kind {
 export const competitorGrid = defineBlock({
   name: "competitor-grid",
   need: "compare",
+  evidence: ["Alternatives with comparable criteria"],
   purpose: "Map where each competitor stands on what matters.",
   guidance:
     "Use title to state what the grid shows. One row per competitor, the header row first with the attributes as columns: two to six attributes that mix figures, yes or no, and short words. Put our company first and set focus to its name, so its row is the only one set apart; order the rest by size or by the attribute the title argues about. A column of yes, partly and no draws marks the key spells out. Leave a cell empty where the answer is not known and it reads as a dash the key explains; write n/a where the attribute does not apply. Give a competitor's logo in logos to show it instead of its name. One figure per player goes to the ranking table, many yes-or-no features to the feature matrix.",

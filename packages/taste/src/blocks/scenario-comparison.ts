@@ -9,6 +9,7 @@ const unmodelled = "Not modelled"
 export const scenarioComparison = defineBlock({
   name: "scenario-comparison",
   need: "compare",
+  evidence: ["Costs, returns or outcomes under different assumptions"],
   purpose: "Show one plan's outcome under different assumptions.",
   guidance:
     "Two to four cases of one plan or forecast, never options to choose between: those go to the options table. Order the cases along the assumption that separates them, such as Downside, Base case, Upside, and name each for the case it is. Every case reports the same measure, named once in measure, with its figure; an empty figure reads Not modelled. Give each assumption a row with one text per case, in the cases' order, so each figure shows what produces it. Give a likelihood to every case or to none. All cases draw at one size: the block never singles out the likely one.",

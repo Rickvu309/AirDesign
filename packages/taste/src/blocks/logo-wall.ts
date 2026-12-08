@@ -66,6 +66,7 @@ function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most:
 export const logoWall = defineBlock({
   name: "logo-wall",
   need: "show",
+  evidence: ["Customer, partner or investor logos"],
   purpose: "Show customers, partners or investors as logos of equal weight on an even grid.",
   guidance: `Give four to ${String(logoWallRules.most)} logos, each with the company name and a whole, unaltered mark on a transparent background. Every logo gets the same area, so a wide wordmark and a round badge weigh the same, at most five to a row. A logo without a picture shows the company's name. Give the version of each logo made for a light background. On a dark style every logo sits on its own light tile. Name the relationship in the title, such as customers, partners or investors. If the wall needs more than ten new pictures, insert the first ten and add up to ten per execute call. On each update keep the existing logos with their stored picture hashes from \`origin.props.logos\`. For more than thirty, keep the ones that matter or split them into labelled walls.`,
   layout: "grid",

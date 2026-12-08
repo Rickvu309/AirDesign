@@ -7,6 +7,7 @@ const rules = counts({ roomySteps: 4 })
 export const processFlow = defineBlock({
   name: "process-flow",
   need: "explain",
+  evidence: ["Steps in order or repeated in a loop"],
   purpose: "Connect process steps.",
   guidance:
     "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done. Choose chevron for a continuous row of steps.",

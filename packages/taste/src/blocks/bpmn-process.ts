@@ -81,6 +81,7 @@ function notationKey(kit: Kit, process: Process, width: number): Child {
 export const bpmnProcess = defineBlock({
   name: "bpmn-process",
   need: "explain",
+  evidence: ["Roles and handoffs in a workflow or experience"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

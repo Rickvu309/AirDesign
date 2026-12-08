@@ -97,6 +97,7 @@ function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
 export const queueWorkers = defineBlock({
   name: "queue-workers",
   need: "explain",
+  evidence: ["Stream partitions or a work queue and the workers that read them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show one work queue feeding a worker pool, with its retry and dead-letter exit.",

@@ -5,6 +5,7 @@ import { columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 export const pictureWithCaption = defineBlock({
   name: "picture-with-caption",
   need: "show",
+  evidence: ["Photos or screens of the real thing"],
   purpose: "Show one picture as the evidence, with the line that says what it shows.",
   guidance:
     "Give picture the https address of a sharp photo at least as wide as the block. Write the caption as one sentence of up to three lines that says what the picture shows, where and when, and name anyone in it or the credit it needs. Use picture-grid for two or more pictures.",

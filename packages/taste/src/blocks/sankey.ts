@@ -113,6 +113,7 @@ function network(
 export const sankey = defineBlock({
   name: "sankey",
   need: "prove",
+  evidence: ["Volumes that drop off or move between stages", "Stage counts, drop-off or flows between stages"],
   purpose: "Trace a conserved quantity through stages from source to destination.",
   guidance:
     "Name two to four stages in process order. List one to six nodes in top-to-bottom order within each stage and link only to the next stage. Reorder nodes or split the exhibit if ribbons cross. Use one unit for every amount. Balance each transfer, name losses as separate destinations, and use three stages at most in 4:3.",

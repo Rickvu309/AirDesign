@@ -69,6 +69,7 @@ function candle([date, prices]: Session, x: number, kit: Kit): Child[] {
 export const candlestick = defineBlock({
   name: "candlestick",
   need: "prove",
+  evidence: ["Opening, high, low and closing prices"],
   purpose: "Show opening, high, low and closing prices for one instrument in trading order.",
   guidance:
     "Name one instrument in the heading and give the trading cadence and dates. Supply trading periods in increasing ISO date order, with one complete price tuple or null per period. Use one currency throughout. Keep missing periods in the list and explain them in `gapNote`. Use `line` for a trend in closing prices alone.",

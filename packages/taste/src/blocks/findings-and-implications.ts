@@ -64,6 +64,7 @@ function meaningOf(kit: Kit, key: string, implication: string, marker: ListMarke
 export const findingsAndImplications = defineBlock({
   name: "findings-and-implications",
   need: "state",
+  evidence: ["Findings and what they mean"],
   purpose: "Turn findings into what they mean for the audience.",
   guidance:
     "Give two to six findings, each a specific fact with its number, level with what it means for the audience or what to do about it. Write the implications in one grammatical form, all actions or all consequences, and never restate the finding. Up to three short implications, one a line, may follow from one finding. Name the two columns in found and means.",

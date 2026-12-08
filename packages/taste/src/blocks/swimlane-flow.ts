@@ -15,6 +15,7 @@ const refuse = (field: string, note: string): never => {
 export const swimlaneFlow = defineBlock({
   name: "swimlane-flow",
   need: "explain",
+  evidence: ["Roles and handoffs in a workflow or experience", "Reporting lines, owners or handoffs"],
   purpose: "Show who does each step of a process.",
   guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named "${unknownOwner}". Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
   layout: "grid",

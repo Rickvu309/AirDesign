@@ -10,6 +10,7 @@ const { refuse, named, joined, ranked } = networkRules("concept-map", advice)
 export const conceptMap = defineBlock({
   name: "concept-map",
   need: "explain",
+  evidence: ["Parent goals, hypotheses or connected concepts"],
   purpose: "Explain a topic through propositions joining general and specific concepts.",
   guidance:
     'Ask one focus question. Give two to twelve short concept names, each with rank "1" through "4" from general to specific, up to three per rank. Label every link so source, phrase and target form a proposition. Use example for a specific instance. For a one-line definition, use definition.',

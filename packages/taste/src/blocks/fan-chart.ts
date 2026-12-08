@@ -42,6 +42,7 @@ const band: Property<Band> = {
 export const fanChart = defineBlock({
   name: "fan-chart",
   need: "prove",
+  evidence: ["A forecast and its uncertainty"],
   purpose: "Show a projection and the range of future outcomes it allows for.",
   guidance:
     "Use consecutive, equally spaced periods with at least two forecast horizons. Give 2 to 4 nested prediction bands up to 90%, with a lower and upper value per horizon. Use an error bar for one horizon, additional panels for more than 24, and scenario comparison for discrete scenarios.",

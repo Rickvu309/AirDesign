@@ -95,6 +95,7 @@ function cellsOf(
 export const beforeAndAfter = defineBlock({
   name: "before-and-after",
   need: "compare",
+  evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show one subject before and after.",
   guidance:
     'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',

@@ -6,6 +6,7 @@ import { pairedFrame } from "./table.js"
 export const doAndDont = defineBlock({
   name: "do-and-dont",
   need: "compare",
+  evidence: ["Paired examples of behaviour or beliefs to correct"],
   purpose: "Give guidance by contrast.",
   guidance:
     "One to five pairs, each a do and the don't about the same thing, do on the left. Make each don't say what is wrong with it, so the reader sees the fault and its fix together. Above five pairs, split the guidance across slides by theme. Points about what is true rather than what to do go to pros and cons.",

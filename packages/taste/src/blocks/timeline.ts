@@ -5,6 +5,7 @@ import { columnFrame, originBox, rowFrame } from "../block-tree.js"
 export const timeline = defineBlock({
   name: "timeline",
   need: "plan",
+  evidence: ["Key dates, decisions or past events"],
   purpose: "Order dated steps.",
   guidance: "Set focus to the label of the step the title is about.",
   layout: "sequence",

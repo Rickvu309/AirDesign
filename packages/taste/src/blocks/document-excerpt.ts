@@ -53,6 +53,7 @@ const passage: Property<Passage> = {
 export const documentExcerpt = defineBlock({
   name: "document-excerpt",
   need: "show",
+  evidence: ["Exact words from documents or press coverage", "A source passage, citations or a required notice"],
   purpose: "Box up to two passages in a source page and show their exact words at reading size.",
   guidance:
     "Give the picture of one page and identify the source, section or page in locator. Give the picture’s width divided by its height as aspect. For each passage, give the exact words and its box as left, top, right and bottom fractions of the image, measured from the top left. Keep both passages in page order. Set title to a fair characterization or leave it empty. With no picture, use the sourced text quotations alone. For more passages, use separate document-excerpt blocks or a table to compare clauses.",

@@ -35,6 +35,7 @@ const advice = "Combine small groups or components as Other, or use stacked colu
 export const mekko = defineBlock({
   name: "mekko",
   need: "prove",
+  evidence: ["Several totals split into the same parts"],
   purpose: "Show the relative size of groups and how each group splits into the same additive components.",
   guidance:
     "Supply complete, nonnegative amounts in one unit. The width is the group total's share of the grand total and the height is the component's share of its group. Give components in the order they should appear from top to bottom. Use at most six groups, four components for categories or five for an ordered scale. Use a grouped bar for nonadditive inputs.",

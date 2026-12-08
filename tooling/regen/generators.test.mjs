@@ -29,6 +29,7 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
       ["doors", true],
       ["todo-ceiling", true],
       ["feature-index", true],
+      ["taste-catalog", true],
       ["lockfile", true],
       ["timing-records", false],
     ],

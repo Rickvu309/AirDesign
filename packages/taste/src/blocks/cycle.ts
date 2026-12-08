@@ -50,6 +50,7 @@ function turnOf([fromRow, fromCol]: Slot, [toRow, toCol]: Slot, columns: number)
 export const cycle = defineBlock({
   name: "cycle",
   need: "explain",
+  evidence: ["Steps in order or repeated in a loop"],
   purpose: "Show steps that repeat around a closed loop.",
   guidance:
     "Name three to ten steps in the same grammatical form, in the order they run; the last leads back to the first. Use the hub to name what the loop is about.",

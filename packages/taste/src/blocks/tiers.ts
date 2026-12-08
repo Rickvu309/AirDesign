@@ -46,6 +46,7 @@ function featuresOf(kit: Kit, features: string, below: string | undefined, marke
 export const tiers = defineBlock({
   name: "tiers",
   need: "compare",
+  evidence: ["Levels of an offer or positions on one scale"],
   purpose: "Present the levels of one offer for a buyer to pick one.",
   guidance:
     'Two to five levels of the same offer, ordered by price, each with its name, who it is for, its price and, one per line, what it adds over the level before: the block opens each later list with "Everything in <the level before>, plus". Restate every price on the one unit and billing period in unit; a level with no list price says Custom, and a free one $0. Set pick to the recommended level\'s name, or "" for none. Options weighed on criteria go to the options table, features ticked across products to the feature matrix.',

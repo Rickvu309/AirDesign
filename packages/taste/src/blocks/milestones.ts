@@ -89,6 +89,7 @@ const lightOf = (focus: string, label: string): Emphasis =>
 export const milestones = defineBlock({
   name: "milestones",
   need: "plan",
+  evidence: ["Key dates, decisions or past events"],
   purpose: "Show the key dates of a plan on one track.",
   guidance:
     "Name up to twelve dates the audience must know, in date order; the rest belong on a roadmap or a backup slide. Date each one by month as YYYY-MM or by quarter as YYYY-QN, and leave the date empty while it is still open. Mark the milestones already met as done, so the planned ones stand apart. Set focus to the milestone the title is about.",

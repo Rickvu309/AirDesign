@@ -17,6 +17,7 @@ function fact(
 export const numberWithPicture = defineBlock({
   name: "number-with-picture",
   need: "prove",
+  evidence: ["A figure and a photo of its subject"],
   purpose: "Give a figure a human face.",
   guidance:
     "Give picture the https address of a photo of the real subject the figure counts, never a generic stock image; with no such photo, use kpi. Put the unit in the figure or its label. Credit a photo that is not your own. For three or more figures, use stat-strip.",

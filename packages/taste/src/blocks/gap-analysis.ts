@@ -19,6 +19,7 @@ const missing = "x"
 export const gapAnalysis = defineBlock({
   name: "gap-analysis",
   need: "compare",
+  evidence: ["Two readings for each group"],
   purpose: "Show how far each outcome is from its target.",
   guidance:
     "Give 1 to 6 rows with current and target in the same nonnegative unit. Set better to lower for measures such as wait time. Give null where a value is unavailable. Use the table block for more rows or mixed units, or the variance chart to show just the gaps.",

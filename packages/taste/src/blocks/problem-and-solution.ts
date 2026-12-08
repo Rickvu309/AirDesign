@@ -85,6 +85,7 @@ const pairRow = (name: string, gap: `{${string}}`, children: readonly Child[]): 
 export const problemAndSolution = defineBlock({
   name: "problem-and-solution",
   need: "state",
+  evidence: ["A problem and a proposed solution"],
   purpose: "Frame what is being solved, the problem against its solution.",
   guidance:
     "Give each problem with specifics (who, how much, how often) and the solution that answers it, one pair a row. Use arrow for a move from today to the answer, none for findings set against recommendations.",

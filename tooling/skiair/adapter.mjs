@@ -42,6 +42,7 @@ const registries = new Set(
     "testing/units.ts",
     "blocks/block-list.ts",
     "parts/index.ts",
+    "parts/list.ts",
     "testing/part-samples/index.ts",
     ...readdirSync(path.join(repo, src, "blocks/by-need"))
       .filter((file) => file.endsWith(".ts") && !notDrawn.test(file))

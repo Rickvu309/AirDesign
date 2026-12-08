@@ -30,10 +30,13 @@ Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`,
 | `doors`          | each door a `pack.yml` declares under `door:`                    | yes                                                      |
 | `todo-ceiling`   | `metadata.todo_ceiling` in `packwerk.yml`                        | yes to lower it, a decision to raise it                  |
 | `feature-index`  | the list in `.agents/skills/verify-airdesign/features/README.md` | yes                                                      |
+| `taste-catalog`  | the block, measure and part lists and new names in `names.json`  | yes                                                      |
 | `lockfile`       | `pnpm-lock.yaml`                                                 | yes                                                      |
 | `timing-records` | the three timing records                                         | a decision: they change alone, in their own pull request |
 
 The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names. Each page but the first declares where it comes in with an `After: <page>` line under its title, the page name without `.md`, so the list keeps the order a person meets the features. To add a feature, add the page with its `After:` line and run `pnpm regen`. A deleted index is rebuilt from its last committed copy.
+
+The taste catalog is derived from the block and part files. A block is a file in `packages/taste/src/blocks/` with a `  need: "<need>",` line in its definition; it exports its file name in camelCase and writes its `name:` line. A part is a file in `packages/taste/src/parts/` that exports its file name through `definePart`. It also adds each new block name to `packages/taste/files/blocks/names.json`, mapped to itself; it never changes or removes a line there, so a rename or a retirement stays a hand edit. To add either, add the file and run `pnpm regen`.
 
 ## What it leaves
 

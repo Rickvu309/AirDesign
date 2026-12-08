@@ -115,6 +115,7 @@ function bone(
 export const fishbone = defineBlock({
   name: "fishbone",
   need: "explain",
+  evidence: ["A result and its measured or possible drivers"],
   purpose: "Sort the possible causes of a problem.",
   guidance:
     "State the effect with its number in the head. Give three to six categories, each with up to four possible causes, one per line; a category with no cause found says so. Say whether the causes are still to be tested in note. To argue which causes produced a result, use cause and effect.",

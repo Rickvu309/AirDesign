@@ -48,7 +48,7 @@ function computeListed(definition: Definition, variables: Variables, theme: Them
   return {
     name,
     need,
-    jobs: jobsOf(name),
+    jobs: jobsOf(definition.evidence),
     purpose,
     layout,
     ...(fills === undefined ? {} : { fills }),

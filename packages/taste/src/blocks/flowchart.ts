@@ -73,6 +73,7 @@ function checkBranches(steps: readonly Step[], kinds: readonly Kind[], branches:
 export const flowchart = defineBlock({
   name: "flowchart",
   need: "explain",
+  evidence: ["Branches, choices or approvals between steps"],
   purpose: "Show a procedure that branches at yes-or-no decisions.",
   guidance:
     "List the main line in order, from its start to its end; write each decision as a question and give the answer that leads on. Give every decision one branch for its other answer: a branch step returns to an earlier step, rejoins a later one, or ends the flow when it goes nowhere.",

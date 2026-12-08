@@ -89,6 +89,7 @@ function keyUnder(parts: readonly Part[], look: Look, kit: Kit) {
 export const compositionBar = defineBlock({
   name: "composition-bar",
   need: "prove",
+  evidence: ["One total divided into categories or units"],
   purpose: "Split one total into its parts.",
   guidance:
     'Give two to four parts as shares in percent that add up to 100, five when they form an ordered scale such as age bands. Keep a natural order such as time or size bands with order "given"; otherwise the largest part comes first and Other last. Group more parts under at most four named groups, and name an unknown share "Not stated". Rates and answers that can fall in more than one part go to a bar block.',

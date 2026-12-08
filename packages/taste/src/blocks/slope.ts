@@ -76,6 +76,7 @@ function endLabels(
 export const slope = defineBlock({
   name: "slope",
   need: "prove",
+  evidence: ["Two readings for each group", "Two checkpoints or ranks over time"],
   purpose: "Show who rose and who fell between two points in time.",
   guidance:
     "Give each line exactly two values, one per end, in the same unit. Name in focus the lines the title is about; with more than four lines the rest are grey. Three or more points in time go to the line block.",

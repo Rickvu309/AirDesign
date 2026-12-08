@@ -120,6 +120,7 @@ function detail(kit: Kit, { detail: said, value }: Stage, key: string, valued: b
 export const valueChain = defineBlock({
   name: "value-chain",
   need: "explain",
+  evidence: ["Roles and handoffs in a workflow or experience"],
   purpose: "Show the stages a product passes through, from first input to the end user.",
   guidance:
     "List three to ten stages in the order value is added, first input first, each named in the same form, with what happens there as detail, one item per line. Independent activities use bullets. Choose the number marker for steps in order. When the point is where value is added or lost, give every stage its value, cost or share; a stage left without one reads Not measured. Put anything that spans every stage, such as a support activity or a cross-cutting issue, in support: it is drawn as one band across the chain, not as a stage. Set focus to the stage the title is about. Use a process flow for one team's steps, phases for a programme in time, and a stage gate when decisions sit between the stages.",

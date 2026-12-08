@@ -32,6 +32,7 @@ const groupProperty = (title: string, sample: string) =>
 export const swot = defineBlock({
   name: "swot",
   need: "explain",
+  evidence: ["A model and facts for each of its parts"],
   purpose: "State a position in four groups.",
   guidance:
     "The four groups are fixed. Strengths and weaknesses hold only what the subject controls, opportunities and threats only forces outside it, and what to do about them belongs in another block. Cut each group to the points that decide the position. Name the subject, or leave subject empty where the slide title names it. A group with nothing in it keeps its cell and reads None identified.",

@@ -74,8 +74,9 @@ const columns = ["{sizing.cohortTable.start.w}", "{sizing.cohortTable.size.w}"] 
 const monthWidth = "{sizing.cohortTable.month.w}"
 
 export const cohortTable = defineBlock({
-  name: blockName,
+  name: "cohort-table",
   need: "prove",
+  evidence: ["Cohort retention or time until an event", "A distribution, crossed categories or cohort retention"],
   purpose: "Compare retention by starting cohort and month since entry.",
   guidance:
     "Use one entry event and one retention definition for the whole table. Each cohort gives its start month, original size and a rate for each elapsed month, beginning the month after entry. Use null for a missing reading within an elapsed month. Leave future months out of the rate list. Use up to nine months on 4:3 or twelve on 16:9.",

@@ -71,6 +71,7 @@ const column = (
 export const principles = defineBlock({
   name: "principles",
   need: "state",
+  evidence: ["Actions, owners or scope priorities"],
   purpose: "State the rules a plan follows.",
   guidance:
     "Give three to five principles, nine at most, numbered so people can cite one. Each name is six words or fewer, one idea, in the same grammatical form as the others, and takes a side someone could argue against. Each explanation says in one or two sentences what the principle means in practice or why it matters; up to three short points, one a line, may stand in for the sentences.",

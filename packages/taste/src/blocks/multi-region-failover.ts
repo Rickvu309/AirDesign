@@ -136,6 +136,7 @@ function sizesOf(kit: Kit, onPoster: boolean): RegionSizes {
 export const multiRegionFailover = defineBlock({
   name: "multi-region-failover",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show how traffic fails over from a primary region to a standby region.",

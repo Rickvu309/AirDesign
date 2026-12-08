@@ -61,6 +61,7 @@ function arrayOf(key: string, count: number, total: number, shape: Shape): Layou
 export const pictogram = defineBlock({
   name: "pictogram",
   need: "prove",
+  evidence: ["A share or count out of a whole", "One total divided into categories or units"],
   purpose: "Show a whole count and its remainder as equal units.",
   guidance:
     "Use one count per population. Give both groups the same denominator when comparing two populations. Use null for an unavailable count. Each mark represents one unit and the unfilled marks show the remainder.",

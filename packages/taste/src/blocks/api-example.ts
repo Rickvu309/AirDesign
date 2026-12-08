@@ -61,6 +61,7 @@ function listing(
 export const apiExample = defineBlock({
   name: "api-example",
   need: "show",
+  evidence: ["An example of a method, code, API exchange or shortcut", "Code, an API exchange or command output"],
   purpose: "Show one API request beside the response it returns.",
   guidance:
     "Give the method and endpoint path for one operation, and the status with its phrase. Use concrete values in request and response, formatted as JSON with two spaces per level, up to fourteen lines per body. Use matching values where the exchange echoes an input. Empty strings show an explicitly empty body. Use requestNote or responseNote for a short field explanation, and name its field in requestField or responseField to put it on that line. Label an excerpt in the corresponding note and explain endpoint-specific errors in responseNote.",

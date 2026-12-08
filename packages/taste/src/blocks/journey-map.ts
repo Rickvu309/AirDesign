@@ -35,6 +35,7 @@ function feelingOf(value: string | undefined) {
 export const journeyMap = defineBlock({
   name: "journey-map",
   need: "explain",
+  evidence: ["Roles and handoffs in a workflow or experience"],
   purpose: "Show where one actor encounters friction in an experience.",
   guidance:
     "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling empty where it is unresearched. Tie each opportunity to the problem shown in its phase.",

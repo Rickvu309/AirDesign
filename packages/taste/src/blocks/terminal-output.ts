@@ -14,6 +14,7 @@ const refuse = (field: string, reason: string): never => {
 export const terminalOutput = defineBlock({
   name: "terminal-output",
   need: "show",
+  evidence: ["Code, an API exchange or command output"],
   purpose: "Show a shell command, its output, and the value to copy or check.",
   guidance:
     "Supply one shell command without a prompt, using a backslash and four-space indentation for a continuation. Use up to two input lines and twelve output lines. Keep column spacing and headers in the output. Mark skipped output with three periods on a line by themselves. Set output to empty only for a command that produces no output. For a placeholder, supply its uppercase token in placeholder and explain it in placeholderMeaning. Say what to check or copy in check and use focus to highlight the matching output line.",

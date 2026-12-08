@@ -133,6 +133,7 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
 const block = defineBlock({
   name: "data-partitioning",
   need: "explain",
+  evidence: ["Data entities, how their records relate or how they are partitioned"],
   family: "architecture-diagrams",
   purpose: "Map a partition key's ranges or hash buckets to shards and their replicas.",
   layout: "graph",

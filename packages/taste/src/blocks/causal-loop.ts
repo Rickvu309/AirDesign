@@ -242,6 +242,7 @@ function sharedRings(kit: Kit, first: Loop, second: Loop, shared: Variable): Lay
 export const causalLoop = defineBlock({
   name: "causal-loop",
   need: "explain",
+  evidence: ["Dependencies or feedback between factors"],
   purpose: "Show what reinforces or balances change through signed feedback loops.",
   guidance:
     'Give each loop a short name and a path of variable names joined by →. List every link including the return to the first variable, with sign "+" or "−". Add delay: "delay" where the effect takes time and goal where a loop acts toward a target. Keep to nine variables and three loops. Two three-variable loops can share one variable; other rings sit side by side.',

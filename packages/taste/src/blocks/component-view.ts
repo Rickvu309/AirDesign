@@ -170,6 +170,7 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
 export const componentView = defineBlock({
   name: "component-view",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

@@ -113,6 +113,7 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
 export const authFlow = defineBlock({
   name: "auth-flow",
   need: "explain",
+  evidence: ["Messages or one traced scenario in time order"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",

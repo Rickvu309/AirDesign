@@ -16,6 +16,7 @@ const refuse = (field: string, note: string): never => {
 export const stakeholderMap = defineBlock({
   name: "stakeholder-map",
   need: "explain",
+  evidence: ["Stakeholder influence or a representative user's needs"],
   purpose: "Show who matters to a decision, where each stands and how they connect.",
   guidance:
     "Name the topic or decision. Give each stakeholder a group, a stance (for, against, neutral or unknown) and, where it matters, an influence. Groups stand side by side in the order first named; a link joins stakeholders in neighbouring groups and says what passes along it. To rank stakeholders by power and interest use a two-by-two; for reporting lines use an org chart.",

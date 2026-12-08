@@ -4,6 +4,7 @@ import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from 
 import type { Kit } from "../parts/define-part.js"
 import type { Family } from "./families.js"
 import type { Need } from "./needs.js"
+import type { JobEvidence } from "./slide-jobs.js"
 import type { Spacing } from "./near-fit.js"
 
 type Measure = `{${string}}`
@@ -33,9 +34,10 @@ function withDefaults(
   return preset === undefined ? given : { ...preset.props, ...given }
 }
 
-export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
+export type BlockSpec<S extends Schema, F extends string> = {
   readonly name: string
   readonly need: Need
+  readonly evidence: JobEvidence
   readonly family?: Family
   readonly purpose: string
   readonly checkLines?: true
@@ -59,7 +61,24 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
   readonly spacing?: Spacing
-}) {
+}
+
+export interface BlockDefinition<S extends Schema, F extends string> extends Omit<BlockSpec<S, F>, "build" | "forms"> {
+  readonly forms: readonly string[]
+  readonly variantProps: readonly VariantPreset[]
+  fillsOf(raw: unknown, kit: Kit): readonly Kit[]
+  minimumOf(form: string, kit: Kit, raw?: unknown): Minimum
+  build(
+    raw: unknown,
+    kit: Kit,
+    form?: string,
+    width?: number,
+  ): { readonly frame: TemplateNode; readonly props: Values<S>; readonly chosenForm: string | undefined }
+}
+
+export function defineBlock<const S extends Schema, const F extends string = "default">(
+  definition: BlockSpec<S, F>,
+): BlockDefinition<S, F> {
   const forms: readonly string[] = definition.forms ?? ["default"]
   const minimumFor = (form: string, props: Values<S>, kit: Kit): Minimum => {
     const { minimum } = definition

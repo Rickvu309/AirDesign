@@ -44,6 +44,7 @@ type Entry = Bar | Handoff
 export const workstreams = defineBlock({
   name: "workstreams",
   need: "plan",
+  evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show which team works on what at the same time.",
   guidance:
     'One lane per team, unit, role or system that does the work, two to six lanes, in the order the work first names them. Give each piece of work its team, a name worded as an action, and a start and end month as YYYY-MM, the end month included; work a team does at the same time gets a second row in its lane. Draw work shared by two teams in the lane of the team that owns it. When one team waits for another\'s work, add a hand-off named for the event, such as "Order app ready", in the lane of the team that waits, due by the end of its month. Choose the period so the plan spans 4 to 12 periods. For one task per row with its own dates use a Gantt; for the themes and what is delivered each period use a roadmap; for the stages of one programme use phases. Set focus to the team, piece of work or hand-off the title is about.',

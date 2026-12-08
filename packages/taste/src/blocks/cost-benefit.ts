@@ -98,6 +98,7 @@ function nameFrame(kit: Kit, { key, name, range, tone }: Slot, at: number): Chil
 export const costBenefit = defineBlock({
   name: "cost-benefit",
   need: "compare",
+  evidence: ["A funding request, costs or expected returns", "Costs, returns or outcomes under different assumptions"],
   purpose: "Show what an investment costs, what it returns and the net.",
   guidance:
     'Use title to state the takeaway. Give the benefits and the costs, each with its amount in one unit, such as £12.4m, and its range as "£10.1m to £14.6m" when the figures are estimates. The block draws every amount on one scale from one zero line, works out the net and sets it apart. State the period, price year and discount rate in basis, and name anything that matters but was not put in money in unvalued: it is written, never drawn as zero. Up to five money lines; sum the small ones into Other costs or Other benefits. Many steps from a start to an end go to the waterfall; several options with costs and benefits to the options table.',

@@ -67,6 +67,7 @@ function area(
 export const businessModelCanvas = defineBlock({
   name: "business-model-canvas",
   need: "explain",
+  evidence: ["A model and facts for each of its parts"],
   layout: "grid",
   purpose: "Show how one business model creates, delivers and earns from its value.",
   guidance: `${advice} Leave an area empty to show To be validated. Use a value proposition or comparison for a narrower message.`,

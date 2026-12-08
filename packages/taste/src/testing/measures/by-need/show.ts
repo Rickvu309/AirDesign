@@ -52,7 +52,7 @@ export const show = {
   profile,
   "quote-wall": quoteWall,
   screenshot,
-  storyboard: storyboard,
+  storyboard,
   "team-grid": teamGrid,
   "terminal-output": terminalOutput,
   video,

@@ -164,6 +164,7 @@ function dimensions(elements: readonly ZonePart[], routes: readonly Route[], for
 export const cachePattern = defineBlock({
   name: "cache-pattern",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show one cache policy’s hit, miss, fill and write routes.",

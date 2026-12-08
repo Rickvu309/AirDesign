@@ -114,6 +114,7 @@ function goalsOf(measures: readonly Measure[]) {
 export const goalsAndMeasures = defineBlock({
   name: "goals-and-measures",
   need: "plan",
+  evidence: ["Success measures or hypotheses under test"],
   purpose: "Say what success means and how far along it is.",
   guidance:
     "One row per measure: its goal, the measure as a quantity with its unit, its baseline, its target by the year in by, and, when reporting, its progress as the share of the way from baseline to target (0 to 100) and its status On track, At risk or Behind. Measures of one goal sit together and the goal is named once. Name each goal as an outcome. Leave progress and status empty on every measure to set goals; an empty baseline reads No baseline yet. Two to five goals, at most three measures each and eight in all. For headline figures alone use kpi, to rate items on shared criteria use the scorecard, and for progress without baselines use progress bars.",

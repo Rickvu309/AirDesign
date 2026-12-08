@@ -39,6 +39,7 @@ function bandsOf(values: readonly number[], midpoint: number | null, suffix: str
 export const valueMap = defineBlock({
   name: "value-map",
   need: "prove",
+  evidence: ["Rates or shares by region"],
   purpose: "Show where a rate, share, density or rate of change runs high and low.",
   guidance:
     "Use one standardized measure and name the geographic pattern in the title. For change across two periods, compute one rate of change per area and name the periods. UK maps show all 12 regions. For countries, list the areas to draw and use null for no data. Use a bar chart for fewer than three measured areas and a bubble map for raw counts.",

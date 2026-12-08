@@ -230,6 +230,7 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
 export const ragPipeline = defineBlock({
   name: "rag-pipeline",
   need: "explain",
+  evidence: ["An AI system's agents, models, tools and retrieval"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show how indexing and query lanes meet at one retrieval store for a grounded answer.",

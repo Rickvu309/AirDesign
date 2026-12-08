@@ -33,6 +33,7 @@ function findingsOf(words: string) {
 export const vendorShortlist = defineBlock({
   name: "vendor-shortlist",
   need: "compare",
+  evidence: ["A shortlist with comparable criteria", "Alternatives with comparable criteria"],
   purpose: "Compare finalists in panel order, with the evidence for each rating and recommendation.",
   guidance:
     "Give two or three finalists in the panel's order, preferred first. State the common criteria in the subtitle. Score every finalist on the same 0–4 scale and leave an unknown score empty. Give up to two strengths and two concerns as short lines of evidence per card. Use status for the panel's recommendation or the award decision, naming the stage. Use a comparison table for four or five finalists and weighted scoring for the full criteria breakdown.",

@@ -258,6 +258,7 @@ const guidance = [
 export const sharedResponsibility = defineBlock({
   name: "shared-responsibility",
   need: "explain",
+  evidence: ["Reporting lines, owners or handoffs"],
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Show provider, customer or shared duties in each cloud service model.",

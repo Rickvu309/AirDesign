@@ -5,6 +5,7 @@ export const optionsTable = optionsBlock({
   root: "Options",
   criteriaShare: "{layout.region.optionsTable.criteriaShare}",
   need: "compare",
+  evidence: ["A shortlist with comparable criteria", "Alternatives with comparable criteria"],
   purpose: "Recommend one option.",
   minimum: { w: "{sizing.optionsTable.minimum.w}" },
   guidance:

@@ -131,6 +131,7 @@ function readGroups(histories: readonly History[]): readonly string[] {
 export const sparklineTable = defineBlock({
   name: "sparkline-table",
   need: "prove",
+  evidence: ["One or more measures across many periods"],
   purpose: "Report many measures, each with its trend.",
   guidance:
     "Three to eighteen measures, each with its latest value, its change on the period before and a word-sized trend line over the same periods. Give a measure its target to print it and mark the measures that miss it; set better to down when a lower value is better. Group neighbouring measures under a heading, or give them in order of importance. Each line is drawn on its own scale, which the note under the table says. One to four headline figures go to kpi-with-trend; tiles with a larger chart go to kpi-dashboard.",

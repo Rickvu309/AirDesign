@@ -13,6 +13,7 @@ const subtitleMeaning =
 export const varianceChart = defineBlock({
   name: "variance-chart",
   need: "prove",
+  evidence: ["Two readings for each group"],
   purpose: "Show where results beat or missed a plan, budget or past period.",
   guidance:
     "Give each item's gap to its reference: actual minus plan, budget or the prior period, in the measure's unit. Name the reference in the subtitle or title, such as against plan. Set better to lower for a cost or a time, so a rise paints as bad. Leave the value null when there is no figure. When the gaps add up to a total, use the waterfall block; to show the actual and the target themselves, use target against actual.",

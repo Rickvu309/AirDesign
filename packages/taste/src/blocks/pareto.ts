@@ -18,6 +18,7 @@ const half = 1 / 2
 export const pareto = defineBlock({
   name: "pareto",
   need: "prove",
+  evidence: ["A result and its measured or possible drivers"],
   purpose: "Rank causes and show how much of the total the leading causes account for.",
   guidance:
     'Give 2 to 9 mutually exclusive causes, up to 6 on a 4:3 slide. Set vital to the number of leading causes to mark, or use 0 for up to three. Combine small causes as "Other" and use a ranked bar for unrelated quantities. If a cause is unknown, say what the known cases cover in note.',

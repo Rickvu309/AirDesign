@@ -189,6 +189,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
 export const microservicesMap = defineBlock({
   name: "microservices-map",
   need: "explain",
+  evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   layout: "graph",
