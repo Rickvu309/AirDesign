@@ -1,7 +1,7 @@
 import type { Measure } from "../layout/measure.js"
 import { type OrderKey, orderKeyBetween } from "../order-key.js"
 import type { IntentRefusal } from "./intent-read.js"
-import type { NodeId } from "../ids.js"
+import type { NodeId, Rev } from "../ids.js"
 import { type PropName, props } from "../props.js"
 import type { FieldFault } from "../read-kit.js"
 import type { Refusal } from "../refusal.js"
@@ -23,6 +23,7 @@ export type Reading = {
   readonly pictures?: ReadonlyMap<string, Natural>
   readonly measure?: Measure
   readonly bake?: (frame: NodeId) => readonly Write[]
+  readonly drawn?: ReadonlyMap<NodeId, ReadonlySet<Rev>>
 }
 export type Draft = {
   readonly doom: Doom

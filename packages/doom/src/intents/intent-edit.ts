@@ -4,7 +4,7 @@ import type { Reading } from "./intent-draft.js"
 import type { Measure } from "../layout/measure.js"
 import type { PlacementRules } from "./placement-rules.js"
 import type { StartRules } from "./start-rules.js"
-import type { NodeId } from "../ids.js"
+import type { NodeId, Rev } from "../ids.js"
 import { rev } from "../ids.js"
 import { kindOf } from "../layer-kind.js"
 import { applyStep, countsOf } from "../history/apply-edit.js"
@@ -63,9 +63,16 @@ export type IntentSession = {
   readonly finish: (measure?: Measure) => IntentEdit | IntentRefusal
 }
 
+function drewOn(drawn: Map<NodeId, Set<Rev>>, writes: readonly Write[], at: Rev): void {
+  for (const write of writes)
+    if (write.prop === "origin") drawn.set(write.node, new Set([...(drawn.get(write.node) ?? []), at]))
+}
+
 export function intentSession(doom: Doom, by: EditBy): IntentSession {
+  const drawn = new Map<NodeId, Set<Rev>>()
   const reading: Reading = {
     read: by.read ?? doom,
+    drawn,
     ...(by.boxes === undefined ? {} : { boxes: by.boxes }),
     ...(by.pictures === undefined ? {} : { pictures: by.pictures }),
     ...(by.measure === undefined ? {} : { measure: by.measure }),
@@ -108,6 +115,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       rev: rev(view.rev + 1),
     })
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
+    drewOn(drawn, compiled, next.rev)
     if (countsOf(next).slides === 0 && countsOf(view).slides > 0) emptied = at
     const before = view
     view = next
@@ -191,8 +199,10 @@ export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | 
 const compiler: Author = { kind: "person", id: "intent" }
 
 export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesBy): IntentWrites | IntentRefusal {
+  const drawn = new Map<NodeId, Set<Rev>>()
   const reading: Reading = {
     read: doom,
+    drawn,
     ...(by.boxes === undefined ? {} : { boxes: by.boxes }),
     ...(by.pictures === undefined ? {} : { pictures: by.pictures }),
     ...(by.measure === undefined ? {} : { measure: by.measure }),
@@ -207,6 +217,7 @@ export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesB
       rev: rev(after.rev + 1),
     })
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
+    drewOn(drawn, compiled, next.rev)
     writes.push(...compiled)
     after = next
   }
