@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { doomRoutes, doomPaths, viewMedia } from "./index.js"
+import { doomRoutes, doomPaths, viewMedia } from "./doom-wire.js"
 
 const field = { ok: false, refusal: "field" }
 const payload = { ok: false, refusal: "payload" }
