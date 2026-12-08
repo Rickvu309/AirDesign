@@ -1,0 +1,211 @@
+import { mkdirSync } from "node:fs"
+import path from "node:path"
+import { parseArgs } from "node:util"
+import type { Clock } from "./attempt.ts"
+import { stopLeftScopes } from "./exec.ts"
+import { formatTally } from "./format.ts"
+import { removeLeftFolders } from "./scratch.ts"
+import { tally, type Tally } from "./tally.ts"
+import { loadTask, pickArms, SetupError } from "./task.ts"
+import {
+  checkFolder,
+  lockFolder,
+  makePlan,
+  readPlan,
+  readRecords,
+  runTrial,
+  startFolder,
+  type Group,
+  type Plan,
+} from "./trial.ts"
+
+export type Io = { readonly out: (text: string) => void; readonly err: (text: string) => void }
+
+export type CliOptions = { readonly cwd?: string; readonly now?: Clock }
+
+const usage = `usage: trial <command> [options]
+
+commands:
+  run <task.json> --arms a,b [--runs n]    run each arm n times (default 5), alternating a b b a, and test the difference
+  noise <task.json> --arm a [--runs n]     run one arm 2n times as two halves and test it against itself
+  show <folder>                            tally a finished or stopped trial folder again, without running agents
+
+A task file is code: trial runs its setup, checks, judge and agent command as you.
+
+options:
+  --out <dir>          trial folder (default .trial/<task>-<time>); give the same folder again to finish a stopped trial
+  --retries <n>        reruns of a void run before giving up on it (default 2)
+  --retry-wait <s>     seconds before a rerun, times the try number (default 30)
+  --dry-run            print the plan and write nothing
+  --json               machine-readable output
+
+exit: 0 done, 1 something to act on (runs missing, a stopped trial, an arm that differs from itself), 2 usage or setup error`
+
+const parse = (args: readonly string[]) =>
+  parseArgs({
+    args: [...args],
+    allowPositionals: true,
+    options: {
+      arms: { type: "string" },
+      arm: { type: "string" },
+      runs: { type: "string", default: "5" },
+      out: { type: "string" },
+      retries: { type: "string", default: "2" },
+      "retry-wait": { type: "string", default: "30" },
+      "dry-run": { type: "boolean", default: false },
+      json: { type: "boolean", default: false },
+      help: { type: "boolean", short: "h", default: false },
+    },
+  })
+
+const count = (value: string, flag: string, least: number): number => {
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed < least)
+    throw new SetupError(`${flag} must be a whole number of at least ${least}`)
+  return parsed
+}
+
+const stamp = () => new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15)
+
+type Values = ReturnType<typeof parse>["values"]
+
+const report = (
+  io: Io,
+  json: boolean,
+  folder: string,
+  plan: Plan,
+  result: Tally,
+  extra: Record<string, unknown>,
+  lines: string[],
+) => {
+  if (json) io.out(JSON.stringify({ folder, ...extra, tally: result }, null, 2))
+  else io.out([formatTally(result, folder, plan.command), ...lines].join("\n"))
+}
+
+const exitFor = (result: Tally, stopped: boolean): number =>
+  stopped || result.missing.length > 0 || (result.kind === "noise" && result.tests.some((each) => each.differs)) ? 1 : 0
+
+const start = async (
+  command: "run" | "noise",
+  target: string,
+  values: Values,
+  io: Io,
+  cwd: string,
+  now: Clock,
+): Promise<number> => {
+  const task = loadTask(path.resolve(cwd, target))
+  const runs = count(values.runs, "--runs", 1)
+  const names =
+    command === "run"
+      ? (values.arms ?? "").split(",").filter((name) => name !== "")
+      : values.arm === undefined
+        ? []
+        : [values.arm]
+  if (names.length === 0) throw new SetupError(command === "run" ? "run needs --arms a,b" : "noise needs --arm <name>")
+  if (new Set(names).size !== names.length)
+    throw new SetupError(`--arms names an arm twice; to measure an arm against itself use \`trial noise\``)
+  const arms = pickArms(task, names)
+  const groups: Group[] =
+    command === "run"
+      ? arms.map((arm) => ({ label: arm.name, arm: arm.name }))
+      : [1, 2].map((half) => ({ label: `${arms[0]!.name}-${half}`, arm: arms[0]!.name }))
+  const folder = path.resolve(cwd, values.out ?? path.join(".trial", `${task.name}-${stamp()}`))
+  const flag = command === "run" ? `--arms ${names.join(",")}` : `--arm ${names[0]}`
+  const plan = makePlan(
+    command,
+    task,
+    groups,
+    runs,
+    `trial ${command} ${task.file} ${flag} --runs ${runs} --out ${folder}`,
+  )
+  checkFolder(task, folder)
+  if (values["dry-run"]) {
+    if (values.json) io.out(JSON.stringify({ folder, plan }, null, 2))
+    else
+      io.out(
+        [
+          `would run ${plan.slots.length} runs into ${folder}, in this order:`,
+          plan.slots.map((slot) => slot.id).join(" "),
+        ].join("\n"),
+      )
+    return 0
+  }
+  const retries = count(values.retries, "--retries", 0)
+  const retryWaitMs = count(values["retry-wait"], "--retry-wait", 0) * 1000
+  mkdirSync(folder, { recursive: true })
+  const release = lockFolder(folder)
+  let outcome: Awaited<ReturnType<typeof runTrial>>
+  try {
+    startFolder(plan, folder)
+    outcome = await runTrial(task, plan, folder, { retries, retryWaitMs, now, progress: (line) => io.err(line) })
+  } finally {
+    release()
+  }
+  const result = tally(plan, readRecords(folder), plan.primary)
+  const stopped =
+    outcome.stopped === undefined
+      ? []
+      : [
+          `stopped: ${outcome.stopped.reason} on ${outcome.stopped.slot} after every retry; finished runs are kept. Once the limit resets, run: ${plan.command}`,
+        ]
+  report(
+    io,
+    values.json,
+    folder,
+    plan,
+    result,
+    { ran: outcome.ran, voids: outcome.voids, stopped: outcome.stopped ?? null },
+    stopped,
+  )
+  return exitFor(result, outcome.stopped !== undefined)
+}
+
+const show = (target: string, values: Values, io: Io, cwd: string): number => {
+  const folder = path.resolve(cwd, target)
+  const plan = readPlan(folder)
+  const result = tally(plan, readRecords(folder), plan.primary)
+  report(io, values.json, folder, plan, result, {}, [])
+  return exitFor(result, false)
+}
+
+const fail = (io: Io, json: boolean, message: string, withUsage: boolean): number => {
+  if (json) io.out(JSON.stringify({ error: message }))
+  else io.err(withUsage ? `${message}\n\n${usage}` : message)
+  return 2
+}
+
+export const runCli = async (args: readonly string[], io: Io, options: CliOptions = {}): Promise<number> => {
+  const cwd = options.cwd ?? process.cwd()
+  const json = args.includes("--json")
+  let parsed: ReturnType<typeof parse>
+  try {
+    parsed = parse(args)
+  } catch (error) {
+    return fail(io, json, error instanceof Error ? error.message : String(error), true)
+  }
+  const { values, positionals } = parsed
+  const [command, target, ...extra] = positionals
+  if (values.help) {
+    io.out(usage)
+    return 0
+  }
+  if (command === undefined || target === undefined || extra.length > 0 || !["run", "noise", "show"].includes(command))
+    return fail(
+      io,
+      json,
+      command === undefined
+        ? "trial needs a command"
+        : `trial ${command} ${target ?? ""}`.trim() + " is not a command trial knows",
+      true,
+    )
+  const stray = stopLeftScopes()
+  if (stray > 0) io.err(`trial: stopped ${stray} control group(s) of runs a killed trial left running`)
+  const left = removeLeftFolders()
+  if (left.length > 0) io.err(`trial: removed ${left.length} run folder(s) a killed trial left: ${left.join(", ")}`)
+  try {
+    if (command === "show") return show(target, values, io, cwd)
+    return await start(command as "run" | "noise", target, values, io, cwd, options.now ?? Date.now)
+  } catch (error) {
+    return fail(io, json, error instanceof Error ? error.message : String(error), false)
+  }
+}

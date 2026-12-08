@@ -8,6 +8,7 @@ const unitGlobs = [
   "packages/**/*.test.ts",
   "tests/**/*.test.ts",
   "tooling/*/src/**/*.test.ts",
+  "tooling/*/tasks/**/*.test.ts",
   ".agents/skills/**/*.test.mjs",
 ]
 

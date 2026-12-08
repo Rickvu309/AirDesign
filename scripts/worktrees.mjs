@@ -218,10 +218,29 @@ export const readPulls = (root) => {
   }
 }
 
-export const staleReason = ({ commits, gone, idle, detached, recent, pull, scratch, pushed }) => {
+const running = (lock) => {
+  try {
+    process.kill(Number(fs.readFileSync(lock, "utf8").trim()), 0)
+    return true
+  } catch (error) {
+    return error?.code === "EPERM"
+  }
+}
+
+export const finishedTrial = (worktree) => {
+  const trial = path.dirname(path.dirname(worktree))
+  return (
+    path.basename(path.dirname(worktree)) === "checkouts" &&
+    fs.existsSync(path.join(trial, "plan.json")) &&
+    !running(path.join(trial, "lock"))
+  )
+}
+
+export const staleReason = ({ commits, gone, idle, detached, recent, pull, scratch, trial, pushed }) => {
   if (recent) return undefined
   if (pull !== undefined) return pullReason(pull)
   if (scratch) return "it is a verify-airdesign scratch tree"
+  if (trial) return "it is a checkout a finished pnpm trial left"
   if (pushed) return "its commit is on a remote branch"
   if (detached && !idle) return undefined
   if (commits !== undefined && commits.total > 0 && commits.unlanded === 0) return "its work is on main"
@@ -262,6 +281,7 @@ export const findStale = ({
       detached,
       pull,
       scratch: detached && path.dirname(worktree.path) === scratchRoot,
+      trial: detached && finishedTrial(worktree.path),
     }
     const reason =
       staleReason(facts) ??
