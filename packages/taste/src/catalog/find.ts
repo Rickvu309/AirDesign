@@ -1,11 +1,12 @@
 import shippedNames from "../../files/blocks/names.json" with { type: "json" }
 import { families } from "../families/kit/families.js"
 import { needs } from "../families/kit/needs.js"
-import { jobsOf, slideJobDescriptions } from "../families/kit/slide-jobs.js"
+import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/slide-jobs.js"
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
 import { styles, styleText } from "../styles.js"
 import { blockDefinitions } from "./block-names.js"
+import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
 
 export const findKinds = ["block", "piece", "style", "guide"] as const
@@ -22,9 +23,27 @@ export type Unit = {
   readonly guide?: string
 }
 
-type Indexed = { readonly unit: Unit; readonly weights: ReadonlyMap<string, number> }
+type Source = {
+  readonly unit: Unit
+  readonly names: readonly string[]
+  readonly words: Words
+  readonly purposes?: ReadonlySet<string>
+}
 
-const weight = { name: 6, purpose: 4, evidence: 3, guidance: 1.5, job: 1.5, prop: 1, need: 0.5, body: 0.5 }
+const weight = {
+  name: 6,
+  purposeKind: 3,
+  purpose: 4,
+  evidence: 3,
+  part: 3,
+  guidance: 1.5,
+  job: 1.5,
+  prop: 1,
+  need: 0.5,
+  body: 0.5,
+}
+
+export const queryLength = 500
 
 const skipped = new Set(
   "a an and are as at be by do does each for from how in into is it its of on one or our show that the their them they this to we what when where which who with your".split(
@@ -34,7 +53,7 @@ const skipped = new Set(
 
 const synonyms: Readonly<Record<string, readonly string[]>> = findWords.synonyms
 
-function stem(word: string): string {
+function plural(word: string): string {
   if (word.length <= 3) return word
   if (word.endsWith("ies")) return `${word.slice(0, -3)}y`
   if (word.endsWith("sses")) return word.slice(0, -2)
@@ -43,21 +62,67 @@ function stem(word: string): string {
   return word
 }
 
-export const wordsOf = (text: string): readonly string[] =>
+const american: readonly (readonly [RegExp, string])[] = [
+  [/iz(e|ed|es|ing|ation|ations)$/, "is$1"],
+  [/yz(e|ed|es|ing)$/, "ys$1"],
+  [/or$/, "our"],
+]
+
+function stem(word: string): string {
+  const one = plural(word)
+  const british = one.length <= 4 ? one : american.reduce((each, [from, to]) => each.replace(from, to), one)
+  return british
+}
+
+const tokensOf = (text: string): readonly string[] =>
   text
     .toLowerCase()
     .replace(/['’]s\b/g, "")
     .replace(/['’]/g, "")
     .split(/[^a-z0-9]+/)
-    .filter((word) => word !== "" && !skipped.has(word))
+    .filter((word) => word !== "")
+
+export const wordsOf = (text: string): readonly string[] =>
+  tokensOf(text)
+    .filter((word) => !skipped.has(word))
     .map(stem)
+
+type Purpose = {
+  readonly says: readonly string[]
+  readonly needs?: readonly string[]
+  readonly jobs?: readonly string[]
+  readonly evidence?: readonly string[]
+}
+
+export const purposes: Readonly<Record<string, Purpose>> = findPurposes.purposes
+
+const saidPurposes = new Map<string, string[]>()
+for (const [purpose, { says }] of Object.entries(purposes))
+  for (const word of says)
+    for (const each of new Set([word, stem(word)])) saidPurposes.set(each, [...(saidPurposes.get(each) ?? []), purpose])
+
+const liftedKinds = new Map<string, FindKind[]>()
+for (const [kind, says] of Object.entries(findPurposes.lifts) as [FindKind, string[]][])
+  for (const word of says) liftedKinds.set(stem(word), [...(liftedKinds.get(stem(word)) ?? []), kind])
+
+export function purposesOf(need: string, jobs: readonly SlideJob[], evidence: readonly string[]): ReadonlySet<string> {
+  return new Set(
+    Object.entries(purposes).flatMap(([purpose, held]) =>
+      (held.needs ?? []).includes(need) ||
+      jobs.some((job) => (held.jobs ?? []).includes(job)) ||
+      evidence.some((line) => (held.evidence ?? []).includes(line))
+        ? [purpose]
+        : [],
+    ),
+  )
+}
 
 const oldNames = (name: string) =>
   Object.entries(shippedNames as Readonly<Record<string, string | null>>).flatMap(([old, now]) =>
     now === name && old !== name ? [old] : [],
   )
 
-function blockUnits(): readonly { readonly unit: Unit; readonly words: Words }[] {
+function blockUnits(): readonly Source[] {
   return [...blockDefinitions.values()].map((definition) => {
     const props = Object.fromEntries(Object.entries(definition.props).map(([key, { type }]) => [key, type] as const))
     const jobs = jobsOf(definition.evidence)
@@ -70,9 +135,8 @@ function blockUnits(): readonly { readonly unit: Unit; readonly words: Words }[]
         props,
         guide: `kit/${definition.name}`,
       },
+      names: [definition.name, ...oldNames(definition.name)],
       words: [
-        [definition.name, weight.name],
-        ...oldNames(definition.name).map((old) => [old, weight.name] as const),
         [definition.purpose, weight.purpose],
         ...definition.evidence.map((line) => [line, weight.evidence] as const),
         [definition.guidance ?? "", weight.guidance],
@@ -81,13 +145,14 @@ function blockUnits(): readonly { readonly unit: Unit; readonly words: Words }[]
         [`${definition.need} ${needs[definition.need]}`, weight.need],
         [definition.family === undefined ? "" : families[definition.family].title, weight.job],
       ],
+      purposes: purposesOf(definition.need, jobs, definition.evidence),
     }
   })
 }
 
 const kitGuide = () => guides().find((guide) => guide.name === "kit")?.markdown ?? ""
 
-function pieceUnits() {
+function pieceUnits(): readonly Source[] {
   const lines = kitGuide().split("\n")
   return pieces().map(({ name }) => {
     const said = lines.find((line) => line.startsWith(`- \`kit/${name}\` (`)) ?? ""
@@ -96,25 +161,27 @@ function pieceUnits() {
       unit: {
         kind: "piece" as const,
         name: `kit/${name}`,
-        for: line.split(". ")[0]!.replace(/\.?$/, "."),
+        for: line
+          .split(". ")
+          .filter((sentence, at) => at === 0 || sentence.startsWith("Place "))
+          .join(". ")
+          .replace(/\.?$/, "."),
         use: `copy({ from: "kit/${name}", parent })`,
         guide: "kit",
       },
-      words: [
-        [name, weight.name],
-        [line, weight.purpose],
-      ] as Words,
+      names: [name],
+      words: [[line.replace(/`[^`]*`/g, (span) => (/[.(]/.test(span) ? "" : span)), weight.purpose]] as Words,
     }
   })
 }
 
-function styleUnits() {
+function styleUnits(): readonly Source[] {
   return styles.map(({ id }) => {
     const text = styleText(id)!
     return {
       unit: { kind: "style" as const, name: id, for: text.summary, use: `variables({ style: "${id}" })` },
+      names: [id],
       words: [
-        [id, weight.name],
         [`style theme ${text.summary}`, weight.purpose],
         [text.markdown, weight.body],
       ] as Words,
@@ -122,7 +189,7 @@ function styleUnits() {
   })
 }
 
-function guideUnits() {
+function guideUnits(): readonly Source[] {
   return guides()
     .filter((guide) => guide.name !== "kit" && guide.name !== "execute")
     .map((guide) => ({
@@ -132,54 +199,125 @@ function guideUnits() {
         for: guide.description,
         use: `airdesign_read_skill({ name: "${guide.name}" })`,
       },
+      names: [guide.name],
       words: [
-        [guide.name, weight.name],
         [guide.description, weight.evidence],
         [guide.markdown, weight.body],
       ] as Words,
     }))
 }
 
-function indexed({ unit, words }: { readonly unit: Unit; readonly words: Words }): Indexed {
-  const weights = new Map<string, number>()
-  for (const [text, each] of words)
-    for (const word of wordsOf(text)) weights.set(word, Math.max(weights.get(word) ?? 0, each))
-  return { unit, weights }
+type Indexed = {
+  readonly unit: Unit
+  readonly weights: ReadonlyMap<string, number>
+  readonly names: readonly (readonly string[])[]
+  readonly purposes: ReadonlySet<string>
 }
 
-type Index = { readonly units: readonly Indexed[]; readonly rarity: ReadonlyMap<string, number> }
+function indexed({ unit, names, words, purposes = new Set() }: Source): Indexed {
+  const weights = new Map<string, number>()
+  for (const [text, each] of [...names.map((name) => [name, weight.part] as const), ...words])
+    for (const word of wordsOf(text)) weights.set(word, Math.max(weights.get(word) ?? 0, each))
+  return { unit, weights, names: names.map(wordsOf), purposes }
+}
+
+type Index = {
+  readonly units: readonly Indexed[]
+  readonly rarity: ReadonlyMap<string, number>
+  readonly purposeRarity: ReadonlyMap<string, number>
+}
 
 let built: Index | undefined
+
+const rarityOf = (counts: ReadonlyMap<string, number>, total: number) =>
+  new Map([...counts].map(([word, count]) => [word, Math.log(1 + total / count)]))
 
 export function findIndex(): Index {
   if (built !== undefined) return built
   const units = [...blockUnits(), ...pieceUnits(), ...styleUnits(), ...guideUnits()].map(indexed)
   const holding = new Map<string, number>()
-  for (const { weights } of units) for (const word of weights.keys()) holding.set(word, (holding.get(word) ?? 0) + 1)
-  const rarity = new Map([...holding].map(([word, count]) => [word, Math.log(1 + units.length / count)]))
-  return (built = { units, rarity })
+  const serving = new Map<string, number>()
+  for (const { weights, purposes } of units) {
+    for (const word of weights.keys()) holding.set(word, (holding.get(word) ?? 0) + 1)
+    for (const purpose of purposes) serving.set(purpose, (serving.get(purpose) ?? 0) + 1)
+  }
+  return (built = { units, rarity: rarityOf(holding, units.length), purposeRarity: rarityOf(serving, units.length) })
 }
 
-function asked(query: string): readonly (readonly string[])[] {
-  return wordsOf(query).map((word) => [
+type Asked = {
+  readonly terms: readonly (readonly string[])[]
+  readonly purposes: ReadonlyMap<string, readonly number[]>
+  readonly lifted: ReadonlySet<FindKind>
+}
+
+function asked(query: string): Asked {
+  const said = [...new Set(tokensOf(query.slice(0, queryLength)))]
+  const words = said.filter((word) => !skipped.has(word)).map(stem)
+  const terms = [...new Set(words)].map((word) => [
     word,
     ...(Object.hasOwn(synonyms, word) ? synonyms[word]! : []).flatMap(wordsOf),
   ])
+  const purposes = new Map<string, number[]>()
+  const lifted = new Set<FindKind>()
+  for (const token of said) {
+    const word = stem(token)
+    for (const purpose of saidPurposes.get(token) ?? saidPurposes.get(word) ?? []) {
+      const at = terms.findIndex((term) => term[0] === word)
+      purposes.set(purpose, [...(purposes.get(purpose) ?? []), ...(at < 0 ? [] : [at])])
+    }
+    for (const kind of liftedKinds.get(word) ?? []) lifted.add(kind)
+  }
+  return { terms, purposes, lifted }
 }
 
-export function findUnits(query: string, kind?: FindKind): readonly Unit[] {
-  const { units, rarity } = findIndex()
-  const terms = asked(query)
+export type Scored = { readonly unit: Unit; readonly score: number; readonly coverage: number }
+
+const closeRatio = 0.8
+
+export function closeOf(hits: readonly Scored[]): number {
+  const [top] = hits
+  if (top === undefined) return 0
+  if (top.coverage < 0.5) return hits.length
+  const behind = hits.findIndex(({ score }) => score < closeRatio * top.score)
+  return behind < 0 ? hits.length : behind
+}
+
+export function findScored(query: string, kind?: FindKind): readonly Scored[] {
+  const { units, rarity, purposeRarity } = findIndex()
+  const { terms, purposes, lifted } = asked(query)
+  const purposeful = new Set([...purposes.values()].flat())
+  const rarest = Math.log(1 + units.length)
+  const worth = terms.map((term, at) =>
+    Math.max(purposeful.has(at) ? 1 : 0, ...term.map((word) => (rarity.get(word) ?? rarest) / rarest)),
+  )
+  const reach = worth.reduce((sum, each) => sum + each, 0)
+  const said = new Set(terms.flat())
   return units
     .filter(({ unit }) => kind === undefined || unit.kind === kind)
-    .map(({ unit, weights }) => ({
-      unit,
-      score: terms.reduce(
-        (sum, term) => sum + Math.max(0, ...term.map((word) => (weights.get(word) ?? 0) * (rarity.get(word) ?? 0))),
-        0,
-      ),
-    }))
+    .map(({ unit, weights, names, purposes: serves }) => {
+      const named = new Set(names.filter((name) => name.length > 0 && name.every((word) => said.has(word))).flat())
+      const covered = new Set<number>()
+      let score = 0
+      terms.forEach((term, at) => {
+        const best = Math.max(
+          0,
+          ...term.map((word) => (named.has(word) ? weight.name : (weights.get(word) ?? 0)) * (rarity.get(word) ?? 0)),
+        )
+        if (best > 0) covered.add(at)
+        score += best
+      })
+      for (const [purpose, from] of purposes) {
+        if (!serves.has(purpose)) continue
+        score += weight.purposeKind * (purposeRarity.get(purpose) ?? 0)
+        for (const at of from) covered.add(at)
+      }
+      const coverage = reach === 0 ? 1 : [...covered].reduce((sum, at) => sum + worth[at]!, 0) / reach
+      return { unit, score, coverage, tier: tierOf(unit.kind, kind, lifted) }
+    })
     .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || (a.unit.name < b.unit.name ? -1 : 1))
-    .map(({ unit }) => unit)
+    .sort((a, b) => a.tier - b.tier || b.score - a.score || (a.unit.name < b.unit.name ? -1 : 1))
+    .map(({ unit, score, coverage }) => ({ unit, score, coverage }))
 }
+
+const tierOf = (each: FindKind, kind: FindKind | undefined, lifted: ReadonlySet<FindKind>) =>
+  kind !== undefined || each === "block" || each === "piece" || lifted.has(each) ? 0 : 1

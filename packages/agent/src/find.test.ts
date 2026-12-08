@@ -32,6 +32,7 @@ function agent() {
 type Hit = { readonly kind: string; readonly name: string; readonly for: string; readonly use: string }
 type Found = {
   readonly found: readonly (Hit & Record<string, unknown>)[]
+  readonly close?: number
   readonly more: number
   readonly next?: string
 }
@@ -55,6 +56,13 @@ describe("find", () => {
       guide: "kit/funnel",
     })
     expect(Object.keys(hits[0]!.props as object)).toEqual(["stages"])
+  })
+
+  it("says how many leading hits are close, so a near tie shows its alternatives", async () => {
+    expect(await found('find({ query: "funnel with stages" })')).toMatchObject({ close: 1 })
+    const tie = await found('find({ query: "a look for a board meeting", kind: "style" })')
+    expect(tie.close).toBeGreaterThan(1)
+    expect(tie.found.slice(0, tie.close).map((hit) => hit.name)).toContain("consulting")
   })
 
   it("names each prop beside parent in the call to use, as insert takes them", async () => {

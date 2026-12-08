@@ -57,6 +57,15 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
     const detail = await call(decks, "airdesign_read_skill", { name: `kit/${name}` })
     skillDetails.push({ name, ok: detail.ok })
   }
+  const searched = memoryDecks(() => suite[0]!.task.deck(), new Map([[evalDeckId, suite[0]!.task.deck()]]))
+  const asks = [
+    ...library.flatMap(({ name, purpose }) => [name, purpose]),
+    ...styles.map(({ id }) => id),
+    ...guides().map(({ name }) => name),
+    library.map(({ name }) => name).join(" "),
+  ]
+  for (const query of asks)
+    await call(searched, "airdesign_execute", { deck: evalDeckId, script: `find({ query: ${JSON.stringify(query)} })` })
   await call(decks, "airdesign_get_style", {})
   for (const { id: name } of styles) {
     const answer = await call(decks, "airdesign_get_style", { name })
