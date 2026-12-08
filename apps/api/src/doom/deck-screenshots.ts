@@ -7,6 +7,8 @@ import {
 import type { SlideShot } from "@airdesign/agent"
 import type { NodeId } from "@airdesign/doom"
 
+import { ServerPictures } from "../picture/server-pictures.js"
+
 export const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
 export const viewMemory = 30 * 60_000
@@ -50,6 +52,7 @@ export class DeckScreenshots {
   private bytes = 0
   private readonly cap: number
   private readonly now: () => number
+  readonly pictures = new ServerPictures()
 
   constructor(cap = screenshotsCap, now: () => number = Date.now) {
     this.cap = cap
