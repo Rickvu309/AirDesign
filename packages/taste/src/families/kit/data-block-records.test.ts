@@ -10,7 +10,7 @@ import { dataBlock } from "./data-block.js"
 
 type Card = { readonly icon?: string; readonly title?: string; readonly line?: string }
 
-const featureCards = dataBlock({
+const definition = {
   definition: "feature-cards",
   kind: "block",
   v: 1,
@@ -91,12 +91,15 @@ const featureCards = dataBlock({
       },
     ],
   },
-})
+} as const
+
+let made: ReturnType<typeof dataBlock> | undefined
+const cardsBlock = () => (made ??= dataBlock(definition))
 
 const variables = variablesOf(deck.theme, deck.size)
 const measure = doom.measureWith({})
 const treeOf = (props: object) =>
-  linkedTree(featureCards as never, featureCards.build(props, kitFor(featureCards)), "default", variables)
+  linkedTree(cardsBlock() as never, cardsBlock().build(props, kitFor(cardsBlock())), "default", variables)
 const cardsIn = (tree: doom.TreeNode) => tree.children!.at(-1)!.children!
 const cardsOf = (cards: readonly Card[]) => cardsIn(treeOf({ cards }))
 
@@ -107,14 +110,14 @@ const open = { icon: "globe", title: "Open", line: "Any agent edits it through M
 
 describe("a block written as data with a list of records", () => {
   it("reads each field as taste's code blocks read the same prop types", () => {
-    expect(featureCards.props.cards!.type).toBe(
+    expect(cardsBlock().props.cards!.type).toBe(
       "a list of 3 to 6 items, each { icon?: a Lucide icon name, such as users or trending-up; title?: Two to four words; line?: text }. Three to six features, each named once",
     )
-    expect(featureCards.props.title!.type).toBe("A short line over the cards, or empty for none")
-    expect(featureCards.props.cards!.accepts([fast, shared, safe])).toBe(true)
-    expect(featureCards.props.cards!.accepts([fast, shared, { ...safe, icon: "Not An Icon" }])).toBe(false)
+    expect(cardsBlock().props.title!.type).toBe("A short line over the cards, or empty for none")
+    expect(cardsBlock().props.cards!.accepts([fast, shared, safe])).toBe(true)
+    expect(cardsBlock().props.cards!.accepts([fast, shared, { ...safe, icon: "Not An Icon" }])).toBe(false)
     expect(() =>
-      featureCards.build({ cards: [fast, shared, { ...safe, icon: "bad icon" }] }, kitFor(featureCards)),
+      cardsBlock().build({ cards: [fast, shared, { ...safe, icon: "bad icon" }] }, kitFor(cardsBlock())),
     ).toThrow(BlockPropertyError)
   })
 
