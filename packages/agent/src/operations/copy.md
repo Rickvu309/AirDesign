@@ -1,0 +1,1 @@
+- `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.

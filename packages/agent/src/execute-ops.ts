@@ -1,40 +1,20 @@
 import * as doom from "@airdesign/doom"
-import {
-  block,
-  BlockPropertyError,
-  picturesOf,
-  placementRules,
-  rebuildOf,
-  startRules,
-  variablesOf,
-} from "@airdesign/taste"
+import { placementRules, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
-import { balancedBoxes, knowPictures } from "./balance-logos.js"
-import { blockFreeBox } from "./block-free-box.js"
+import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
-import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
+import { resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
-import { blockIconRefusal, withKnownIcons } from "./icon-names.js"
+import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
-import { pasteBox, readPaste } from "./kit-paste.js"
 import { laidOnce } from "./read-nodes.js"
-import {
-  imageName,
-  imageProblem,
-  type NamedImage,
-  type NamedImages,
-  pictureProblem,
-  pictureSizes,
-  storedAsset,
-  storedAssets,
-  withAsset,
-} from "./named-image.js"
+import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
-import { targeted, type OperationContext } from "./operation.js"
+import type { OperationContext } from "./operation.js"
 import { operationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
@@ -177,25 +157,6 @@ async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Inten
   return withAsset(intent, found)
 }
 
-async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, raw: unknown) {
-  const { images } = plan.host
-  const { named } = picturesOf(name, raw)
-  if (images === undefined || named.length === 0) return raw
-  const outside = named.filter(({ name: picture }) => !storedAsset.test(picture))
-  const found = await fetched(
-    plan,
-    op,
-    verb,
-    named.map((each) => each.name),
-    (outside[0] ?? named[0]!).field,
-  )
-  for (const { name: address, field } of named) {
-    const problem = pictureProblem(address, field, found)
-    if (problem !== undefined) stop(plan, op, verb, problem)
-  }
-  return picturesOf(name, raw, storedAssets(found)).props
-}
-
 async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, asked?: unknown) {
   if (plan.intents.length >= doom.limits.batch)
     stop(
@@ -232,11 +193,6 @@ async function compile(
   const named = withKnownIcons(withCatalogFonts(read))
   if ("fields" in named) stop(plan, op, verb, named)
   return step(plan, op, verb, await withImages(plan, op, verb, named), raw.kind)
-}
-
-function roots(plan: Plan, added: readonly doom.NodeId[]): readonly doom.NodeId[] {
-  const fresh = new Set<string>(added)
-  return added.filter((id) => !fresh.has(doom.parentOf(plan.view.nodes.get(id))?.id ?? ""))
 }
 
 const fieldsOf = (raw: unknown): Readonly<Record<string, unknown>> =>
@@ -280,108 +236,8 @@ function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string):
   return node
 }
 
-async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  if (fields.kind === "block") {
-    const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
-    const props = await blockPictures(plan, op, "insert", name, asked)
-    const given = pasteBox(rawBox)
-    if ("fields" in given) stop(plan, op, "insert", given)
-    const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
-      expanded(plan, op, "insert", String(name), ({ theme, size }) =>
-        block(name, props, { theme, size, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
-      )
-    const into = nodeOf(plan, op, "insert", parent, "parent")
-    const placed =
-      given.box === undefined ? blockFreeBox(plan.view, into.id, String(name), drawn()) : { box: given.box }
-    if ("fields" in placed) stop(plan, op, "insert", placed)
-    const { box } = placed
-    const piece = drawn(box, "free" in placed ? placed.free : undefined)
-    const unknownIcon = blockIconRefusal(piece, asked, [])
-    if (unknownIcon !== undefined) stop(plan, op, "insert", unknownIcon)
-    const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
-    if (short !== undefined) stop(plan, op, "insert", short)
-    return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, box }))
-  }
-  const added = await compile(plan, op, "insert", fields)
-  if (fields.kind !== "slide") return roots(plan, added)
-  return added.filter((id) => plan.view.nodes.get(id)?.type === "slide")
-}
-
-const roomOf = ({ w, h }: Partial<doom.Props["box"]> = {}) => ({
-  ...(w === undefined ? {} : { w }),
-  ...(h === undefined ? {} : { h }),
-})
-
-const undrawable =
-  "these values cannot be drawn. If a figure or running total passes ±1e15, use a larger unit, such as trillions. Give each series at least one value, and parts that add to more than zero."
-
-function expanded<T>(
-  plan: Plan,
-  op: number,
-  verb: "insert" | "update",
-  block: string,
-  expand: (deck: ReturnType<typeof doom.deckOf>) => T,
-): T {
-  try {
-    return expand(doom.deckOf(plan.view))
-  } catch (error) {
-    if (error instanceof doom.TreeRefused)
-      return stop(
-        plan,
-        op,
-        verb,
-        refused("field", { field: verb === "insert" ? "block" : "props", note: `${block}: ${undrawable}` }),
-      )
-    if (!(error instanceof BlockPropertyError)) throw error
-    return stop(plan, op, verb, refused("field", { field: error.field, note: error.message }))
-  }
-}
-
-const detachedNote =
-  "Choose a block to update its props. This layer is not one, or an edit to a layer inside it detached it."
-
-async function update(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  if (!Object.hasOwn(fields, "props")) {
-    await compile(plan, op, "update", fields)
-    return
-  }
-  const { target, props, ...look } = fields
-  const extra = Object.keys(look)[0]
-  if (extra !== undefined)
-    stop(plan, op, "update", refused("field", { field: extra, note: `Set ${extra} in a separate update from props.` }))
-  const node = nodeOf(plan, op, "update", target, "target")
-  const origin = doom.propOf(node, "origin")
-  if (origin === undefined) stop(plan, op, "update", refused("field", { field: "target", note: detachedNote }))
-  const given = await blockPictures(plan, op, "update", origin.block, props)
-  const { base, next } = expanded(plan, op, "update", origin.block, ({ theme, size }) =>
-    rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
-  )
-  const unknownIcon = blockIconRefusal(next, props, ["props"])
-  if (unknownIcon !== undefined) stop(plan, op, "update", unknownIcon)
-  await step(plan, op, "update", { op: "rebuild", target: node.id, base, next })
-}
-
-async function copy(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  const { theme, size } = doom.deckOf(plan.view)
-  const paste = readPaste(fields, variablesOf(theme, size))
-  if (paste === undefined) return roots(plan, await compile(plan, op, "copy", targeted(fields)))
-  if ("fields" in paste) stop(plan, op, "copy", paste)
-  const parent = nodeOf(plan, op, "copy", fields.parent, "parent")
-  return roots(plan, await step(plan, op, "copy", { op: "paste", parent: parent.id, ...paste }))
-}
-
 function viewed(plan: Plan): Opened {
   return { ok: true, deck: plan.opened.deck, rev: plan.opened.rev, fold: plan.view }
-}
-
-async function balance(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  const ids = targeted(fields).targets as readonly unknown[]
-  if (ids.length === 0) stop(plan, op, "balance", refused("field", { field: "targets", fault: "missing" }))
-  const nodes = ids.map((id) => nodeOf(plan, op, "balance", id, "targets"))
-  await knowPictures(plan.host, plan.opened.deck, plan.view, nodes, plan.pictures)
-  const made = balancedBoxes(plan.view, nodes, plan.pictures)
-  if ("note" in made) stop(plan, op, "balance", refused("field", { field: "targets", ...made }))
-  for (const { target, box } of made) await compile(plan, op, "update", { target, box })
 }
 
 function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
@@ -393,13 +249,22 @@ function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
       return viewed(plan)
     },
     node: (id, field) => nodeOf(plan, op, verb, id, field),
-    edit: ({ op: intent, ...raw }) => compile(plan, op, verb, raw, intent),
+    edit: ({ op: intent, ...raw }) => compile(plan, op, intent as Verb, raw, intent),
+    step: (intent) => step(plan, op, verb, intent),
     refuse: (answer) => stop(plan, op, verb, answer),
     screenshot: (slide) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
     },
     laid: (slides) => laidOnce(plan, plan.host, plan.opened.deck, plan.view, slides),
+    fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
+    pictures: async (nodes) => {
+      await knowPictures(plan.host, plan.opened.deck, plan.view, nodes, plan.pictures)
+      return plan.pictures
+    },
+    named: (name, ids) => {
+      if (ids.length === 1 && typeof name === "string") plan.names.set(name, ids[0] as string)
+    },
     read: () => {
       plan.read = true
     },
@@ -410,31 +275,9 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
-  if (verb !== "insert" || fields.kind !== "block") known(plan, op, verb, fields)
-  const registered = operationOf(verb)
-  if (registered !== undefined) return registered.run(contextOf(plan, op, verb), fields)
-  const named = (ids: readonly string[]) => {
-    if (ids.length === 1 && typeof fields.name === "string") plan.names.set(fields.name, ids[0] as string)
-    return ids
-  }
-  switch (verb) {
-    case "insert":
-      return named(await insert(plan, op, fields))[0]
-    case "copy":
-      return named(await copy(plan, op, fields))
-    case "update":
-      return update(plan, op, fields)
-    case "replace":
-    case "ungroup": {
-      const made = roots(plan, await compile(plan, op, verb, fields))
-      return verb === "replace" ? named(made)[0] : undefined
-    }
-    case "group":
-      return named(roots(plan, await compile(plan, op, verb, targeted(fields))))[0]
-    case "move":
-      await compile(plan, op, verb, targeted(fields))
-      return undefined
-    case "balance":
-      return balance(plan, op, fields)
-  }
+  const operation = operationOf(verb)!
+  const open =
+    operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
+  if (!open) known(plan, op, verb, fields)
+  return operation.run(contextOf(plan, op, verb), fields)
 }

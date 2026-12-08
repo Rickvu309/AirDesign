@@ -1,0 +1,8 @@
+- `insert({ parent, kind, ...look })` adds a layer to a slide or a frame and returns its id. Leave `box` out and the layer takes the largest free area of the slide, or its place in a frame with a layout. `kind`:
+  - `text`: words in markdown. A slide's first layer with `textStyle: "title"` becomes its title. Its height follows its words from the top of its `box`; with `alignV: "center"` or `"bottom"` it keeps the box's height while the words fit, so a badge or cell centres on its row.
+  - `shape`: a preset `shape`, such as `rect` or `ellipse`, that can hold text.
+  - `line`: a line or connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, from 0 to 1 across the box.
+  - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). A table is the `table` block.
+  - `picture`: `fill: { image }` with an https address of a PNG, JPEG, GIF, WebP or SVG, `brand:<name or domain>` for a company logo, such as `brand:stripe.com`, or an `image` hash from `get().pictures`. `uploadLink()` takes a file from your machine. It shows the whole picture, cut to its visible ink; give a photo that should cover its box `fit: "fill"`. `icon`: a Lucide or pack name in `icon`, such as `trending-up` or `aws/lambda`; `icons({ query, pack? })` finds them.
+- `insert({ kind: "slide", after?, group?, ...look })` adds a slide, last unless `after` names a slide, and returns its id. `group` is a slide group id, or `"new"` with `after` a group or `null`.
+- `insert({ kind: "block", block, parent, box?, ...props })` places a linked block, in the free body area at its default size when `box` is left out. `copy({ from: "kit/<piece>", parent, box? })` copies a kit piece as plain layers you own and returns its id in a list. Read the `kit` skill for both.

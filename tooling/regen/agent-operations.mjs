@@ -74,11 +74,16 @@ function bulletsOf(file, name, text) {
   return bullets
 }
 
+const recordOf = (names) => {
+  const line = `export const operations = { ${names.join(", ")} }`
+  return line.length <= 120 ? line : `export const operations = {\n${names.map((name) => `  ${name},`).join("\n")}\n}`
+}
+
 export const listText = (operations) =>
   [
     ...operations.map(({ stem, name }) => `import { ${name} } from "./${stem}.js"`),
     "",
-    `export const operations = { ${operations.map(({ name }) => name).join(", ")} }`,
+    recordOf(operations.map(({ name }) => name)),
     "",
   ].join("\n")
 

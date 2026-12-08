@@ -12,10 +12,14 @@ export type OperationContext = {
   readonly edit: (
     intent: Readonly<Record<string, unknown>> & { readonly op: string },
   ) => Promise<readonly doom.NodeId[]>
+  readonly step: (intent: doom.Intent) => Promise<readonly doom.NodeId[]>
   readonly refuse: (answer: Answer) => never
   readonly screenshot: (slide: doom.NodeId) => void
   readonly laid: (slides: readonly doom.NodeId[]) => Promise<Laid>
+  readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
+  readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
+  readonly named: (name: unknown, ids: readonly string[]) => void
   readonly read: () => void
 }
 
@@ -23,6 +27,8 @@ export type Operation<Name extends string = string, Field extends string = strin
   readonly name: Name
   readonly fields: readonly Field[]
   readonly writes?: true
+  readonly open?: Readonly<Record<string, unknown>>
+  readonly guide?: string
   readonly example: string
   readonly run: (at: OperationContext, fields: Readonly<Partial<Record<Field, unknown>>>) => unknown
 }
@@ -39,3 +45,8 @@ export function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Re
 }
 
 export const kindWords = (node: doom.Node) => (node.type === "slide" ? "slide" : doom.layerKind(node))
+
+export function roots(at: { readonly view: doom.Doom }, added: readonly doom.NodeId[]): readonly doom.NodeId[] {
+  const fresh = new Set<string>(added)
+  return added.filter((id) => !fresh.has(doom.parentOf(at.view.nodes.get(id))?.id ?? ""))
+}
