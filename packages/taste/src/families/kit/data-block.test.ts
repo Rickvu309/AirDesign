@@ -48,7 +48,7 @@ describe("a kicker drawn from data, as the code on main drew it", () => {
   })
 })
 
-const spanned = dataBlock({
+const spannedRaw = {
   definition: "spanned",
   kind: "block",
   v: 1,
@@ -86,7 +86,9 @@ const spanned = dataBlock({
       },
     ],
   },
-})
+}
+
+const spanned = dataBlock(spannedRaw)
 
 const built = (title: string) => spanned.build({ title }, kitFor(spanned))
 
@@ -98,9 +100,39 @@ describe("a tree drawn from data goes through Doom's readers before it is used",
   it.each([
     ["an empty title, whose span would end at 0", ""],
     ["a title with a line break, which would draw two lines in one paragraph", "Two\nlines"],
-  ])("refuses %s, naming the field", (_, title) => {
-    expect(() => built(title)).toThrow(BlockPropertyError)
-    expect(() => built(title)).toThrow(expect.objectContaining({ field: "Title.text" }))
+  ])("reports %s as a fault of the block, naming the layer and field", (_, title) => {
+    expect(() => built(title)).toThrow(ourFault)
+    expect(() => built(title)).toThrow(/Title\.text/u)
+    expect(() => built(title)).not.toThrow(BlockPropertyError)
+  })
+})
+
+const ourFault = /a fault in the block itself.*Your props are fine/u
+
+const spannedWith = (root: unknown, props: unknown = spannedRaw.props) =>
+  dataBlock({ ...(spannedRaw as object), props, root })
+
+describe("a fault in a definition is reported as the block's, not the caller's", () => {
+  it("reports a definition that does not parse as the block's fault, naming where", () => {
+    const broken = spannedWith({
+      type: "frame",
+      name: "Broken",
+      children: [{ type: "frame", name: "Row", $when: { present: "subtitle" } }],
+    })
+    expect(() => broken.build({ title: "Why now" }, kitFor(broken))).toThrow(ourFault)
+    expect(() => broken.build({ title: "Why now" }, kitFor(broken))).toThrow(/root\.children\[0\]\.\$when\.present/u)
+    expect(() => broken.build({ title: "Why now" }, kitFor(broken))).not.toThrow(BlockPropertyError)
+  })
+
+  it("reports a value the definition has no case for as the caller's prop, naming it", () => {
+    const matched = spannedWith(
+      { type: "frame", name: { $match: "title", cases: { "Why now": "Why" } } },
+      { title: { type: "text", default: "Why now" } },
+    )
+    expect(() => matched.build({ title: "Later" }, kitFor(matched))).toThrow(BlockPropertyError)
+    expect(() => matched.build({ title: "Later" }, kitFor(matched))).toThrow(
+      expect.objectContaining({ field: "title" }),
+    )
   })
 })
 

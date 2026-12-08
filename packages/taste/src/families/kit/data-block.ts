@@ -33,8 +33,15 @@ function propertyOf(name: string, field: string, slot: Slot): Property<string> {
   throw new Error(`${name}: no block property reads the slot ${field}`)
 }
 
+const ours = (name: string, where: string) =>
+  new Error(
+    `${name}: AirDesign cannot draw this block, a fault in the block itself at ${where}. Your props are fine; use another block.`,
+  )
+
 const faultOf = (name: string, fault: InstanceFault) =>
-  new BlockPropertyError(fault.field, `${name}: ${fault.field} is refused (${fault.expect.code})`)
+  fault.refused === "props"
+    ? new BlockPropertyError(fault.field, `${name}: ${fault.field} is refused (${fault.expect.code})`)
+    : ours(name, `${fault.field} (${fault.expect.code})`)
 
 function resolved(value: unknown, kit: Kit): unknown {
   if (typeof value === "string" && alias.test(value)) {
@@ -53,11 +60,7 @@ function checked(name: string, layer: Layer, drawn: WeakSet<object>, kit: Kit): 
   if (drawn.has(layer)) return
   for (const [prop, value] of [["name", layer.name], ...Object.entries(layer.props ?? {})] as const) {
     const spec = Object.hasOwn(doomProps, prop) ? doomProps[prop as PropName] : undefined
-    if (spec === undefined || isRefusal(spec.read(resolved(value, kit))))
-      throw new BlockPropertyError(
-        `${layer.name}.${prop}`,
-        `${name}: Doom refuses the ${prop} of the layer ${layer.name}`,
-      )
+    if (spec === undefined || isRefusal(spec.read(resolved(value, kit)))) throw ours(name, `${layer.name}.${prop}`)
   }
   for (const child of layer.children ?? []) checked(name, child, drawn, kit)
 }

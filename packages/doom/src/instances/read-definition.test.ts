@@ -159,6 +159,18 @@ describe("readDefinition", () => {
       { code: "text" },
     ],
     [
+      `an is longer than any text a slot can hold, ${String(limits.valueBytes)} bytes`,
+      withChild({ type: "shape", name: "Row", $when: { slot: "title", is: "x".repeat(limits.valueBytes + 1) } }),
+      "root.children[0].$when.is",
+      { code: "bytes", most: limits.valueBytes },
+    ],
+    [
+      "an isNot longer than any text a slot can hold, counted in bytes",
+      withChild({ type: "shape", name: "Row", $when: { slot: "title", isNot: "é".repeat(limits.valueBytes / 2 + 1) } }),
+      "root.children[0].$when.isNot",
+      { code: "bytes", most: limits.valueBytes },
+    ],
+    [
       "a root that may not be drawn",
       withRoot({ ...base.root, $when: { present: "title" } }),
       "root.$when",
@@ -187,6 +199,11 @@ describe("readDefinition", () => {
     ],
   ])("refuses %s", (_, raw, field, wanted) => {
     expect(readDefinition(raw, parts)).toEqual({ refused: "definition", field, expect: wanted })
+  })
+
+  it(`reads a $when compared with text of exactly ${String(limits.valueBytes)} bytes`, () => {
+    const raw = withChild({ type: "shape", name: "Row", $when: { slot: "title", is: "x".repeat(limits.valueBytes) } })
+    expect(readDefinition(raw, parts)).toBe(raw)
   })
 
   it("refuses each of the ten when a repeat loses its key", () => {
