@@ -10,11 +10,14 @@ import type { PeopleOf } from "./deck-share.js"
 import { guestMedia, guestRefused, guestShow } from "./guest-deck.js"
 import { presentLink, presentMedia, presentShow } from "./present-link.js"
 import { pictureHeaders } from "./share-route.js"
-import { countClient } from "./doom-route.js"
-import type { Track } from "../signals/signals.js"
+import type { CountClient } from "./older-clients.js"
 
 type PresentVisit = {
-  readonly options: { readonly deck: Sql; readonly track: Track; readonly originals?: OriginalStore | undefined }
+  readonly options: {
+    readonly deck: Sql
+    readonly countClient: CountClient
+    readonly originals?: OriginalStore | undefined
+  }
   readonly query: URLSearchParams
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -58,7 +61,7 @@ export function presentRouteList<Visit extends PresentVisit>(
       path: presentRoutes.fold.path,
       serve: async (visit) => {
         await visit.body()
-        countClient(visit.options.track, undefined, visit.req.headers[formatHeader], "present")
+        visit.options.countClient(undefined, visit.req.headers[formatHeader], "present")
         const parsed = presentRoutes.fold.read(Object.fromEntries(visit.query))
         const shown = parsed.ok ? await presentShow(visit.options.deck, parsed) : undefined
         visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])
@@ -84,7 +87,7 @@ export function presentRouteList<Visit extends PresentVisit>(
       path: guestRoutes.fold.path,
       serve: async (visit) => {
         await visit.body()
-        countClient(visit.options.track, undefined, visit.req.headers[formatHeader], "guest")
+        visit.options.countClient(undefined, visit.req.headers[formatHeader], "guest")
         const parsed = guestRoutes.fold.read(Object.fromEntries(visit.query))
         const shown = parsed.ok ? await guestShow(visit.options.deck, parsed, http.people(visit)) : guestRefused
         visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])

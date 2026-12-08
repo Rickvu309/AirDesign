@@ -321,6 +321,7 @@ const rows = [
   },
   { name: "restored-files", kind: "rule", command: "node", args: ["scripts/stale-tree.mjs"], verdict: "warn" },
   { name: "block-names-kept", kind: "rule", command: "node", args: ["tooling/source-checks/block-names-kept.mjs"] },
+  { name: "deck-shapes-kept", kind: "rule", command: "node", args: ["tooling/source-checks/deck-shapes-kept.mjs"] },
   {
     name: "model-check",
     kind: "tests",

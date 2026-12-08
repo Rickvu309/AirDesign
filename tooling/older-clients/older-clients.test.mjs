@@ -18,7 +18,7 @@ const query = olderClientsQuery({ hours: 6, format: 2 })
 assert.match(query, /WHERE event = 'deck_client'/)
 assert.match(query, /INTERVAL 6 HOUR/)
 assert.match(query, /properties\.format = 'none' OR toInt\(properties\.format\) < 2/)
-assert.match(query, /count\(\) AS requests/)
+assert.match(query, /count\(\) AS counted_hours/)
 assert.match(query, /count\(DISTINCT distinct_id\) AS accounts/)
 assert.match(query, /max\(timestamp\) AS last_request/)
 
