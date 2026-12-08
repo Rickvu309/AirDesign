@@ -29,7 +29,7 @@ import type {
   TurnedRun,
 } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
-import { healWrites, restyled, restyling } from "./doom-heal.js"
+import { healerOf } from "./doom-heal.js"
 import { offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { dropNotices, setAsideBy } from "./doom-set-aside.js"
@@ -94,8 +94,6 @@ export function connected(
   let applied = 0
   const edits = () => role === "owner" || role === "can-edit"
   let newer = false
-  let healDue = false
-  let healTries = 0
   const remote = watchNewer(wire, () => {
     if (newer) return
     newer = true
@@ -159,9 +157,9 @@ export function connected(
     if (!answer.ok) return false
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
-    if (restyled(server, answer.fold)) [healDue, healTries] = [true, 0]
+    healer.reopened(server, answer.fold)
     adopt(answer.fold)
-    if (healDue) void sync()
+    if (healer.due()) void sync()
     return true
   }
 
@@ -172,7 +170,7 @@ export function connected(
       watched.watch(run, edit, before)
       if (lostBlockEdits(edit)) droppedAt = edit.once
       laid.set(edit.once, { before, writes: edit.writes })
-      if (restyling(before, edit)) [healDue, healTries] = [true, 0]
+      healer.folded(before, edit)
     })
     if (next === undefined) {
       ;[undoSteps, redoSteps] = relayLanded(turned, landedOnHeld(server, edits), undoSteps, redoSteps)
@@ -181,30 +179,8 @@ export function connected(
     rebuildNotice = droppedAt
     ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
     if (next !== server) adopt(next)
-    if (healDue) void sync()
+    if (healer.due()) void sync()
     return true
-  }
-
-  async function heal(): Promise<Synced | undefined> {
-    healDue = false
-    const fold = server
-    const writes = edits() ? healWrites(fold) : []
-    if (writes.length === 0) return undefined
-    const edit: doom.Edit = { once: nextOnce(), author, writes, readBase: fold.rev }
-    let answer
-    try {
-      answer = await remote.edit({ deck, edit })
-    } catch (error) {
-      healDue = true
-      return link.thrown(edit.once, error)
-    }
-    if (answer.ok) return (await reach(answer.rev).catch(() => false)) ? undefined : offline
-    healTries += 1
-    if (healTries < 3) {
-      healDue = true
-      await catchUp().catch(() => undefined)
-    }
-    return undefined
   }
 
   function learn(next: DeckRole | undefined) {
@@ -248,6 +224,17 @@ export function connected(
 
   const ownedRevs = (onces: Iterable<string>) => ownedAt(view(), onces)
 
+  const healer = healerOf({
+    server: () => server,
+    edits,
+    send: (edit) => remote.edit({ deck, edit }),
+    once: nextOnce,
+    author,
+    reach,
+    catchUp,
+    thrown: link.thrown,
+  })
+
   let reworked = 0
 
   async function standOnly(once: string): Promise<boolean | "again"> {
@@ -290,8 +277,8 @@ export function connected(
     for (;;) {
       if (newer) return { ok: false, reason: "blocked", refusal: "newer" }
       const head = queue[0]
-      if (head === undefined && healDue) {
-        const healed = await heal()
+      if (head === undefined && healer.due()) {
+        const healed = await healer.heal()
         if (healed !== undefined) return healed
         continue
       }

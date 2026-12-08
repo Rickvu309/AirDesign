@@ -16,7 +16,9 @@ import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
-import { type DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue } from "../model/index.js"
+import { isValueWriteKey } from "../model/index.js"
+import { valuesAfter } from "./value-rules.js"
+import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 
@@ -184,30 +186,6 @@ function changedSlides(work: Working, before: Doom, previous: readonly NodeId[] 
   return [...slides]
 }
 
-function guardRun(work: Working, landed: Landed): Refusal | undefined {
-  const { author, phase } = landed
-  if (phase !== undefined && (author.kind !== "agent" || author.run === undefined)) return refuse("shape")
-  if (author.kind !== "agent") return undefined
-  const run = author.run === undefined ? undefined : work.runs.get(author.run)
-  if (phase === "start") {
-    if (run !== undefined || author.run === undefined) return refuse("run-fenced")
-    for (const [name, other] of work.runs)
-      if (other.phase === "running" && other.agent === author.id) work.runs.set(name, { ...other, phase: "stopped" })
-    work.runs.set(author.run, {
-      phase: "running",
-      guarded: new Set(),
-      agent: author.id,
-      name: author.name ?? "",
-      undone: false,
-      started: landed.rev,
-      wrote: landed.rev,
-    })
-    return undefined
-  }
-  if (landed.runUndo?.run === author.run && run?.agent === author.id) return undefined
-  return run?.phase === "running" && run.agent === author.id ? undefined : refuse("run-fenced")
-}
-
 function write(
   work: Working,
   doom: Doom,
@@ -272,10 +250,9 @@ function write(
     return undefined
   }
   if (isValueWriteKey(key)) {
-    if (known.values !== true || node.type !== "deck") return refuse("shape", id, key)
-    const values = withDeckValue(propOf(node, "values"), valueOf(key), value as DeckValues[string] | null)
-    if (!fitsDeckValues(values)) return refuse("limit", id, key)
-    setProp(work, node, "values", values ?? null, landed.rev)
+    const values = valuesAfter(node, key, value, known.values === true, id)
+    if (isRefusal(values)) return values
+    setProp(work, node, "values", values, landed.rev)
     stampOne(work, id, key, landed.rev)
     return undefined
   }
