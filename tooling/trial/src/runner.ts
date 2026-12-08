@@ -51,7 +51,11 @@ export const agentEnv = (task: Task, { home, tmp, parent, given }: Place): Recor
   ...given,
 })
 
-const instructionFiles = ["CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md", ".claude/rules", ".claude/skills"]
+const instructionFiles = [
+  "CLAUDE.md",
+  "CLAUDE.local.md",
+  ...["CLAUDE.md", "rules", "skills"].map((name) => path.join(".claude", name)),
+]
 
 const chain = (from: string): string[] => {
   const found: string[] = []
