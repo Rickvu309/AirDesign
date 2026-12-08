@@ -7,7 +7,7 @@ import { journeyFolder, journeyNameOf, journeySecondsName } from "../../tests/jo
 import { knowsMain } from "../../scripts/checked.mjs"
 import { changedFiles, renamedFiles } from "../../scripts/git-files.mjs"
 import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
-import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "../../scripts/unit-test-files.mjs"
+import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "../test-selection/unit-test-files.mjs"
 import { unitSecondsResult } from "./vitest-metrics.mjs"
 
 export const timingsCommand = "pnpm timings"

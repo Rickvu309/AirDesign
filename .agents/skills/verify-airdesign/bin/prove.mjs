@@ -53,7 +53,7 @@ const movedSpecs = (repo, base) => {
 export const readFacts = async (repo, against) => {
   const base = git(repo, ["merge-base", against, "HEAD"])
   const { states } = await import("../look/states.mjs")
-  const { replays } = await fromRepo(repo, "scripts/spec-replays.mjs")
+  const { replays } = await fromRepo(repo, "tooling/test-selection/spec-replays.mjs")
   const { testReads } = await fromRepo(repo, "scripts/test-reads.mjs")
   const files = new Set(worktreeFiles(repo))
   return {
@@ -177,7 +177,7 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
           vitestResult(
             await exec(
               repo,
-              run("small", "node", ["scripts/selected-unit-tests.mjs", "2", `--json=${json}`, ...files]),
+              run("small", "node", ["tooling/test-selection/selected-unit-tests.mjs", "2", `--json=${json}`, ...files]),
               specEnv,
               log,
             ),

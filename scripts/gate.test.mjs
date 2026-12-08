@@ -417,7 +417,12 @@ const testStep = ofName(checkSteps.stagesFor("all", false), "unit-tests")
 same(
   "the unit-tests step runs only the chosen files, niced on two workers, with the unit-tests step's settings",
   ofName(full, "unit-tests"),
-  ["unit-tests", "nice", ["-n", "10", testStep[1], "scripts/selected-unit-tests.mjs", "2", "a.test.ts"], testStep[3]],
+  [
+    "unit-tests",
+    "nice",
+    ["-n", "10", testStep[1], "tooling/test-selection/selected-unit-tests.mjs", "2", "a.test.ts"],
+    testStep[3],
+  ],
 )
 same("the script-tests step runs only the chosen files", ofName(full, "script-tests"), [
   "script-tests",

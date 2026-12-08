@@ -136,7 +136,7 @@ for (const [label, args, options] of [
   [
     "programmatic createVitest from selected-unit-tests",
     [],
-    { entry: path.join(root, "scripts/selected-unit-tests.mjs") },
+    { entry: path.join(root, "tooling/test-selection/selected-unit-tests.mjs") },
   ],
   ["full run on GitHub Actions CI", ["run"], { env: { CI: "true", GITHUB_ACTIONS: "true" } }],
   [

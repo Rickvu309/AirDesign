@@ -19,7 +19,7 @@ export const listCommand = (base) => ["pnpm", ["--silent", "exec", "ts-packwerk"
 
 export const batchCommand = (kind, files, json) =>
   kind === "unit"
-    ? ["node", ["scripts/selected-unit-tests.mjs", "2", ...(json ? [`--json=${json}`] : []), ...files]]
+    ? ["node", ["tooling/test-selection/selected-unit-tests.mjs", "2", ...(json ? [`--json=${json}`] : []), ...files]]
     : [
         "node",
         [
@@ -102,8 +102,8 @@ export async function reachedFiles(ctx) {
     .git(["diff", "--name-only", "--no-renames", `${ctx.base}...HEAD`])
     .split("\n")
     .filter(Boolean)
-  const { changeMap, readChangeGraph } = await fromRepo(ctx.repo, "scripts/change-map.mjs")
-  const { unitTestFiles } = await fromRepo(ctx.repo, "scripts/unit-test-files.mjs")
+  const { changeMap, readChangeGraph } = await fromRepo(ctx.repo, "tooling/test-selection/change-map.mjs")
+  const { unitTestFiles } = await fromRepo(ctx.repo, "tooling/test-selection/unit-test-files.mjs")
   const { toolingTests } = await fromRepo(ctx.repo, "tooling/vitest/tooling-tests.mjs")
   const unit = new Set(unitTestFiles(ctx.repo))
   const tool = new Set(toolingTests(ctx.repo))

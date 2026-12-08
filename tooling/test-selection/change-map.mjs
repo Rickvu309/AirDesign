@@ -1,13 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { journeyFolder, journeyNameOf } from "../tests/journeys/journey-shards.mjs"
+import { journeyFolder, journeyNameOf } from "../../tests/journeys/journey-shards.mjs"
 import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
-import { readersOf, testReads } from "./test-reads.mjs"
-import { readSpecSeconds, weightedShares } from "../tooling/timings/spec-seconds.mjs"
+import { readersOf, testReads } from "../../scripts/test-reads.mjs"
+import { readSpecSeconds, weightedShares } from "../timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
 export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]
@@ -24,10 +24,10 @@ const runsEverything = [
 const runsEverythingScripts = [
   "scripts/check.mjs",
   "scripts/check-steps.mjs",
-  "scripts/change-map.mjs",
-  "scripts/browser-change-map.mjs",
+  "tooling/test-selection/change-map.mjs",
+  "tooling/test-selection/browser-change-map.mjs",
   "tooling/timings/spec-seconds.mjs",
-  "scripts/workspace-packages.mjs",
+  "tooling/test-selection/workspace-packages.mjs",
 ]
 
 const pdfSpecs = [
@@ -373,7 +373,7 @@ let currentGraph
 export const jobsReachedBy = (files) => {
   if (files === undefined) return () => true
   try {
-    currentGraph ??= readChangeGraph(fileURLToPath(new URL("..", import.meta.url)))
+    currentGraph ??= readChangeGraph(path.resolve(import.meta.dirname, "..", ".."))
     const { parts } = changeMap(files, currentGraph)
     return (job) => parts[jobPart(job)] !== false
   } catch {
@@ -409,7 +409,7 @@ const narrowedSourceJobs = (active, unitTests, root) => {
   return active.flatMap((job, index) => (job.part === "source" ? (index === firstSource ? narrowed : []) : [job]))
 }
 
-export const checkJobsFor = (result, jobs, root = path.resolve(import.meta.dirname, "..")) => {
+export const checkJobsFor = (result, jobs, root = path.resolve(import.meta.dirname, "..", "..")) => {
   const active = narrowedSourceJobs(
     jobs.filter((job) => result.parts[job.part] === true),
     result.unitTests,

@@ -7,7 +7,7 @@ import { worktreeFiles } from "../../scripts/git-files.mjs"
 import { packsPage } from "../boundaries/packs-check.mjs"
 import { timingRecords, timingRefusals, firstUnitTimings } from "../timings/timings.mjs"
 import { readCeiling, todoCount } from "../boundaries/todo-ceiling.mjs"
-import { unitSecondsFile } from "../../scripts/unit-test-files.mjs"
+import { unitSecondsFile } from "../test-selection/unit-test-files.mjs"
 import { RegenError } from "./engine.mjs"
 import {
   featureFolder,

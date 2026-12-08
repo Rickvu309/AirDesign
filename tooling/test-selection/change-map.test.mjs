@@ -3,9 +3,9 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changeMap, checkJobsFor, ciParts, decide, readChangeGraph } from "./change-map.mjs"
-import { same } from "./same.mjs"
+import { same } from "../../scripts/same.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 const on = (result) => ciParts.filter((part) => result.parts[part])
 
@@ -240,7 +240,7 @@ everything("a CI-only doc under .github runs everything, since the bar and pr-bo
   ".github/pull_request_template.md",
 ])
 everything("the check runner runs everything", ["scripts/check-steps.mjs"])
-everything("this map runs everything, since it decides what runs", ["scripts/change-map.mjs"])
+everything("this map runs everything, since it decides what runs", ["tooling/test-selection/change-map.mjs"])
 everything("a file the unit test setup reaches runs everything", ["scripts/longest-first.mjs"])
 everything("a path nobody owns runs everything", ["newfolder/thing.ts"])
 everything("a diff that cannot be read runs everything", null)

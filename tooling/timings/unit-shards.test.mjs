@@ -7,7 +7,7 @@ import { parse } from "yaml"
 import { foldTimings, keepCiUnitSeconds } from "./timings.mjs"
 import VitestMetrics, { moduleSeconds, unitSecondsResult } from "./vitest-metrics.mjs"
 import LongestFirst from "./vitest-longest-first.mjs"
-import { readUnitSeconds, testFilesByProject, unitSecondsFile } from "../../scripts/unit-test-files.mjs"
+import { readUnitSeconds, testFilesByProject, unitSecondsFile } from "../test-selection/unit-test-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const files = Object.values(testFilesByProject(root)).flat().sort()

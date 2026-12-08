@@ -156,7 +156,7 @@ same(
 
 same("a file rerun alone runs niced on two workers in the small lane", checkSteps.aloneCommand(file), [
   "nice",
-  ["-n", "10", "node", "scripts/selected-unit-tests.mjs", "2", file],
+  ["-n", "10", "node", "tooling/test-selection/selected-unit-tests.mjs", "2", file],
   { AIRDESIGN_SPEC_CACHE: specCache },
 ])
 
