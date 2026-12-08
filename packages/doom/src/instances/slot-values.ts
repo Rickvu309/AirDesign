@@ -43,7 +43,7 @@ export function slotValue(slot: Slot, raw: unknown, field: string): unknown {
 
 const keyOf = (key: string): string => key.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
 
-function readItem(slot: RecordListSlot, raw: unknown, field: string): Item {
+function readItem(slot: RecordListSlot, raw: unknown, field: string, spent: { bytes: number }): Item {
   const given = recordOf(raw) ?? refuse("props", field, { code: "object" })
   const names = Object.keys(slot.of)
   for (const name of Object.keys(given))
@@ -59,13 +59,15 @@ function readItem(slot: RecordListSlot, raw: unknown, field: string): Item {
     }),
   )
   if (bytes > limits.valueBytes) refuse("props", field, { code: "bytes", most: limits.valueBytes })
+  if ((spent.bytes += bytes) > limits.body) refuse("props", field, { code: "bytes", most: limits.body })
   return item
 }
 
 function readItems(slot: RecordListSlot, raw: readonly unknown[], field: string): readonly Item[] {
   const seen = new Set<string>()
+  const spent = { bytes: 0 }
   return raw.map((each, index) => {
-    const item = readItem(slot, each, at(field, index))
+    const item = readItem(slot, each, at(field, index), spent)
     const key = item[slot.key]!
     const keyField = at(at(field, index), slot.key)
     if (key.trim() === "") refuse("props", keyField, { code: "filled" })

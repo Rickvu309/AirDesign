@@ -163,7 +163,7 @@ describe("a list whose items are records", () => {
       { type: "shape", name: { $item: "title" }, props: { all: { $slot: "cards" } } },
     )
     const definition = readDefinition(raw, parts) as Definition
-    const given = Array.from({ length: 300 }, (_, at) => ({ title: `t${String(at)}`, line }))
+    const given = Array.from({ length: 200 }, (_, at) => ({ title: `t${String(at)}`, line }))
     expect(expand(definition, { cards: given }, parts)).toEqual({
       refused: "definition",
       field: "root",
@@ -405,8 +405,18 @@ describe("refusing a hostile list of records", () => {
     expect(expand(definition, { cards: given }, parts)).toEqual({ refused: "props", field: at, expect: wanted })
   })
 
+  it(`refuses a list of records over ${String(limits.body)} bytes as it reads it`, () => {
+    const long = readDefinition(withCards({ most: 300 }), parts) as Definition
+    const given = Array.from({ length: 300 }, (_, at) => ({ title: `t${String(at)}`, icon: "i".repeat(3_990) }))
+    expect(expand(long, { cards: given }, parts)).toEqual({
+      refused: "props",
+      field: "cards[250]",
+      expect: { code: "bytes", most: limits.body },
+    })
+  })
+
   it(`refuses a list at its most, each record at its ${String(limits.valueBytes)} bytes, before it copies past ${String(limits.body)} bytes`, () => {
-    const most = 200
+    const most = 120
     const of = Object.fromEntries([
       ["title", { type: "text", default: "t" }],
       ...Array.from({ length: instanceLimits.fields - 1 }, (_, at) => [
@@ -417,7 +427,14 @@ describe("refusing a hostile list of records", () => {
     const node = {
       type: "frame",
       name: { $item: "title" },
-      props: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])),
+      props: { front: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])) },
+      children: [
+        {
+          type: "shape",
+          name: "Back",
+          props: Object.fromEntries(Object.keys(of).map((name) => [name, { $item: name }])),
+        },
+      ],
     }
     const raw = withCards({ of, most, default: [{ title: "t" }] }, node)
     const big = readDefinition(raw, parts) as Definition
