@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest"
 import type { PanelControl, PanelModel } from "@/design/panel"
 import { propOf } from "@airdesign/doom"
 import { grow, landed, spot } from "./testing/doom-fixtures"
-import { changeWrites, type ChangeContext } from "./design-changes"
-import { nodeModel } from "./design-model"
+import { changeWrites, type ChangeContext } from "./design-panel/index"
+import { nodeModel } from "./design-panel/index"
 
 const built = grow([
   {

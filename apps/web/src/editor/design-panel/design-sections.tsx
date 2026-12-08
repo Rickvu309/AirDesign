@@ -11,8 +11,8 @@ import { foldOpen, setFold, useFolds } from "@/design/panel-folds"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { linkCopy } from "@/copy/link-copy"
-import { LayerName } from "@/editor/layer-name-edit"
-import { panelTitle } from "@/editor/panel-title"
+import { LayerName } from "./layer-name-edit"
+import { panelTitle } from "./panel-title"
 
 const openChrome = ["text", "link", "fills", "textFill", "border", "geometry"]
 

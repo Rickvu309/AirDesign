@@ -17,6 +17,7 @@ dependencies:
     apps/web/src/editor/deck-session,
     apps/web/src/editor/canvas-gestures,
     apps/web/src/editor/text,
+    apps/web/src/editor/design-panel,
   ]
 public:
   - editor.tsx

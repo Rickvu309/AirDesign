@@ -4,7 +4,7 @@ import type { Desc } from "../design/control-desc"
 import { optionWord } from "../copy/option-copy"
 import { choiceLayout, controlKinds, controlOf } from "../design/panel-arrangement"
 import { controlViews } from "../design/control-views"
-import { nodeModel } from "./design-model"
+import { nodeModel } from "./design-panel/index"
 import { grow, spot } from "./testing/doom-fixtures"
 import { testTheme } from "@airdesign/doom/testing"
 

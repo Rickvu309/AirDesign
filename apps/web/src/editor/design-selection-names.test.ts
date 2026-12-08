@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 import { colorNameCopy } from "@/copy/color-name-copy"
-import { namedColorRows } from "./design-selection-names"
+import { namedColorRows } from "./design-panel/index"
 import { greys } from "./testing/design-selection-names-art"
 
 const hexOf = (css: string) => css.slice(1).toUpperCase()

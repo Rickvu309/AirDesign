@@ -2,9 +2,9 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import type { PanelControl } from "@/design/panel"
 import { pictureCopy } from "@/copy/picture-copy"
-import { nodeModel } from "./design-model"
+import { nodeModel } from "./design-panel/index"
 import { testTheme } from "@airdesign/doom/testing"
-import { changeWrites } from "./design-changes"
+import { changeWrites } from "./design-panel/index"
 import { landed } from "./testing/doom-fixtures"
 
 const photo = doom.doomFromTree({

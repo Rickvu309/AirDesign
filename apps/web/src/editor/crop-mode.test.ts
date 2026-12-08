@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import type { PanelControl } from "@/design/panel"
-import { changeWrites } from "./design-changes"
-import { nodeModel } from "./design-model"
+import { changeWrites } from "./design-panel/index"
+import { nodeModel } from "./design-panel/index"
 import { testTheme } from "@airdesign/doom/testing"
 import { spot, grow } from "./testing/doom-fixtures"
 

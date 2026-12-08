@@ -1,0 +1,30 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/design,
+    apps/web/src/editing,
+    apps/web/src/editor/canvas-gestures,
+    apps/web/src/editor/deck-session,
+    apps/web/src/editor/text,
+    apps/web/src/lib,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    design-align.ts: [distributeWrites]
+    design-changes.ts: [ChangeContext, changeWrites]
+    design-model.ts: [ModelInput, nodeModel]
+    design-palette.ts: [paletteOf]
+    design-panel.tsx: [DesignPanel]
+    design-selection-colors.ts: [colorRows, idsWithColor, replaceColorWrites]
+    design-selection-names.ts: [namedColorRows]
+    design-text-values.ts: [shownText, sizeFromHundredths, textWithWeight]
+    design-values.ts: [fillWrite]
+    hidden-locked.tsx: [heldBack, showWrites]
+    panel-title.ts: [panelTitle]
+    picture-picker.ts: [pickPicture]
+max_public_names: 20
+max_lines: 2400
