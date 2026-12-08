@@ -22,6 +22,14 @@ const globs = YAML.parse(fs.readFileSync(path.join(root, "packwerk.yml"), "utf8"
 const cited = (file) => globs.some((glob) => path.posix.matchesGlob(file, glob))
 const scripts = files.filter((file) => /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/.test(file))
 
+const configs = [
+  "package.json",
+  "vitest.config.mts",
+  ".claude/settings.json",
+  ".github/workflows/*.yml",
+  ".github/actions/*/action.yml",
+]
+
 const unreal = (text, known = new Set(files)) =>
   [...new Set([...text.matchAll(repoPath)].map(([, cites]) => cites))].filter(
     (cites) => !/[*{]/.test(cites) && !known.has(cites) && !folders.has(cites),
@@ -34,8 +42,8 @@ same(
 )
 
 same(
-  "every script on packwerk.yml's cited list names only real paths, so a move rewrites only real references",
-  scripts
+  "every script and config on packwerk.yml's cited list names only real paths, so a move rewrites only real references",
+  [...scripts, ...files.filter((file) => configs.some((glob) => path.posix.matchesGlob(file, glob)))]
     .filter(cited)
     .map((file) => [file, unreal(fs.readFileSync(path.join(root, file), "utf8"))])
     .filter(([, missing]) => missing.length > 0),
@@ -53,7 +61,12 @@ for (const fixtures of [
 ]) {
   same(`${fixtures} holds paths as data and stays off the cited list`, cited(fixtures), false)
 }
-for (const reference of ["scripts/gate-block-scope.mjs", "scripts/check-steps.mjs", "scripts/spec-halves.test.mjs"]) {
+for (const reference of [
+  "scripts/gate-block-scope.mjs",
+  "scripts/check-steps.mjs",
+  "scripts/spec-halves.test.mjs",
+  ...configs.flatMap((glob) => files.filter((file) => path.posix.matchesGlob(file, glob))),
+]) {
   same(`${reference} names real paths and follows a move`, cited(reference), true)
 }
 
