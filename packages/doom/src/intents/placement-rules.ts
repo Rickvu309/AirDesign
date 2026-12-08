@@ -3,7 +3,7 @@ import type { DeckLook } from "../model/index.js"
 import type { Doom } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import type { Color, Px } from "../model/index.js"
-import type { Theme } from "../model/index.js"
+import type { DeckValues, Theme } from "../model/index.js"
 
 export type Defaults = {
   readonly gap: Px
@@ -19,11 +19,11 @@ export type Defaults = {
 }
 
 export type PlacementRules = {
-  readonly defaults: (theme: Theme, size: { readonly w: Px; readonly h: Px }) => Defaults
+  readonly defaults: (theme: Theme, size: { readonly w: Px; readonly h: Px }, values?: DeckValues) => Defaults
   readonly variables: VariablesOf
   readonly restyle?: (
     doom: Doom,
-    look: Pick<DeckLook, "theme" | "size">,
+    look: Pick<DeckLook, "theme" | "size" | "values">,
   ) => Iterable<Extract<Intent, { op: "rebuild" }>>
   readonly smallestFreeShare: { readonly w: number; readonly h: number }
   readonly edgeShare: number

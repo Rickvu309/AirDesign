@@ -36,8 +36,8 @@ export const update = defineOperation({
       return
     }
     const given = await blockPictures(at, origin.block, props)
-    const { base, next } = expanded(at, "props", origin.block, ({ theme, size }) =>
-      rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
+    const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) =>
+      rebuildOf(origin, given, { theme, size, values, room: roomOf(doom.propOf(node, "box")) }),
     )
     const unknownIcon = blockIconRefusal(next, props, ["props"])
     if (unknownIcon !== undefined) return at.refuse(unknownIcon)

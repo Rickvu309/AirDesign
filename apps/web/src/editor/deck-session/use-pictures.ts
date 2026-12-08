@@ -51,8 +51,8 @@ export function useDoomPictures(args: {
     const now = latest.current
     const minted: doom.NodeId[] = []
     const view = now.client.view()
-    const { theme, size } = doom.deckOf(view)
-    const variables = variablesOf(theme, size)
+    const { theme, size, values } = doom.deckOf(view)
+    const variables = variablesOf(theme, size, values)
     const logoRoom = {
       w: Number(variables["sizing.logoCover.logo.w"]),
       h: Number(variables["sizing.logoCover.logo.h"]),

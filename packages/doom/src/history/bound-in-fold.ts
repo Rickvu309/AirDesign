@@ -1,8 +1,8 @@
 import { type Bound, type Doom, type Landed, type NodeId, type Rev, type WriteKey } from "../model/index.js"
-import { fieldValue, propOf, sameValue } from "../model/index.js"
+import { fieldValue, propOf, restyles as restyling, sameValue } from "../model/index.js"
 
 const restyles = (doom: Doom, { node, prop }: Landed["writes"][number]): boolean =>
-  doom.nodes.get(node)?.type === "deck" && (prop === "size" || prop.startsWith("theme"))
+  doom.nodes.get(node)?.type === "deck" && restyling(prop)
 
 const propOfField = (field: string): string => field.split(".")[0]!
 

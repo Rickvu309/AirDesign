@@ -59,9 +59,9 @@ export function restyled(fold: doom.Doom, theme: doom.Theme): doom.Doom {
 }
 
 export function rebuilt(fold: doom.Doom, root: doom.Node, change: object): doom.Doom | string {
-  const { theme, size } = doom.deckOf(fold)
+  const { theme, size, values } = doom.deckOf(fold)
   const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, change, { theme, size, room: { w, h } })
+  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, change, { theme, size, values, room: { w, h } })
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
     mint,
     placement: placementRules,

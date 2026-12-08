@@ -54,10 +54,10 @@ export function blocksOnDeck(fold: Doom): readonly string[] {
   return [...names]
 }
 
-export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, { theme, size }) {
+export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, { theme, size, values }) {
   const before = deckOf(fold)
-  const prior = variablesOf(before.theme, before.size)
-  const variables = variablesOf(theme, size)
+  const prior = variablesOf(before.theme, before.size, before.values)
+  const variables = variablesOf(theme, size, values)
   const resized = !sameValue(before.size, size)
   const monoChanged = prior["font.mono"] !== variables["font.mono"]
   for (const node of fold.nodes.values()) {
@@ -76,6 +76,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
         filledKit(definition, origin.props, {
           theme: before.theme,
           size: before.size,
+          values: before.values,
           room: held === undefined ? {} : { w: held.w, h: held.h },
         }),
         form,
@@ -100,7 +101,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     let nextForm = form
     if (definition.forms.length > 1) {
       try {
-        const fitted = block(origin.block, origin.props, { theme, size, room: room ?? {} })
+        const fitted = block(origin.block, origin.props, { theme, size, values, room: room ?? {} })
         const fittedOrigin = typeof fitted.props === "function" ? undefined : fitted.props?.origin
         nextForm = fittedOrigin?.form ?? definition.forms[0]!
       } catch (error) {
@@ -109,7 +110,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     }
     const next = definition.build(
       origin.props,
-      filledKit(definition, origin.props, { theme, size, room: room ?? {} }),
+      filledKit(definition, origin.props, { theme, size, values, room: room ?? {} }),
       nextForm,
       fitWidth ? room?.w : undefined,
     )

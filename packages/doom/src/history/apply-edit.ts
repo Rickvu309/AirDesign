@@ -16,6 +16,7 @@ import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
+import { type DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue } from "../model/index.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 
@@ -270,6 +271,14 @@ function write(
     stamp(work, id, ["theme", key], landed.rev)
     return undefined
   }
+  if (isValueWriteKey(key)) {
+    if (known.values !== true || node.type !== "deck") return refuse("shape", id, key)
+    const values = withDeckValue(propOf(node, "values"), valueOf(key), value as DeckValues[string] | null)
+    if (!fitsDeckValues(values)) return refuse("limit", id, key)
+    setProp(work, node, "values", values ?? null, landed.rev)
+    stampOne(work, id, key, landed.rev)
+    return undefined
+  }
   if (isDefinitionWriteKey(key)) {
     const refused = definitionWriteRefusal(node, key, value, known.defines === true, id)
     if (refused !== undefined) return refused
@@ -333,6 +342,7 @@ export type Known = {
   readonly partial?: true
   readonly freeing?: true
   readonly defines?: true
+  readonly values?: true
   readonly scratch?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }

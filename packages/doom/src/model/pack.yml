@@ -6,7 +6,7 @@ max_lines: 5427
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
-    bound.ts: [VariablesOf, fieldValue, reboundAfter, staleBindings, unboundWrites]
+    bound.ts: [VariablesOf, fieldValue, reboundAfter, reboundWrites, restyles, staleBindings, unboundWrites]
     changing-writes.ts: [changingWrites, sameValue]
     color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
     deck-definitions.ts:
@@ -25,6 +25,7 @@ door:
         withDefinition,
       ]
     deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
+    deck-values.ts: [DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue]
     delta-map.ts: [deltaOver]
     doom-walk.ts:
       [

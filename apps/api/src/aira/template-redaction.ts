@@ -293,7 +293,7 @@ export async function redactTemplate(
   const redactable = doom.redactable(rebuilt)
   const asked =
     host.model === undefined ? undefined : await askModel(host.model, redactable, host.timeBox ?? redactionTimeBox)
-  const { theme, size } = doom.deckOf(rebuilt)
+  const { theme, size, values } = doom.deckOf(rebuilt)
   const redacted = doom.redactDeck(rebuilt, asked?.placeholders ?? doom.noPlaceholders, {
     keepImages: options.keepImages,
     measure: host.measure ?? doom.measureWith({}),
@@ -302,7 +302,7 @@ export async function redactTemplate(
     author: options.author,
     vocabulary: placeholderWords,
     draw,
-    variables: new Set(Object.keys(variablesOf(theme, size))),
+    variables: new Set(Object.keys(variablesOf(theme, size, values))),
     fonts: { served: (family) => resolveFont(family) !== undefined, fallback: newDeckTheme.fonts },
   })
   return {

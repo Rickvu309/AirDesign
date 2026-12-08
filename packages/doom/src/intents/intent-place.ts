@@ -25,7 +25,8 @@ export function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
   return (deck === undefined ? undefined : propOf(deck, "size")) ?? stop("missing")
 }
 
-export const defaultsOf = (draft: Draft): Defaults => draft.placement.defaults(themeOf(draft), slideSize(draft))
+export const defaultsOf = (draft: Draft): Defaults =>
+  draft.placement.defaults(themeOf(draft), slideSize(draft), propOf(deckNode(draft.doom), "values"))
 
 export function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h: Px } {
   if (parent.type === "slide") return slideSize(draft)

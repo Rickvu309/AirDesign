@@ -1,5 +1,13 @@
 export { readAngle, readRotation, wrapDegrees, wrapRotation } from "./angle.js"
-export { type VariablesOf, fieldValue, reboundAfter, staleBindings, unboundWrites } from "./bound.js"
+export {
+  type VariablesOf,
+  fieldValue,
+  reboundAfter,
+  reboundWrites,
+  restyles,
+  staleBindings,
+  unboundWrites,
+} from "./bound.js"
 export { changingWrites, sameValue } from "./changing-writes.js"
 export {
   type Rgb,
@@ -27,6 +35,7 @@ export {
   withDefinition,
 } from "./deck-definitions.js"
 export { type DeckLook, deckName, deckOf, deckTexts } from "./deck-of.js"
+export { type DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue } from "./deck-values.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,

@@ -1,4 +1,5 @@
 import { type DeckDefinitions, type DefinitionWriteKey, definitionLimits, readDefinitions } from "./deck-definitions.js"
+import { type DeckValues, type ValueWriteKey, readDeckValues } from "./deck-values.js"
 import { readLanguage } from "./language.js"
 import { limits } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
@@ -108,9 +109,10 @@ export type Props = {
   readonly origin: Origin
   readonly bound: Bound
   readonly definitions: DeckDefinitions
+  readonly values: DeckValues
 }
 export type PropName = keyof Props
-export type WriteKey = PropName | ThemeKey | DefinitionWriteKey
+export type WriteKey = PropName | ThemeKey | DefinitionWriteKey | ValueWriteKey
 
 export type PropSpec<K extends PropName> = {
   readonly read: (raw: unknown) => Props[K] | Refusal
@@ -118,7 +120,7 @@ export type PropSpec<K extends PropName> = {
 }
 
 export const accepts = {
-  deck: ["type", "name", "theme", "size", "nameFollows", "language", "definitions"],
+  deck: ["type", "name", "theme", "size", "nameFollows", "language", "definitions", "values"],
   slideRow: ["type", "parent", "name", "hidden"],
   slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped"],
   frame: [
@@ -279,6 +281,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   origin: spec(readOrigin),
   bound: spec(readBound),
   definitions: { read: shaped(refusingNamed(readDefinitions), readDefinitions), conflict: "last" },
+  values: { read: shaped(refusingNamed(readDeckValues), readDeckValues), conflict: "last" },
 }
 
 export function storedShape(): ReadShape {

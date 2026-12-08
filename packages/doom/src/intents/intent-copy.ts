@@ -74,7 +74,11 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     ...(size === undefined ? {} : { size }),
     ...(next === undefined ? {} : { theme: next }),
   })
-  const look = { theme: next ?? before.theme, size: size ?? before.size }
+  const look = {
+    theme: next ?? before.theme,
+    size: size ?? before.size,
+    ...(before.values === undefined ? {} : { values: before.values }),
+  }
   const resized = !sameValue(before.size, look.size)
   if (!resized && sameValue(before.theme, look.theme)) return
   const rebuilt = new Set<NodeId>()
@@ -83,7 +87,7 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     rebuilt.add(rebuild.target)
   }
   if (!resized) return
-  const variables = draft.placement.variables(look.theme, look.size)
+  const variables = draft.placement.variables(look.theme, look.size, look.values)
   for (const row of childrenOf(draft.doom, deck.id)) {
     for (const slide of childrenOf(draft.doom, row.id)) {
       for (const layer of childrenOf(draft.doom, slide.id)) {

@@ -20,9 +20,9 @@ function tableThatFits(look: Parameters<SlideContent>[0]): TreeNode | undefined 
   }
 }
 
-export const startContent: SlideContent = ({ theme, size }) => {
-  const variables = variablesOf(theme, size)
-  const table = tableThatFits({ theme, size })
+export const startContent: SlideContent = ({ theme, size, values }) => {
+  const variables = variablesOf(theme, size, values)
+  const table = tableThatFits({ theme, size, ...(values === undefined ? {} : { values }) })
   return {
     text: [{ op: "insert", kind: "text", textStyle: "body", text: "- First point\n- Second point\n- Third point" }],
     grid:
