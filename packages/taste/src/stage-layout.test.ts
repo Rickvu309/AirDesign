@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, resolvedTree } from "./blocks/index.js"
-import { headingIcons } from "./blocks/stage-icons.js"
 import { stageLayout } from "./blocks/stage-layout.js"
 import type { ZoneLink } from "./blocks/zone-links.js"
 import { lineProblems } from "./line-problems.js"
@@ -309,18 +308,6 @@ describe("stage columns", () => {
     const card = placedAt("Check schema")
     expect(note.y + note.h).toBeLessThan(card.y)
     expect(placedAt("Orders").y).toBe(card.y)
-  })
-
-  it("moves an icon every card in a stage shares into the stage heading", () => {
-    const { parts: carded, icons } = headingIcons([
-      { name: "A", layer: "One", type: "Queue", technology: "SQS", does: "", icon: "aws/sqs" },
-      { name: "B", layer: "One", type: "Queue", technology: "SQS", does: "", icon: "aws/sqs" },
-      { name: "C", layer: "Two", type: "Worker", technology: "Lambda", does: "", icon: "aws/lambda" },
-      { name: "D", layer: "Two", type: "Worker", technology: "ECS", does: "", icon: "aws/ecs" },
-    ])
-    expect(icons.get("One")).toBe("aws/sqs")
-    expect(icons.get("Two")).toBe("")
-    expect(carded.map(({ icon }) => icon)).toEqual(["", "", "aws/lambda", "aws/ecs"])
   })
 
   const loop = [

@@ -1,26 +1,18 @@
 import { nodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, gridMost, list, share, text, type Values, keysOf, counts } from "../block-props.js"
-import { type Child, type LayoutFrame, type LayoutProps, columnFrame, rowFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
-import {
-  type Column,
-  type Grid,
-  type Padding,
-  type Space,
-  gridOf,
-  none,
-  shared,
-  stacked,
-  tableGrid,
-} from "./table-layout.js"
+import { type Column, type Space, gridOf, none, shared, stacked, tableGrid } from "./table-layout.js"
+import { ruledHeading, ruledRows, underRule } from "./ruled-rows.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
 export { type Column, type Grid, gridOf, none, shared, stacked, tableGrid } from "./table-layout.js"
+export { ruledHeading, ruledRows, tableRow, underRule } from "./ruled-rows.js"
 
 const tableProps = (
   rows: readonly (readonly string[])[],
@@ -74,79 +66,8 @@ export function readTable(
   return { header, body, names, rowNames }
 }
 
-export function ruledHeading(
-  kit: Kit,
-  name: string,
-  children: readonly Child[],
-  layout: LayoutProps,
-  side: "bottom" | "top" = "bottom",
-): Child {
-  return kit.part("header-row", { name, side }, { ...layout, children })
-}
-
 export function plottedRow(kit: Kit, name: string, children: readonly Child[]): Child {
   return kit.part("row", { name, rule: "plot" }, { children })
-}
-
-export function tableRow(
-  kit: Kit,
-  name: string,
-  children: readonly Child[],
-  layout: LayoutProps,
-  separator: "rule" | "space" | "table-divider" = "rule",
-): Child {
-  const place = { ...layout, children }
-  return separator === "table-divider"
-    ? kit.part("rule", { name, treatment: separator }, place)
-    : kit.part("row", { name, rule: separator === "space" ? "none" : "bottom" }, place)
-}
-
-type RowArrow = { readonly name: string; readonly from: string; readonly to: string }
-
-export function ruledRows(
-  kit: Kit,
-  {
-    header,
-    body,
-    rowNames,
-    total,
-    grid,
-    heading,
-    tableRules = false,
-    separator = "rule",
-    arrow,
-  }: {
-    readonly header: readonly Child[]
-    readonly body: readonly (readonly Child[])[]
-    readonly rowNames: readonly string[]
-    readonly total: boolean
-    readonly grid: Grid
-    readonly heading?: (at: number) => boolean
-    readonly tableRules?: boolean
-    readonly separator?: "rule" | "space"
-    readonly arrow?: (at: number) => RowArrow
-  },
-): readonly [Child, ...Child[]] {
-  const headingOf = (
-    name: string,
-    children: readonly Child[],
-    layout: LayoutProps,
-    side: "bottom" | "top" = "bottom",
-  ) => ruledHeading(kit, name, children, layout, side)
-  const rowOf = (cells: readonly Child[], at: number): Child => {
-    const name = rowNames[at] ?? ""
-    const link = arrow?.(at)
-    const children = link === undefined ? cells : [...cells, kit.part("arrow", { ...link, ends: "clear" })]
-    const last = at === body.length - 1
-    if (heading?.(at) === true) return headingOf(name, children, grid("body"))
-    if (total && last)
-      return tableRules
-        ? kit.part("rule", { name, treatment: "table total" }, { ...grid("body"), children })
-        : headingOf(name, children, grid("body"), "top")
-    if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
-    return tableRow(kit, name, children, grid("body"), separator)
-  }
-  return [headingOf("Header", header, grid("head")), ...body.map(rowOf)]
 }
 
 export type RuledRow = {
@@ -298,13 +219,6 @@ function tableFrame(
 }
 
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
-
-export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
-  t: 0,
-  r: 0,
-  b: kind === "head" ? "{part.header-row.weight}" : kind === "body" ? "{part.row.weight}" : 0,
-  l: 0,
-})
 
 const optionRules = counts({ fewest: 2, most: 5, criteriaShareFrom: 3 })
 const marks: Readonly<Record<string, (typeof states)[number]>> = {
