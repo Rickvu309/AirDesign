@@ -236,6 +236,15 @@ describe("reading a box's result", () => {
       evidence: "11850 drawings in 358 units: all same as gold",
     })
     expect(readSame({ status: 1, output: "packages/taste is not built\n" }).status).toBe("FAIL")
+    const findings = [
+      "changed  part/label  consulting.wide  findings only, data same as gold",
+      "11850 drawings in 358 units: 11849 same, 1 changed",
+    ].join("\n")
+    expect(readSame({ status: 1, output: findings })).toEqual({
+      status: "FAIL",
+      evidence: "11850 drawings in 358 units: 11849 same, 1 changed: part/label",
+      rerun: "pnpm skiair:show part/label",
+    })
   })
 
   it("fails a bundle that grows past half a percent and shows both sizes", () => {
