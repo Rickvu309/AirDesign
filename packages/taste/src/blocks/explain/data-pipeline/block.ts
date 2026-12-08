@@ -3,12 +3,12 @@ import { type LayoutFrame, noPadding } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
-import { place, posterSizes } from "../../poster-marks.js"
-import type { Rect as Box } from "../../poster-routes.js"
-import { stageLayout } from "../../stage-layout.js"
-import { stagePoster } from "../../stage-poster.js"
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { place, posterSizes } from "../../../families/zones/poster-marks.js"
+import type { Rect as Box } from "../../../families/zones/poster-routes.js"
+import { stageLayout } from "../../../families/pipelines/stage-layout.js"
+import { stagePoster } from "../../../families/pipelines/stage-poster.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const parts = [
   {

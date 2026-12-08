@@ -1,6 +1,6 @@
 import { counts, type Property } from "../../../block-props.js"
 import { type Context, type Relationship, insurerRelationships } from "./sample.js"
-import { distinct, isRecord, isWords, refuser } from "../../axis-cells.js"
+import { distinct, isRecord, isWords, refuser } from "../../../families/services/axis-cells.js"
 
 export const most = counts({ contexts: 6, relationships: 7, columns: 3, rows: 2 })
 export const refuse: (field: string, note: string) => never = refuser("context-map")

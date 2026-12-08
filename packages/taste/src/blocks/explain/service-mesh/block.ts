@@ -5,8 +5,8 @@ import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ layers: 3, pods: 2, parts: 5, links: 8, path: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { resolvedTree } from "../blocks/index.js"
-import { zoneLayout } from "../blocks/zone-layout.js"
+import { zoneLayout } from "../families/zones/zone-layout.js"
 import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { problemRules } from "../problem-rules.js"

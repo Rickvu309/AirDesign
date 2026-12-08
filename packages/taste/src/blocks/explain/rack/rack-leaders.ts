@@ -2,7 +2,7 @@ import type { Point } from "../../../block-props.js"
 import type { Child } from "../../../block-tree.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { type Box, placed } from "../../axis-cells.js"
+import { type Box, placed } from "../../../families/services/axis-cells.js"
 
 export type Leader = { readonly key: string; readonly from: number; readonly to: number }
 type Gutter = { readonly start: number; readonly end: number; readonly margin: number; readonly weight: number }

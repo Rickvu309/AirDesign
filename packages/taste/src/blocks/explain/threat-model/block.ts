@@ -10,7 +10,7 @@ import {
   type DfdLink,
   type DfdPart,
   type DfdWire,
-} from "../../dfd-drawing.js"
+} from "../../../families/flows/dfd-drawing.js"
 import {
   advice,
   checkInput,

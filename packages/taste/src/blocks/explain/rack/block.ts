@@ -3,13 +3,13 @@ import type { Child, LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import type { LegendEntry } from "../../../parts/legend.js"
 import { type Device, edgeFace, edgeHeight, edgeSubtitle, edgeTitle } from "./sample.js"
-import { type Box, cellsFrame, placed, roomOf } from "../../axis-cells.js"
+import { type Box, cellsFrame, placed, roomOf } from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { fixedFacts } from "../../../fixed-facts.js"
 import { type Run, checkInput, checked, devices, emptyRuns, most, refuse, spanWords, spread } from "./rack-model.js"
 import { leaderLines } from "./rack-leaders.js"
-import { rowBox, rowPlace } from "../../service-row.js"
+import { rowBox, rowPlace } from "../../../families/services/service-row.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const looks = {

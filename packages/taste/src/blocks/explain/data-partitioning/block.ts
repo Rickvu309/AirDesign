@@ -3,8 +3,8 @@ import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
 import { partitionExample } from "./partition-example.js"
 import { partitionLayout } from "./partition-layout.js"
-import { checkLinks, keysFor, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { checkLinks, keysFor, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ shards: 5, parts: 25, replicas: 20, roles: 3, ranges: 5, hosts: 20 })
 const sideSize = "{sizing.dataPartitioning.side}"

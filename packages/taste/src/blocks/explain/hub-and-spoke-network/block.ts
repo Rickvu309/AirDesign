@@ -5,8 +5,8 @@ import type { LegendEntry } from "../../../parts/legend.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { hubPoster, poster } from "./hub-and-spoke-network-poster.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ layers: 3, parts: 6, across: 2, spokes: 4, links: 6, path: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

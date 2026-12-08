@@ -14,11 +14,11 @@ import {
   placed,
   refuser,
   spans,
-} from "../../axis-cells.js"
+} from "../../../families/services/axis-cells.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
 import { fixedFacts } from "../../../fixed-facts.js"
-import { rowBox } from "../../service-row.js"
+import { rowBox } from "../../../families/services/service-row.js"
 
 const most = counts({ layers: 8, models: 4, lines: 2 })
 const owners: readonly Owner[] = ["customer", "shared", "provider"]

@@ -2,9 +2,9 @@ import { BlockPropertyError, counts, filled, type Item, items } from "../../../b
 import type { LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { defineBlock } from "../../define-block.js"
-import { rowsLayout } from "../../rows-layout.js"
-import { fittingKey, keyLines, protocolKey, rowsView, wholeEntries } from "../../rows-view.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { rowsLayout } from "../../../families/rows/rows-layout.js"
+import { fittingKey, keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/rows-view.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
 type Container = Item<"name" | "icon" | "technology", "does">

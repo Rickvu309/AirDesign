@@ -7,8 +7,8 @@ import { titleMeaning } from "../../../families/charts/chart.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
 import { dashLinks, type Heavy, planeLinks, type PlaneLinks } from "./plane-links.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ layers: 3, parts: 6, across: 2, links: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }

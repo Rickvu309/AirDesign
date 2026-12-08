@@ -26,7 +26,7 @@ import {
   refuse,
   slide,
 } from "./data-mesh-model.js"
-import { rowBox } from "../../service-row.js"
+import { rowBox } from "../../../families/services/service-row.js"
 
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

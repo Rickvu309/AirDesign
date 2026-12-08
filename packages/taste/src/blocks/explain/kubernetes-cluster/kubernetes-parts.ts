@@ -2,9 +2,9 @@ import type { Item } from "../../../block-props.js"
 import { type Child, originBox } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
 import { iconBeside } from "../../../families/labels/card-labels.js"
-import { beside } from "../../host-frames.js"
-import type { Refuse, Zone, ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { beside } from "../../../families/services/host-frames.js"
+import type { Refuse, Zone, ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 export type Service = Item<"name" | "namespace" | "selector">
 export type Workload = Item<"name" | "kind" | "namespace" | "pool" | "replicas" | "label">

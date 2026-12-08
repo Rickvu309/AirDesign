@@ -5,11 +5,11 @@ import type { LegendEntry } from "../../../parts/legend.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
 import { titleMeaning } from "../../../families/charts/chart.js"
 import { defineBlock } from "../../define-block.js"
-import { posterFills } from "../../poster-fill.js"
+import { posterFills } from "../../../families/zones/poster-fill.js"
 import { type RegionSizes, regionColumns } from "./region-columns.js"
-import { checkLinks, layersOf, ranksOf, type ZonePart } from "../../zone-layout.js"
-import { checkPath } from "../../zone-path.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { checkLinks, layersOf, ranksOf, type ZonePart } from "../../../families/zones/zone-layout.js"
+import { checkPath } from "../../../families/zones/zone-path.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const limits = counts({ layers: 3, across: 2, parts: 6, links: 8, path: 3 })
 const poster = counts({ layers: 4, across: 4, parts: 10, links: 14, path: 4 })

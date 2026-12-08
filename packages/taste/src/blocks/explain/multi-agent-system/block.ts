@@ -5,12 +5,12 @@ import { joinLastWords } from "../../../last-words.js"
 import { linkKey } from "../../../families/labels/card-labels.js"
 import { defineBlock } from "../../define-block.js"
 import { type IconEntry, iconKey } from "../../../families/labels/icon-key.js"
-import { place } from "../../poster-marks.js"
-import type { Rect } from "../../poster-routes.js"
+import { place } from "../../../families/zones/poster-marks.js"
+import type { Rect } from "../../../families/zones/poster-routes.js"
 import { stageBands } from "./stage-bands.js"
-import { stagePosterPage } from "../../stage-poster.js"
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { stagePosterPage } from "../../../families/pipelines/stage-poster.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const parts = [
   {

@@ -1,5 +1,5 @@
 import { isText, type Layer } from "../../../../testing/layers.js"
-import { containerView } from "../../container-view/testing/measure.js"
+import { zoneInset } from "../../../../families/rows/testing/zone-inset.js"
 
 const overlap = (low: number, high: number, otherLow: number, otherHigh: number) =>
   Math.min(high, otherHigh) - Math.max(low, otherLow) > 0
@@ -48,5 +48,5 @@ export const componentView = {
       return down > 0 && overlap(one.x, one.x + one.w, two.x, two.x + two.w) ? [down / size] : []
     })
   },
-  "component-view-zone-inset": containerView["container-view-zone-inset"],
+  "component-view-zone-inset": zoneInset,
 }

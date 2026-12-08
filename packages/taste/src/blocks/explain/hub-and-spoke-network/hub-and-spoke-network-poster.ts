@@ -1,9 +1,9 @@
 import { counts } from "../../../block-props.js"
 import type { LayoutFrame } from "../../../block-tree.js"
 import type { Kit } from "../../../parts/define-part.js"
-import { zoneLayout, type ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
-import { type PosterMark, sharedTransport, zonePosterPage } from "../../zone-poster-page.js"
+import { zoneLayout, type ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
+import { type PosterMark, sharedTransport, zonePosterPage } from "../../../families/zones/zone-poster-page.js"
 
 export const poster = counts({ layers: 3, across: 6, parts: 10, spokes: 6, links: 12, path: 3 })
 

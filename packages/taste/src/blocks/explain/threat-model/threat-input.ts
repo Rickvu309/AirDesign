@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts } from "../../../block-props.js"
-import { dfdRoles, type DfdLink, type DfdPart } from "../../dfd-drawing.js"
-import type { ZonePart } from "../../zone-layout.js"
-import type { ZoneLink } from "../../zone-links.js"
+import { dfdRoles, type DfdLink, type DfdPart } from "../../../families/flows/dfd-drawing.js"
+import type { ZonePart } from "../../../families/zones/zone-layout.js"
+import type { ZoneLink } from "../../../families/zones/zone-links.js"
 
 const strideKinds = [
   "Spoofing",
