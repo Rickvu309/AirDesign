@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import type { LayoutFace } from "@airdesign/fonts"
 import { block, type Style } from "@airdesign/taste"
-import { fontShelf, shelfFolder } from "../../../../../scripts/font-shelf.mjs"
+import { fontShelf, shelfFolder } from "../../../../../tooling/pdf/font-shelf.mjs"
 import { loadMeasure } from "../bake-measure.js"
 import { FontSource } from "../font-source.js"
 

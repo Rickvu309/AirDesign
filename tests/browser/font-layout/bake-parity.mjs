@@ -194,7 +194,7 @@ export async function bakeParity(business = false) {
 }
 
 async function servedSource(root) {
-  const { fontShelf, offShelf, shelfFolder } = await import("../../../scripts/font-shelf.mjs")
+  const { fontShelf, offShelf, shelfFolder } = await import("../../../tooling/pdf/font-shelf.mjs")
   const { FontSource } = await packageBuild(root, "@airdesign/api", "platform/font-source.js")
   const source = new FontSource(fontShelf(shelfFolder), offShelf)
   source.fetch = async (input) => {

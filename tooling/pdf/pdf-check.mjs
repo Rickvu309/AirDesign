@@ -3,8 +3,8 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { PNG } from "pngjs"
-import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
-import { iconFaults } from "../tests/browser/icon-paint-score.ts"
+import { cardinalityFaults, differences, measure, parityFaults } from "../../tests/browser/path-parity-score.ts"
+import { iconFaults } from "../../tests/browser/icon-paint-score.ts"
 import {
   brandCoverPdf,
   brandCoverSlide,

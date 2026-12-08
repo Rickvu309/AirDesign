@@ -165,7 +165,7 @@ test("a branded cover exports as a PDF for the poppler check, with the logo and 
   await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(async () => (await printTitles(page)).length).toBe(1)
-  const { brandCoverPdf, brandCoverSlide } = await import("../../scripts/pdf-sample.mjs")
+  const { brandCoverPdf, brandCoverSlide } = await import("../../tooling/pdf/pdf-sample.mjs")
   const share = (box: { x: number; y: number; w: number; h: number }) => ({
     x: box.x / size.w,
     y: box.y / size.h,

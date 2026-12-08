@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
-import { fontShelf, shelfFolder } from "../../../scripts/font-shelf.mjs"
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 
 export const manifest = JSON.parse(await readFile(new URL("./faces.json", import.meta.url)))
 export const shelf = fontShelf(shelfFolder)

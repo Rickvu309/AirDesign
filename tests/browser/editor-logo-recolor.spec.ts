@@ -258,7 +258,7 @@ for (const name of ["consulting", "midnight"] as const)
     await dialog(page).getByRole("button", { name: exportCopy.action }).click()
     await expect.poll(async () => (await printTitles(page)).length).toBe(1)
     const size = doom.deckOf(await savedFold(stack, opened)).size
-    const { tintPdf, tintSlide } = await import("../../scripts/pdf-sample.mjs")
+    const { tintPdf, tintSlide } = await import("../../tooling/pdf/pdf-sample.mjs")
     await writeFile(
       tintSlide(name),
       JSON.stringify({

@@ -143,7 +143,7 @@ test("a deck of SVG and WebP logos exports as a PDF for the poppler check @pdf",
   const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
   if (fold === undefined) throw new Error("no deck")
   const size = doom.deckOf(fold).size
-  const { logoBoxes, logoPdf } = await import("../../scripts/pdf-sample.mjs")
+  const { logoBoxes, logoPdf } = await import("../../tooling/pdf/pdf-sample.mjs")
   await writeFile(
     logoBoxes,
     JSON.stringify(

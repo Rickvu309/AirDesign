@@ -70,7 +70,7 @@ test("the path scene exports as a PDF beside its canvas for the poppler check @p
   await expect(page.locator("[data-print-page]")).toHaveCount(1)
   const pdf = await page.pdf({ preferCSSPageSize: true })
   expect(pdfPages(pdf).map(({ box }) => box)).toEqual([[0, 0, 960, 540]])
-  const { pathParityCanvas, pathParityPdf } = await import("../../scripts/pdf-sample.mjs")
+  const { pathParityCanvas, pathParityPdf } = await import("../../tooling/pdf/pdf-sample.mjs")
   await writeFile(pathParityCanvas, canvas)
   await writeFile(pathParityPdf, pdf)
 })
