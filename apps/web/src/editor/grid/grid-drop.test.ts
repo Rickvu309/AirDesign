@@ -13,7 +13,7 @@ import {
   groupPan,
   slotUnder,
   terminalGroupBand,
-} from "@/editor/grid-drop"
+} from "./grid-drop"
 import { gridLayout } from "@/editing/grid-layout"
 import { nodeId } from "@airdesign/doom"
 

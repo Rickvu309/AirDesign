@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest"
-import {
-  gridEditing,
-  gridPick,
-  gridRinged,
-  gridStep,
-  type GridInteraction,
-  type GridStep,
-} from "@/editor/grid-interaction"
+import { gridEditing, gridPick, gridRinged, gridStep, type GridInteraction, type GridStep } from "./grid-interaction"
 
 const none: GridInteraction = { kind: "none" }
 const current: GridInteraction = { kind: "slides", pick: null }

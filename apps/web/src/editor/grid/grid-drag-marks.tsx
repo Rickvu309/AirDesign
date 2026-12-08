@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import type { RefObject } from "react"
 import type { GridDropBar as Bar } from "./use-grid-drag"
-import { Thumb } from "./deck-session/index"
+import { Thumb } from "../deck-session/index"
 
 const ghostWidth = 160
 const groupWidth = 640

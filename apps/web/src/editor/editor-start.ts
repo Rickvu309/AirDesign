@@ -6,7 +6,7 @@ import type { ShownPanel } from "@/editor/kept-panel"
 import type { ShapesShown } from "@/editor/shape-tool"
 import type { ExportStart } from "@/export/export-flow"
 import type { ShareState } from "@/export/share-state"
-import type { GridStart } from "./editor-grid"
+import type { GridStart } from "./grid/index"
 import type { Tool } from "./canvas-gestures/index"
 
 export type EditorStart = {

@@ -1,5 +1,5 @@
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { GridAddButton, GridPlaceholder, share, useAddSpot } from "@/editor/grid-group-add"
+import { GridAddButton, GridPlaceholder, share, useAddSpot } from "./grid-group-add"
 
 export function GridGapAdd({
   number,

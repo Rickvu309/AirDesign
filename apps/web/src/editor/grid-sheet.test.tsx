@@ -5,8 +5,8 @@ import { act, createElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeAll, expect, it, vi } from "vitest"
 import { gridLayout, gridSpacing } from "@/editing/grid-layout"
-import { gridBands, gridRanges } from "./grid-drop"
-import { GridSheet } from "./grid-sheet"
+import { gridBands, gridRanges } from "./grid/index"
+import { GridSheet } from "./grid/index"
 import { landed, paint, spot } from "./testing/doom-fixtures"
 
 const solves = vi.hoisted(() => ({ count: 0 }))

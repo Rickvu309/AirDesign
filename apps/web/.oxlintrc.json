@@ -125,7 +125,7 @@
           "src/editor/actions-popover.tsx": 1,
           "src/editor/agent-at-work.tsx": 1,
           "src/editor/design-panel/design-sections.tsx": 1,
-          "src/editor/grid-card.tsx": 1,
+          "src/editor/grid/grid-card.tsx": 1,
           "src/editor/slide-list/new-slide-menu.tsx": 2,
           "src/editor/deck-session/notes-bar.tsx": 1,
           "src/editor/slide-list/slide-list-item.tsx": 1,

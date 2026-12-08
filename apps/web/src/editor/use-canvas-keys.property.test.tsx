@@ -5,7 +5,7 @@ import type { Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import type { EditorClient } from "./deck-session/index"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
-import { useCanvasKeys } from "./use-canvas-keys"
+import { useCanvasKeys } from "./grid/index"
 
 let createRoot: typeof import("react-dom/client").createRoot
 let close: () => void

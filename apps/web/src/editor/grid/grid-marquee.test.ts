@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { gridStep, type GridInteraction } from "@/editor/grid-interaction"
-import { edgePan, marqueeBox, marqueeHits, dragStarted, marqueeStep } from "@/editor/grid-marquee"
+import { gridStep, type GridInteraction } from "./grid-interaction"
+import { edgePan, marqueeBox, marqueeHits, dragStarted, marqueeStep } from "./grid-marquee"
 
 const faces = [
   { index: 0, left: 0, top: 0, width: 100, height: 50 },

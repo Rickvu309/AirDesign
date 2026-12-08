@@ -1,0 +1,24 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/editing,
+    apps/web/src/editor/canvas-gestures,
+    apps/web/src/editor/deck-session,
+    apps/web/src/editor/slide-list,
+    apps/web/src/lib,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    editor-grid.tsx: [EditorGrid, GridCommands, GridShownZoom, GridStart]
+    grid-carry.ts: [carryOver]
+    grid-drop.ts: [gridBands, gridRanges]
+    grid-sheet.tsx: [GridSheet]
+    use-canvas-keys.ts: [useCanvasKeys]
+    use-grid-history-keys.ts: [useGridHistoryKeys]
+    use-slide-step-keys.ts: [useSlideStepKeys]
+max_public_names: 15
+max_lines: 3700

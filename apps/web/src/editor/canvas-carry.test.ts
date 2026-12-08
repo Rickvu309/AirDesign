@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { carriedTo, dropWrites, liftOf, slideTargets } from "./canvas-gestures/index"
-import { carryOver } from "./grid-carry"
+import { carryOver } from "./grid/index"
 import { gridLayout } from "@/editing/grid-layout"
 import { geometryOf } from "@/editing/slide-geometry"
 import { landed, paint, spot } from "./testing/doom-fixtures"

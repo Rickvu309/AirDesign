@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { gridCommand, gridGroupCommand } from "@/editor/editor-grid-keys"
+import { gridCommand, gridGroupCommand } from "./editor-grid-keys"
 
 const press = (key: string, keys: { altKey?: boolean; ctrlKey?: boolean; metaKey?: boolean; code?: string } = {}) => ({
   key,

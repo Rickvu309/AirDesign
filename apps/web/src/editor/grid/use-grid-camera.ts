@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from "react"
 import { gestureFor, releases } from "@/lib/gestures"
 import { steppedZoom, zoomKey, zoomRanges, type Zoom } from "@/editing/canvas-zoom"
-import { editorOwnsKey } from "@/editor/editor-key-ownership"
-import { gridZoomPlacement } from "@/editor/grid-number"
+import { editorOwnsKey } from "./editor-key-ownership"
+import { gridZoomPlacement } from "./grid-number"
 import type { GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
-import type { GridElementFrame } from "@/editor/use-grid-editing"
+import type { GridElementFrame } from "./use-grid-editing"
 import {
   arrowGrid,
   boundedGridScale,

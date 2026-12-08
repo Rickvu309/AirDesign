@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from "react"
 import { gestureFor } from "@/lib/gestures"
-import { editorOwnsKey } from "@/editor/editor-key-ownership"
+import { editorOwnsKey } from "./editor-key-ownership"
 import {
   dropAt,
   dropPlace,
@@ -17,12 +17,12 @@ import {
   slotUnder,
   type GridDrop,
   type GridRange,
-} from "@/editor/grid-drop"
+} from "./grid-drop"
 import { gridSpacing, type GridLayout, type GridRect } from "@/editing/grid-layout"
-import { dragStarted, edgePan } from "@/editor/grid-marquee"
-import type { GridMoveSide } from "./deck-session/index"
+import { dragStarted, edgePan } from "./grid-marquee"
+import type { GridMoveSide } from "../deck-session/index"
 import { gridGrip } from "@/editing/grid-camera"
-import type { useGridCamera } from "@/editor/use-grid-camera"
+import type { useGridCamera } from "./use-grid-camera"
 
 type Point = { readonly x: number; readonly y: number }
 

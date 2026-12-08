@@ -1,8 +1,8 @@
 import { gestureFor } from "@/lib/gestures"
 import { useEffect } from "react"
-import { editorOwnsKey } from "@/editor/editor-key-ownership"
+import { editorOwnsKey } from "./editor-key-ownership"
 import { typing } from "./use-canvas-keys"
-import type { EditorClient } from "./deck-session/index"
+import type { EditorClient } from "../deck-session/index"
 import { composing } from "@/lib/composing"
 
 export function useGridHistoryKeys(grid: boolean, client: EditorClient) {
