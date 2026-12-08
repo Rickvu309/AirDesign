@@ -7,6 +7,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./icon-nodes": {
+      "types": "./dist/icon-nodes.d.ts",
+      "import": "./dist/icon-nodes.js"
     }
   },
   "files": [

@@ -47,16 +47,8 @@ function fontBytes(face: doom.ResolvedFace): Promise<Uint8Array> {
   return held
 }
 
-type IconOf = Parameters<typeof writePdf>[0]["icon"]
-type Icons = { readonly paintedIcon: IconOf }
-let icons: Promise<Icons> | undefined
-
-const paintedIcon: IconOf = (name, tint) => {
-  icons ??= import(
-    import.meta.resolve("@airdesign/render").replace(/index\.(js|ts)$/, "icon-nodes.$1")
-  ) as Promise<Icons>
-  return icons.then((loaded) => loaded.paintedIcon(name, tint))
-}
+const paintedIcon: Parameters<typeof writePdf>[0]["icon"] = async (name, tint) =>
+  (await import("@airdesign/render/icon-nodes")).paintedIcon(name, tint)
 
 type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs")
 let tools: Promise<{ readonly pdfjs: PdfJs; readonly subsetter: Awaited<ReturnType<typeof loadSubsetter>> }> | undefined
