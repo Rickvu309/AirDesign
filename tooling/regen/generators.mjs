@@ -17,7 +17,7 @@ import {
   journeyFolder,
   writeFeatureIndex,
 } from "./feature-index.mjs"
-import { catalogInputs, catalogStale, catalogWrites, writeCatalog } from "./taste-catalog.mjs"
+import { blockNames, catalogInputs, catalogStale, catalogWrites, writeCatalog } from "./taste-catalog.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -148,6 +148,7 @@ export const generators = [
     name: "packs-page",
     check: "package-boundaries",
     writes: [packsPage],
+    whole: [packsPage],
     inputs: [
       "**/pack.yml",
       "**/pack_todo.yml",
@@ -164,6 +165,7 @@ export const generators = [
     name: "doors",
     check: "package-boundaries",
     writes: doors.flatMap(({ files }) => files),
+    whole: doors.flatMap(({ files }) => files),
     inputs: ["**/pack.yml", ...doors.map(({ folder }) => `${folder}/**`)],
     command: ["pnpm", "exec", "ts-packwerk", "generate"],
     safe: true,
@@ -203,6 +205,7 @@ export const generators = [
     name: "taste-catalog",
     check: "unit-tests",
     writes: catalogWrites,
+    whole: catalogWrites.filter((file) => file !== blockNames),
     inputs: catalogInputs,
     command: ["pnpm", "regen", "--only", "taste-catalog"],
     safe: true,
@@ -239,3 +242,5 @@ export const generators = [
     stale: timingStale,
   },
 ]
+
+export const wholeOutputs = generators.flatMap(({ whole = [] }) => whole)

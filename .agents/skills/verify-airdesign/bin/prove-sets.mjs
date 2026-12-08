@@ -108,12 +108,20 @@ const saved = ["sample", "full-1", "full-2", "full-3", "full-4"].map(
   (name) => `packages/taste/src/saved-decks/${name}.test.ts`,
 )
 
+const regenCheck = command(() => ["pnpm", ["regen", "--check"]], says(/regen --check: \d+ fresh/))
+const regenOnce = (ctx) => {
+  if (ctx.ran === undefined) return regenCheck.run(ctx)
+  ctx.ran.regen ??= regenCheck.run(ctx)
+  return ctx.ran.regen
+}
+
 const checks = {
   touches: {
-    shows: (ctx) => `pnpm exec ts-packwerk touches --base ${short(ctx)}`,
+    shows: (ctx) =>
+      `pnpm exec ts-packwerk touches --base <fork with ${short(ctx)}>; a generated file outside --packs passes when regen --check is clean`,
     limit: 60,
     needs: "packs",
-    run: touches,
+    run: (ctx) => touches({ ...ctx, regen: () => regenOnce(ctx) }),
   },
   boundaries: {
     shows: () => "pnpm check:boundaries",
@@ -123,7 +131,7 @@ const checks = {
   regen: {
     shows: () => "pnpm regen --check",
     limit: 120,
-    ...command(() => ["pnpm", ["regen", "--check"]], says(/regen --check: \d+ fresh/)),
+    run: regenOnce,
   },
   drawings: {
     shows: () => "pnpm skiair:all",
@@ -194,9 +202,9 @@ const checks = {
 }
 
 export const boxes = [
+  ["MOVE", "Shape", "no generated file stale", "regen"],
   ["MOVE", "Shape", "touches only the named packs", "touches"],
   ["MOVE", "Shape", "pack boundaries", "boundaries"],
-  ["MOVE", "Shape", "no generated file stale", "regen"],
   ["MOVE", "Look", "every drawing unchanged", "drawings"],
   ["MOVE", "Tests", "reached tests pass", "reached"],
   ["MOVE", "Perf", "deck view bundle grows 0.5% at most", "bundle"],
@@ -358,7 +366,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
   }
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
-  const ctx = { ...flags, repo, base, git, scratch }
+  const ctx = { ...flags, repo, base, git, scratch, ran: {} }
   const { takeMachineLock } = await import(pathToFileURL(path.join(repo, "scripts/machine-lock.mjs")).href)
   const say = (line) => (flags.json ? undefined : out.write(`${line}\n`))
   say(`prove ${flags.set}: HEAD ${git(["rev-parse", "--short", "HEAD"])} against ${base.slice(0, 8)}`)

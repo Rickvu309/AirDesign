@@ -44,4 +44,4 @@ Verdict stamps under `packages/taste/files/verdicts` need a judge. `metrics.json
 
 ## Add a generator
 
-Add an entry to `generators.mjs`: `stale(ctx)` returns the stale files exactly (`[]` when fresh), and a safe generator also gives `fix(ctx)`. Return `decision` on an item that must never be run silently.
+Add an entry to `generators.mjs`: `stale(ctx)` returns the stale files exactly (`[]` when fresh), and a safe generator also gives `fix(ctx)`. Return `decision` on an item that must never be run silently. List in `whole` each file whose every line comes from its inputs, so that when `stale` returns nothing, `fix` would leave the file as it is: `pnpm prove --set MOVE` passes such a file outside the named packs while `regen --check` is clean. A file regen writes only in part, or checks loosely like the lockfile, stays out.
