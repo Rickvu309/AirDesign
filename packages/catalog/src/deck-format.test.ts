@@ -71,6 +71,7 @@ it("calls a caller older when it sent no number or a lower one", () => {
 const shapes: Readonly<Record<number, string>> = {
   1: "c3234531ed8b1e3b",
   2: "fa72587b47d2545f",
+  3: "d0004b2feca3b485",
 }
 
 function canonical(shape: unknown): unknown {
