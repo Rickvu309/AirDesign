@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { jobsReachedBy } from "./change-map.mjs"
+import { jobsReachedBy } from "../tooling/test-selection/change-map.mjs"
 import { greenRerun, rerunProcess } from "./green-rerun.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 import { judgeRun } from "./red-main-verdict.mjs"

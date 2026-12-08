@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
-import { changeMap, readChangeGraph } from "./change-map.mjs"
+import { changeMap, readChangeGraph } from "../tooling/test-selection/change-map.mjs"
 import { run, runCheck, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { changedFiles, worktreeFiles } from "./git-files.mjs"
@@ -16,7 +16,13 @@ import { unrecordedSeconds } from "../tooling/timings/spec-seconds.mjs"
 import { firstUnitTimings } from "../tooling/timings/timings.mjs"
 import { importGraph, scriptFolders, scriptTestsReached } from "./reached-script-tests.mjs"
 import { importsOf, relatedTestsOf, vitestScopes } from "./related-tests.mjs"
-import { readUnitSeconds, testFilesByProject, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import {
+  readUnitSeconds,
+  testFilesByProject,
+  unitSecondsFile,
+  unitTestFiles,
+  unitTestsIn,
+} from "../tooling/test-selection/unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -273,7 +279,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const tooling = map.parts.scripts ? scriptTestsReached(changed, scripts, graph.reads).files : []
         const packages = packagesFor(changed)
         console.log(
-          `gate: ${String(changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by scripts/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,
+          `gate: ${String(changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by tooling/test-selection/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,
         )
         return checkSteps.affectedGateStages({ tests, tooling, packages })
       },

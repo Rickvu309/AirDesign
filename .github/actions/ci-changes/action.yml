@@ -44,7 +44,7 @@ runs:
         set -uo pipefail
         check_jobs=$(<"$CHECK_JOBS_FILE") || exit 1
         decide() {
-          node scripts/change-map.mjs --jobs "$check_jobs" "$@" | tee -a "$GITHUB_OUTPUT"
+          node tooling/test-selection/change-map.mjs --jobs "$check_jobs" "$@" | tee -a "$GITHUB_OUTPUT"
           exit "${PIPESTATUS[0]}"
         }
         if [ "$EVENT_NAME" != pull_request ] || [ "$EVENT_ACTION" = reopened ]; then

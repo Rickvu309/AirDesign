@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 export const unreplayed = {
   "deck-wake":
@@ -31,14 +31,14 @@ export const replays = (root, reasons = unreplayed) => {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const root = path.resolve(path.dirname(self), "..")
+  const root = path.resolve(path.dirname(self), "..", "..")
   let missing = false
   for (const { name, by, reason } of replays(root)) {
     if (by.length > 0) console.log(`${name} replayed by ${by.join(", ")}`)
     else if (reason !== null) console.log(`${name} has no replay: ${reason}`)
     else {
       console.log(
-        `${name} has no replay against the code. Drive its edges through the real functions in a test, or list it in unreplayed in scripts/spec-replays.mjs with the reason.`,
+        `${name} has no replay against the code. Drive its edges through the real functions in a test, or list it in unreplayed in tooling/test-selection/spec-replays.mjs with the reason.`,
       )
       missing = true
     }

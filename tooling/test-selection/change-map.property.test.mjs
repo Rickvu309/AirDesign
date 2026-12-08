@@ -3,12 +3,12 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
-import { testsFor } from "./gate.mjs"
-import { worktreeFiles } from "./git-files.mjs"
-import { propertyParameters } from "./property-seed.mjs"
+import { testsFor } from "../../scripts/gate.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
+import { propertyParameters } from "../../scripts/property-seed.mjs"
 import { unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const graph = readChangeGraph(root)
 const tests = unitTestFiles(root)
 const files = new Set(worktreeFiles(root))

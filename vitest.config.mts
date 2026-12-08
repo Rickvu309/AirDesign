@@ -6,7 +6,7 @@ import { requirePinnedNode } from "./scripts/node-version.cjs"
 import { sourceOnly } from "./tooling/vitest/source-only.mjs"
 import LongestFirst from "./tooling/timings/vitest-longest-first.mjs"
 import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./tooling/vitest/local-vitest-guard.mjs"
-import { testFilesByProject } from "./scripts/unit-test-files.mjs"
+import { testFilesByProject } from "./tooling/test-selection/unit-test-files.mjs"
 
 requirePinnedNode()
 

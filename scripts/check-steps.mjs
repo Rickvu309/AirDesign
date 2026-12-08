@@ -1,10 +1,10 @@
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { designScans, editorSpeedSpec } from "./browser-change-map.mjs"
+import { designScans, editorSpeedSpec } from "../tooling/test-selection/browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
 import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../tooling/timings/spec-seconds.mjs"
-import { unitTestsIn } from "./unit-test-files.mjs"
+import { unitTestsIn } from "../tooling/test-selection/unit-test-files.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
 export { designScans }
@@ -93,7 +93,7 @@ const changedSpecs = ({ modelCheck, modelSpecs = "all" }, step) => {
 
 const gateTests = ({ tests }, [name, command, , env]) =>
   tests?.length
-    ? [name, ...smallLaneCommand(command, ["scripts/selected-unit-tests.mjs", "2", ...tests]), env]
+    ? [name, ...smallLaneCommand(command, ["tooling/test-selection/selected-unit-tests.mjs", "2", ...tests]), env]
     : undefined
 
 const gateTooling = ({ tooling }, [name]) =>
@@ -331,7 +331,13 @@ const rows = [
     narrow: changedSpecs,
     showOnSuccess: true,
   },
-  { name: "spec-coverage", kind: "rule", command: "node", args: ["scripts/spec-replays.mjs"], verdict: "warn" },
+  {
+    name: "spec-coverage",
+    kind: "rule",
+    command: "node",
+    args: ["tooling/test-selection/spec-replays.mjs"],
+    verdict: "warn",
+  },
   { name: "spec-drift", kind: "rule", command: "node", args: ["tooling/specs/spec-sync.mjs"], verdict: "warn" },
   {
     name: "doom-never-knows",

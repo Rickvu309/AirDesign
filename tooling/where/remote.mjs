@@ -1,5 +1,5 @@
 import { heldPull } from "./held.mjs"
-import { jobsReachedBy } from "../../scripts/change-map.mjs"
+import { jobsReachedBy } from "../test-selection/change-map.mjs"
 import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../../scripts/failed-tests.mjs"
 import { ownedFailure } from "../../scripts/failure-owners.mjs"
 import { freshRunState, outsideTheDiff } from "../../scripts/fresh-run.mjs"

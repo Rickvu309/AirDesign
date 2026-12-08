@@ -1,4 +1,4 @@
-import { jobsReachedBy } from "./change-map.mjs"
+import { jobsReachedBy } from "../tooling/test-selection/change-map.mjs"
 import { failedSteps, failedTests } from "./failed-tests.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 import { readPull } from "./land-pull.mjs"

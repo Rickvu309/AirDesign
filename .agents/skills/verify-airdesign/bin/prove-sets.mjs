@@ -147,7 +147,7 @@ const checks = {
   },
   reached: {
     shows: (ctx) =>
-      `${shown(listCommand(short(ctx)))}, plus the tests that read a changed file, then ${String(batchSize)} at a time: node scripts/selected-unit-tests.mjs 2 <files> or node --test <files>, starting none after ${String(capSeconds)} s; when they would not finish in ${String(capSeconds)} s and --local is not given, the required CI checks on this exact HEAD instead`,
+      `${shown(listCommand(short(ctx)))}, plus the tests that read a changed file, then ${String(batchSize)} at a time: node tooling/test-selection/selected-unit-tests.mjs 2 <files> or node --test <files>, starting none after ${String(capSeconds)} s; when they would not finish in ${String(capSeconds)} s and --local is not given, the required CI checks on this exact HEAD instead`,
     limit: 600,
     run: reachedTests,
   },

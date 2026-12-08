@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { worktreeFiles } from "./git-files.mjs"
+import { worktreeFiles } from "../../scripts/git-files.mjs"
 
 const unitGlobs = [
   "apps/**/*.test.ts",
@@ -33,7 +33,7 @@ export const testFilesByProject = (root) => {
 
 export const unitTestFiles = (root) => Object.values(testFilesByProject(root)).flat().sort()
 
-export const unitTestsIn = (folders, files = unitTestFiles(path.resolve(import.meta.dirname, ".."))) =>
+export const unitTestsIn = (folders, files = unitTestFiles(path.resolve(import.meta.dirname, "..", ".."))) =>
   folders === "all" ? files : files.filter((file) => folders.some((folder) => file.startsWith(folder)))
 
 export const unitSecondsFile = "tests/unit-seconds.json"

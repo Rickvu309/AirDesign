@@ -6,10 +6,10 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
-import { weightedShares } from "../tooling/timings/spec-seconds.mjs"
+import { weightedShares } from "../timings/spec-seconds.mjs"
 import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const same = (name, actual, expected) => assert.deepEqual(actual, expected, name)
 const workflow = parse(fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8"))
 const action = parse(fs.readFileSync(path.join(root, ".github/actions/ci-changes/action.yml"), "utf8"))
@@ -27,7 +27,7 @@ const tracked = git(root, "ls-files", "-z")
   .filter((file) => file && fs.existsSync(path.join(root, file)))
 for (const file of tracked) {
   fs.mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
-  if (path.basename(file).startsWith(".git") || file === "scripts/change-map.mjs")
+  if (path.basename(file).startsWith(".git") || file === "tooling/test-selection/change-map.mjs")
     fs.copyFileSync(path.join(root, file), path.join(repo, file))
   else fs.symlinkSync(path.join(root, file), path.join(repo, file))
 }
