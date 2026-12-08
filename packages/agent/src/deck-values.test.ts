@@ -109,3 +109,29 @@ it("opens a deck holding its own values, resolves every bound radius and gap fro
   if (doom.isRefusal(reopened)) throw new Error(JSON.stringify(reopened))
   expect(painted(reopened)).toEqual(painted(fold()))
 })
+
+it("refuses every way an agent could write a deck's own values, over MCP and in Aira, and leaves the deck as it was", async () => {
+  const by = agent()
+  const made = await by.call("execute", { script: 'createDeck({ name: "Brand", style: "consulting" })' })
+  const deck = made.fields.deck as string
+  const fold = () => by.decks.decks.get(deck as never)!
+  const before = JSON.stringify(foldToJson(fold()))
+  const deckId = String(doom.deckNode(fold())!.id)
+  const scripts = [
+    'variables({ values: { "radius.card": 12 } })',
+    'variables({ "radius.card": 12 })',
+    'variables({ variables: { "radius.card": 12 } })',
+    `update({ target: "${deckId}", values: { "radius.card": 12 } })`,
+    `update({ target: "${deckId}", "values.radius.card": 12 })`,
+    `update({ target: "${deckId}", props: { values: { "radius.card": 12 } } })`,
+  ]
+  for (const script of scripts) {
+    const answer = await by.call("execute", { deck, script })
+    expect(answer.ok, `${script} ${JSON.stringify(answer.fields)}`).toBe(false)
+    expect(JSON.stringify(foldToJson(fold())), script).toBe(before)
+  }
+  const created = await by.call("execute", {
+    script: 'createDeck({ name: "Own", style: "consulting", values: { "radius.card": 12 } })',
+  })
+  expect(created.ok, JSON.stringify(created.fields)).toBe(false)
+})
