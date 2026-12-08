@@ -5,6 +5,7 @@ import path from "node:path"
 import {
   bringMainUp,
   findStale,
+  finishedTrial,
   idleBefore,
   readWorktrees,
   recentFor,
@@ -231,6 +232,24 @@ same(
   staleReason({ commits: { total: 1, unlanded: 0 }, gone: false, idle: true, detached: true }),
   "its work is on main",
 )
+same(
+  "a checkout a finished trial left goes before it sat idle",
+  staleReason({ commits: { total: 0, unlanded: 0 }, gone: false, idle: false, detached: true, trial: true }),
+  "it is a checkout a finished pnpm trial left",
+)
+
+const trialFolder = path.join(folder, "trial")
+fs.mkdirSync(path.join(trialFolder, "checkouts", "main"), { recursive: true })
+const trialCheckout = path.join(trialFolder, "checkouts", "main")
+same("a checkouts folder with no trial plan beside it is no trial's", finishedTrial(trialCheckout), false)
+fs.writeFileSync(path.join(trialFolder, "plan.json"), "{}\n")
+same("a checkout of a trial with a plan and no lock is finished", finishedTrial(trialCheckout), true)
+fs.writeFileSync(path.join(trialFolder, "lock"), `${process.pid}\n`)
+same("a checkout of a trial whose lock holder runs is kept", finishedTrial(trialCheckout), false)
+const gone = execFileSync(process.execPath, ["-e", "console.log(process.pid)"], { encoding: "utf8" }).trim()
+fs.writeFileSync(path.join(trialFolder, "lock"), `${gone}\n`)
+same("a checkout of a trial whose lock holder died is finished", finishedTrial(trialCheckout), true)
+same("a folder elsewhere is no trial checkout", finishedTrial(path.join(trialFolder, "other", "main")), false)
 
 git(root, "branch", "green", "main")
 git(root, "branch", "pointer", "main")

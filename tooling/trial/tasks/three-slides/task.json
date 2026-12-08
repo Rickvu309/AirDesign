@@ -1,0 +1,28 @@
+{
+  "name": "three-slides",
+  "prompt": "In AirDesign, make a new deck of exactly three slides. Slide 1 is a title slide that says \"Regional revenue 2026\". Slide 2 is a bar chart of revenue by region in $M: North 120, South 95, East 80, West 60, with the source line \"Source: Company accounts 2026\" under the chart. Slide 3 says what to do next: \"Invest in the North first\". Finish the run when the deck is done.",
+  "setup": "node \"$TRIAL_TASK_DIR/stack.ts\" up",
+  "checks": [
+    { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" read" },
+    { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one deck\"" },
+    { "name": "three slides", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"three slides\"" },
+    { "name": "a title slide", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a title slide\"" },
+    { "name": "a bar chart", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a bar chart\"" },
+    { "name": "a source line", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a source line\"" },
+    { "name": "a clear layout", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a clear layout\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 10,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1", "--max-turns", "40"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main", "ENABLE_CLAUDEAI_MCP_SERVERS": "false" } },
+    "change": { "env": { "ENABLE_CLAUDEAI_MCP_SERVERS": "false" } }
+  }
+}
