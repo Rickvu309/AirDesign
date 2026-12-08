@@ -4,3 +4,4 @@ dependencies: []
 public: [font-shelf.mjs]
 max_public_names: 7
 max_lines: 0
+max_files: 16

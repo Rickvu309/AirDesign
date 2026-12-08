@@ -1,5 +1,6 @@
 metadata:
-  purpose: Repository checks, the gate and land, each with its rule.
+  purpose: The git hook forwarders older worktrees still call, and a check another lane still edits.
 public: []
 max_public_names: 0
 max_lines: 0
+max_files: 8
