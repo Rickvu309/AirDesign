@@ -11,16 +11,7 @@ import { stepHighlight, type HighlightKey } from "./actions-highlight"
 import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-results"
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "./picture-picker"
-
-export type StoredLogo = { readonly asset: string; readonly name: string; readonly url: string | undefined }
-
-export type ActionRun = {
-  readonly icon: (name: string) => void
-  readonly picture: (file: File, name?: string) => void
-  readonly exportAs: (format: "pdf" | "pptx") => void
-  readonly stored: () => readonly StoredLogo[]
-  readonly reuse: (asset: string, name: string) => void
-}
+import type { ActionRun, StoredLogo } from "./canvas-gestures/canvas-card"
 
 export const idleRun: ActionRun = {
   icon: () => undefined,

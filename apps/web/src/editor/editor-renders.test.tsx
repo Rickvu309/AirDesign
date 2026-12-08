@@ -21,8 +21,8 @@ vi.mock("@airdesign/render", async (actual) => {
   const real = await actual<typeof import("@airdesign/render")>()
   return { ...real, useSlideViews: hooks.counted("useSlideViews", real.useSlideViews) }
 })
-vi.mock("./use-slide-strip", async (actual) => {
-  const real = await actual<typeof import("./use-slide-strip")>()
+vi.mock("./slide-list/use-slide-strip", async (actual) => {
+  const real = await actual<typeof import("./slide-list/use-slide-strip")>()
   return { ...real, useSlideStrip: hooks.counted("useSlideStrip", real.useSlideStrip) }
 })
 vi.mock("./use-agent-slide", async (actual) => {

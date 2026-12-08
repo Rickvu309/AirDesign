@@ -1,6 +1,6 @@
 import { fontLoadFailed } from "@/copy/design-copy"
 import { productCopy } from "@/copy/product-copy"
-import { EditorToast } from "@/editor/editor-toast"
+import { EditorToast } from "@/editor/deck-session/editor-toast"
 import { pictureCopy } from "@/copy/picture-copy"
 import { exportCopy } from "@/copy/export-copy"
 

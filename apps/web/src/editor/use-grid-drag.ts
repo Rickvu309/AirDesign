@@ -20,7 +20,7 @@ import {
 } from "@/editor/grid-drop"
 import { gridSpacing, type GridLayout, type GridRect } from "@/editing/grid-layout"
 import { dragStarted, edgePan } from "@/editor/grid-marquee"
-import type { GridMoveSide } from "@/editor/grid-move"
+import type { GridMoveSide } from "@/editor/deck-session/grid-move"
 import { gridGrip } from "@/editing/grid-camera"
 import type { useGridCamera } from "@/editor/use-grid-camera"
 

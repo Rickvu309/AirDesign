@@ -136,6 +136,8 @@ export function markOn(text: doom.Text, from: number, to: number, mark: Mark, ba
   return inside.length > 0 && inside.every((run) => lit(run.look, mark, base))
 }
 
+export type CaretWords = LinkedWords & { readonly node: doom.NodeId }
+
 export type LinkedWords =
   | { readonly from: number; readonly to: number; readonly link: string | undefined; readonly mixed: false }
   | { readonly from: number; readonly to: number; readonly link: undefined; readonly mixed: true }

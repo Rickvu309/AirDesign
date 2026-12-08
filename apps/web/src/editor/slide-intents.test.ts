@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { starts, testTheme } from "@airdesign/doom/testing"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import type { GridMoveSide } from "./grid-move"
+import type { GridMoveSide } from "./deck-session/grid-move"
 import { landed, paint, spot } from "./testing/doom-fixtures"
 import { grouped, minter, undone } from "./testing/grouped-deck"
 import {

@@ -7,7 +7,7 @@ import { templateCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
 import { SlideSidebar, type SlideStrip } from "./slide-sidebar"
 import { slideFrame } from "./slide-frame"
-import { Thumb } from "./thumb"
+import { Thumb } from "./deck-session/thumb"
 import { useSlideLive, type EditorClient } from "./use-deck"
 
 export function useViewOnly(client: Pick<EditorClient, "role" | "lost" | "subscribe">, forced?: boolean) {

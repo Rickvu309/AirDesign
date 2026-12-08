@@ -1,7 +1,7 @@
 import type { RefObject } from "react"
 import type { CanvasCommands } from "./canvas"
 import { Roomed } from "./canvas-roomed"
-import type { Size, Zoom } from "./canvas-view"
+import type { Size, Zoom } from "./canvas-gestures/canvas-view"
 import type { CanvasRoom } from "./use-canvas-room"
 import { ZoomMenu } from "./zoom-menu"
 

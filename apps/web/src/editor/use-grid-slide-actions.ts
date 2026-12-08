@@ -5,11 +5,11 @@ import type { GridCommand } from "@/editor/editor-grid-keys"
 import { gridDrop, moveBelowPlace, type GridRange } from "@/editor/grid-drop"
 import type { GridStep } from "@/editor/grid-interaction"
 import type { GridLayout } from "@/editing/grid-layout"
-import type { GridMoveSide } from "@/editor/grid-move"
-import { pickedSlides, type GridPick } from "@/editor/grid-selection"
+import type { GridMoveSide } from "@/editor/deck-session/grid-move"
+import { pickedSlides, type GridPick } from "@/editor/slide-list/grid-selection"
 import type { SlideMenuAnchor, SlideMenuSet } from "@/editor/slide-menu"
 import { setMoveAt, slideSetAction } from "@/editor/slide-set-actions"
-import type { EditorStrip } from "@/editor/use-slide-strip"
+import type { EditorStrip } from "@/editor/slide-list/use-slide-strip"
 
 export type GridMenu = { readonly index: number; readonly anchor: SlideMenuAnchor; readonly pointer: boolean }
 

@@ -1,7 +1,7 @@
 import { useId } from "react"
 import * as doom from "@airdesign/doom"
 import type { Guide } from "./snapping"
-import type { Rect } from "./selection"
+import type { Rect } from "./deck-session/selection"
 import type { Flight } from "./canvas-carry"
 import { CanvasHandles } from "./canvas-handles"
 import { CropHandles, type CropTarget } from "./crop-handles"

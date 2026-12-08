@@ -1,5 +1,5 @@
 import type { GridCard, GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
-import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "@/editor/grid-move"
+import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "@/editor/deck-session/grid-move"
 
 export type GridRange = { readonly start: number; readonly end: number }
 

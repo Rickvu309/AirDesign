@@ -5,7 +5,7 @@ import { useCallback, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideThumbWidth, type SlideStrip } from "@/editor/slide-sidebar"
-import { TypedThumb, type TypingPreview } from "./typing-preview"
+import { TypedThumb, type TypingPreview } from "../typing-preview"
 import {
   addSlide,
   deleteSlides,
@@ -13,12 +13,12 @@ import {
   moveSlideGroups,
   moveSlides,
   neighbourAfterDelete,
-} from "./slide-intents"
-import { refusalText, tellRefusal } from "./refusal-told"
-import { skipSaid, skipWrites } from "./slide-skip"
-import { useDeckSize, type EditorClient } from "./use-deck"
+} from "../slide-intents"
+import { refusalText, tellRefusal } from "../refusal-told"
+import { skipSaid, skipWrites } from "../slide-skip"
+import { useDeckSize, type EditorClient } from "../use-deck"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
-import { useLayoutPictures } from "./use-layout-pictures"
+import { useLayoutPictures } from "../use-layout-pictures"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
 
