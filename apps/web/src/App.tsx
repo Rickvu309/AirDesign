@@ -30,6 +30,17 @@ const Editor = lazy(() => {
 })
 const PresentPage = lazy(() => import("./editor/present-page").then((module) => ({ default: module.PresentPage })))
 
+function afterPaint(run: () => void): () => void {
+  let idle: number | undefined
+  const frame = requestAnimationFrame(() => {
+    idle = requestIdleCallback(run, { timeout: 1_000 })
+  })
+  return () => {
+    cancelAnimationFrame(frame)
+    if (idle !== undefined) cancelIdleCallback(idle)
+  }
+}
+
 function signIn() {
   window.location.assign(signInAddress(window.location))
 }
@@ -63,17 +74,19 @@ function AppRoutes() {
   }
   const openDeck = useEffectEvent(navigate)
   const home = !aira && (path === "/" || path === "/all")
-  const [editorLoaded, setEditorLoaded] = useState(false)
+  const [listed, setListed] = useState(false)
+  useEffect(() => {
+    if (home && listed) return afterPaint(() => void editorModule().catch(() => undefined))
+  }, [home, listed])
   useEffect(() => {
     if (home)
-      void editorModule().then(
-        () => setEditorLoaded(true),
-        () => undefined,
-      )
+      return followDeckLinks(document, (deckPath) => {
+        void editorModule().then(
+          () => openDeck(deckPath),
+          () => window.location.assign(deckPath),
+        )
+      })
   }, [home])
-  useEffect(() => {
-    if (home && editorLoaded) return followDeckLinks(document, openDeck)
-  }, [home, editorLoaded])
   const presented = /^\/p\/([A-Za-z0-9_-]{1,64})$/.exec(path)?.[1]
   if (presented !== undefined)
     return (
@@ -82,7 +95,15 @@ function AppRoutes() {
       </Suspense>
     )
   if (path === "/" || path === "/all" || path === "/trash")
-    return <Home key={layout} mobile={aira} section={homeSection(path)} navigate={navigate} />
+    return (
+      <Home
+        key={layout}
+        mobile={aira}
+        section={homeSection(path)}
+        navigate={navigate}
+        onListed={() => setListed(true)}
+      />
+    )
   if (path === "/aira") return <AiraPage navigate={navigate} />
   if (path === templatePaths.community) return <CommunityPage navigate={navigate} />
   const template = templateAt(path)

@@ -112,11 +112,13 @@ export function Home({
   now = Date.now,
   mobile = false,
   navigate,
+  onListed,
 }: {
   section?: HomeSection
   now?: () => number
   mobile?: boolean
   navigate: (path: string) => void
+  onListed?: () => void
 }) {
   const trash = section === "trash"
   const template = useMakeTemplate((deck) => navigate(`/s/${deck}`))
@@ -133,6 +135,10 @@ export function Home({
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
   const listView = !mobile && addressRead(window.location.search).list
   const grid = useRef<HTMLDivElement>(null)
+  const listed = listing !== null || unavailable
+  useEffect(() => {
+    if (listed) onListed?.()
+  }, [listed, onListed])
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     const clear = () => clearGridShift(grid.current)
