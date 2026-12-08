@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { generators } from "../tooling/regen/generators.mjs"
 import { workingTree } from "./checked.mjs"
-import { changedFiles } from "./git-files.mjs"
+import { changedFiles, renamedFiles } from "./git-files.mjs"
 
 export const tokenLimit = 5000
 
@@ -60,11 +60,13 @@ export const grownFiles = (root) => {
     return []
   }
   const head = workingTree(root)
+  const was = new Map([...renamedFiles(root, fork, head)].map(([from, to]) => [to, from]))
   return changedFiles(root, fork, { to: head, only: "AM" })
-    .map((file) => ({ file, before: sizeAt(root, fork, file), after: sizeAt(root, head, file) }))
-    .map((grown) =>
+    .map((file) => ({ file, old: was.get(file) ?? file }))
+    .map(({ file, old }) => ({ file, old, before: sizeAt(root, fork, old), after: sizeAt(root, head, file) }))
+    .map(({ old, ...grown }) =>
       tokensOf(grown.after) > tokenLimit && grown.before > 0
-        ? { ...grown, paths: { before: pathsAt(root, fork, grown.file), after: pathsAt(root, head, grown.file) } }
+        ? { ...grown, paths: { before: pathsAt(root, fork, old), after: pathsAt(root, head, grown.file) } }
         : grown,
     )
 }

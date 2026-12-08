@@ -148,14 +148,36 @@ write("src/big.ts", over)
 fs.rmSync(path.join(repo, "src/fresh.test.ts"))
 same("the step passes when nothing over the limit grew", run(), { status: 0, output: "" })
 fs.renameSync(path.join(repo, "src/big.ts"), path.join(repo, "src/moved.ts"))
+same("a file already over the limit on main that only moved passes", run(), { status: 0, output: "" })
+same(
+  "a moved file is read against the file it was",
+  grownFiles(repo)
+    .filter(({ file }) => file === "src/moved.ts")
+    .map(({ file, before, after }) => [file, before, after]),
+  [["src/moved.ts", over, over]],
+)
 fs.appendFileSync(path.join(repo, "src/moved.ts"), "x".repeat(40))
 const moved = run()
 same(
-  "a file over the limit that moved and grew counts as new at its new path",
-  [moved.status, moved.output.split(" ")[0]],
-  [1, "src/moved.ts"],
+  "a file over the limit that moved and grew fails by what it grew",
+  [moved.status, moved.output.split(", and")[1]?.split(".")[0]],
+  [1, " this change adds 10"],
 )
-fs.renameSync(path.join(repo, "src/moved.ts"), path.join(repo, "src/big.ts"))
+write("src/moved.ts", over)
+fs.writeFileSync(
+  path.join(repo, "src/unrelated.ts"),
+  Array.from({ length: 2000 }, (_, at) => `const v${at} = ${at * 7}\n`)
+    .join("")
+    .slice(0, over),
+)
+fs.rmSync(path.join(repo, "src/moved.ts"))
+const unlike = run()
+same(
+  "a new file over the limit beside a deleted one it does not resemble counts as new",
+  [unlike.status, unlike.output.split(" ")[0]],
+  [1, "src/unrelated.ts"],
+)
+fs.rmSync(path.join(repo, "src/unrelated.ts"))
 write("src/big.ts", over)
 git("update-ref", "-d", "refs/remotes/origin/main")
 same("a clone with no origin/main passes", run().status, 0)
