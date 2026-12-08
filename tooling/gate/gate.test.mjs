@@ -17,7 +17,7 @@ import {
   testsFor,
   unitSecondsBudget,
 } from "./gate.mjs"
-import { blockScopeFor, testsNamingBlocks } from "../../scripts/gate-block-scope.mjs"
+import { blockScopeFor, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { same } from "../shared/same.mjs"
 
 const inventory = [
