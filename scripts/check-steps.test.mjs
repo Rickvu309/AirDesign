@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { stepsOf } from "./check.mjs"
 import { changesFrom, checkSteps, defineCheckSteps, everyChange } from "./check-steps.mjs"
-import { ruleFiles } from "./rules.mjs"
+import { ruleFiles } from "../tooling/rules/rules.mjs"
 import { unitTestsIn } from "./unit-test-files.mjs"
 
 const row = { name: "planted", kind: "rule", command: "node" }

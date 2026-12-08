@@ -34,7 +34,7 @@ export const ruleTable = (entries) => [
 ]
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const word = process.argv[2]?.toLowerCase()
   const entries = rules(root).filter(
     (entry) => word === undefined || `${entry.rule} ${entry.heldBy} ${entry.file}`.toLowerCase().includes(word),
