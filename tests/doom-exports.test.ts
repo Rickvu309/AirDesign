@@ -30,7 +30,7 @@ it("hands other packs only the Doom names they import", () => {
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
     artMatrix bakeLayout bakeTextLayers bindable boundValue bytesOf categoryOf channels charsByFace childrenOf
     cleanedMedia colorVariable compileIntents contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckName
-    deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionLimits descendantsOf doomFaces doomFromTree
+    deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionLimits descendantsOf detachingWrites doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf fitShift flows foldToJson fontFace fontSamples freedEnds
     graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
     intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal labelStyle land
