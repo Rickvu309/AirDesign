@@ -292,11 +292,11 @@ function differences(expected: Spec, found: Spec): string[] {
     .map((key) => `${key} is ${String(found[key])}, the model says ${String(expected[key])}`)
 }
 
-function said(source: Spec, action: string, target: Spec): string {
-  return `doom-runs ${view.group(source)}: ${view.state(source)} -${action}-> ${view.group(target)}: ${view.state(target)}`
+function said(name: string, source: Spec, action: string, target: Spec): string {
+  return `${name} ${view.group(source)}: ${view.state(source)} -${action}-> ${view.group(target)}: ${view.state(target)}`
 }
 
-function replayed(graph: Graph, failures: string[]) {
+function replayed(name: string, graph: Graph, failures: string[]) {
   const first = [...graph.states].find(
     ([, state]) => state.ra === "idle" && state.rb === "idle" && state.p === false && state.vT === 0,
   )
@@ -309,11 +309,11 @@ function replayed(graph: Graph, failures: string[]) {
     const world = reached.get(from) as World
     const source = graph.states.get(from) as Spec
     const found = differences(source, observe(world))
-    if (found.length > 0) failures.push(`doom-runs ${view.state(source)}\n  the code holds ${found.join("; ")}`)
-    probe(world, `doom-runs ${view.group(source)}: ${view.state(source)}`, failures)
+    if (found.length > 0) failures.push(`${name} ${view.state(source)}\n  the code holds ${found.join("; ")}`)
+    probe(world, `${name} ${view.group(source)}: ${view.state(source)}`, failures)
     for (const edge of graph.edges.filter((each) => each.from === from)) {
       const target = graph.states.get(edge.to) as Spec
-      const where = said(source, edge.action, target)
+      const where = said(name, source, edge.action, target)
       seen.edges += 1
       const outcomes = step(world, edge.action)
       const matching = outcomes.filter((outcome) => differences(target, observe(outcome.world)).length === 0)
@@ -341,27 +341,35 @@ function replayed(graph: Graph, failures: string[]) {
     }
   }
   for (const [id, state] of graph.states)
-    if (!reached.has(id)) failures.push(`doom-runs state ${view.state(state)} was not reached`)
+    if (!reached.has(id)) failures.push(`${name} state ${view.state(state)} was not reached`)
   return seen
 }
 
+async function replay(chosen: (topic: { name: string }) => boolean) {
+  assertJar(jarPath())
+  const spec = topics(root).find(chosen)
+  if (spec === undefined) throw new Error("no spec")
+  const [dumped] = await dumpTopics([spec])
+  if (dumped === undefined) throw new Error("no graph")
+  const graph = parseDot(dumped.graph)
+  const failures: string[] = []
+  const seen = replayed(spec.name, graph, failures)
+  expect(failures, JSON.stringify(seen)).toEqual([])
+  expect(seen.edges).toBe(graph.edges.length)
+  expect(seen.landed).toBeGreaterThan(0)
+  expect(seen.fenced).toBeGreaterThan(0)
+  expect(seen.protected).toBeGreaterThan(0)
+  expect(seen.undone).toBeGreaterThan(0)
+  expect(seen.empty).toBeGreaterThan(0)
+  expect(seen.expired).toBeGreaterThan(0)
+}
+
 describe("doom runs replay", () => {
-  it("drives every edge of two agent runs, a person's write and the undo of a run through the real doom core", async () => {
-    assertJar(jarPath())
-    const spec = topics(root).find((topic: { name: string }) => topic.name === "doom-runs")
-    if (spec === undefined) throw new Error("no doom-runs spec")
-    const [dumped] = await dumpTopics([spec])
-    if (dumped === undefined) throw new Error("no graph")
-    const graph = parseDot(dumped.graph)
-    const failures: string[] = []
-    const seen = replayed(graph, failures)
-    expect(failures, JSON.stringify(seen)).toEqual([])
-    expect(seen.edges).toBe(graph.edges.length)
-    expect(seen.landed).toBeGreaterThan(0)
-    expect(seen.fenced).toBeGreaterThan(0)
-    expect(seen.protected).toBeGreaterThan(0)
-    expect(seen.undone).toBeGreaterThan(0)
-    expect(seen.empty).toBeGreaterThan(0)
-    expect(seen.expired).toBeGreaterThan(0)
+  it("drives every edge of two agent runs, a person's write and the undo of a run that wrote the text through the real doom core", async () => {
+    await replay((topic) => topic.name === "doom-runs")
+  }, 60_000)
+
+  it("drives every edge of two agent runs, a person's write and the undo of a run that wrote the notes through the real doom core", async () => {
+    await replay((topic) => topic.name === "doom-runs-notes")
   }, 60_000)
 })

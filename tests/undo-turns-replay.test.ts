@@ -176,7 +176,7 @@ function differences(expected: Seen, found: Seen): string[] {
 
 const said = (spec: Spec) => `${view.group(spec)}: ${view.state(spec)}`
 
-async function replayed(graph: Graph, failures: string[]) {
+async function replayed(name: string, graph: Graph, failures: string[]) {
   const firsts = [...graph.states].filter(([, state]) => state.made === "none").map(([name]) => name)
   const paths = new Map<string, readonly Leg[]>()
   const queued: string[] = []
@@ -203,7 +203,7 @@ async function replayed(graph: Graph, failures: string[]) {
       )
       if (found.length > 0)
         failures.push(
-          `undo-turns ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
+          `${name} ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
         )
       const inPlace = target.inPlace === true && target.ownsK === true
       if (inPlace && target.kr !== source.kr) seen.turnedBack += 1
@@ -217,26 +217,34 @@ async function replayed(graph: Graph, failures: string[]) {
     }
   }
   for (const [state, spec] of graph.states)
-    if (!paths.has(state)) failures.push(`undo-turns ${said(spec)} was not reached`)
+    if (!paths.has(state)) failures.push(`${name} ${said(spec)} was not reached`)
   return seen
 }
 
+async function replay(chosen: (topic: { name: string }) => boolean) {
+  assertJar(jarPath())
+  const spec = topics(root).find(chosen)
+  if (spec === undefined) throw new Error("no spec")
+  const [dumped] = await dumpTopics([spec])
+  if (dumped === undefined) throw new Error("no graph")
+  const graph = parseDot(dumped.graph)
+  const failures: string[] = []
+  const seen = await replayed(spec.name, graph, failures)
+  expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
+  expect(seen.edges).toBe(graph.edges.length)
+  expect(seen).toMatchObject({ starts: 1 })
+  expect(seen.turnedBack).toBeGreaterThan(0)
+  expect(seen.keptTheirs).toBeGreaterThan(0)
+  expect(seen.strayed).toBeGreaterThan(0)
+  expect(seen.runs).toBeGreaterThan(0)
+}
+
 describe("undo turns replay", () => {
-  it("drives every edge of a card's move, its turn, another tab's turns and deletes, an agent's move and the presses through the real device deck", async () => {
-    assertJar(jarPath())
-    const spec = topics(root).find((topic: { name: string }) => topic.name === "undo-turns")
-    if (spec === undefined) throw new Error("no undo-turns spec")
-    const [dumped] = await dumpTopics([spec])
-    if (dumped === undefined) throw new Error("no graph")
-    const graph = parseDot(dumped.graph)
-    const failures: string[] = []
-    const seen = await replayed(graph, failures)
-    expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
-    expect(seen.edges).toBe(graph.edges.length)
-    expect(seen).toMatchObject({ starts: 1 })
-    expect(seen.turnedBack).toBeGreaterThan(0)
-    expect(seen.keptTheirs).toBeGreaterThan(0)
-    expect(seen.strayed).toBeGreaterThan(0)
-    expect(seen.runs).toBeGreaterThan(0)
+  it("drives every edge of a card's move that keeps its turn on the slide, another tab's turns and deletes, an agent's move and the presses through the real device deck", async () => {
+    await replay((topic) => topic.name === "undo-turns")
+  }, 300_000)
+
+  it("drives every edge of a card's move that turns it by itself, another tab's turns and deletes, an agent's move and the presses through the real device deck", async () => {
+    await replay((topic) => topic.name === "undo-turns-own")
   }, 300_000)
 })

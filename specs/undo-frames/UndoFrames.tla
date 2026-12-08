@@ -4,8 +4,10 @@
 \* slide, and 5 the frame X a step makes. pK, pH and pX are the parents of K, H and X; pX is -1 while X is not made
 \* or deleted by the person. gone names the frame another tab deleted, F, G, H or X, or is 0; X keeps pX while
 \* the other tab's delete holds it.
-\* Before the first press the person makes two steps: a drag of K, while it shows, into G or H when that frame
-\* shows, or once, framing K (Ctrl+Alt+G): one edit makes X where K is and moves K into it. Once the person has a
+\* Before the first press the person makes two steps. The first frames K (Ctrl+Alt+G): one edit makes X where K
+\* is and moves K into it. The second drags K, while it shows, into G or H when that frame shows. A first step
+\* that drags K runs over the same stacks in specs/undo-frames-dragged, so each model stays under its state
+\* limit. Once the person has a
 \* step, another tab may act once, at any time: delete F, G or H, drag K into G, H or X, or drag H into X, each
 \* while the layer and the frame show and the frame is not inside the layer, or, before the first press, delete X
 \* while it shows.
@@ -95,7 +97,7 @@ Push(slot) ==
 
 PersonDrag ==
   \E t \in {2, 4} :
-    /\ made < 2 /\ presses = 0 /\ Drop(3, t)
+    /\ made = 1 /\ presses = 0 /\ Drop(3, t)
     /\ pK' = t /\ wK' = n + 1
     /\ Push(Pack(n + 1, pK, 9))
     /\ UNCHANGED <<pH, pX, wH, wX, gone, s3, s4, s5, turned, others, turns, acted, presses>>

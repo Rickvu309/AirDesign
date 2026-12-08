@@ -1,0 +1,23 @@
+{
+  "check": "checks-undo-turns.md#undo-turns-own",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/standing-layers.ts",
+      "names": ["boxLeftInPlace", "onStandingLayers", "turnsLeftInPlace"],
+      "digest": "e7515b8c8835",
+      "blob": "c2373578639f63fa5d31cb6bc3a124460c2a0590"
+    },
+    {
+      "file": "packages/doom/src/history/undo.ts",
+      "names": ["undo"],
+      "digest": "ac7e84afdc05",
+      "blob": "c3a878b7f65d86b3ec9e1618611e57973b0ffbab"
+    },
+    {
+      "file": "packages/doom/src/history/invert-run.ts",
+      "names": ["invertRun"],
+      "digest": "b03bf25a9139",
+      "blob": "035f4c86ed39b8c274022dc995a54be69b3a73f8"
+    }
+  ]
+}

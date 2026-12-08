@@ -6,8 +6,9 @@
 \* Runs a and b belong to two agents, so neither start stops the other run: a start stops only its own
 \* agent's running run, which specs/agents models.
 \* A run starts with an id no run used before (applyEdit refuses a start that names a known run), writes one
-\* property once with the property's rev as its base, and stops. Run b starts once run a has started, so the
-\* two may run at once, and writes the text. A person's edit protects the nodes it wrote from each run that is
+\* property once with the property's rev as its base, and stops. Run a writes the text here, and a run a that
+\* writes the notes runs in specs/doom-runs-notes, so each model stays under its state limit. Run b starts once
+\* run a has started, so the two may run at once, and writes the text. A person's edit protects the nodes it wrote from each run that is
 \* running when it lands, and from no run that starts later (protect in packages/doom/src/history/apply-edit.ts). A
 \* write by a run that is not running is fenced. The person writes the text once, and no run holds it back.
 \* Once run a has stopped the person may undo it, once, the way undoRun in packages/live/src/doom-deck.ts
@@ -134,7 +135,7 @@ UndoAExpired ==
 Next ==
   \/ PersonWrites
   \/ StartA \/ StartB \/ StopA \/ StopB
-  \/ WriteA("T") \/ WriteA("N") \/ WriteB
+  \/ WriteA("T") \/ WriteB
   \/ UndoA \/ UndoAExpired
 
 Spec == Init /\ [][Next]_vars

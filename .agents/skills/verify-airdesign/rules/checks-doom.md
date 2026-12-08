@@ -6,7 +6,11 @@ A person's step, undo and redo never land over an agent's write the person's vie
 
 ## doom-runs
 
-A run writes only nodes no person wrote while it ran, and its undo takes back only that run's writes while they still show. Leaves out the undo of a second run, a run that writes twice (`packages/doom/src/history/invert-run.test.ts`), claims and compaction.
+A run writes only nodes no person wrote while it ran, and its undo takes back only that run's writes while they still show. Here the first run writes the text the person also writes. Leaves out a first run that writes the notes (doom-runs-notes), the undo of a second run, a run that writes twice (`packages/doom/src/history/invert-run.test.ts`), claims and compaction.
+
+## doom-runs-notes
+
+The same runs and rules as doom-runs, where the first run writes the slide's notes, which no person writes, so only the undo of that run protects them. Leaves out what doom-runs leaves out.
 
 ## Block undo
 

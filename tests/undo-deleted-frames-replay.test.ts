@@ -175,7 +175,7 @@ function differences(expected: Spec, found: Seen): string[] {
 
 const said = (spec: Spec) => `${view.group(spec)}: ${view.state(spec)}`
 
-async function replayed(graph: Graph, failures: string[]) {
+async function replayed(name: string, graph: Graph, failures: string[]) {
   const firsts = [...graph.states].filter(([, state]) => state.n === 0).map(([name]) => name)
   if (firsts.length === 0) throw new Error("no initial state")
   type Leg = { readonly action: string; readonly from: Spec; readonly to: Spec }
@@ -205,7 +205,7 @@ async function replayed(graph: Graph, failures: string[]) {
       )
       if (found.length > 0)
         failures.push(
-          `undo-deleted-frames ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
+          `${name} ${said(source)} -${edge.action}-> ${said(target)}\n  the code disagrees: ${found.join("; ")}`,
         )
       const pressed = edge.action === "Undo" || edge.action === "Redo"
       if (pressed && Number(source.pK) === -1 && Number(target.pK) === 2 && Number(source.gone) === 1)
@@ -221,26 +221,35 @@ async function replayed(graph: Graph, failures: string[]) {
     }
   }
   for (const [state, spec] of graph.states)
-    if (!paths.has(state)) failures.push(`undo-deleted-frames ${said(spec)} was not reached`)
+    if (!paths.has(state)) failures.push(`${name} ${said(spec)} was not reached`)
+  return seen
+}
+
+async function replay(chosen: (topic: { name: string }) => boolean) {
+  assertJar(jarPath())
+  const spec = topics(root).find(chosen)
+  if (spec === undefined) throw new Error("no spec")
+  const [dumped] = await dumpTopics([spec])
+  if (dumped === undefined) throw new Error("no graph")
+  const graph = parseDot(dumped.graph)
+  const failures: string[] = []
+  const seen = await replayed(spec.name, graph, failures)
+  expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
+  expect(seen.edges).toBe(graph.edges.length)
+  expect(seen).toMatchObject({ starts: 1 })
+  expect(seen.broughtBack).toBeGreaterThan(0)
   return seen
 }
 
 describe("undo deleted frames replay", () => {
   it("drives every edge of a card's steps, another tab's delete seen or met on a reopen, paint and undo, and the person's undo and redo through the real device deck", async () => {
-    assertJar(jarPath())
-    const spec = topics(root).find((topic: { name: string }) => topic.name === "undo-deleted-frames")
-    if (spec === undefined) throw new Error("no undo-deleted-frames spec")
-    const [dumped] = await dumpTopics([spec])
-    if (dumped === undefined) throw new Error("no graph")
-    const graph = parseDot(dumped.graph)
-    const failures: string[] = []
-    const seen = await replayed(graph, failures)
-    expect(failures.slice(0, 5), `${failures.length} edges disagree; ${JSON.stringify(seen)}`).toEqual([])
-    expect(seen.edges).toBe(graph.edges.length)
-    expect(seen).toMatchObject({ starts: 1 })
+    const seen = await replay((topic) => topic.name === "undo-deleted-frames")
     expect(seen.backUnderDeleted).toBeGreaterThan(0)
-    expect(seen.colourWithoutMove).toBeGreaterThan(0)
-    expect(seen.broughtBack).toBeGreaterThan(0)
     expect(seen.backAfterReopen).toBeGreaterThan(0)
+  }, 120_000)
+
+  it("drives every edge of a first step that moves and paints the card, beside the same deletes, and the person's undo and redo through the real device deck", async () => {
+    const seen = await replay((topic) => topic.name === "undo-deleted-frames-painted")
+    expect(seen.colourWithoutMove).toBeGreaterThan(0)
   }, 120_000)
 })

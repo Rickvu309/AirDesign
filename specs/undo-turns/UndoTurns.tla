@@ -7,10 +7,10 @@
 \* turns of H and Q. pg and qg name the edit that deleted P or Q, 0 while it stands. Edits are numbered from 1 in the
 \* order they land. wkp, wkr, whr and wqr name the edit that wrote K's frame, K's turn, H's turn and Q's turn last, and
 \* turned is the set of presses that landed, as bits.
-\* First the person, or an agent run, moves K into H in one edit. It keeps K's turn on the slide, as a person's move and
-\* a re-measuring agent do, turns K one unit more, as an agent's own `rotation` can, or keeps K's turn in its frame, as
-\* the agent's `move` does. It may also turn H by one unit. After a person's move, an agent run may move K from H onto
-\* the slide and keep its turn in its frame. Another tab may turn H or Q once and delete P or Q once.
+\* First the person moves K into H in one edit and turns H by one unit. The move keeps K's turn on the slide, as a
+\* person's move and a re-measuring agent do. A move that changes K's turn on the slide by itself runs over the same
+\* stacks in specs/undo-turns-own, so each model stays under its state limit. After the move, an agent run may move K
+\* from H onto the slide and keep its turn in its frame. Another tab may turn H or Q once and delete P or Q once.
 \* A press undoes the top step of a stack, or Undo on a run undoes that run. It writes back each of K's frame, K's turn
 \* and H's turn that the step or a landed press wrote last. K goes back into its old frame unless that frame is
 \* deleted, or K shows and the frame is under a deleted one. Where K stays, and where the press writes K's turn but not
@@ -75,6 +75,7 @@ Quiet == pressed' = 0 /\ ownsK' = FALSE /\ inPlace' = FALSE /\ told' = "none"
 Step ==
   \E by \in {"person", "run"}, how \in {"measured", "turned", "kept"}, h \in 0..1 :
     /\ made = "none" /\ (by = "person") = (how # "kept") /\ (h = 1) = (how = "measured")
+    /\ how = "measured"
     /\ LET nh == M(hr + h)
            nr == CASE how = "measured" -> M(Slide - Chain(2, nh, qr))
                    [] how = "turned" -> M(Slide + 1 - Chain(2, nh, qr))
