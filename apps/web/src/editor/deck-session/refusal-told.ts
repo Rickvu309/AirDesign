@@ -64,12 +64,14 @@ export function toldDeck(
       hide()
       const turned = deck.undo()
       if (!turned.ok && turned.reason === "refused") told(turned.refused)
+      if (!turned.ok && turned.reason === "changed") tell(refusalCopy.undoChanged)
       return turned
     },
     redo() {
       hide()
       const turned = deck.redo()
       if (!turned.ok && turned.reason === "refused") told(turned.refused)
+      if (!turned.ok && turned.reason === "changed") tell(refusalCopy.redoChanged)
       return turned
     },
   }

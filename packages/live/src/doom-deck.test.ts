@@ -382,14 +382,14 @@ describe("undo and redo", () => {
     expect((undone.writes[0] as { base: number }).base).toBe(first.server().onces.get("a-1"))
   })
 
-  it("says there is nothing to undo when every property was overwritten since, and when no step is left", async () => {
+  it("says someone else changed the step when every property was overwritten since, and nothing when no step is left", async () => {
     const { first, second } = await pair()
     must(first.push([{ node: title, prop: "name", value: "Mine" }]))
     await first.sync()
     must(second.push([{ node: title, prop: "name", value: "Theirs" }]))
     await second.sync()
     await first.catchUp()
-    expect(first.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(first.undo()).toEqual({ ok: false, reason: "changed" })
     expect(first.undo()).toEqual({ ok: false, reason: "nothing" })
     expect(first.redo()).toEqual({ ok: false, reason: "nothing" })
     expect(nameOf(first.view(), title)).toBe("Theirs")

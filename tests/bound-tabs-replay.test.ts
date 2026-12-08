@@ -82,7 +82,7 @@ async function replay(first: boolean, route: readonly Edge[]) {
     gate.quota = landsNow ? 1 : 0
     const done = act()
     expect(
-      done.ok || (number === 2 && done.reason === "nothing"),
+      done.ok || (number === 2 && done.reason === "changed"),
       `${JSON.stringify(done)} ${route.map((each) => each.action).join(" ")}`,
     ).toBe(true)
     if (done.once !== undefined) writers.set(done.once, number)

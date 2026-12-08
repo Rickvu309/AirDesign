@@ -155,7 +155,7 @@ describe("an undo that would put a frame inside itself", () => {
     expect(theirs.push([{ node: outer, prop: "parent", value: at(inner) }]).ok).toBe(true)
     expect(await theirs.sync()).toEqual({ ok: true })
     await mine.catchUp()
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect([parentOf(mine.view(), inner), parentOf(mine.view(), outer)]).toEqual([side, inner])
     expect(mine.undo().ok).toBe(true)
     expect(textOf(mine.view())).toBe("Title")

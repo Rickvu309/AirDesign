@@ -96,7 +96,7 @@ describe("undo and redo in a row on one property", () => {
     theirs.push([{ node: title, prop: "box", value: box(99) }])
     expect(await theirs.sync()).toEqual({ ok: true })
     await mine.catchUp()
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect(xOf(mine.view())).toBe(99)
   })
 })

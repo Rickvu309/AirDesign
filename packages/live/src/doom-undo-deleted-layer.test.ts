@@ -99,12 +99,12 @@ const parentOf = (view: doom.Doom, node: doom.NodeId) =>
   (view.nodes.get(node) as { parent?: { id: doom.NodeId } | null }).parent?.id ?? null
 
 describe("an undo of a step on a layer another tab deleted", () => {
-  it("does nothing, as in Figma, and the next undo takes back the step below", async () => {
+  it("changes nothing, as in Figma, says why, and the next undo takes back the step below", async () => {
     const { mine, fromTheirs } = await tabs()
     expect(mine.push([{ node: card, prop: "box", value: placed(10) }]).ok).toBe(true)
     expect(mine.push([{ node: title, prop: "text", value: words("Typed") }], { step: "typing" }).ok).toBe(true)
     await fromTheirs([{ node: title, prop: "parent", value: null }])
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect(mine.undo().ok).toBe(true)
     expect(xOf(mine.view(), card)).toBe(0)
     expect(parentOf(mine.view(), title)).toBeNull()
@@ -135,9 +135,9 @@ describe("an undo of a step on a layer another tab deleted", () => {
     expect(mine.push([{ node: title, prop: "parent", value: at(outer) }]).ok).toBe(true)
     expect(mine.push([{ node: title, prop: "parent", value: at(side) }]).ok).toBe(true)
     await fromTheirs([{ node: outer, prop: "parent", value: null }])
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect(parentOf(mine.view(), title)).toBe(side)
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect(mine.undo().ok).toBe(true)
     expect(xOf(mine.view(), card)).toBe(0)
   })
@@ -148,8 +148,8 @@ describe("an undo of a step on a layer another tab deleted", () => {
     expect(mine.push([{ node: inner, prop: "parent", value: at(side) }]).ok).toBe(true)
     expect(mine.push([{ node: group, prop: "parent", value: at(inner) }]).ok).toBe(true)
     await fromTheirs([{ node: outer, prop: "parent", value: null }])
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
-    expect(mine.undo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
+    expect(mine.undo()).toEqual({ ok: false, reason: "changed" })
     expect([parentOf(mine.view(), inner), parentOf(mine.view(), group)]).toEqual([side, inner])
     expect(mine.undo().ok).toBe(true)
     expect(xOf(mine.view(), card)).toBe(0)
@@ -297,7 +297,7 @@ describe("an undo of a step on a layer another tab deleted", () => {
     expect(mine.undo().ok).toBe(true)
     expect(mine.undo().ok).toBe(true)
     await fromTheirs([{ node: title, prop: "parent", value: null }])
-    expect(mine.redo()).toEqual({ ok: false, reason: "nothing" })
+    expect(mine.redo()).toEqual({ ok: false, reason: "changed" })
     expect(mine.redo().ok).toBe(true)
     expect(xOf(mine.view(), card)).toBe(10)
   })
