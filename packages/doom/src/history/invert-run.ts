@@ -6,6 +6,7 @@ import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted
 import type { PropName, WriteKey } from "../model/index.js"
 import { readWriteKey } from "../model/index.js"
 import { lineEndsBack } from "./line-ends-back.js"
+import { linkKeptOff } from "./link-back.js"
 import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
@@ -127,20 +128,30 @@ function unshownOf(now: Doom, standing: readonly Write[], moved: readonly NodeId
   return new Map([...unshown].map(([node, frames]) => [node, !frames.some((frame) => unshown.has(frame))]))
 }
 
+const framesOf = (doom: Doom) => (node: NodeId) => parentOf(doom.nodes.get(node))?.id
+
 function settle(
   now: Doom,
   edits: readonly RunEdit[],
   kept: ReadonlySet<NodeId>,
   restored: readonly Restore[],
   started: LayerPositions | Doom | undefined,
+  mine: ReadonlySet<Rev>,
 ): Undone {
   const parents = new Map(
     restored.filter(({ cell }) => cell.key === "parent").map(({ cell, value }) => [cell.node, value]),
   )
   const gone = (node: NodeId) => (parents.has(node) ? parents.get(node) === null : deleted(now, node))
-  const writes = restored
-    .filter(({ cell }) => cell.key === "parent" || !gone(cell.node))
-    .map(({ cell, value, base }) => ({ node: cell.node, prop: cell.key, value, base }))
+  const then = started === undefined ? undefined : "nodes" in started ? framesOf(started) : started.parent
+  const writes = linkKeptOff(
+    now,
+    restored
+      .filter(({ cell }) => cell.key === "parent" || !gone(cell.node))
+      .map(({ cell, value, base }) => ({ node: cell.node, prop: cell.key, value, base })),
+    edits[0]?.rev ?? now.rev,
+    (at) => mine.has(at),
+    then,
+  )
   const roots = [...kept].filter((node) => !kept.has(parentOf(now.nodes.get(node))?.id as NodeId))
   const measuredIn = new Map<NodeId, NodeId | null>()
   for (const edit of edits)
@@ -221,7 +232,7 @@ export function invertRun(
     }
   }
   chosen.reverse()
-  return settle(now, chosen, kept, [...restored.values(), ...boundsBack(now, chosen, mine)], started)
+  return settle(now, chosen, kept, [...restored.values(), ...boundsBack(now, chosen, mine)], started, mine)
 }
 
 function boundsBack(now: Doom, edits: readonly RunEdit[], mine: ReadonlySet<Rev>): readonly Restore[] {

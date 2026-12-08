@@ -4,7 +4,7 @@ import { compileIntents } from "../intents/index.js"
 import type { Intent } from "../intents/index.js"
 import { duplicateWrites, pasteWrites } from "../history/index.js"
 import { childrenOf, parentOf, propOf } from "../model/index.js"
-import type { Doom, Write } from "../model/index.js"
+import type { Author, Doom, Landed, Write } from "../model/index.js"
 import { type NodeId, nodeId } from "../model/index.js"
 import { land } from "../history/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
@@ -15,7 +15,7 @@ import { measure, row, spot, words } from "../testing/doom-fixtures-art.js"
 import { kpi, solid } from "../testing/kpi-block.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
-import { undo } from "../history/index.js"
+import { invertRun, replacedBy, undo } from "../history/index.js"
 
 const first = { value: "42", label: "Revenue", delta: "+3%" }
 const second = { value: "57", label: "Revenue" }
@@ -175,5 +175,52 @@ describe("a structural edit inside a block detaches it in the same edit", () => 
       expect(after.nodes.get(root)).toMatchObject({ parent: null, origin: { block: "kpi" } })
     }
     expect(parentOf(landed(doom, ungrouped).after.nodes.get(figures))?.id).toBe(ids.slide)
+  })
+})
+
+describe("an undo links a block again only when nobody has since changed it in a way that detaches it", () => {
+  const other: Author = { kind: "person", id: "other" }
+  const by = (doom: Doom, author: Author, writes: readonly Write[]): { after: Doom; edit: Landed } => {
+    const landing = land(doom, writes, { author, once: `edit-${String(doom.rev)}`, measure, starts })
+    if (isRefusal(landing)) throw new Error(JSON.stringify(landing))
+    return { after: landing.after, edit: { ...landing.edit, rev: landing.after.rev } }
+  }
+  const undoneBy = (before: Doom, now: Doom, edit: Landed) => {
+    const undone = undo(now, { step: edit, before }, { author: person, once: "undo", measure, owned: new Set() })
+    if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
+    return undone.after
+  }
+  const runUndone = (before: Doom, now: Doom, edit: Landed) =>
+    invertRun(now, [{ ...edit, replaced: replacedBy(before, edit) }]).writes
+
+  it("leaves a block detached when another person resized a layer in it after the edit that detached it", () => {
+    const { doom, root, value, delta } = placedBlock()
+    const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
+    const resized = by(removed.after, other, [{ node: value, prop: "box", value: spot(24, 24, 200, 96) }])
+    const after = undoneBy(doom, resized.after, removed.edit)
+    expect(parentOf(after.nodes.get(delta))?.id).toBe(root)
+    expect(linked(after, root)).toBe(false)
+    expect(propOf(after.nodes.get(value), "box")).toEqual(spot(24, 24, 200, 96))
+  })
+
+  it("leaves a block detached when a person moved a layer in it after an agent run that detached it", () => {
+    const { doom, root, value, delta } = placedBlock()
+    const removed = by(doom, agent(runName), [{ node: delta, prop: "parent", value: null }])
+    const moved = by(removed.after, person, [{ node: value, prop: "box", value: spot(40, 24, 200, 96) }])
+    const writes = runUndone(doom, moved.after, removed.edit)
+    expect(writes).toContainEqual(expect.objectContaining({ node: delta, prop: "parent" }))
+    expect(writes.filter((write) => write.prop === "origin")).toEqual([])
+  })
+
+  it("links it again when the later edit only recoloured a layer in it", () => {
+    const { doom, root, value, delta } = placedBlock()
+    const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
+    const recoloured = by(removed.after, other, [{ node: value, prop: "fills", value: solid("accent1") }])
+    expect(linked(undoneBy(doom, recoloured.after, removed.edit), root)).toBe(true)
+    const run = by(doom, agent(runName), [{ node: delta, prop: "parent", value: null }])
+    const later = by(run.after, person, [{ node: value, prop: "fills", value: solid("accent1") }])
+    expect(runUndone(doom, later.after, run.edit)).toContainEqual(
+      expect.objectContaining({ node: root, prop: "origin" }),
+    )
   })
 })
