@@ -247,11 +247,14 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const props = [...new Set([...Object.keys(each.current ?? {}), ...Object.keys(each.next)])].toSorted(
       (a, b) => Number(a === "bound") - Number(b === "bound"),
     )
+    const wrote = new Set<string>()
     for (const prop of props) {
       if (unmerged.has(prop)) continue
       const value = mergedValue(prop as PropName, each, root, ids)
-      if (sameValue(propOf(each.current, prop as PropName), value)) continue
-      if (prop === "origin") {
+      const asserts = prop === "bound" && Object.keys(value ?? {}).some((field) => wrote.has(field.split(".")[0]!))
+      if (sameValue(propOf(each.current, prop as PropName), value) && !asserts) continue
+      wrote.add(prop)
+      if (prop === "origin" || prop === "bound") {
         const base = seen.revs.get(id)?.get(prop)
         writes.push({ node: id, prop, value: value ?? null, ...(base === undefined ? {} : { base }) })
       } else put(draft, id, { [prop]: value ?? null })

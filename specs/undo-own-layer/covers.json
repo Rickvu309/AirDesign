@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "fbe6f374f6b1",
-      "blob": "8dce30b900d2f99837b8b18c0740b8bdd104ee85"
+      "digest": "a962eae9a9d3",
+      "blob": "b689b5be5b22f39fa1e548727be698bd1a5657e9"
     },
     {
       "file": "packages/doom/src/history/standing-layers.ts",
@@ -22,14 +22,14 @@
     {
       "file": "packages/doom/src/model/changing-writes.ts",
       "names": ["changingWrites"],
-      "digest": "d57f2d92baf9",
-      "blob": "2c712fd4f75d9119098e76a1dbbd30b30b2ac0e5"
+      "digest": "731868579283",
+      "blob": "5bdbda3156dd49ece18049c0590fff69eda3e6bb"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "2a7ff678ff9a",
-      "blob": "2b468f04630c3bf0a91aa190d252c861262e8c89"
+      "blob": "5e3a6426d3de81e9100e7c61ec2f494641ae93eb"
     },
     {
       "file": "packages/doom/src/history/land.ts",

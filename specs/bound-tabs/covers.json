@@ -1,0 +1,29 @@
+{
+  "check": "checks-undo-offline.md#bound-tabs",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/bound-in-fold.ts",
+      "names": ["boundInFold", "boundBack"],
+      "digest": "6b8f0bbe5413",
+      "blob": "fecda7e51c5fcba223fab8d4103f08a9d7b268dd"
+    },
+    {
+      "file": "packages/doom/src/history/invert.ts",
+      "names": ["invert", "boundOf", "unboundBy"],
+      "digest": "91154bc48d56",
+      "blob": "b689b5be5b22f39fa1e548727be698bd1a5657e9"
+    },
+    {
+      "file": "packages/doom/src/history/undo.ts",
+      "names": ["onStandingOnly", "boundOnStanding", "undo"],
+      "digest": "ea752271e600",
+      "blob": "5e3a6426d3de81e9100e7c61ec2f494641ae93eb"
+    },
+    {
+      "file": "packages/live/src/turn-replay.ts",
+      "names": ["relayLanded", "onStanding"],
+      "digest": "bd96f207f143",
+      "blob": "8910764eb058481cd74b0d1f84b8dde999ed1614"
+    }
+  ]
+}

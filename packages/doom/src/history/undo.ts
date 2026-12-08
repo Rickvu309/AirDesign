@@ -1,9 +1,10 @@
 import { type VariablesOf, reboundAfter } from "../model/index.js"
 import type { Author, Doom, Edit, Landed, RunUndo, Write } from "../model/index.js"
-import { propOf } from "../model/index.js"
+import { type Bound, propOf, sameValue } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
-import type { NodeId, Rev } from "../model/index.js"
+import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import { invert } from "./invert.js"
+import { boundBack } from "./bound-in-fold.js"
 import { type RunEdit, type Undone, invertRun } from "./invert-run.js"
 import { landOn } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
@@ -44,14 +45,37 @@ function endsOnly(fold: Doom, write: Write, pressed: Pressed, at: Rev): Write | 
 }
 
 function onStandingOnly(fold: Doom, pressed: Pressed, owned: ReadonlySet<Rev>): readonly Write[] {
-  const kept = pressed.writes.flatMap((write) => {
+  const theirs = (write: Pick<Write, "node" | "prop" | "base">) => {
     const at = fold.revs.get(write.node)?.get(write.prop)
-    const theirs = at !== undefined && at > pressed.since && !owned.has(at) && (write.base ?? 0) < at
-    if (!theirs) return [write]
-    const ends = endsOnly(fold, write, pressed, at)
+    return at !== undefined && at > pressed.since && !owned.has(at) && (write.base ?? 0) < at
+  }
+  const kept = pressed.writes.flatMap((write) => {
+    if (write.prop === "bound") return boundOnStanding(fold, pressed, owned, write, theirs)
+    if (!theirs(write)) return [write]
+    const ends = endsOnly(fold, write, pressed, fold.revs.get(write.node)!.get(write.prop)!)
     return ends === undefined ? [] : [ends]
   })
   return onStandingLayers(fold, kept, pressed.since, pressed.since, pressed.measuredIn)
+}
+
+function boundOnStanding(
+  fold: Doom,
+  pressed: Pressed,
+  owned: ReadonlySet<Rev>,
+  write: Write,
+  theirs: (write: Pick<Write, "node" | "prop" | "base">) => boolean,
+): readonly Write[] {
+  const taken = theirs(write)
+  const values = pressed.writes.filter((each) => each.node === write.node && each.prop !== "bound")
+  const restores = (prop: string) => {
+    const at = fold.revs.get(write.node)?.get(prop as WriteKey)
+    if (at !== undefined && at > pressed.since && !owned.has(at)) return false
+    return !taken || values.some((each) => each.prop === prop)
+  }
+  const now = propOf(fold.nodes.get(write.node), "bound")
+  const value = boundBack(now, write.value as Bound | null, restores)
+  if (sameValue(value ?? {}, now ?? {})) return []
+  return [{ ...write, value, ...(taken ? { base: fold.revs.get(write.node)!.get("bound")! } : {}) }]
 }
 
 function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undone & { readonly last: Doom } {

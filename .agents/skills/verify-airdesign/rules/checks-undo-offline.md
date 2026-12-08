@@ -25,3 +25,18 @@ Run `pnpm check:specs undo-link`, then `tests/undo-link-replay.test.ts`, which w
 An undo sent after its step landed is worked out again from what the server held just before that step (`relayLanded` in `packages/live/src/turn-replay.ts`), and a queued edit that read the undo keeps its base only while the undo still writes the value it read (`releasedBases`).
 
 Leaves out: redo, the other tab's look and its other writes inside the block (`tests/block-links-tabs.test.ts`), and refusals other than a stale link.
+
+## bound-tabs
+
+Run `pnpm check:specs bound-tabs`, then `tests/bound-tabs-replay.test.ts`, which walks every edge through two tabs. The layer has two bound fields; the other tab may set or bind the first, or bind the second to another variable.
+
+- `SetLands`: every set the person makes lands with their value and no binding, whatever binding the tab had read.
+- `OtherKept`: only the other tab changes the second field's binding.
+- `BoundShowsVariable`: a bound field shows its variable's value on the server, and in the tab once its queue is empty.
+- `UndoKeepsTheirs`: once the other tab wrote the value, the person's undo never changes the value or binding it left.
+- `UndoTakesBack`: unless the other tab wrote the first field, the undo puts back its value and binding.
+- `Agreed`: once the queue is empty, the tab shows what the server holds.
+
+A binding write is never refused. Where it lands (`boundInFold`), a field whose prop the same edit writes takes the binding the edit names, or loses its binding when the edit names none and changed its value; every other field keeps the server's binding. A binding write that names the base it read, and read the current one, or that comes with no value write and no base, is taken whole. An undo, worked out at once or again after a refusal, restores a field's binding only if nobody wrote that field since (`boundBack`).
+
+Leaves out: style switches, which rebind every bound field in one edit, and redraws, which write the bindings of the fields they draw (`packages/doom/src/tests/bound-redraw.test.ts`, `packages/agent/src/execute-redraw-bindings.test.ts`, `packages/live/src/doom-deck-bound-redraw.test.ts`).
