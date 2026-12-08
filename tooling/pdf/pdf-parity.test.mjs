@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { PNG } from "pngjs"
-import { difference } from "./pdf-parity.mjs"
+import { difference, sliced } from "./pdf-parity.mjs"
 
 function picture(paint) {
   const png = new PNG({ width: 20, height: 20 })
@@ -31,4 +31,15 @@ test("a missing line or a wrong colour is", () => {
     20,
   )
   assert.equal(difference(line(10), line(10, [255, 0, 0])).off, 20)
+})
+
+test("four runs in a row paint every block exactly once, whatever run they start at", () => {
+  const names = Array.from({ length: 251 }, (_, at) => `block-${String(at)}`)
+  for (const start of [0, 1, 7, 4_242]) {
+    const runs = [0, 1, 2, 3].map((step) => names.filter(sliced(names, `${String(start + step)}/4`)))
+    assert.deepEqual(runs.flat().sort(), [...names].sort())
+    for (const run of runs) assert.ok(run.length >= 62 && run.length <= 63)
+  }
+  assert.equal(names.filter(sliced(names, undefined)).length, 251)
+  assert.throws(() => sliced(names, "a/4"), /--slice takes <run>\/<parts>/)
 })

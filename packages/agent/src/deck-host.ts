@@ -38,7 +38,7 @@ export type RunLog = {
   readonly replaced: readonly unknown[]
 }
 
-export type SlideShot = string | { readonly failure: "fonts" }
+export type SlideShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
 
 export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | "measure"> & {
   readonly undoRevs: (deck: DeckId, agent: string) => Promise<ReadonlySet<doom.Rev>>

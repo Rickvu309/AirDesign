@@ -31,6 +31,8 @@
     },
     {
       "path": "../../packages/fonts"
-    }
+    },
+    { "path": "../../packages/pdf" },
+    { "path": "../../packages/render" }
   ]
 }

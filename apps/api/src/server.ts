@@ -38,6 +38,7 @@ import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
 import { DeckCache } from "./doom/deck-cache.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
+import { ServerPictures } from "./picture/server-pictures.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
 import { serveMcp, serveServerCard } from "./mcp/mcp.js"
@@ -72,6 +73,7 @@ type ServedOptions = ApiOptions & {
   readonly closing: Closing
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
+  readonly pictures: ServerPictures
   readonly decks: DeckCache
   readonly track: Track
   readonly countClient: CountClient
@@ -383,6 +385,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
         logos: logoFinder(options),
         screenshots: options.screenshots,
+        pictures: options.pictures,
         decks: options.decks,
         screenshotWait: options.screenshotWait,
         deckCreated: () =>
@@ -514,6 +517,7 @@ export function createApi(given: ApiOptions): Server {
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
+    pictures: given.pictures ?? new ServerPictures(),
     decks: new DeckCache(),
     track,
     countClient: clientCounter(track, given.now ?? Date.now),
@@ -530,6 +534,7 @@ export function createApi(given: ApiOptions): Server {
   const server = createServer((req, res) => {
     void handle({ options, now, mint, req, res })
   })
+  server.on("close", () => void options.pictures.close())
   startBackgroundJobs(server, {
     session: options.session,
     now,

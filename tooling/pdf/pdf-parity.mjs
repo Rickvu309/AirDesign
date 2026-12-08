@@ -75,9 +75,73 @@ export function difference(a, b) {
 
 const fixtures = path.join(repo, "tests/browser/fixtures")
 
+const mimes = { ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml" }
+
+const decodedKinds = {
+  webp: { fit: "fill", make: (picture) => picture.webp({ quality: 90 }).toBuffer() },
+  gif: { fit: "fit", make: (picture) => picture.gif().toBuffer() },
+  svg: {
+    fit: "fit",
+    make: async () =>
+      Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><style>.a{fill:#1f5fbf}.b{fill:#f2a900;opacity:.8}</style><rect class="a" width="400" height="300"/><circle class="b" cx="200" cy="150" r="110"/><rect x="60" y="230" width="280" height="30" rx="6" style="fill:#ffffff"/></svg>`,
+      ),
+  },
+  jpg: {
+    fit: "crop",
+    filters: { exposure: 0.35, contrast: 0.25, saturation: -0.6 },
+    make: (picture) => picture.jpeg().toBuffer(),
+  },
+}
+
 async function sampleAssets() {
   const { samplePictures } = await packageBuild(repo, "@airdesign/taste", "testing/sample-pictures.js")
-  return new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, path.join(fixtures, file)]))
+  const assets = new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, path.join(fixtures, file)]))
+  const sharp = createRequire(path.join(repo, "apps/api/package.json"))("sharp")
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "pdf-parity-pictures-"))
+  for (const [kind, { make }] of Object.entries(decodedKinds)) {
+    const file = path.join(folder, `decoded.${kind}`)
+    fs.writeFileSync(file, await make(sharp(path.join(fixtures, "koper-container-ship.jpg")).resize(640)))
+    assets.set(`decoded-${kind}`, file)
+  }
+  return assets
+}
+
+function decodedScene() {
+  const node = (id, x, y, fill) => ({
+    id,
+    type: "shape",
+    box: { x, y, w: 860, h: 470, rotation: 0, flipH: false, flipV: false },
+    opacity: 1,
+    fills: [fill],
+    strokes: [],
+    stroke: null,
+    radius: [0, 0, 0, 0],
+    effects: [],
+    geometry: null,
+    text: null,
+    clip: false,
+    mask: false,
+    children: [],
+  })
+  const nodes = Object.entries(decodedKinds).map(([kind, { fit, filters }], at) =>
+    node(`decoded-${kind}`, 70 + (at % 2) * 920, 50 + Math.floor(at / 2) * 520, {
+      kind: "image",
+      asset: `decoded-${kind}`,
+      fit,
+      ...(filters === undefined ? {} : { filters }),
+      opacity: 1,
+    }),
+  )
+  return { name: "decoded-pictures", size: { w: 1920, h: 1080 }, nodes, background: [] }
+}
+
+export function sliced(names, slice) {
+  if (slice === undefined) return () => true
+  const [turn, parts] = slice.split("/").map(Number)
+  if (!Number.isInteger(turn) || !Number.isInteger(parts) || parts < 1)
+    throw new Error(`--slice takes <run>/<parts>, not ${slice}`)
+  return (name) => names.indexOf(name) % parts === turn % parts
 }
 
 function iconNames(nodes, into = new Set()) {
@@ -127,7 +191,7 @@ export async function fontSource() {
   }
 }
 
-export async function scenes(only, fonts) {
+export async function scenes(only, fonts, keep = () => true) {
   const taste = await packageBuild(repo, "@airdesign/taste")
   const doom = await packageBuild(repo, "@airdesign/doom")
   const { sampleOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
@@ -137,7 +201,9 @@ export async function scenes(only, fonts) {
   const { theme } = taste.styles[1]
   const size = taste.formats[0].size
   const list = []
-  for (const { name } of taste.blocks().filter((block) => only.length === 0 || only.includes(block.name))) {
+  for (const { name } of taste
+    .blocks()
+    .filter((block) => (only.length === 0 || only.includes(block.name)) && keep(block.name))) {
     const tree = taste.block(name, sampleOf(name), { theme, size })
     const { doom: fold, slides } = laidOut(name, tree, { theme, size })
     let nodes = []
@@ -152,7 +218,7 @@ export async function scenes(only, fonts) {
     if (measured === "fonts") throw new Error(`The fonts of ${name} could not be loaded`)
     list.push({ name, size, nodes, background: doom.slideBackground(fold, slides[0]) })
   }
-  const samples = effectScenes().filter(({ name }) => only.length === 0 || only.includes(name))
+  const samples = [...effectScenes(), decodedScene()].filter(({ name }) => only.length === 0 || only.includes(name))
   return [...list, ...samples]
 }
 
@@ -162,7 +228,7 @@ export async function browserPictures(list, fonts, assets) {
   const urls = new Map(
     [...assets].map(([asset, file]) => [
       asset,
-      `data:${file.endsWith(".png") ? "image/png" : "image/jpeg"};base64,${fs.readFileSync(file).toString("base64")}`,
+      `data:${mimes[path.extname(file)] ?? "image/jpeg"};base64,${fs.readFileSync(file).toString("base64")}`,
     ]),
   )
   const assetUrl = (asset) => urls.get(asset)
@@ -217,6 +283,7 @@ export async function browserPictures(list, fonts, assets) {
 
 export async function pdfPictures(list, fonts, assets) {
   const { writePdf, loadSubsetter } = await packageBuild(repo, "@airdesign/pdf")
+  const { decodePicture } = await import("../apps/api/src/picture/picture-decode.ts")
   const { paintedIcon } = await packageBuild(repo, "@airdesign/render")
   const { size } = list[0]
   if (list.some((scene) => scene.size.w !== size.w || scene.size.h !== size.h))
@@ -236,6 +303,7 @@ export async function pdfPictures(list, fonts, assets) {
     size,
     slides: list.map(({ name, nodes, background }) => ({ id: name, name, nodes, background })),
     asset: async (asset) => (assets.has(asset) ? new Uint8Array(fs.readFileSync(assets.get(asset))) : undefined),
+    decode: decodePicture,
     icon: paintedIcon,
     font,
     subsetter,
@@ -259,12 +327,22 @@ export async function pdfPictures(list, fonts, assets) {
 }
 
 async function main() {
-  const only = process.argv.slice(2)
+  const args = process.argv.slice(2)
+  const only = args.filter((arg) => !arg.startsWith("--"))
+  const slice = args.find((arg) => arg.startsWith("--slice="))?.slice("--slice=".length)
   const out = path.join(os.tmpdir(), "pdf-parity")
   fs.rmSync(out, { recursive: true, force: true })
   fs.mkdirSync(out, { recursive: true })
   const fonts = await fontSource()
-  const list = await scenes(only, fonts.fonts)
+  const taste = await packageBuild(repo, "@airdesign/taste")
+  const list = await scenes(
+    only,
+    fonts.fonts,
+    sliced(
+      taste.blocks().map(({ name }) => name),
+      slice,
+    ),
+  )
   const assets = await sampleAssets()
   const painted = await browserPictures(list, fonts, assets)
   const written = await pdfPictures(list, fonts, assets)
@@ -277,7 +355,7 @@ async function main() {
   for (const score of scores.slice(0, 12)) fs.writeFileSync(path.join(out, `${score.name}.png`), score.picture())
   const over = scores.filter(({ name, off }) => off > (browserDrift[name]?.limit ?? blockLimit))
   console.log(
-    `${String(list.length)} blocks and effect samples, one PDF of ${String(written.bytes.length)} B written in ${written.wrote.toFixed(0)} ms; pixels whose 3x3 mean is off by more than ${String(blurTolerance)}/255 and that lie more than ${String(pixelTolerance)}/255 outside the other picture's 3x3 range, at most ${String(blockLimit)} such pixels per block`,
+    `${String(list.length)} blocks and effect samples${slice === undefined ? "" : ` (every effect sample and part ${slice} of the blocks)`}, one PDF of ${String(written.bytes.length)} B written in ${written.wrote.toFixed(0)} ms; pixels whose 3x3 mean is off by more than ${String(blurTolerance)}/255 and that lie more than ${String(pixelTolerance)}/255 outside the other picture's 3x3 range, at most ${String(blockLimit)} such pixels per block`,
   )
   for (const score of scores.slice(0, 12)) console.log(`${String(score.off)}\t${score.name}`)
   for (const [name, { limit, reason }] of Object.entries(browserDrift))

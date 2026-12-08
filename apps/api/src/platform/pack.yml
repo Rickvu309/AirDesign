@@ -8,6 +8,7 @@ public:
   runtime:
     [
       answer.ts,
+      bake-measure.ts,
       json-route.ts,
       font-metrics.ts,
       font-route.ts,
