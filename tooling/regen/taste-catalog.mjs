@@ -5,6 +5,8 @@ import { RegenError } from "./engine.mjs"
 const taste = "packages/taste"
 export const blockFolder = `${taste}/src/blocks`
 export const measureFolder = `${taste}/src/testing/measures`
+export const fixtureFolder = `${taste}/src/testing/fixtures`
+export const perBlockFolders = [measureFolder, fixtureFolder]
 export const partFolder = `${taste}/src/parts`
 export const partVariableFolder = `${taste}/files/variables/by-part`
 export const partList = `${partFolder}/list.ts`
@@ -12,12 +14,18 @@ export const partVariables = `${taste}/src/part-variables.ts`
 export const blockNames = `${taste}/files/blocks/names.json`
 export const needs = ["compare", "explain", "plan", "prove", "show", "state"]
 export const blockList = (need) => `${blockFolder}/by-need/${need}.ts`
-export const measureList = (need) => `${measureFolder}/by-need/${need}.ts`
+export const perBlockList = (folder, need) => `${folder}/by-need/${need}.ts`
 
-export const catalogWrites = [...needs.map(blockList), ...needs.map(measureList), partList, partVariables, blockNames]
+export const catalogWrites = [
+  ...needs.map(blockList),
+  ...perBlockFolders.flatMap((folder) => needs.map((need) => perBlockList(folder, need))),
+  partList,
+  partVariables,
+  blockNames,
+]
 export const catalogInputs = [
   `${blockFolder}/*.ts`,
-  `${measureFolder}/*.ts`,
+  ...perBlockFolders.map((folder) => `${folder}/*.ts`),
   `${partFolder}/*.ts`,
   `${partVariableFolder}/*.json`,
   blockNames,
@@ -28,8 +36,7 @@ const camelCase = (text) => text.replace(/-([a-z0-9])/g, (_, letter) => letter.t
 const keyOf = (name) => (/^[a-z][a-zA-Z0-9]*$/.test(name) ? name : JSON.stringify(name))
 
 const stems = (root, folder, extension) =>
-  fs
-    .readdirSync(path.join(root, folder))
+  (fs.existsSync(path.join(root, folder)) ? fs.readdirSync(path.join(root, folder)) : [])
     .filter((file) => file.endsWith(extension) && !/\.test\.[a-z]+$/.test(file))
     .map((file) => file.slice(0, -extension.length))
     .sort(byText)
@@ -65,7 +72,9 @@ const array = (head, idents) => {
 }
 
 const record = (head, entries) =>
-  `${head}{\n${entries.map(([key, ident]) => (key === ident ? `  ${key},` : `  ${keyOf(key)}: ${ident},`)).join("\n")}\n}`
+  entries.length === 0
+    ? `${head}{}`
+    : `${head}{\n${entries.map(([key, ident]) => (key === ident ? `  ${key},` : `  ${keyOf(key)}: ${ident},`)).join("\n")}\n}`
 
 const namesWith = (root, blocks) => {
   const at = path.join(root, blockNames)
@@ -84,7 +93,7 @@ const namesWith = (root, blocks) => {
 
 export const catalog = (root) => {
   const blocks = blocksIn(root).sort((a, b) => byText(a.name, b.name))
-  const measured = new Set(stems(root, measureFolder, ".ts"))
+  const owned = perBlockFolders.map((folder) => ({ folder, stems: new Set(stems(root, folder, ".ts")) }))
   const files = new Map()
   for (const need of needs) {
     const own = blocks.filter((block) => block.need === need)
@@ -95,14 +104,17 @@ export const catalog = (root) => {
         own.map(({ ident }) => ident),
       )}\n`,
     )
-    const measures = own.filter(({ stem }) => measured.has(stem))
-    files.set(
-      measureList(need),
-      `${imports(measures, "../")}\n\n${record(
-        `export const ${need} = `,
-        measures.map(({ name, ident }) => [name, ident]),
-      )}\n`,
-    )
+    for (const { folder, stems: present } of owned) {
+      const listed = own.filter(({ stem }) => present.has(stem))
+      const head = listed.length === 0 ? "" : `${imports(listed, "../")}\n\n`
+      files.set(
+        perBlockList(folder, need),
+        `${head}${record(
+          `export const ${need} = `,
+          listed.map(({ name, ident }) => [name, ident]),
+        )}\n`,
+      )
+    }
   }
   const parts = partsIn(root).map((stem) => ({ stem, ident: camelCase(stem) }))
   files.set(

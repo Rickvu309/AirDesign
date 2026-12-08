@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
 import { partVariablesByName } from "./part-variables.js"
 import { parts } from "./parts/list.js"
+import { fixtures } from "./testing/fixtures/index.js"
 import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
 
 const moduleFiles = (folder: string) =>
@@ -109,6 +110,17 @@ describe("block registration", () => {
       file.replace(/\.json$/, ""),
     )
     expect(Object.keys(partVariablesByName).toSorted()).toEqual(files.toSorted())
+  })
+
+  it("lists every block fixture file under its block's name", async () => {
+    const listed = new Set<unknown>(Object.values(fixtures))
+    const names = new Set(definitions.map(({ name }) => name))
+    const unlisted = (await exportsOf("./testing/fixtures/"))
+      .filter(({ value }) => typeof value === "object" && value !== null && !Array.isArray(value) && !listed.has(value))
+      .filter(({ value }) => typeof value !== "function")
+      .map(({ file }) => `src/${file} is in no list in src/testing/fixtures/by-need/; run pnpm regen`)
+    expect(unlisted).toEqual([])
+    expect(Object.keys(fixtures).filter((name) => !names.has(name))).toEqual([])
   })
 
   it.each(Object.entries(listedMeasures))("keeps the %s measures in name order", (_, listed) => {

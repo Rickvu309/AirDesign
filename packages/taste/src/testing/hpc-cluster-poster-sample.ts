@@ -1,4 +1,4 @@
-import type { Sample } from "./fixture-variants.js"
+import type { Sample } from "./fixture.js"
 
 const role = (name: string, type: string, technology: string, does: string, icon: string) => ({
   name,

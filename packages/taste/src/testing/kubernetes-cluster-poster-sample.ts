@@ -1,4 +1,4 @@
-import type { Sample } from "./fixture-variants.js"
+import type { Sample } from "./fixture.js"
 
 const workload = (name: string, kind: string, namespace: string, pool: string, replicas: string, label: string) => ({
   name,

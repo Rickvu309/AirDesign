@@ -9,6 +9,7 @@ import {
   blockFolder,
   blockNames,
   catalogStale,
+  fixtureFolder,
   measureFolder,
   partFolder,
   partVariableFolder,
@@ -46,9 +47,15 @@ test("a new block file is listed under its need and its name kept after one writ
     writeCatalog(root)
     write(`${blockFolder}/thirty-sixty-ninety.ts`, block("thirtySixtyNinety", "30-60-90", "plan"))
     write(`${measureFolder}/thirty-sixty-ninety.ts`, `export const thirtySixtyNinety = {}\n`)
+    write(`${fixtureFolder}/thirty-sixty-ninety.ts`, `export const thirtySixtyNinety = {}\n`)
     assert.deepEqual(
       catalogStale(root).map(({ file }) => file),
-      [`${blockFolder}/by-need/plan.ts`, `${measureFolder}/by-need/plan.ts`, blockNames],
+      [
+        `${blockFolder}/by-need/plan.ts`,
+        `${measureFolder}/by-need/plan.ts`,
+        `${fixtureFolder}/by-need/plan.ts`,
+        blockNames,
+      ],
     )
     writeCatalog(root)
     assert.equal(

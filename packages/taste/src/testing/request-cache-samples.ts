@@ -1,4 +1,4 @@
-import type { Sample } from "./fixture-variants.js"
+import type { Sample } from "./fixture.js"
 
 export const requestCacheSamples: Readonly<Record<string, Sample>> = {
   "cache-pattern": { title: "A catalogue hit skips PostgreSQL" },

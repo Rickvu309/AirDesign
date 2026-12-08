@@ -6,9 +6,10 @@ const taste = "packages/taste/"
 const sources = `${taste}src/`
 const registry = `${sources}blocks/by-need/`
 const measures = `${sources}testing/measures/`
+const fixtures = `${sources}testing/fixtures/`
 const card = /^packages\/taste\/files\/cards\/([\w-]+)\.json$/
 const blockPaths = [
-  /^packages\/taste\/src\/(?:blocks|testing\/measures)\/([\w-]+)\.ts$/,
+  /^packages\/taste\/src\/(?:blocks|testing\/measures|testing\/fixtures)\/([\w-]+)\.ts$/,
   card,
   /^packages\/taste\/files\/verdicts\/([\w-]+)\/[^/]+\.json$/,
 ]
@@ -38,6 +39,7 @@ export const blockScopeFor = (root, changed) => {
       ([file, source]) =>
         file !== `${registry}${need}.ts` &&
         file !== `${measures}by-need/${need}.ts` &&
+        file !== `${fixtures}by-need/${need}.ts` &&
         !file.endsWith(".test.ts") &&
         reference.test(source),
     )
