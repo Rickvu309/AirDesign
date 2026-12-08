@@ -33,7 +33,7 @@ type Drawn = {
   readonly host?: true
 }
 type Resolve = (value: unknown) => unknown
-type Count = { layers: number; bytes: number; reads?: string[] | undefined }
+type Count = { layers: number; bytes: number; reads?: string[] | undefined; keys?: Map<string, () => Fed> }
 type Row = { readonly list: string; readonly index: number; readonly item: unknown; readonly key: string }
 
 type Scope = {
@@ -355,6 +355,12 @@ function rows(node: RepeatNode, scope: Scope, field: string): readonly Drawn[] {
     if (seen.has(key)) blame(rowFed(scope, row, true), at(field, "$repeat"), { code: "distinct" })
     seen.add(key)
     const keyed = `${scope.site}${node.$repeat}:${key}`
+    const met = scope.count.keys?.get(keyed)
+    if (met !== undefined) {
+      const fed = rowFed(scope, row, true)
+      blame(fed.length > 0 ? fed : met(), at(field, "$repeat"), { code: "distinct" })
+    }
+    scope.count.keys?.set(keyed, () => rowFed(scope, row, true))
     const drawn = expandNode(node.node, { ...scope, row, site: `${keyed}/` }, at(field, "node"))
     if (drawn.length === 0) counted(scope)
     return drawn.map((each): Drawn => ({ ...each, layer: { ...each.layer, key: keyed }, row: true }))
@@ -385,7 +391,7 @@ export function expand(
       parts,
       resolve,
       chain: [read.definition],
-      count: { layers: 0, bytes: 0 },
+      count: { layers: 0, bytes: 0, keys: new Map() },
       site: "",
     }
     const layer = expandNode(read.root, scope, "root")[0]!.layer
