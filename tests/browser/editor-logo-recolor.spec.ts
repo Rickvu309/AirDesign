@@ -1,10 +1,10 @@
 import { writeFile } from "node:fs/promises"
-import { expect, type Page } from "@playwright/test"
+import { expect, type Page, type Route } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { slideColors } from "../../packages/doom/src/testing/picture-card-art.ts"
-import { test, type Stack } from "./api-stack"
+import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { picker } from "./design-panel"
 import {
   clickSlide,
@@ -129,6 +129,55 @@ test("a logo recolored from the design panel paints in a template colour, and it
   offline = false
   await page.evaluate(() => window.dispatchEvent(new Event("online")))
   await expect.poll(() => recolorOf(stack, opened, logo), { timeout: 45_000 }).toBeUndefined()
+})
+
+test("a press on Recolor opens the picker when the logo's picture arrives during the press", async ({
+  page,
+  context,
+  stack,
+  browser,
+}) => {
+  await serveOriginals(page, stack.originals)
+  const opened = await openEditor(page, context, stack)
+  await pick(page, "svg-multi-colour-art.svg")
+  await expect(pictures(page)).toHaveCount(1)
+  const [logo] = await pictureIds(page)
+  if (logo === undefined) throw new Error("no logo")
+  await expect.poll(async () => (await savedNode(stack, opened, logo))?.type).toBe("shape")
+
+  const fresh = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
+  const other = await fresh.newPage()
+  await signInBrowser(fresh, opened.cookie)
+  await forward(other, stack)
+  await serveOriginals(other, stack.originals)
+  const held: Route[] = []
+  await other.route(
+    (url) => url.pathname === "/decks/media",
+    (route) => {
+      held.push(route)
+    },
+  )
+  await other.goto(`/s/${opened.deck}`)
+  await other.locator("[data-editor-ready]").waitFor()
+  await other.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
+  await selectAt(other, stack, opened, logo)
+  const pictureCopy = await panelCopy()
+  const recolor = other
+    .getByRole("group", { name: pictureCopy.recolor, exact: true })
+    .getByRole("button", { name: new RegExp(`^${pictureCopy.recolor}`) })
+  await expect(recolor).toBeVisible()
+  await expect.poll(() => held.length).toBeGreaterThan(0)
+  const at = await recolor.boundingBox()
+  if (at === null) throw new Error("no recolor")
+  await other.mouse.move(at.x + at.width / 2, at.y + at.height / 2)
+  await other.mouse.down()
+  await other.unroute((url) => url.pathname === "/decks/media")
+  for (const route of held.splice(0)) await route.fallback()
+  await expect(other.locator("[data-picture-preview] img")).toBeVisible()
+  await expect(other.locator("[data-brand-color]")).toBeVisible()
+  await other.mouse.up()
+  await expect(picker(other)).toBeVisible()
+  await fresh.close()
 })
 
 test("an opaque logo lands in a light card on a dark slide, and a see-through logo lands alone", async ({

@@ -223,6 +223,7 @@ export function ElementDesign({
   palette,
   onChange,
   picture = null,
+  afterPicture = null,
   titleActions,
   afterTitle = null,
   afterAlignment = null,
@@ -232,6 +233,7 @@ export function ElementDesign({
 }: {
   model: PanelModel
   picture?: ReactNode
+  afterPicture?: ReactNode
   titleActions?: ReactNode
   afterTitle?: ReactNode
   afterAlignment?: ReactNode
@@ -291,6 +293,7 @@ export function ElementDesign({
               )}
               {picture}
               <SectionStrips strips={section.strips} palette={palette} onChange={onChange} />
+              {afterPicture}
             </DesignSection>
           )
         if (section.label === null)
