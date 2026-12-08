@@ -15,6 +15,7 @@ export const hardTexts: Axis = [
   "first line\nsecond line",
   "first\rsecond",
   "first second",
+  "first\u2029second",
   "Launch 🚀 day 👩‍👩‍👧 now",
   "مرحبا بالعالم الجديد",
   "Café résumé",
