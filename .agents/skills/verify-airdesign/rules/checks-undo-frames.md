@@ -56,4 +56,4 @@ This copies Figma, where each Ctrl+Z takes back one step: the other tab deletes 
 - `OneStepAtATime`: an undo that brings P back shows K only when the delete of P hid it or an undo put K back since.
 - `NeverLosesALayer`: when P comes back, a K the person deleted still has the person's step that brings it back.
 
-Leaves out: an inverse delivered before the remote delete or after its undo, redo and frames above P (undo-deleted-frames), and agent runs; `packages/doom/src/model/parent-landing.test.ts` covers the landing cases.
+Leaves out: an inverse delivered before the remote delete or after its undo, redo and frames above P (undo-deleted-frames), and agent runs; `packages/doom/src/tests/parent-landing.test.ts` covers the landing cases.
