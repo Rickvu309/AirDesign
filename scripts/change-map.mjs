@@ -19,7 +19,15 @@ const runsEverything = [
   /^\.npmrc$/,
   /^tsconfig(\.base)?\.json$/,
   /^\.github\//,
-  /^scripts\/(check|check-steps|change-map|browser-change-map|spec-seconds|workspace-packages)\.mjs$/,
+]
+
+const runsEverythingScripts = [
+  "scripts/check.mjs",
+  "scripts/check-steps.mjs",
+  "scripts/change-map.mjs",
+  "scripts/browser-change-map.mjs",
+  "scripts/spec-seconds.mjs",
+  "scripts/workspace-packages.mjs",
 ]
 
 const pdfSpecs = [
@@ -33,7 +41,8 @@ const sharedTestSetup = ["vitest.config.mts"]
 
 const inert = [/^\.claude\//]
 
-const readByChecks = [/\.md$/, /^metrics\.json$/, /^scripts\/spec-sync\.mjs$/]
+const readByChecks = [/\.md$/, /^metrics\.json$/]
+const readByChecksScripts = ["scripts/spec-sync.mjs"]
 
 const sourceOnly = [/^\.gitignore$/, /^\.oxfmtrc\.json$/, /^\.railway\//]
 
@@ -46,7 +55,7 @@ const servedBy = {
 const code = /\.(mjs|js|cjs|ts|tsx|mts)$/
 const testFile = /\.test\.(ts|tsx|mjs|mts)$/
 const testOrSpec = /\.(test|spec)\.(ts|tsx|mjs|mts)$/
-const scriptTest = /^scripts\/[^/]+\.test\.mjs$/
+const scriptTest = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs$/
 const unitNode = (dir) => `unit:${dir}/`
 const goneNode = (file) => `gone:${file.replace(/\.(mjs|js|cjs|ts|tsx|mts)$/, "").replace(/\/index$/, "")}`
 
@@ -147,7 +156,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
   const turnOn = (part, file) => parts.has(part) || parts.set(part, file)
   for (const file of changed) {
     if (inert.some((pattern) => pattern.test(file))) continue
-    if (runsEverything.some((pattern) => pattern.test(file)))
+    if (runsEverything.some((pattern) => pattern.test(file)) || runsEverythingScripts.includes(file))
       return runEverything(`${file} changes how every part runs`, readers)
     if (setup.has(file)) return runEverything(`${file} is shared test setup`, readers)
     turnOn("source", file)
@@ -156,7 +165,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
     const gone = goneNode(file)
     if (pdfSpecs.includes(file) || file === "scripts/pdf-check.mjs" || file === "scripts/pdf-sample.mjs")
       turnOn("pdf", file)
-    if (readByChecks.some((pattern) => pattern.test(file))) {
+    if (readByChecks.some((pattern) => pattern.test(file)) || readByChecksScripts.includes(file)) {
       turnOn("scripts", file)
       if (!shipped(file, graph.packages)) continue
     }

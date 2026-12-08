@@ -14,7 +14,7 @@ import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-bloc
 import { timeMetric } from "./metrics.mjs"
 import { unrecordedSeconds } from "./spec-seconds.mjs"
 import { firstUnitTimings } from "./timings.mjs"
-import { importGraph, scriptTestsReached } from "./reached-script-tests.mjs"
+import { importGraph, scriptFolders, scriptTestsReached } from "./reached-script-tests.mjs"
 import { importsOf, relatedTestsOf, vitestScopes } from "./related-tests.mjs"
 import { readUnitSeconds, testFilesByProject, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
@@ -265,15 +265,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const changed = changedFiles(root, base, { untracked: true })
         const { map, files: tests, reach } = await selectLocalUnitTests({ folderRoot: root, base, changed, graph })
         left = ciAlsoRuns(map, tests.length, reach)
-        const scripts = importGraph(root, new Set(worktreeFiles(root)), "scripts", /\.mjs$/)
-        const tooling = map.parts.scripts
-          ? [
-              ...new Set([
-                ...scriptTestsReached(changed, scripts, graph.reads).files,
-                ...worktreeFiles(root, [":(glob)tooling/*/*.test.mjs"]),
-              ]),
-            ].sort()
-          : []
+        const tracked = new Set(worktreeFiles(root))
+        const scripts = Object.assign(
+          {},
+          ...scriptFolders(tracked).map((folder) => importGraph(root, tracked, folder, /\.mjs$/)),
+        )
+        const tooling = map.parts.scripts ? scriptTestsReached(changed, scripts, graph.reads).files : []
         const packages = packagesFor(changed)
         console.log(
           `gate: ${String(changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by scripts/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,

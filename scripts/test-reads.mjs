@@ -14,7 +14,7 @@ const readsTheScanMisses = {
 }
 const missedReadsOf = (test) =>
   Object.entries(readsTheScanMisses).flatMap(([reader, reads]) => (test.startsWith(reader) ? reads : []))
-const importedScript = /^scripts\/[^/]+\.mjs$/
+const importedScript = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/
 const testOrSpec = /\.(test|spec)\.[a-z]+$/
 const withExtension = /\.[a-z]+$/i
 const packageOf = (file) => /^(?:apps|packages)\/[^/]+\//.exec(file)?.[0]

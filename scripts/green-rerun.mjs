@@ -7,7 +7,7 @@ import { replayVariable } from "./property-seed.mjs"
 import { cleanEnvironment } from "./test-environment.mjs"
 
 const harness = ["scripts/property-count.mjs", "scripts/property-seed.mjs"]
-const toolingTest = /^(?:scripts\/[^/]+\.test\.mjs|tooling\/.+\.js)$/
+const toolingTest = /^(?:(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs|tooling\/.+\.js)$/
 const browserSpec = /^tests\/browser\//
 const journeySpec = /^tests\/journeys\//
 const wholeFile = "(the whole file)"
