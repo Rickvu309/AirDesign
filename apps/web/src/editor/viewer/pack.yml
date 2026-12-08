@@ -1,0 +1,24 @@
+layer: feature
+dependencies:
+  [
+    apps/web/src/components,
+    apps/web/src/copy,
+    apps/web/src/editing,
+    apps/web/src/editor/deck-session,
+    apps/web/src/editor/slide-list,
+    apps/web/src/lib,
+    apps/web/src/present,
+    packages/doom#runtime,
+    packages/doom#testing,
+  ]
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    deck-present.tsx: [DeckPresentLayer, useDeckPresent]
+    guest-deck.ts: [GuestDeck, readGuestDeck]
+    shared-deck-page.tsx: [SharedDeckPage]
+    slide-frame.ts: [slideFrame]
+    view-only.tsx: [ViewOnlyMark, ViewedSidebar, ViewedSlide, useViewOnly]
+max_public_names: 15
+max_lines: 500

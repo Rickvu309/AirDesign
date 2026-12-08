@@ -5,10 +5,10 @@ import { fitWidth, slideTop, type SlideSize } from "@/editing/canvas-zoom"
 import { editorCopy } from "@/copy/editor-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
-import { SlideSidebar, type SlideStrip } from "./slide-list/index"
+import { SlideSidebar, type SlideStrip } from "../slide-list/index"
 import { slideFrame } from "./slide-frame"
-import { Thumb } from "./deck-session/index"
-import { useSlideLive, type EditorClient } from "./deck-session/index"
+import { Thumb } from "../deck-session/index"
+import { useSlideLive, type EditorClient } from "../deck-session/index"
 
 export function useViewOnly(client: Pick<EditorClient, "role" | "lost" | "subscribe">, forced?: boolean) {
   const role = useSyncExternalStore(client.subscribe, client.role)

@@ -19,6 +19,7 @@ dependencies:
     apps/web/src/editor/text,
     apps/web/src/editor/design-panel,
     apps/web/src/editor/slide-list,
+    apps/web/src/editor/viewer,
   ]
 public:
   - editor.tsx
