@@ -162,6 +162,18 @@ describe("a change to what judges it", () => {
       'package.json changes the "check:boundaries" script a box runs',
     ],
     [
+      "the script a box runs, moved and pointed at another file",
+      () => {
+        mkdirSync(path.join(repo, "tooling/boundaries"), { recursive: true })
+        git("mv", "scripts/check-boundaries.mjs", "tooling/boundaries/check-boundaries.mjs")
+        write(
+          "package.json",
+          pkg((read) => ({ ...read, scripts: { ...read.scripts, "check:boundaries": "node scripts/other.mjs" } })),
+        )
+      },
+      'package.json changes the "check:boundaries" script a box runs',
+    ],
+    [
       "the locked skiair",
       () => write("pnpm-lock.yaml", lock({ skiair: "zzz" })),
       "pnpm-lock.yaml changes the locked ts-packwerk or skiair",
@@ -212,6 +224,20 @@ describe("a change to what judges it", () => {
         write(
           ".agents/skills/verify-airdesign/bin/prove.mjs",
           proveAt("tooling/land/land-pull.mjs", "tooling/gate/gate.mjs"),
+        )
+      },
+    ],
+    [
+      "the script a box runs, repointed at the file it ran before the move",
+      () => {
+        mkdirSync(path.join(repo, "tooling/boundaries"), { recursive: true })
+        git("mv", "scripts/check-boundaries.mjs", "tooling/boundaries/check-boundaries.mjs")
+        write(
+          "package.json",
+          pkg((read) => ({
+            ...read,
+            scripts: { ...read.scripts, "check:boundaries": "node tooling/boundaries/check-boundaries.mjs" },
+          })),
         )
       },
     ],

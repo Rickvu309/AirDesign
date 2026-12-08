@@ -123,7 +123,8 @@ export const selfEdit = ({ repo, fork }) => {
           .filter(inFolders)
           .flatMap((judge) => scriptsNamed(readFileSync(path.join(repo, judge), "utf8"), scripts)),
       )
-      const script = [...named].find((name) => basePackage.scripts?.[name] !== scripts[name])
+      const followed = (name) => rewritten(basePackage.scripts?.[name] ?? "", file, moves) === scripts[name]
+      const script = [...named].find((name) => basePackage.scripts?.[name] !== scripts[name] && !followed(name))
       if (script !== undefined) return `package.json changes the "${script}" script a box runs`
     }
     if (file === lockfile && lockBlocks(at(fork, file)) !== lockBlocks(at("HEAD", file)))
