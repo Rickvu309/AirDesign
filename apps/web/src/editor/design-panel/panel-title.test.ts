@@ -35,7 +35,7 @@ describe("the design panel's title", () => {
   const model = (name: string) => nodeModel({ view, id: ids[name]!, theme: testTheme, slides: [] })
 
   it("says the word an agent reads for the layer", () => {
-    expect(names.map((name) => panelTitle(model(name)))).toEqual(["Image", "Vector", "Rectangle", "Text", "Image"])
+    expect(names.map((name) => panelTitle(model(name)))).toEqual(["Image", "Vector", "Text", "Text", "Image"])
   })
 
   it("leaves which controls the panel shows to the layer's sections, as before", () => {

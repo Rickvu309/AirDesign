@@ -234,6 +234,7 @@ export const airaCopy = {
   keptKinds: {
     text: "a text layer",
     shape: "a shape",
+    path: "a vector",
     picture: "an image",
     icon: "an icon",
     connector: "a line",
