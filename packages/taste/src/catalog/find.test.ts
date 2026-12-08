@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest"
 
 import { needs } from "../families/kit/needs.js"
 import { jobEvidence, slideJobDescriptions } from "../families/kit/slide-jobs.js"
+import { blockDefinitions } from "./block-names.js"
+import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
-import { closeOf, findIndex, findScored, purposes, queryLength, wordsOf } from "./find.js"
+import { closeOf, examplesOf, findIndex, findScored, purposes, queryLength, wordsOf } from "./find.js"
 
 describe("find's index", () => {
   it("gives every unit a line on what it is for and words beyond its name", () => {
@@ -65,9 +67,40 @@ describe("find's index", () => {
     expect(names(long)).toEqual(names(long.slice(0, queryLength)))
   })
 
-  it("counts the leading hits that score close to the first, and every hit when the first covers little of the ask", () => {
+  it("counts the leading hits that score close to the first, and none when the first covers under half the ask", () => {
     expect(closeOf(findScored("funnel with stages").slice(0, 5))).toBe(1)
-    expect(closeOf(findScored("waterfal chart of profit").slice(0, 5))).toBe(5)
+    const weak = findScored("a crossword puzzle about our revenue").slice(0, 5)
+    expect(weak[0]!.coverage).toBeLessThan(0.5)
+    expect(closeOf(weak)).toBe(0)
+  })
+
+  it("gives every block three asks in a person's words, none naming the block and none given to two blocks", () => {
+    const given = new Map<string, string[]>()
+    const problems = [...blockDefinitions.keys()].flatMap((block) => {
+      const asks = examplesOf(block)
+      for (const ask of asks) given.set(ask.toLowerCase(), [...(given.get(ask.toLowerCase()) ?? []), block])
+      const named = new RegExp(`\\b${block.replaceAll("-", "[- ]")}\\b`, "i")
+      return [
+        ...(asks.length === 3
+          ? []
+          : [
+              `${block} has ${String(asks.length)} asks in find-examples.json: write three a person would give an agent when ${block} is the right answer, each in their own words, under 15 words, without the block's name`,
+            ]),
+        ...asks.filter((ask) => named.test(ask)).map((ask) => `${block}: "${ask}" says the block's name`),
+      ]
+    })
+    const shared = [...given].flatMap(([ask, blocks]) =>
+      blocks.length > 1 ? [`"${ask}" is given to ${blocks.join(" and ")}`] : [],
+    )
+    const stray = Object.keys(findExamples).flatMap((block) =>
+      blockDefinitions.has(block) ? [] : [`${block} in find-examples.json names no block`],
+    )
+    expect([...problems, ...shared, ...stray]).toEqual([])
+  })
+
+  it("keeps a piece's size beside what it is for", () => {
+    const cover = findIndex().units.find(({ unit }) => unit.name === "kit/logo-cover")!.unit
+    expect(cover.size).toBe("1440 by 600")
   })
 
   it("keeps a piece's placement in what it is for", () => {

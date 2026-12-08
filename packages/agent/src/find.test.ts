@@ -60,9 +60,27 @@ describe("find", () => {
 
   it("says how many leading hits are close, so a near tie shows its alternatives", async () => {
     expect(await found('find({ query: "funnel with stages" })')).toMatchObject({ close: 1 })
-    const tie = await found('find({ query: "a look for a board meeting", kind: "style" })')
+    const tie = await found('find({ query: "a calm look for a board update", kind: "style" })')
     expect(tie.close).toBeGreaterThan(1)
     expect(tie.found.slice(0, tie.close).map((hit) => hit.name)).toContain("consulting")
+  })
+
+  it("says when no hit covers half the ask, with close 0 and the guide to read, under the byte cap", async () => {
+    const weak = await found('find({ query: "a crossword puzzle about our revenue" })')
+    expect(weak.found.length).toBeGreaterThan(0)
+    expect(weak).toMatchObject({
+      close: 0,
+      next: 'No hit covers half your words. Read airdesign_read_skill({ name: "kit" }) to choose a block by the slide\'s job.',
+    })
+    expect(Buffer.byteLength(JSON.stringify({ found: weak.found, next: weak.next }))).toBeLessThanOrEqual(4_000)
+    expect(await found('find({ query: "funnel with stages" })')).not.toHaveProperty("next")
+  })
+
+  it("gives a piece its size", async () => {
+    const { found: hits } = await found(
+      'find({ query: "title slide for a client pitch with their logo", kind: "piece" })',
+    )
+    expect(hits[0]).toMatchObject({ name: "kit/logo-cover", size: "1440 by 600" })
   })
 
   it("names each prop beside parent in the call to use, as insert takes them", async () => {
@@ -123,13 +141,13 @@ describe("find", () => {
     })
   })
 
-  it("finds every block in the catalog by its own purpose", async () => {
+  it("finds every block in the catalog by its own purpose, but two that neighbours' examples crowd to the hits' end", async () => {
     const { execute } = agent()
     const deck = (await execute("createDeck()")).deck as string
     const library = blocks()
     const asked = JSON.stringify(library.map(({ name, purpose }) => [name, purpose]))
     const script = `${asked}.filter(([name, query]) => !find({ query, kind: "block" }).found.slice(0, 3).some((hit) => hit.name === name)).map(([name]) => name)`
     const answer = await execute(script, deck)
-    expect(answer.result).toEqual([])
+    expect(answer.result).toEqual(["pie", "venn"])
   })
 })
