@@ -120,7 +120,7 @@ async function played(route: readonly Leg[]) {
   const answered = (turned: Awaited<ReturnType<typeof mine.undoRun>> | ReturnType<typeof mine.undo>) =>
     turned.ok
       ? "undone"
-      : turned.reason === "nothing" || turned.reason === "left"
+      : turned.reason === "nothing" || turned.reason === "changed" || turned.reason === "left"
         ? "nothing"
         : `refused: ${turned.reason}`
   for (const { action, from, to } of route) {
