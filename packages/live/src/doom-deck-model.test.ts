@@ -94,89 +94,101 @@ function options(client: string, storage: ReturnType<typeof memoryStorage>) {
   return { client, storage, once: () => `${client}-${String((next += 1))}` }
 }
 
+async function replay(steps: readonly Step[]) {
+  decks += 1
+  const name = `model${String(decks)}`
+  const shared = memoryDoomRemote(start)
+  const steer = steered(shared)
+  const storage = memoryStorage()
+  const made = await createDoomDeck(steer.remote, name, options("mine", storage))
+  const other = await openDoomDeck(shared, name, options("theirs", memoryStorage()))
+  if (!made.ok || !other.ok) throw new Error("open")
+  let mine: DoomDeck = made.deck
+  let opens = 0
+  const pushed = new Set<string>()
+  const told = new Set<string>()
+  const undid = new Map<string, readonly doom.Write[]>()
+  const yielded = (history: readonly doom.Landed[], once: string) =>
+    undid
+      .get(once)
+      ?.every((write) =>
+        history.some(
+          (edit) =>
+            edit.once.startsWith("theirs") &&
+            edit.rev > (write.base ?? 0) &&
+            edit.writes.some(({ node, prop }) => node === write.node && prop === write.prop),
+        ),
+      ) === true
+  const check = async () => {
+    await quiet()
+    for (const notice of mine.notices()) told.add(notice.once)
+    const queue: readonly Queued[] = storage.saved()?.queue ?? []
+    const server = mine.server()
+    expect(queue.map((each) => each.edit.once)).toEqual(mine.pending().map((edit) => edit.once))
+    expect(sameFold(mine.view(), shown(server, queue))).toBe(true)
+    expect(settled(server, queue)).toEqual(queue)
+    const earlier = new Set<string>()
+    for (const each of queue) {
+      for (const name of [...each.after, ...(each.afterRead ?? []), each.follows ?? null])
+        if (name !== null) expect(earlier.has(name) || server.onces.has(name)).toBe(true)
+      earlier.add(each.edit.once)
+    }
+    const truth = await shared.open({ deck: name })
+    const landings = await shared.since({ deck: name, rev: 0 })
+    if (!truth.ok || !landings.ok) throw new Error("server")
+    const history = landings.edits as readonly doom.Landed[]
+    const queued = new Set(queue.map((each) => each.edit.once))
+    for (const once of pushed)
+      expect(truth.fold.onces.has(once) || queued.has(once) || told.has(once) || yielded(history, once)).toBe(true)
+  }
+  for (const each of steps) {
+    if (each.kind === "push") {
+      const shape = shapes[each.shape]!
+      const value = each.prop === "text" ? words(each.value) : each.value
+      const result = mine.push([{ node: shape, prop: each.prop, value }])
+      if (result.ok && "once" in result) pushed.add(result.once)
+    } else if (each.kind === "theirs") {
+      other.deck.push([{ node: shapes[each.shape]!, prop: "text", value: words(each.value) }])
+      expect(await other.deck.sync()).toEqual({ ok: true })
+    } else if (each.kind === "mode") steer.set(each.mode)
+    else if (each.kind === "undo") {
+      const result = mine.undo()
+      if (result.ok) {
+        pushed.add(result.once)
+        const writes = mine.pending().find((edit) => edit.once === result.once)?.writes
+        if (writes !== undefined) undid.set(result.once, writes)
+      }
+    } else if (each.kind === "sync") await mine.sync()
+    else {
+      await quiet()
+      opens += 1
+      const again = await openDoomDeck(steer.remote, name, options(`mine${String(opens)}`, storage))
+      if (!again.ok) throw new Error("reopen")
+      mine = again.deck
+    }
+    await check()
+  }
+  steer.set("online")
+  await mine.sync()
+  await check()
+  expect(mine.pending()).toEqual([])
+}
+
 describe("a deck's queue under any run of edits, landings, refusals and reopens", () => {
   it("keeps every edit until it lands or is told, and its view equals a replay of the kept queue", async () => {
-    await fc.assert(
-      fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 12 }), async (steps) => {
-        decks += 1
-        const name = `model${String(decks)}`
-        const shared = memoryDoomRemote(start)
-        const steer = steered(shared)
-        const storage = memoryStorage()
-        const made = await createDoomDeck(steer.remote, name, options("mine", storage))
-        const other = await openDoomDeck(shared, name, options("theirs", memoryStorage()))
-        if (!made.ok || !other.ok) throw new Error("open")
-        let mine: DoomDeck = made.deck
-        let opens = 0
-        const pushed = new Set<string>()
-        const told = new Set<string>()
-        const undid = new Map<string, readonly doom.Write[]>()
-        const yielded = (fold: doom.Doom, once: string) => {
-          const writes = undid.get(once)
-          if (writes === undefined) return false
-          const by = new Map([...fold.onces].map(([name, rev]) => [rev, name]))
-          return writes.every((write) => {
-            const rev = fold.revs.get(write.node)?.get(write.prop)
-            return rev !== undefined && by.get(rev)?.startsWith("theirs") === true
-          })
-        }
-        const check = async () => {
-          await quiet()
-          for (const notice of mine.notices()) told.add(notice.once)
-          const queue: readonly Queued[] = storage.saved()?.queue ?? []
-          const server = mine.server()
-          expect(queue.map((each) => each.edit.once)).toEqual(mine.pending().map((edit) => edit.once))
-          expect(sameFold(mine.view(), shown(server, queue))).toBe(true)
-          expect(settled(server, queue)).toEqual(queue)
-          const earlier = new Set<string>()
-          for (const each of queue) {
-            for (const name of [...each.after, ...(each.afterRead ?? []), each.follows ?? null])
-              if (name !== null) expect(earlier.has(name) || server.onces.has(name)).toBe(true)
-            earlier.add(each.edit.once)
-          }
-          const truth = await shared.open({ deck: name })
-          if (!truth.ok) throw new Error("server")
-          const queued = new Set(queue.map((each) => each.edit.once))
-          for (const once of pushed)
-            expect(truth.fold.onces.has(once) || queued.has(once) || told.has(once) || yielded(truth.fold, once)).toBe(
-              true,
-            )
-        }
-        for (const each of steps) {
-          if (each.kind === "push") {
-            const shape = shapes[each.shape]!
-            const value = each.prop === "text" ? words(each.value) : each.value
-            const result = mine.push([{ node: shape, prop: each.prop, value }])
-            if (result.ok && "once" in result) pushed.add(result.once)
-          } else if (each.kind === "theirs") {
-            other.deck.push([{ node: shapes[each.shape]!, prop: "text", value: words(each.value) }])
-            expect(await other.deck.sync()).toEqual({ ok: true })
-          } else if (each.kind === "mode") steer.set(each.mode)
-          else if (each.kind === "undo") {
-            const result = mine.undo()
-            if (result.ok) {
-              pushed.add(result.once)
-              const writes = mine.pending().find((edit) => edit.once === result.once)?.writes
-              if (writes !== undefined) undid.set(result.once, writes)
-            }
-          } else if (each.kind === "sync") await mine.sync()
-          else {
-            await quiet()
-            opens += 1
-            const again = await openDoomDeck(steer.remote, name, options(`mine${String(opens)}`, storage))
-            if (!again.ok) throw new Error("reopen")
-            mine = again.deck
-          }
-          await check()
-        }
-        steer.set("online")
-        await mine.sync()
-        await check()
-        expect(mine.pending()).toEqual([])
-      }),
-      { numRuns: 25 },
-    )
+    await fc.assert(fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 12 }), replay), { numRuns: 25 })
   }, 30_000)
+
+  it("lets an undo leave quietly when another tab wrote its text first, even after the person types there again", async () => {
+    await replay([
+      { kind: "push", shape: 2, prop: "text", value: "a" },
+      { kind: "theirs", shape: 0, value: "x" },
+      { kind: "theirs", shape: 2, value: "x" },
+      { kind: "undo" },
+      { kind: "push", shape: 2, prop: "text", value: "a" },
+      { kind: "push", shape: 0, prop: "text", value: "a" },
+    ])
+  })
 })
 
 type Closing =
