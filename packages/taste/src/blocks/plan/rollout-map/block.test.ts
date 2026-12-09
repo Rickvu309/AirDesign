@@ -51,18 +51,19 @@ describe("rollout map", () => {
       }
     }
   })
-  it("names all twelve regions and keys the planned phases separately from dates to confirm", () => {
+  it("names all twelve regions with their phase in place and keys each phase's date separately from dates to confirm", () => {
     const layers = layersOf("rollout-map", theme, format)
     expect(layers.filter(({ name }) => name.startsWith("Region: "))).toHaveLength(12)
     expect(layers.filter(({ name }) => name.startsWith("Region label: "))).toHaveLength(12)
     expect(layers.filter(({ name }) => name.startsWith("Phase key range ")).map(({ chars }) => chars)).toEqual([
-      "Phase 1 · Mar 2027",
-      "Phase 2 · Jun 2027",
-      "Phase 3 · Sep 2027",
-      "Phase 4 · Dec 2027",
+      "Phase 1, Mar 2027",
+      "Phase 2, Jun 2027",
+      "Phase 3, Sep 2027",
+      "Phase 4, Dec 2027",
     ])
-    expect(layers.find(({ name }) => name === "Phase key coverage")?.chars).toBe("– Date to confirm")
-    expect(layers.find(({ name }) => name === "Region label: TLN")?.chars).toBe("Northern Ireland · –")
+    expect(layers.find(({ name }) => name === "Phase key coverage")?.chars).toBe("Date to confirm")
+    expect(layers.find(({ name }) => name === "Region label: TLN")?.chars).toBe("Northern Ireland, to confirm")
+    expect(layers.find(({ name }) => name === "Region label: TLM")?.chars).toBe("Scotland, phase 4")
   })
 
   it("refuses two rollout regions, more than twelve regions or more than five phases with advice", () => {
@@ -109,7 +110,7 @@ describe("rollout map", () => {
       return typeof props === "object" ? props : undefined
     }
     const phase = byName("Phase key range 2")
-    expect(phase).toMatchObject({ text: { chars: "Phase 2 · Date to confirm" } })
+    expect(phase).toMatchObject({ text: { chars: "Phase 2, date to confirm" } })
     const phaseSwatch = byName("Phase key swatch 2")
     expect(byName("Region: North West (England) (TLD)")?.fills).toEqual(phaseSwatch?.fills)
     const missingRegion = byName("Region: East (England) (TLH)")

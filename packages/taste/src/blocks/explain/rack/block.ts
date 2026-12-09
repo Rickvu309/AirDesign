@@ -239,10 +239,8 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
   }
 }
 
-const keyEntries: Readonly<Record<Look, LegendEntry>> = {
-  device: { part: "heat-cell", props: looks.device, words: "Installed device" },
+const keyEntries: Readonly<Record<"filler" | "empty", LegendEntry>> = {
   filler: { part: "heat-cell", props: looks.filler, words: "Filler panel" },
-  reserved: { part: "swatch", props: { mark: "group" }, words: "Reserved units" },
   empty: { part: "text", key: "Blank", words: "Empty units" },
 }
 
@@ -283,9 +281,7 @@ export const rack = defineBlock({
         "legend",
         {
           name: "Key",
-          entries: (["device", "filler", "reserved", "empty"] as const)
-            .filter((look) => used.has(look))
-            .map((look) => keyEntries[look]),
+          entries: (["filler", "empty"] as const).filter((look) => used.has(look)).map((look) => keyEntries[look]),
           flow: "column",
           sampleSize: "cell",
         },

@@ -3,9 +3,12 @@ import { originBox, plotFrame, rowFrame, type TemplateNode } from "../../tree/in
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 
+const markLean = 0.15
+
 export function markShare(ratio: number, squareShare = 1, roomRatio = 2): { readonly w: number; readonly h: number } {
-  const w = (squareShare * Math.sqrt(ratio)) / roomRatio
-  const h = squareShare / Math.sqrt(ratio)
+  const lean = Math.min(1, (ratio / roomRatio ** 2) ** markLean)
+  const w = (lean * squareShare * Math.sqrt(ratio)) / roomRatio
+  const h = (lean * squareShare) / Math.sqrt(ratio)
   const shrink = Math.min(1, 1 / w, 1 / h)
   return { w: w * shrink, h: h * shrink }
 }

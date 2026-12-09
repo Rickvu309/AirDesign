@@ -199,7 +199,7 @@ function siteKey(name: string, site: string, width: `{${string}}`, gap: `{${stri
     rowFrame("Pin swatch", { box: { ...origin, w: width }, sizing: { w: "fixed", h: "hug" }, align: "center-center" }, [
       kit.part("map-pin", { name: "Key pin", label: "" }),
     ]),
-    kit.part("label", { name: "Launch site name", text: `Launch site · ${site}`, size: "caption", fit: "hug" }),
+    kit.part("label", { name: "Launch site name", text: `Launch site: ${site}`, size: "caption", fit: "hug" }),
   ])
 }
 

@@ -76,7 +76,7 @@
           "text": {
             "$slot": "statement"
           },
-          "size": "large"
+          "size": "feature"
         }
       },
       {

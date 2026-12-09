@@ -48,7 +48,7 @@ describe("learning and funding blocks", () => {
     const drawn = JSON.stringify(draw("use-of-funds", { raiseLabel: "Series A raise" }))
     expect(drawn).toContain("Series A raise")
     expect(drawn).toContain('"name":"Total rule"')
-    expect(drawn).toContain("1,200,000 · 100%")
+    expect(drawn).toContain("1,200,000, 100%")
   })
 
   it("keeps the amounts and their shares on one line in Midnight", () => {

@@ -1,6 +1,6 @@
 {
   "block": "use-of-funds",
-  "definition": "sha256:9ff11267c43da5fa02ff2ad4f91a1f0674a374426a7593f5b18bc70a92cf5586",
+  "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
   "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
   "judge": {
     "vendor": "anthropic",
@@ -8,101 +8,101 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:61c40a01549a4ceabc94ed52dc44e556a86e9b91c07812d7f9d388c9af914bfd"
+    "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
   },
   "answers": {
     "house": {
       "use-of-funds-amount": {
         "answer": "yes",
-        "evidence": "The donut centre states 'USD 1,200,000 Seed raise'."
+        "evidence": "The donut centre reads 'USD 1,200,000 Seed raise' and the table total repeats 'USD 1,200,000, 100%'."
       },
       "use-of-funds-purpose": {
         "answer": "yes",
-        "evidence": "Uses are distinct actions: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+        "evidence": "Uses are specific actions: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
       },
       "use-of-funds-ask-only": {
         "answer": "yes",
-        "evidence": "Only amounts and shares appear; no valuation, cap or other terms are mentioned."
+        "evidence": "Only the raise amount and allocations appear; no valuation, cap, discount or other terms."
       },
       "use-of-funds-scope": {
         "answer": "n/a",
-        "evidence": "No minimum and maximum ask: a single USD 1,200,000 seed raise is split across four uses."
+        "evidence": "No minimum and maximum ask: a single 'Seed raise' of USD 1,200,000 is split four ways."
       },
       "use-of-funds-whole": {
         "answer": "yes",
-        "evidence": "The four uses sum to the bold Total 'USD 1,200,000 · 100%' (600k + 300k + 180k + 120k)."
+        "evidence": "600,000 + 300,000 + 180,000 + 120,000 equals the USD 1,200,000 total, shown as 100% in the table."
       },
       "use-of-funds-readable": {
         "answer": "yes",
-        "evidence": "Each donut segment carries a number 1–4 matching the numbered list with amounts and percentages."
+        "evidence": "Each donut segment has a leader-line text label, and the table pairs each use name with its USD amount and share in the same row."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Title 'Pilot plants and water testing take 75% of the raise' heads the chart."
+        "evidence": "Bold title 'Pilot plants and water testing take 75% of the raise' tops the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the finding that segments 1 and 2 (50% + 25%) make up 75% of the raise."
+        "evidence": "The title states the finding, and the 50% pilot plants plus 25% water tests segments make up three quarters of the ring."
       },
       "header-statistical-context": {
         "answer": "n/a",
-        "evidence": "No subtitle: the title is followed directly by the donut, whose centre reads 'USD 1,200,000 Seed raise'."
+        "evidence": "No subtitle: the bold headline leads straight into the donut and allocation table."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Large bold near-black title on white."
+        "evidence": "The headline is dark navy bold on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Amounts like 'USD 300,000 · 25%' are near-black on white, and segment numbers are white on bright blue, navy, slate and teal fills."
+        "evidence": "Amounts such as 'USD 180,000, 15%' and the centre total are dark navy on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "There is no colour key; each segment is named directly by a leader-line label, and the right-hand table lists values rather than swatches."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: a four-segment donut labelled directly by leader lines, plus a value table."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The numbered list sits on plain white with only a rule above Total, no enclosing frame."
+        "evidence": "The direct segment labels and the allocation table sit on open white with only a thin rule above Total, no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Numbers 1–4 printed on the segments match the numbered circles in the list, not just colour."
+        "evidence": "Every segment is tied to its name by a grey leader line and position, so colour (blue, navy, grey, teal) is not needed to match them."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "List text such as 'Train field operators' is near-black on white."
+        "evidence": "Segment labels like 'Train field operators' are dark navy on white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All four uses are verb + object phrases: Install, Run, Train, Buy."
+        "evidence": "All four items are imperative verb phrases: Install..., Run..., Train..., Buy...."
       },
       "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Uses are numbered 1–4 in descending order of amount, 50% down to 10%."
-      },
-      "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "Not unordered: the uses are ranked by amount and numbered 1–4 in dark circles."
+        "evidence": "Not ordered: the four allocations are parallel uses of one raise, listed largest first by amount, not a sequence or priority ranking."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The title about the raise introduces the list of uses."
+        "evidence": "The headline 'Pilot plants and water testing take 75% of the raise' introduces the allocation items below it."
       },
       "list-item-terminators": {
         "answer": "n/a",
-        "evidence": "No bullet items: uses are led by numbered dark circles."
+        "evidence": "No bullet items: allocations are unbulleted table rows such as 'Buy spare pumps and filters  USD 120,000, 10%'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each use is led by a plain numeral in an identical dark circle."
+        "evidence": "No icons on list items: rows carry only text and amounts, with colour only in the donut segments."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Use names and amounts are near-black on white; numerals are white on near-black circles."
+        "evidence": "Table rows are dark navy text on white."
       },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "Donut segments carry only the numbers 1–4, and readers must look across to a separate numbered list to learn that 1 is 'Install two pilot plants' etc., although the large segments could be named directly."
-      },
-      "legend-stack-order": {
-        "answer": "yes",
-        "evidence": "The numbered list runs 1 Install two pilot plants, 2 water tests, 3 field operators, 4 spare pumps, matching the segments clockwise from 12 o'clock: blue 1, navy 2, grey 3, teal 4."
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list: the four funding lines form a two-column table ranked by size (pilot plants USD 600,000 50%, water tests 25%, operators 15%, spare pumps 10%) above a ruled bold Total row, beside a donut chart, with no bullets."
       }
     }
   },
@@ -123,6 +123,126 @@
           "legend-stack-order": {
             "answer": "yes",
             "evidence": "List entries 1–4 follow the donut segments in clockwise order from the top: 1 blue, 2 navy, 3 slate, 4 teal."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9ff11267c43da5fa02ff2ad4f91a1f0674a374426a7593f5b18bc70a92cf5586",
+      "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+      "images": {
+        "house": "sha256:61c40a01549a4ceabc94ed52dc44e556a86e9b91c07812d7f9d388c9af914bfd"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "The donut centre states 'USD 1,200,000 Seed raise'."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Uses are distinct actions: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Only amounts and shares appear; no valuation, cap or other terms are mentioned."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "No minimum and maximum ask: a single USD 1,200,000 seed raise is split across four uses."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "The four uses sum to the bold Total 'USD 1,200,000 · 100%' (600k + 300k + 180k + 120k)."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Each donut segment carries a number 1–4 matching the numbered list with amounts and percentages."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title 'Pilot plants and water testing take 75% of the raise' heads the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding that segments 1 and 2 (50% + 25%) make up 75% of the raise."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle: the title is followed directly by the donut, whose centre reads 'USD 1,200,000 Seed raise'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large bold near-black title on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Amounts like 'USD 300,000 · 25%' are near-black on white, and segment numbers are white on bright blue, navy, slate and teal fills."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The numbered list sits on plain white with only a rule above Total, no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Numbers 1–4 printed on the segments match the numbered circles in the list, not just colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "List text such as 'Train field operators' is near-black on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All four uses are verb + object phrases: Install, Run, Train, Buy."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Uses are numbered 1–4 in descending order of amount, 50% down to 10%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not unordered: the uses are ranked by amount and numbered 1–4 in dark circles."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The title about the raise introduces the list of uses."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: uses are led by numbered dark circles."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each use is led by a plain numeral in an identical dark circle."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Use names and amounts are near-black on white; numerals are white on near-black circles."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "Donut segments carry only the numbers 1–4, and readers must look across to a separate numbered list to learn that 1 is 'Install two pilot plants' etc., although the large segments could be named directly."
+          },
+          "legend-stack-order": {
+            "answer": "yes",
+            "evidence": "The numbered list runs 1 Install two pilot plants, 2 water tests, 3 field operators, 4 spare pumps, matching the segments clockwise from 12 o'clock: blue 1, navy 2, grey 3, teal 4."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
+      "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+      "images": {
+        "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-unordered": {
+            "answer": "no",
+            "evidence": "The four unordered uses in the right-hand table are plain rows with no bullet markers."
           }
         }
       }

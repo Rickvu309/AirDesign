@@ -1,6 +1,6 @@
 {
   "block": "confusion-matrix",
-  "definition": "sha256:9f3750eda11bbf5cb51058a174985f4a8d65273562b072591da26a6a5d8d065d",
+  "definition": "sha256:06d9eeb055c84d042cf33661c0d0f51c4a56d6ab069dbb7db3340886f661a76f",
   "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:f73129462c8473f74abce690c77a957e3d4e3a1112f0e2cd3ebb965cbcf137c2"
+    "house": "sha256:7617ed5ace0235dea992678e5224f4c19a1dcf4ae4b4a1ad8d9709a736cd7574"
   },
   "answers": {
     "house": {
       "confusion-matrix-axes": {
         "answer": "yes",
-        "evidence": "'Predicted class' heads the columns and 'Actual class' heads the rows, each on its own axis."
+        "evidence": "'Predicted class' heads the columns with a rule and 'Actual class' heads the row labels at left."
       },
       "confusion-matrix-matched-order": {
         "answer": "yes",
-        "evidence": "Both axes list Billing, Returns, Shipping in the same order, so 780, 720 and 650 form the main diagonal."
+        "evidence": "Billing, Returns, Shipping in both columns and rows, so 780, 720, 650 run down the diagonal."
       },
       "confusion-matrix-counts": {
         "answer": "yes",
-        "evidence": "Every cell prints a count, including the real zero (Billing predicted as Shipping is 0); no percentages replace counts."
+        "evidence": "All nine cells show counts including the real zero (Billing to Shipping: 0); no percentages substituted."
       },
       "confusion-matrix-scope": {
         "answer": "yes",
-        "evidence": "Subtitle 'US support test set - 2,400 held-out tickets, 2025' identifies the evaluation set for all cells."
+        "evidence": "Subtitle 'US support test set, 2,400 held-out tickets, 2025'; the nine counts sum to 2,400."
+      },
+      "confusion-matrix-single-scale": {
+        "answer": "yes",
+        "evidence": "One blue ramp: 780, 720 and 650 share the same dark navy, 20, 12, 9 and 0 the same pale blue, 68 and 141 intermediate."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Class names on both axes plus the 'Actual class' and 'Predicted class' headings show which way each runs."
+        "evidence": "Class names sit directly at the head of each column and left of each row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Class names Billing, Returns, Shipping match the title's 'Shipping misread as returns'."
+        "evidence": "Billing, Returns, Shipping match the title's wording 'Shipping misread as returns'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; a matrix grid with left-aligned row labels."
+        "evidence": "No horizontal bars; row labels sit beside heat cells, not bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis labels are near-black on white."
+        "evidence": "Dark class names on white background."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White counts on bright blue cells and dark counts on pale blue cells are legible."
+        "evidence": "White numbers on dark navy cells, dark numbers on pale blue, and bold dark 141 on mid-blue all clear 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Shipping misread as returns is the top error' on white is about 17:1; the grey test-set subtitle is about 6:1."
-      },
-      "confusion-matrix-single-scale": {
-        "answer": "no",
-        "evidence": "Fill has only two tones split by diagonal: 780, 720 and 650 share one identical saturated blue, while 0, 9, 12, 20, 68 and 141 all share one pale blue, so 141 looks the same as 0 and shade does not follow value on one scale."
+        "evidence": "The title 'Shipping misread as returns is the top error' is bold near-black, and the grey subtitle about 2,400 held-out tickets stays readable on white; the 'Predicted class' and 'Actual class' headers are bold dark."
       }
     }
   },
@@ -71,6 +71,62 @@
           "confusion-matrix-single-scale": {
             "answer": "no",
             "evidence": "Fill is not one graded scale: the three diagonal cells share one bright blue and all six off-diagonal cells, from 0 to 141, share the same pale blue, so 141 is shaded like 0."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9f3750eda11bbf5cb51058a174985f4a8d65273562b072591da26a6a5d8d065d",
+      "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+      "images": {
+        "house": "sha256:f73129462c8473f74abce690c77a957e3d4e3a1112f0e2cd3ebb965cbcf137c2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "confusion-matrix-axes": {
+            "answer": "yes",
+            "evidence": "'Predicted class' heads the columns and 'Actual class' heads the rows, each on its own axis."
+          },
+          "confusion-matrix-matched-order": {
+            "answer": "yes",
+            "evidence": "Both axes list Billing, Returns, Shipping in the same order, so 780, 720 and 650 form the main diagonal."
+          },
+          "confusion-matrix-counts": {
+            "answer": "yes",
+            "evidence": "Every cell prints a count, including the real zero (Billing predicted as Shipping is 0); no percentages replace counts."
+          },
+          "confusion-matrix-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle 'US support test set - 2,400 held-out tickets, 2025' identifies the evaluation set for all cells."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names on both axes plus the 'Actual class' and 'Predicted class' headings show which way each runs."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Class names Billing, Returns, Shipping match the title's 'Shipping misread as returns'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; a matrix grid with left-aligned row labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Axis labels are near-black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White counts on bright blue cells and dark counts on pale blue cells are legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Shipping misread as returns is the top error' on white is about 17:1; the grey test-set subtitle is about 6:1."
+          },
+          "confusion-matrix-single-scale": {
+            "answer": "no",
+            "evidence": "Fill has only two tones split by diagonal: 780, 720 and 650 share one identical saturated blue, while 0, 9, 12, 20, 68 and 141 all share one pale blue, so 141 looks the same as 0 and shade does not follow value on one scale."
           }
         }
       }

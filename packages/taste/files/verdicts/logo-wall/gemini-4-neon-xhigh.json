@@ -1,0 +1,37 @@
+{
+  "block": "logo-wall",
+  "definition": "sha256:52885dc63c6cff2332aee27118a255784744e31239cdfdf5c5b9c9c6d715c165",
+  "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59"
+  },
+  "answers": {
+    "house": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The thirteen full-color logos are scaled to a roughly shared visual area rather than a uniform height: compact square marks (TS, pnpm) are taller and narrower, medium lockups (React, node.js, astro, Lucide, GitHub, JSON Schema) sit at intermediate height and width, and wider horizontal wordmarks (fast-check, VITE, VITEST, Fontsource, terrazzo) are shorter and wider, keeping overall visual weight balanced across all three rows so no brand dominates."
+      }
+    }
+  },
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:606306dfa7d44c88f28a67ecf22310e22f707ecbaa006eea9593dc3669074915",
+      "freshHash": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 14
+    }
+  },
+  "decisions": {
+    "logo-wall-equal-weight": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

@@ -18,7 +18,7 @@ it("measures the drawn driving tasks and labels the finish", () => {
   expect(criticalPath["critical-path-tasks"](layers)).toEqual([6])
   expect(criticalPath["critical-path-critical-share"](layers)).toEqual([(4 / 6) * 100])
   expect(layers.find(({ name }) => name === "Finish")?.chars).toBe("Finish\nPlant ready for service\n24\u00a0days")
-  expect(layers.find(({ name }) => name === "Schedule basis")?.chars).toContain("Working days")
+  expect(layers.find(({ name }) => name === "Schedule basis")?.chars).toContain("working days")
 })
 
 it("draws the stated finding as the heading", () => {
@@ -39,17 +39,15 @@ it.each(styles)("keeps the round-two gap before the narrower finish in $name", (
   expect(finish.box.x - finalTask.box.x - finalTask.box.w).toBeGreaterThanOrEqual(30)
 })
 
-it("uses the driving task's fill and border in the key", () => {
+it("names each driving task critical in place and draws no key for it", () => {
   const { doom: fold } = doom.doomFromTree({
     ...deck,
     slides: [{ children: [block("critical-path", {}, deck)] }],
   })
   const named = (name: string) => [...fold.nodes.values()].find((each) => doom.propOf(each, "name") === name)
-  const task = named("Task: A1")
-  const key = named("Key: Critical path swatch")
-  expect(key).toBeDefined()
-  for (const property of ["fills", "strokes", "stroke"] as const)
-    expect(doom.propOf(key, property)).toEqual(doom.propOf(task, property))
+  expect(doom.propOf(named("Task: A1"), "text")?.chars).toContain("A1, critical")
+  expect(doom.propOf(named("Task: C1"), "text")?.chars).not.toContain("critical")
+  expect(named("Key: Critical path swatch")).toBeUndefined()
 })
 
 it("marks both co-critical tasks at a shared finish", () => {
@@ -94,7 +92,7 @@ it("draws twelve tasks in six ranks on wide and gives 4:3 split advice", () => {
 it("names a near-critical float threshold and keeps the critical total", () => {
   const diagram = JSON.stringify(block("critical-path", { near: 4 }, deck))
   expect(diagram).toContain("24\u00a0days")
-  expect(diagram).toContain("Up to 4\u00a0days of float")
+  expect(diagram).toContain("up to 4\u00a0days of float")
   expect(diagram).toContain('"dash":"dash"')
 })
 

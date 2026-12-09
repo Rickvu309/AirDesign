@@ -41,7 +41,7 @@ export const question = defineBlock({
       { box: originBox("{layout.region.reading.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.400}" },
       [
         ...(lead.trim() === "" ? [] : [kit.part("kicker", { name: "Lead", text: lead.trim() })]),
-        kit.part("header", { name: "Asked", text: words, size: "large", lastWords: "together" }),
+        kit.part("header", { name: "Asked", text: words, size: "feature", lastWords: "together" }),
         ...(followUp.trim() === ""
           ? []
           : [kit.part("label", { name: "Follow-up", text: followUp.trim(), emphasis: "muted" })]),

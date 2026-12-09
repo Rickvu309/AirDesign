@@ -25,7 +25,7 @@ const budgetProps = (rows: readonly (readonly string[])[]) => ({
     list(text(""), [], gridMost.columns),
     rows,
     gridMost.rows,
-    "rows of text cells: the header first with the currency and unit, such as $ thousand, then one period per column, earliest first; then one row per cost line with a figure for each period, e after an estimate, a dash where nothing is spent and an empty cell where the cost is not known yet; a row that carries only a name starts a group",
+    "rows of text cells: the header first with the currency and unit, such as $ million, chosen so figures keep three digits, then one period per column, earliest first; then one row per cost line with a figure for each period, e after an estimate, a dash where nothing is spent and an empty cell where the cost is not known yet; a row that carries only a name starts a group",
   ),
 })
 
@@ -225,15 +225,15 @@ export const budgetTable = defineBlock({
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:
-    "The header gives the currency and unit, such as $ thousand, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, a dash where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
+    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, a dash where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
   layout: "grid",
   minimum: { w: "{sizing.budgetTable.minimum.w}" },
   props: budgetProps([
-    ["$ thousand", "2027", "2028", "2029"],
-    ["Store fit-out", "1,200", "300", "—"],
-    ["Crew hiring and training", "450", "380", "380"],
-    ["Delivery vans", "600", "200", "200"],
-    ["Software licences", "120", "140", "160e"],
+    ["$ million", "2027", "2028", "2029"],
+    ["Store fit-out", "1.20", "0.30", "—"],
+    ["Crew hiring and training", "0.45", "0.38", "0.38"],
+    ["Delivery vans", "0.60", "0.20", "0.20"],
+    ["Software licences", "0.12", "0.14", "0.16e"],
   ]),
   variants: [],
   build: (props, kit) => budgetFrame(props, kit),

@@ -128,14 +128,15 @@
     "sizing.rolloutMap.leaderGap": 14,
     "sizing.rolloutMap.minimum.h": 671,
     "sizing.rolloutMap.minimum.w": 1245,
-    "sizing.rolloutMap.rail": 216,
-    "sizing.rolloutMap.w": 940,
+    "sizing.rolloutMap.rail": 330,
+    "sizing.rolloutMap.w": 1200,
     "sizing.thirtySixtyNinety.minimum.w": 1144,
     "sizing.timeline.minimum.w": 1240,
     "sizing.useOfFunds.allocation": 1080,
     "sizing.useOfFunds.donut": 340,
     "sizing.useOfFunds.minimum.h": 505,
     "sizing.useOfFunds.minimum.w": 1040,
+    "sizing.useOfFunds.names": 220,
     "sizing.workstreams.minimum.compactW": 912,
     "sizing.workstreams.minimum.w": 1136
   },
@@ -145,14 +146,20 @@
     "layout.region.roadmapNames.w": 320,
     "layout.region.steps.w": 1254,
     "sizing.lessonPlan.w": 1320,
-    "sizing.useOfFunds.allocation": 1120,
+    "sizing.useOfFunds.allocation": 1680,
     "sizing.useOfFunds.donut": 416,
-    "sizing.useOfFunds.minimum.w": 1120
+    "sizing.useOfFunds.minimum.w": 1120,
+    "sizing.useOfFunds.names": 260,
+    "layout.region.useOfFunds.w": 1680
   },
   "standard": {
     "layout.region.checklist.w": 1248,
     "layout.region.owners.w": 944,
     "layout.region.roadmapNames.w": 280,
-    "layout.region.steps.w": 1248
+    "layout.region.steps.w": 1248,
+    "layout.region.useOfFunds.w": 1248,
+    "sizing.useOfFunds.allocation": 1248,
+    "sizing.rolloutMap.rail": 320,
+    "sizing.rolloutMap.w": 900
   }
 }

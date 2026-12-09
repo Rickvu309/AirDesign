@@ -1,101 +1,81 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:b4c860d1eb0b5c85743e19a48f3a2d0f4bb7f4eeacccb75de51469bd9253c438",
-  "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
+  "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
+  "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:789c1b510027cb10861b2c946cb5d23ded25a2f0f4cc20ca62cc9724726cb7be"
+    "house": "sha256:dade7f77ba5ace8d49c6a2b73cb5d44fbabafc82ee3c1f8ac577b91ed0357ad5"
   },
   "answers": {
     "house": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Rings labelled 50 and 100 apply to all spokes and the subtitle says 'common scale 0 to 100'."
+        "evidence": "The six axes share one ring set with 50 and 100 printed on the upper-right spoke, and the subheading states a common 0 to 100 scale."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Spokes run in pathway order clockwise from Appointment access through Intake, Assessment, Follow-up, Referral closure to Discharge, identical for North and South."
+        "evidence": "Axes run around the hexagon in pathway sequence (Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge), and both clinics' polygons use that same ring order."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes with well-separated names around the hexagon."
+        "evidence": "There are only six criteria, and labels like 'Appointment access' at far right and 'Follow-up' at far left have ample room."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "The nearly coincident North and South profiles are outlines only (solid blue, dashed black) with no fill, so both remain visible."
+        "evidence": "Both polygons are unfilled strokes (blue solid, navy dashed), so the North and South lines remain traceable where they overlap at the Assessment vertex marked by a ring."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "A key at top left shows a solid blue line for North and a dashed black line for South; the dash pattern separates them where they run together."
+        "evidence": "Despite the style name, no separate key is drawn; profiles are named in place, blue 'North' outside the solid line and navy 'South' inside the dashed one, and dash pattern distinguishes them where they meet."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "Title 'North and South scored within four points on every measure' is about scores per measure, not polygon area."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key names two radar outlines, North and South."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The 'North / South' key sits as free text with line samples under the subtitle, no box around it."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key's line samples differ in style, solid for North and dashed for South, matching the plotted lines beyond colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key labels 'North' and 'South' are near-black on white."
+        "evidence": "The headline claims a lead on the Follow-up and Referral closure criteria rather than describing a larger or rounder polygon."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each spoke carries its criterion name at its tip, e.g. 'Intake', 'Discharge'."
+        "evidence": "Each criterion label sits at its spoke's outer end, e.g. 'Intake' below the lower-right axis, and the series names hug their lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key uses 'North' and 'South', the same names as the headline."
+        "evidence": "Headline wording 'follow-up and referral closure' reuses the axis names exactly."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All spoke names, ring values and key labels are horizontal."
+        "evidence": "Axis names such as 'Appointment access' and 'Assessment', the series names 'North' and 'South', and the ring values 50 and 100 are all set level, reading left to right."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: spoke names are one or two words such as 'Follow-up'."
+        "evidence": "No very long category name: axis names are one or two words such as 'Discharge' and 'Referral closure'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a radar with a line key."
+        "evidence": "No horizontal bars: the exhibit is a radar of two outlined profiles on six axes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Spoke names are dark on white; grey 50/100 ring labels remain readable above 4.5:1."
+        "evidence": "Axis names are near-black on white and the blue North label is a strong saturated blue, both well above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'North and South scored within four points on every measure'."
+        "evidence": "The chart is titled 'North leads on follow-up and referral closure' in bold at top left."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The two outlines nearly overlap on all six spokes, matching the 'within four points' finding."
+        "evidence": "The gap the headline names is visible: on the left-hand Follow-up and upper Referral closure spokes the blue North points sit well outside the dashed South points."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (care pathway audit scores), place (East Wharf clinics), year (2025) and scale."
+        "evidence": "The grey subheading names the measure (care pathway audit scores), coverage (East Wharf clinics) and year (2025)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark title and grey subtitle on white, both clear of 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A separate key at top left (solid blue line = North, dashed dark line = South) sits away from the hexagon, even though only two outlines are drawn and each could be named directly beside its vertex near the Appointment access or Follow-up spoke."
+        "evidence": "Headline is near-black bold on white; the grey subheading is dark enough to exceed 4.5:1."
       }
     }
   },
@@ -112,6 +92,102 @@
           "legend-only-if-needed": {
             "answer": "yes",
             "evidence": "The two profiles run within a few points of each other all round, so labels on the lines would crowd; a two-entry key is used instead."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b4c860d1eb0b5c85743e19a48f3a2d0f4bb7f4eeacccb75de51469bd9253c438",
+      "checklist": "sha256:e85fbff1bfec8cc441f1791187b3627ebee06919ac408ac7ddf4751adb6bdf26",
+      "images": {
+        "house": "sha256:789c1b510027cb10861b2c946cb5d23ded25a2f0f4cc20ca62cc9724726cb7be"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Rings labelled 50 and 100 apply to all spokes and the subtitle says 'common scale 0 to 100'."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Spokes run in pathway order clockwise from Appointment access through Intake, Assessment, Follow-up, Referral closure to Discharge, identical for North and South."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes with well-separated names around the hexagon."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "The nearly coincident North and South profiles are outlines only (solid blue, dashed black) with no fill, so both remain visible."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "A key at top left shows a solid blue line for North and a dashed black line for South; the dash pattern separates them where they run together."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "Title 'North and South scored within four points on every measure' is about scores per measure, not polygon area."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key names two radar outlines, North and South."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The 'North / South' key sits as free text with line samples under the subtitle, no box around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key's line samples differ in style, solid for North and dashed for South, matching the plotted lines beyond colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels 'North' and 'South' are near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each spoke carries its criterion name at its tip, e.g. 'Intake', 'Discharge'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key uses 'North' and 'South', the same names as the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All spoke names, ring values and key labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: spoke names are one or two words such as 'Follow-up'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a radar with a line key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Spoke names are dark on white; grey 50/100 ring labels remain readable above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'North and South scored within four points on every measure'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two outlines nearly overlap on all six spokes, matching the 'within four points' finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (care pathway audit scores), place (East Wharf clinics), year (2025) and scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark title and grey subtitle on white, both clear of 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key at top left (solid blue line = North, dashed dark line = South) sits away from the hexagon, even though only two outlines are drawn and each could be named directly beside its vertex near the Appointment access or Follow-up spoke."
           }
         }
       }

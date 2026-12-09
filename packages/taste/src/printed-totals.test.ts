@@ -127,7 +127,7 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
     const rows = groups(tree, "Use: ")
     const figures = (row: TreeNode) =>
       words(child(child(row, "Amount column"), "Amount and share"))
-        .split(" · ")
+        .split(", ")
         .map(figure)
     const rule = named(descendants(tree), "Total rule")
     const [amount, share] = figures(rule)

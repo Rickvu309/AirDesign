@@ -1,6 +1,6 @@
 {
   "block": "logo-wall",
-  "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+  "definition": "sha256:52885dc63c6cff2332aee27118a255784744e31239cdfdf5c5b9c9c6d715c165",
   "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
   "judge": {
     "vendor": "anthropic",
@@ -8,41 +8,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+    "house": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59"
   },
   "answers": {
     "house": {
       "logo-wall-even-grid": {
         "answer": "yes",
-        "evidence": "Logos sit centred in equal slots on rows of five, five and three, with even column and row spacing and the last row centred."
+        "evidence": "Five equally spaced columns across three rows (5, 5, 3), the last row centred under the middle three slots."
       },
       "logo-wall-row-limit": {
         "answer": "yes",
-        "evidence": "The widest rows hold five logos."
+        "evidence": "The three rows hold five logos (React to TS), five (fast-check to VITEST) and three (Fontsource, terrazzo, JSON Schema), so the maximum is five."
       },
       "logo-wall-legible": {
         "answer": "yes",
-        "evidence": "All thirteen logos are dark or saturated on white and readable, including Fontsource, terrazzo and JSON Schema."
+        "evidence": "All thirteen logos, from React to JSON Schema, are clear dark or saturated marks on white."
       },
       "logo-wall-one-treatment": {
         "answer": "yes",
-        "evidence": "Every logo is shown in its own brand colours or dark wordmark on white, and none is boxed or recoloured differently."
+        "evidence": "Every logo is in its own brand colours; none is greyed out, boxed or recoloured."
       },
       "logo-wall-says-why": {
         "answer": "yes",
-        "evidence": "The header reads 'AirDesign is built with these thirteen tools and standards', saying what the logos are."
+        "evidence": "The heading says 'AirDesign is built with these thirteen tools and standards'."
       },
       "logo-wall-unaltered": {
         "answer": "yes",
-        "evidence": "Each logo looks whole, with its icon and wordmark in natural proportion and nothing cropped or stretched."
+        "evidence": "Logos such as the Node.js wordmark and GitHub mark appear whole with natural proportions."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'AirDesign is built with these thirteen tools and standards' is bold dark navy on a white slide with high contrast."
+        "evidence": "Bold dark navy heading on white."
       },
       "logo-wall-equal-weight": {
         "answer": "no",
-        "evidence": "Weights vary: the solid blue TS square and the bold VITE/VITEST wordmarks and pnpm block look heavy, while the thin React, Lucide, JSON Schema and small fast-check marks look light."
+        "evidence": "Widths are similar (~150-165px) but weight is uneven: the solid blue TS square and the heavy black VITE and VITEST wordmarks and pnpm block look dense, while the thin React, JSON Schema, fast-check and Fontsource logos look light and small."
       }
     }
   },
@@ -62,6 +62,75 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "logo-wall-even-grid": {
+            "answer": "yes",
+            "evidence": "Logos sit centred in equal slots on rows of five, five and three, with even column and row spacing and the last row centred."
+          },
+          "logo-wall-row-limit": {
+            "answer": "yes",
+            "evidence": "The widest rows hold five logos."
+          },
+          "logo-wall-legible": {
+            "answer": "yes",
+            "evidence": "All thirteen logos are dark or saturated on white and readable, including Fontsource, terrazzo and JSON Schema."
+          },
+          "logo-wall-one-treatment": {
+            "answer": "yes",
+            "evidence": "Every logo is shown in its own brand colours or dark wordmark on white, and none is boxed or recoloured differently."
+          },
+          "logo-wall-says-why": {
+            "answer": "yes",
+            "evidence": "The header reads 'AirDesign is built with these thirteen tools and standards', saying what the logos are."
+          },
+          "logo-wall-unaltered": {
+            "answer": "yes",
+            "evidence": "Each logo looks whole, with its icon and wordmark in natural proportion and nothing cropped or stretched."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'AirDesign is built with these thirteen tools and standards' is bold dark navy on a white slide with high contrast."
+          },
+          "logo-wall-equal-weight": {
+            "answer": "no",
+            "evidence": "Weights vary: the solid blue TS square and the bold VITE/VITEST wordmarks and pnpm block look heavy, while the thin React, Lucide, JSON Schema and small fast-check marks look light."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:52885dc63c6cff2332aee27118a255784744e31239cdfdf5c5b9c9c6d715c165",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "house": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "logo-wall-equal-weight": {
+            "answer": "no",
+            "evidence": "The solid blue TS square and the bold VITE and VITEST wordmarks look much heavier than the small pnpm grid or fast-check mark."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:606306dfa7d44c88f28a67ecf22310e22f707ecbaa006eea9593dc3669074915",
+      "freshHash": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 14
+    }
+  }
 }

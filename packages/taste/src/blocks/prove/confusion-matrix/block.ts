@@ -1,11 +1,10 @@
 import { BlockPropertyError, filled, list, names, reference, text, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { rampFill } from "../../../tree/index.js"
+import { rampFill, rampSteps } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { heatReading } from "../../../families/tables/index.js"
-import { heatScale } from "../../../families/plots/index.js"
 import { none, ruledGrid, stacked, type RuledRow } from "../../../families/tables/index.js"
 
 const rules = counts({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
@@ -55,7 +54,7 @@ export const confusionMatrix = defineBlock({
       : { w: "{sizing.confusionMatrix.minimum.w}", h: "{sizing.confusionMatrix.minimum.h}" },
   props: {
     title: text("Shipping misread as returns is the top error", titleMeaning),
-    subtitle: filled("US support test set · 2,400 held-out tickets, 2025", "the dataset, evaluation split and period"),
+    subtitle: filled("US support test set, 2,400 held-out tickets, 2025", "the dataset, evaluation split and period"),
     classes: names(
       ["Billing", "Returns", "Shipping"],
       { min: rules.fewest, max: rules.most },
@@ -90,7 +89,10 @@ export const confusionMatrix = defineBlock({
       0,
       ...counts.flatMap((row, actual) => row.map((count, predicted) => (actual === predicted ? 0 : (count ?? 0)))),
     )
-    const scale = heatScale([0, maxCount], null, 0)
+    const stepOf = (count: number) =>
+      rampSteps[
+        Math.min(rampSteps.length - 1, Math.floor((Math.sqrt(count) / Math.sqrt(maxCount || 1)) * rampSteps.length))
+      ]!
     const rows: readonly RuledRow[] = [
       {
         key: "Predicted class",
@@ -141,7 +143,7 @@ export const confusionMatrix = defineBlock({
                 kit,
                 `${count === null ? "Unreported" : "Count"}: ${label} / ${classes[col]}`,
                 count === null ? "n/a" : integer.format(count),
-                count === null ? "missing" : rampFill(scale.ramp, scale.stepOf(count)),
+                count === null ? "missing" : rampFill("sequential", stepOf(count)),
                 topError > 0 && count === topError && at !== col ? "emphasised" : "default",
               ),
             ],

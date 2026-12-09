@@ -3,164 +3,276 @@
   "unit": "block/use-of-funds",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:09cf72aea9c07f254ebd52f54b906c0c51fa444f1178f65d7a7d494d501457a9",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "clinical.contrast.wide": {
-      "data": "sha256:225f92ead849b8ec93bf6fb621f222c7f7c6c2f12fe2a4eb3c3a5b97aab64df3",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "clinical.dense.standard": {
-      "data": "sha256:6fff982047510917b2d4d3441a7ed7d43c9cd4826bc449455ea91276fefa6815",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "clinical.dense.wide": {
-      "data": "sha256:ce066729bea9838c9e9a540c294a02267b6fb960c104156a24d1c83d4ba0b174",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "clinical.standard": {
-      "data": "sha256:81898a6169a15c895b5438f9d11169508186bdd9e018367610a40eb7e7370148",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "clinical.wide": {
-      "data": "sha256:1401b5daca8a51fee46d4b04c54962b98a601de4f901779db41bd5196713ab80",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "consulting.dense.standard": {
-      "data": "sha256:e02b6ff916422b9c269c7c9fe5715413e95ea91d096aba6e60261aa1cf247f18",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "consulting.dense.wide": {
-      "data": "sha256:859451ef11b2e4b6698335b73af830fba438e3d1c26397fb73424e3ff2dd4eeb",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "consulting.standard": {
-      "data": "sha256:7a3de9b931f5262af7a0fa96ee9662e34916cd9cce84be927ef719ff8aa44aaf",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "consulting.wide": {
-      "data": "sha256:49cf7ef29540a0f2203f4d7ee773774f711fe565dac3e44e53e8ddd5bf08bd3b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "editorial.research.standard": {
-      "data": "sha256:4de264fbaa68dd04883c0014efbb3da39381f88422981f913ba84917a5db09d6",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "editorial.research.wide": {
-      "data": "sha256:0bc56d7fdeb35ae0bacb39458b054883d05198f20803584dabbbcfc8985c933d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "editorial.standard": {
-      "data": "sha256:d98dd1274ea622168f15fa938584d1da5f7311c30ba217e87c08ff33b6af5a68",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "editorial.wide": {
-      "data": "sha256:eef5b6a35d4def6b22461c50fb1bce2c929b0c8f713f614fb135fc71b160d985",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
-    },
-    "house.standard": {
-      "data": "sha256:13634fe8f1045859e150e6882d2e0904c38911937015f213ae69364e44cb0faf",
+      "data": "sha256:31e3508171711d20949679d9e82183546fa745628ac684a73303ac30b6bfb746",
       "by": "no judge",
       "at": "2026-12-09"
     },
+    "clinical.dense.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "clinical.dense.wide": {
+      "data": "sha256:490dd5458c73a48c0caecf0f4a86b4cb118df450d892f8cebc89a51c01e995a0",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "clinical.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "clinical.wide": {
+      "data": "sha256:519fdccd3387347cc1869f10c764865bc7f2c97b80d6f8be2a7fb8cdb2f4f1ff",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "consulting.dense.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "consulting.dense.wide": {
+      "data": "sha256:cfcc3fbdca121e5b4bffd68d29197829a870b2cc0db6dd3188e659f886795ad1",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "consulting.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "consulting.wide": {
+      "data": "sha256:112ead0f4151918c1f97b66a48bb809c9debf12ea14c4a8f40864eeb5d593945",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "editorial.research.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "editorial.research.wide": {
+      "data": "sha256:cd8d6ae677a14bf4c87d749173d971030d35ccf6b1430cd1407cc8fba6ab9228",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "editorial.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
+    "editorial.wide": {
+      "data": "sha256:ba4faedb506a407133eaffea5c6246ba0aab73ee71dee6cea1fb2b03cd1a2967",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.standard": {
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
+    },
     "house.wide": {
-      "data": "sha256:853f5922fe7c458210ec0e559e321b2112375e5e0d35c75843d7609c62c35610",
+      "data": "sha256:b1bccf4c613703265e0abc4416f7f80d02e4fe84885b5bb31a6f9aa7370b0d5f",
       "by": "no judge",
       "at": "2026-12-09"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:396aab2d592f907e1d3eae34f0cc927303c353fbfbf75f98599f8ea320859cf6",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:38cac7f2eb19c7364449b332526efbdf84f75e5e161389a56cc3ccb1102d804d",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 215 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.briefing.wide": {
-      "data": "sha256:e59e5bb50ec4e51ee2f9412a5993609894dbc996c9ebda1f1bd371d2b206fd93",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:62b7306eb21e1fa88d0326e91682db61941e384cbb2fbb1b04667cacfb5ea842",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "midnight.growth.standard": {
-      "data": "sha256:6d0cf2ccaa5990cd491736b62fc4174b28831877d2dd5cbe478b8b6c571123b7",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:38cac7f2eb19c7364449b332526efbdf84f75e5e161389a56cc3ccb1102d804d",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 215 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.growth.wide": {
-      "data": "sha256:5723abc6733dc784fd8d8b4e316e773293edb0c15b247da852f0c3a3b3f3700a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:420db7a669b24c66e93321ce1a4977e06919952e2df32b49fcb5328dfc9e47d4",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "midnight.standard": {
-      "data": "sha256:20b6500dfb57569d818f2fcf38fa26093826ed95c781d077cb90d43ddf89f7f3",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:38cac7f2eb19c7364449b332526efbdf84f75e5e161389a56cc3ccb1102d804d",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 215 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.wide": {
-      "data": "sha256:c21ab5c761940281bcef272dc9e7313b295c33d470801308dcc342203b7dd577",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:083acb9f310766d222583b6eae5bc59565135cf582e6fe1800f60959392905b3",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "neutral.calm.standard": {
-      "data": "sha256:0ff17ff18e9cc2fd42999703884c10ae481a1fc7fe619166f8c25ebf003b00c1",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "neutral.calm.wide": {
-      "data": "sha256:aef2f8dd1d746cd87364359f5b6e3d8e71643adc8788a8ce67b4629de9fbc25d",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:b19a0835781bb850392c2a64e1bf8278e52daaf3003307a39e8a637e5b91a1b7",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "neutral.dense.standard": {
-      "data": "sha256:ddbde47b7eefd11ac43f3906a86480a347fda59516155d1fc8bb90533f28bdd5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "neutral.dense.wide": {
-      "data": "sha256:93693630e7fc0ac0807c1bdc97737eeba67cc648f35a67010bf39d218088882e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:2f309bfe7178e1341301ceb6263c901c4a02af8cbbdb91c689b024c07671e547",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "neutral.standard": {
-      "data": "sha256:fc495e1776d1e89f190ea2d86db1b512a1c8dd2b88e934a43d2fdd4d78f33df0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "neutral.wide": {
-      "data": "sha256:982dace1fb9676648446189d1fe112fa20c3f59ee8f281b0d2d6850dd5916107",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:93bbaf56f65333d5310e23734b484460d3bb4da1b0702c76dd2b078c98aeff19",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "technical.dense.standard": {
-      "data": "sha256:0f0eab954006316516099bbcba2c5e9a264bc9ada6d5d4502f61c9e9f7da12a6",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "technical.dense.wide": {
-      "data": "sha256:ecdf251887de7c18661ff8d0e57f9641983aa185bb1ac9eb75c536ef4ae67401",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:9e1fa4dee50a406ea3da614cdc03506d6eeb20af24f65365c642524886e3ddc3",
+      "by": "no judge",
+      "at": "2026-12-09"
     },
     "technical.standard": {
-      "data": "sha256:11973f982d2b1b87dfd55bf3e099806c608dacf7820acfd1e054d7d0f94549e5",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:1675d7a7c3acaca77c5993ab6516adef34d945f4ced0fd0ba85568b79ed81490",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "use-of-funds: at 1248 px wide the words in \"Amount column\" need 212 px of width and it holds 58 px. Use shorter text or fewer items. Shorten the use labels or give each raise scenario its own slide. Use the ask for an amount without an allocation.",
+          "at": "box"
+        }
+      ]
     },
     "technical.wide": {
-      "data": "sha256:0016882ac2b541ce6153ac9719b58fdbb0833c86a9d1d32984093cb0c54db8e0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:51fc3333612ed3f85db0a93e555d952b02355ee0d2bb1bbd9cb5f4356838f7ce",
+      "by": "no judge",
+      "at": "2026-12-09"
     }
   }
 }

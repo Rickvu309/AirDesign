@@ -77,16 +77,62 @@ function allocationOf(given: readonly (readonly [string, number])[], raiseAmount
   return { money, parts }
 }
 
-function donut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit): LayoutFrame {
-  const centreShare = kit.number("{layout.region.useOfFunds.centreShare}")
-  const hole = kit.number("{layout.region.useOfFunds.holeShare}")
+const turn = Math.PI * 2
+
+type Arc = { readonly from: number; readonly to: number; readonly index: number; readonly middle: number }
+
+function arcsOf(parts: readonly Allocation[]): readonly Arc[] {
   let from = 0
-  const arcs = parts.map(({ share }, index) => {
+  return parts.map(({ share }, index) => {
     const to = index === parts.length - 1 ? 1 : from + share
-    const arc = { from, to, index }
+    const arc = { from, to, index, middle: (from + to) / 2 }
     from = to
     return arc
   })
+}
+
+function settled(wanted: readonly number[], edge: number, spacing: number): readonly number[] {
+  const placed: number[] = []
+  for (const y of wanted) placed.push(Math.min(y, placed.at(-1) === undefined ? 1 - edge : placed.at(-1)! - spacing))
+  for (let at = placed.length - 1; at >= 0; at -= 1)
+    placed[at] = Math.max(placed[at]!, at === placed.length - 1 ? edge - 1 : placed[at + 1]! + spacing)
+  return placed
+}
+
+function names(
+  side: readonly Arc[],
+  beside: "left" | "right",
+  parts: readonly Allocation[],
+  keys: readonly string[],
+  kit: Kit,
+): LayoutFrame {
+  const fromTop = side.toSorted((a, b) => Math.cos(b.middle * turn) - Math.cos(a.middle * turn))
+  const ys = settled(
+    fromTop.map(({ middle }) => Math.cos(middle * turn)),
+    kit.number("{layout.region.pie.labelEdgeShare}"),
+    kit.number("{layout.region.pie.labelSpacingShare}"),
+  )
+  return plotFrame(
+    beside === "right" ? "Right names" : "Left names",
+    {
+      box: { ...origin, w: "{sizing.useOfFunds.names}", h: "{sizing.useOfFunds.donut}" },
+      sizing: { w: "fixed", h: "fixed" },
+      x: { kind: "linear", min: 0, max: 1 },
+      y: unit,
+    },
+    fromTop.map(({ index }, at) =>
+      kit.part(
+        "value-label",
+        { name: `Name: ${keys[index]!}`, text: parts[index]!.name, fit: "wrap", side: beside },
+        { plot: { x: [0, 1], y: ys[at]! } },
+      ),
+    ),
+  )
+}
+
+function donut(arcs: readonly Arc[], keys: readonly string[], centre: string, kit: Kit): LayoutFrame {
+  const centreShare = kit.number("{layout.region.useOfFunds.centreShare}")
+  const hole = kit.number("{layout.region.useOfFunds.holeShare}")
   return plotFrame(
     "Donut",
     {
@@ -105,22 +151,43 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
           series: numberedSliceSeries[index]!,
         }),
       ),
+      ...arcs.map(({ middle, index }): LayoutFrame => ({
+        type: "frame",
+        name: `Anchor: ${keys[index]!}`,
+        props: {
+          box: origin,
+          sizing: { w: "fixed", h: "fixed" },
+          plot: { x: Math.sin(middle * turn), y: Math.cos(middle * turn) },
+        },
+        children: [],
+      })),
       kit.part(
         "big-number",
         { name: "Raise", text: centre, size: "donut-centre", align: "center" },
         { plot: { x: [-centreShare, centreShare], y: 0 } },
       ),
-      ...arcs.map(({ from, to, index }) => {
-        const angle = (from + to) * Math.PI
-        const distance = (1 + hole) / 2
-        return kit.part(
-          "value-label",
-          { name: `Number: ${keys[index]!}`, text: String(index + 1), side: "inside", on: "accent" },
-          { plot: { x: distance * Math.sin(angle), y: distance * Math.cos(angle) } },
-        )
-      }),
     ],
   )
+}
+
+function namedDonut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit) {
+  const arcs = arcsOf(parts)
+  const right = arcs.filter(({ middle }) => middle <= 1 / 2)
+  const left = arcs.filter(({ middle }) => middle > 1 / 2)
+  return [
+    names(left, "left", parts, keys, kit),
+    donut(arcs, keys, centre, kit),
+    names(right, "right", parts, keys, kit),
+    ...arcs.map(({ middle, index }) =>
+      kit.part("leader-line", {
+        name: `Leader: ${keys[index]!}`,
+        from: `Anchor: ${keys[index]!}`,
+        to: `Name: ${keys[index]!}`,
+        fromSite: "c",
+        toSite: middle <= 1 / 2 ? "l" : "r",
+      }),
+    ),
+  ]
 }
 
 export const useOfFunds = defineBlock({
@@ -192,16 +259,16 @@ export const useOfFunds = defineBlock({
             align: "center-left",
           },
           [
-            ...(chart ? [donut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit)] : []),
+            ...(chart ? namedDonut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit) : []),
             kit.part("legend", {
               name: "Uses",
               treatment: "allocations",
               allocations: parts.map(({ name, amount, share }) => ({
                 label: name,
-                amount: `${money.format(amount)} · ${percent.format(share)}`,
+                amount: `${money.format(amount)}, ${percent.format(share)}`,
               })),
-              marker: chart ? "numbered" : "none",
-              total: `${fullAmount} · ${percent.format(1)}`,
+              marker: "none",
+              total: `${fullAmount}, ${percent.format(1)}`,
             }),
           ],
         ),
