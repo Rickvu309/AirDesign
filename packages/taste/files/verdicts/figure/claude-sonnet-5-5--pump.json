@@ -1,7 +1,7 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:0b0436886f4a53bf3e9c8bda4dae808dad57dd839e4e0131cd8bd9278043286b",
+  "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
   "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
   "judge": {
     "vendor": "anthropic",
@@ -9,216 +9,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "consulting": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "editorial": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "midnight": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "neutral": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "technical": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f"
+    "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
   },
   "answers": {
-    "clinical": {
+    "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A recognisable hand pump on a bolted base plate: cylinder with square cap, vertical posts, long lever with ball handle, gauge, elbow inlet pipe and spout pipe, all separate parts."
+        "evidence": "One recognisable hand pump in isometric view: base plate with bolts, cylinder with square head, piston rod, pressure gauge, inlet pipe, spout block and outlet pipe, and a long lever with a ball handle."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the long lever bar across the top is tinted blue with a bright blue outline; the cylinder, posts, pipes and plate stay pale white-grey."
+        "evidence": "Only the long lever across the top is filled blue with a bright blue outline; every other part (plate, cylinder, pipes, posts, gauge) is near-white or pale grey."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The cap block hides the top of the cylinder, the rear post is partly covered by the inlet elbow, and the valve box overlaps the plate edge; nothing shows through."
+        "evidence": "The cylinder hides the base plate behind it, the spout block overlaps the plate, and the pipes and posts occlude what lies behind them; no back edges show through the solid parts."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Top faces of the cap, valve box and plate are the lightest, left and right faces step darker, and the cylinder shades from light left to grey right consistently."
+        "evidence": "Top faces of the base plate, cylinder head and spout block are the lightest white, and their left or right side faces are a consistent slightly darker grey; the cylinder shades from light to darker across its curve the same way."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric view: the plate edges, lever edges and box edges run in matching parallel directions, and the posts stay vertical at a constant scale."
+        "evidence": "Isometric projection with no perspective taper: the plate's long edges, the lever's edges and the head block edges stay parallel, and the posts are all vertical at one scale."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "The inlet pipe joins the cap block, the spout pipe meets the valve box and ends in a nozzle, and the lever ends at the ball handle; no labels or leaders inside the drawing."
+        "evidence": "All strokes are part outlines meeting at faces and joints, such as pipes into the head and spout block and posts into the plate. There are no leader lines or labels inside the drawing; the title and subtitle sit outside it."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the pump is shown fully assembled with the lever mounted on the posts and the cylinder seated on the base plate."
+        "evidence": "The figure is not taken apart: the pump is drawn fully assembled, with the lever on its posts, the cylinder on the base plate and the pipes attached, and no group offset along an axis."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black navy title on white is very high contrast, and the mid-grey subtitle on white is clearly readable above 4.5:1."
-      }
-    },
-    "consulting": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "One physical hand pump is drawn: a flat plate with bolts, upright cylinder under a square head, gauge on a thin pipe, piston rod, long lever and curved spout pipe."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever is the sole saturated element, a pale blue bar with a vivid blue edge running from the post to the ball handle; everything else is neutral light grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The nearer valve box sits in front of the cylinder base, the cap covers the cylinder top and the piston rod passes behind the lever bracket without any see-through edges."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Light comes from upper left throughout: the plate and block tops are brightest, the right-hand sides darker, and the cylinder has a bright left stripe fading to the right."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "All receding edges of the plate, caps and lever follow two fixed isometric angles; the lever's far end is not shrunk compared with its near end."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The gauge pipe runs down into the cap, the piston rod ends in the lever bracket, and the spout pipe runs from the valve box to the nozzle; there is no text inside the drawing."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the blue lever sits on the posts, the cylinder sits on the base plate and the pipes touch their housings, so no group is pulled away along an axis."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heavy dark navy headline over white and a slate-grey subtitle line of the same white background; both read comfortably at AA level."
-      }
-    },
-    "editorial": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "The drawing is a single hand pump with distinct parts: bolted base, round cylinder, square cylinder cap, two posts, lever with knob, gauge dial and two bent pipes."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Attention goes to the blue-tinted lever beam at the top; the rest of the machine is drawn in near-white and light grey with thin dark outlines."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "Opaque fills throughout: the front post overlaps the rear post, the cylinder body covers the plate behind it and the bolts sit on top of the plate surface."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Faces pointing up are near white on the plate, cap and valve box, while side faces are a step greyer, giving a single consistent light direction."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The axonometric projection keeps the plate's long edges parallel to the lever direction, and the vertical posts and rod stay parallel with equal width top to bottom."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The inlet elbow ends in a funnel near the plate and attaches at the cap, the spout pipe ends at a nozzle block, and no callout lines or labels are in the drawing."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the pump is one assembled unit, with the lever attached to the posts and the pipes joined to the cap and valve box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black-navy bold title and a grey sentence beneath it on a plain white page; the grey is dark enough for roughly 5:1 contrast."
-      }
-    },
-    "midnight": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "It depicts a real lever hand pump: base plate with four bolts, cylinder, cap, piston rod, gauge, inlet elbow, valve box and outlet pipe, each its own part."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Only the top lever is picked out in blue with a bright outline, while the cylinder and pipes remain in washed-out white and grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The lever overlaps the bracket and rod behind it cleanly, the cap hides the cylinder's top rim, and the valve box blocks the plate corner with no ghosted back edges."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Every top face is lighter than the faces beside it, and the round cylinder is brighter on its left than its right, matching one light direction."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Edges of the plate, cap, valve box and lever stay parallel in the isometric grid, and near and far bolts have identical size."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Pipes connect into the cap and the valve box, the rod reaches the lever bracket and the lever terminates in its round knob; no stray lines or text sit in the figure."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No taken-apart arrangement: the pump is fully assembled, lever on posts and cylinder fixed to the plate, with nothing shifted outward."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "This slide has a white background with a very dark bold headline and a medium-grey subtitle that stays above the 4.5:1 threshold."
-      }
-    },
-    "neutral": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "The picture is one identifiable hand-operated water pump built from many parts: plate, cylinder, head block, uprights, lever and handle ball, gauge, and bent pipes."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The blue lever on top is the single highlighted part; all remaining parts share a pale monochrome grey treatment."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "Closer shapes cover farther ones, for example the cap block over the cylinder top and the valve box over the cylinder foot; no lines are visible through solids."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The same light reads on the plate, blocks and cylinder: bright upward faces, slightly darker vertical faces, and a soft gradient on the cylinder."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The plate's long sides, the lever's sides and the post edges stay parallel to each other, and the four base bolts appear equal in size front to back."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The spout pipe goes from the valve box down to the outlet nozzle, the inlet pipe joins the cap, and the guide posts start on the plate; nothing ends in empty space and there is no text in the figure."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The figure is not exploded; the lever, piston, cylinder and pipes are shown together in their working positions on the plate."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold dark headline text and a grey descriptive line sit on plain white; the dark title is far above 4.5:1 and the grey line passes too."
-      }
-    },
-    "technical": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A hand pump drawn as a real machine: bolted base, cylinder with flange, square head, piston rod, pressure gauge, guide posts, long lever and curved inlet and outlet pipes."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever is tinted light blue with a saturated blue contour and is the only coloured part; the housing, pipes and plate are quiet white-grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "All shapes are opaque: the rear post is hidden behind the inlet elbow where they cross, and the cylinder's front hides the plate area behind it."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Light is from one side: upper surfaces of the cap, box and plate are lightest, right-facing faces are grey, and cylinder shading runs light to dark left to right."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Parallel isometric edges hold on the base plate, valve box and lever bar; the vertical posts stay vertical and scale does not change with depth."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The gauge tube meets the cap, the piston rod meets the lever bracket, the outlet pipe ends at its nozzle, and the figure contains no labels or leader lines."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The pump is shown assembled rather than taken apart: lever, rod, cylinder and base are all in contact in their working positions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black-navy bold title above a grey subtitle on a white field; both have enough contrast, the title far exceeding 4.5:1."
+        "evidence": "The bold title is near-black navy on white, and the subtitle is mid slate grey on white at roughly 5:1 or better, above the 4.5:1 AA threshold."
       }
     }
   },
