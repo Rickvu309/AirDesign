@@ -7,6 +7,7 @@ export type Core = {
   readonly bounds: Bounds
   readonly disk: Axis | undefined
   readonly radius: number
+  readonly round?: true
 }
 export type Work = { work: number }
 

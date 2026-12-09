@@ -1,7 +1,8 @@
 import { type Axis, type Core, type Work, coreOf, firstContact, meets } from "./contact.js"
 import { figureFacts as f } from "./facts.js"
 import { shareVolume } from "./overlap.js"
-import { prismsOf } from "./prisms.js"
+import { offsetsOf, prismsOf } from "./prisms.js"
+import { roundsOf } from "./round.js"
 import type { Scene } from "./scene.js"
 
 export type Sizes = { readonly touch: number; readonly hair: number; readonly unit: number }
@@ -112,7 +113,13 @@ export function sinkSays(
   return `"${cores[mover]!.name}" sinks ${by} into "${cores[base]!.name}". ${moveWords(scene, names, axis, sign, by)}, so they only touch.`
 }
 
-export const atRest = (scene: Scene) => prismsOf({ ...scene, pose: { apart: 0 } }).map(coreOf)
+export function atRest(scene: Scene): readonly Core[] {
+  const together = { ...scene, pose: { apart: 0 } }
+  const rounds = (roundsOf(together, offsetsOf(together), Number.POSITIVE_INFINITY) ?? []).map(
+    ({ part, bounds }): Core => ({ name: part.name, core: bounds, bounds, disk: undefined, radius: 0, round: true }),
+  )
+  return [...prismsOf(together).map(coreOf), ...rounds]
+}
 
 export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes, tally: Work): readonly Found[] {
   const found: Found[] = []
@@ -120,6 +127,7 @@ export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes,
     for (let i = 0; i < cores.length && found.length < f.listed; i += 1)
       for (let j = i + 1; j < cores.length && found.length < f.listed; j += 1) {
         tally.work += 1
+        if (cores[i]!.round === true || cores[j]!.round === true) continue
         if (boundsGap(cores[i]!, cores[j]!) > 0 || !shareVolume(cores[i]!, cores[j]!)) continue
         const said =
           sinkSays(scene, cores, [i, j], sizes, tally) ??
@@ -170,9 +178,11 @@ export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes,
       const by = firstContact(cores[at]!, cores[index]!)
       if (by !== undefined && by < drop.by) drop = { by, onto: `"${cores[index]!.name}"` }
     }
-    const names = island
-      .toSorted((p, q) => cores[p]!.bounds[2][0] - cores[q]!.bounds[2][0])
-      .map((at) => cores[at]!.name)
+    const names = [
+      ...new Set(
+        island.toSorted((p, q) => cores[p]!.bounds[2][0] - cores[q]!.bounds[2][0]).map((at) => cores[at]!.name),
+      ),
+    ]
     const one = names.length === 1
     const who = one ? `"${names[0]!}"` : briefly(names)
     const by = amount(drop.by, sizes, "down")
