@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process"
+import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -6,9 +6,11 @@ import { pathToFileURL } from "node:url"
 import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { baseTree, installIn } from "./proof.mjs"
-import { heldPull, unlessHeld } from "../../../../tooling/where/held.mjs"
+import { heldPull } from "../../../../tooling/where/held.mjs"
 import { readStorm, trackedFaults } from "./prove-storm.mjs"
 import { judgesBox } from "./prove-judges.mjs"
+import { againFlags, editChecks, readEditFlags } from "./prove-edits-checks.mjs"
+import { nextCommand, openPull, verdictOf } from "./prove-next.mjs"
 import { touches } from "./prove-touches.mjs"
 import { processGroup, withinTimeout } from "./prove-exec.mjs"
 import { batchSize, capSeconds, chunks, listCommand, reachedTests, shown } from "./prove-reached.mjs"
@@ -207,6 +209,7 @@ const checks = {
     lane: "full",
     run: live,
   },
+  ...editChecks(short),
   review: { shows: () => "a fresh agent's review", waitsFor: "a review, not a command" },
   trial: { shows: () => "trial on main and on the head", waitsFor: "the trial tool, not a command yet" },
 }
@@ -229,6 +232,10 @@ export const boxes = [
   ["STORE", "Models", "reached TLA+ models and replays", "models"],
   ["STORE", "Storm", "no lost edit", "storm"],
   ["STORE", "Tests", "named test red on base, green at head", "red"],
+  ["EDITS", "Pairings", "old and new tabs and server end equal", "pairings"],
+  ["EDITS", "Size", "1,000 and 4,950 layers, head beside main", "size"],
+  ["EDITS", "Seeds", "no storm seed fails only on the head", "seeds"],
+  ["EDITS", "Guards", "each new guard fails on the base", "guards"],
   ["TOOL", "Tests", "the tool's own tests with a fixture per command", "review"],
   ["TOOL", "Live", "reproduces a number counted another way on main", "review"],
   ["TOOL", "README", "a fresh agent works from the README alone", "review"],
@@ -243,6 +250,7 @@ export const boxes = [
 export const setFor = {
   MOVE: "a change that only moves files with ts-packwerk move or split, or narrows a door",
   STORE: "a change to what a deck saves, edit order, undo, saving, two tabs or offline replay",
+  EDITS: "a change to edit order, undo, saving, heal, two tabs or offline replay, run beside STORE",
   TOOL: "a change to a tool: prove, regen, where, ts-packwerk, skiair, storm or a check",
   POWER: "a change to what an agent can call over MCP or in Aira",
 }
@@ -252,19 +260,22 @@ export const commandSets = setNames.filter((set) =>
   boxes.filter((row) => row.set === set).some((row) => checks[row.check].waitsFor === undefined),
 )
 
-export function verdictOf(results) {
-  const failed = results.filter(({ status }) => status === "FAIL")
-  if (failed.length > 0) return { verdict: "FAIL", boxes: failed }
-  const open = results.filter(({ status }) => status !== "PASS")
-  if (open.length > 0) return { verdict: "NOT PROVEN", boxes: open }
-  return { verdict: "PASS", boxes: [] }
-}
-
 export class UsageError extends Error {}
 
 export function readSetArgs(args) {
   const flags = { live: false, json: false, failFast: false, list: false, local: false }
-  const valued = { "--set": "set", "--packs": "packs", "--red-test": "redTest", "--base": "base" }
+  const valued = {
+    "--set": "set",
+    "--packs": "packs",
+    "--red-test": "redTest",
+    "--base": "base",
+    "--head": "head",
+    "--only": "only",
+    "--scenario": "scenario",
+    "--minutes": "minutes",
+    "--count": "count",
+    "--from": "from",
+  }
   for (let at = 0; at < args.length; at += 1) {
     const word = args[at]
     if (word === "--live") flags.live = true
@@ -272,6 +283,7 @@ export function readSetArgs(args) {
     else if (word === "--fail-fast") flags.failFast = true
     else if (word === "--list") flags.list = true
     else if (word === "--local") flags.local = true
+    else if (word === "--seeds") flags.seeds = true
     else if (word in valued) {
       const value = args[at + 1]
       if (value === undefined || value.startsWith("--")) throw new UsageError(`${word} needs a value`)
@@ -280,6 +292,9 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
+  readEditFlags(flags, (message) => {
+    throw new UsageError(message)
+  })
   if (flags.set === undefined)
     throw new UsageError(`name a set: --set ${setNames.join("|")}; pnpm prove --list says which set a change needs`)
   flags.set = flags.set.toUpperCase()
@@ -287,6 +302,9 @@ export function readSetArgs(args) {
   if (!commandSets.includes(flags.set))
     throw new UsageError(`${flags.set}'s boxes are reviews and trials, not commands yet; prove --list shows them`)
   flags.packs = flags.packs?.split(",").filter(Boolean)
+  const checksOf = boxes.filter(({ set }) => set === flags.set).map(({ check }) => check)
+  if (flags.only !== undefined && !checksOf.includes(flags.only))
+    throw new UsageError(`${flags.set} has no box ${flags.only}; its boxes are ${checksOf.join(", ")}`)
   for (const row of boxes.filter(({ set }) => set === flags.set)) {
     const needs = checks[row.check].needs
     if (needs === "packs" && (flags.packs ?? []).length === 0)
@@ -297,13 +315,20 @@ export function readSetArgs(args) {
   return flags
 }
 
-export const rowsOf = (set) => boxes.filter((row) => row.set === set).map((row) => ({ ...row, ...checks[row.check] }))
+export const rowsOf = (set, only) =>
+  boxes
+    .filter((row) => row.set === set && (only === undefined || row.check === only))
+    .map((row) => ({ ...row, ...checks[row.check] }))
+
+export const limitOf = (row, ctx) => (typeof row.limit === "function" ? row.limit(ctx) : row.limit)
 
 export function listSets() {
   return setNames.flatMap((set) => [
     `${set}, for ${setFor[set]}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
     ...rowsOf(set).map((row) => {
-      const how = row.waitsFor ? `waits for ${row.waitsFor}` : `${row.shows({})} (timeout ${String(row.limit)} s)`
+      const how = row.waitsFor
+        ? `waits for ${row.waitsFor}`
+        : `${row.shows({})} (timeout ${String(limitOf(row, {}))} s)`
       return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.misses ? ` [misses ${row.misses}]` : ""}`
     }),
   ])
@@ -318,36 +343,7 @@ export async function runRow(row, ctx, group = processGroup(ctx.repo)) {
       status: "NOT RUN",
       evidence: `could not start: ${String(error.message ?? error).split("\n")[0]}`,
     }))
-  return withinTimeout(group, row.limit, work)
-}
-
-export const nextCommand = (flags, verdict, held) => unlessHeld(unheldNext(flags, verdict), held)
-
-const unheldNext = (flags, verdict) => {
-  const again = `pnpm prove --set ${flags.set}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${flags.base ? ` --base ${flags.base}` : ""}${flags.local ? " --local" : ""}`
-  const live = flags.live ? `${again} --live` : again
-  if (verdict.verdict === "PASS")
-    return flags.live || !rowsOf(flags.set).some((row) => row.live) ? "pnpm land" : `${again} --live`
-  const first = verdict.boxes[0]
-  if (first.evidence === "needs --live") return `${again} --live`
-  if (first.evidence.startsWith("waits for")) return `none: ${first.box} ${first.evidence}`
-  if (first.evidence.startsWith("interrupted")) return live
-  return first.rerun ?? first.command
-}
-
-const openPull = (repo) => {
-  const ran = spawnSync("gh", ["pr", "view", "--json", "number,state,isDraft,title,body"], {
-    cwd: repo,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-    timeout: 20_000,
-  })
-  if (ran.status !== 0) return undefined
-  try {
-    return JSON.parse(ran.stdout)
-  } catch {
-    return undefined
-  }
+  return withinTimeout(group, limitOf(row, ctx), work)
 }
 
 export async function proveSetCommand(args, { repo, out = process.stdout, err = process.stderr }) {
@@ -366,22 +362,30 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
   const git = (gitArgs) =>
     execFileSync("git", gitArgs, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
   let base
+  let head
   try {
-    base = git(["rev-parse", "--verify", `${flags.base ?? git(["merge-base", "HEAD", "origin/main"])}^{commit}`])
+    head = git(["rev-parse", "--verify", `${flags.head ?? "HEAD"}^{commit}`])
+    base = git(["rev-parse", "--verify", `${flags.base ?? git(["merge-base", head, "origin/main"])}^{commit}`])
   } catch {
-    err.write(`prove: no commit ${flags.base ?? "merges HEAD with origin/main"}; pass --base <commit or branch>\n`)
+    err.write(
+      `prove: no commit ${flags.base ?? `merges ${flags.head ?? "HEAD"} with origin/main`}; pass --base <commit or branch>\n`,
+    )
     return 2
   }
-  if (git(["status", "--porcelain"]) !== "") {
+  if (flags.head === undefined && git(["status", "--porcelain"]) !== "") {
     err.write("prove: commit or remove your changes first; prove proves HEAD, and git status shows more\n")
     return 2
   }
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
-  const ctx = { ...flags, repo, base, git, scratch, ran: {} }
+  const ctx = { ...flags, repo, base, head, git, scratch, ran: {}, cleanups: [], flagsAgain: againFlags(flags) }
+  const cleanUp = () => {
+    for (const each of ctx.cleanups.splice(0)) each()
+    rmSync(scratch, { recursive: true, force: true })
+  }
   const { takeMachineLock } = await import(pathToFileURL(path.join(repo, "tooling/check/machine-lock.mjs")).href)
   const say = (line) => (flags.json ? undefined : out.write(`${line}\n`))
-  say(`prove ${flags.set}: HEAD ${git(["rev-parse", "--short", "HEAD"])} against ${base.slice(0, 8)}`)
+  say(`prove ${flags.set}: ${flags.head === undefined ? "HEAD " : ""}${head.slice(0, 10)} against ${base.slice(0, 8)}`)
   const results = []
   let interrupted
   let group
@@ -389,11 +393,11 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     interrupted = `interrupted by ${signal}`
     say(`prove: ${interrupted}; stopping what prove started`)
     if (group !== undefined) return group.stop(interrupted)
-    rmSync(scratch, { recursive: true, force: true })
+    cleanUp()
     process.exit(1)
   })
   try {
-    for (const row of rowsOf(flags.set)) {
+    for (const row of rowsOf(flags.set, flags.only)) {
       if (interrupted !== undefined) break
       const shown = row.shows(ctx)
       const before = load()
@@ -415,7 +419,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
         status: done.status,
         evidence: done.evidence,
         command: shown,
-        timeout: row.limit,
+        timeout: limitOf(row, ctx),
         ...(done.rerun ? { rerun: done.rerun } : {}),
         seconds: Math.round((Date.now() - started) / 100) / 10,
         load: before.oneMinute,
@@ -428,9 +432,9 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     }
   } finally {
     unlisten()
-    rmSync(scratch, { recursive: true, force: true })
+    cleanUp()
   }
-  const skipped = rowsOf(flags.set).slice(results.length)
+  const skipped = rowsOf(flags.set, flags.only).slice(results.length)
   const why = interrupted ?? "stopped by --fail-fast"
   for (const row of skipped) {
     results.push({ box: row.box, what: row.what, status: "NOT RUN", evidence: why, command: row.shows(ctx) })
@@ -450,3 +454,5 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
   }
   return verdict.verdict === "PASS" ? 0 : 1
 }
+
+export { nextCommand, verdictOf }

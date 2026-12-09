@@ -1,0 +1,3 @@
+# `pnpm prove --seeds` and the EDITS set's Seeds box fail when a storm seed or saved trace fails on the head and not on main, or fails another way
+
+`prove-seeds.mjs` runs `pnpm storm --json` in a tree at the merge base and one at the head, each with its own fixed seeds and traces, then hunts the same seeds on both: 1,000 of each mix from a start taken from the head's hash, so three runs at one head agree, or `--minutes n` on the head and as many seeds on main. It prints each rule's failures on main and on the head, the seeds only the head fails, the seeds only main fails as fixed, and the seeds that fail another way. `prove-seeds.test.mjs` holds it.

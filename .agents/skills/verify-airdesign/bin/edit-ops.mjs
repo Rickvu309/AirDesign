@@ -1,0 +1,182 @@
+import { agentLand, agentUndo, reloadTab, serverFold } from "./edit-world.mjs"
+
+const named = (code, name) => code.deck[name]
+
+const intent = (tab, made) => {
+  const { doom, taste } = tab.code
+  const view = tab.deck.view()
+  const writes = doom.intentWrites(view, [made(view)], {
+    mint: tab.deck.mint,
+    placement: taste.placementRules,
+    starts: taste.startRules,
+  })
+  if ("refused" in writes) return { ok: false, why: writes.refused }
+  return tab.deck.push(writes.writes)
+}
+
+const boxOf = (tab, node) => tab.code.doom.propOf(tab.deck.view().nodes.get(node), "box")
+
+const blockRoot = (code, view) => code.blocks.blockRoots(view).at(-1)
+
+const pushed = (result) => (result.ok ? { ok: true } : { ok: false, why: JSON.stringify(result.refused ?? result) })
+
+const each = (world, one) => (world.extra === undefined ? [one] : world.extra)
+
+const moved = (tab, nodes, by) =>
+  nodes.flatMap((node) => {
+    const box = boxOf(tab, node)
+    return box === undefined ? [] : [{ node, prop: "box", value: { ...box, x: box.x + by } }]
+  })
+
+const person = {
+  type: (tab, world) =>
+    pushed(
+      tab.deck.push([
+        {
+          node: named(tab.code, "title"),
+          prop: "text",
+          value: tab.code.deck.words(`typed by ${tab.name} ${String(world.step)}`),
+        },
+      ]),
+    ),
+  move: (tab, world) => {
+    const writes = moved(tab, each(world, named(tab.code, "card")), 10 + world.step)
+    return writes.length === 0 ? { ok: false, why: "nothing to move" } : pushed(tab.deck.push(writes))
+  },
+  delete: (tab, world) =>
+    pushed(tab.deck.push(each(world, named(tab.code, "card")).map((node) => ({ node, prop: "parent", value: null })))),
+  deleteFrame: (tab, world) =>
+    pushed(
+      tab.deck.push([
+        ...[named(tab.code, "frame"), ...(world.extra ?? [])].map((node) => ({ node, prop: "parent", value: null })),
+        ...moved(tab, [named(tab.code, "card")], 7),
+      ]),
+    ),
+  undo: (tab) => tab.deck.undo(),
+  redo: (tab) => tab.deck.redo(),
+  undoRun: async (tab, world) => {
+    const run = world.runs.at(-1)
+    if (run === undefined) return { ok: false, why: "no agent run" }
+    return tab.deck.undoRun(run)
+  },
+  style: (tab, _world, choice = 0) => pushed(intent(tab, (view) => tab.code.blocks.restyle(view, choice))),
+  paste: (tab) =>
+    pushed(
+      intent(tab, (view) => ({
+        op: "paste",
+        piece: tab.code.blocks.placedPiece(view, 0),
+        parent: named(tab.code, "slide"),
+      })),
+    ),
+  redraw: (tab, world) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const made = root === undefined ? undefined : tab.code.blocks.rebuilt(view, root, 1 + world.step)
+    return made === undefined ? { ok: false, why: "no block" } : pushed(intent(tab, () => made))
+  },
+  detachChild: (tab) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const kid = root === undefined ? undefined : tab.code.doom.childrenOf(view, root)[0]
+    return kid === undefined
+      ? { ok: false, why: "no block" }
+      : pushed(tab.deck.push([{ node: kid.id, prop: "parent", value: null }]))
+  },
+  offline: (tab) => {
+    tab.gate.cut = true
+    return { ok: true }
+  },
+  sendsOff: (tab) => {
+    tab.gate.sendsOff = true
+    return { ok: true }
+  },
+  online: async (tab) => {
+    tab.gate.cut = false
+    tab.gate.sendsOff = false
+    await tab.deck.sync().catch(() => undefined)
+    return { ok: true }
+  },
+  sync: async (tab) => {
+    await tab.deck.sync().catch(() => undefined)
+    return { ok: true }
+  },
+  catchUp: async (tab) => {
+    const was = tab.gate.cut
+    tab.gate.cut = false
+    await tab.deck.catchUp().catch(() => undefined)
+    tab.gate.cut = was
+    return { ok: true }
+  },
+  sendOne: async (tab) => {
+    tab.gate.allow = 1
+    await tab.deck.sync().catch(() => undefined)
+    tab.gate.allow = 0
+    return { ok: true }
+  },
+  reload: async (tab, world) => {
+    await tab.deck.saved().catch(() => undefined)
+    await reloadTab(world, tab.name, world.after[tab.name])
+    return { ok: true }
+  },
+  reloadMidSend: async (tab, world) => {
+    await tab.deck.saved().catch(() => undefined)
+    tab.gate.loseAnswer = true
+    await tab.deck.sync().catch(() => undefined)
+    await reloadTab(world, tab.name, world.after[tab.name])
+    return { ok: true }
+  },
+}
+
+const agent = {
+  rename: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (_fold, S) =>
+      each(world, S.deck.card).map((node) => ({ node, prop: "name", value: "Named by the agent" })),
+    ),
+  opacity: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (fold, S) => {
+      const root = blockRoot(S, fold)
+      return root === undefined
+        ? undefined
+        : [root, ...(world.extra ?? [])].map((node) => ({ node, prop: "opacity", value: 0.5 }))
+    }),
+  redraw: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (fold, S) => {
+      const root = blockRoot(S, fold)
+      const made = root === undefined ? undefined : S.blocks.rebuilt(fold, root, 2)
+      if (made === undefined) return undefined
+      let minted = 0
+      return S.blocks.intentWrites(fold, made, () =>
+        S.doom.nodeId(`agent:${String(world.step)}-${String((minted += 1))}`),
+      )
+    }),
+  undo: (world) => {
+    const run = world.runs.at(-1)
+    return run === undefined ? { ok: false, why: "no agent run" } : agentUndo(world, run)
+  },
+}
+
+export const opNames = { person: Object.keys(person), agent: Object.keys(agent) }
+
+export const reloads = new Set(["reload", "reloadMidSend"])
+
+const network = new Set(["offline", "sendsOff", "online", "sync", "catchUp", "sendOne", "reload", "reloadMidSend"])
+
+async function live(tab, world, op, arg) {
+  if (!tab.gate.cut) await tab.deck.catchUp().catch(() => undefined)
+  const done = await person[op](tab, world, arg)
+  if (!tab.gate.cut && !tab.gate.sendsOff) await tab.deck.sync().catch(() => undefined)
+  return done
+}
+
+export async function act(world, [who, op, arg]) {
+  if (who === "agent") {
+    if (!(op in agent)) throw new Error(`no agent op ${op}; the agent does ${opNames.agent.join(", ")}`)
+    return agent[op](world)
+  }
+  const tab = world.tabs[who]
+  if (tab === undefined) throw new Error(`no tab ${who}; the tabs are a and b`)
+  if (!(op in person)) throw new Error(`no op ${op}; a tab does ${opNames.person.join(", ")}`)
+  return network.has(op) ? person[op](tab, world, arg) : live(tab, world, op, arg)
+}
+
+export { serverFold }
