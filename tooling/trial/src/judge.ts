@@ -77,12 +77,12 @@ export const roundOf = (plan: Plan, refs: string | undefined): Round => {
   throw new SetupError(`judge compares one arm with references or two arms; this trial has ${arms.length}`)
 }
 
-export const pictures = (folder: string): Map<string, string> => {
-  const found = new Map<string, string>()
+export const pictures = (folder: string): Map<string, string | null> => {
+  const found = new Map<string, string | null>()
   for (const record of readRecords(folder)) {
     if (record.outcome.kind !== "done" || record.brief === undefined) continue
     const file = path.join(folder, "runs", record.id, String(record.attempt), pictureName)
-    if (existsSync(file)) found.set(`${record.brief}/${record.arm}/${record.index}`, file)
+    found.set(`${record.brief}/${record.arm}/${record.index}`, existsSync(file) ? file : null)
   }
   return found
 }
@@ -100,19 +100,30 @@ export type Pair = {
   readonly second: string
 }
 
-export const pairsOf = (plan: Plan, round: Round, found: ReadonlyMap<string, string>): Pair[] => {
-  const briefs = [...new Set(plan.groups.map((group) => group.brief!))]
-  return briefs.flatMap((brief) =>
-    Array.from({ length: plan.runs }, (_, at) => at + 1).flatMap((build) => {
-      const [first, second] =
-        round.kind === "reference"
-          ? [refFor(round.refs, brief), found.get(`${brief}/${round.arm}/${build}`)]
-          : [found.get(`${brief}/${round.base}/${build}`), found.get(`${brief}/${round.other}/${build}`)]
-      return first === undefined || second === undefined
-        ? []
-        : [{ id: `${brief}-${build}`, brief, build, first, second }]
-    }),
-  )
+export type Decided = { readonly brief: string; readonly build: number; readonly side: Side }
+
+export type Builds = {
+  readonly pairs: readonly Pair[]
+  readonly decided: readonly Decided[]
+  readonly open: readonly string[]
+}
+
+export const buildsOf = (plan: Plan, round: Round, found: ReadonlyMap<string, string | null>): Builds => {
+  const pairs: Pair[] = []
+  const decided: Decided[] = []
+  const open = new Set<string>()
+  for (const brief of new Set(plan.groups.map((group) => group.brief!))) {
+    const ref = round.kind === "reference" ? refFor(round.refs, brief) : undefined
+    if (round.kind === "reference" && ref === undefined) continue
+    for (let build = 1; build <= plan.runs; build += 1) {
+      const first = round.kind === "reference" ? ref : found.get(`${brief}/${round.base}/${build}`)
+      const second = found.get(`${brief}/${round.kind === "reference" ? round.arm : round.other}/${build}`)
+      if (first === undefined || second === undefined) open.add(brief)
+      else if (first !== null && second !== null) pairs.push({ id: `${brief}-${build}`, brief, build, first, second })
+      else decided.push({ brief, build, side: first === second ? "tie" : first === null ? "second" : "first" })
+    }
+  }
+  return { pairs, decided, open: [...open] }
 }
 
 export const callsOf = (pairs: readonly Pair[], models: readonly string[]): Call[] =>
@@ -250,7 +261,7 @@ export const runJudge = async (folder: string, round: Round, options: JudgeOptio
 const judgeLocked = async (folder: string, round: Round, options: JudgeOptions): Promise<JudgeResult> => {
   for (const model of options.models) assertJudgeVendor({ model, vendor: "anthropic" }, { recording: true })
   const plan = readPlan(folder)
-  const calls = callsOf(pairsOf(plan, round, pictures(folder)), options.models)
+  const calls = callsOf(buildsOf(plan, round, pictures(folder)).pairs, options.models)
   const answered = readAnswers(folder)
   const waiting = calls.filter((call) => !answered.has(call.id))
   const plannedUsd = waiting.reduce((sum, call) => sum + estimateUsd(call.model), 0)
@@ -333,20 +344,25 @@ export const scoreRound = (
   round: Round["kind"],
   calls: readonly Call[],
   answered: ReadonlyMap<string, Answered>,
+  decided: readonly Decided[] = [],
+  open: readonly string[] = [],
 ): Score => {
-  const briefs = [...new Set(calls.map((call) => call.brief))]
+  const briefs = [...new Set([...calls, ...decided].map((each) => each.brief).concat(open))]
   const scored: BriefScore[] = []
   const unjudged: string[] = []
   for (const brief of briefs) {
     const mine = calls.filter((call) => call.brief === brief)
-    if (mine.some((call) => !answered.has(call.id))) {
+    if (open.includes(brief) || mine.some((call) => !answered.has(call.id))) {
       unjudged.push(brief)
       continue
     }
-    const pairs = [...new Set(mine.map((call) => call.pair))]
-    const builds = pairs.map((pair) =>
-      pairVerdict(mine.filter((call) => call.pair === pair).map((call) => answered.get(call.id)!)),
-    )
+    const judged = [...new Set(mine.map((call) => call.build))].map((build) => ({
+      build,
+      side: pairVerdict(mine.filter((call) => call.build === build).map((call) => answered.get(call.id)!)),
+    }))
+    const builds = [...judged, ...decided.filter((each) => each.brief === brief)]
+      .toSorted((a, b) => a.build - b.build)
+      .map((each) => each.side)
     const wins = builds.filter((side) => counts(round, side)).length
     scored.push({ brief, builds, counts: wins * 2 > builds.length })
   }
@@ -368,7 +384,7 @@ export const scoreLine = (score: Score, round: Round): string => {
       : `${round.other} beats ${round.base} on ${score.n} of ${score.m} briefs${score.m === 0 ? "" : `; better needs at least ${barOf(score.m)} of ${score.m}, so ${score.n >= barOf(score.m) ? "it is better" : "not shown better"}`}`
   return score.unjudged.length === 0
     ? head
-    : `${head} (${score.unjudged.length} not fully judged: ${score.unjudged.join(", ")})`
+    : `${head} (${score.unjudged.length} not fully built or judged: ${score.unjudged.join(", ")})`
 }
 
 export const judgedRound = (folder: string): Round | undefined => {
@@ -381,5 +397,7 @@ export const keepRound = (folder: string, round: Round): void => {
   writeFileSync(path.join(judgeDir(folder), "round.json"), `${JSON.stringify(round, null, 2)}\n`)
 }
 
-export const scoreFolder = (folder: string, plan: Plan, round: Round, models: readonly string[]): Score =>
-  scoreRound(round.kind, callsOf(pairsOf(plan, round, pictures(folder)), models), readAnswers(folder))
+export const scoreFolder = (folder: string, plan: Plan, round: Round, models: readonly string[]): Score => {
+  const builds = buildsOf(plan, round, pictures(folder))
+  return scoreRound(round.kind, callsOf(builds.pairs, models), readAnswers(folder), builds.decided, builds.open)
+}
