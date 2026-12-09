@@ -12,6 +12,7 @@ public:
   - color-copy.ts
   - color-name-copy.ts
   - connect-agent-copy.ts
+  - connect-agent-lines.ts
   - connect-copy.ts
   - credits-copy.ts
   - deck-time-copy.ts

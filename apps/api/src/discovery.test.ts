@@ -58,6 +58,40 @@ it("answers HEAD on the MCP address like a POST without credentials", async () =
   expect(await head.text()).toBe("")
 })
 
+it("sends a browser or web fetcher that opens the MCP address to the install page", async () => {
+  for (const accept of ["text/html,application/xhtml+xml,*/*;q=0.8", "text/markdown, text/html, */*"]) {
+    const opened = await fetch(new URL("/mcp", base), { redirect: "manual", headers: { accept } })
+    expect(opened.status, String(accept)).toBe(302)
+    expect(opened.headers.get("location")).toBe("https://site.example/mcp")
+    expect(opened.headers.get("vary")).toBe("accept, authorization")
+  }
+})
+
+it("answers an MCP client exactly as before, whether it posts, opens a stream or sends a token", async () => {
+  const challenge = 'Bearer resource_metadata="https://resource.example/.well-known/oauth-protected-resource"'
+  const asks: RequestInit[] = [
+    { method: "GET", headers: { accept: "*/*", "user-agent": "codex-mcp-client/0.173.0" } },
+    { method: "GET", headers: { accept: "application/json" } },
+    { method: "GET", headers: { accept: "text/html, text/event-stream" } },
+    {
+      method: "POST",
+      headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
+      body: "{}",
+    },
+    { method: "GET", headers: { accept: "text/event-stream" } },
+    { method: "GET", headers: { accept: "application/json, text/event-stream" } },
+  ]
+  for (const ask of asks) {
+    const answered = await fetch(new URL("/mcp", base), { ...ask, redirect: "manual" })
+    expect(answered.status).toBe(401)
+    expect(answered.headers.get("www-authenticate")).toBe(challenge)
+    expect(await answered.json()).toEqual({ ok: false, refusal: "session" })
+  }
+  const token = await fetch(new URL("/mcp", base), { redirect: "manual", headers: { authorization: "Bearer nope" } })
+  expect(token.status).toBe(401)
+  expect(token.headers.get("www-authenticate")).toBe(`${challenge}, error="invalid_token"`)
+})
+
 it("serves the resource metadata at the address under the MCP path too, and 404 for other well-known addresses", async () => {
   const root = await fetch(new URL("/.well-known/oauth-protected-resource", base))
   const byPath = await fetch(new URL("/.well-known/oauth-protected-resource/mcp", base))

@@ -457,6 +457,23 @@
     text-underline-offset: 2px;
   }
 
+  .legal-text .install-lines {
+    margin-top: var(--space-16);
+    padding: var(--space-12) var(--space-16);
+    border-radius: 8px;
+    background-color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--type-body);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .legal-text .install-line {
+    display: block;
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+
   .legal-text .legal-table {
     overflow-x: auto;
     overscroll-behavior-x: contain;

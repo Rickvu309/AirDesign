@@ -13,7 +13,6 @@ import {
   readBearer,
   readCode,
   readEmail,
-  readHost,
   readLinkToken,
   readRevokeRequest,
   readAccountCookie,
@@ -56,6 +55,7 @@ import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
 import { logoFinder } from "./doom/brand-logo.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
+import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
@@ -103,9 +103,6 @@ export type Route = {
 
 export const smokeEmail = "smoke@airdesign.app"
 const localBase = "http://127.0.0.1"
-const unservedMethod = "This address does not answer that method."
-const unreadHost = "The request host could not be read."
-const mcpMethods = ["GET", "HEAD", "POST", "DELETE"]
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
 
 function parsedJson(body: Buffer): unknown {
@@ -342,17 +339,7 @@ const originsOf = (options: ApiOptions) => ({ app: options.publicOrigin, site: o
 
 async function mcpRoute(visit: Visit): Promise<void> {
   const { options, now, mint, req, res, name } = visit
-  if (!mcpMethods.includes(req.method ?? "")) {
-    await visit.body()
-    res.setHeader("allow", mcpMethods.join(", "))
-    sendJson(res, 405, { ok: false, refusal: unservedMethod })
-    return
-  }
-  if (readHost(req.headers.host) === undefined) {
-    await visit.body()
-    sendJson(res, 400, { ok: false, refusal: unreadHost })
-    return
-  }
+  if (await answeredAtMcpDoor(visit)) return
   const called = await caller(visit)
   if (called === undefined) return
   const body = await visit.body()

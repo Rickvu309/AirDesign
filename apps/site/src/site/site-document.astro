@@ -34,7 +34,7 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <slot name="head" />
     <link rel="preload" as="font" type="font/woff2" href={geistFont} crossorigin="anonymous" />
-    {(route === "/" || route === "/privacy" || route === "/terms") && (
+    {(route === "/" || route === "/privacy" || route === "/terms" || route === "/mcp") && (
       <link rel="preload" as="font" type="font/woff2" href={newsreaderFont} crossorigin="anonymous" />
     )}
     <meta name="color-scheme" content="light" />

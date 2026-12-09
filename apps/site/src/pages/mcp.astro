@@ -1,0 +1,24 @@
+---
+import { installCopy, installStepsOf } from "../install/install-guide";
+import InstallLines from "../install/install-lines.astro";
+import PlainPage from "../site/plain-page.astro";
+
+const { address, steps } = installStepsOf(import.meta.env.PUBLIC_APP_ORIGIN);
+---
+
+<PlainPage route="/mcp">
+  <h1>{installCopy.heading}</h1>
+  <p>{installCopy.about}</p>
+  <h2>{installCopy.addressLabel}</h2>
+  <InstallLines lines={[address]} />
+  <p>{installCopy.transport}</p>
+  {
+    steps.map((step) => (
+      <>
+        <h2>{step.name}</h2>
+        <p>{step.note}</p>
+        {step.lines.length > 0 && <InstallLines lines={step.lines} />}
+      </>
+    ))
+  }
+</PlainPage>

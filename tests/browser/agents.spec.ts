@@ -1,13 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
-import {
-  commandOf,
-  connectAgentCopy,
-  connectChoices,
-  connectedOf,
-  setupPromptOf,
-  waitingOf,
-} from "../../apps/web/src/copy/connect-agent-copy"
+import { connectAgentCopy, connectChoices, connectedOf, waitingOf } from "../../apps/web/src/copy/connect-agent-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { settingsCopy } from "../../apps/web/src/copy/settings-copy"
 
@@ -148,6 +141,7 @@ test("the connect dialog gives an app the address, Claude Code and Codex a termi
   let agents: AgentRow[] = []
   await listAgents(page, () => agents)
 
+  const { commandOf, setupPromptOf } = await import("../../apps/web/src/copy/connect-agent-lines")
   await page.goto("/settings/agents")
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
   const dialog = connectDialog(page)

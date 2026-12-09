@@ -1,0 +1,70 @@
+import { installLinesOf, installPagePath, mcpAddressOf } from "@airdesign/catalog"
+import { canonicalUrlFor } from "../site/site-metadata"
+
+export const installPageUrl = canonicalUrlFor(installPagePath)
+
+export const installCopy = {
+  heading: "AirDesign MCP server",
+  about: "AirDesign is a free deck design app. Your agent makes and edits your decks through its MCP server.",
+  addressLabel: "MCP address",
+  transport: "It is a remote MCP server over HTTP. You sign in with your browser, and there is no API key.",
+} as const
+
+type InstallStep = { readonly name: string; readonly note: string; readonly lines: readonly string[] }
+
+export function installStepsOf(appOrigin: string): {
+  readonly address: string
+  readonly steps: readonly InstallStep[]
+} {
+  const address = mcpAddressOf(appOrigin)
+  return {
+    address,
+    steps: [
+      {
+        name: "Claude Code",
+        note: "Run both lines in your terminal. The second opens your browser to sign in. If Claude Code is already open, restart it to use AirDesign.",
+        lines: installLinesOf("claude-code", address),
+      },
+      {
+        name: "Codex",
+        note: "Run this line in your terminal. Your browser opens to sign in.",
+        lines: installLinesOf("codex", address),
+      },
+      {
+        name: "Antigravity",
+        note: "Run this line in your terminal. Then type /mcp in Antigravity and authenticate airdesign.",
+        lines: installLinesOf("antigravity", address),
+      },
+      {
+        name: "Any other agent",
+        note: "Add the address as a remote MCP server, then sign in when your browser opens.",
+        lines: [],
+      },
+    ],
+  }
+}
+
+export function renderLlmsTxt(appOrigin: string): string {
+  const { address, steps } = installStepsOf(appOrigin)
+  return [
+    "# AirDesign",
+    "",
+    `> ${installCopy.about}`,
+    "",
+    `${installCopy.addressLabel}: ${address}`,
+    "",
+    installCopy.transport,
+    ...steps.flatMap((step) => [
+      "",
+      `## ${step.name}`,
+      "",
+      step.note,
+      ...(step.lines.length === 0 ? [] : ["", "```sh", ...step.lines, "```"]),
+    ]),
+    "",
+    "## Docs",
+    "",
+    `- [Install the AirDesign MCP server](${installPageUrl}): the same steps as a web page`,
+    "",
+  ].join("\n")
+}
