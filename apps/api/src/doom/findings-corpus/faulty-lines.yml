@@ -1,0 +1,64 @@
+- name: a line drawn through a sentence
+  finds:
+    - line-crosses-text
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Freight costs rose in every region", { x: left, y: 400, w: 900, h: 60 })
+    insert({ parent: s, kind: "line", from: { x: 300, y: 300 }, to: { x: 600, y: 600 } })
+    source(s)
+- name: a thin rule through a line of words
+  finds:
+    - rule-crosses-text
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Freight costs rose in every region", { x: left, y: 400, w: 900, h: 60 })
+    fill(s, { x: left, y: 420, w: 900, h: 2 }, "text2")
+    source(s)
+- name: two connectors that cross
+  finds:
+    - line-crossing
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    const a = insert({ parent: s, kind: "frame", name: "Web", box: { x: 200, y: 300, w: 160, h: 100 }, fill: "background2" })
+    const b = insert({ parent: s, kind: "frame", name: "Api", box: { x: 200, y: 750, w: 160, h: 100 }, fill: "background2" })
+    const c = insert({ parent: s, kind: "frame", name: "Db", box: { x: 1200, y: 300, w: 160, h: 100 }, fill: "background2" })
+    const d = insert({ parent: s, kind: "frame", name: "Cache", box: { x: 1200, y: 750, w: 160, h: 100 }, fill: "background2" })
+    insert({ parent: s, kind: "line", from: { layer: a, side: "right" }, to: { layer: d, side: "left" } })
+    insert({ parent: s, kind: "line", from: { layer: b, side: "right" }, to: { layer: c, side: "left" } })
+    source(s)
+- name: a box dropped on a request path's connector
+  finds:
+    - line-behind-box
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin");
+    const d = block(s, "request-path")
+    const nodes = get({ target: d }).nodes
+    const byId = new Map(nodes.map((n) => [n.id, n]))
+    const place = (n) => (byId.has(n.parent) ? { x: place(byId.get(n.parent)).x + n.box.x, y: place(byId.get(n.parent)).y + n.box.y } : { x: n.box.x, y: n.box.y })
+    const line = nodes.find((n) => n.kind === "line")
+    const at = place(line)
+    fill(s, { x: at.x + 20, y: at.y - 12, w: 24, h: 24 }, "background2")
+    source(s)
+- name: a connector that leaves a box at its corner
+  finds:
+    - line-corner
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    const a = insert({ parent: s, kind: "frame", name: "Web", box: { x: 200, y: 500, w: 160, h: 100 }, fill: "background2" })
+    insert({ parent: s, kind: "line", from: { layer: a, side: "right", along: 0 }, to: { x: 900, y: 800 } })
+    source(s)
+- name: an elbow connector that bends four times
+  finds:
+    - line-bends
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    const a = insert({ parent: s, kind: "frame", name: "Web", box: { x: 200, y: 300, w: 160, h: 100 }, fill: "background2" })
+    const b = insert({ parent: s, kind: "frame", name: "Db", box: { x: 1200, y: 700, w: 160, h: 100 }, fill: "background2" })
+    insert({ parent: s, kind: "line", route: "elbow", from: { layer: a, side: "left" }, to: { layer: b, side: "right" } })
+    source(s)

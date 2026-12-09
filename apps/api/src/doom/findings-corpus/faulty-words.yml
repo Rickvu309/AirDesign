@@ -1,0 +1,178 @@
+- name: a title that says to insert logos later
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Partners [insert logos later in the appendix]")
+    block(s, "logo-wall")
+- name: a lorem ipsum title
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Lorem ipsum dolor sit amet")
+    block(s, "column")
+    source(s)
+- name: a title of only Lorem
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Lorem")
+    block(s, "column")
+    source(s)
+- name: body text of only Lorem
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue grew")
+    text(s, "body", "Lorem", { x: left, y: v["layout.region.body.y"], w: 1680, h: 640 })
+    source(s)
+- name: a TODO note in the body
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue grew")
+    text(s, "body", "TODO: add the Q3 numbers", across(v["layout.region.body.y"], 600))
+    source(s)
+- name: a source line that says todo
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column")
+    source(s, "todo: check the Q3 figure with finance")
+- name: a margin of xx.x% in the title
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Margin fell to xx.x%")
+    block(s, "column")
+    source(s)
+- name: a margin of XX% in the title
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Margin fell to XX%")
+    block(s, "column")
+    source(s)
+- name: revenue of $X.XM in the title
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue reached $X.XM")
+    block(s, "column")
+    source(s)
+- name: savings of $XXM with a source of XX
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Savings of $XXM by Q2")
+    block(s, "column")
+    source(s, "Source: XX")
+- name: a table with TBD and [insert cost] cells
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Options compared")
+    block(s, "table", { rows: [["Option", "Cost"], ["A", "TBD"], ["B", "[insert cost]"]] })
+    source(s)
+- name: a source that says TBC
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue by quarter")
+    block(s, "column")
+    source(s, "Source: TBC")
+- name: a source of three dots
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue by quarter")
+    block(s, "column")
+    source(s, "Source: ...")
+- name: a source of one ellipsis
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Revenue grew")
+    block(s, "column")
+    source(s, "Source: …")
+- name: Sources followed by three dots
+  finds:
+    - placeholder
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Sources: ...", across(v["layout.region.body.y"], 60)) }
+- name: a sales figure [to be confirmed]
+  finds:
+    - placeholder
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Sales [to be confirmed]", across(v["layout.region.body.y"], 60)) }
+- name: "[Insert chart] in the body"
+  finds:
+    - placeholder
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "[Insert chart]", across(v["layout.region.body.y"], 60)) }
+- name: Your logo here in the body
+  finds:
+    - placeholder
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Your logo here", across(v["layout.region.body.y"], 60)) }
+- name: a logo wall captioned [Your logo here]
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Our partners")
+    block(s, "logo-wall")
+    text(s, "caption", "[Your logo here]", across(900, lineH("caption")))
+- name: body text narrowed until its last word wraps alone
+  finds:
+    - lone-word
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin");
+    const words = text(s, "body", "Freight costs rose in every region this year", { x: left, y: 300, w: 1600, h: 60 })
+    const oneLine = get({ target: words }).box.h
+    let low = 200
+    let high = 1600
+    while (high - low > 2) {
+      const w = Math.round((low + high) / 2)
+      update({ target: words, box: { w } })
+      if (get({ target: words }).box.h > oneLine) low = w
+      else high = w
+    }
+    update({ target: words, box: { w: high - 4 } })
+    source(s)
+- name: an axis whose label 100 breaks over two lines
+  finds:
+    - broken-word
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Plot", box: { x: 160, y: 300, w: 1000, h: 400 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Grid 0", fill: "text2", box: { x: 60, y: 0, w: 940, h: 1 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Grid 1", fill: "text2", box: { x: 60, y: 100, w: 940, h: 1 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Grid 2", fill: "text2", box: { x: 60, y: 200, w: 940, h: 1 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Grid 3", fill: "text2", box: { x: 60, y: 300, w: 940, h: 1 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Y axis", fill: "accent1", box: { x: 58, y: 0, w: 2, h: 400 } })
+    insert({ parent: c, kind: "text", name: "Y label", text: "100", box: { x: 0, y: 0, w: 50, h: 30 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 120, y: 200, w: 80, h: 200 } })

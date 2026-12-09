@@ -1,0 +1,27 @@
+- name: a point colour as pale as the background
+  finds:
+    - brand-contrast
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    variables({ colors: { accent1: variables({}).colors.background } })
+    fill(s, { x: left, y: 300, w: 900, h: 300 })
+    source(s)
+- name: a point colour that is the loss colour
+  finds:
+    - brand-hue
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    variables({ colors: { accent1: variables({}).colors.negative } })
+    fill(s, { x: left, y: 300, w: 900, h: 300 })
+    source(s)
+- name: a sans heading over a serif body
+  finds:
+    - font-pair
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    variables({ fonts: { heading: "Inter", body: "Source Serif 4" } })
+    text(s, "body", "Freight costs rose in every region", { x: left, y: 300, w: 1600, h: 60 })
+    source(s)

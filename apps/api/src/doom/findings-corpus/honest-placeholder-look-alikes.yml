@@ -1,0 +1,104 @@
+- name: numbered citations in brackets in the title and source
+  script: |
+    const s = slide()
+    title(s, "Prices rose fastest in freight [1]")
+    block(s, "column")
+    source(s, "Source: BLS producer price index [1], company filings [2]")
+- name: an interval in brackets in the title
+  script: |
+    const s = slide()
+    title(s, "Scores fall in the interval [0, 1]")
+    block(s, "column")
+    source(s)
+- name: a code block
+  script: |
+    const s = slide()
+    title(s, "The retry loop")
+    block(s, "code-block")
+    source(s)
+- name: code with brackets and quotes in a text layer
+  script: |
+    const s = slide()
+    title(s, "The retry loop")
+    text(s, "body", "const delays = [100, 200, 400]\nconst rows = data[\"to be sent\"]\nretry(TBD_LIMIT)", { x: left, y: v["layout.region.body.y"], w: 1200, h: 600 })
+    source(s)
+- name: code that indexes insert here and placeholder
+  script: |
+    const s = slide()
+    title(s, "The retry loop")
+    text(s, "body", "rows = data[\"insert here\"]\nqueue[\"placeholder\"] = rows", { x: left, y: v["layout.region.body.y"], w: 1200, h: 640 })
+    source(s)
+- name: jersey sizes XXL and XX-large in the body
+  script: |
+    const s = slide()
+    title(s, "Our jersey sizes S to XXL sell out first")
+    text(s, "body", "XX-large and XXL sold 3XL in week 2. Size XX was gone by Friday.", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)
+- name: XX-large sizes in a note
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Note: XX-large sizes sold out", across(v["layout.region.body.y"], 60)) }
+- name: a launch date that stays TBD by design
+  script: |
+    const s = slide()
+    title(s, "Launch date is TBD until the board meets")
+    text(s, "body", "The board meets on 14 January. Until then the date stays TBD by design.", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)
+- name: an approval date marked TBD
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Approval date: TBD", across(v["layout.region.body.y"], 60)) }
+- name: a launch table with one date TBD
+  script: |
+    const s = slide()
+    title(s, "Launch plan")
+    block(s, "table", { rows: [["Market", "Date"], ["France", "March 2027"], ["Spain", "TBD"]] })
+    source(s)
+- name: a product called the TODO app
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "We ship the TODO app in Q2", across(v["layout.region.body.y"], 60)) }
+- name: placeholder tenants as a real term
+  script: |
+    { const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Placeholder tenants pay 20% less", across(v["layout.region.body.y"], 60)) }
+- name: a Vietnamese title, body and source
+  script: |
+    const s = slide()
+    title(s, "Doanh thu tăng 12% trong quý 3")
+    text(s, "body", "Nguồn: [Báo cáo tài chính quý 3, đã xác nhận]", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s, "Nguồn: báo cáo tài chính quý 3")
+- name: a German title, body and source
+  script: |
+    const s = slide()
+    title(s, "Der Umsatz stieg im dritten Quartal um 12%")
+    text(s, "body", "Quelle: [Geschäftsbericht 2026, Seite 14]", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s, "Quelle: Geschäftsbericht 2026")
+- name: a real source in square brackets
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    block(s, "column")
+    source(s, "Source: [Company 10-K filing, 2026]")
+- name: a note marked [a] before the source
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    block(s, "column")
+    source(s, "Note: [a] excludes one-off items; Source: company filings")
+- name: a source with numbered references read with care
+  script: |
+    const s = slide()
+    title(s, "Revenue grew")
+    block(s, "column")
+    source(s, "Source: [1] Company 10-K filing, 2026; [2] analyst notes, to be read with care")
+- name: an index quoted as XX.X
+  script: |
+    const s = slide()
+    title(s, "XX.X is how the index is quoted")
+    text(s, "body", "The index printed 12.4 on Friday; analysts call the band XX.X to XX.X.", across(v["layout.region.body.y"], 300))
+    source(s)

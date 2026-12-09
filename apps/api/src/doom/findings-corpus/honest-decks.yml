@@ -1,0 +1,143 @@
+- name: three slides, one with a subtitle under its title
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    text(s, "body", "Group revenue by quarter, $M", across(v["layout.region.title.y"] + lineH("title") + 8, lineH("body")))
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell in every region")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+- name: two slides whose titles take one and two lines
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+    { const s = slide()
+    title(s, "SMB discounting and freight took gross margin from 41.3% to 39.2% over the year, the biggest fall")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+- name: three slides, only two with a source
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 740 } }) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+- name: a note and a source on two lines that end on the source line
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 640 } })
+    text(s, "caption", "Note: excludes one-off items and the sale of the logistics arm in May.\nSource: FY26 segment report", across(v["layout.region.source.y"] - lineH("caption"), lineH("caption") * 2)) }
+- name: two slides with page numbers beside the source
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 400 } })
+    source(s)
+    text(s, "caption", "2", { x: 1780, y: 1030, w: 40, h: 30 }) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s)
+    text(s, "caption", "3", { x: 1780, y: 1030, w: 40, h: 30 }) }
+- name: a confidential footer under the source
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s, "Source: FY26 segment report")
+    text(s, "caption", "Confidential. For the board of directors only. Do not forward.", { x: left, y: 1040, w: 1680, h: 24 }) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    text(s, "caption", "Confidential. For the board of directors only. Do not forward.", { x: left, y: 1040, w: 1680, h: 24 }) }
+- name: three slides with three different body gaps
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 220, w: width, h: 700 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 260, w: width, h: 660 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 300, w: width, h: 620 } })
+    source(s) }
+- name: twelve slides in three body gaps, four slides each
+  script: |
+    { const s = slide()
+    title(s, "Margin fell three points in chart view 00")
+    block(s, "column", {}, { w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in chart view 01")
+    block(s, "column", {}, { w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in chart view 02")
+    block(s, "column", {}, { w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in chart view 03")
+    block(s, "column", {}, { w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in text view 10")
+    const tb = v["layout.region.title.y"] + lineH("title") + 32
+    text(s, "body", "Freight rose 18 percent as carriers repriced.\nWe renegotiated two lanes in Q3.\nThe rest reprice in Q1.", { x: left, y: tb, w: width * 0.6, h: lineH("body") * 3 })
+    insert({ parent: s, kind: "shape", fill: "background2", box: { x: left + width * 0.65, y: tb, w: width * 0.35, h: 600 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in text view 11")
+    const tb = v["layout.region.title.y"] + lineH("title") + 32
+    text(s, "body", "Freight rose 18 percent as carriers repriced.\nWe renegotiated two lanes in Q3.\nThe rest reprice in Q1.", { x: left, y: tb, w: width * 0.6, h: lineH("body") * 3 })
+    insert({ parent: s, kind: "shape", fill: "background2", box: { x: left + width * 0.65, y: tb, w: width * 0.35, h: 600 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in text view 12")
+    const tb = v["layout.region.title.y"] + lineH("title") + 32
+    text(s, "body", "Freight rose 18 percent as carriers repriced.\nWe renegotiated two lanes in Q3.\nThe rest reprice in Q1.", { x: left, y: tb, w: width * 0.6, h: lineH("body") * 3 })
+    insert({ parent: s, kind: "shape", fill: "background2", box: { x: left + width * 0.65, y: tb, w: width * 0.35, h: 600 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in text view 13")
+    const tb = v["layout.region.title.y"] + lineH("title") + 32
+    text(s, "body", "Freight rose 18 percent as carriers repriced.\nWe renegotiated two lanes in Q3.\nThe rest reprice in Q1.", { x: left, y: tb, w: width * 0.6, h: lineH("body") * 3 })
+    insert({ parent: s, kind: "shape", fill: "background2", box: { x: left + width * 0.65, y: tb, w: width * 0.35, h: 600 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in table view 20")
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in table view 21")
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in table view 22")
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin fell three points in table view 23")
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    source(s) }

@@ -1,0 +1,100 @@
+- name: a section number set on top of its title
+  finds:
+    - overlap
+  script: |
+    const s = slide()
+    text(s, "bigNumber", "02", across(v["layout.region.title.y"], 120))
+    title(s, "Where the margin went")
+- name: words that spill out of a small box
+  finds:
+    - overflow
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    insert({ parent: s, kind: "shape", shape: "rect", fill: "background2", text: "Freight, discounting and product mix each took a point of margin from the business this year", box: { x: left, y: 300, w: 300, h: 60 } })
+    source(s)
+- name: a shape that runs off the right edge
+  finds:
+    - off-slide
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    fill(s, { x: 1500, y: 400, w: 600, h: 300 })
+    source(s)
+- name: dark words on a full-bleed accent fill
+  finds:
+    - low-contrast
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 1080 } })
+    title(s, "Our stores in 2026")
+    source(s, "Photo: company archive")
+- name: a label at 9 px
+  finds:
+    - off-scale
+    - small-text
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 40 }, { size: 9 })
+    source(s)
+- name: body text at 37 px, off the type scale
+  finds:
+    - off-scale
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 60 }, { size: 37 })
+    source(s)
+- name: body text in Inter on a consulting deck
+  finds:
+    - off-font
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 60 }, { font: "Inter" })
+    source(s)
+- name: an icon on a consulting deck, which uses none
+  finds:
+    - icon-off-style
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    insert({ parent: s, kind: "icon", icon: "trending-up", box: { x: left, y: 300, w: 64, h: 64 } })
+    source(s)
+- name: a picture block placed with no picture
+  finds:
+    - missing-image
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    block(s, "picture-with-caption")
+    source(s)
+- name: a small photo stretched across the body
+  finds:
+    - low-resolution
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    insert({ parent: s, kind: "picture", fill: { image: smallPhoto }, box: { x: left, y: 300, w: 1600, h: 600 } })
+    source(s)
+- name: column marks squeezed by the long labels under them
+  finds:
+    - squeezed-chart
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    for (const at of [0, 1, 2, 3, 4]) { fill(s, { x: 200 + at * 320, y: 700 - 40 - at * 10, w: 120, h: 40 + at * 10 })
+    text(s, "body", "Excluding retail and wholesale jobs", { x: 160 + at * 320, y: 712, w: 200, h: 150 }) }
+    source(s)
+- name: a hidden table cell that a data change drops
+  finds:
+    - block-edits-dropped
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    const t = block(s, "table", { rows: [["Market", "Date"], ["France", "March 2027"], ["Spain", "May 2027"]] })
+    const cell = get({ target: t }).nodes.find((node) => node.text === "May 2027")
+    update({ target: cell.id, hidden: true })
+    update({ target: t, props: { rows: [["Market", "Date"], ["France", "March 2027"]] } })
+    source(s)

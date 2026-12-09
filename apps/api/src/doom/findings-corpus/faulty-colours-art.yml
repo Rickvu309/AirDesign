@@ -1,0 +1,8 @@
+- name: a magenta fill outside the theme
+  finds:
+    - off-palette
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    fill(s, { x: left, y: 300, w: 900, h: 300 }, "#ff00ff")
+    source(s)

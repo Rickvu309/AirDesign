@@ -1,0 +1,9 @@
+# Every finding kind stays quiet on every honest slide and on every kit block alone on a slide, and names exactly the faults of the faulty slides written for it
+
+`findings-corpus.test.ts` reads the finding kinds from the `Finding` type in `packages/agent/src/problem-words.ts` with the TypeScript checker, so a new kind joins the test with no list to edit. It runs each slide in `findings-corpus/*.yml` through `airdesign_execute` in the consulting style, measured with the served fonts, and then calls `findings()`. A slide with no `finds` must get no finding and a checked answer. A slide with `finds` must get exactly those kinds, from `findings()` or from the answer to its own edit. A kind that no slide names fails with "finding <kind> has no faulty slide in the corpus: add one".
+
+To add a slide, add an entry to a file in `findings-corpus/`: a `name` that says what the slide is, its `script`, and `finds` when it is faulty. No test code changes. The script runs after the prelude in `testing/findings-corpus.ts`, which gives `slide`, `title`, `source`, `text`, `block`, `fill`, `mid`, the deck's variables as `v`, and two pictures, `sharpPhoto` and `smallPhoto`.
+
+The `findings-kit-<style>.test.ts` files, one for each style in taste's `styles`, place every kit block on its own slide under a title and over a source line, at its default size and again given the whole body. A block that fills the slide goes alone on an empty slide. Each must get no finding. `findings-kit-exceptions.yml` is the only place for an exception: one block and one kind with the reason. An exception that no longer happens fails until it is removed.
+
+CI runs these files in the source part whenever a change reaches the tests of `apps/api`, which any change to Doom, the agent, taste or fonts does. The corpus takes about 10 s. The sweep takes 45 to 65 s for each style, about 6 minutes across its seven files.
