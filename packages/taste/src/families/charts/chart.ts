@@ -29,17 +29,19 @@ function namedPeriods(count: number): ReadonlySet<number> {
   return new Set(named)
 }
 
-export const axisTicks = (ticks: Ticks) =>
+export const axisTicks = (ticks: Ticks, zoomed = false) =>
   ticks.at.map((at, i) => ({
     at,
     text: ticks.printed[i]!,
-    name: `Tick ${String(i + 1)}`,
-    gridlineName: `Gridline ${String(i + 1)}`,
+    name: `${zoomed ? "Zoomed tick" : "Tick"} ${String(i + 1)}`,
+    gridlineName: `${zoomed ? "Zoomed gridline" : "Gridline"} ${String(i + 1)}`,
   }))
 
 export const chartValueAxis = (ticks: Ticks, kit: Kit, floor?: number) =>
   kit.part("value-axis", {
-    ticks: axisTicks(ticks).map((tick) => (tick.at === floor ? { ...tick, gridline: false } : tick)),
+    ticks: axisTicks(ticks, floor !== undefined).map((tick) =>
+      tick.at === floor ? { ...tick, gridline: false } : tick,
+    ),
     gridlines: "nonzero",
     emphasis: "muted",
   })

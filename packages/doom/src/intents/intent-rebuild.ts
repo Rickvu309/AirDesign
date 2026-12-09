@@ -99,8 +99,31 @@ const plain = (chars: string) => chars.replace(/\s+/gu, " ")
 
 const paraAt = (text: Text, at: number) => text.paras[at] ?? text.paras.at(-1)!
 
+const figure = /\d[\d,]*(?:\.\d+)?%?/gu
+
+function figuresOf(chars: string) {
+  const numbers: string[] = []
+  const words = plain(chars).replace(figure, (number) => {
+    numbers.push(number.replace(/[,%]/gu, ""))
+    return "#"
+  })
+  return { words, numbers }
+}
+
+const placesOf = (number: string) => number.split(".")[1]?.length ?? 0
+
+function sameFigures(a: string, b: string): boolean {
+  const [one, two] = [figuresOf(a), figuresOf(b)]
+  if (one.words !== two.words || one.numbers.length !== two.numbers.length) return false
+  return one.numbers.every((number, at) => {
+    const other = two.numbers[at]!
+    const places = Math.min(placesOf(number), placesOf(other))
+    return Number(number).toFixed(places) === Number(other).toFixed(places)
+  })
+}
+
 function mergedText(now: Text, was: Text, wanted: Text): Text {
-  const retyped = plain(now.chars) !== plain(was.chars)
+  const retyped = !sameFigures(now.chars, was.chars)
   const redrawn = plain(was.chars) !== plain(wanted.chars)
   const styled = !sameValue([now.chars, now.spans], [was.chars, was.spans])
   const words = retyped || (styled && !redrawn) ? now : wanted
