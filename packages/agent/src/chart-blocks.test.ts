@@ -42,6 +42,7 @@ async function placed(style: string, block: string, props: object) {
   const layer = (name: string) => layers.get(name)!
   return {
     problems: answer.problems as unknown[],
+    has: (name: string) => layers.has(name),
     plot: boxes.get(plot.id)!,
     at: (name: string): Box => boxes.get(layer(name).id)!,
     chars: (name: string) => doom.propOf(layer(name), "text")?.chars,
@@ -414,7 +415,10 @@ describe("an agent places a waterfall chart block", () => {
         const chart = await placed(id, "waterfall", data)
         expect(chart.problems).toEqual([])
         const zero = chart.at("Zero line").y
-        const scale = chart.at(`Bar: ${data.start[0]}`).h / Math.abs(data.start[1])
+        const [firstStep, firstValue] = data.steps[0]!
+        const scale = chart.at(`Bar: ${firstStep}`).h / Math.abs(firstValue)
+        const base = data.start[1] - (zero - chart.at(`Bar: ${data.start[0]}`).y) / scale
+        expect(chart.has(`Axis break: ${data.start[0]}`)).toBe(Math.abs(base) > 1e-6)
         const names = [data.start[0], ...data.steps.map(([name]) => name), data.end]
         expect(names.toSorted((a, b) => chart.at(`Name: ${a}`).x - chart.at(`Name: ${b}`).x)).toEqual(names)
         let level = data.start[1]
@@ -422,11 +426,13 @@ describe("an agent places a waterfall chart block", () => {
           const bar = chart.at(`Bar: ${name}`)
           expect(chart.chars(`Name: ${name}`)).toBe(name)
           expect(bar.h).toBeCloseTo(Math.abs(value) * scale)
-          expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(Math.max(level, level + value) * scale)
+          expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(
+            (Math.max(level, level + value) - base) * scale,
+          )
           level += value
         })
         expect(chart.chars(`Value: ${data.end}`)).toBe(String(level).replace("-", "−"))
-        expect(chart.at(`Bar: ${data.end}`).h).toBeCloseTo(Math.abs(level) * scale)
+        expect(chart.at(`Bar: ${data.end}`).h).toBeCloseTo(Math.abs(level - base) * scale)
       })
 })
 
