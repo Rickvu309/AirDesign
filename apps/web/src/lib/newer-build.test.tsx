@@ -129,6 +129,15 @@ it("reloads a tab once per build, so a reload that lands on the same build never
   expect(page.reloads).toBe(2)
 })
 
+it("stops after one reload per build when a deploy serves two builds by turns", () => {
+  const page = pageOf()
+  for (let turn = 0; turn < 6; turn += 1) {
+    page.served = turn % 2 === 0 ? "/assets/index-a.js" : "/assets/index-b.js"
+    reloadOnce(page)
+  }
+  expect(page.reloads).toBe(2)
+})
+
 it("never reloads when the tab cannot remember that it already did", () => {
   const page = {
     ...pageOf(),

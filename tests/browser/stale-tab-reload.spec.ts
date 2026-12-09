@@ -1,7 +1,9 @@
 import { expect, type Page, type Response } from "@playwright/test"
+import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { test } from "./api-stack"
 import { clickSlide, landProps, openEditor, otherTab, savedNode } from "./editor-deck"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -166,6 +168,37 @@ test("an old tab that hears of a new build while presenting keeps the show on sc
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   expect(await stillOld(page)).toBe(false)
   await expect.poll(async () => (await savedNode(stack, opened, "s:4"))?.name).toBe("Closing card")
+})
+
+test("an old tab that hears of a new build while a PDF export runs finishes the export, then reloads", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const { doomRoutes } = await catalog()
+  await recordPrints(page)
+  const server = await served(page)
+  const opened = await openEditor(page, context, stack, server.stamp)
+  await markOld(page)
+  await openExport(page)
+  await dialog(page).getByRole("button", { name: exportCopy.action }).click()
+  await expect.poll(() => printTitles(page)).toHaveLength(1)
+  await expect(dialog(page)).toHaveCount(0)
+
+  server.deploy()
+  const heard = server.heard(doomRoutes.since.path)
+  await landProps(stack, opened, "s:4", { name: "Printed card" })
+  await heard
+  const again = server.heard(doomRoutes.since.path)
+  await landProps(stack, opened, "s:4", { name: "Later card" })
+  await again
+  expect(await stillOld(page)).toBe(true)
+
+  const reloaded = page.waitForEvent("load")
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+  await reloaded
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  expect(await stillOld(page)).toBe(false)
 })
 
 test("a reload that lands on the same old build stays put and says so once, with one Reload action", async ({

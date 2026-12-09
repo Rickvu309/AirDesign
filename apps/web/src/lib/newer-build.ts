@@ -22,9 +22,9 @@ const browserPage: Page = {
 export function reloadOnce(page: Page = browserPage): boolean {
   const build = `${String(deckFormat)} ${page.build()}`
   try {
-    const store = page.store()
-    if (store.getItem(reloadedKey) === build) return false
-    store.setItem(reloadedKey, build)
+    const left = (page.store().getItem(reloadedKey) ?? "").split("\n")
+    if (left.includes(build)) return false
+    page.store().setItem(reloadedKey, [...left.slice(-19), build].join("\n"))
   } catch {
     return false
   }
