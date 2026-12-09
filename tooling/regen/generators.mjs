@@ -25,6 +25,7 @@ import {
   operationsStale,
   writeOperations,
 } from "./agent-operations.mjs"
+import { versionFile, versionStale, writeVersion } from "./product-version.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -244,6 +245,19 @@ export const generators = [
     stale: (ctx) => operationsStale(ctx.root),
     fix: (ctx) => {
       writeOperations(ctx.root)
+    },
+  },
+  {
+    name: "product-version",
+    check: "unit-tests",
+    writes: [versionFile],
+    whole: [versionFile],
+    inputs: ["package.json"],
+    command: ["pnpm", "regen", "--only", "product-version"],
+    safe: true,
+    stale: (ctx) => versionStale(ctx.root),
+    fix: (ctx) => {
+      writeVersion(ctx.root)
     },
   },
   {

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+
 import { catalog, onceMeta, projectTools } from "@airdesign/catalog"
 import { type DeckHost, type Session } from "@airdesign/agent"
 import { memoryDecks, scriptOf, started } from "@airdesign/agent/testing/evals"
@@ -5,6 +7,10 @@ import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { describe, expect, it } from "vitest"
 
 import { createServer, serverCard } from "./index.js"
+
+const rootVersion = (
+  JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }
+).version
 
 const origins = { app: "https://studio.example", site: "https://site.example" }
 
@@ -39,7 +45,7 @@ describe("createServer", () => {
     const identity = {
       name: "app.airdesign/studio",
       title: "AirDesign",
-      version: "0.0.1",
+      version: rootVersion,
       description: "Make and edit slide decks without doing the design work.",
       websiteUrl: "https://site.example",
       icons: [

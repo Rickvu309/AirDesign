@@ -1,4 +1,4 @@
-import { browserApiPaths, countryHeader, forwardSecretHeader } from "@airdesign/catalog"
+import { browserApiPaths, countryHeader, forwardSecretHeader, productVersion } from "@airdesign/catalog"
 
 type Env = {
   API_ORIGIN?: string
@@ -16,7 +16,7 @@ export default {
     const url = new URL(request.url)
     if (request.method === "GET" && url.pathname === "/version") {
       const commit = env.COMMIT !== undefined && env.COMMIT.length > 0 ? env.COMMIT : "unknown"
-      return Response.json({ commit })
+      return Response.json({ version: productVersion, commit })
     }
     if (!browserApiPaths.includes(url.pathname)) {
       return url.pathname.startsWith(wellKnown) ? new Response(null, { status: 404 }) : env.ASSETS.fetch(request)

@@ -31,6 +31,7 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
       ["feature-index", true],
       ["taste-catalog", true],
       ["agent-operations", true],
+      ["product-version", true],
       ["lockfile", true],
       ["timing-records", false],
     ],

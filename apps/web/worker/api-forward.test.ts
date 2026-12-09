@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+const rootVersion = (
+  JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }
+).version
+
 import worker from "./api-forward.js"
 import {
   accountRoutes,
@@ -136,13 +140,13 @@ describe("API forwarding", () => {
     expect(routed("/version")).toBe(true)
   })
 
-  it("answers its own commit at /version and does not ask the API or the assets", async () => {
+  it("answers the product version and its own commit at /version and does not ask the API or the assets", async () => {
     const commit = "b".repeat(40)
     const stamped = await worker.fetch(new Request("https://studio.airdesign.app/version"), env({ COMMIT: commit }))
     expect(stamped.status).toBe(200)
-    expect(await stamped.json()).toEqual({ commit })
+    expect(await stamped.json()).toEqual({ version: rootVersion, commit })
     const missing = await worker.fetch(new Request("https://studio.airdesign.app/version"), env())
-    expect(await missing.json()).toEqual({ commit: "unknown" })
+    expect(await missing.json()).toEqual({ version: rootVersion, commit: "unknown" })
     expect(seen).toEqual([])
     expect(assets).toEqual([])
   })
