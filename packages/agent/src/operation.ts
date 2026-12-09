@@ -35,6 +35,7 @@ export type Creation = {
   readonly theme: doom.Theme | undefined
   readonly format: SlideFormat | undefined
   readonly template: string | undefined
+  readonly retired?: string
 }
 
 export type AccountContext = {

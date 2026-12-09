@@ -16,11 +16,13 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
     expect(answer, JSON.stringify(response)).toMatchObject({ ok: true })
     return answer
   }
-  const created = await call("execute", { script: 'createDeck({ name: "Regional revenue", style: "consulting" })' })
+  const created = await call("execute", { script: 'createDeck({ name: "Regional revenue" })' })
   const { deck, theme } = created
-  const style = await call("get_style", { name: "consulting" })
+  const style = await call("get_style", { name: "house" })
   const opened = await call("execute", { deck, script: "get()" })
   expect(opened.result).toMatchObject({ style: style.name, theme })
+  const retired = await call("execute", { script: 'createDeck({ name: "Old name", style: "consulting" })' })
+  expect(retired).toMatchObject({ style: "house", retired: expect.stringContaining("consulting theme was retired") })
   expect(theme).toMatchObject({
     colors: { accent1: expect.stringMatching(/^#[a-f0-9]{6}$/i) },
     fonts: { heading: expect.any(String), body: expect.any(String) },
@@ -29,7 +31,7 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
   const variables = await call("execute", {
     deck,
     script: `
-      const held = variables({ style: "neutral" })
+      const held = variables({ colors: { accent1: "#005f73" }, fonts: { heading: "Source Serif 4", body: "Source Sans 3" } })
       const read = {
         colors: held.colors,
         fonts: held.fonts,
@@ -40,14 +42,16 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
       read
     `,
   })
-  const neutral = await call("execute", { deck, script: "get()" })
-  expect(neutral.result).toMatchObject({ style: "neutral" })
-  expect(variables.result).toMatchObject(neutral.result.theme)
-  expect(variables.result).toMatchObject({ "radius.card": 16, "layout.margin.side": 120 })
-  expect(neutral.result.theme).not.toEqual(theme)
+  const branded = await call("execute", { deck, script: "get()" })
+  expect(branded.result).toMatchObject({
+    theme: { colors: { accent1: "#005f73" }, fonts: { heading: "Source Serif 4" } },
+  })
+  expect(variables.result).toMatchObject(branded.result.theme)
+  expect(variables.result).toMatchObject({ "radius.card": 0, "layout.margin.side": 120 })
+  expect(branded.result.theme).not.toEqual(theme)
   await call("stop_run", { deck, runId: variables.runId })
   note(
-    "Creating with consulting, reading its style text, and reading the saved deck agree on consulting. Switching to neutral saves the new theme values and style name.",
+    "A deck made with no style is House, and its style text and saved deck agree. Asking for consulting gives House and says why. Setting a brand colour and fonts saves the new theme values.",
   )
   const labels = ["Revenue by region", "Market overview", "Q3 results", "Profit by year", "Volume by segment"]
   const conclusions = [
@@ -104,7 +108,7 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
     expect(read.layers).toContain(conclusions[index])
     expect(read.layers).toContain("Source: Quarterly management accounts")
   }
-  expect(fixed.result[4].layers).toMatch(/1600x123\.2 style=title/)
+  expect(fixed.result[4].layers).toMatch(/1600x129\.9 style=title/)
   const stopped = await call("stop_run", { deck, runId: fixed.runId })
   expect(stopped).toMatchObject({ ok: true })
   note("The 17-word title wrapped to two measured lines at the default 56 px.")

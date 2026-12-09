@@ -1,4 +1,4 @@
-import { guide, guides, style, styles, styleText } from "@airdesign/taste"
+import { guide, guides, offeredStyles, style, styleText } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -135,8 +135,8 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     expect(family.fields.text).not.toContain("- `decision-tree` (")
   })
 
-  it("serves one style for every library theme, each naming only that theme's colours and text styles", async () => {
-    const themeIds = styles.map(({ id }) => id).sort()
+  it("serves the offered theme, naming only its own colours and text styles", async () => {
+    const themeIds = offeredStyles.map(({ id }) => id).sort()
     const sections = ["Identity", "Layout", "Token map", "Decoration", "Hierarchy", "Typography", "Parameters"]
     const session = sessionFor()
     const host = memoryDecks(started)
@@ -194,17 +194,17 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     const listed = getStyleTool({})
     expect(listed.fields).toEqual({
       ok: true,
-      styles: styles.map(({ id }) => ({ name: id, summary: styleText(id)!.summary })),
+      styles: offeredStyles.map(({ id }) => ({ name: id, summary: styleText(id)!.summary })),
       note: "Call airdesign_get_style with a style name to read its guide and parameters.",
     })
 
-    const loaded = getStyleTool({ name: " editorial.md " })
+    const loaded = getStyleTool({ name: " house.md " })
     expect(loaded.fields).toEqual({
       ok: true,
-      name: "editorial",
-      text: styleText("editorial")!.markdown,
-      parameters: styleText("editorial")!.parameters,
-      note: "Style editorial. A variant goes in variables({ style, variant }).",
+      name: "house",
+      text: styleText("house")!.markdown,
+      parameters: styleText("house")!.parameters,
+      note: "Style house.",
     })
   })
 

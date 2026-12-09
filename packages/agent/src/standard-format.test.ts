@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
+import { newDeckTheme, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -29,5 +30,11 @@ it("lays a chart out on the 4:3 format's margin and body in a 1440 by 1080 deck"
   await run(`insert({ kind: "block", block: "column", parent: ${JSON.stringify(slide)} })`, deck)
   const fold = decks.decks.get(deck as never)!
   const chart = [...fold.nodes.values()].find((node) => node.name === "Column chart")!
-  expect(doom.propOf(chart, "box")).toMatchObject({ x: 96, y: 280, w: 1248, h: 680 })
+  const v = variablesOf(newDeckTheme, { w: 1440, h: 1080 })
+  expect(doom.propOf(chart, "box")).toMatchObject({
+    x: 96,
+    y: v["layout.region.body.y"],
+    w: 1248,
+    h: v["layout.region.body.h"],
+  })
 })

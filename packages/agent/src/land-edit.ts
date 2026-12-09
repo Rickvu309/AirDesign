@@ -1,5 +1,6 @@
 import { fallbackFont, servedFontName } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { brandProblems } from "@airdesign/taste"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
 import { worded } from "./problem-words.js"
@@ -304,7 +305,11 @@ export async function landEdit(
     rev: landed.rev,
     problems: {
       problems: [
-        ...worded(compiled.after, [...droppedProblem(compiled.droppedEdits), ...compiled.problems]),
+        ...worded(compiled.after, [
+          ...droppedProblem(compiled.droppedEdits),
+          ...compiled.problems,
+          ...brandProblems(compiled.after, compiled.edit.writes),
+        ]),
         ...laid.problems,
       ],
       layout: laid.layout,

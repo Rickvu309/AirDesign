@@ -11,7 +11,7 @@ description: "Run before your first `airdesign_execute` call: how to read and ch
 
 `airdesign_get_app_state` lists your decks, with `cursor: next` for more, and the open deck and its selection when there is one.
 
-To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review", style: "neutral" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `air-mode` guide before designing.
+To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `air-mode` guide before designing.
 
 ## Start from a template
 

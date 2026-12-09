@@ -688,6 +688,9 @@ importers:
       '@airdesign/doom':
         specifier: workspace:*
         version: link:../doom
+      '@airdesign/fonts':
+        specifier: workspace:*
+        version: link:../fonts
     devDependencies:
       '@terrazzo/parser':
         specifier: 2.11.0

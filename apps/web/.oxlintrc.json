@@ -67,7 +67,6 @@
           "src/design/shape-grid.tsx": 1,
           "src/editor/deck-session/deck-title-edit.tsx": 2,
           "src/editor/design-panel/design-sections.tsx": 3,
-          "src/editor/design-panel/design-theme-picker.tsx": 3,
           "src/editor/slide-list/editor-chrome.tsx": 1,
           "src/editor/shell/editor-toolbar.tsx": 4,
           "src/editor/design-panel/hidden-locked.tsx": 1,
@@ -102,9 +101,7 @@
     "design-system/no-reach-in-selectors": [
       "error",
       {
-        "baseline": {
-          "src/editor/design-panel/design-theme-picker.tsx": 2
-        }
+        "baseline": {}
       }
     ],
     "design-system/no-rebuilt-primitives": [

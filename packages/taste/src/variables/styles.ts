@@ -5,6 +5,7 @@ import { filesDir, fs, nodePath } from "./package-files.js"
 import clinical from "../../files/procedures/choose-style/styles/clinical.json" with { type: "json" }
 import consulting from "../../files/procedures/choose-style/styles/consulting.json" with { type: "json" }
 import editorial from "../../files/procedures/choose-style/styles/editorial.json" with { type: "json" }
+import house from "../../files/procedures/choose-style/styles/house.json" with { type: "json" }
 import midnight from "../../files/procedures/choose-style/styles/midnight.json" with { type: "json" }
 import neutral from "../../files/procedures/choose-style/styles/neutral.json" with { type: "json" }
 import technical from "../../files/procedures/choose-style/styles/technical.json" with { type: "json" }
@@ -86,15 +87,35 @@ function readStyle({ id, name, icons, powerPoint: _powerPoint, variables, varian
 }
 
 const neutralStyle = readStyle(neutral)
-export const newDeckTheme = neutralStyle.theme
+const houseStyle = readStyle(house)
+export const newDeckTheme = houseStyle.theme
 export const styles: readonly Style[] = [
-  ...[clinical, consulting, editorial, midnight].map(readStyle),
+  ...[clinical, consulting, editorial].map(readStyle),
+  houseStyle,
+  readStyle(midnight),
   neutralStyle,
   readStyle(technical),
 ]
 
 export function style(id: unknown): Style | undefined {
   return styles.find((each) => each.id === id)
+}
+
+export const offeredStyles: readonly Style[] = [houseStyle]
+
+export const retiredStyleIds: readonly string[] = [
+  "clinical",
+  "consulting",
+  "editorial",
+  "midnight",
+  "neutral",
+  "technical",
+]
+
+export function offeredStyle(id: unknown): { readonly style: Style; readonly retired?: string } | undefined {
+  const offered = offeredStyles.find((each) => each.id === id)
+  if (offered !== undefined) return { style: offered }
+  return typeof id === "string" && retiredStyleIds.includes(id) ? { style: houseStyle, retired: id } : undefined
 }
 
 export function styleOf(theme: Theme): { readonly style: Style; readonly variant?: string } | undefined {

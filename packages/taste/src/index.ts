@@ -5,6 +5,7 @@ export { type Need, needs } from "./variables/index.js"
 export { findKinds, type FindKind, findScored as hitsOf, shownOf, weakOf } from "./catalog/find.js"
 export { guide, type Guide, guides } from "./guides.js"
 export { balancedLogos } from "./logo-balance.js"
+export { brandProblems, type BrandProblem } from "./brand-problems.js"
 export { iconProblems, type IconProblem } from "./icon-problems.js"
 export { placeholderProblems, type PlaceholderProblem } from "./placeholder-problems.js"
 export type { LineProblem } from "./line-problems.js"
@@ -13,7 +14,19 @@ export { placementRules } from "./placement-rules.js"
 export { problemRules } from "./problem-rules.js"
 export { startContent } from "./start-content.js"
 export { startRules } from "./start-rules.js"
-export { newDeckTheme, style, type Style, styleOf, styleText, type StyleText, styles } from "./variables/index.js"
+export {
+  newDeckTheme,
+  offeredStyle,
+  offeredStyles,
+  retiredStyleIds,
+  style,
+  styleMadeFrom,
+  type Style,
+  styleOf,
+  styleText,
+  type StyleText,
+  styles,
+} from "./variables/index.js"
 export { type Format, formats, variableLayersOf, variablesOf } from "./variables/index.js"
 export { tokenLayerOf, tokensOf } from "./token-files.js"
 export { placeholderWords } from "./placeholder-words.js"

@@ -48,7 +48,7 @@ export function brandColor(pixels: ArrayLike<number>, channelCount: number): Hex
 
 type Hsl = { readonly h: number; readonly s: number; readonly l: number }
 
-function hslOf([r, g, b]: Rgb): Hsl {
+export function hueOf([r, g, b]: Rgb): Hsl {
   const [red, green, blue] = [r / 255, g / 255, b / 255]
   const most = Math.max(red, green, blue)
   const least = Math.min(red, green, blue)
@@ -99,7 +99,7 @@ const passes = (accent: Hex, theme: Theme) => {
 export function readableAccent(brand: Hex, theme: Theme): Hex | undefined {
   const exact = brand.toLowerCase() as Hex
   if (passes(exact, theme)) return exact
-  const hsl = hslOf(channels(exact))
+  const hsl = hueOf(channels(exact))
   const at = (l: number) => hexOf(rgbOf({ ...hsl, l }))
   for (let shift = step; shift <= 1; shift += step) {
     const darker = hsl.l - shift >= 0 ? at(hsl.l - shift) : undefined

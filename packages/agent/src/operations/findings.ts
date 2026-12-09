@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, placeholderProblems, problemRules } from "@airdesign/taste"
+import { block, BlockPropertyError, brandProblems, placeholderProblems, problemRules } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
@@ -66,9 +66,10 @@ type Scope = {
   readonly where: string
   readonly inside?: ReadonlySet<string>
   readonly sketch?: true
+  readonly deck?: true
 }
 
-async function answer(at: OperationContext, { view, slides, where, inside, sketch }: Scope) {
+async function answer(at: OperationContext, { view, slides, where, inside, sketch, deck }: Scope) {
   const holds = (id: unknown) => inside === undefined || inside.has(id as string)
   const laid = await at.laid(
     slides,
@@ -80,7 +81,12 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     ...(problemRules.shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], problemRules.shape)),
     ...placeholderProblems(view, slides),
   ]
-  const found = [...laid.problems, ...offTheme(view, layers), ...worded(view, shaped)]
+  const found = [
+    ...laid.problems,
+    ...offTheme(view, layers),
+    ...worded(view, shaped),
+    ...(deck === undefined ? [] : worded(view, brandProblems(view))),
+  ]
     .filter((each) => holds(each.node) || ("with" in each && holds(each.with)))
     .toSorted((a, b) => rank(a.code) - rank(b.code))
   const unread = (laid.unread ?? []).filter(holds)
@@ -141,7 +147,7 @@ function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>)
   const { targets } = targeted(fields) as { readonly targets: readonly unknown[] }
   if (targets.length === 0) {
     const slides = doom.slidesOf(view).map((slide) => slide.id)
-    return answer(at, { view, slides, where: slidesWhere(view, slides) })
+    return answer(at, { view, slides, where: slidesWhere(view, slides), deck: true })
   }
   const nodes = targets.map((target) => at.node(target, fields.targets === undefined ? "target" : "targets"))
   const slides = [

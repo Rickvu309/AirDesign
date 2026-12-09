@@ -27,7 +27,7 @@ For an exhibit that accepts `source`, set it to the dataset, publication or anal
 
 ## Kit pieces
 
-Pieces are editable layers, not deck templates: `const [piece] = copy({ from: "kit/<piece>", parent: slide })`, with `box: { x, y }` to place it. For a published deck template, read `execute`. The size is in pixels for the neutral theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
+Pieces are editable layers, not deck templates: `const [piece] = copy({ from: "kit/<piece>", parent: slide })`, with `box: { x, y }` to place it. For a published deck template, read `execute`. The size is in pixels for the House theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
 
 - `kit/cover` (1440 by 368). `Title`, `Audience` and `Date` open the deck. Place it at `layout.margin.side` and `layout.region.body.y`.
 - `kit/logo-cover` (1440 by 600). `Logo`, `Title`, `Audience` and `Date` open a deck for one client. Place it at `layout.margin.side` and `layout.region.title.y`.

@@ -68,7 +68,7 @@ describe("built-in styles", () => {
 
   it("recognizes a stored copy and distinguishes a customized theme", () => {
     const theme = newDeckTheme
-    expect(styleOf({ ...theme, colors: { ...theme.colors } })?.style.id).toBe("neutral")
+    expect(styleOf({ ...theme, colors: { ...theme.colors } })?.style.id).toBe("house")
     expect(styleOf({ ...theme, fonts: { ...theme.fonts, body: "Lora" } })).toBeUndefined()
   })
 })

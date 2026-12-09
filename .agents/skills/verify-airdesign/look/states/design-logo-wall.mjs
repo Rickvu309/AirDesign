@@ -31,7 +31,7 @@ async function drive(kit) {
   const { page } = kit
   const { deck, cookie, slide } = await openDoomDeck(kit)
   const call = await connectOutsideAgent(kit, cookie, "Logo agent")
-  const clear = `variables({ style: "consulting" }); remove({ targets: get({ target: "${slide}" }).children })`
+  const clear = `remove({ targets: get({ target: "${slide}" }).children })`
   expect(await call("execute", { deck, script: clear })).toMatchObject({ ok: true })
   const built = await call("execute", { deck, script: kitScript(slide) })
   const placed = built.ok === true ? built : await call("execute", { deck, script: equalBoxes(slide) })

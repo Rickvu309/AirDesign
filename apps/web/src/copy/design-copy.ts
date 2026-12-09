@@ -12,7 +12,7 @@ export const designCopy = {
   theme: "Theme",
   customTheme: "Custom theme",
   themeSample: "Aa",
-  chooseTheme: (name: string) => `Change theme, ${name}`,
+  useTheme: (name: string) => `Use ${name}`,
   backgroundColor: (name: string) => `Background color, ${name}`,
   ...appearanceCopy,
   panels: {

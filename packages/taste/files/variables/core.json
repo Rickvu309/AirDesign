@@ -149,6 +149,7 @@
   "layout.code.tabColumns": 4,
   "layout.quality.minContrast": 4.5,
   "layout.quality.largeTextMinContrast": 3,
+  "layout.quality.meaningHueGap": 30,
   "layout.quality.thinRule": 4,
   "layout.quality.imageScale": 1.25,
   "layout.quality.titleZone": 0.3,
