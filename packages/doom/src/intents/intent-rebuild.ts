@@ -9,7 +9,7 @@ import { grownPiece } from "./intent-copy.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
-import { keptByHand } from "../model/index.js"
+import { drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
 import type { Bound, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
 
@@ -18,7 +18,11 @@ type Pair = {
   readonly current: Node | undefined
   readonly base: Node | undefined
   readonly next: Node
+  readonly marks: Hand
+  readonly fresh: boolean
 }
+type Fields = Readonly<Record<string, unknown>>
+type Hand = Props["hand"]
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
 
@@ -138,6 +142,8 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
   const handSet = (field: string) => {
     const prop = field.split(".")[0] as PropName
     if (!keptByHand(prop, root)) return false
+    if (keptByHand(prop, false) && marked(pair.marks, field)) return true
+    if (keptByHand(prop, false) && pair.fresh) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
     const merged = { [prop]: mergedValue(prop, pair, root, ids) }
     return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
@@ -150,10 +156,12 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
   return kept.length === 0 ? undefined : Object.fromEntries(kept)
 }
 
-function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
-  if (prop === "bound") return mergedBound(pair, root, ids)
-  const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
-  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
+const marked = (marks: Hand, field: string): boolean => {
+  const [prop, key] = field.split(".")
+  return marks[prop!] === true || marks[`${prop!}.${key ?? ""}`] === true
+}
+
+function guessed(prop: PropName, pair: Pair, wanted: unknown): unknown {
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
@@ -162,6 +170,48 @@ function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap
   }
   const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
   return sameValue(now, was) || redrawn ? wanted : now
+}
+
+function heldText(marks: Hand, now: Text, drawn: Text): Text {
+  const own = (key: string) => marks[`text.${key}`] === true
+  const words = own("chars") ? now : drawn
+  const spans = own("spans") ? now.spans : words.spans
+  const paras = words.paras.map((_, at) => paraAt(own("paras") ? now : drawn, at))
+  return { ...(heldFields(marks, now, drawn) as Text), chars: words.chars, spans, paras }
+}
+
+function heldFields(marks: Hand, now: Fields, drawn: Fields): Fields {
+  return Object.fromEntries(
+    [...new Set([...Object.keys(now), ...Object.keys(drawn)])].flatMap((key) => {
+      const value = marks[`text.${key}`] === true ? now[key] : drawn[key]
+      return value === undefined ? [] : [[key, value] as const]
+    }),
+  )
+}
+
+function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
+  if (prop === "bound") return mergedBound(pair, root, ids)
+  const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
+  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
+  if (!keptByHand(prop, false)) return guessed(prop, pair, wanted)
+  const drawn = pair.fresh ? wanted : guessed(prop, pair, wanted)
+  const now = propOf(pair.current, prop)
+  if (prop !== "text") return pair.marks[prop] === true ? now : drawn
+  if (!Object.keys(pair.marks).some((field) => field.startsWith("text."))) return drawn
+  if (now === undefined || drawn === undefined) return now ?? drawn
+  return heldText(pair.marks, now as Text, drawn as Text)
+}
+
+function keptMarks(pair: Omit<Pair, "marks">): Hand {
+  const marks = handOf(pair.current)
+  if (marks["text.spans"] !== true || marks["text.chars"] === true) return marks
+  const now = propOf(pair.current, "text")
+  const wanted = propOf(pair.next, "text")
+  const drawn = (pair.fresh || pair.base === undefined ? wanted : guessed("text", { ...pair, marks }, wanted)) as
+    | Text
+    | undefined
+  if (now !== undefined && drawn !== undefined && now.chars === drawn.chars) return marks
+  return Object.fromEntries(Object.keys(marks).flatMap((field) => (field === "text.spans" ? [] : [[field, true]])))
 }
 
 export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebuild" }>): void {
@@ -190,8 +240,10 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const name = rename(old)
     if (name !== old && onceNext.has(name)) renamedOnce.set(name, renamedOnce.has(name) ? null : was)
   }
+  const fresh = drawnFresh(target)
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
-    pairs.push({ current, base: was, next: wanted })
+    const made = { current, base: was, next: wanted, fresh }
+    pairs.push({ ...made, marks: keptMarks(made) })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
@@ -246,16 +298,17 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     }
   }
   const handProps = ["text", "fills", "strokes", "hidden"] satisfies readonly PropName[]
+  const guessedLost = (node: Node) => {
+    const was = baseByCurrent.get(node.id)
+    return !fresh && handProps.some((prop) => !sameValue(propOf(node, prop), propOf(was, prop)))
+  }
   const lostEdits = (node: Node): readonly NodeId[] => {
     if (kept.has(node.id)) return []
-    const was = baseByCurrent.get(node.id)
-    return [
-      ...(handProps.some((prop) => !sameValue(propOf(node, prop), propOf(was, prop))) ? [node.id] : []),
-      ...childrenOf(draft.doom, node.id).flatMap(lostEdits),
-    ]
+    const edited = Object.keys(handOf(node)).length > 0 || guessedLost(node)
+    return [...(edited ? [node.id] : []), ...childrenOf(draft.doom, node.id).flatMap(lostEdits)]
   }
   const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
-  if (dropped.length > 0) findBase(target, base.root)
+  if (dropped.length > 0 && !fresh) findBase(target, base.root)
   const writes = draft.writes
   const first = writes.length
   for (const each of pairs) {
@@ -282,6 +335,8 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
         writes.push({ node: id, prop, value: value ?? null, ...(base === undefined ? {} : { base }) })
       } else put(draft, id, { [prop]: value ?? null })
     }
+    for (const field of Object.keys(handOf(each.current)))
+      if (each.marks[field] !== true) writes.push({ node: id, prop: handWriteKey(field), value: null })
   }
   for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null, rebuildDrop: lostEdits(node) })
   if (writes.length > first && sameValue(propOf(target, "origin"), propOf(next.root, "origin"))) {

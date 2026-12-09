@@ -105,6 +105,6 @@ it("answers every read and write on a deck that carries marks exactly as on the 
   const after = marked.decks.decks.get(deck as never)!
   expect(unmarked(after)).toBe(unmarked(plain.decks.decks.get(deck as never)!))
   const kept = marksOf(after)
-  expect(Object.keys(kept).every((id) => JSON.stringify(kept[id]) === JSON.stringify(held[id]))).toBe(true)
+  for (const [id, hand] of Object.entries(held)) expect(kept[id], id).toMatchObject(hand as object)
   expect(Object.keys(kept).length).toBeGreaterThan(0)
 })

@@ -6,6 +6,7 @@ import { placedOf, plain } from "./placed-of.js"
 import { boundsBack } from "./bounds-back.js"
 import { runUndoneAfter } from "./run-undone.js"
 import { goneLink, strayEntries } from "./stray-entries.js"
+import { markedField } from "./mark-cells.js"
 
 export const rules = {
   "never-throws": "Nothing throws.",
@@ -204,7 +205,7 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
     return rev !== undefined && rev > made.seen && rev !== at
   }
   for (const node of new Set(made.writes.map((write) => write.node))) {
-    const was = made.before.nodes.get(node) as Record<string, unknown> | undefined
+    const was = made.before.nodes.has(node) ? cellsOf(made.before.nodes.get(node)) : undefined
     if (was === undefined) {
       const inside = [node, ...doom.descendantsOf(pressed, node).map((each) => each.id)]
       if (
@@ -219,12 +220,16 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
     const wrote = new Set<string>(made.writes.flatMap((write) => (write.node === node ? [write.prop] : [])))
     const unlinked =
       was.origin !== undefined && detachedSince(pressed, [made.before, pressed, after], node, writtenAfter(pressed, at))
-    const back = (prop: string) => wrote.has(prop) && !theirs(node, prop) && !(prop === "origin" && unlinked)
+    const back = (prop: string): boolean =>
+      wrote.has(prop) &&
+      !theirs(node, prop) &&
+      !(prop === "origin" && unlinked) &&
+      (markedField(prop) === undefined || back(markedField(prop)!))
     const place = placeOf(node, parentId(back("parent") ? made.before : pressed, node), pressed, after)
     if (place !== undefined) yield place
     const frames = new Set([made.before, pressed, after].map((fold) => parentId(fold, node)))
-    const then = (pressed.nodes.get(node) ?? {}) as Record<string, unknown>
-    const now = (after.nodes.get(node) ?? {}) as Record<string, unknown>
+    const then = cellsOf(pressed.nodes.get(node))
+    const now = cellsOf(after.nodes.get(node))
     for (const prop of new Set([...Object.keys(was), ...Object.keys(then), ...Object.keys(now)])) {
       if (prop === "rev" || prop === "parent") continue
       if (prop === "bound") {
@@ -285,9 +290,11 @@ export function* runUnrestoredAll(
   )
   for (const [name, { cell }] of first) {
     const node = cell.node
+    const field = markedField(cell.key)
     if (within(pressed, node, whole) || theirs(node, cell.key) || deletedBy(pressed, node, theirs)) continue
+    if (field !== undefined && theirs(node, field)) continue
     if (made.has(node) && cell.key !== "parent" && !isShown(after, node)) continue
-    const now = after.nodes.get(node) as Record<string, unknown> | undefined
+    const now = after.nodes.has(node) ? cellsOf(after.nodes.get(node)) : undefined
     if (cell.key === "origin" && cell.value !== null && detachedSince(pressed, [started, pressed, after], node, theirs))
       continue
     if (cell.key === "parent") {
@@ -345,7 +352,7 @@ export type Lost = { readonly kind?: string; readonly field: string; readonly de
 export const cell = (node: doom.NodeId, prop: string) => `${node}/${prop}`
 
 const valueOf = (fold: doom.Doom, node: doom.NodeId, prop: string): unknown =>
-  (fold.nodes.get(node) as Record<string, unknown> | undefined)?.[prop]
+  fold.nodes.has(node) ? cellsOf(fold.nodes.get(node))[prop] : undefined
 
 const sameSet = (prop: string, one: unknown, two: unknown) =>
   prop === "parent"
@@ -353,7 +360,7 @@ const sameSet = (prop: string, one: unknown, two: unknown) =>
     : doom.sameValue(one ?? null, two ?? null)
 
 export function handOf(fold: doom.Doom, write: doom.Write): Hand | undefined {
-  if (write.prop === "bound") return undefined
+  if (write.prop === "bound" || write.prop.startsWith("hand.")) return undefined
   const was = valueOf(fold, write.node, write.prop)
   if (doom.sameValue(was ?? null, write.value ?? null)) return undefined
   const hand = { node: write.node, prop: write.prop, value: write.value }

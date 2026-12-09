@@ -15,7 +15,7 @@ export const handLimits = { count: 64 } as const
 export const blockMark = "block"
 
 const prefix = "hand."
-const markedInside = new Set<PropName>(["box", "text"])
+export const markedInside: ReadonlySet<PropName> = new Set<PropName>(["box", "text"])
 
 const keysOf = (read: Reader<unknown>): readonly string[] =>
   Object.keys((shapeOf(read) as { readonly object: object }).object).map((key) => key.replace(/\?$/, ""))
@@ -75,3 +75,7 @@ export function marksAfter(layer: Node, key: HandWriteKey, value: unknown, id: N
   const hand = withHandMark(propOf(layer, "hand"), field, value)
   return Object.keys(hand ?? {}).length <= handLimits.count ? (hand ?? null) : refuse("limit", id, key)
 }
+
+export const handOf = (node: Node | undefined): Hand => propOf(node, "hand") ?? {}
+
+export const drawnFresh = (root: Node | undefined): boolean => propOf(root, "hand")?.[blockMark] === true

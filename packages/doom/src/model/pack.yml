@@ -1,8 +1,8 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 317
-max_lines: 5635
+max_public_names: 322
+max_lines: 5678
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
@@ -50,7 +50,7 @@ door:
         valueWriteKey,
         withDeckValue,
       ]
-    hand-marks.ts: [handFieldOf, isHandWriteKey, marksAfter]
+    hand-marks.ts: [blockMark, drawnFresh, handFieldOf, handOf, handWriteKey, isHandWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:
       [
@@ -101,7 +101,7 @@ door:
     limits.ts: [bytesOf, firstPiece, limits]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
-    linked-block.ts: [completedEdit, detachingWrites, keptByHand]
+    linked-block.ts: [completedEdit, detachingWrites, handWrites, keptByHand]
     list-numbers.ts: [listNumbers]
     live-runs.ts: [liveRuns, runsOf]
     markdown.ts: [textFromMarkdown, textToMarkdown]

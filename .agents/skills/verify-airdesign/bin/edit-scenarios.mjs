@@ -169,6 +169,21 @@ export const scenarios = [
     ],
   },
   {
+    name: "a recolour by hand through redraws, its undo and its redo",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["b", "recolour"],
+      ["agent", "redraw"],
+      ["a", "redraw"],
+      ["b", "undo"],
+      ["b", "redo"],
+      ["a", "redraw"],
+    ],
+    expect: [{ kept: "fills" }],
+  },
+  {
     name: "an undo waiting while another tab edits inside the same block",
     steps: [
       ["a", "paste"],

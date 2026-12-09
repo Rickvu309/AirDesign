@@ -36,7 +36,13 @@ export function agent(size = formats[0]!.size, initial?: ReadonlyMap<string, doo
 
 export function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unknown>> {
   const node = fold.nodes.get(root)! as doom.Node & { readonly parent?: unknown }
-  const { id: _id, rev: _rev, parent: _parent, ...props } = node
+  const {
+    id: _id,
+    rev: _rev,
+    parent: _parent,
+    hand: _hand,
+    ...props
+  } = node as typeof node & { readonly hand?: unknown }
   const geometry = doom.propOf(node, "geometry")
   const joined = (end: doom.End) =>
     "node" in end ? { ...end, node: doom.propOf(fold.nodes.get(end.node), "name") ?? end.node } : end

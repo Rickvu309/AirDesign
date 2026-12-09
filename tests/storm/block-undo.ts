@@ -25,7 +25,11 @@ export function detachedSince(
   const inside = new Set(folds.flatMap((fold) => doom.descendantsOf(fold, root).map((node) => node.id)))
   return [root, ...inside].some((node) =>
     [...(pressed.revs.get(node)?.keys() ?? [])].some(
-      (prop) => !linkFields.has(prop) && theirs(node, prop) && !doom.keptByHand(prop, node === root),
+      (prop) =>
+        !linkFields.has(prop) &&
+        !prop.startsWith("hand.") &&
+        theirs(node, prop) &&
+        !doom.keptByHand(prop, node === root),
     ),
   )
 }

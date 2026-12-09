@@ -80,7 +80,7 @@ it("lands a mark cell from the tab's edit route, and refuses a whole map and a s
   })
 })
 
-it("makes a template, publishes it and starts a deck from it, none of them carrying the marks", async () => {
+it("makes a template without the marks, and starts a deck from a template with the template's own marks", async () => {
   const deck = await deckHolding(marks)
   const made = await stack.post(templateRoutes.make.path, { deck, keepImages: false }, owner)
   expect(made.ok, JSON.stringify(made)).toBe(true)
@@ -91,6 +91,6 @@ it("makes a template, publishes it and starts a deck from it, none of them carry
   expect(used.ok, JSON.stringify(used)).toBe(true)
   const started = await opened(used.deck as string)
   expect(started).toBeDefined()
-  expect(anyMarks(started)).toBe(false)
+  expect(doom.propOf(started?.nodes.get(startIds.title), "hand")).toEqual(marks)
   expect(doom.propOf((await opened(deck))?.nodes.get(startIds.title), "hand")).toEqual(marks)
 })

@@ -1,6 +1,7 @@
 import { type VariablesOf, reboundAfter } from "../model/index.js"
 import type { Author, Doom, Edit, Landed, RunUndo, Write } from "../model/index.js"
 import { type Bound, propOf, sameValue } from "../model/index.js"
+import { blockMark, handFieldOf, isHandWriteKey } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import { invert } from "./invert.js"
@@ -87,12 +88,21 @@ function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undon
   return { writes: onStandingOnly(fold, undoable.pressed, owned), ...nothingStays, last: fold }
 }
 
+function marksWithFields(writes: readonly Write[]): readonly Write[] {
+  const fields = new Set(writes.map(({ node, prop }) => `${node}/${prop}`))
+  return writes.filter(({ node, prop }) => {
+    if (!isHandWriteKey(prop)) return true
+    const field = handFieldOf(prop)
+    return field === blockMark || fields.has(`${node}/${field.split(".")[0]!}`)
+  })
+}
+
 export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refusal {
   const { writes: inverted, last, ...stays } = inverse(fold, undoable, by.owned)
   const edit: Edit = {
     once: by.once,
     author: by.author,
-    writes: freeLineEnds(fold, inverted, by.measure, fold, last),
+    writes: freeLineEnds(fold, marksWithFields(inverted), by.measure, fold, last),
     ...(by.readBase === undefined ? {} : { readBase: by.readBase }),
     ...(by.runUndo === undefined ? {} : { runUndo: by.runUndo }),
   }

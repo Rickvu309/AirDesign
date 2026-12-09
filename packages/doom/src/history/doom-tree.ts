@@ -5,6 +5,7 @@ import type { Props } from "../model/index.js"
 import { isRefusal, type Refusal } from "../model/index.js"
 import { type Doom, type Edit, type Write, emptyDoom } from "../model/index.js"
 import type { Theme } from "../model/index.js"
+import { handWriteKey } from "../model/index.js"
 
 type Settable = Partial<Omit<Props, "type" | "parent" | "theme" | "size" | "name">>
 type Ids = Readonly<Record<string, NodeId>>
@@ -46,6 +47,14 @@ export type Grown = {
   readonly edit: Edit
 }
 
+export function propWrites(node: NodeId, given: Readonly<Record<string, unknown>>): readonly Write[] {
+  return Object.entries(given).flatMap(([prop, value]): readonly Write[] =>
+    prop === "hand"
+      ? Object.keys(value as Props["hand"]).map((field) => ({ node, prop: handWriteKey(field), value: true }))
+      : [{ node, prop: prop as never, value }],
+  )
+}
+
 export function doomFromTree(tree: Tree): Grown {
   const writes: Write[] = []
   const ids: Record<string, NodeId> = {}
@@ -67,7 +76,7 @@ export function doomFromTree(tree: Tree): Grown {
     if (parent !== null) writes.push({ node: id, prop: "parent", value: parent })
     if (name !== undefined) writes.push({ node: id, prop: "name", value: name })
     const given = typeof props === "function" ? props(ids) : props
-    for (const [prop, value] of Object.entries(given ?? {})) writes.push({ node: id, prop: prop as never, value })
+    writes.push(...propWrites(id, given ?? {}))
     return id
   }
   const grow = (parent: NodeId, nodes: readonly TreeNode[]): void => {

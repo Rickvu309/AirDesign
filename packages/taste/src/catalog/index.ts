@@ -44,6 +44,7 @@ import { px } from "./problem-words.js"
 import { faultIn } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
+import { fresh } from "./drawn-fresh.js"
 import { filled, fillSortOf, keepsType } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
@@ -388,12 +389,14 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
   const { free } = deck
   const placed =
     definition.fitHeight === true && room.h === undefined && free !== undefined ? { ...room, h: free } : room
-  return sentWords(
-    definition.name,
-    raw,
-    definition.props,
-    () => withinBudget(definition.name, () => fittedAdvised(definition, raw, placed, deck)),
-    (props) => fitted(definition, props, placed, deck, false),
+  return fresh(
+    sentWords(
+      definition.name,
+      raw,
+      definition.props,
+      () => withinBudget(definition.name, () => fittedAdvised(definition, raw, placed, deck)),
+      (props) => fitted(definition, props, placed, deck, false),
+    ),
   )
 }
 
@@ -441,8 +444,8 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
     definition.props,
     () =>
       withinBudget(definition.name, () => {
-        const base = drawnAt(origin, deck, room).tree
-        const next = fittedAdvised(definition, given, room, deck)
+        const base = fresh(drawnAt(origin, deck, room).tree)
+        const next = fresh(fittedAdvised(definition, given, room, deck))
         return keepTableSlots({ ...origin, block: definition.name }, base, next)
       }),
     (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),

@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#hand-marks",
+  "covers": [
+    {
+      "file": "packages/doom/src/model/linked-block.ts",
+      "names": ["handWrites"],
+      "digest": "391c4e304188",
+      "blob": "eb4ad5a3e28661ad2d4d5a257a089928d501261e"
+    },
+    {
+      "file": "packages/doom/src/history/undo.ts",
+      "names": ["marksWithFields", "undo"],
+      "digest": "43d3ac0b240e",
+      "blob": "f90a5d10b539d151780598925d2b3a844e68cb50"
+    },
+    {
+      "file": "packages/doom/src/intents/intent-rebuild.ts",
+      "names": ["mergedValue", "keptMarks"],
+      "digest": "bf0541e85891",
+      "blob": "6a38efffc04c819810bd6ffa01fb967ed2fd0065"
+    }
+  ]
+}

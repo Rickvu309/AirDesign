@@ -45,8 +45,8 @@ function planned(remote: DoomRemote, plan: Plan): DoomRemote {
   }
 }
 
-async function tabs(page = Number.POSITIVE_INFINITY) {
-  const remote = memoryDoomRemote(start)
+async function tabs(page = Number.POSITIVE_INFINITY, first = start) {
+  const remote = memoryDoomRemote(first)
   const plan: Plan = { ahead: [], page, reads: [], sends: 0 }
   const storage = memoryStorage()
   let next = 0
@@ -72,11 +72,12 @@ async function tabs(page = Number.POSITIVE_INFINITY) {
     }
     expect(await remote.edit({ deck: opened.deck.deck, edit })).toMatchObject({ ok: true })
   }
-  const nameOnServer = async () => {
+  const onServer = async () => {
     const stored = await remote.open({ deck: opened.deck.deck })
     if (!stored.ok) throw new Error("open")
-    return doom.propOf(stored.fold.nodes.get(card), "name")
+    return stored.fold.nodes.get(card)
   }
+  const nameOnServer = async () => doom.propOf(await onServer(), "name")
   const reload = async () => (await open()).deck
   const valued = async (value: number) => {
     const edit: doom.Edit = {
@@ -87,7 +88,7 @@ async function tabs(page = Number.POSITIVE_INFINITY) {
     const landed = await remote.edit({ deck: opened.deck.deck, edit })
     expect(landed, JSON.stringify(landed)).toMatchObject({ ok: true })
   }
-  return { mine: opened.deck, plan, other, valued, nameOnServer, reload }
+  return { mine: opened.deck, plan, other, valued, nameOnServer, onServer, reload }
 }
 
 const rename = (mine: DoomDeck, name: string) =>
@@ -219,4 +220,30 @@ it("sets aside a Ctrl+Z pressed while the tab reads what it missed, when that re
   expect(await nameOnServer()).toBe("Mine")
   expect(mine.pending()).toEqual([])
   expect(mine.notices().map((notice) => notice.refused)).toEqual(["stale"])
+})
+
+it("puts a block's name and its mark back together on Ctrl+Z and Ctrl+Shift+Z after the tab reopens", async () => {
+  const block: doom.Edit = {
+    ...start,
+    writes: [
+      ...start.writes,
+      { node: card, prop: "origin", value: { block: "kpi", props: {} } },
+      { node: card, prop: "hand.block" as never, value: true },
+    ],
+  }
+  const { mine, plan, other, onServer } = await tabs(Number.POSITIVE_INFINITY, block)
+  await other("Theirs")
+  rename(mine, "Mine")
+  await send(mine, plan, ["cursor"])
+  const shown = async () => {
+    const node = await onServer()
+    return [doom.propOf(node, "name"), doom.propOf(node, "hand")]
+  }
+  expect(await shown()).toEqual(["Mine", { block: true, name: true }])
+  expect(mine.undo().ok).toBe(true)
+  await send(mine, plan)
+  expect(await shown()).toEqual(["Theirs", { block: true }])
+  expect(mine.redo().ok).toBe(true)
+  await send(mine, plan)
+  expect(await shown()).toEqual(["Mine", { block: true, name: true }])
 })
