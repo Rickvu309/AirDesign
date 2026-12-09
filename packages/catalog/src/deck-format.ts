@@ -1,6 +1,6 @@
 export const deckFormat = 4
 
-export const stampedFormat = 3
+export const stampedFormat = 4
 
 export type Newer = { readonly ok: false; readonly refusal: "newer" }
 
