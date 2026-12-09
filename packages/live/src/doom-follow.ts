@@ -48,6 +48,7 @@ export function followDoom({
 }: Following) {
   let held: AbortController | undefined
   const selectionChanged = Symbol()
+  const linkBack = Symbol()
   let selection: Parameters<DoomRemote["since"]>[0]["selection"]
   function reportSelection(next: typeof selection): void {
     if (next?.slide === selection?.slide && next?.ids === selection?.ids) return
@@ -63,10 +64,19 @@ export function followDoom({
   async function follow(signal: AbortSignal): Promise<Followed> {
     let wait = false
     let retry = retryMilliseconds
+    let back = new AbortController()
+    const online = () => {
+      wait = false
+      back.abort()
+      held?.abort(linkBack)
+    }
+    globalThis.addEventListener?.("online", online, { signal })
     const backoff = async () => {
       wait = false
-      await pause(retry, signal)
-      retry = Math.min(retry * 2, maxRetryMilliseconds)
+      const woken = back.signal
+      await pause(retry, AbortSignal.any([signal, woken]))
+      retry = woken.aborted ? retryMilliseconds : Math.min(retry * 2, maxRetryMilliseconds)
+      if (woken.aborted) back = new AbortController()
     }
     while (!signal.aborted) {
       const known = role()
@@ -106,7 +116,7 @@ export function followDoom({
         send?.()
       } catch {
         if (signal.aborted) return "stopped"
-        if (request.signal.reason === selectionChanged) continue
+        if (request.signal.reason === selectionChanged || request.signal.reason === linkBack) continue
         await backoff()
       }
     }
