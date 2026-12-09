@@ -4,19 +4,38 @@ import { fileURLToPath } from "node:url"
 import { waitLimitMs } from "../worktrees/detach.mjs"
 import { runner } from "../land-pull/land-git.mjs"
 import { buildReport, inMotion, localMotion } from "./report.mjs"
-import { SetupError } from "./remote.mjs"
+import { ready } from "./ready.mjs"
+import { repositoryOf, SetupError } from "./remote.mjs"
 
-export const usage = "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]"
+export const usage =
+  "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]\n       pnpm where --ready [<pull request number>] [--expect-red <check>=<why>]... [--timeout <seconds>]"
 
 export const parseArgs = (argv) => {
   const json = argv.includes("--json")
-  const args = { wait: false, json: false, local: false, timeout: waitLimitMs / 1000 }
+  const args = {
+    wait: false,
+    json: false,
+    local: false,
+    ready: false,
+    expectRed: new Map(),
+    timeout: waitLimitMs / 1000,
+  }
   for (let at = 0; at < argv.length; at += 1) {
     const word = argv[at]
     if (word === "--wait") args.wait = true
     else if (word === "--json") args.json = true
     else if (word === "--local") args.local = true
-    else if (word === "--timeout") {
+    else if (word === "--ready") args.ready = true
+    else if (word === "--expect-red") {
+      const [name, ...why] = (argv[at + 1] ?? "").split("=")
+      at += 1
+      if (name === "" || why.join("=").trim() === "")
+        return {
+          fault: "--expect-red takes <check>=<why>, such as mutation=its survivors are listed in the body",
+          json,
+        }
+      args.expectRed.set(name, why.join("=").trim())
+    } else if (word === "--timeout") {
       args.timeout = Number(argv[at + 1])
       at += 1
       if (!(args.timeout > 0)) return { fault: "--timeout takes a number of seconds above 0", json }
@@ -24,6 +43,12 @@ export const parseArgs = (argv) => {
     else if (/^#?\d+$/.test(word) && args.number === undefined) args.number = Number(word.replace("#", ""))
     else return { fault: `${word} is not an argument of pnpm where`, json }
   }
+  if (args.expectRed.size > 0 && !args.ready) return { fault: "--expect-red goes with --ready", json }
+  if (args.ready && (args.wait || args.local || args.json))
+    return {
+      fault: "--ready waits by itself, reads GitHub and prints one line, so it takes no --wait, --local or --json",
+      json,
+    }
   return args
 }
 
@@ -203,6 +228,19 @@ export const where = async ({
   if (args.fault !== undefined) return fault(args.fault)
   if (args.local && args.number !== undefined)
     return fault("--local reads this worktree only, so it takes no pull request number")
+  if (args.ready) {
+    try {
+      const origin = git(["remote", "get-url", "origin"])
+      const repository = origin.status === 0 ? repositoryOf(origin.stdout) : undefined
+      if (repository === undefined) return fault("origin is not a GitHub repository")
+      const branch = args.number === undefined ? git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim() : undefined
+      return await ready({ args, gh, repository, branch, say, now, sleep })
+    } catch (error) {
+      if (!(error instanceof SetupError)) throw error
+      say(`where: ${error.message}`)
+      return 2
+    }
+  }
   const build = (remote = !args.local) =>
     buildReport({ git, gh, ask, root, number: args.number, now, remote, machine, detachFolder, proc })
   const show = (report) => say(args.json ? JSON.stringify(report, null, 1) : textOf(report, now()))

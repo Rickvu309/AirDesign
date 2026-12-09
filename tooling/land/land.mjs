@@ -111,6 +111,9 @@ const readBody = (readText, file, stop) => {
   }
 }
 
+const readyStep = (number) =>
+  `pnpm where --ready ${number}, which waits for every check on the head and prints READY or what failed`
+
 const openAdvice = `Open one against main: pnpm land --title "..." --body-file <file>.`
 
 const pause = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
@@ -332,9 +335,12 @@ export const land = async (ctx) => {
     if (signed?.line !== undefined) line("bar", signed.line)
     if (signed !== undefined && !signed.pass) {
       for (const each of verifierSteps(pull.number)) line("next", each)
+      if (!args.follow) line("next", readyStep(pull.number))
       return 0
     }
-    return args.follow ? await follow(pull.number, branch) : 0
+    if (args.follow) return await follow(pull.number, branch)
+    line("next", readyStep(pull.number))
+    return 0
   } catch (error) {
     if (error instanceof Stop) {
       say(error.message)

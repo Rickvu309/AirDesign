@@ -449,7 +449,6 @@ same(
   checkSteps.affectedGateStages({ tests: [], tooling: [], packages: [] }),
   [],
 )
-
 const gateOf = async (failing, all = false) => {
   const events = []
   let stamped = 0
