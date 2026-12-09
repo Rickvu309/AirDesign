@@ -1,0 +1,38 @@
+{
+  "block": "figure",
+  "variant": "pump",
+  "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
+  "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+  },
+  "answers": {
+    "house": {
+      "figure-solid-depth": {
+        "answer": "yes",
+        "evidence": "The solid gray barrel wall hides its own far side and the flange beneath it, the near upright hides the post behind it, and the base plate shows just its top and front thickness with no see-through back edges."
+      },
+      "figure-lines-land": {
+        "answer": "yes",
+        "evidence": "Each drawn edge ends at a face or joint: the spout ends in its flared mouth, the inlet tube in a connector and the lever in its grip, while all words (Barrel, Spout, Gauge, Lever) sit outside the pump rather than on it."
+      }
+    }
+  },
+  "decisions": {
+    "figure-solid-depth": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Opus and hy4 see the lit lever opaque: the near clevis plate crosses in front and the far plate is hidden where the lever passes; zoomed at 3x nothing shows through, so Sonnet's see-through reading does not hold"
+    },
+    "figure-lines-land": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Opus and hy4 read the post and clevis-plate tops as finished part ends, not lines in mid-air; zoomed at 3x each plate top is a closed face, so Sonnet's no does not hold"
+    }
+  }
+}

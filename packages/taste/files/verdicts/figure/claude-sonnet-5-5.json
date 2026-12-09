@@ -1,6 +1,6 @@
 {
   "block": "figure",
-  "definition": "sha256:d84b3eb09d79b39542d7ad1a319ca52652f7500cec5f780ee0a1f6d454ce85f2",
+  "definition": "sha256:b2e977cb5665014153d32442bb4d7d6d1bf6a15c23dd301e8266b12ce0b0e332",
   "checklist": "sha256:5d0c82b5f7ea241fad71cfd687af4d6aed37766ee9c303e920ea0f71c9f22c36",
   "judge": {
     "vendor": "anthropic",
@@ -8,216 +8,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
-    "consulting": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
-    "editorial": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
-    "midnight": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
-    "neutral": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
-    "technical": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42"
+    "house": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42"
   },
   "answers": {
-    "clinical": {
+    "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A recognisable swivel-base machine vise: flat base plate with four corner bolts, round turntable, body, fixed jaw, moving jaw, lead screw and handle bar, all separate parts."
+        "evidence": "One recognisable bench vise: base plate with bolts, round swivel disc with degree ticks, body with fixed jaw, moving jaw, guide rail, lead screw and a cross handle."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the knurled lead screw between handle and moving jaw is saturated blue; the jaws, body and base plate are all pale grey-white."
+        "evidence": "Only the lead screw between the handle collar and the moving jaw is filled blue; every other part is pale grey or white."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The handle bar passes in front of the vise body and hides the body edge behind it; the moving jaw covers part of the fixed jaw, with no see-through edges."
+        "evidence": "The moving jaw hides the fixed jaw's lower half and the body, the handle rod passes in front of the swivel disc, and no back edges show through any solid face."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Top faces of the base plate and jaw blocks are the lightest white, left faces mid-grey and the right side of the vise body the darkest grey, consistently across parts."
+        "evidence": "Top faces of the plate, jaws and body are the lightest tone, left-facing sides are mid grey and right sides slightly darker, consistently on every part."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric projection: the long base-plate edges run parallel to each other and to the rail, and the jaw blocks keep matching edge directions with no perspective taper."
+        "evidence": "True isometric view: the plate edges, jaw edges and rail run parallel to each other and the bolt heads keep one scale from near to far."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "Callout lines end in small dots on the fixed jaw top, moving jaw face, guide rail and screw; no text is printed on the vise itself."
+        "evidence": "Every drawn line is a part edge or a tick mark on a face, such as the degree scale on the disc and the rail scale; no words appear on the vise itself."
       },
       "figure-labels": {
         "answer": "yes",
-        "evidence": "Four labels sit left and right of the machine, each with one thin line ending in a dot on its part (Fixed jaw, Moving jaw, Guide rail, screw); the leaders do not cross each other."
+        "evidence": "Five labels stand left and right of the vise, each with a thin line ending in a dot on its part (fixed jaw, moving jaw face, guide rail, screw, handle collar), and no two leader lines cross."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the vise is shown assembled, with jaws seated on the body and body seated on the swivel base."
-      }
-    },
-    "consulting": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Reads as a real bench vise on a swivel plate: the round graduated turntable with degree ticks, a clamp lever at lower right and a bar handle make distinct, believable parts."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "One blue-hatched cylinder (the lead screw) is the only coloured element; the rest of the vise is rendered in near-white and light grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The bar handle's end knob overlaps the front of the body and fully hides what lies behind it; the base plate hides nothing through itself and no back edges show through."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The moving jaw's top is lighter than its front face, and its front face lighter than its right side; the same ordering repeats on the fixed jaw and the base plate."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The plate's two long edges and the body's long edges stay parallel; the four plate bolts share one size and one angle in the isometric view."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Each of the leader lines finishes on a dot sitting on a face (jaw top, jaw front, rail, screw); the vise carries no lettering."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Labels stack in clear white space at left and right edges, none touching the drawing; each has a single hairline ending in a dot and the Moving jaw and Guide rail lines run apart without crossing."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No taken-apart drawing: the vise is one assembled object with the moving jaw touching the body, the blue screw inserted in the jaw and the body seated on the round swivel plate."
-      }
-    },
-    "editorial": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A single clamping vise with identifiable parts: a ribbed fixed jaw, a moving jaw with a hole and screw boss, a graduated guide rail, a round base and rectangular plate."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lead screw, drawn with blue grooves, is the one accent; the guide rail, handle and jaws stay in quiet grey tints."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The moving jaw block occludes the near edge of the fixed jaw, and the vise body hides the turntable behind it; every overlap is opaque."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The light comes from upper left on every part: top faces pale, left-facing faces medium, right-facing flanks darker, including the cylindrical turntable rim."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Edges along each axis stay parallel from the foreground plate corner to the fixed jaw at the back, and the same bolt heads keep one scale near and far."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Every leader terminates in a dot on the machine (e.g. the Guide rail dot on the rail's top strip); no words sit on the vise."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Labels are set outside the drawing in two columns, each joined by one thin line to a dot on the part; the long Moving jaw line passes above the Guide rail line without meeting it."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No taken-apart drawing: the vise is shown intact, with the handle bar passing through the screw collar and both jaws resting in place on the grey body."
-      }
-    },
-    "midnight": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "One recognisable vise: moving jaw with hole and stud, fixed jaw with a serrated face, swivel dial and a small T-handle lock at lower right, all as separate solids."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The blue knurled screw next to the moving jaw is the single highlighted part; the large base plate and jaws are muted white-grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The T-handle lock overlaps the base plate edge and hides it; the near jaw covers the far jaw's lower portion with no lines drawn through."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Every upward-facing surface (plate top, jaw tops, bolt caps) is brightest, and every right-turned face is a step darker; no part is lit from a different side."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Plate edges, jaw edges and rail edges keep their isometric directions; the far fixed jaw is drawn at the same scale as the near moving jaw."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "All four callout lines end on dots placed on faces of the jaws, rail or screw; there are no loose line ends and no writing on the vise."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Callouts stand beside the figure, left (screw, handle) and right (jaws, rail); each uses a single thin line with one dot and none of them cross another's line."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "Nothing is pulled apart; the vise is assembled and the base plate, turntable and body are stacked directly on each other."
-      }
-    },
-    "neutral": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Depicts an actual swivel vise, with round knurled collar, threaded screw, rectangular jaws, turntable and bolted plate; it is not generic blocks."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Blue is confined to the lead screw thread section, drawing the eye there while the collar, handle and jaws are pale neutral greys."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The collar at the handle's base sits in front of the rod and hides its far side; the body hides the turntable's far arc, so nothing shows through."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Cylinders (collar, turntable, bolts) show the same light-to-dark gradient direction as the box faces; tops are lightest throughout."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Opposite edges of the rectangular plate and jaw blocks never converge, so the plate's length and the jaws' widths can be compared directly."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Leaders end on dots on the fixed jaw's top, the moving jaw front, the rail strip and the screw/collar; no text appears on the machine."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "The text sits clear of the vise at far left and right; one thin line and one dot per label, and the 'Handle turns the screw' line runs horizontally under the screw label's line without crossing it."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The figure is a complete, closed assembly rather than an exploded one; the screw is seated in the jaw and the jaws sit on the body."
-      }
-    },
-    "technical": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A believable bench vise: moving jaw top has a hole and perforation dots, fixed jaw has a pin hole and ribbed face, plus rail scale and turntable, built from distinct solids."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Lead screw is the sole blue part; everything else, including the bigger jaws and the base, is in light grey-white."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The moving jaw's front face fully covers the rail behind it, and the handle bar crosses in front of the body edge without any hidden line visible through it."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The fixed jaw's top is white, its front slightly grey and its right edge darker, matching the same tone steps on the moving jaw and the vise body."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Axis lines such as the rail, body and plate edges stay parallel from front to back; the front bolt and the rear bolt are the same size."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Each callout hairline ends in a dot on the part it names (fixed jaw top, moving jaw front, rail, screw); the vise bears no text."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Labels are placed in white margins either side of the vise, with single hairline leaders and end dots; Fixed jaw, Moving jaw and Guide rail leaders stay separate and do not cross."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "Not taken apart: the vise stands as one working assembly with jaws in place and the handle through the screw collar."
+        "evidence": "The figure is not taken apart: the vise is shown fully assembled with the jaws, screw and handle all seated on the base plate."
       }
     }
   },
@@ -1094,6 +919,225 @@
           "figure-apart": {
             "answer": "n/a",
             "evidence": "The vise is drawn whole, with jaws seated in the rail and the base on the plate rather than separated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d84b3eb09d79b39542d7ad1a319ca52652f7500cec5f780ee0a1f6d454ce85f2",
+      "checklist": "sha256:5d0c82b5f7ea241fad71cfd687af4d6aed37766ee9c303e920ea0f71c9f22c36",
+      "images": {
+        "clinical": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
+        "consulting": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
+        "editorial": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
+        "midnight": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
+        "neutral": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42",
+        "technical": "sha256:00057b5ee3e192262797ece2b6dfc0f82e8ed98ba914151798406e8590a49f42"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "clinical": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A recognisable swivel-base machine vise: flat base plate with four corner bolts, round turntable, body, fixed jaw, moving jaw, lead screw and handle bar, all separate parts."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the knurled lead screw between handle and moving jaw is saturated blue; the jaws, body and base plate are all pale grey-white."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The handle bar passes in front of the vise body and hides the body edge behind it; the moving jaw covers part of the fixed jaw, with no see-through edges."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Top faces of the base plate and jaw blocks are the lightest white, left faces mid-grey and the right side of the vise body the darkest grey, consistently across parts."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Isometric projection: the long base-plate edges run parallel to each other and to the rail, and the jaw blocks keep matching edge directions with no perspective taper."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Callout lines end in small dots on the fixed jaw top, moving jaw face, guide rail and screw; no text is printed on the vise itself."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Four labels sit left and right of the machine, each with one thin line ending in a dot on its part (Fixed jaw, Moving jaw, Guide rail, screw); the leaders do not cross each other."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is not drawn taken apart: the vise is shown assembled, with jaws seated on the body and body seated on the swivel base."
+          }
+        },
+        "consulting": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "Reads as a real bench vise on a swivel plate: the round graduated turntable with degree ticks, a clamp lever at lower right and a bar handle make distinct, believable parts."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "One blue-hatched cylinder (the lead screw) is the only coloured element; the rest of the vise is rendered in near-white and light grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The bar handle's end knob overlaps the front of the body and fully hides what lies behind it; the base plate hides nothing through itself and no back edges show through."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The moving jaw's top is lighter than its front face, and its front face lighter than its right side; the same ordering repeats on the fixed jaw and the base plate."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The plate's two long edges and the body's long edges stay parallel; the four plate bolts share one size and one angle in the isometric view."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Each of the leader lines finishes on a dot sitting on a face (jaw top, jaw front, rail, screw); the vise carries no lettering."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Labels stack in clear white space at left and right edges, none touching the drawing; each has a single hairline ending in a dot and the Moving jaw and Guide rail lines run apart without crossing."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No taken-apart drawing: the vise is one assembled object with the moving jaw touching the body, the blue screw inserted in the jaw and the body seated on the round swivel plate."
+          }
+        },
+        "editorial": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A single clamping vise with identifiable parts: a ribbed fixed jaw, a moving jaw with a hole and screw boss, a graduated guide rail, a round base and rectangular plate."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The lead screw, drawn with blue grooves, is the one accent; the guide rail, handle and jaws stay in quiet grey tints."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The moving jaw block occludes the near edge of the fixed jaw, and the vise body hides the turntable behind it; every overlap is opaque."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The light comes from upper left on every part: top faces pale, left-facing faces medium, right-facing flanks darker, including the cylindrical turntable rim."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Edges along each axis stay parallel from the foreground plate corner to the fixed jaw at the back, and the same bolt heads keep one scale near and far."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Every leader terminates in a dot on the machine (e.g. the Guide rail dot on the rail's top strip); no words sit on the vise."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Labels are set outside the drawing in two columns, each joined by one thin line to a dot on the part; the long Moving jaw line passes above the Guide rail line without meeting it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No taken-apart drawing: the vise is shown intact, with the handle bar passing through the screw collar and both jaws resting in place on the grey body."
+          }
+        },
+        "midnight": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "One recognisable vise: moving jaw with hole and stud, fixed jaw with a serrated face, swivel dial and a small T-handle lock at lower right, all as separate solids."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The blue knurled screw next to the moving jaw is the single highlighted part; the large base plate and jaws are muted white-grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The T-handle lock overlaps the base plate edge and hides it; the near jaw covers the far jaw's lower portion with no lines drawn through."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Every upward-facing surface (plate top, jaw tops, bolt caps) is brightest, and every right-turned face is a step darker; no part is lit from a different side."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Plate edges, jaw edges and rail edges keep their isometric directions; the far fixed jaw is drawn at the same scale as the near moving jaw."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "All four callout lines end on dots placed on faces of the jaws, rail or screw; there are no loose line ends and no writing on the vise."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Callouts stand beside the figure, left (screw, handle) and right (jaws, rail); each uses a single thin line with one dot and none of them cross another's line."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "Nothing is pulled apart; the vise is assembled and the base plate, turntable and body are stacked directly on each other."
+          }
+        },
+        "neutral": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "Depicts an actual swivel vise, with round knurled collar, threaded screw, rectangular jaws, turntable and bolted plate; it is not generic blocks."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Blue is confined to the lead screw thread section, drawing the eye there while the collar, handle and jaws are pale neutral greys."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The collar at the handle's base sits in front of the rod and hides its far side; the body hides the turntable's far arc, so nothing shows through."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Cylinders (collar, turntable, bolts) show the same light-to-dark gradient direction as the box faces; tops are lightest throughout."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Opposite edges of the rectangular plate and jaw blocks never converge, so the plate's length and the jaws' widths can be compared directly."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Leaders end on dots on the fixed jaw's top, the moving jaw front, the rail strip and the screw/collar; no text appears on the machine."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "The text sits clear of the vise at far left and right; one thin line and one dot per label, and the 'Handle turns the screw' line runs horizontally under the screw label's line without crossing it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is a complete, closed assembly rather than an exploded one; the screw is seated in the jaw and the jaws sit on the body."
+          }
+        },
+        "technical": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A believable bench vise: moving jaw top has a hole and perforation dots, fixed jaw has a pin hole and ribbed face, plus rail scale and turntable, built from distinct solids."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Lead screw is the sole blue part; everything else, including the bigger jaws and the base, is in light grey-white."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The moving jaw's front face fully covers the rail behind it, and the handle bar crosses in front of the body edge without any hidden line visible through it."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The fixed jaw's top is white, its front slightly grey and its right edge darker, matching the same tone steps on the moving jaw and the vise body."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Axis lines such as the rail, body and plate edges stay parallel from front to back; the front bolt and the rear bolt are the same size."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Each callout hairline ends in a dot on the part it names (fixed jaw top, moving jaw front, rail, screw); the vise bears no text."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Labels are placed in white margins either side of the vise, with single hairline leaders and end dots; Fixed jaw, Moving jaw and Guide rail leaders stay separate and do not cross."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "Not taken apart: the vise stands as one working assembly with jaws in place and the handle through the screw collar."
           }
         }
       }
