@@ -52,6 +52,13 @@ it("stamps an answer with the format the server serves, which this code already 
   expect(doomRoutes.edit.result(stampFormat({ ok: true, deck, rev: 2 }))).toEqual({ ok: true, deck, rev: 2 })
 })
 
+it("stamps above format 3, so a tab on code that reads only 3 refuses the answer and reloads, and a tab that reads the stamp does not", () => {
+  const stamped = stampFormat({ ok: true, deck, rev: 2 })
+  expect(stamped.format).toBeGreaterThan(3)
+  expect(stamped.format).toBeLessThanOrEqual(deckFormat)
+  expect(doomRoutes.edit.result(stamped)).toEqual({ ok: true, deck, rev: 2 })
+})
+
 it("names this code's format in one header, and reads a caller's number or none", () => {
   expect(formatHeaders).toEqual({ [formatHeader]: String(deckFormat) })
   expect(clientFormat(String(deckFormat))).toBe(deckFormat)
