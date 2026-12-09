@@ -2,10 +2,10 @@ import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { installIndexedDb } from "./browser-fixtures.js"
-import { deleteDatabase } from "./device.js"
+import { deleteDatabase, newPage } from "./device.js"
 import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
-import { memoryStorage } from "./doom-storage.js"
+import { deviceStorage, memoryStorage } from "./doom-storage.js"
 import { words } from "./testing/offline-tabs.js"
 
 const id = doom.nodeId
@@ -182,5 +182,39 @@ describe("a kept edit built on another edit", () => {
     expect(late.pending()).toEqual([])
     expect(late.notices()).toEqual([])
     expect(textOf(late.server())).toBe("x two")
+  })
+})
+
+describe("a press kept with a waiting undo", () => {
+  beforeEach(installIndexedDb)
+  afterEach(async () => {
+    await deleteDatabase()
+  })
+
+  it("ignores a kept press whose revision is below zero, so the waiting undo takes back only its own edit", async () => {
+    const deck = named()
+    const shared = memoryDoomRemote(start)
+    const writer = tab(shared)
+    const made = await createDoomDeck(writer, deck, { once: counter("x"), client: "x" })
+    if (!made.ok) throw new Error("create")
+    writer.offline = true
+    expect(made.deck.push([{ node: title, prop: "text", value: words("x one") }]).ok).toBe(true)
+    expect(made.deck.push([{ node: card, prop: "name", value: "Mine" }]).ok).toBe(true)
+    expect(made.deck.undo().ok).toBe(true)
+    await made.deck.saved()
+    const kept = deviceStorage(deck)
+    const saved = await kept.read()
+    if (saved === undefined) throw new Error("saved")
+    const queue = saved.queue.map((each) =>
+      each.pressed === undefined ? each : { ...each, pressed: { ...each.pressed, since: -1 as doom.Rev } },
+    )
+    expect(queue.filter((each) => each.pressed !== undefined)).toHaveLength(1)
+    await kept.write({ queue })
+    newPage()
+    expect((await deviceStorage(deck).read())?.queue.filter((each) => each.pressed !== undefined)).toEqual([])
+    const again = await opened(tab(shared), deck, "y")
+    expect(await again.sync()).toEqual({ ok: true })
+    expect(textOf(again.server())).toBe("x one")
+    expect(nameOf(again.server())).toBe("Card")
   })
 })
