@@ -1,10 +1,11 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { loadFontLayout } from "@airdesign/fonts"
-import { styles } from "@airdesign/taste"
+import { blocks, styles } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { corpus, findingKinds, slideFindings } from "./testing/findings-corpus.js"
+import { exceptions } from "./testing/findings-kit.js"
 
 const kinds = findingKinds()
 const slides = corpus()
@@ -24,8 +25,26 @@ describe("every finding kind faces the corpus", () => {
   })
 
   it("sweeps the kit in every style", () => {
-    const files = styles.map(({ id }) => `findings-kit-${id}.test.ts`)
-    expect(files.filter((file) => !existsSync(path.join(import.meta.dirname, file)))).toEqual([])
+    const swept = (id: string) => {
+      const file = path.join(import.meta.dirname, `findings-kit-${id}.test.ts`)
+      return existsSync(file) && readFileSync(file, "utf8").includes(`testKitQuiet("${id}")`)
+    }
+    expect(
+      styles
+        .filter(({ id }) => !swept(id))
+        .map(({ id }) => `findings-kit-${id}.test.ts must call testKitQuiet("${id}")`),
+    ).toEqual([])
+  })
+
+  it(`holds ${String(exceptions.length)} kit exceptions, each naming a block, a finding kind and a reason`, () => {
+    const names = new Set(blocks().map(({ name }) => name))
+    expect(
+      exceptions.flatMap(({ block, finds, because }) => [
+        ...(names.has(block) ? [] : [`${block}: no kit block has this name`]),
+        ...(kinds.includes(finds) ? [] : [`${block}: no finding has the kind ${finds}`]),
+        ...((because ?? "").trim() !== "" ? [] : [`${block} ${finds}: say why the finding is right or must wait`]),
+      ]),
+    ).toEqual([])
   })
 
   it("names each slide once, and only kinds that exist", () => {
