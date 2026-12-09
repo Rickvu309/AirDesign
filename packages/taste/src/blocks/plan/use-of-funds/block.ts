@@ -109,8 +109,8 @@ function names(
   const fromTop = side.toSorted((a, b) => Math.cos(b.middle * turn) - Math.cos(a.middle * turn))
   const ys = settled(
     fromTop.map(({ middle }) => Math.cos(middle * turn)),
-    kit.number("{layout.region.pie.labelEdgeShare}"),
-    kit.number("{layout.region.pie.labelSpacingShare}"),
+    kit.number("{layout.region.useOfFunds.labelEdgeShare}"),
+    kit.number("{layout.region.useOfFunds.labelSpacingShare}"),
   )
   return plotFrame(
     beside === "right" ? "Right names" : "Left names",

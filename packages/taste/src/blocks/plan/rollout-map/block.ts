@@ -119,7 +119,7 @@ function regionLabel(code: RegionCode, phase: number | null, extent: ReturnType<
       "label",
       {
         name: label,
-        text: `${name}, ${phase === null ? "to confirm" : `phase ${String(phase)}`}`,
+        text: phase === null ? name : `${name} (${String(phase)})`,
         size: "caption",
         side: rail,
         fit: "hug",

@@ -1,6 +1,6 @@
 {
   "block": "rollout-map",
-  "definition": "sha256:d48b3e11c96389299cdc3132ac06e9fcc9dea534a78f9e80bb1c9fa8275e4750",
+  "definition": "sha256:842a67ffde8d8b6c45cca94204680449b46789868b307540db5d294daa7c107e",
   "checklist": "sha256:ea0ba2d177569c4398ba832531aa127e73f97f672667ebcf84ef27ccb423134e",
   "judge": {
     "vendor": "anthropic",
@@ -8,77 +8,77 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:069574b5ec3dc708381b59f1e39515f5fb1dea17ec68dea11a59d9c808aafc88"
+    "house": "sha256:fba78c694befd35aef1018a3507f5606b0ec0044d613a4e91c07c38fa0a6b676"
   },
   "answers": {
     "house": {
       "rollout-map-scope": {
         "answer": "yes",
-        "evidence": "The map shows the UK regions, and the subtitle 'Digital outpatient letters by UK region, 2027' gives the scope. The key dates the phases from Mar 2027 to Dec 2027."
+        "evidence": "Subtitle reads 'Digital outpatient letters by UK region, 2027' and the legend lists Mar to Dec 2027 phases, so place (UK regions) and period (2027) are both stated."
       },
       "rollout-map-phase-decoding": {
         "answer": "yes",
-        "evidence": "Every region has a leader-line label such as 'Scotland, phase 4' or 'London, phase 1'. The key entries carry phase numbers and dates, and Northern Ireland has a dashed outline."
+        "evidence": "Each leader-line label carries its phase number, e.g. 'Scotland (4)', 'London (1)', 'North East (3)', and Northern Ireland is dashed, so phase reads without relying on fill."
       },
       "rollout-map-hierarchy": {
         "answer": "yes",
-        "evidence": "The regions are filled in saturated blues and stand out. The only context is thin dark outlines and grey leader lines on a white background, with no basemap clutter, and it stays readable."
+        "evidence": "Saturated blue region fills dominate the white page; the only context is the UK outline with thin region borders and plain grey leader lines, with no clutter behind."
       },
       "rollout-map-context": {
         "answer": "yes",
-        "evidence": "The map shows the named geography of UK regions, including Scotland, Wales and Northern Ireland. The footer reads 'Source: UK outpatient letters rollout schedule (AirDesign demo, 2027)' and credits ONS boundaries under the Open Government Licence."
+        "evidence": "Map shows the named UK with all regions labelled, plus source lines: 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and ONS boundaries under Open Government Licence."
       },
       "rollout-map-release-order": {
         "answer": "yes",
-        "evidence": "The blues run from pale for Phase 1 to saturated for Phase 4 in launch order. Northern Ireland, whose date is to be confirmed, is white with a dashed outline, outside the blue sequence."
+        "evidence": "Phases 1 to 4 step from pale blue to saturated blue in one single-hue sequence; Northern Ireland, date to confirm, is white with a dashed outline outside the sequence."
       },
       "rollout-map-phase-cap": {
         "answer": "yes",
-        "evidence": "The key 'Launch schedule' lists four phases in order, Phase 1 Mar 2027 to Phase 4 Dec 2027. Date to confirm and Launch site are separate non-phase entries, so the phase count stays at four."
+        "evidence": "Key has four phases (Phase 1 Mar 2027 through Phase 4 Dec 2027) in launch order, plus separate 'Date to confirm' and launch-site entries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label such as 'Wales, phase 4' or 'East Midlands, phase 2' has a grey leader line ending in a dot inside its region. The London label also marks the pin."
+        "evidence": "Region names such as 'Wales (4)' and 'Yorkshire & Humber (3)' sit at the ends of grey leader lines that end in a dot inside the matching region."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain region names and 'phase N', matching the key's 'Phase N' wording. Northern Ireland reads 'to confirm', matching the key's 'Date to confirm'."
+        "evidence": "Labels use plain region names and bracketed phase numbers that match the legend's 'Phase 1' to 'Phase 4', and the title speaks of 'London and the South East' as on the map."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars. The exhibit is a choropleth map of UK regions with leader-line labels on the left and right."
+        "evidence": "No horizontal bars: this is a choropleth map of UK regions with leader-line labels, though the left-hand labels do share a right edge."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Region labels are near-black text on white, well above 4.5:1."
+        "evidence": "Region labels are near-black text on a plain white background, well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy title 'London and the South East launch first' and the grey-slate subtitle are both dark on white, above 4.5:1."
+        "evidence": "Title is bold near-black on white, and the subtitle is mid-grey slate on white at large size, which clears at least 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There are no stacked bars or stacks. The key is a list of four phase swatches for a map, plus dashed and pin entries."
+        "evidence": "No stacked bars or stacks: the key is a vertical list of four blue phase swatches, a dashed swatch and a pin for the map."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The 'Launch schedule' key sits directly on the white page with no enclosing border or panel. Only the small swatches have outlines."
+        "evidence": "'Launch schedule' key sits directly on the white page with no border or background panel around it; only the swatches have their own thin outlines."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries carry phase numbers and dates that match the 'phase N' text on the map labels. Northern Ireland has a dashed pattern and London has a pin symbol, so colour is not the only cue."
+        "evidence": "Swatches are paired with text 'Phase 1, Mar 2027' etc. and map labels repeat the phase number in brackets; the dashed swatch matches the dashed Northern Ireland and a pin marks London."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text such as 'Phase 2, Jun 2027' and the 'Launch schedule' heading are dark on white, well above 4.5:1."
+        "evidence": "Legend entries are dark text on white, and the 'Launch schedule' heading is bold near-black, both with high contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The footer names 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and ONS boundaries under Open Government Licence v.3.0, with an OS data Crown copyright line."
+        "evidence": "Source line names 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and separately credits ONS boundaries under Open Government Licence v.3.0."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The footer is mid-grey slate text on white. It is lighter than the body text but still about 5:1 or better, and legible."
+        "evidence": "Source and boundaries lines are mid-grey slate text on white, estimated at about 5:1 or higher, so they pass 4.5:1."
       }
     }
   },
@@ -347,6 +347,86 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "The source lines are mid-grey text on white, at roughly 5:1 or better."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d48b3e11c96389299cdc3132ac06e9fcc9dea534a78f9e80bb1c9fa8275e4750",
+      "checklist": "sha256:ea0ba2d177569c4398ba832531aa127e73f97f672667ebcf84ef27ccb423134e",
+      "images": {
+        "house": "sha256:069574b5ec3dc708381b59f1e39515f5fb1dea17ec68dea11a59d9c808aafc88"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rollout-map-scope": {
+            "answer": "yes",
+            "evidence": "The map shows the UK regions, and the subtitle 'Digital outpatient letters by UK region, 2027' gives the scope. The key dates the phases from Mar 2027 to Dec 2027."
+          },
+          "rollout-map-phase-decoding": {
+            "answer": "yes",
+            "evidence": "Every region has a leader-line label such as 'Scotland, phase 4' or 'London, phase 1'. The key entries carry phase numbers and dates, and Northern Ireland has a dashed outline."
+          },
+          "rollout-map-hierarchy": {
+            "answer": "yes",
+            "evidence": "The regions are filled in saturated blues and stand out. The only context is thin dark outlines and grey leader lines on a white background, with no basemap clutter, and it stays readable."
+          },
+          "rollout-map-context": {
+            "answer": "yes",
+            "evidence": "The map shows the named geography of UK regions, including Scotland, Wales and Northern Ireland. The footer reads 'Source: UK outpatient letters rollout schedule (AirDesign demo, 2027)' and credits ONS boundaries under the Open Government Licence."
+          },
+          "rollout-map-release-order": {
+            "answer": "yes",
+            "evidence": "The blues run from pale for Phase 1 to saturated for Phase 4 in launch order. Northern Ireland, whose date is to be confirmed, is white with a dashed outline, outside the blue sequence."
+          },
+          "rollout-map-phase-cap": {
+            "answer": "yes",
+            "evidence": "The key 'Launch schedule' lists four phases in order, Phase 1 Mar 2027 to Phase 4 Dec 2027. Date to confirm and Launch site are separate non-phase entries, so the phase count stays at four."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label such as 'Wales, phase 4' or 'East Midlands, phase 2' has a grey leader line ending in a dot inside its region. The London label also marks the pin."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain region names and 'phase N', matching the key's 'Phase N' wording. Northern Ireland reads 'to confirm', matching the key's 'Date to confirm'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars. The exhibit is a choropleth map of UK regions with leader-line labels on the left and right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Region labels are near-black text on white, well above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy title 'London and the South East launch first' and the grey-slate subtitle are both dark on white, above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There are no stacked bars or stacks. The key is a list of four phase swatches for a map, plus dashed and pin entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The 'Launch schedule' key sits directly on the white page with no enclosing border or panel. Only the small swatches have outlines."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries carry phase numbers and dates that match the 'phase N' text on the map labels. Northern Ireland has a dashed pattern and London has a pin symbol, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Phase 2, Jun 2027' and the 'Launch schedule' heading are dark on white, well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and ONS boundaries under Open Government Licence v.3.0, with an OS data Crown copyright line."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The footer is mid-grey slate text on white. It is lighter than the body text but still about 5:1 or better, and legible."
           }
         }
       }
