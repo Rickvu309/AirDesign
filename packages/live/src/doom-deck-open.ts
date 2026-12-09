@@ -31,6 +31,7 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
         kept.role ?? (kept.queue.length > 0 ? "can-edit" : undefined),
       ),
     }
+  const opened = (options.now ?? Date.now)()
   const answer =
     how === "open"
       ? await remote.open({ deck: id.deck, ...openAsk(kept?.queue ?? []) })
@@ -40,5 +41,5 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
   const queue = kept?.queue ?? []
   const role = answer.role ?? (how === "create" ? "owner" : undefined)
   await storage.write({ fold: answer.fold, queue, ...(role === undefined ? {} : { role }) }).catch(() => undefined)
-  return { ok: true, deck: connected(remote, id.deck, answer.fold, queue, storage, options, role) }
+  return { ok: true, deck: connected(remote, id.deck, answer.fold, queue, storage, options, role, opened) }
 }

@@ -71,6 +71,7 @@ export function connected(
   storage: DoomStorage,
   options: DoomOptions,
   firstRole: DeckRole | undefined,
+  opened?: number,
 ): DoomDeck {
   const measure = () => options.measure?.() ?? estimate
   const clock = options.now ?? Date.now
@@ -90,7 +91,7 @@ export function connected(
   const link = reachOf()
   let kept = true
   let shownStatus: DeckStatus = { kind: "saved" }
-  const watched = watchedRunsOf(clock)
+  const watched = watchedRunsOf(clock, opened)
   const reworks = (once: string) => turned.has(once)
   const projection = queueProjection(reworks)
   let running: Promise<Synced> | undefined
@@ -184,6 +185,7 @@ export function connected(
     rebuildNotice = droppedAt
     ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
     if (next !== server) adopt(next)
+    watched.reached(server.rev)
     if (healer.wanted()) void sync()
     return true
   }
@@ -197,7 +199,7 @@ export function connected(
 
   const since: DoomRemote["since"] = async (body, signal) => {
     const sent = (asked += 1)
-    const answer = await remote.since(body, signal)
+    const answer = await watched.hear(() => remote.since(body, signal))
     if (answer.ok && sent > applied) {
       applied = sent
       learn(answer.role)
@@ -242,7 +244,7 @@ export function connected(
   })
 
   let reworked = 0
-  const readRun = runReader(remote, deck, resync, catchUp, watched, undoReach)
+  const readRun = runReader(remote, deck, resync, catchUp, watched)
   const reworksRunUndo = runUndoReworker(
     turned,
     readRun,
