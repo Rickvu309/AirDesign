@@ -22,7 +22,7 @@ type Pair = {
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
 
-const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent"])
+const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent", "hand"])
 
 const nameOf = (node: Node) => propOf(node, "name")
 

@@ -1,8 +1,8 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 305
-max_lines: 5438
+max_public_names: 308
+max_lines: 5537
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
@@ -26,6 +26,7 @@ door:
       ]
     deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
     deck-values.ts: [DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue]
+    hand-marks.ts: [handFieldOf, isHandWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:
       [

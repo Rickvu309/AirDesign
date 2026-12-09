@@ -2,7 +2,7 @@ import type { NodeId } from "./ids.js"
 import type { Node, Doom } from "./doom.js"
 import { deckNode } from "./doom-walk.js"
 
-const unpainted = new Set(["rev", "parent", "name"])
+const unpainted = new Set(["rev", "parent", "name", "hand"])
 
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)

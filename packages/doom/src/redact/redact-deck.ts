@@ -344,6 +344,7 @@ export const redactionRules = {
   language: "keep",
   origin: "drop",
   bound: boundRule,
+  hand: "drop",
   definitions: "drop",
   values: "drop",
 } as const satisfies { readonly [K in PropName]: FieldRule }

@@ -16,7 +16,7 @@ import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, namesDefinition } from "./definition-rules.js"
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
-import { isValueWriteKey } from "../model/index.js"
+import { isHandWriteKey, isValueWriteKey, marksAfter } from "../model/index.js"
 import { valuesAfter } from "./value-rules.js"
 import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
@@ -249,6 +249,14 @@ function write(
     stamp(work, id, ["theme", key], landed.rev)
     return undefined
   }
+  if (isHandWriteKey(key)) {
+    const hand = marksAfter(node, key, value, known.marks === true, id)
+    if (isRefusal(hand)) return hand
+    setProp(work, node, "hand", hand, landed.rev)
+    stampOne(work, id, key, landed.rev)
+    return undefined
+  }
+  if (key === "hand") return refuse("shape", id, key)
   if (isValueWriteKey(key)) {
     const values = valuesAfter(node, key, value, known.values === true, id)
     if (isRefusal(values)) return values
@@ -320,6 +328,7 @@ export type Known = {
   readonly freeing?: true
   readonly defines?: true
   readonly values?: true
+  readonly marks?: true
   readonly scratch?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
