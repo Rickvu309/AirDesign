@@ -5,7 +5,13 @@ import { type Found, atRest, restProblems, sizesOf } from "./rest.js"
 import type { RoundPart, Scene, SolidPart } from "./scene.js"
 
 export type FigureProblem = Found & {
-  readonly code: "figure-sunk" | "figure-unsupported" | "figure-hairline-gap" | "figure-detail-off" | "figure-slabs"
+  readonly code:
+    | "figure-sunk"
+    | "figure-unsupported"
+    | "figure-hairline-gap"
+    | "figure-detail-off"
+    | "figure-slabs"
+    | "figure-label-hidden"
 }
 
 type Body = SolidPart | RoundPart
