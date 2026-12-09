@@ -32,7 +32,7 @@ const half = 1 / 2
 const { mostClaimed } = counts({ mostClaimed: 4 })
 
 const focusParts: Property<string | readonly string[] | null> = {
-  type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the last column, or the first when you add its period name; leave it out for the first part",
+  type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the first column, or the last when you add its period name; leave it out for the first part",
   default: null,
   accepts: (value): value is string | readonly string[] | null =>
     value === null ||
@@ -49,7 +49,7 @@ export const stackedColumn = defineBlock({
   evidence: ["Volumes, their parts or a related rate over time", "Several totals split into the same parts"],
   purpose: "Split totals into parts.",
   guidance:
-    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus, with the first or last period it names; the last by default. The chart leaves room beside it for a takeaway.",
+    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus, with the period it names when that is the last; the first by default. The chart leaves room beside it for a takeaway.",
   layout: "plot",
   minimum: ({ variant }) => ({
     w: variant === "100%" ? "{sizing.stackedColumn.minimum.percent.w}" : "{sizing.stackedColumn.minimum.w}",
@@ -97,7 +97,7 @@ export const stackedColumn = defineBlock({
       )
     if (claimedPeriods.length > 1)
       throw new BlockPropertyError("focus", "stacked-column: focus names one period for the claimed sum")
-    const claimAt = claimedPeriods.length === 0 ? periods.length - 1 : periods.indexOf(claimedPeriods[0]!)
+    const claimAt = claimedPeriods.length === 0 ? 0 : periods.indexOf(claimedPeriods[0]!)
     if (claimAt !== 0 && claimAt !== periods.length - 1)
       throw new BlockPropertyError(
         "focus",

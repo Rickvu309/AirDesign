@@ -79,6 +79,7 @@ export const column = defineBlock({
     const emphasis = lit("column", given, focus, "last")
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
+    const known = shown.flatMap(([, value], at) => (value === null ? [] : [{ at, value }]))
     const keys = keysOf(given.map(([name]) => name))
     const { scale, cut } = valueScale(shown, {
       ratio: kit.number("{chart.cutRatio}"),
@@ -153,9 +154,9 @@ export const column = defineBlock({
             {
               block: "column",
               words: change,
-              from: shown.find(([, value]) => value !== null)?.[1] ?? 0,
-              to: shown.findLast(([, value]) => value !== null)?.[1] ?? 0,
-              intervals: shown.length - 1,
+              from: known[0]?.value ?? 0,
+              to: known.at(-1)?.value ?? 0,
+              intervals: (known.at(-1)?.at ?? 0) - (known[0]?.at ?? 0),
               suffix,
             },
             shown.length - 1,

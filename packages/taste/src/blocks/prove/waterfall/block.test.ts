@@ -169,5 +169,6 @@ describe("the waterfall block", () => {
   it("checks a claimed change against the start and end totals", () => {
     expect(drawn("waterfall", { ...margin, change: "Margin" }).text("Change").chars).toBe("Margin −15%")
     expect(() => drawn("waterfall", { ...margin, change: "+15%" })).toThrow(/waterfall: change says "\+15%"/)
+    expect(() => drawn("waterfall", { ...margin, change: "CAGR" })).toThrow(/no CAGR on a waterfall/)
   })
 })

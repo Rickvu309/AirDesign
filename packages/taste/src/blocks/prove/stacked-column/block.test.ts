@@ -202,7 +202,7 @@ describe("a stack's thin segments", () => {
     )
   })
 
-  it("prints the claimed sum for the last period by default, beside the last column, and refuses a middle one", () => {
+  it("prints the claimed sum for the first period by default, for the last when focus names it, and refuses a middle one", () => {
     const survey = {
       variant: "100%",
       periods: ["All", "Europe", "Asia"],
@@ -214,7 +214,10 @@ describe("a stack's thin segments", () => {
         ["Existential", [10, 5, 11]],
       ],
     }
-    const chart = drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic"] })
+    const first = drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic"] })
+    expect(first.text("Claim").chars).toBe("71%")
+    expect(right(first.at("Claim bracket"))).toBeLessThanOrEqual(first.at("Segment: Existential in All").x)
+    const chart = drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic", "Asia"] })
     expect(chart.text("Claim").chars).toBe("72%")
     const bracket = chart.at("Claim bracket")
     const column = chart.at("Segment: Existential in Asia")
