@@ -49,6 +49,17 @@ export const scenarios = [
     ],
   },
   {
+    name: "agent run undone twice right after a reload from a kept copy",
+    steps: [
+      ["a", "offline"],
+      ["agent", "rename"],
+      ["a", "reload"],
+      ["a", "online"],
+      ["a", "undoRun"],
+      ["a", "undoRun"],
+    ],
+  },
+  {
     name: "style switch then undo",
     steps: [
       ["a", "style"],
