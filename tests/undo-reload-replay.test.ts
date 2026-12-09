@@ -35,7 +35,7 @@ async function replay(route: readonly Edge[]) {
   const remote = memoryDoomRemote(start)
   const gate = { quota: 0 }
   let serial = 0
-  const page = (dead: { gone: boolean }): DoomRemote => ({
+  const page = (dead: { gone: boolean }, unread = false): DoomRemote => ({
     ...remote,
     async edit(body) {
       if (dead.gone || gate.quota === 0) throw new TypeError("offline")
@@ -43,7 +43,7 @@ async function replay(route: readonly Edge[]) {
       return remote.edit(body)
     },
     async since(body, signal) {
-      if (dead.gone) throw new TypeError("offline")
+      if (dead.gone || (unread && body.rev === 0)) throw new TypeError("offline")
       return remote.since(body, signal)
     },
   })
@@ -79,11 +79,11 @@ async function replay(route: readonly Edge[]) {
       if (pushed.ok && "once" in pushed) writers.set(pushed.once, 2)
       expect(await other.sync()).toEqual({ ok: true })
       changed = true
-    } else if (action === "Reload") {
+    } else if (action === "Reload" || action === "ReloadUnread") {
       await person.saved()
       dead.gone = true
       dead = { gone: false }
-      person = await join("a", "open", page(dead), true)
+      person = await join("a", "open", page(dead, action === "ReloadUnread"), true)
       reloads += 1
     } else if (action === "SendRename" || action === "SendUndo") {
       gate.quota = 1

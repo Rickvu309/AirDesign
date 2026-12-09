@@ -13,6 +13,8 @@ export type Pressed = Omit<doom.Pressed, "writes"> & {
   readonly block?: Turn
   readonly turn?: Turn
   readonly landedOn?: doom.Doom
+  readonly restored?: true
+  readonly logged?: true
 }
 
 export const pressedOn = (
@@ -41,16 +43,18 @@ export const keptPress = ({ since, owned, measuredIn, lines }: Pressed): KeptPre
   lines: [...lines],
 })
 
-export function pressFrom(kept: KeptPress, opened: doom.Doom, queue: readonly Queued[]): Pressed {
+export function pressFrom(kept: KeptPress, opened: doom.Doom, queue: readonly Queued[]): Pressed | undefined {
+  if (kept.owned.length === 0) return undefined
   const pressed = {
     since: kept.since,
     owned: kept.owned,
     measuredIn: new Map(kept.measuredIn),
     lines: new Map(kept.lines),
+    restored: true as const,
   }
   const steps = kept.owned.map((once) => queue.find(({ edit }) => edit.once === once)?.edit)
   const first = steps[0]
-  if (first === undefined || steps.some((step) => step === undefined)) return { ...pressed, landedOn: opened }
+  if (first === undefined || steps.some((step) => step === undefined)) return pressed
   const writes = steps.flatMap((step) => step?.writes ?? [])
   return { ...pressed, turn: { step: { ...first, writes, rev: doom.rev(0) }, before: opened } }
 }
@@ -59,9 +63,10 @@ const blockTurn = (edit: doom.Edit) => edit.writes.some((write) => write.blockUn
 
 export const turnedFrom = (opened: doom.Doom, queue: readonly Queued[]): Map<string, Pressed> =>
   new Map(
-    queue.flatMap(({ edit, pressed }) =>
-      pressed === undefined || blockTurn(edit) ? [] : [[edit.once, pressFrom(pressed, opened, queue)]],
-    ),
+    queue.flatMap(({ edit, pressed }) => {
+      const press = pressed === undefined || blockTurn(edit) ? undefined : pressFrom(pressed, opened, queue)
+      return press === undefined ? [] : [[edit.once, press]]
+    }),
   )
 
 export const pressedRow = (pressed: Pressed | undefined) =>
@@ -154,6 +159,7 @@ export async function onStanding(
   const head = queue[0]
   const pressed = turned.get(once)
   if (head === undefined || pressed === undefined) return undefined
+  if (pressed.restored === true && pressed.landedOn === undefined) return undefined
   const mine = new Set<doom.Rev>()
   for (const name of turned.keys()) {
     const rev = server.onces.get(name)
@@ -253,4 +259,20 @@ export async function onStanding(
     }
   }
   return { queue: next, view, provisional, gone, steps, pressed: again, refused }
+}
+
+export const refusedNotices = (refused: ReadonlyMap<string, doom.Refusal>) =>
+  [...refused].map(([once, { refused: why, node, prop }]) => ({
+    once,
+    refused: why,
+    ...(node === undefined ? {} : { node }),
+    ...(prop === undefined ? {} : { prop }),
+  }))
+
+export function readStale(queue: readonly Queued[], kept: Replayed): readonly (readonly [string, string])[] {
+  const changed = new Set([...kept.gone, ...kept.steps.keys()])
+  return queue.flatMap((each) => {
+    const because = each.afterRead?.find((name) => changed.has(name))
+    return because === undefined ? [] : [[each.edit.once, because] as const]
+  })
 }

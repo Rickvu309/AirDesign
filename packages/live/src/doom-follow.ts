@@ -21,7 +21,7 @@ const retryMilliseconds = 2_000
 
 const maxRetryMilliseconds = 30_000
 
-const waitFor = (ms: number, signal?: AbortSignal) =>
+export const waitFor = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((resolve) => {
     if (signal?.aborted) return resolve()
     const finish = () => {

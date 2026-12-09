@@ -46,9 +46,9 @@ Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refus
 
 Run `pnpm check:specs undo-reload`, then `tests/undo-reload-replay.test.ts`, which walks every edge through a page that reloads from the device's saved queue and another tab.
 
-- `UndoPutsServerBack`: once the rename and its undo have landed, the undo has put back what the server held just before the rename, unless another tab renamed the layer after it, and nobody is told of a refusal.
+- `UndoPutsServerBack`: once the rename and its undo have landed, the undo has put back what the server held just before the rename, unless another tab renamed the layer after it. When the page could not know that, the undo is refused, the other tab's name stays and the person is told. The undo never writes over a name it did not know of.
 
-A saved queue row of an undo or redo keeps its press (`keptPress`); the page that reads it back puts the press into its memory again (`pressFrom`). While every edit of the undone step still waits, it rebuilds that step, so the undo is worked out from what the server held just before the step landed. Once the step has landed it works the undo out from the server on its first send, leaving what another writer set since the press (`onStandingOnly`), and leaving a block unlinked that someone else detached since (`linkKeptOff`). Older tab code reads the row and ignores the press.
+A saved queue row of an undo keeps its press (`keptPress`); the page that reads it back puts the press into its memory again (`pressFrom`), marked as restored. A restored press reworks the undo only from what the server held just before the undone step: while every edit of the step still waits, the page learns it when the step lands; once the step has landed, it folds the server's log of the deck up to the step (`pressFromLog` in `packages/live/src/press-before.ts`). When it cannot read the log, the undo is sent as saved, as older tab code sends it, so the server refuses what is stale and the person sees the notice. A run undo and a redo keep no step, so after a reload they are always sent as saved. Older tab code reads the row and ignores the press.
 
 Leaves out: run undo, redo, a crash that loses the last write to the device, and a reload in the moment between the step landing and the undo being worked out again in the same drain.
 
