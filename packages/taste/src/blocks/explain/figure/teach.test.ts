@@ -70,6 +70,28 @@ describe("a figure a person studies", () => {
     }
   })
 
+  it("keeps a named figure whole at the least size a person can resize it to", () => {
+    const pins = [
+      { on: "Moving jaw", label: "Clamps the work" },
+      { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
+      { on: "Fixed jaw", label: "Fixed jaw" },
+      { on: "Handle hub", label: "Handle turns the screw" },
+      { on: "Bench plate", label: "Bolted to the bench" },
+    ]
+    const { minW, minH } = (
+      block("figure", { ...viseScene, pins }, deck).props as { sizing: { minW: number; minH: number } }
+    ).sizing
+    const laid = laidBlock("figure", { ...viseScene, pins }, { ...deck, room: { w: minW, h: minH } })
+    expect(laid.problems).toEqual([])
+    const figure = laid.boxes.get("Figure")!
+    for (const { on } of pins) {
+      const label = laid.boxes.get(`Label: ${on}`)!
+      expect(label.x).toBeGreaterThanOrEqual(figure.x)
+      expect(label.x + label.w).toBeLessThanOrEqual(figure.x + figure.w)
+      expect(label.y + label.h).toBeLessThanOrEqual(figure.y + figure.h + 0.5)
+    }
+  })
+
   it("leaves out the label of a part hidden at this angle and keeps each other label on its own part", () => {
     const nodes = drawn({
       pins: [

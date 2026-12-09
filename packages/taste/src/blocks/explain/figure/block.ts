@@ -57,6 +57,31 @@ const labelsOf = (kit: Kit, scene: Scene) => {
   }
 }
 
+const headerOf = (title: string, subtitle: string, kit: Kit, w: number) =>
+  (title === "" ? 0 : Math.ceil(kit.labelSize(`**${title}**`, "body", w).h)) +
+  (subtitle === "" ? 0 : Math.ceil(kit.labelSize(subtitle, "body2", w).h)) +
+  (title === "" && subtitle === "" ? 0 : kit.number("{space.300}"))
+
+const leastOf = (
+  { title, subtitle, pins }: { readonly title: string; readonly subtitle: string; readonly pins: readonly Fields[] },
+  kit: Kit,
+) => {
+  const least = kit.number("{sizing.figure.minimum.w}")
+  if (pins.length === 0) return { w: least }
+  const [column, gap, space] = [
+    kit.number("{sizing.figure.label.w}"),
+    kit.number("{space.300}"),
+    kit.number("{gap.group}"),
+  ]
+  const w = least + 2 * (column + gap)
+  const tallest = pins
+    .map(({ label }) => kit.labelSize(`**${String(label)}**`, "body2", column).h)
+    .toSorted((a, b) => b - a)
+    .slice(0, Math.ceil(pins.length / 2))
+  const labels = tallest.reduce((sum, h) => sum + h, 0) + space * (tallest.length - 1)
+  return { w, h: Math.ceil(labels + headerOf(title.trim(), subtitle.trim(), kit, w)) }
+}
+
 const looks = (kit: Kit, scene: Scene) => ({
   labels: labelsOf(kit, scene),
   pad: kit.number("{sizing.figure.pad}"),
@@ -107,7 +132,7 @@ export const figure = defineBlock({
   layout: "plot",
   purpose: "Show a real machine in 3D as named parts, so a reader learns how it works.",
   guidance,
-  minimum: { w: "{sizing.figure.minimum.w}" },
+  minimum: (props, _form, kit) => leastOf(props, kit),
   props: {
     title: text("", titleMeaning),
     subtitle: text("", subtitleMeaning),
@@ -133,10 +158,7 @@ export const figure = defineBlock({
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
-    const used =
-      (title.trim() === "" ? 0 : Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", w).h)) +
-      (subtitle.trim() === "" ? 0 : Math.ceil(kit.labelSize(subtitle.trim(), "body2", w).h)) +
-      (title.trim() === "" && subtitle.trim() === "" ? 0 : gap)
+    const used = headerOf(title.trim(), subtitle.trim(), kit, w)
     const room = { w, h: Math.max(gap, (height ?? kit.number("{layout.region.body.h}")) - used) }
     const painted = paintFigure(read, { ...room, ...looks(kit, read) })
     if (!painted.fits)
