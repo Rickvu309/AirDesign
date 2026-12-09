@@ -1,6 +1,6 @@
 {
   "block": "checklist",
-  "definition": "sha256:c98771cee4fe159f978ac8b5efd8abc4bccc96c5b4d2e5088ba455da967ae4b7",
+  "definition": "sha256:ad155ab8b3a6db96912aa727ce1d797073b12026a0bce7169f59c311b3afaccc",
   "checklist": "sha256:aecb611adfdf10ed81b91676e95c29a3afe49a48591ce15039e8754fd24ec689",
   "judge": {
     "vendor": "anthropic",
@@ -8,85 +8,85 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:999ea719b1eb75231586166e833ee3a875c002038eadc41476f5e2aa000a1b01"
+    "house": "sha256:c66326be7d6b4c88f960f204599a7e0a587fc165376d8e5802ce1766f980d47e"
   },
   "answers": {
     "house": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "All seven items start with a box at the same left x: ticked, empty or minus for the not-applicable item."
+        "evidence": "All seven items start with a square box at x≈130, one column: ticked for the two signed-off items, empty for four, a dash box for the TV spots item."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "Items are grouped under bold headings 'Before opening' and 'During opening week'."
+        "evidence": "Items sit under two bold headings, 'Before opening' and 'During opening week', that name the stage."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "One group holds four items and the other holds three."
+        "evidence": "'Before opening' holds four items and 'During opening week' holds three, both under seven."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "Every item starts with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
+        "evidence": "Every item opens with an imperative verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Only three states: ticked box (done), empty box (to do) and minus box with the words 'Not applicable', each distinguishable by shape and text."
+        "evidence": "Only three states: ticked box (done), empty box (to do), dash box with the words 'Not applicable'; each differs by box shape, not colour alone."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "Done items 'Sign two staffing agencies' and 'Agree the opening range' are muted grey while open items are dark and heavier."
+        "evidence": "Finished items 'Sign two staffing agencies' and 'Agree the opening range' are in muted grey; the to-do items are in near-black with heavier-looking dark boxes."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "'Book the regional TV spots' has its own minus box and a 'Not applicable' line rather than an empty box."
+        "evidence": "'Book the regional TV spots' has a dash box and a bold 'Not applicable' line under it, separate from the unticked boxes."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items are verb-plus-object imperatives, e.g. 'Train the store managers', 'Check stock every morning'."
+        "evidence": "All seven entries are short verb-first imperatives, such as 'Train the store managers' and 'Check stock every morning'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered list: the seven items carry ticked, empty or minus checkboxes, such as 'Sign two staffing agencies', instead of numerals."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Order is immaterial and each entry has a checkbox marker rather than a number."
+        "evidence": "Not an ordered list: the items are boxes with no numbers, and the two groups are stages rather than a ranked sequence."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each group is introduced by a bold heading, 'Before opening' and 'During opening week'."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Items such as 'Fit out the first ten stores' and 'Check stock every morning' close on their last word."
+        "evidence": "Each group is introduced by a bold heading ('Before opening', 'During opening week') directly above its items."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Box icon changes carry meaning: tick for done, empty for to do, minus for not applicable."
+        "evidence": "The box icon changes only with meaning: tick for done, empty for to do, dash for not applicable."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Open items are near-black on white and muted grey done items are still about 6:1."
+        "evidence": "Dark navy-black item text on white is high contrast; the muted grey done items are a mid-dark grey that still looks well above 4.5:1 on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black group headings on white."
+        "evidence": "Bold near-black group headings on the white slide give very high contrast."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the checklist is two short columns of boxes and item text."
+        "evidence": "No horizontal bars or category labels; only checklist items with boxes at the left."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Seven tasks under two headings, 'Before opening' and 'During opening week', carry small square checkbox markers rather than numbers, so no sequence is implied; the checkboxes act as the unordered markers."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every item, from 'Sign two staffing agencies' to 'Book the regional TV spots', ends with no semicolon, comma, 'and' or 'or'; each is a bare imperative phrase."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each task text sits right next to its own checkbox, with group headings 'Before opening' and 'During opening week', and 'Not applicable' placed directly under 'Book the regional TV spots'."
+        "evidence": "Bold headings 'Before opening' and 'During opening week' clearly name the group of tasks beneath each, and the small bold 'Not applicable' sits directly under 'Book the regional TV spots', so it names that item."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Group headings use 'opening' / 'opening week' and tasks reuse that plain wording ('Agree the opening range', 'Fit out the first ten stores'); the status word 'Not applicable' is plain English."
+        "evidence": "Labels use everyday words such as 'Before opening', 'During opening week' and 'Not applicable', matching the item wording about opening, stores and stock; no jargon or differing terms for the same thing."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Open items are near-black on white; completed items and the N/A item are greyed to a mid slate (about 6:1 on white), and the bold grey 'Not applicable' is the same slate, so still above 4.5:1."
+        "evidence": "Headings are near-black navy bold on white, and the greyed completed and 'Not applicable' text is a dark slate grey on white that looks to be well above 4.5:1; all text is clearly legible."
       }
     }
   },
@@ -111,6 +111,126 @@
           "label-contrast": {
             "answer": "n/a",
             "evidence": "No separate labels; list text is covered by the list contrast rule."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c98771cee4fe159f978ac8b5efd8abc4bccc96c5b4d2e5088ba455da967ae4b7",
+      "checklist": "sha256:aecb611adfdf10ed81b91676e95c29a3afe49a48591ce15039e8754fd24ec689",
+      "images": {
+        "house": "sha256:999ea719b1eb75231586166e833ee3a875c002038eadc41476f5e2aa000a1b01"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "checklist-mark-each": {
+            "answer": "yes",
+            "evidence": "All seven items start with a box at the same left x: ticked, empty or minus for the not-applicable item."
+          },
+          "checklist-groups": {
+            "answer": "yes",
+            "evidence": "Items are grouped under bold headings 'Before opening' and 'During opening week'."
+          },
+          "checklist-group-size": {
+            "answer": "yes",
+            "evidence": "One group holds four items and the other holds three."
+          },
+          "checklist-item-wording": {
+            "answer": "yes",
+            "evidence": "Every item starts with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
+          },
+          "checklist-few-states": {
+            "answer": "yes",
+            "evidence": "Only three states: ticked box (done), empty box (to do) and minus box with the words 'Not applicable', each distinguishable by shape and text."
+          },
+          "checklist-remaining-stand-out": {
+            "answer": "yes",
+            "evidence": "Done items 'Sign two staffing agencies' and 'Agree the opening range' are muted grey while open items are dark and heavier."
+          },
+          "checklist-not-applicable": {
+            "answer": "yes",
+            "evidence": "'Book the regional TV spots' has its own minus box and a 'Not applicable' line rather than an empty box."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All items are verb-plus-object imperatives, e.g. 'Train the store managers', 'Check stock every morning'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: the seven items carry ticked, empty or minus checkboxes, such as 'Sign two staffing agencies', instead of numerals."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Order is immaterial and each entry has a checkbox marker rather than a number."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each group is introduced by a bold heading, 'Before opening' and 'During opening week'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Items such as 'Fit out the first ten stores' and 'Check stock every morning' close on their last word."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Box icon changes carry meaning: tick for done, empty for to do, minus for not applicable."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Open items are near-black on white and muted grey done items are still about 6:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black group headings on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the checklist is two short columns of boxes and item text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each task text sits right next to its own checkbox, with group headings 'Before opening' and 'During opening week', and 'Not applicable' placed directly under 'Book the regional TV spots'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Group headings use 'opening' / 'opening week' and tasks reuse that plain wording ('Agree the opening range', 'Fit out the first ten stores'); the status word 'Not applicable' is plain English."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Open items are near-black on white; completed items and the N/A item are greyed to a mid slate (about 6:1 on white), and the bold grey 'Not applicable' is the same slate, so still above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ad155ab8b3a6db96912aa727ce1d797073b12026a0bce7169f59c311b3afaccc",
+      "checklist": "sha256:aecb611adfdf10ed81b91676e95c29a3afe49a48591ce15039e8754fd24ec689",
+      "images": {
+        "house": "sha256:c66326be7d6b4c88f960f204599a7e0a587fc165376d8e5802ce1766f980d47e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "No unordered bullet list: each of the seven entries starts with a square tick box or dash box, grouped under 'Before opening' and 'During opening week'."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items here: the lines such as 'Fit out the first ten stores' lead with checkbox squares, not bullet dots, and carry no end punctuation."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the slide is plain text lines with tick boxes, no marks that carry labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist; the slide shows only grouped checklist lines."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown, only checklist text on white."
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "block": "trade-off-scale",
-  "definition": "sha256:f6ba1b1f533b8a1778afede8f0134b27836e67542d513e4c30503abbe3500d85",
+  "definition": "sha256:a5a38b10dd17f8887abed247bd445f901c10e4078d32f7c9aeb39506dec5f656",
   "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
   "judge": {
     "vendor": "anthropic",
@@ -14,44 +14,98 @@
     "house": {
       "trade-off-scale-01": {
         "answer": "yes",
-        "evidence": "Ends are labelled 'Centralized' and 'Decentralized', opposite ends of one control dimension."
+        "evidence": "Left end reads 'Centralized' and right end 'Decentralized', true opposites on the single dimension of where dispatch control sits."
       },
       "trade-off-scale-02": {
         "answer": "yes",
-        "evidence": "Only the two ends carry words; the three intermediate grey dots are unlabelled."
+        "evidence": "Both ends carry bold word labels; the three interior grey dots between them are left unlabelled."
       },
       "trade-off-scale-03": {
         "answer": "yes",
-        "evidence": "A large blue dot at the second position is the only highlighted point, named by the heading 'Shared dispatch with local exceptions'."
+        "evidence": "The second stop is a large blue dot among small grey ones, and the title names that position 'Shared dispatch with local exceptions'."
       },
       "trade-off-scale-04": {
         "answer": "yes",
-        "evidence": "Five evenly spaced dots with no numbers or scale values, so it reads as an ordering only."
+        "evidence": "Five evenly spaced dots with no numbers, ticks or scale values, so the track reads only as an order from centralized to decentralized."
       },
       "trade-off-scale-05": {
         "answer": "yes",
-        "evidence": "Text states both: 'One team sets the schedule. Hubs give up control of routine routes.'"
+        "evidence": "The caption states the gain, 'One team sets the schedule', and the cost, 'Hubs give up control of routine routes'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy heading on white."
+        "evidence": "The title 'Shared dispatch with local exceptions' is bold near-black navy on a white background, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Centralized' sits under the left end dot and 'Decentralized' under the right end dot."
+        "evidence": "'Centralized' sits directly under the leftmost dot and 'Decentralized' is right-aligned under the rightmost dot, so each names its own end."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "End labels use plain words; the explanation's 'One team sets the schedule' matches 'Centralized'."
+        "evidence": "The caption describes the poles in plain words ('one team', 'hubs') without introducing a rival name for either end, so 'Centralized' and 'Decentralized' stand unchallenged."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a thin line with five dots and two end labels."
+        "evidence": "No horizontal bars: the exhibit is a dotted scale line with two end labels below it."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "End labels are bold near-black on white."
+        "evidence": "The end labels and caption are dark navy text on white, comfortably above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f6ba1b1f533b8a1778afede8f0134b27836e67542d513e4c30503abbe3500d85",
+      "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
+      "images": {
+        "house": "sha256:be49110bffb0ffdf355bdae07346bce26cad65b2178ea8bd9f6a7b6150f93bfb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "Ends are labelled 'Centralized' and 'Decentralized', opposite ends of one control dimension."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the two ends carry words; the three intermediate grey dots are unlabelled."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "A large blue dot at the second position is the only highlighted point, named by the heading 'Shared dispatch with local exceptions'."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Five evenly spaced dots with no numbers or scale values, so it reads as an ordering only."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Text states both: 'One team sets the schedule. Hubs give up control of routine routes.'"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy heading on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Centralized' sits under the left end dot and 'Decentralized' under the right end dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "End labels use plain words; the explanation's 'One team sets the schedule' matches 'Centralized'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a thin line with five dots and two end labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "End labels are bold near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }

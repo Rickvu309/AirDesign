@@ -1,6 +1,6 @@
 {
   "block": "milestones",
-  "definition": "sha256:450a140667f1f92d58ec22e4552eac70dd247762f1cc177e9af791bf8f4c9044",
+  "definition": "sha256:edc91c976ac7d2ceac42f11dd2afbfa79997f41b4857bedb13dba667ab074ea1",
   "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:f7ac46bca543f100a44f373291c35478347abfcbad7670975645d2ba3e89df89"
+    "house": "sha256:93f063aecebc4cf50bb805b27a57f64737996aa916ba61a1a2420bd2582f2712"
   },
   "answers": {
     "house": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "Six milestones sit on one horizontal line in date order from Nov 2026 at the left to Jun 2028 at the right."
+        "evidence": "Six markers share one horizontal line, ordered Nov 2026, Mar 2027, Jun 2027, Sep 2027, Dec 2027, Jun 2028 from left to right."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Only six key dates such as Plan approved and First German store opens; no tasks or durations."
+        "evidence": "Only six dated events appear, with no tasks or durations."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Every milestone is a small circle marker on the line, one filled and five hollow, with no bars."
+        "evidence": "Every milestone is a small circle on the line, one filled and five hollow; no bars."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Each date sits directly above or below its marker, e.g. 'Mar 2027' under the second circle and 'Dec 2027' above the fifth."
+        "evidence": "Each date sits directly above or below its marker, such as 'Mar 2027' under the second circle and 'Jun 2027' above the third."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Spacing is proportional to time: about 265px per three months (Mar–Jun, Jun–Sep, Sep–Dec 2027) and about 521px for the six months to Jun 2028."
+        "evidence": "Gaps match time: roughly 265 px per three months, 344 px for Nov-Mar and 521 px for the six months to Jun 2028."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The done milestone 'Plan approved' has a solid dark circle while later planned ones are hollow rings, setting past apart from planned."
+        "evidence": "The completed 'Plan approved' milestone is a solid filled circle, setting it apart from the five hollow planned ones, though no legend explains it."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Large dark navy headline 'The board decides on Germany after the Benelux rollout' on white."
+        "evidence": "The bold near-black title 'The board decides on Germany after the Benelux rollout' on white is high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold milestone name sits in the same column as its marker, e.g. 'First Nordic store opens' centred under its circle."
+        "evidence": "Each bold event name is stacked with its date at its own marker, such as 'First Nordic store opens' below the Mar 2027 circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain event wording like 'Pilot review' and 'Board decides on Germany', matching the headline's terms."
+        "evidence": "'Board decides on Germany' matches the wording of the title, and other names use plain terms like '40 stores open in Benelux'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; markers on a single thin line."
+        "evidence": "No horizontal bars or category labels; the slide shows a single line of circle markers with labels above and below."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black labels and grey-dark date text on white."
+        "evidence": "Event names are bold near-black on white and the dates are mid grey, which still looks above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:450a140667f1f92d58ec22e4552eac70dd247762f1cc177e9af791bf8f4c9044",
+      "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
+      "images": {
+        "house": "sha256:f7ac46bca543f100a44f373291c35478347abfcbad7670975645d2ba3e89df89"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "Six milestones sit on one horizontal line in date order from Nov 2026 at the left to Jun 2028 at the right."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "Only six key dates such as Plan approved and First German store opens; no tasks or durations."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "Every milestone is a small circle marker on the line, one filled and five hollow, with no bars."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Each date sits directly above or below its marker, e.g. 'Mar 2027' under the second circle and 'Dec 2027' above the fifth."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "Spacing is proportional to time: about 265px per three months (Mar–Jun, Jun–Sep, Sep–Dec 2027) and about 521px for the six months to Jun 2028."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The done milestone 'Plan approved' has a solid dark circle while later planned ones are hollow rings, setting past apart from planned."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large dark navy headline 'The board decides on Germany after the Benelux rollout' on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold milestone name sits in the same column as its marker, e.g. 'First Nordic store opens' centred under its circle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain event wording like 'Pilot review' and 'Board decides on Germany', matching the headline's terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; markers on a single thin line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black labels and grey-dark date text on white."
+          }
+        }
+      }
+    }
+  ]
 }

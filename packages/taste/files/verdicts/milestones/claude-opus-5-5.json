@@ -1,6 +1,6 @@
 {
   "block": "milestones",
-  "definition": "sha256:450a140667f1f92d58ec22e4552eac70dd247762f1cc177e9af791bf8f4c9044",
+  "definition": "sha256:edc91c976ac7d2ceac42f11dd2afbfa79997f41b4857bedb13dba667ab074ea1",
   "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:f7ac46bca543f100a44f373291c35478347abfcbad7670975645d2ba3e89df89"
+    "house": "sha256:93f063aecebc4cf50bb805b27a57f64737996aa916ba61a1a2420bd2582f2712"
   },
   "answers": {
     "house": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "Six circles sit on one grey horizontal line from Nov 2026 at the left to Jun 2028 at the right, in date order."
+        "evidence": "Six circle markers sit on one horizontal grey line, running from Nov 2026 at the far left to Jun 2028 at the right."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Only six key dates are shown, e.g. 'Pilot review', 'Board decides on Germany', with no task bars or durations."
+        "evidence": "Only six key events are shown (Plan approved, First Nordic store opens, Pilot review, 40 stores open in Benelux, Board decides on Germany, First German store opens) with no task bars or durations."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Every milestone is a small circle on the track; none is a bar."
+        "evidence": "Every milestone is a small circle on the track: one filled black circle and five hollow circles, none drawn as a bar."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Each circle has its date directly above or below it, e.g. 'Sep 2027' under the fourth marker and 'Dec 2027' above the fifth."
+        "evidence": "Each date is printed directly beside its circle, alternating above (Nov 2026, Jun 2027, Dec 2027) and below (Mar 2027, Sep 2027, Jun 2028)."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Spacing is proportional: three-month gaps (Jun–Sep–Dec 2027) are equal and the six-month gap to Jun 2028 is about twice as long."
+        "evidence": "Spacing tracks time: the three-month gaps (Mar-Jun, Jun-Sep, Sep-Dec 2027) are equal, and the six-month gap Dec 2027-Jun 2028 is about twice as long."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The past 'Plan approved' (Nov 2026) marker is a filled dark circle while all planned milestones are hollow rings."
+        "evidence": "The past 'Plan approved' (Nov 2026) is a filled black circle while the five planned milestones are hollow circles, setting done apart from planned."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title 'The board decides on Germany after the Benelux rollout' sits on white."
+        "evidence": "The title 'The board decides on Germany after the Benelux rollout' is large bold dark navy on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels alternate above and below the track, each centred on its own circle, so 'First Nordic store opens' clearly belongs to the Mar 2027 marker."
+        "evidence": "Each event name and date is centred on (or aligned to) its own circle, e.g. 'Pilot review / Jun 2027' directly above the third marker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Board decides on Germany' repeats the title's own wording, and labels like 'First German store opens' are plain."
+        "evidence": "The milestone 'Board decides on Germany' uses the same wording as the title 'The board decides on Germany...', and 'Benelux' matches '40 stores open in Benelux'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the block is a single line with circular point markers."
+        "evidence": "No horizontal bars: the exhibit is a single track of circle markers with event names alternating above and below it."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black event names and mid-grey dates like 'Jun 2027' both read clearly on white."
+        "evidence": "Event names are bold near-black on white and dates are medium grey on white at a large size, all readable."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:450a140667f1f92d58ec22e4552eac70dd247762f1cc177e9af791bf8f4c9044",
+      "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
+      "images": {
+        "house": "sha256:f7ac46bca543f100a44f373291c35478347abfcbad7670975645d2ba3e89df89"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "milestones-one-track": {
+            "answer": "yes",
+            "evidence": "Six circles sit on one grey horizontal line from Nov 2026 at the left to Jun 2028 at the right, in date order."
+          },
+          "milestones-key-dates-only": {
+            "answer": "yes",
+            "evidence": "Only six key dates are shown, e.g. 'Pilot review', 'Board decides on Germany', with no task bars or durations."
+          },
+          "milestones-point-markers": {
+            "answer": "yes",
+            "evidence": "Every milestone is a small circle on the track; none is a bar."
+          },
+          "milestones-date-at-marker": {
+            "answer": "yes",
+            "evidence": "Each circle has its date directly above or below it, e.g. 'Sep 2027' under the fourth marker and 'Dec 2027' above the fifth."
+          },
+          "milestones-to-scale": {
+            "answer": "yes",
+            "evidence": "Spacing is proportional: three-month gaps (Jun–Sep–Dec 2027) are equal and the six-month gap to Jun 2028 is about twice as long."
+          },
+          "milestones-now": {
+            "answer": "yes",
+            "evidence": "The past 'Plan approved' (Nov 2026) marker is a filled dark circle while all planned milestones are hollow rings."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title 'The board decides on Germany after the Benelux rollout' sits on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels alternate above and below the track, each centred on its own circle, so 'First Nordic store opens' clearly belongs to the Mar 2027 marker."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Board decides on Germany' repeats the title's own wording, and labels like 'First German store opens' are plain."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the block is a single line with circular point markers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black event names and mid-grey dates like 'Jun 2027' both read clearly on white."
+          }
+        }
+      }
+    }
+  ]
 }

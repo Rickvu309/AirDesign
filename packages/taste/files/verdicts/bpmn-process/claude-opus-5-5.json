@@ -1,6 +1,6 @@
 {
   "block": "bpmn-process",
-  "definition": "sha256:eb1a74b457db23fb18fefb1bfecdbef43aa55ab73fa0b5be9342ef0cf43da984",
+  "definition": "sha256:ada2ec102329715d0d443335fa6872aada42902a869b9d73566ee236393b65c6",
   "checklist": "sha256:1a8ca0966dc6ba2e459b4d6cd6e5d5f529b633c10e237537af393a706992a293",
   "judge": {
     "vendor": "anthropic",
@@ -8,70 +8,160 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e1ee1528e19263cf8d332777396554ac26dfd8a3f31b75552f182e220022b534"
+    "house": "sha256:ee131478330c433e0705b2a5ee0e43392ec59cfd27224a4afb465638a53d66f6"
   },
   "answers": {
     "house": {
       "bpmn-process-participants": {
         "answer": "yes",
-        "evidence": "Two named pools, Store and Bank, joined by dashed 'Payment request' and 'Card decision' message flows."
+        "evidence": "Two named pools, Store and Bank, each with a shaded name band, joined by the dashed Payment request and Card decision message flows; no lanes are used."
       },
       "bpmn-process-flow-types": {
         "answer": "yes",
-        "evidence": "Solid filled-tip arrows link tasks inside each pool; dashed lines with hollow source circles and open tips cross between pools."
-      },
-      "bpmn-process-tasks": {
-        "answer": "yes",
-        "evidence": "Tasks like 'Request payment' and 'Settle funds' are rounded rectangles with one thin grey border."
+        "evidence": "Solid lines with filled tips link Order placed to Request payment etc. inside each pool; the two flows crossing the gap between Store and Bank are dashed, start at a small hollow circle and end in an open chevron tip."
       },
       "bpmn-process-event-stage": {
         "answer": "yes",
-        "evidence": "Thin-ring 'Order placed' starts, double-ring 'Day end' is intermediate, thick rings 'Shipped', 'Cancelled', 'Settled' end."
+        "evidence": "Store runs from the thin ring Order placed to thick-ring ends Shipped and Cancelled; Bank starts at the thin envelope ring Received, passes the double-ring Day end timer and ends at thick-ring Settled."
       },
       "bpmn-process-event-trigger": {
         "answer": "yes",
-        "evidence": "'Day end' shows a clock in a double ring (catching timer); 'Received' shows an outline envelope (catch)."
+        "evidence": "The Day end double ring holds a clock as a catching intermediate timer, and Received carries an outline envelope catching the Payment request message."
       },
       "bpmn-process-gateway": {
         "answer": "yes",
-        "evidence": "X diamond 'Approved?' sends the token to either Yes → Ship order or No → Cancel order."
+        "evidence": "The X diamond under Approved? sends the token either Yes to Ship order or No down to Cancel order, one path only; no parallel gateway appears."
       },
       "bpmn-process-distinct": {
         "answer": "yes",
-        "evidence": "Exclusive X gateway plus a typed timer intermediate event at Day end."
+        "evidence": "An X-marked exclusive gateway labelled Approved? is present, plus the clock-marked double-ring Day end intermediate timer in the Bank pool."
       },
       "bpmn-process-order": {
         "answer": "yes",
-        "evidence": "Both pools read left to right; hand-offs are the two vertical dashed message flows."
+        "evidence": "Both pools read left to right along solid arrows, and the hand-offs are the two vertical dashed message flows labelled Payment request and Card decision between pools."
       },
       "bpmn-process-notation-key": {
         "answer": "yes",
-        "evidence": "Key lists pool, task, sequence flow, message flow, event rings, clock, outline envelope and X diamond, covering every mark used."
+        "evidence": "The two-line key under the Bank pool covers pool band, task box, solid and dashed flows, thin/double/thick events, clock, outline envelope and X diamond, all marks the diagram uses, without repeating in-place labels."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Event names sit under their circles and message names beside their dashed lines."
+        "evidence": "Event names sit directly under their circles (Order placed, Day end, Settled), task names inside boxes, and Payment request / Card decision beside their dashed lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Ship', 'approval' and 'day end' in the title match 'Ship order', 'Approved?' and 'Day end'."
+        "evidence": "The title's 'ship', 'approval', 'bank settles' and 'day end' match the labels Ship order, Approved?, Settle funds and Day end."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: a two-pool process diagram."
+        "evidence": "No horizontal bars: the exhibit is a BPMN diagram of two pools with task boxes, event circles and a gateway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations; all labels are plain words."
+        "evidence": "All labels are full words such as Authorise card, Settle funds and Cancelled; no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white; key text mid-grey on white remains readable."
+        "evidence": "Labels are near-black dark slate text on white pool interiors and white task boxes, well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Orders ship only on approval; the bank settles at day end' is bold near-black text on the white strip above the Store pool."
+        "evidence": "The bold title 'Orders ship only on approval; the bank settles at day end' is dark navy on white; the Store/Bank names are dark on a pale grey band."
+      },
+      "bpmn-process-tasks": {
+        "answer": "no",
+        "evidence": "The six tasks (Request payment, Receive decision, Ship order, Cancel order, Authorise card, Settle funds) have one thin grey border but sharp square corners, not rounded ones, and the key just says 'Task: box'."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:eb1a74b457db23fb18fefb1bfecdbef43aa55ab73fa0b5be9342ef0cf43da984",
+      "checklist": "sha256:1a8ca0966dc6ba2e459b4d6cd6e5d5f529b633c10e237537af393a706992a293",
+      "images": {
+        "house": "sha256:e1ee1528e19263cf8d332777396554ac26dfd8a3f31b75552f182e220022b534"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "bpmn-process-participants": {
+            "answer": "yes",
+            "evidence": "Two named pools, Store and Bank, joined by dashed 'Payment request' and 'Card decision' message flows."
+          },
+          "bpmn-process-flow-types": {
+            "answer": "yes",
+            "evidence": "Solid filled-tip arrows link tasks inside each pool; dashed lines with hollow source circles and open tips cross between pools."
+          },
+          "bpmn-process-tasks": {
+            "answer": "yes",
+            "evidence": "Tasks like 'Request payment' and 'Settle funds' are rounded rectangles with one thin grey border."
+          },
+          "bpmn-process-event-stage": {
+            "answer": "yes",
+            "evidence": "Thin-ring 'Order placed' starts, double-ring 'Day end' is intermediate, thick rings 'Shipped', 'Cancelled', 'Settled' end."
+          },
+          "bpmn-process-event-trigger": {
+            "answer": "yes",
+            "evidence": "'Day end' shows a clock in a double ring (catching timer); 'Received' shows an outline envelope (catch)."
+          },
+          "bpmn-process-gateway": {
+            "answer": "yes",
+            "evidence": "X diamond 'Approved?' sends the token to either Yes → Ship order or No → Cancel order."
+          },
+          "bpmn-process-distinct": {
+            "answer": "yes",
+            "evidence": "Exclusive X gateway plus a typed timer intermediate event at Day end."
+          },
+          "bpmn-process-order": {
+            "answer": "yes",
+            "evidence": "Both pools read left to right; hand-offs are the two vertical dashed message flows."
+          },
+          "bpmn-process-notation-key": {
+            "answer": "yes",
+            "evidence": "Key lists pool, task, sequence flow, message flow, event rings, clock, outline envelope and X diamond, covering every mark used."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Event names sit under their circles and message names beside their dashed lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Ship', 'approval' and 'day end' in the title match 'Ship order', 'Approved?' and 'Day end'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: a two-pool process diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations; all labels are plain words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white; key text mid-grey on white remains readable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Orders ship only on approval; the bank settles at day end' is bold near-black text on the white strip above the Store pool."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ada2ec102329715d0d443335fa6872aada42902a869b9d73566ee236393b65c6",
+      "checklist": "sha256:1a8ca0966dc6ba2e459b4d6cd6e5d5f529b633c10e237537af393a706992a293",
+      "images": {
+        "house": "sha256:ee131478330c433e0705b2a5ee0e43392ec59cfd27224a4afb465638a53d66f6"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "bpmn-process-tasks": {
+            "answer": "no",
+            "evidence": "Tasks such as Request payment, Authorise card and Settle funds are thin-bordered rectangles with sharp square corners, not rounded rectangles."
+          }
+        }
+      }
+    }
+  ]
 }

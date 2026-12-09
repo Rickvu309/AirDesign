@@ -1,6 +1,6 @@
 {
   "block": "device-showcase",
-  "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+  "definition": "sha256:b9fbf21be8be2fddb33c48d0e6348ce13d164c6e235a64a90584ebb55effc053",
   "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
   "judge": {
     "vendor": "anthropic",
@@ -8,38 +8,80 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+    "house": "sha256:4ed9a0e185ff5935d3527547685bdb005cd6db4ac9c2087f4c79186e2068b117"
   },
   "answers": {
     "house": {
       "device-showcase-real-screens": {
         "answer": "yes",
-        "evidence": "The three browser windows show real app views (a Recents deck list, a slide editor with thumbnails, and a full-screen Altenwerder port slide), with no blank or placeholder screens."
+        "evidence": "All three windows show working app screens: a Recents deck library with three deck thumbnails, an editor with slide rail, canvas of port photos and Aira chat panel, and a full-bleed Altenwerder night port title slide; none blank or lorem ipsum, no personal data."
       },
       "device-showcase-straight-on": {
         "answer": "yes",
-        "evidence": "All three browser frames are flat, front-on rectangles with no tilt or perspective."
+        "evidence": "Each browser window is a flat front-facing rectangle with level traffic-light dots and URL bar, no tilt, rotation or perspective."
       },
       "device-showcase-relative-scale": {
         "answer": "yes",
-        "evidence": "All three devices are the same kind (desktop browser windows) and are drawn at the same width and height."
+        "evidence": "All three devices are the same kind (desktop browser windows) and are drawn at an identical size of roughly 485 x 347 px, aligned on one row."
       },
       "device-showcase-legible-size": {
         "answer": "yes",
-        "evidence": "Each browser window runs from about y=280 to y=627, roughly 345 px tall on the 1920×1080 slide."
+        "evidence": "Each window spans from about y=280 to y=627, roughly 347 px tall on the 1920 x 1080 slide, above the 200 px minimum."
       },
       "device-showcase-one-look": {
         "answer": "yes",
-        "evidence": "Every screen uses the same light browser chrome, with three grey dots and an address bar."
+        "evidence": "All three use the same light-grey browser chrome with three grey dots and a white address bar, and the same light app UI style."
       },
       "device-showcase-labelled": {
         "answer": "yes",
-        "evidence": "Under each window, left-aligned, is a step label: \"Find the deck\", \"Edit the slides\", \"Present the deck\"."
+        "evidence": "Each window has a dark caption directly below its left edge: 'Find the deck', 'Edit the slides', 'Present the deck'."
       },
       "device-showcase-order": {
         "answer": "yes",
-        "evidence": "The steps run left to right in flow order: find, then edit, then present."
+        "evidence": "The flow reads left to right in order: library (Find the deck), then editor (Edit the slides), then fullscreen slide (Present the deck)."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+      "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
+      "images": {
+        "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "device-showcase-real-screens": {
+            "answer": "yes",
+            "evidence": "The three browser windows show real app views (a Recents deck list, a slide editor with thumbnails, and a full-screen Altenwerder port slide), with no blank or placeholder screens."
+          },
+          "device-showcase-straight-on": {
+            "answer": "yes",
+            "evidence": "All three browser frames are flat, front-on rectangles with no tilt or perspective."
+          },
+          "device-showcase-relative-scale": {
+            "answer": "yes",
+            "evidence": "All three devices are the same kind (desktop browser windows) and are drawn at the same width and height."
+          },
+          "device-showcase-legible-size": {
+            "answer": "yes",
+            "evidence": "Each browser window runs from about y=280 to y=627, roughly 345 px tall on the 1920×1080 slide."
+          },
+          "device-showcase-one-look": {
+            "answer": "yes",
+            "evidence": "Every screen uses the same light browser chrome, with three grey dots and an address bar."
+          },
+          "device-showcase-labelled": {
+            "answer": "yes",
+            "evidence": "Under each window, left-aligned, is a step label: \"Find the deck\", \"Edit the slides\", \"Present the deck\"."
+          },
+          "device-showcase-order": {
+            "answer": "yes",
+            "evidence": "The steps run left to right in flow order: find, then edit, then present."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "block": "keyboard-shortcuts",
-  "definition": "sha256:bdb845b9f91c1f9c2c7ecda538424352ef851fb660974bf8772fbfa482d3c8ce",
+  "definition": "sha256:232062b437900114b0e6c4f94dc83bf76f8bfd86b3f8da16b27f21f846bda2a4",
   "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
   "judge": {
     "vendor": "anthropic",
@@ -8,70 +8,144 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:313494209e2d90988b66e529283348b0fc50a649a3eb3032baf9929b160e2a5a"
+    "house": "sha256:d5f150e5598aad3bbb131e5b1f1f0b17c542f6a0902c0434279b05ebb8d69a6e"
   },
   "answers": {
     "house": {
       "shortcuts-few": {
         "answer": "yes",
-        "evidence": "Four groups with three shortcuts each (Edit, Move and select, Format, Formulas)."
+        "evidence": "Four groups (Edit, Move and select, Format, Formulas) with three shortcuts each."
       },
       "shortcuts-grouped": {
         "answer": "yes",
-        "evidence": "Short task headings: Edit, Move and select, Format, Formulas."
+        "evidence": "Short bold task headings: Edit, Move and select, Format, Formulas, each followed by its own rows."
       },
       "shortcuts-action-named": {
         "answer": "yes",
-        "evidence": "Rows say 'Fill down', 'Select the column', 'Cycle reference types', clear without the heading."
+        "evidence": "Rows read Fill down, Go to the last cell, Insert a sum, Recalculate all workbooks, each clear without its heading."
       },
       "shortcuts-modifier-order": {
         "answer": "yes",
-        "evidence": "Ctrl, Alt, V; Ctrl, Shift, !; modifiers always lead in Ctrl then Alt then Shift order, main key last."
+        "evidence": "Modifiers come first in Windows order with the main key last: Ctrl Alt V, Ctrl Shift !, and the sequence Alt H then A then C."
       },
       "shortcuts-key-names": {
         "answer": "yes",
-        "evidence": "Keycaps read Ctrl, Alt, Shift, F2, F4, F9, End, Spacebar and Page down with capitals."
+        "evidence": "Keys are capitalised as on a keyboard: Ctrl, Alt, Shift, End, Page down, F2, F4, F9, Spacebar."
       },
       "shortcuts-together-or-in-turn": {
         "answer": "yes",
-        "evidence": "Adjacent keycaps mean together; the one sequence row writes 'then' in grey between Alt+H, A and C."
+        "evidence": "Keys pressed together sit in adjacent keycaps with no word between them, while Center the contents puts the grey word then between Alt H, A and C."
       },
       "shortcuts-one-platform": {
         "answer": "yes",
-        "evidence": "Only Windows keys appear (Ctrl, Alt, Shift); no Command or Option."
+        "evidence": "Only Windows keys appear (Ctrl, Alt, Shift, F-keys); no Command or Option key."
       },
       "shortcuts-keys-aligned": {
         "answer": "yes",
-        "evidence": "Each row has action at left and its keycaps on the same line, flush to one right edge in each column of groups."
+        "evidence": "Each row holds its action at the left and its keycaps on the same line, right-aligned to a common edge in each column."
       },
       "keycap-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy key names on white keycaps with dark outlines."
+        "evidence": "Dark navy key text on a near-white keycap fill with a dark outline is very high contrast."
       },
       "keycap-square": {
         "answer": "yes",
-        "evidence": "Single-character keycaps (D, V, 1, !, =, H, A, C) are about 47 px wide by 47 px tall."
+        "evidence": "Single-character keycaps such as D, V, 1, !, = and H are about as wide as they are tall, about 48 px square."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Group headings are bold near-black on white."
+        "evidence": "Bold near-black group headings such as Edit and Format sit on plain white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each action name sits on the same line as its own keycaps."
+        "evidence": "Each action label sits at the left of the row holding the keycaps it names, e.g. Fill down beside Ctrl D."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Actions use app terms like 'Open Format Cells' and 'Open Paste Special', matching the dialog names."
+        "evidence": "Action labels use plain terms such as Edit the active cell and Go to the next sheet, matching the group headings."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: rows of text with keycaps."
+        "evidence": "No horizontal bars: the image is a list of shortcut rows with keycaps."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Action text is near-black on white."
+        "evidence": "Bold near-black action text on white, and the grey then words are still well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bdb845b9f91c1f9c2c7ecda538424352ef851fb660974bf8772fbfa482d3c8ce",
+      "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
+      "images": {
+        "house": "sha256:313494209e2d90988b66e529283348b0fc50a649a3eb3032baf9929b160e2a5a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Four groups with three shortcuts each (Edit, Move and select, Format, Formulas)."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Short task headings: Edit, Move and select, Format, Formulas."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Rows say 'Fill down', 'Select the column', 'Cycle reference types', clear without the heading."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Ctrl, Alt, V; Ctrl, Shift, !; modifiers always lead in Ctrl then Alt then Shift order, main key last."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keycaps read Ctrl, Alt, Shift, F2, F4, F9, End, Spacebar and Page down with capitals."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Adjacent keycaps mean together; the one sequence row writes 'then' in grey between Alt+H, A and C."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "Only Windows keys appear (Ctrl, Alt, Shift); no Command or Option."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Each row has action at left and its keycaps on the same line, flush to one right edge in each column of groups."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy key names on white keycaps with dark outlines."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character keycaps (D, V, 1, !, =, H, A, C) are about 47 px wide by 47 px tall."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Group headings are bold near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action name sits on the same line as its own keycaps."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Actions use app terms like 'Open Format Cells' and 'Open Paste Special', matching the dialog names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rows of text with keycaps."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Action text is near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }
