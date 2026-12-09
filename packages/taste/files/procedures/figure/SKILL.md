@@ -17,7 +17,7 @@ description: "Run when a slide explains how something works: draw a real machine
 
 ## Size it
 
-A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine really has them. For a vehicle, building or plant, draw the one assembly that carries the idea.
+A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine really has them. Under 40, add the missing real parts. For a vehicle, building or plant, draw the one assembly that carries the idea.
 
 ## Truth first
 
@@ -62,7 +62,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 
 ## What the block cannot do yet
 
-No round parts but upright cylinders and rods along x or y: no balls, cones, domes, tilted or turned parts. No hollow parts: a tray or tank is a floor and four walls. No pipes, cables or coil springs: a pipe is rods meeting at small boxes, a spring thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
+No round parts but upright cylinders and rods along x or y: no balls, cones, domes, tilted or turned parts. No hollow parts: a tray or tank is a floor and four walls. No pipes, cables or coil springs: a pipe or rope is rods meeting at small boxes and ending on the faces they reach, a spring thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
 
 ## Place it and check it
 
@@ -86,7 +86,7 @@ Each note holds one of these:
 
 ## A worked example
 
-A bench gear train, 41 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
+A bench gear train, 44 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
 
 ```
 const slide = insert({ kind: 'slide' })
@@ -123,6 +123,8 @@ const figure = {
       major: 5,
       mark: -1.5,
     }),
+    box('Label plate', 'base', [36, 36, 0], [36, 10, 0.8], { round: 1 }),
+    ...[39, 69].map((x, i) => cyl(`Label screw ${i + 1}`, 'base', [x, 41, 0.8], 1.2, 0.5)),
     cyl('Input pad', 'structure', [-36, 0, 0], 8, 4),
     cyl('Output pad', 'structure', [12, 0, 0], 10, 4),
     cyl('Input shaft low', 'structure', [-36, 0, 4], 3, 10, gears),
