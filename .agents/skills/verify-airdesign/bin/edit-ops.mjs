@@ -81,10 +81,10 @@ const person = {
         parent: named(tab.code, "slide"),
       })),
     ),
-  redraw: (tab, world) => {
+  redraw: (tab, world, choice = 1 + world.step) => {
     const view = tab.deck.view()
     const root = blockRoot(tab.code, view)
-    const made = root === undefined ? undefined : tab.code.blocks.rebuilt(view, root, 1 + world.step)
+    const made = root === undefined ? undefined : tab.code.blocks.rebuilt(view, root, choice)
     return made === undefined ? { ok: false, why: "no block" } : pushed(intent(tab, () => made))
   },
   detachChild: (tab) => {

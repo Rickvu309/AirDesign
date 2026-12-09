@@ -14,7 +14,7 @@ export const rules = {
   settles: "Everything settles within 4,000 events once faults stop.",
   "queues-drain": "Queues drain once faults stop.",
   "copies-converge":
-    "Once faults stop, every page has the server's revision, and view() equals the server deck on every shown layer.",
+    "Once faults stop, every page has the server's revision, and view() equals the server deck on every shown layer and in every agent run.",
   "edits-kept":
     "Every edit a person pushed that was kept on the device, or pushed before a polite reload, either landed or produced a notice.",
   "undo-redo": "Undo then redo returns the same deck, except a redo that skips a move into a layer someone deleted.",

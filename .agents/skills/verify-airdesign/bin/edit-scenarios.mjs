@@ -86,6 +86,15 @@ export const scenarios = [
     ],
   },
   {
+    name: "block redraw adds a layer then undo",
+    steps: [
+      ["a", "paste"],
+      ["a", "redraw", 1],
+      ["agent", "opacity"],
+      ["a", "undo"],
+    ],
+  },
+  {
     name: "offline then back",
     steps: [
       ["a", "offline"],

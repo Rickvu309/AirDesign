@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { danglingLink } from "./stray-entries.js"
+import { runsDiff } from "./runs-diff.js"
 import { type DoomRemote, memoryDoomRemote } from "@airdesign/live"
 import { deckName, deckNode, start } from "./deck.js"
 import { drawsFrom, type Source } from "./draws.js"
@@ -163,6 +164,8 @@ export async function storm(options: Options): Promise<Outcome> {
       const differs = shownDiff(fold, deck.view())
       if (differs !== undefined)
         stop({ rule: "copies-converge", detail: `${when}: ${page.name} differs at ${differs.detail}` })
+      const runs = runsDiff(fold, deck.view())
+      if (runs !== undefined) stop({ rule: "copies-converge", detail: `${when}: ${page.name} differs at ${runs}` })
     }
     schedule.count("check-links-held")
     const dangling = danglingLink(fold)

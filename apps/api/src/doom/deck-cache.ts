@@ -72,7 +72,7 @@ export class DeckCache {
   private current(fold: doom.Doom, head: Head): doom.Doom | undefined {
     const next = fold.rev === head.rev ? fold : head.edits === null ? undefined : caughtUp(fold, head.edits)
     if (next === undefined || next.rev !== head.rev || next.nodes.size !== head.nodes) return undefined
-    const runs = doom.readRuns(head.runs, next.nodes)
+    const runs = doom.readRuns(head.runs)
     return runs === undefined ? undefined : { ...next, onces: new Map(), runs }
   }
 
