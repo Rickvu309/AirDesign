@@ -137,4 +137,26 @@ export const scenarios = [
     ],
     expect: [{ node: "frame", bound: "radius" }],
   },
+  {
+    name: "a heal in flight while the person sets the same field",
+    steps: [
+      ["a", "offline"],
+      ["a", "style", 1],
+      ["b", "bindRadius"],
+      ["a", "sendOne"],
+      ["b", "setRadius"],
+      ["a", "online"],
+    ],
+  },
+  {
+    name: "an undo waiting while another tab edits inside the same block",
+    steps: [
+      ["a", "paste"],
+      ["a", "redraw"],
+      ["a", "sendsOff"],
+      ["a", "undo"],
+      ["b", "detachChild"],
+      ["a", "online"],
+    ],
+  },
 ]

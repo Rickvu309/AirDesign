@@ -52,6 +52,19 @@ const person = {
         ...moved(tab, [named(tab.code, "card")], 7),
       ]),
     ),
+  bindRadius: (tab) => {
+    const { theme, size, values } = tab.code.doom.deckOf(tab.deck.view())
+    const value = tab.code.taste.variablesOf(theme, size, values)["radius.card"]
+    const card = named(tab.code, "card")
+    return pushed(
+      tab.deck.push([
+        { node: card, prop: "radius", value },
+        { node: card, prop: "bound", value: { radius: "radius.card" } },
+      ]),
+    )
+  },
+  setRadius: (tab, world) =>
+    pushed(tab.deck.push([{ node: named(tab.code, "card"), prop: "radius", value: 3 + world.step }])),
   undo: (tab) => tab.deck.undo(),
   redo: (tab) => tab.deck.redo(),
   undoRun: async (tab, world) => {

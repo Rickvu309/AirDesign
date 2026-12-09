@@ -69,7 +69,10 @@ export function readSeeds({ fixed, hunt, from, seeds }) {
     ...traceLines,
   ]
   const bad = table.headOnly.length + table.changed.length + table.traces.head.length
-  if (bad === 0) return { status: "PASS", evidence: [`${head}: nothing fails only on head`, ...lines].join("\n") }
+  const fewest = Math.min(...Object.values(hunt.head.runs).map((run) => run.seeds))
+  const chance = Math.round(100 * (1 - (1 - 1 / 10_000) ** fewest))
+  const weak = `  weak evidence: a hunt of ${fewest.toLocaleString("en-US")} seeds a mix finds a fault 1 seed in 10,000 shows ${String(chance)}% of the time; pnpm prove --seeds --minutes 10 hunts longer`
+  if (bad === 0) return { status: "PASS", evidence: [`${head}: nothing fails only on head`, ...lines, weak].join("\n") }
   const [first] = [...table.headOnly, ...table.changed]
   const [mix, seed] = (first?.[0] ?? "blocks 0").split(" ")
   return {

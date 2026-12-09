@@ -3,7 +3,8 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { editFaults, growth, sizeFaults, totals } from "./edit-size.mjs"
-import { readSize } from "./prove-edits.mjs"
+import { measured } from "./edit-world.mjs"
+import { growthExcuses, readSize } from "./prove-edits.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..")
 const landing = (once, writes, bytes, more = {}) => ({ once, writes, rows: writes, bytes, ms: 1, ok: true, ...more })
@@ -60,6 +61,51 @@ describe("the size box", () => {
     expect(failed.evidence).toContain("undo at 1,000 layers: edit a1 grew")
     expect(failed.evidence).toContain("steps: a delete; a undo")
     expect(failed.rerun).toBe("again undo")
+  })
+
+  it("counts a request in UTF-8 bytes, as the server's body limit does", async () => {
+    const world = { landings: [] }
+    const body = {
+      deck: "storm",
+      edit: { once: "a1", writes: [{ node: "w:4", prop: "name", value: "Tổng doanh thu 📈" }] },
+    }
+    await measured(world, { edit: async () => ({ ok: true }) }).edit(body)
+    expect(world.landings[0].bytes).toBe(Buffer.byteLength(JSON.stringify(body)))
+    expect(world.landings[0].bytes).toBeGreaterThan(JSON.stringify(body).length)
+  })
+
+  it("excuses growth a commit names on purpose and shows it, but never a request past the limit", () => {
+    const row = (scenario, faults) => ({
+      scenario,
+      layers: 1000,
+      main: totals([landing("a1", 10, 1000)]),
+      head: totals([landing("a1", 30, 3000)]),
+      faults,
+      log: ["a undo"],
+    })
+    const excuses = growthExcuses("Heal on undo\n\nGrows on purpose: undo: the heal rides with the undo\n")
+    expect(excuses).toEqual([{ scenario: "undo", why: "the heal rides with the undo" }])
+    const grown = readSize(
+      { rows: [row("undo", ["edit a1 grew over main: 10 writes to 30 writes"])] },
+      () => "again",
+      excuses,
+    )
+    expect(grown.status).toBe("PASS")
+    expect(grown.evidence).toContain("grows on purpose: undo at 1,000 layers: edit a1 grew over main")
+    expect(grown.evidence).toContain("the heal rides with the undo")
+    const failed = readSize(
+      { rows: [row("delete", ["edit a1 grew over main: 10 writes to 30 writes"])] },
+      () => "again",
+      excuses,
+    )
+    expect(failed.status).toBe("FAIL")
+    expect(failed.evidence).toContain('"Grows on purpose: delete: <why>"')
+    const tooBig = readSize(
+      { rows: [row("undo", ["a request of 1,200,000 bytes passes the server's limit of 1,000,000"])] },
+      () => "again",
+      excuses,
+    )
+    expect(tooBig.status).toBe("FAIL")
   })
 
   it("measures this checkout against itself at a small size with no growth", () => {
