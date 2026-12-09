@@ -36,5 +36,5 @@ Each content slide argues one claim. The title states it in one sentence, in reg
 ## Parameters
 
 - `accent`: point colour. Default `accent1`, blue. Use `accent6`, red, for a problem or risk.
-- `colors`: the sender's brand, set with `variables({ colors })`. Keep `accent1` at 3:1 against the background for marks and 4.5:1 for words, and clear of the gain green and the loss red.
+- `colors`: the sender's brand, set with `variables({ colors })`. Give `accent1` a contrast of 3:1 against the background for marks and 4.5:1 for words, and keep it clear of the gain green and the loss red.
 - `fonts`: `heading` and `body`, set with `variables({ fonts })`. Use one family, or a serif heading over a sans body.

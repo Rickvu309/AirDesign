@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { offeredStyles, styleMadeFrom } from "@airdesign/taste"
+import { offeredStyles, baseStyleOf } from "@airdesign/taste"
 import { fontFamily } from "@airdesign/fonts"
 import { fontsFor } from "@airdesign/render"
 import { useEffect, useId } from "react"
@@ -59,7 +59,7 @@ export function ThemePicker({
   readonly onChoose: (id: string) => void
 }) {
   useServedFaces()
-  const madeFrom = styleMadeFrom(theme)?.style
+  const madeFrom = baseStyleOf(theme)?.style
   const onHouse = madeFrom?.id === house?.id
   const name = madeFrom?.name ?? designCopy.customTheme
   const pendingId = useId()

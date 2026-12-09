@@ -11,7 +11,7 @@ export {
   offeredStyles,
   retiredStyleIds,
   style,
-  styleMadeFrom,
+  baseStyleOf,
   styleOf,
   styleText,
   styles,
