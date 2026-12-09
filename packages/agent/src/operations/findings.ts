@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError } from "@airdesign/taste"
+import { block, BlockPropertyError, placeholderProblems, problemRules } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
@@ -13,9 +13,12 @@ import { layoutWords } from "../problems-answer.js"
 import { type Problem, worded } from "../problem-words.js"
 
 const worstFirst = [
+  "placeholder",
   "off-slide",
   "overflow",
   "overlap",
+  "squeezed-chart",
+  "empty-band",
   "low-contrast",
   "missing-image",
   "broken-word",
@@ -25,6 +28,8 @@ const worstFirst = [
   "small-text",
   "line-crossing",
   "lone-word",
+  "body-gap",
+  "source-moves",
   "low-resolution",
   "line-corner",
   "line-bends",
@@ -33,13 +38,14 @@ const worstFirst = [
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
 
-const layoutChecks = "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, "
+const layoutChecks =
+  "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, empty bands, squeezed charts, title gaps, source lines, "
 const pictureChecks = "pictures, "
 const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
-const ownChecks = "icons, and colours, type sizes and fonts off the deck's own"
+const ownChecks = "placeholder text, icons, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 
@@ -71,7 +77,11 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     inside === undefined ? undefined : (each) => holds(each.node) || ("with" in each && holds(each.with)),
   )
   const layers = slides.flatMap((slide) => doom.descendantsOf(view, slide).map(({ id }) => id)).filter(holds)
-  const found = [...laid.problems, ...offTheme(view, layers)]
+  const shaped = [
+    ...(problemRules.shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], problemRules.shape)),
+    ...placeholderProblems(view, slides),
+  ]
+  const found = [...laid.problems, ...offTheme(view, layers), ...worded(view, shaped)]
     .filter((each) => holds(each.node) || ("with" in each && holds(each.with)))
     .toSorted((a, b) => rank(a.code) - rank(b.code))
   const unread = (laid.unread ?? []).filter(holds)

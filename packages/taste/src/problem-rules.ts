@@ -12,4 +12,15 @@ export const problemRules: ProblemRules = {
   },
   thinRule: core["layout.quality.thinRule"],
   imageScale: core["layout.quality.imageScale"],
+  shape: {
+    titleZone: core["layout.quality.titleZone"],
+    sourceZone: core["layout.quality.sourceZone"],
+    lineWidth: core["layout.quality.lineWidth"],
+    markWidth: core["layout.quality.markWidth"],
+    underReach: core["layout.quality.underReach"],
+    emptyBand: core["layout.quality.emptyBand"],
+    squeezed: core["layout.quality.squeezedChart"],
+    gapSlack: core["layout.quality.titleGapSlack"],
+    sourceSlack: core["layout.quality.sourceSlack"],
+  },
 }
