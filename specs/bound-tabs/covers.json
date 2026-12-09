@@ -5,7 +5,7 @@
       "file": "packages/doom/src/history/bound-in-fold.ts",
       "names": ["boundInFold", "boundBack"],
       "digest": "21e9738cb13f",
-      "blob": "1d9b6337cae84fbea9d4f7eb8b296043bee34680"
+      "blob": "822f7e57d722d2c41b868b371fbdb14168a47c16"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["onStandingOnly", "boundOnStanding", "undo"],
-      "digest": "b008dd505f1e",
-      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
+      "digest": "1af9c3d35e01",
+      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
@@ -29,7 +29,7 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "169032ffb510332056250c6b62330ca1653add27"
+      "blob": "d8b333078ef21ec6e385169a6d3a56763940b809"
     }
   ]
 }

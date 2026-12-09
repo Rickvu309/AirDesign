@@ -53,3 +53,21 @@ export function heldByBlock(made: Made, pressed: doom.Doom, node: doom.NodeId, t
     ),
   )
 }
+
+export const changedAfter =
+  (made: Made, pressed: doom.Doom, at: number): Theirs =>
+  (node, prop) =>
+    writtenAfter(pressed, at)(node, prop) &&
+    !doom.sameValue(
+      (made.before.nodes.get(node) as Record<string, unknown> | undefined)?.[prop] ?? null,
+      (pressed.nodes.get(node) as Record<string, unknown> | undefined)?.[prop] ?? null,
+    )
+
+export function keptLink(made: Made, pressed: doom.Doom, node: doom.NodeId): boolean {
+  const kept = made.writes.findLast((write) => write.node === node && write.prop === "origin")
+  return (
+    kept !== undefined &&
+    kept.value !== null &&
+    doom.sameValue(doom.propOf(pressed.nodes.get(node), "origin") ?? null, kept.value)
+  )
+}

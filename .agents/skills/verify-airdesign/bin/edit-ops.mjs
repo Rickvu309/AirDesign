@@ -97,6 +97,12 @@ const person = {
     world.recoloured = { node: kid.id, fills }
     return pushed(tab.deck.push([{ node: kid.id, prop: "fills", value: fills }]))
   },
+  dim: (tab) => {
+    const root = blockRoot(tab.code, tab.deck.view())
+    return root === undefined
+      ? { ok: false, why: "no block" }
+      : pushed(tab.deck.push([{ node: root, prop: "opacity", value: 0.5 }]))
+  },
   detachChild: (tab) => {
     const view = tab.deck.view()
     const root = blockRoot(tab.code, view)
