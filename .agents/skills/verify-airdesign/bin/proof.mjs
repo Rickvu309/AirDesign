@@ -36,7 +36,7 @@ function read(args) {
 const gitIn = (root) => (args) =>
   execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
 
-function launchAt(repo, build, cleanup, args = []) {
+export function launchAt(repo, build, cleanup, args = []) {
   const child = spawn(process.execPath, [self, "launch", ...(build ? [] : ["--no-build"]), ...args], {
     cwd: repo,
     detached: true,

@@ -1,0 +1,71 @@
+{
+  "about": "The calls pnpm prove --agents makes on main and on the head. $name runs a probe once for every name the side's own kit has, so a new block is a new probe. Each block is placed the way agents build a slide: a title, the block in the free body, a source line.",
+  "calls": [
+    {
+      "tool": "airdesign_get_app_state",
+      "args": {}
+    },
+    {
+      "tool": "airdesign_read_skill",
+      "args": {}
+    },
+    {
+      "tool": "airdesign_get_style",
+      "args": {}
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "get()"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "variables({})"
+      }
+    }
+  ],
+  "each": [
+    {
+      "over": "guides",
+      "tool": "airdesign_read_skill",
+      "args": {
+        "name": "$name"
+      }
+    },
+    {
+      "over": "kit",
+      "tool": "airdesign_read_skill",
+      "args": {
+        "name": "kit/$name"
+      }
+    },
+    {
+      "over": "styles",
+      "tool": "airdesign_get_style",
+      "args": {
+        "name": "$name"
+      }
+    },
+    {
+      "over": "blocks",
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "find({ query: \"$name\" })"
+      }
+    },
+    {
+      "over": "blocks",
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const v = variables({})\nconst s = insert({ kind: \"slide\" })\nconst across = (y, h) => ({ x: v[\"layout.margin.side\"], y, w: v[\"layout.region.body.w\"], h })\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Enterprise drove most of the growth\", box: across(v[\"layout.region.title.y\"], 140) })\ninsert({ kind: \"block\", block: \"$name\", parent: s })\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", text: \"Source: FY26 segment report\", box: across(v[\"layout.region.source.y\"], 30) })\nconst read = { problems: get({ target: s }).problems, findings: findings({ target: s }) }\nread"
+      }
+    }
+  ],
+  "suite": "every eval suite row: its reference and its wrong attempt, step by step, then get()"
+}

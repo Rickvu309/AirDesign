@@ -1,0 +1,207 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import path from "node:path"
+import { designContext, settle } from "../bin/browser.mjs"
+import { connectOutsideAgent } from "../journeys/aira-panel.mjs"
+
+const spec = () => JSON.parse(readFileSync(process.env.VIEWS_SPEC, "utf8"))
+
+export const viewNames = ["editor", "thumbnail", "grid", "present", "guest", "chat", "server", "pdf", "png", "pptx"]
+
+const within = (ms, what, work) => {
+  let timer
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${what} timed out after ${String(Math.round(ms / 1000))} s`)), ms)
+  })
+  return Promise.race([work, late]).finally(() => clearTimeout(timer))
+}
+
+const editorReady = (page, deck) => page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
+
+async function shot(locator, file) {
+  await locator.waitFor({ timeout: 30_000 })
+  await settle(locator.page())
+  await locator.screenshot({ path: file, animations: "disabled" })
+  return file
+}
+
+export async function exported(page, format, file) {
+  const dialog = page.getByRole("dialog")
+  await page.getByRole("button", { name: "Share", exact: true }).click()
+  await dialog.getByRole("tab", { name: "Export" }).click()
+  await dialog.getByRole("radio", { name: "Current", exact: true }).click()
+  await dialog.getByRole("radio", { name: format.toUpperCase(), exact: true }).click()
+  if (format === "pdf") {
+    await dialog.getByRole("button", { name: "Export", exact: true }).click()
+    await page.locator("[data-print-sheet] [data-print-page]").first().waitFor({ timeout: 60_000 })
+    await settle(page)
+    await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true })
+    await page.evaluate(() => dispatchEvent(new Event("afterprint")))
+    return file
+  }
+  const saved = page.waitForEvent("download", { timeout: 120_000 })
+  saved.catch(() => undefined)
+  await dialog.getByRole("button", { name: "Export", exact: true }).click()
+  const download = await saved
+  const named = `${file}${path.extname(download.suggestedFilename())}`
+  await download.saveAs(named)
+  await page.keyboard.press("Escape")
+  return named
+}
+
+async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
+  const { origin } = kit
+  const made = await call("execute", {
+    script: `createDeck({ name: ${JSON.stringify(`Views ${style}`)}${style === "default" ? "" : `, style: ${JSON.stringify(style)}`} })`,
+  })
+  if (made?.ok !== true)
+    return { refused: `createDeck ${style}: ${JSON.stringify(made?.refusal ?? made).slice(0, 300)}` }
+  const deck = made.deck ?? made.result?.deck
+  const drawn = await call("execute", { deck, script })
+  if (drawn?.ok !== true)
+    return { deck, refused: JSON.stringify(drawn?.refusal ?? drawn?.error ?? drawn).slice(0, 400) }
+  if (drawn.runId) await call("stop_run", { deck, runId: drawn.runId })
+  const read = await call("execute", { deck, script: "get().slides" })
+  const slides = read.result
+  const slide = slides.includes(drawn.result) ? drawn.result : (drawn.slide ?? slides.at(-1))
+  const index = slides.indexOf(slide) + 1
+  const views = {}
+  const page = await context.newPage()
+  const run = async (view, work) => {
+    const file = path.join(out, `${style}-${view}.png`)
+    try {
+      views[view] = { file: await within(limit, view, work(file)) }
+    } catch (error) {
+      views[view] = {
+        error: String(error?.message ?? error)
+          .split("\n")[0]
+          .slice(0, 300),
+      }
+      if (!page.isClosed()) await page.keyboard.press("Escape").catch(() => undefined)
+    }
+  }
+  const openDeck = async () => {
+    if (!page.url().endsWith(`/s/${deck}`)) {
+      await page.goto(`/s/${deck}`)
+      await editorReady(page, deck)
+    }
+    if ((await page.locator("[data-editor-grid]").count()) > 0)
+      await page.getByRole("button", { name: "Slides view" }).click()
+    await page.locator(`[data-slide-entry="${String(index)}"]`).click()
+  }
+  await run("editor", async (file) => {
+    await openDeck()
+    return shot(page.locator("[data-slide-box]").first(), file)
+  })
+  await run("thumbnail", async (file) => {
+    await openDeck()
+    return shot(page.locator(`[data-slide-entry="${String(index)}"]`), file)
+  })
+  await run("grid", async (file) => {
+    await openDeck()
+    await page.getByRole("button", { name: "Grid view" }).click()
+    await page.locator("[data-editor-grid]").waitFor()
+    const card = page
+      .locator("[data-grid-card]")
+      .nth(index - 1)
+      .locator("[data-slide-thumb]")
+    const done = await shot(card, file)
+    await page.getByRole("button", { name: "Slides view" }).click()
+    return done
+  })
+  await run("present", async (file) => {
+    await openDeck()
+    await page.getByRole("button", { name: "Present", exact: true }).click()
+    const done = await shot(page.locator("[data-present-show] [data-present-slide]").first(), file)
+    await page.keyboard.press("Escape")
+    return done
+  })
+  await run("guest", async (file) => {
+    const link = await call("execute", { deck, script: "presentLink({ on: true })" })
+    const url = new URL(link?.result?.url ?? "")
+    const guest = await context.browser().newPage({ viewport: page.viewportSize(), deviceScaleFactor: 2 })
+    try {
+      await guest.goto(`${origin}${url.pathname}`)
+      await guest.locator("[data-present-show] [data-present-slide]").first().waitFor({ timeout: 60_000 })
+      for (let at = 1; at < index; at += 1) await guest.keyboard.press("ArrowRight")
+      return await shot(guest.locator("[data-present-show] [data-present-slide]").first(), file)
+    } finally {
+      await guest.close()
+    }
+  })
+  await run("pdf", async (file) => {
+    await openDeck()
+    return exported(page, "pdf", file.replace(/\.png$/, ".pdf"))
+  })
+  await run("png", async (file) => {
+    await openDeck()
+    return exported(page, "png", file.replace(/\.png$/, "-export"))
+  })
+  await run("pptx", async (file) => {
+    await openDeck()
+    return exported(page, "pptx", file.replace(/\.png$/, ""))
+  })
+  await run("chat", async (file) => {
+    await page.goto(`/deck-view.html?deck=${deck}`)
+    await page.locator(`[data-deck-view-ready="${deck}"]`).waitFor({ timeout: 60_000 })
+    await page.locator(`[data-view-tile="${slide}"]`).click()
+    return shot(page.locator(`[data-view-slide="${slide}"]`).first(), file)
+  })
+  await page.close()
+  await run("server", async (file) => {
+    let answer
+    let image
+    for (let tries = 0; tries < 6 && image === undefined; tries += 1) {
+      answer = await raw("execute", { deck, script: `screenshot({ target: ${JSON.stringify(slide)} })` })
+      image = answer?.content?.find((each) => each.type === "image")
+      if (image === undefined && !/open AirDesign tab/.test(JSON.stringify(answer?.structuredContent ?? ""))) break
+    }
+    if (image === undefined)
+      throw new Error(
+        `the server painter sent no picture: ${JSON.stringify(answer?.structuredContent ?? answer).slice(0, 300)}`,
+      )
+    const named = file.replace(/\.png$/, `.${image.mimeType.split("/")[1]}`)
+    writeFileSync(named, Buffer.from(image.data, "base64"))
+    return named
+  })
+  return { deck, slide, index, views }
+}
+
+async function account(kit) {
+  const { cookie } = await kit.signIn()
+  const context = await kit.context.browser().newContext({ baseURL: kit.origin, ...designContext })
+  await context.addCookies(await kit.context.cookies())
+  await context.addInitScript(() => {
+    window.print = () => {}
+  })
+  const raw = await connectOutsideAgent(kit, cookie, "Views agent", (result) => result)
+  const call = async (tool, args) => (await raw(tool, args))?.structuredContent
+  return { context, raw, call }
+}
+
+export default async function drive(kit) {
+  const { script, styles, out, limitSeconds } = spec()
+  mkdirSync(out, { recursive: true })
+  const drawn = {}
+  const save = () => writeFileSync(path.join(out, "manifest.json"), `${JSON.stringify({ styles: drawn }, null, 2)}\n`)
+  const accounts = []
+  for (const style of styles) accounts.push(await account(kit))
+  try {
+    await Promise.all(
+      styles.map(async (style, at) => {
+        try {
+          drawn[style] = await drawOne({ kit, ...accounts[at], style, script, out, limit: limitSeconds * 1000 })
+        } catch (error) {
+          drawn[style] = {
+            error: String(error?.message ?? error)
+              .split("\n")[0]
+              .slice(0, 300),
+          }
+        }
+        save()
+      }),
+    )
+  } finally {
+    for (const { context } of accounts) await context.close()
+  }
+  save()
+}

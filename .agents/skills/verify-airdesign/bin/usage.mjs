@@ -27,8 +27,12 @@ export const usage = [
   "                                            the test suites this branch's changes need; --run runs them under the machine lock",
   "verify-airdesign prove [--plan] [--bench] [--only unit-tests,script-tests,model-check,browser-tests,look,bench] [--base ref]",
   "                                            run the proof this branch's diff needs; writes proof.md",
-  "verify-airdesign prove --set MOVE|STORE|EDITS [--only box] [--scenario name] [--base ref] [--head ref] | --list | --seeds [--minutes n] [--from seed]",
+  "verify-airdesign prove --set MOVE|STORE|EDITS|VISIBLE [--only box] [--scenario name] [--base ref] [--head ref] | --list | --seeds [--minutes n] [--from seed]",
   "                                            run a verification set's boxes; --list shows each box and its command",
+  "verify-airdesign prove --views <block|part|script.js> [--style a,b] [--against ref] [--head ref] [--view-timeout s]",
+  "                                            draw it in every view and export on <ref> and HEAD; one contact sheet and a table",
+  "verify-airdesign prove --agents [--against ref] [--head ref]",
+  "                                            what an outside agent gets for the probes in agents/probes.json, main against HEAD",
   "verify-airdesign stop [run]                 stop this worktree's run, or all of its runs; refuses another worktree's run; keeps evidence",
   "",
 ].join("\n")
