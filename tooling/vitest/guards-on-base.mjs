@@ -284,6 +284,7 @@ export const guardsOnBase = async ({
   folder = root,
   limits = defaultLimits,
   now = () => Date.now(),
+  annotate = false,
 }) => {
   const started = now()
   const total = limits.total ?? defaultLimits.total
@@ -382,11 +383,23 @@ export const guardsOnBase = async ({
     )
   }
   for (const line of reportLines({ base, rows, excuses, seconds: Math.round((now() - started) / 1000) })) say(line)
+  if (annotate)
+    for (const row of rows.filter((each) => each.verdict === "passes"))
+      say(
+        `::error${row.file === stormKey ? "" : ` file=${row.file}`},title=passes on base::PASSES ON BASE ${row.file}: ${row.why}`,
+      )
   return rows.some((row) => row.verdict === "passes") ? 1 : 0
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const at = process.argv.indexOf("--base")
   const base = at === -1 ? "origin/main" : process.argv[at + 1]
-  process.exit(await guardsOnBase({ git: runner("git", root), base, say: (line) => console.log(line) }))
+  process.exit(
+    await guardsOnBase({
+      git: runner("git", root),
+      base,
+      say: (line) => console.log(line),
+      annotate: process.env.GITHUB_ACTIONS === "true",
+    }),
+  )
 }
