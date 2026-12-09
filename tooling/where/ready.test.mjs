@@ -40,6 +40,7 @@ const forge = (answers) => {
     }
     if (said.startsWith("pr list")) return ok(JSON.stringify([{ number: 41, headRefName: "stage-columns" }]))
     if (said.includes("/actions/jobs/7/logs")) return ok(fixture("unit-job-verdict-ceiling.log"))
+    if (said.includes("/actions/jobs/9/logs")) return ok("2026-12-09T03:00:00Z ##[group]Run node x.mjs\n")
     return { status: 1, stdout: "", stderr: `no recorded answer for gh ${said}` }
   }
   return { gh, asked, reads: () => at }
@@ -145,6 +146,35 @@ same("a red check given with --expect-red is READY-EXCEPT", expected.lines, [
   "  expected red mutation: its two survivors are listed in the body",
 ])
 same("and exits 0", expected.code, 0)
+
+const shard = await ready(
+  ["41", "--expect-red", "check (source)=verdict-ceiling waits on paid judging"],
+  [pull([check("ci", { conclusion: "FAILURE" }), check("check (source 2/6)", { conclusion: "FAILURE" })])],
+)
+same("an expected check is named without its shard, and ci red only for it follows it", shard.lines, [
+  `READY-EXCEPT 41 ${head} ci, check (source 2/6)`,
+  "  ci is red because the expected checks are",
+  "  expected red check (source 2/6): verdict-ceiling waits on paid judging",
+])
+
+const redWithCi = await ready(
+  ["41"],
+  [pull([check("ci", { conclusion: "FAILURE" }), check("check (source 2/6)", { conclusion: "FAILURE" })])],
+)
+same("ci red because of another red check is not listed again", redWithCi.lines.length, 3)
+
+const silent = await ready(
+  ["41"],
+  [
+    pull([
+      check("mutation", { conclusion: "FAILURE", detailsUrl: `https://github.com/${repository}/actions/runs/1/job/9` }),
+    ]),
+  ],
+)
+same("a red check whose log names nothing says so once", silent.lines, [
+  `NOT READY 41 ${head}`,
+  "  mutation: failure, the log names no failed test or step",
+])
 
 const otherRed = await ready(
   ["41", "--expect-red", "mutation=survivors"],
