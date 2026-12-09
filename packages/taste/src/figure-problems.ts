@@ -37,7 +37,7 @@ function titleOf(doom: Doom, slide: NodeId): string {
   return descendantsOf(doom, slide)
     .flatMap((node) => {
       const text = propOf(node, "text")
-      return text?.style === "title" ? [text.chars] : []
+      return text?.style === "title" || text?.style === "display" ? [text.chars] : []
     })
     .join(" ")
 }
