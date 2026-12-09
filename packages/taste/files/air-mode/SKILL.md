@@ -41,7 +41,7 @@ Limits a slide can be measured against. Each one says whether `get()` checks it.
 Steps, with the reference they use.
 
 - `outline`: a brief becomes one row per slide.
-- `choose-style`: the audience picks a style and a variant.
+- `choose-style`: a deck starts in House and takes the sender's colours and fonts.
 - `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
 - `execute`: how to write an `airdesign_execute` script. `look`: every look field.
 - `test-the-numbers`: test the material's figures before a slide relies on them.

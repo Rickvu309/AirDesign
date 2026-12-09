@@ -1,8 +1,8 @@
 import { readCreateDeck } from "@airdesign/catalog"
-import { style, styles } from "@airdesign/taste"
 
 import { hostRefused, refused, type Answer } from "../answer.js"
 import { defineAccountOperation, type AccountHost, type Creation } from "../operation.js"
+import { styleChoice } from "../style-choice.js"
 import { templateMissing, templatePublishFirst } from "../template-ops.js"
 
 async function readCreation(fields: unknown, host: AccountHost): Promise<Creation | Answer> {
@@ -20,10 +20,15 @@ async function readCreation(fields: unknown, host: AccountHost): Promise<Creatio
       ? refused("field", { field: "template", note: templateMissing })
       : hostRefused(found)
   }
-  const chosen = style(parsed.style)
-  if (parsed.style !== undefined && chosen === undefined)
-    return refused("field", { field: "style", fault: "form", form: styles.map(({ id }) => id).join(", ") })
-  return { name: parsed.name, theme: chosen?.theme, format: parsed.format, template: undefined }
+  const chosen = styleChoice(parsed.style, undefined)
+  if ("refusal" in chosen) return chosen.refusal
+  return {
+    name: parsed.name,
+    theme: chosen.theme,
+    format: parsed.format,
+    template: undefined,
+    ...(chosen.note === undefined ? {} : { retired: chosen.note }),
+  }
 }
 
 export const createDeck = defineAccountOperation({
@@ -32,7 +37,7 @@ export const createDeck = defineAccountOperation({
   deck: "none",
   labels: false,
   guide: "execute",
-  example: 'createDeck({ name: "Quarterly review", style: "consulting" })',
+  example: 'createDeck({ name: "Quarterly review" })',
   run: async (at, fields) => {
     if (at.created) return at.refuse(refused("field", { note: "Call createDeck once per script." }))
     const read = await readCreation(fields, at.host)

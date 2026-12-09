@@ -1,7 +1,7 @@
 import { type TreeNode, type Variables, bindable, misbinding } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./variables/index.js"
-import { style } from "./variables/index.js"
+import { newDeckTheme } from "./variables/index.js"
 import { formats, variablesOf } from "./variables/index.js"
 
 const piecesDir = () => nodePath().join(filesDir(), "procedures", "kit")
@@ -103,7 +103,7 @@ export function piece(name: string, variables: Variables): Piece | undefined {
 }
 
 export function pieces(): readonly Pick<Piece, "name" | "size">[] {
-  const shown = variablesOf(style("neutral")!.theme, formats[0]!.size)
+  const shown = variablesOf(newDeckTheme, formats[0]!.size)
   return fs()
     .readdirSync(piecesDir())
     .filter((file) => file.endsWith(".json"))

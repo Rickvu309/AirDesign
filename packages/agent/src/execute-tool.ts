@@ -268,7 +268,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   if (creation === undefined) {
     if (ops === 0)
       return refused("field", {
-        note: "Use createDeck({ name, style }) or createDeck({ template }), or send a deck id.",
+        note: "Use createDeck({ name }) or createDeck({ template }), or send a deck id.",
       })
     const cut = kept.cut === undefined ? "" : ` ${kept.cut}`
     const lead = shared
@@ -292,6 +292,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   return told(result.ok, {
     ...result.fields,
     ...(creation.template === undefined ? {} : { template: creation.template }),
+    ...(creation.retired === undefined ? {} : { retired: creation.retired }),
     ...kept,
     ...logs,
   })

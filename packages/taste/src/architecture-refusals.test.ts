@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
 
 import { block, blockGuide } from "./catalog/index.js"
-import { formats, newDeckTheme } from "./index.js"
+import { formats, style } from "./index.js"
 
 type Props = Record<string, unknown>
 type Entry = Record<string, unknown>
 
-const theme = newDeckTheme
+const theme = style("neutral")!.theme
 const { size } = formats[0]!
 
 function said(name: string, props: Props): string | undefined {

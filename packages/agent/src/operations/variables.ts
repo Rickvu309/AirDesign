@@ -3,6 +3,7 @@ import { variablesOf } from "@airdesign/taste"
 
 import { brandAccents, brandEntries } from "../brand-accents.js"
 import { themeValues } from "../deck-read.js"
+import { exampleAccent } from "../example-art.js"
 import { defineOperation } from "../operation.js"
 import { styleChoice } from "../style-choice.js"
 
@@ -10,7 +11,7 @@ export const variables = defineOperation({
   name: "variables",
   fields: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
   writes: true,
-  example: 'variables({ style: "consulting" })["layout.margin.side"]',
+  example: `variables({ colors: { accent1: "${exampleAccent}" } })["layout.margin.side"]`,
   run: async (at, { style: requested, variant, colors, ...look }) => {
     const chosen = styleChoice(requested, variant)
     if ("refusal" in chosen) return at.refuse(chosen.refusal)
@@ -27,6 +28,7 @@ export const variables = defineOperation({
     }
     const { theme, size, values } = doom.deckOf(at.view)
     const named = Object.entries(variablesOf(theme, size, values)).filter(([name]) => !(name in doom.oldVariableNames))
-    return { ...themeValues(theme), ...Object.fromEntries(named) }
+    const said = "note" in chosen && chosen.note !== undefined ? { note: chosen.note } : {}
+    return { ...said, ...themeValues(theme), ...Object.fromEntries(named) }
   },
 })

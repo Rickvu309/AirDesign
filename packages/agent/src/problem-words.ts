@@ -1,5 +1,11 @@
 import * as doom from "@airdesign/doom"
-import { type IconProblem, type LineProblem, type PlaceholderProblem, variablesOf } from "@airdesign/taste"
+import {
+  type BrandProblem,
+  type IconProblem,
+  type LineProblem,
+  type PlaceholderProblem,
+  variablesOf,
+} from "@airdesign/taste"
 
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
@@ -11,6 +17,7 @@ export type Finding =
   | doom.LayoutProblem
   | doom.PictureProblem
   | doom.ThemeProblem
+  | BrandProblem
   | IconProblem
   | LineProblem
   | PlaceholderProblem
@@ -160,6 +167,19 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `${slideNamed(fold, node)}: the body starts ${String(problem.gap)} px under the title here, and ${String(problem.usual)} px under it on ${String(problem.shared)} of the ${String(problem.of)} slides whose title runs ${counted(problem.lines, "line")}; move the body ${moved(problem.usual - problem.gap)} so it starts where theirs does.`
     case "source-moves":
       return `${onSlide(fold, node)}: its last line sits at y ${String(problem.y)} here and at y ${String(problem.usual)} on ${slideNamed(fold, problem.on)}; move it ${moved(problem.usual - problem.y)} so the source stays put from slide to slide.`
+    case "brand-contrast": {
+      const fix =
+        problem.readable === undefined
+          ? "Darken it until it passes"
+          : `Set accent1 to ${problem.readable}, the nearest shade that passes`
+      return `The point colour accent1 (${problem.color}) reaches ${String(problem.ratio)}:1 against the background, under the ${String(problem.min)}:1 ${problem.marks ? "highlighted bars and shapes need" : "words in it need"}. ${fix}, or take it from the logo with colors: { accent1: "brand:<domain>" }, which keeps it readable.`
+    }
+    case "brand-hue":
+      return `The point colour accent1 (${problem.color}) sits ${String(problem.gap)} degrees of hue from the ${problem.near === "negative" ? "loss" : "gain"} colour ${problem.near} (${problem.nearColor}), so a reader can take the highlight for a ${problem.near === "negative" ? "loss" : "gain"}. Move accent1 at least ${String(problem.min)} degrees away, or set ${problem.near} to a colour that differs from it.`
+    case "font-pair":
+      return problem.bodyText
+        ? `${problem.heading} over ${problem.body} is a pairing that reads as a mistake. Use one family for both, or a serif heading over a sans body.`
+        : `${problem.body} is a display face, hard to read at body size. Set the body in a sans or serif text face, or use ${problem.heading} for both.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
   }

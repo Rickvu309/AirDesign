@@ -56,7 +56,7 @@ export const iconGrid = defineBlock({
   name: "icon-grid",
   evidence: ["Products or features with names and short descriptions"],
   purpose: "List features or benefits as icons, each with a short label and an optional line.",
-  guidance: `Give three to sixteen parallel items, none of them steps in order: a label of at most ${String(iconGridRules.words)} words, every label in the same grammatical form, and an optional detail of one or two short sentences. Give every item a Lucide icon that pictures it, each icon once, or give none; in a style with no icons (consulting, editorial) give none, and each label leads its item in bold. Three to seven items sit in one row, eight to sixteen in two; a narrow box takes three a row. For steps in order use how-it-works or process-flow.`,
+  guidance: `Give three to sixteen parallel items, none of them steps in order: a label of at most ${String(iconGridRules.words)} words, every label in the same grammatical form, and an optional detail of one or two short sentences. Give every item a Lucide icon that pictures it, each icon once, or give none; in a theme with no icons, such as House, give none, and each label leads its item in bold. Three to seven items sit in one row, eight to sixteen in two; a narrow box takes three a row. For steps in order use how-it-works or process-flow.`,
   layout: "grid",
   minimum: { w: "{sizing.iconGrid.minimum.w}" },
   props: {

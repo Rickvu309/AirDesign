@@ -1,4 +1,4 @@
-import { blocks, formats, styles, variablesOf } from "@airdesign/taste"
+import { blocks, formats, newDeckTheme, offeredStyles, variablesOf } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { agent, ignoringEmptyPictures } from "./testing/block-size.js"
@@ -10,18 +10,15 @@ describe("a block's size", () => {
   ])(
     "places the $name $variant variant's defaults at its listed minimum in both formats",
     async ({ name, variant }) => {
-      const clinical = styles.find(({ id }) => id === "clinical")!
-      const { theme } = clinical.variants.find(({ name }) => name === "dense")!
+      const theme = newDeckTheme
       const guide = await agent(formats[0]!.size).readGuide(`kit/${name}`)
       expect(guide.fields.text).toContain(`\`${variant}\` with its defaults needs`)
       for (const { name: format, size } of formats) {
         const entry = blocks(variablesOf(theme, size), theme).find((entry) => entry.name === name)!
         const { minimum } = entry.variantMinimums.find((entry) => entry.variant === variant)!
         const by = agent(size)
-        const { fields } = await by.execute(`createDeck(${JSON.stringify({ format, style: "clinical" })})`)
+        const { fields } = await by.execute(`createDeck(${JSON.stringify({ format })})`)
         const { deck, slides } = fields
-        const chosen = await by.execute('variables({ style: "clinical", variant: "dense" })', deck)
-        expect(chosen.ok, JSON.stringify(chosen.fields)).toBe(true)
         const place = (w: number) =>
           by.execute(
             `insert(${JSON.stringify({ kind: "block", block: name, variant, parent: slides[0], box: { x: 120, y: 0, ...minimum, w } })})`,
@@ -48,7 +45,7 @@ describe("a block's size", () => {
       field: "box",
       note: expect.stringMatching(
         new RegExp(
-          `statement: at ${String(minimum.w)} px wide this needs \\d+ px of height and a slide's body holds 680 px\\. Use shorter text, or a box at least \\d+ px wide\\.`,
+          `statement: at ${String(minimum.w)} px wide this needs \\d+ px of height and a slide's body holds ${String(variablesOf(newDeckTheme, formats[0]!.size)["layout.region.body.h"])} px\\. Use shorter text, or a box at least \\d+ px wide\\.`,
         ),
       ),
     }
@@ -239,7 +236,7 @@ describe("two blocks without a box on one slide", () => {
   const tooTall = { refused: expect.stringMatching(/the free area holds \d+ px|this slide has \d+ by \d+ px/) }
 
   for (const { name: format, size } of formats)
-    for (const { id: style } of styles)
+    for (const { id: style } of offeredStyles)
       it(`places the second below or beside the first as it is drawn, in ${style} / ${format}`, async () => {
         const by = agent(size)
         const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)

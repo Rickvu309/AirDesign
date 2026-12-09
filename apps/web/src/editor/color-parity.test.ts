@@ -1,4 +1,4 @@
-import { newDeckTheme, styles } from "@airdesign/taste"
+import { newDeckTheme, style, styles } from "@airdesign/taste"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { UnionControl } from "../design/controls/union"
@@ -215,7 +215,7 @@ describe("colour controls and agent colours", () => {
   })
 
   it.each(colorVars)("shows an agent's %s fill by name and renders its actual colour", (role) => {
-    const theme = newDeckTheme
+    const theme = style("neutral")!.theme
     for (const tint of [undefined, 0.2]) {
       const color = tint === undefined ? { var: role } : { var: role, tint }
       const writes = compileIntent(

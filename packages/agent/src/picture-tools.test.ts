@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session, type Answer } from "./index.js"
 import { readOf, scriptOf } from "./testing/change-script.js"
+import { darkGround } from "./testing/brand-art.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -117,10 +118,12 @@ describe("a logo an agent places on a dark slide", () => {
     const by = agent(() => ({
       images: async () => new Map([[logo, { ok: true, asset: stored, width: 600, height: 200, alpha } as const]]),
     }))
-    const made = (await by.call("execute", { script: 'createDeck({ style: "midnight" })' })).fields as {
+    const dark = `variables({ colors: ${JSON.stringify(darkGround)} })`
+    const made = (await by.call("execute", { script: "createDeck()" })).fields as {
       deck: string
       slides: string[]
     }
+    expect((await by.call("execute", { deck: made.deck, script: dark })).ok).toBe(true)
     const sent = await by.call("execute", { deck: made.deck, script: scriptOf([addPicture(made.slides[0]!, logo)]) })
     expect(sent.ok).toBe(true)
     const [{ fold }] = [await by.decks.open(made.deck as never)] as [{ fold: doom.Doom }]

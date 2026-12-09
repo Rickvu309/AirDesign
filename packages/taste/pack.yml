@@ -2,6 +2,7 @@ layer: model
 dependencies:
   [
     packages/doom#runtime,
+    packages/fonts,
     packages/doom#testing,
     packages/taste/files,
     packages/taste/src/variables#testing,

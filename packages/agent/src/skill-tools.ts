@@ -1,6 +1,7 @@
-import { guide, guides, styles, styleText } from "@airdesign/taste"
+import { guide, guides, offeredStyle, offeredStyles, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
+import { retiredNote } from "./style-choice.js"
 
 function readOptionalName(
   raw: unknown,
@@ -66,20 +67,25 @@ export function getStyleTool(raw: unknown): Answer {
   const parsed = readOptionalName(raw, "A style name from the list.")
   if (!parsed.ok) return parsed.result
   if (parsed.name === undefined) {
-    const listed = styles.map(({ id }) => ({ name: id, summary: styleText(id)!.summary }))
+    const listed = offeredStyles.map(({ id }) => ({ name: id, summary: styleText(id)!.summary }))
     return answered("Call airdesign_get_style with a style name to read its guide and parameters.", {
       ok: true,
       styles: listed,
     })
   }
-  const name = nameIn(parsed.name)
-  const text = styleText(name)
-  if (text === undefined) {
-    const available = styles.map(({ id }) => id)
+  const found = offeredStyle(nameIn(parsed.name))
+  const text = found === undefined ? undefined : styleText(found.style.id)
+  if (found === undefined || text === undefined) {
+    const available = offeredStyles.map(({ id }) => id)
     const note = `No style named "${parsed.name}". Available styles: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
+  const name = found.style.id
   const note =
-    text.parameters.length === 0 ? `Style ${name}.` : `Style ${name}. A variant goes in variables({ style, variant }).`
+    found.retired !== undefined
+      ? retiredNote(found.retired, found.style.name)
+      : found.style.variants.length === 0
+        ? `Style ${name}.`
+        : `Style ${name}. A variant goes in variables({ style, variant }).`
   return answered(note, { ok: true, name, text: text.markdown, parameters: text.parameters })
 }

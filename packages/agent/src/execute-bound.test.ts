@@ -4,7 +4,7 @@ import { expect, it } from "vitest"
 
 import { callTool } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
-import { testTheme } from "@airdesign/doom/testing"
+import { starts, testTheme } from "@airdesign/doom/testing"
 
 function agent() {
   const host = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [{ children: [] }] }).doom)
@@ -18,11 +18,24 @@ function agent() {
 }
 
 const wide = { w: 1920, h: 1080 }
+
+function oldPicker(decks: Map<unknown, doom.Doom>, deck: unknown, id: string) {
+  const fold = decks.get(deck)!
+  const landing = doom.land(fold, [{ node: doom.deckNode(fold)!.id, prop: "theme", value: style(id)!.theme }], {
+    author: { kind: "person", id: "person" },
+    once: `old-picker-${id}`,
+    measure: doom.measureWith({}),
+    starts,
+  })
+  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  decks.set(deck, landing.after)
+}
 const card = `insert({ parent: get().slides[0], kind: "frame", layout: "row", radius: "{radius.card}", gap: "{gap.group}", strokeWidth: "{stroke.thin}", stroke: "text", box: { x: "{layout.margin.side}", y: 280, w: "{layout.region.body.w}", h: 400 } })`
 
 it("binds look fields given by name, reads the bindings back, and follows a later style switch", async () => {
   const by = agent()
-  const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+  const { deck } = (await by.execute("createDeck()")).fields
+  oldPicker(by.decks as Map<unknown, doom.Doom>, deck, "consulting")
   const made = await by.execute(`const id = ${card}; get({ target: id }).nodes[0]`, deck)
   const consulting = variablesOf(style("consulting")!.theme, wide)
   expect(made.fields.result).toMatchObject({
@@ -36,9 +49,10 @@ it("binds look fields given by name, reads the bindings back, and follows a late
     },
   })
   const id = (made.fields.result as { id: doom.NodeId }).id
-  expect((await by.execute('variables({ style: "midnight" })', deck)).fields).toMatchObject({ ok: true })
+  expect((await by.execute('variables({ style: "house" })', deck)).fields).toMatchObject({ ok: true })
   const [saved] = [...by.decks.values()]
-  expect(doom.propOf(saved!.nodes.get(id), "radius")).toBe(variablesOf(style("midnight")!.theme, wide)["radius.card"])
+  expect(consulting["radius.card"]).not.toBe(variablesOf(style("house")!.theme, wide)["radius.card"])
+  expect(doom.propOf(saved!.nodes.get(id), "radius")).toBe(variablesOf(style("house")!.theme, wide)["radius.card"])
   const { theme, size } = doom.deckOf(saved!)
   expect(doom.staleBindings(saved!, variablesOf(theme, size))).toEqual([])
 })

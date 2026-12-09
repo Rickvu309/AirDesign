@@ -21,7 +21,6 @@ it("keeps a stat strip's minimum width bound when a style switch redraws it in i
     return callTool("airdesign_execute", { script, ...(deck === undefined ? {} : { deck }) }, session, host)
   }
   const { deck, slides } = (await call("createDeck({})")).fields as { deck: string; slides: string[] }
-  await call(`variables({ style: "consulting" })`, deck)
   const placed = await call(
     `insert({ kind: "block", block: "stat-strip", parent: "${slides[0]!}", box: { x: 80, y: 200, w: 900 } })`,
     deck,
@@ -61,7 +60,11 @@ it("keeps a stat strip's minimum width bound when a style switch redraws it in i
     "and the binding",
   )
 
-  expect((await call(`variables({ style: "clinical" })`, deck)).ok).toBe(true)
+  landed(
+    [{ node: doom.deckNode(fold())!.id, prop: "theme", value: style("clinical")!.theme }],
+    "an old picker sets clinical",
+  )
+  expect((await call(`variables({ style: "house" })`, deck)).ok).toBe(true)
   const shown = fold().nodes.get(root)
   expect(doom.propOf(shown, "bound")?.["sizing.minW"]).toBe(strip)
   expect(doom.propOf(shown, "sizing")?.minW).toBe(variables()[strip])
@@ -80,7 +83,6 @@ async function deckWith(blocks: readonly string[]) {
     return callTool("airdesign_execute", { script, ...(deck === undefined ? {} : { deck }) }, session, host)
   }
   const { deck, slides } = (await call("createDeck({})")).fields as { deck: string; slides: string[] }
-  await call(`variables({ style: "consulting" })`, deck)
   const roots: doom.NodeId[] = []
   for (const block of blocks) {
     const placed = await call(
@@ -116,8 +118,10 @@ it("keeps every block's minimum width bound through style switches", async () =>
   const deck = await deckWith(blocks)
   const before = minimums(deck.fold(), deck.roots)
   expect(before.filter((name) => typeof name === "string").length).toBeGreaterThanOrEqual(3)
-  for (const next of ["clinical", "editorial", "midnight", "consulting"]) {
-    expect((await deck.call(`variables({ style: "${next}" })`)).ok).toBe(true)
+  for (const old of ["clinical", "editorial", "midnight", "consulting"]) {
+    deck.byHand([{ node: doom.deckNode(deck.fold())!.id, prop: "theme", value: style(old)!.theme }])
+    expect((await deck.call(`variables({ style: "house" })`)).ok).toBe(true)
+    const next = `${old} to house`
     expect(
       minimums(deck.fold(), deck.roots).map((name) => typeof name),
       next,

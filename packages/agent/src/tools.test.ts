@@ -6,7 +6,8 @@ import { callTool, type Session, type Answer } from "./index.js"
 import { scriptOf } from "./testing/change-script.js"
 import { memoryDecks, type MemoryDecks } from "./testing/memory-decks.js"
 import { offTheme } from "./testing/suite-art.js"
-import { testTheme } from "@airdesign/doom/testing"
+import { starts, testTheme } from "@airdesign/doom/testing"
+import { style } from "@airdesign/taste"
 
 const names = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
 
@@ -215,18 +216,34 @@ describe("changes in execute", () => {
 
   it("names an icon placed in a style that uses none, and finds nothing in a style that allows icons", async () => {
     const by = agent()
-    const iconIn = async (style: string) => {
-      const made = await by.call("execute", { script: `createDeck({ style: ${JSON.stringify(style)} })` })
+    const iconIn = async (stored?: string) => {
+      const made = await by.call("execute", { script: 'createDeck({ style: "house" })' })
       const { deck, slides } = made.fields as { deck: string; slides: string[] }
+      if (stored !== undefined) {
+        const decks = by.decks.decks as Map<unknown, doom.Doom>
+        const fold = decks.get(deck)!
+        const landing = doom.land(
+          fold,
+          [{ node: doom.deckNode(fold)!.id, prop: "theme", value: style(stored)!.theme }],
+          {
+            author: { kind: "person", id: "person" },
+            once: `old-picker-${stored}`,
+            measure: doom.measureWith({}),
+            starts,
+          },
+        )
+        if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+        decks.set(deck, landing.after)
+      }
       const landed = await by.call(
         "execute",
         edit(deck, [{ op: "insert", kind: "icon", parent: slides[0], icon: "star" }]),
       )
       return landed.fields as { problems: { code: string; note: string }[] }
     }
-    const consulting = await iconIn("consulting")
-    expect(consulting.problems).toMatchObject([{ code: "icon-off-style", style: "Consulting" }])
-    expect(consulting.problems[0]!.note).toContain("the Consulting style uses no icons; remove this icon")
+    const house = await iconIn()
+    expect(house.problems).toMatchObject([{ code: "icon-off-style", style: "House" }])
+    expect(house.problems[0]!.note).toContain("the House style uses no icons; remove this icon")
     expect((await iconIn("technical")).problems).toEqual([])
   })
 

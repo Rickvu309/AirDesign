@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { starts } from "@airdesign/doom/testing"
 import { blocks, formats, newDeckTheme, styles, variablesOf, type Need } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
@@ -41,6 +42,19 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
   }
 }
 
+export function storeTheme(decks: Map<unknown, doom.Doom>, deck: string, theme: doom.Theme, once: string) {
+  const fold = decks.get(deck)!
+  if (doom.sameValue(doom.deckOf(fold).theme, theme)) return
+  const landing = doom.land(fold, [{ node: doom.deckNode(fold)!.id, prop: "theme", value: theme }], {
+    author: { kind: "person", id: "person" },
+    once: `theme-${once}`,
+    measure: estimate,
+    starts,
+  })
+  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  decks.set(deck, landing.after)
+}
+
 const looks = styles.flatMap(({ id, theme, variants }) => [
   { id, label: id, variant: undefined, theme },
   ...variants.map(({ name, theme }) => ({ id, label: `${id}/${name}`, variant: name, theme })),
@@ -74,13 +88,10 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
       const setup = agent(size)
       let placedIn: { deck: string; slides: string[] }
       beforeAll(async () => {
-        const created = await setup.execute(`createDeck(${JSON.stringify({ format, style })})`)
+        const created = await setup.execute(`createDeck(${JSON.stringify({ format })})`)
         expect(created.ok, JSON.stringify(created.fields)).toBe(true)
         placedIn = created.fields as typeof placedIn
-        if (variant !== undefined) {
-          const chosen = await setup.execute(`variables(${JSON.stringify({ style, variant })})`, placedIn.deck)
-          expect(chosen.ok, JSON.stringify(chosen.fields)).toBe(true)
-        }
+        storeTheme(setup.decks as Map<unknown, doom.Doom>, placedIn.deck, theme, `${style}/${variant ?? ""}`)
       })
 
       it.for(listed)(

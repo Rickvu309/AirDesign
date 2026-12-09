@@ -127,7 +127,7 @@ export default async function drive(kit) {
     resourceDomains: csp.resourceDomains.map(ours),
   })
 
-  const createArgs = { script: 'createDeck({ name: "Trips 2026", style: "consulting" })' }
+  const createArgs = { script: 'createDeck({ name: "Trips 2026" })' }
   const created = await execute(chat, createArgs)
   const { deck } = created.structuredContent
   const shown = { arguments: createArgs, result: created }

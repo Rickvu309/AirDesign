@@ -1,7 +1,8 @@
-import { blocks } from "@airdesign/taste"
+import type * as doom from "@airdesign/doom"
+import { blocks, style } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
-import { agent } from "./testing/block-size.js"
+import { agent, storeTheme } from "./testing/block-size.js"
 
 function longerNames(name: string, suffix: string) {
   const defaults = Object.fromEntries(
@@ -32,8 +33,9 @@ it.each([
   "refuses an update to $name ($format) with the words insert refuses the same props with",
   async ({ name, format, suffix }) => {
     const by = agent(format === "wide" ? { w: 1920, h: 1080 } : { w: 1440, h: 1080 })
-    const { fields } = await by.execute(`createDeck(${JSON.stringify({ format, style: "consulting" })})`)
+    const { fields } = await by.execute(`createDeck(${JSON.stringify({ format })})`)
     const { deck, slides } = fields as { deck: string; slides: string[] }
+    storeTheme(by.decks as Map<unknown, doom.Doom>, deck, style("consulting")!.theme, "consulting")
     const props = longerNames(name, suffix)
     const at = { kind: "block", block: name, parent: slides[0], box: { x: 120, y: 280 } }
     const inserted = await by.execute(`insert(${JSON.stringify({ ...at, ...props })})`, deck)

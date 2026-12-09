@@ -1,4 +1,4 @@
-import { blocks } from "@airdesign/taste"
+import { blocks, formats, newDeckTheme, variablesOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -150,6 +150,8 @@ const upward: System = {
   ],
   path: [],
 }
+
+const bodyH = Number(variablesOf(newDeckTheme, formats[0]!.size)["layout.region.body.h"])
 
 describe("the architecture block", () => {
   for (const style of styles)
@@ -324,7 +326,7 @@ describe("the architecture block with zones", () => {
       expect(Math.abs(ink.y + ink.h / 2 - size.h / 2), "centred down").toBeLessThanOrEqual(2)
     }
     const wide = await clean("technical", blockScript("architecture", cloud))
-    expect(wide.size).toEqual({ w: 1680, h: 680 })
+    expect(wide.size).toEqual({ w: 1680, h: bodyH })
     centred(wide)
     expect(wide.ink.w / wide.size.w, "uses the body's width").toBeGreaterThanOrEqual(0.9)
     const small: Zoned = {
@@ -343,7 +345,7 @@ describe("the architecture block with zones", () => {
       `insert({ kind: "block", block: "architecture", parent: slide, ...${JSON.stringify(small)} })`,
     ].join("\n")
     const under = await clean("technical", lead)
-    expect(under.size.h, "takes the free area under the lead").toBeLessThan(680)
+    expect(under.size.h, "takes the free area under the lead").toBeLessThan(bodyH)
     centred(under)
   })
 
@@ -378,7 +380,9 @@ describe("the architecture block with zones", () => {
       links: [...cloud.links, { from: "Load balancer", to: "Refunds", over: "HTTP" }],
     }
     expect(await refused(blockScript("architecture", stacked))).toMatch(
-      /need \d+ px of height and it holds 680 px\. Over by \d+ px\..* Use shorter text or fewer items\. Let fewer links leave or reach one part, or split the system over two slides/,
+      new RegExp(
+        `need \\d+ px of height and it holds ${String(bodyH)} px\\. Over by \\d+ px\\..* Use shorter text or fewer items\\. Let fewer links leave or reach one part, or split the system over two slides`,
+      ),
     )
     const oneWord = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends" }, ...cloud.links.slice(1)] }
     expect(await refused(blockScript("architecture", oneWord))).toContain(
