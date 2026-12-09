@@ -39,7 +39,7 @@ describe("createServer", () => {
     const identity = {
       name: "app.airdesign/studio",
       title: "AirDesign",
-      version: "0.0.0",
+      version: "0.0.1",
       description: "Make and edit slide decks without doing the design work.",
       websiteUrl: "https://site.example",
       icons: [

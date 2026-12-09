@@ -103,6 +103,15 @@ describe("site metadata", () => {
     expect(headers).toContain("/sitemap.xml\n  Content-Type: application/xml; charset=utf-8")
   })
 
+  it("serves the MCP Registry's proof that the site owns its domain, as plain text", () => {
+    expect(siteFile("public/.well-known/mcp-registry-auth").toString("utf8")).toBe(
+      "v=MCPv1; k=ed25519; p=fdjnSVMOz/7k8pPCmSKWukT8XERXFCXXNr3PnOLoQ18=\n",
+    )
+    expect(siteFile("public/_headers").toString("utf8")).toContain(
+      "/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8",
+    )
+  })
+
   it("configures Astro with the canonical site origin", () => {
     const config = siteFile("astro.config.mjs").toString("utf8")
     expect(config).toContain(`site: "${siteOrigin}"`)
