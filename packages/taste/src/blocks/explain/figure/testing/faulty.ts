@@ -1,8 +1,14 @@
+import { looseRope, meshed, shortPinion } from "./hanging.js"
 import { type Scene, machines } from "./machines.js"
 
 type Raw = Readonly<Record<string, unknown>>
 type At = readonly [number, number, number]
-export type Faulty = { readonly name: string; readonly finds: readonly string[]; readonly scene: Scene }
+export type Faulty = {
+  readonly name: string
+  readonly finds: readonly string[]
+  readonly scene: Scene
+  readonly title?: string
+}
 export type Refused = { readonly name: string; readonly says: string; readonly scene: Scene }
 
 const nameOf = (part: Raw) => String(part.name)
@@ -104,6 +110,24 @@ export const restingFrames: Scene = moved(
 )
 
 export const faulty: readonly Faulty[] = [
+  {
+    name: "a car hung from a rope that stops 1 short of its sheave",
+    finds: ["figure-hanging"],
+    scene: looseRope,
+    title: "The counterweight balances the car, so the motor lifts less",
+  },
+  {
+    name: "a pinion 2 short of the wheel it turns",
+    finds: ["figure-near-miss"],
+    scene: shortPinion,
+    title: "The pinion turns the wheel three times slower",
+  },
+  {
+    name: "a title naming a motor no part is named for",
+    finds: ["figure-title-part"],
+    scene: meshed,
+    title: "The motor turns the pinion, and the pinion turns the wheel",
+  },
   {
     name: "stand cap lifted 0.4 off its turned column",
     finds: ["figure-hairline-gap"],

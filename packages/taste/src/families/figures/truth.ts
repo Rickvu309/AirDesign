@@ -1,0 +1,187 @@
+import type { Axis, Core, Work } from "./contact.js"
+import { figureFacts as f } from "./facts.js"
+import { partNouns } from "./nouns.js"
+import { type Found, type Sizes, amount, moveWords } from "./rest.js"
+import type { Scene } from "./scene.js"
+
+const axes = [0, 1, 2] as const
+
+const wordsOf = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/['’]s\b/g, "")
+    .split(/[^a-z]+/)
+    .filter(Boolean)
+
+function nounOf(word: string): string | undefined {
+  if (word === "teeth") return "tooth"
+  return [word, word.replace(/es$/, ""), word.replace(/s$/, "")].find((each) => partNouns.has(each))
+}
+
+function nounsIn(name: string): readonly string[] {
+  const words = wordsOf(name)
+  const joined = words.slice(1).map((word, at) => `${words[at]!}${word}`)
+  const split = words.flatMap((word) =>
+    Array.from({ length: Math.max(0, word.length - 1) }, (_, at) => [word.slice(0, at + 1), word.slice(at + 1)]).filter(
+      ([head, tail]) => partNouns.has(head!) && nounOf(tail!) !== undefined,
+    ),
+  )
+  return [...words, ...joined, ...split.flat()].flatMap((word) => nounOf(word) ?? [])
+}
+
+const titleNouns = (title: string) => new Set(wordsOf(title).flatMap((word) => nounOf(word) ?? []))
+
+const listed = (items: readonly string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)!}`
+
+const capital = (word: string) => `${word[0]!.toUpperCase()}${word.slice(1)}`
+
+export function titleProblems(scene: Scene, title: string): readonly Found[] {
+  const named = new Set([
+    ...scene.parts.flatMap((part) => [...nounsIn(part.name), part.kind]),
+    ...scene.pins.flatMap(({ label }) => nounsIn(label.split(/[:,;(]/)[0]!)),
+  ])
+  const missing = [...titleNouns(title)].filter((noun) => !named.has(noun))
+  if (missing.length === 0) return []
+  const one = missing.length === 1
+  return [
+    {
+      code: "figure-title-part",
+      says: `The title names ${listed(missing.map((noun) => `the ${noun}`))}, but no part or label is named for ${one ? "it" : "them"}, so the reader cannot find ${one ? "it" : "them"}. Draw ${one ? "it" : "each"} from its real parts and name one ${listed(missing.map((noun) => `"${capital(noun)}"`))}, or pin a label with that word on the part that is ${one ? "it" : "each"}.`,
+    },
+  ]
+}
+
+const gaps = (a: Core, b: Core) =>
+  axes.map((at) => {
+    const [low, high] = [b.bounds[at][0] - a.bounds[at][1], a.bounds[at][0] - b.bounds[at][1]]
+    return low > 0 ? low : high > 0 ? -high : 0
+  })
+
+function closing(scene: Scene, mover: Core, other: Core, sizes: Sizes) {
+  const apart = gaps(mover, other)
+  const axis = axes.reduce((best, at) => (Math.abs(apart[at]!) > Math.abs(apart[best]!) ? at : best), 0 as Axis)
+  const by = amount(Math.abs(apart[axis]!), sizes, "up")
+  return { by, move: moveWords(scene, [mover.name], axis, apart[axis]! > 0 ? 1 : -1, by) }
+}
+
+const width = (core: Core, axis: Axis) => core.bounds[axis][1] - core.bounds[axis][0]
+
+function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Sizes, tally: Work): readonly Found[] {
+  const { touch } = sizes
+  const floor = Math.min(...cores.map(({ bounds }) => bounds[2][0]))
+  const found: Found[] = []
+  const kinds = new Map(scene.parts.map((part) => [part.name, part.kind]))
+  cores.forEach((load, at) => {
+    tally.work += links[at]!.length + 1
+    if (
+      load.bounds[2][0] <= floor + touch ||
+      links[at]!.some((next) => cores[next]!.bounds[2][0] < load.bounds[2][0] - touch)
+    )
+      return
+    const hangers = links[at]!.filter((next) => {
+      const rope = cores[next]!
+      return (
+        Math.abs(rope.bounds[2][0] - load.bounds[2][1]) <= touch &&
+        width(rope, 2) >= f.slender * Math.max(width(rope, 0), width(rope, 1))
+      )
+    })
+    if (hangers.length === 0) return
+    tally.work += cores.length
+    const below = cores.some(
+      (other, index) =>
+        index !== at &&
+        other.bounds[2][1] <= load.bounds[2][0] + touch &&
+        [0, 1].every(
+          (axis) => other.bounds[axis]![0] < load.bounds[axis]![1] && load.bounds[axis]![0] < other.bounds[axis]![1],
+        ),
+    )
+    if (!below) return
+    for (const index of hangers) {
+      const rope = cores[index]!
+      const top = rope.bounds[2][1]
+      tally.work += links[index]!.length + cores.length
+      if (
+        links[index]!.some(
+          (next) => next !== at && cores[next]!.bounds[2][1] >= top - touch && cores[next]!.bounds[2][0] <= top + touch,
+        )
+      )
+        continue
+      const near = cores
+        .filter(
+          (other, each) =>
+            each !== at && each !== index && other.bounds[2][0] <= top + touch && other.bounds[2][1] >= top - touch,
+        )
+        .map((other) => ({ other, gap: Math.hypot(...gaps(rope, other)) }))
+        .filter(({ gap }) => gap > touch && gap <= sizes.near)
+        .toSorted((p, q) => p.gap - q.gap)[0]
+      const head = `"${load.name}" hangs from "${rope.name}", but nothing holds the top of "${rope.name}", so "${load.name}" hangs from nothing.`
+      const fix =
+        near === undefined || kinds.get(rope.name) === "pipe"
+          ? ` Run "${rope.name}" up until its top meets the part that carries it, such as a sheave, a beam or a hook, or rest "${load.name}" on a part below it.`
+          : (({ by, move }) =>
+              ` It stops ${by} short of "${near.other.name}". ${move}, so it meets "${near.other.name}".`)(
+              closing(scene, rope, near.other, sizes),
+            )
+      found.push({ code: "figure-hanging", says: `${head}${fix}` })
+    }
+  })
+  return found.slice(0, f.listed)
+}
+
+type Links = readonly (readonly number[])[]
+
+const places = new Set(
+  "left right front back top bottom inner outer upper lower near far middle centre center low high end".split(" "),
+)
+
+function nearMisses(
+  scene: Scene,
+  cores: readonly Core[],
+  links: Links,
+  sizes: Sizes,
+  title: string,
+  tally: Work,
+): readonly Found[] {
+  const nouns = titleNouns(title)
+  if (nouns.size < 2) return []
+  const named = cores.flatMap((core, at) => {
+    if (core.round === true) return []
+    const words = wordsOf(core.name).filter((word) => !places.has(word))
+    const [last, before] = [words.at(-1), words.at(-2)]
+    const heads =
+      last === undefined ? [] : [nounOf(last), before === undefined ? undefined : nounOf(`${before}${last}`)]
+    const mine = heads.filter((noun): noun is string => noun !== undefined && nouns.has(noun))
+    return mine.length === 0 ? [] : [{ at, mine }]
+  })
+  const found: Found[] = []
+  named.forEach((first, index) => {
+    for (const second of named.slice(index + 1)) {
+      tally.work += 1
+      if (found.length >= f.listed || links[first.at]!.includes(second.at)) continue
+      if (!first.mine.some((noun) => second.mine.some((other) => other !== noun))) continue
+      const [a, b] = [cores[first.at]!, cores[second.at]!]
+      const gap = Math.hypot(...gaps(a, b))
+      if (gap <= sizes.touch || gap > sizes.near) continue
+      const volume = (core: Core) => axes.reduce((product, axis) => product * width(core, axis), 1)
+      const [mover, other] = volume(a) <= volume(b) ? [a, b] : [b, a]
+      const { by, move } = closing(scene, mover, other, sizes)
+      found.push({
+        code: "figure-near-miss",
+        says: `"${mover.name}" stops ${by} short of "${other.name}", yet the title says they work together. ${move}, so they touch.`,
+      })
+    }
+  })
+  return found
+}
+
+export function truthProblems(
+  scene: Scene,
+  cores: readonly Core[],
+  links: Links,
+  sizes: Sizes,
+  title: string,
+  tally: Work,
+): readonly Found[] {
+  return [...hanging(scene, cores, links, sizes, tally), ...nearMisses(scene, cores, links, sizes, title, tally)]
+}

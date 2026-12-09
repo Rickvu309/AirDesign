@@ -53,6 +53,8 @@ export const figureFacts = counts({
   searchSteps: 48,
   touchLimit: 0.001,
   hairLimit: 0.02,
+  nearLimit: 0.03,
+  slender: 4,
   noise: 1e-4,
   fewestParts: 8,
   plainLimit: 0.9,
