@@ -36,6 +36,7 @@ export const jobEvidence = {
   ],
   "key-number": [
     "One figure and its benchmark or limits",
+    "The figure a title claims, beside its exhibit",
     "Several headline figures or status measures",
     "A latest value and earlier readings",
     "A share or count out of a whole",

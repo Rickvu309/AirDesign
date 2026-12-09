@@ -179,6 +179,7 @@ export const blockLoaders = {
     "financial-table": () => import("../blocks/prove/financial-table/block.js"),
     "forest-plot": () => import("../blocks/prove/forest-plot/block.js"),
     gauge: () => import("../blocks/prove/gauge/block.js"),
+    "headline-number": () => import("../blocks/prove/headline-number/block.js"),
     "heat-map": () => import("../blocks/prove/heat-map/block.js"),
     histogram: () => import("../blocks/prove/histogram/block.js"),
     kpi: () => import("../blocks/prove/kpi/block.js"),

@@ -13,6 +13,7 @@ export const bigNumber = definePart({
     size: choice(["regular", "medium", "small", "donut-centre"], "regular"),
     align: choice(aligns, "left"),
     figures: choice(["tabular", "default"], "tabular"),
+    on: choice(["page", "accent"], "page"),
   },
   variants: emphases,
   settings: {
@@ -23,7 +24,12 @@ export const bigNumber = definePart({
       "donut-centre": { style: "caption" },
     },
     figures: "tabular",
+    onAccent: { var: "background" },
   },
-  build: ({ size, figures: spacing, ...words }, { looks, figures }) =>
-    textLayer(words, { ...looks[size], ...(size !== "donut-centre" && spacing === "tabular" ? { figures } : {}) }),
+  build: ({ size, figures: spacing, on, ...words }, { looks, figures, onAccent }) =>
+    textLayer(words, {
+      ...looks[size],
+      ...(size !== "donut-centre" && spacing === "tabular" ? { figures } : {}),
+      ...(on === "accent" ? { color: onAccent } : {}),
+    }),
 })
