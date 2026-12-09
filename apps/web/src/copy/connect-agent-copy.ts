@@ -30,21 +30,6 @@ export function connectedOf(agent: string): string {
   return `${agent} is connected`
 }
 
-type CommandAgent = "claude-code" | "codex"
-
-export function commandOf(agent: CommandAgent, address: string): string {
-  switch (agent) {
-    case "claude-code":
-      return `claude mcp add --transport http --scope user airdesign ${address}\nclaude mcp login airdesign`
-    case "codex":
-      return `codex mcp add airdesign --url ${address}`
-  }
-}
-
-export function setupPromptOf(address: string): string {
-  return `Set up the AirDesign MCP server for all projects now: run \`agy mcp add --type http airdesign ${address}\` (without the CLI, set \`mcpServers.airdesign\` in \`~/.gemini/config/mcp_config.json\` with \`url\` set to that address). It uses browser OAuth with no API key or headers. Then tell me to open MCP Servers (or \`/mcp\`) and authenticate \`airdesign\`.`
-}
-
 type AddressWay = {
   kind: "address"
   id: string
@@ -54,7 +39,7 @@ type AddressWay = {
 
 type CommandWay = {
   kind: "command"
-  id: CommandAgent
+  id: "claude-code" | "codex"
   allow: string
 }
 
@@ -62,13 +47,6 @@ type PromptWay = {
   kind: "prompt"
   id: "antigravity"
   allow: string
-}
-
-export function runStepOf(way: CommandWay | PromptWay, name: string, address: string) {
-  const text = (line: string) => (address === "" ? "" : line)
-  return way.kind === "command"
-    ? { title: connectAgentCopy.commandStep, text: text(commandOf(way.id, address)), label: connectAgentCopy.copy }
-    : { title: promptStepOf(name), text: text(setupPromptOf(address)), label: connectAgentCopy.copyPrompt }
 }
 
 export type ConnectWay = (AddressWay | CommandWay | PromptWay) & {
@@ -104,7 +82,7 @@ export const connectChoices = [
         tab: "Claude Code",
         name: "Claude Code",
         kind: "command",
-        allow: "Your browser opens to sign in. If Claude Code is already open, restart it to see AirDesign.",
+        allow: "Your browser opens to sign in. If Claude Code is already open, restart it to use AirDesign.",
       },
     ],
   },

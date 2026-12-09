@@ -1,0 +1,10 @@
+---
+interface Props {
+  lines: readonly string[];
+}
+
+const { lines } = Astro.props;
+const shown = lines.map((line, index) => ({ words: line.split(" "), end: index < lines.length - 1 ? "\n" : "" }));
+---
+
+<pre class="install-lines">{shown.map(({ words, end }) => <><span class="install-line">{words.map((word, at) => <>{at > 0 ? " " : ""}<span class="whitespace-nowrap">{word}</span></>)}{end}</span></>)}</pre>

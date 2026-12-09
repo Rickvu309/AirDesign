@@ -1,5 +1,7 @@
+import { installLinesOf } from "@airdesign/catalog"
 import { expect, it } from "vitest"
-import { commandOf, connectChoices, setupPromptOf, type ConnectChoice } from "@/copy/connect-agent-copy"
+import { connectChoices, type ConnectChoice } from "@/copy/connect-agent-copy"
+import { commandOf, setupPromptOf } from "@/copy/connect-agent-lines"
 
 const choices: readonly ConnectChoice[] = connectChoices
 const ways = choices.flatMap((choice) => choice.ways)
@@ -40,16 +42,21 @@ it("gives Claude Code two terminal lines, adding the server for every project an
   expect(commandOf("claude-code", address)).toBe(
     `claude mcp add --transport http --scope user airdesign ${address}\nclaude mcp login airdesign`,
   )
-  expect(commandOf("claude-code", address)).not.toContain("&&")
 })
 
 it("gives Codex one terminal line, which signs in on its own", () => {
   expect(commandOf("codex", address)).toBe(`codex mcp add airdesign --url ${address}`)
 })
 
-it("tells a person with Claude Code already open to restart it", () => {
+it("tells a person with Claude Code already open to restart it to use AirDesign", () => {
   const claudeCode = ways.find((way) => way.id === "claude-code")
-  expect(claudeCode?.kind === "command" ? claudeCode.allow : "").toContain("restart")
+  expect(claudeCode?.kind === "command" ? claudeCode.allow : "").toContain("restart it to use AirDesign")
+})
+
+it("copies the same lines the install page and llms.txt show", () => {
+  expect(commandOf("claude-code", address)).toBe(installLinesOf("claude-code", address).join("\n"))
+  expect(commandOf("codex", address)).toBe(installLinesOf("codex", address).join("\n"))
+  expect(setupPromptOf(address)).toContain(installLinesOf("antigravity", address)[0])
 })
 
 it("gives Antigravity a one-shot setup prompt with its command, config fallback, browser OAuth note and sign-in step", () => {

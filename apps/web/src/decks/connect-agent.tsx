@@ -13,13 +13,14 @@ import {
 } from "@/components/ui/dialog"
 import {
   addStepOf,
+  promptStepOf,
   connectAgentCopy,
   connectChoices,
   connectedOf,
-  runStepOf,
   waitingOf,
   type ConnectWay,
 } from "@/copy/connect-agent-copy"
+import { commandOf, setupPromptOf } from "@/copy/connect-agent-lines"
 import { productCopy } from "@/copy/product-copy"
 import { AgentMark } from "@/decks/agent-mark"
 import { agentLabel, agentMark, type AgentListing, type ConnectedAgent } from "@/decks/connected-agent"
@@ -75,30 +76,55 @@ function Copied({
 
   const name = status === "copied" ? productCopy.done : status === "failed" ? connectAgentCopy.copyFailed : label
 
+  const button = (
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
+      disabled={text === ""}
+      aria-label={name}
+      title={name}
+      className={quietIcon}
+      onClick={() => void copy()}
+    >
+      <span className="grid">
+        <CopyIcon aria-hidden className={cn(swap, status === "copied" ? iconHidden : iconShown)} />
+        <CheckIcon aria-hidden className={cn(swap, status === "copied" ? iconShown : iconHidden)} />
+      </span>
+    </Button>
+  )
+
   return (
     <>
       <div
         className={cn(
-          "mt-2 flex gap-2 rounded-lg bg-muted py-1 pr-1 pl-3",
+          "mt-2 rounded-lg bg-muted py-1 pr-1 pl-3",
+          look === "command" ? "flow-root" : "flex gap-2",
           look === "address" ? "min-h-10 items-center" : "items-start",
         )}
       >
+        {look === "command" ? <span className="float-right ml-2">{button}</span> : null}
         <span
           ref={shown}
           className={cn(
             "min-w-0 flex-1 text-foreground",
             dense,
             look === "prompt" && "py-1.5 [overflow-wrap:anywhere]",
-            look === "command" && "flex flex-col gap-1.5 py-1.5 font-mono [overflow-wrap:anywhere]",
+            look === "command" && "block space-y-1.5 py-1.5 font-mono",
             look === "address" && "font-mono [overflow-wrap:break-word]",
           )}
         >
           {look === "prompt"
             ? text
             : look === "command"
-              ? text.split("\n").map((line) => (
-                  <span key={line} className="block pl-4 -indent-4">
-                    {line}
+              ? text.split("\n").map((line, index) => (
+                  <span key={index} className="block pl-4 -indent-4">
+                    {line.split(" ").map((word, at) => (
+                      <Fragment key={at}>
+                        {at > 0 ? " " : null}
+                        <span className="whitespace-nowrap">{word}</span>
+                      </Fragment>
+                    ))}
                   </span>
                 ))
               : text.split(/(?<=\/)(?!\/)/).map((part, index) => (
@@ -108,21 +134,7 @@ function Copied({
                   </Fragment>
                 ))}
         </span>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          disabled={text === ""}
-          aria-label={name}
-          title={name}
-          className={quietIcon}
-          onClick={() => void copy()}
-        >
-          <span className="grid">
-            <CopyIcon aria-hidden className={cn(swap, status === "copied" ? iconHidden : iconShown)} />
-            <CheckIcon aria-hidden className={cn(swap, status === "copied" ? iconShown : iconHidden)} />
-          </span>
-        </Button>
+        {look === "command" ? null : button}
       </div>
       <p role="status" className={cn(dense, "text-muted-foreground", status === "failed" && "mt-2")}>
         {status === "failed" ? connectAgentCopy.copyManually : ""}
@@ -145,10 +157,17 @@ function Step({ index, title, children }: { index: number; title: string; childr
   )
 }
 
+function runStepOf(way: Extract<ConnectWay, { kind: "command" | "prompt" }>, address: string) {
+  const text = (line: string) => (address === "" ? "" : line)
+  return way.kind === "command"
+    ? { title: connectAgentCopy.commandStep, text: text(commandOf(way.id, address)), label: connectAgentCopy.copy }
+    : { title: promptStepOf(way.name), text: text(setupPromptOf(address)), label: connectAgentCopy.copyPrompt }
+}
+
 function Steps({ way, address }: { way: ConnectWay; address: string }) {
   const hint = cn(dense, "mt-0.5 text-muted-foreground")
   if (way.kind !== "address") {
-    const run = runStepOf(way, way.name, address)
+    const run = runStepOf(way, address)
     return (
       <ol className="mt-5 flex flex-col gap-5">
         <Step index={1} title={run.title}>

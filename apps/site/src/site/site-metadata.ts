@@ -14,7 +14,7 @@ export const socialCard = {
 
 const organizationLogo = `${siteOrigin}/apple-touch-icon.png`
 
-export type SiteRoute = "/" | "/sign-in" | "/sign-in/check" | "/sign-in/expired" | "/privacy" | "/terms"
+export type SiteRoute = "/" | "/sign-in" | "/sign-in/check" | "/sign-in/expired" | "/privacy" | "/terms" | "/mcp"
 
 export type PageMetadata = {
   readonly route: SiteRoute
@@ -68,6 +68,13 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     indexable: true,
     title: "Terms of Service · AirDesign",
     description: "Terms of Service for using AirDesign, Aira, and connected MCP agents.",
+  },
+  "/mcp": {
+    route: "/mcp",
+    indexable: true,
+    title: "Install the AirDesign MCP server for Claude Code and Codex",
+    description:
+      "Connect Claude Code, Codex, Antigravity or any MCP agent to AirDesign. A remote server over HTTP with browser sign-in and no API key.",
   },
 }
 

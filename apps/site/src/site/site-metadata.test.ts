@@ -24,7 +24,7 @@ describe("site metadata", () => {
 
   it("keeps titles and descriptions concise and unique across indexable routes", () => {
     const routes = indexableRoutes()
-    expect(routes).toEqual(["/", "/sign-in", "/privacy", "/terms"])
+    expect(routes).toEqual(["/", "/sign-in", "/privacy", "/terms", "/mcp"])
 
     const titles = new Set<string>()
     const descriptions = new Set<string>()
@@ -69,6 +69,7 @@ describe("site metadata", () => {
     expect(xml).toContain("<loc>https://airdesign.app/sign-in/</loc>")
     expect(xml).toContain("<loc>https://airdesign.app/privacy/</loc>")
     expect(xml).toContain("<loc>https://airdesign.app/terms/</loc>")
+    expect(xml).toContain("<loc>https://airdesign.app/mcp/</loc>")
     expect(xml).not.toContain("/sign-in/check")
     expect(xml).not.toContain("/sign-in/expired")
   })
@@ -101,6 +102,7 @@ describe("site metadata", () => {
     expect(headers).toContain(`${socialCard.path}\n  Content-Type: image/png`)
     expect(headers).toContain("/robots.txt\n  Content-Type: text/plain; charset=utf-8")
     expect(headers).toContain("/sitemap.xml\n  Content-Type: application/xml; charset=utf-8")
+    expect(headers).toContain("/llms.txt\n  Content-Type: text/plain; charset=utf-8")
   })
 
   it("serves the MCP Registry's proof that the site owns its domain, as plain text", () => {
