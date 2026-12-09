@@ -1,7 +1,7 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:0b0436886f4a53bf3e9c8bda4dae808dad57dd839e4e0131cd8bd9278043286b",
+  "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
   "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
   "judge": {
     "vendor": "anthropic",
@@ -9,216 +9,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "consulting": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "editorial": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "midnight": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "neutral": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f",
-    "technical": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f"
+    "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
   },
   "answers": {
-    "clinical": {
+    "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A recognisable hand pump: bolted base plate, upright barrel cylinder under a square head block, piston rod, long lever with a ball-ended grip, inlet and outlet pipes."
+        "evidence": "A recognisable hand water pump made of distinct parts: bolted base plate, cylindrical barrel with square head block, piston rod with clevis, long lever with ball handle, two uprights, a dial gauge, a curved inlet pipe and a bent spout pipe."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the lever beam is filled light blue with a bright blue outline; the cylinder, posts, pipes and base all stay white and pale grey."
+        "evidence": "Only the long lever bar is filled pale blue with a bright blue outline; the barrel, base plate, uprights, pipes and gauge are all drawn in white and light grey."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The outlet box on the base hides the lower flange of the cylinder, and the head block covers the top of the barrel; no hidden back edges are drawn through."
+        "evidence": "The barrel hides the base plate behind it, the outlet box covers the barrel's bottom flange, and the lever crosses in front of the uprights with no hidden back edges showing through any part."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "The base plate top is near white while its front rim is grey; the barrel darkens toward its right side, matching the right faces of the head block and outlet box."
+        "evidence": "Tops of the head block, outlet box and base plate are near-white while their front and side faces are a consistent light grey, and the barrel is shaded the same way from one side."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric projection: the base plate edges, head block edges and lever sides stay parallel, and the far-left posts are drawn at the same scale as the near outlet pipe."
+        "evidence": "Drawn in isometric: the base plate edges, the lever's long edges and the outlet box edges stay parallel, and the front bolts and far bolts on the plate are the same size."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "The inlet pipe ends in a flared foot on the base, the gauge stem ends in the head block, and there are no labels or leaders inside the drawing; text sits only above it."
+        "evidence": "Every line closes on a part: the spout pipe ends in a nozzle, the inlet pipe ends in a flared foot on the plate, uprights meet the plate and the lever; there are no labels or leader lines inside the drawing, the text sits above it."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the pump is shown assembled, with the lever pinned to the post and the rod entering the head block."
+        "evidence": "The figure is not drawn taken apart: the pump is shown fully assembled, with the piston rod clevis pinned to the lever and the barrel seated on the bolted base plate."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title and mid-grey subtitle sit on a plain white background, both well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Shows a working hand pump built from parts: two tall posts, a pivoting lever, a rod guide block, a pressure gauge on a stem, the pump barrel and a bent spout pipe."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever is the single blue-tinted part, from the pivot at the post top to where it meets the white grip; every other part is greyscale."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The front plate of the lever clevis overlaps the blue beam while the rear plate sits behind it, and the left inlet pipe passes in front of the rear upright without the post showing through."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Light comes from the upper left: the head block top is the lightest face, its right side mid-grey, and the cylinder flange and pipes carry the same right-side shadow."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The two vertical posts and the piston rod run exactly parallel, and the lever's top and bottom edges keep one slope from pivot to grip with no foreshortening."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Each outline closes on a part: the lever ends at the grip ferrule, the posts end on the base plate, and the drawing holds no callout text or leader lines."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: instead the barrel stands seated on its round base flange and the blue lever stays pinned into the rod clevis."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline about the 90 mm piston stroke is dark navy on white and the grey caption line is still clearly legible against white, above AA."
-      }
-    },
-    "editorial": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A single pump object, with bolt heads on the four base corners, a round dial gauge, a cylindrical barrel and a lever ending in a round knob."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Attention goes to the blue lever bar; the grey pump body, gauge and spout recede, so the lever is the only highlighted part."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The cylinder hides the base plate behind it, and the spout pipe drops in front of the base rim with the rim interrupted behind it; no see-through edges."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Every right-facing face is the same light grey (outlet box, head block, base rim) and every top is whiter, so one light shades the whole pump."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The rectangular base plate keeps opposite edges parallel, and the head block and outlet box are drawn to the same isometric axes and scale."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The bent spout pipe meets the outlet box and ends in a nozzle, the rod meets its guide block; nothing stops in mid-air and no text is placed on the figure."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "This drawing is not taken apart; it shows the whole pump together, with the gauge stem plugged into the head block and the bent spout fixed to the outlet box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold headline and slate-grey subhead on a white slide, both readable well beyond the AA minimum."
-      }
-    },
-    "midnight": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "The figure is a real hand pump assembly: base plate, barrel, square cap block, piston rod, lever on twin posts, gauge and bent pipes, each a distinct part."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Only the lever carries colour, a translucent blue fill with a blue outline; the rest of the pump stays white and grey (the slide shows a white background, not a dark midnight one)."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The cap block covers the barrel top and the rod stub, and the outlet box masks part of the barrel's base flange; no hidden lines show through."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The barrel is lighter on its left and shaded on its right, like the posts and pipes, and the base top reads brighter than its edge."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Drawn in parallel projection: the base corners, the cap block and the outlet box share the same three axis directions with no convergence."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The upright posts rise from the base and meet the lever pivot, the bottom pipe ends in a nozzle cap; no leaders or words sit inside the drawing."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "The pump is not taken apart; the lever, rod, cap block and barrel are shown joined together in working position."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "This slide renders the title in near-black and the subtitle in grey on white, so both clear 4.5:1."
-      }
-    },
-    "neutral": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Clearly a lever-operated water pump, with the grip, lever, clevis, rod, barrel, inlet pipe with a flared foot and outlet spout drawn as separate pieces."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The blue lever is the one standout; the gauge dial, the barrel and the bolted base are rendered in quiet light greys."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "Where the lever crosses the rear post near the pivot, the beam sits in front, and the inlet pipe bend hides the post section behind it."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The upper faces of the cap block, outlet box and base read whitest; their right-hand faces share one grey, and the barrel has a darker right band."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Vertical members (posts, gauge stem, rod, spout drop) stay parallel, and the lever, which slopes down to the right, keeps a constant width."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The lever grip ends in a round knob and the inlet foot rests on the base plate; there are no floating strokes and no annotations inside the figure."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No part is drawn taken apart: the piston rod rises straight out of the square cap into the clevis under the lever, and the inlet pipe's flared foot sits on the base."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The heading's heavy dark type and the regular grey description both sit on white with comfortable AA contrast."
-      }
-    },
-    "technical": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A real pump mechanism, not abstract tiles: the rod guide block, lever clevis, dial gauge, bolted base and cylinder all read as machined parts."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever bar is singled out in blue; the cylinder, posts and pipes keep neutral white-to-grey tones."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The rod guide block sits in front of the rod, the cylinder occludes the rear post's foot, and the spout pipe hides the base edge behind it."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "One light from the upper left: the rounded grip and the pipe bends are lit on the left, and the box faces that face right share one grey tone."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "Same-direction edges stay parallel across the drawing, e.g. the base front edge, the outlet box front edge and the cap block front edge share one slope."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "The gauge sits on its stem, the stem enters the cap block, and the spout ends at a nozzle; the only text is the title block above the figure."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No taken-apart groups: the pump is shown as one assembled unit with the lever attached at the post-top pivot."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The title is dark and bold, and the descriptive line in medium grey, both on pure white, both above the 4.5:1 threshold."
+        "evidence": "The bold title is near-black navy on white and the subtitle is a mid-dark slate grey on white, both clearly readable well above AA contrast."
       }
     }
   },
