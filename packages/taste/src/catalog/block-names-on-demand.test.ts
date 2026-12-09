@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it, vi } from "vitest"
 
 import shipped from "../../files/blocks/names.json" with { type: "json" }
-import { placementRules, startContent, startRules, styles } from "../index.js"
+import { placementRules, refitBlocks, startContent, startRules, styles, variablesOf } from "../index.js"
+import { measure } from "../testing/hand-edits.js"
 import * as onDemand from "./block-names-on-demand.js"
 import { blockLoaders, bundledBlocks } from "./block-loaders.js"
 
@@ -34,6 +35,45 @@ describe("the browser's block catalog", () => {
   it("draws slide starts before any block loads", () => {
     expect(onDemand.unloadedBlocks(["table"])).toEqual([])
     expect(startContent(look).grid).toHaveLength(1)
+  })
+
+  it("moves every block whose code has not loaded, and needs its code only for a new size", async () => {
+    await onDemand.loadBlocks(["pie"])
+    const tree = (await import("./index.js")).block("pie", {}, look)
+    const fold = doom.doomFromTree({ ...look, slides: [{ children: [tree] }] }).doom
+    const root = doom.childrenOf(fold, doom.slidesOf(fold)[0]!.id)[0]!
+    const origin = doom.propOf(root, "origin")!
+    const box = doom.propOf(root, "box")!
+    const unloaded = names.filter((name) => onDemand.unloadedBlocks([name]).length === 1)
+    expect(unloaded).toContain("figure")
+    const landed = (block: string, value: typeof box) => {
+      const renamed = doom.applyEdit(fold, {
+        once: "rename",
+        author: { kind: "person", id: "test" },
+        writes: [{ node: root.id, prop: "origin", value: { ...origin, block } }],
+        rev: doom.rev(fold.rev + 1),
+      })
+      if (doom.isRefusal(renamed)) throw new Error(JSON.stringify(renamed))
+      return doom.land(renamed, [{ node: root.id, prop: "box", value }], {
+        author: { kind: "person", id: "test" },
+        once: `${block}-${String(value.x)}-${String(value.w)}`,
+        measure,
+        starts: startRules,
+        variables: variablesOf,
+        refit: refitBlocks,
+      })
+    }
+    const moved = unloaded.filter((block) => {
+      try {
+        const landing = landed(block, { ...box, x: box.x + 10, y: box.y + 20 })
+        return !doom.isRefusal(landing) && doom.propOf(landing.after.nodes.get(root.id), "box")?.x === box.x + 10
+      } catch {
+        return false
+      }
+    })
+    expect(moved).toEqual(unloaded)
+    expect(onDemand.unloadedBlocks(unloaded)).toEqual(unloaded)
+    expect(() => landed("figure", { ...box, w: box.w - 100 })).toThrow("The figure block has not loaded yet")
   })
 
   it("refuses a style switch over a block that has not loaded, rather than skipping it", async () => {
