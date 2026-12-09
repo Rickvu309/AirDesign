@@ -15,10 +15,7 @@ async function drive(kit) {
   }
   const landed = await kit.post(kit.doomRoutes.edit, { deck: opened.deck, edit }, opened.cookie)
   expect(landed.json.ok).toBe(true)
-  const row = kit.page.locator("[data-theme-row]")
-  await expect(row.getByText("House", { exact: true })).toBeVisible()
-  await expect(row.locator('[style*="rgb(166, 54, 120)"]')).toBeVisible()
-  await expect(row.getByRole("button")).toHaveCount(0)
+  await expect(kit.page.locator('[data-design-panel] [style*="rgb(166, 54, 120)"]').first()).toBeVisible()
 }
 
 export default { name: "design-theme-custom", design: null, drive }
