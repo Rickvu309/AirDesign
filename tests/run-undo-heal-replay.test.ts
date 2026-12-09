@@ -1,7 +1,6 @@
 import { callTool } from "@airdesign/agent"
 import { memoryDecks } from "@airdesign/agent/testing/evals"
 import * as doom from "@airdesign/doom"
-import { applyValuing } from "@airdesign/doom/testing"
 import { placementRules, startRules, style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { topics } from "../tooling/specs/check-specs.mjs"
@@ -57,7 +56,7 @@ function world() {
   const fold = () => host.decks.get(key!)!
   const byPerson = (writes: readonly doom.Write[], once: string) => {
     const edit = { once, author: person, writes, readBase: fold().rev }
-    host.decks.set(key!, must(applyValuing(fold(), { ...edit, rev: doom.rev(fold().rev + 1) })))
+    host.decks.set(key!, must(doom.applyEdit(fold(), { ...edit, rev: doom.rev(fold().rev + 1) })))
   }
   const landed = (writes: readonly doom.Write[], once: string, author: doom.Author, phase?: "start") =>
     must(
@@ -85,7 +84,9 @@ function world() {
     }
     if (action === "Value") {
       const value = { node: deckNode, prop: "values.radius.card" as never, value: own }
-      const held = must(applyValuing(fold(), { once, author: person, writes: [value], rev: doom.rev(fold().rev + 1) }))
+      const held = must(
+        doom.applyEdit(fold(), { once, author: person, writes: [value], rev: doom.rev(fold().rev + 1) }),
+      )
       const { theme, size, values } = doom.deckOf(held)
       return byPerson([value, ...doom.reboundWrites(held, variablesOf(theme, size, values))], once)
     }

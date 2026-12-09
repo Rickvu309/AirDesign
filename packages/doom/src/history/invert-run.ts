@@ -13,7 +13,7 @@ import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/ind
 import { entryOf, isDefinitionWriteKey, isValueWriteKey, valueOf } from "../model/index.js"
 import { handFieldOf, isHandWriteKey } from "../model/index.js"
 import { pinnedSince } from "./definition-rules.js"
-import { runBoundBack } from "./bound-in-fold.js"
+import { followingLook, runBoundBack } from "./bound-in-fold.js"
 import type { Bound } from "../model/index.js"
 
 export type Replaced = {
@@ -235,7 +235,14 @@ export function invertRun(
     }
   }
   chosen.reverse()
-  return settle(now, chosen, kept, [...restored.values(), ...boundsBack(now, chosen, mine)], started, mine)
+  const bounds = boundsBack(now, chosen, mine)
+  const after = new Map(bounds.map(({ cell, value }) => [cell.node, value as Bound | null]))
+  const followed = [...restored.values()].map((each) =>
+    each.cell.key === "parent"
+      ? each
+      : { ...each, value: followingLook(now, each.cell.node, each.cell.key, each.value, after.get(each.cell.node)) },
+  )
+  return settle(now, chosen, kept, [...followed, ...bounds], started, mine)
 }
 
 function boundsBack(now: Doom, edits: readonly RunEdit[], mine: ReadonlySet<Rev>): readonly Restore[] {

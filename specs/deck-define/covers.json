@@ -11,13 +11,13 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["settleDefinitions"],
       "digest": "f7823b83faef",
-      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+      "blob": "4b22fc62790954b9d7bb6fd32ba7de1440315091"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun"],
-      "digest": "0888b501e7d9",
-      "blob": "73b0d1a3249073f456ba872f54be14cfa5fd70e8"
+      "digest": "7e6db2cb7c14",
+      "blob": "fbfb2c9a09f52f50532f644e6655257ba619c7a8"
     },
     {
       "file": "packages/agent/src/deck-define.ts",
@@ -29,7 +29,7 @@
       "file": "packages/doom/src/intents/intent-copy.ts",
       "names": ["compileDefine"],
       "digest": "7d2da326c3ac",
-      "blob": "97c1068840619f2fca9cf0f89e77e8093ed52082"
+      "blob": "89a6747576b72762d002c27ca9e7c0ed58df72fe"
     }
   ]
 }

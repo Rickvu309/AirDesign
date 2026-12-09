@@ -1,4 +1,4 @@
-export const mixes = ["blocks", "plain"] as const
+export const mixes = ["blocks", "plain", "values"] as const
 
 export type Mix = (typeof mixes)[number]
 
@@ -52,6 +52,8 @@ export const operations = [
   "agent call look then data",
   "agent place saved block",
   "agent save block",
+  "agent sets values",
+  "agent clears values",
 ] as const
 
 export type Operation = (typeof operations)[number]
@@ -61,3 +63,5 @@ export const plainKinds = plainActs.length
 export const blockKinds = blockActs.length
 
 export const agentKinds = agentActs.length
+
+export const valuesAgentKinds = agentKinds + 1

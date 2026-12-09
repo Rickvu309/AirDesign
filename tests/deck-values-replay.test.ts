@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { applyValuing, invert } from "@airdesign/doom/testing"
+import { invert } from "@airdesign/doom/testing"
 import { healEdit } from "@airdesign/live"
 import { placementRules, startRules, style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
@@ -79,10 +79,10 @@ function must<T>(made: T | doom.Refusal): T {
 }
 
 const landedOn = (fold: doom.Doom, edit: doom.Edit) =>
-  must(applyValuing(fold, { ...edit, rev: doom.rev(fold.rev + 1) }))
+  must(doom.applyEdit(fold, { ...edit, rev: doom.rev(fold.rev + 1) }))
 
 function withRebound(fold: doom.Doom, writes: readonly doom.Write[], only?: ReadonlySet<doom.NodeId>) {
-  const held = must(applyValuing(fold, { once: "probe", author: agent, writes, rev: doom.rev(fold.rev + 1) }))
+  const held = must(doom.applyEdit(fold, { once: "probe", author: agent, writes, rev: doom.rev(fold.rev + 1) }))
   const { theme, size, values } = doom.deckOf(held)
   const rebound = doom.reboundWrites(held, resolved(theme, size, values), only)
   const stamped = doom.onTop(held, { once: "probe", author: agent, writes: rebound }).writes

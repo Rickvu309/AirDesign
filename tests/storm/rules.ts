@@ -1,4 +1,6 @@
 import * as doom from "@airdesign/doom"
+import { fieldOf, followingLook } from "./look-followed.js"
+import { cellsOf } from "./value-cells.js"
 import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
 import { placedOf, plain } from "./placed-of.js"
 import { boundsBack } from "./bounds-back.js"
@@ -129,8 +131,8 @@ export function skippedMoves(before: doom.Doom, undoWrites: readonly doom.Write[
 
 export function* strayChanges(before: doom.Doom, after: doom.Doom, written: ReadonlySet<string>): Generator<Miss> {
   for (const node of new Set([...before.nodes.keys(), ...after.nodes.keys()])) {
-    const was = (before.nodes.get(node) ?? {}) as Record<string, unknown>
-    const now = (after.nodes.get(node) ?? {}) as Record<string, unknown>
+    const was = cellsOf(before.nodes.get(node))
+    const now = cellsOf(after.nodes.get(node))
     const moved = written.has(`${node}/parent`)
     for (const prop of new Set([...Object.keys(was), ...Object.keys(now)])) {
       if (prop === "rev" || prop === "id" || written.has(`${node}/${prop}`)) continue
@@ -232,7 +234,7 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
         })
         continue
       }
-      const wanted = back(prop) ? was[prop] : then[prop]
+      const wanted = followingLook(after, node, prop, back(prop) ? was[prop] : then[prop])
       if (prop === "origin" && now[prop] === undefined && goneLink(after, wanted)) continue
       const differs = cellDiff(node, prop, wanted, now[prop], frames.size > 1)
       if (differs !== undefined) yield differs
@@ -427,14 +429,6 @@ export function handOverwritten(
 }
 
 type Bindings = Readonly<Record<string, string>>
-
-const fieldOf = (value: unknown, field: string): unknown =>
-  field
-    .split(".")
-    .reduce<unknown>(
-      (at, key) => (typeof at === "object" && at !== null ? (at as Record<string, unknown>)[key] : undefined),
-      value,
-    )
 
 export function unbound(
   before: doom.Doom,

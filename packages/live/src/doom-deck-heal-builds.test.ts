@@ -50,7 +50,7 @@ it("two tabs on builds whose style gives a different card radius each heal once 
   })
   const other = (await import("./doom-deck-open.js")).openDoomDeck
   vi.doUnmock("@airdesign/taste")
-  const memory = memoryDoomRemote(stale, undefined, { values: true })
+  const memory = memoryDoomRemote(stale)
   const made = await memory.create({ deck: "replay" })
   if (!made.ok) throw new Error(JSON.stringify(made))
   const sent: string[] = []

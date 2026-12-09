@@ -151,6 +151,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "broken-word":
       return `${node}: "${problem.word}" breaks across two lines; give the box room for its longest word or use fewer words.`
     case "off-scale":
+      if ("corner" in problem)
+        return `${node}: radius ${String(problem.corner)} is off the deck's corner scale; the nearest is ${String(problem.to)}.`
       return `${node}: size ${String(problem.size)} is off the deck's type scale; the nearest text style is ${problem.style} (${String(problem.to)}).`
     case "off-palette":
       return `${node}: ${problem.color} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${doom.deckOf(fold).theme.colors[problem.to]}).`

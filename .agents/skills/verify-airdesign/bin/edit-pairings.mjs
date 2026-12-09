@@ -55,6 +55,14 @@ export function faultsOf(scenario, result, S) {
     const bound = S.doom.propOf(node, "bound") ?? {}
     if (each.bound !== undefined && !(each.bound in bound))
       faults.push(`${each.node} lost its ${each.bound} style link (bound ${JSON.stringify(bound)})`)
+    if (each.follows !== undefined) {
+      const { theme, size, values } = S.doom.deckOf(result.end.fold)
+      const name = bound[each.follows]
+      const wanted = name === undefined ? undefined : S.taste.variablesOf(theme, size, values)[name]
+      const held = S.doom.propOf(node, each.follows)
+      if (held !== wanted)
+        faults.push(`${each.node} ${each.follows} is ${String(held)}, not the deck's ${String(name)} ${String(wanted)}`)
+    }
   }
   return faults
 }

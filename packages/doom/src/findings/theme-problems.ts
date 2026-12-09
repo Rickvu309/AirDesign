@@ -4,10 +4,11 @@ import type { NodeId } from "../model/index.js"
 import { type Color, type ColorVar, type Hex, type Paint, colorVars, paletteColorVars } from "../model/index.js"
 import { type Text, type TextStyleName, textStyleNames } from "../model/index.js"
 import { familyOf } from "../model/index.js"
-import type { Theme } from "../model/index.js"
+import type { Theme, Variables } from "../model/index.js"
 
 export type ThemeProblem = { readonly node: NodeId } & (
   | { readonly code: "off-scale"; readonly size: number; readonly style: TextStyleName; readonly to: number }
+  | { readonly code: "off-scale"; readonly corner: number; readonly to: number }
   | { readonly code: "off-palette"; readonly color: Hex; readonly to: ColorVar }
   | { readonly code: "off-font"; readonly font: string; readonly to: readonly string[] }
 )
@@ -65,12 +66,27 @@ function colorsOf(write: Write): readonly Placed[] {
   return []
 }
 
-export function themeProblems(after: Doom, writes: readonly Write[]): readonly ThemeProblem[] {
+const corner = /^(radius\.|part\..*radius$)/
+
+const cornersOf = (variables: Variables): readonly number[] => [
+  ...new Set(
+    Object.entries(variables).flatMap(([name, value]) =>
+      corner.test(name) && typeof value === "number" ? [value] : [],
+    ),
+  ),
+]
+
+const nearest = (scale: readonly number[], value: number) =>
+  scale.reduce((best, each) => (Math.abs(each - value) < Math.abs(best - value) ? each : best))
+
+export function themeProblems(after: Doom, writes: readonly Write[], variables?: Variables): readonly ThemeProblem[] {
   const deck = deckNode(after)
   const theme = deck === undefined ? undefined : propOf(deck, "theme")
   if (theme === undefined) return []
   const scale = new Set(textStyleNames.map((name) => theme.textStyles[name].size))
-  const palette = new Set(colorVars.map((name) => theme.colors[name].toLowerCase()))
+  const own = Object.values(propOf(deck, "values") ?? {}).filter((value) => typeof value === "string")
+  const palette = new Set([...colorVars.map((name) => theme.colors[name]), ...own].map((color) => color.toLowerCase()))
+  const corners = variables === undefined ? [] : cornersOf(variables)
   const families = new Set([theme.fonts.heading, theme.fonts.body])
   const ownFamilies = new Set([...families].map(familyOf))
   const found = new Map<string, ThemeProblem>()
@@ -86,6 +102,9 @@ export function themeProblems(after: Doom, writes: readonly Write[]): readonly T
   for (const write of writes) {
     const { node, prop, value } = write
     const bound = propOf(after.nodes.get(node), "bound") ?? {}
+    if (prop === "radius" && typeof value === "number" && value > 0 && bound.radius === undefined)
+      if (corners.length > 0 && !corners.includes(value))
+        keep(`${node}|radius`, { code: "off-scale", node, corner: value, to: nearest(corners, value) })
     for (const { color, field } of colorsOf(write))
       if (typeof color === "string" && !palette.has(color.toLowerCase()) && bound[field] === undefined) {
         keep(`${node}|${color}`, { code: "off-palette", node, color, to: nearestColor(theme, color) })

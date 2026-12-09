@@ -1,6 +1,7 @@
 import { applyEdit } from "../history/index.js"
 import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../model/index.js"
 import { type Author, type Doom, type Node, type Write, emptyDoom } from "../model/index.js"
+import { type DeckValues, valueCells } from "../model/index.js"
 import { type NodeId, readNodeId, rev } from "../model/index.js"
 import type { ProblemRules } from "../findings/index.js"
 import { limits } from "../model/index.js"
@@ -346,7 +347,7 @@ export const redactionRules = {
   bound: boundRule,
   hand: "drop",
   definitions: "drop",
-  values: "drop",
+  values: "keep",
 } as const satisfies { readonly [K in PropName]: FieldRule }
 
 function redactedValue(field: Field, prop: string, value: unknown): unknown {
@@ -428,7 +429,8 @@ function writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): readonly Wri
     for (const [prop, value] of fields) {
       if (value === undefined && !(prop === "name" && node.type === "deck")) continue
       const redacted = redactedValue(field, prop, value)
-      if (redacted !== undefined) writes.push({ node: node.id, prop: prop as Write["prop"], value: redacted })
+      if (redacted !== undefined && prop === "values") writes.push(...valueCells(node.id, redacted as DeckValues))
+      else if (redacted !== undefined) writes.push({ node: node.id, prop: prop as Write["prop"], value: redacted })
     }
   }
   return writes

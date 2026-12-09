@@ -258,7 +258,7 @@ function write(
   }
   if (key === "hand") return refuse("shape", id, key)
   if (isValueWriteKey(key)) {
-    const values = valuesAfter(node, key, value, known.values === true, id)
+    const values = valuesAfter(node, key, value, id)
     if (isRefusal(values)) return values
     setProp(work, node, "values", values, landed.rev)
     stampOne(work, id, key, landed.rev)
@@ -322,7 +322,6 @@ export type Known = {
   readonly deck: () => boolean
   readonly partial?: true
   readonly freeing?: true
-  readonly values?: true
   readonly marks?: true
   readonly scratch?: true
 }

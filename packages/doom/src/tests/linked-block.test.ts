@@ -255,4 +255,28 @@ describe("an edit lands with the detaches the deck it lands on calls for", () =>
     ]
     for (const edit of kept) expect(completedEdit(doom, edit)).toBe(edit)
   })
+
+  it("lands a write that brings a bound field to the deck's look as sent, and detaches one that changes more than the bound field", () => {
+    const { doom, root, value } = placedBlock()
+    const box = propOf(doom.nodes.get(value), "box")!
+    const tie: Write = { node: value, prop: "bound", value: { "box.w": "layout.region.body.w" } }
+    expect(completedEdit(doom, sent([tie])).writes).toEqual([tie])
+    const following = {
+      ...doom,
+      nodes: new Map(doom.nodes).set(value, {
+        ...doom.nodes.get(value)!,
+        bound: { "box.w": "layout.region.body.w" },
+      } as never),
+    } as Doom
+    const rebound = sent([{ node: value, prop: "box", value: { ...box, w: box.w + 40 } }])
+    expect(completedEdit(following, rebound)).toBe(rebound)
+    const moved: Write = { node: value, prop: "box", value: { ...box, w: box.w + 40, x: box.x + 10 } }
+    expect(completedEdit(following, sent([moved])).writes).toEqual([moved, detached(root)])
+    const fresh = nodeId("z:1")
+    const placed = sent([
+      { node: fresh, prop: "box", value: box },
+      { node: fresh, prop: "bound", value: { "box.w": "layout.region.body.w" } },
+    ])
+    expect(completedEdit(following, placed)).toBe(placed)
+  })
 })

@@ -8,6 +8,7 @@ import { designCopy } from "@/copy/design-copy"
 import { cn } from "@/lib/class-names"
 import { useServedFaces } from "@/design/served-faces"
 import { DesignSection } from "./design-sections"
+import { OwnValues } from "./own-values"
 
 const [house] = offeredStyles
 const thumbnailAccents = ["accent1", "accent2", "accent3"] as const
@@ -53,10 +54,14 @@ export function ThemePicker({
   theme,
   loading,
   onChoose,
+  values,
+  onClearValues,
 }: {
   readonly theme: doom.Theme
   readonly loading: boolean
   readonly onChoose: (id: string) => void
+  readonly values: doom.DeckValues | undefined
+  readonly onClearValues: () => void
 }) {
   useServedFaces()
   const madeFrom = (styleOf(theme) ?? baseStyleOf(theme))?.style
@@ -87,6 +92,7 @@ export function ThemePicker({
       <p id={pendingId} role="status" className="mt-1.5 text-xs text-muted-foreground empty:sr-only">
         {loading ? designCopy.themeBlocksPending : null}
       </p>
+      <OwnValues values={values} disabled={loading} onClear={onClearValues} />
     </DesignSection>
   )
 }

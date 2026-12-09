@@ -8,6 +8,7 @@ export {
   restyles,
   staleBindings,
   unboundWrites,
+  withValueAt,
 } from "./bound.js"
 export { changingWrites, sameValue } from "./changing-writes.js"
 export {
@@ -36,7 +37,19 @@ export {
   withDefinition,
 } from "./deck-definitions.js"
 export { type DeckLook, deckName, deckOf, deckTexts } from "./deck-of.js"
-export { type DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue } from "./deck-values.js"
+export {
+  type DeckValues,
+  type ValueChanges,
+  fitsDeckValues,
+  isValueWriteKey,
+  readValueChanges,
+  valueCells,
+  valueFault,
+  valueLimits,
+  valueOf,
+  valueWriteKey,
+  withDeckValue,
+} from "./deck-values.js"
 export { handFieldOf, isHandWriteKey, marksAfter } from "./hand-marks.js"
 export { deltaOver } from "./delta-map.js"
 export {

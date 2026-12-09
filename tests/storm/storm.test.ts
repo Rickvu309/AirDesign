@@ -71,16 +71,20 @@ it("lands every block operation within the first 40 seeds", async () => {
   expect([...missing].map(String)).toEqual([])
 }, 30_000)
 
-it("counts every operation it names, in one mix or the other, within the first 40 seeds", async () => {
-  const seen = new Set<string>()
-  for (let seed = 1; seed <= 40; seed += 1)
-    for (const mix of ["blocks", "plain"] as const) {
-      const { counts } = await storm({ source: { seed }, mix })
-      for (const name of Object.keys(counts)) if (name.startsWith("op-")) seen.add(name.slice(3))
-    }
-  expect(operations.filter((operation) => !seen.has(operation))).toEqual([])
-  expect([...seen].filter((operation) => !(operations as readonly string[]).includes(operation))).toEqual([])
-}, 30_000)
+it(
+  "counts every operation it names, in some mix, within the first 40 seeds, or 20 of the values mix",
+  { timeout: 30_000 },
+  async () => {
+    const seen = new Set<string>()
+    for (let seed = 1; seed <= 40; seed += 1)
+      for (const mix of seed <= 20 ? (["blocks", "plain", "values"] as const) : (["blocks", "plain"] as const)) {
+        const { counts } = await storm({ source: { seed }, mix })
+        for (const name of Object.keys(counts)) if (name.startsWith("op-")) seen.add(name.slice(3))
+      }
+    expect(operations.filter((operation) => !seen.has(operation))).toEqual([])
+    expect([...seen].filter((operation) => !(operations as readonly string[]).includes(operation))).toEqual([])
+  },
+)
 
 const replayed = (trace: FixedTrace["trace"], plant?: Plant) =>
   storm({

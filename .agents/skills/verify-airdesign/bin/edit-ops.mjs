@@ -162,6 +162,10 @@ const agent = {
         S.doom.nodeId(`agent${String(world.step)}:${String((minted += 1))}`),
       )
     }),
+  values: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (_fold, S) => [
+      { node: S.deck.deckNode, prop: "values.radius.card", value: 13 + world.step },
+    ]),
   undo: (world) => {
     const run = world.runs.at(-1)
     return run === undefined ? { ok: false, why: "no agent run" } : agentUndo(world, run)

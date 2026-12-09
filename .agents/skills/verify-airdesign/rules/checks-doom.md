@@ -40,6 +40,10 @@ Two agents save one block's definition at once, a tab places a block from the ne
 
 An agent removes a saved block once no layer on the deck uses it, while a person deletes its last layer, may undo the delete, and the layer is later removed for good; a tab places a copy offline and the name is saved again. Only a layer on the deck holds a version, because a tab does not hold deleted layers and a version a deleted layer held kept the server and the tabs apart. A removal frees every version no layer on the deck names, unless a block placed meanwhile names one, and its undo puts them back exactly. A delete undone after its version went brings the block back with its layers and no link to redraw. A place of a version since removed lands as plain layers. A later save picks a version number never used before. Two agents removing at once both land, and undoing both brings the block back: a removal of a version already gone changes nothing and takes no revision.
 
+## deck-values-run
+
+With no tab open, an agent's run that sets a deck's own value lands the value and every rebound write in one change, so every bound field shows the look the server holds after each landed change, with no heal. Two runs write one name, a person clears the values and presses Ctrl+Z, and a person switches the theme or an agent the slide size, in any order; `airdesign_undo_run` of either run and the Ctrl+Z put back the name only while their edit is still its last writer. Leaves out a writer that read an older fold (its rebound writes carry bases, so it is refused and reads again) and behind tabs, which `deck-values` holds.
+
 ## Structure on Doom
 
 No model: `apps/web/src/editor/children-keep-place.property.test.ts` holds that wrap, ungroup, move, undo and redo leave every layer where it showed. Leaves out auto layout and a drag into or out of a group.

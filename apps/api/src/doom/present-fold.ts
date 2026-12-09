@@ -3,12 +3,19 @@ import * as doom from "@airdesign/doom"
 const shown = (node: doom.Node): boolean =>
   doom.propOf(node, "hidden") !== true && (node.type !== "slide" || doom.propOf(node, "skipped") !== true)
 
-type Unpainted = { notes?: unknown; skipped?: unknown; origin?: unknown; definitions?: unknown }
+type Unpainted = { notes?: unknown; skipped?: unknown; origin?: unknown; definitions?: unknown; values?: unknown }
 
 const turned = new Set(["figure"])
 
 function painted(node: doom.Node): doom.Node {
-  const { notes: _notes, skipped: _skipped, origin, definitions: _definitions, ...kept } = node as doom.Node & Unpainted
+  const {
+    notes: _notes,
+    skipped: _skipped,
+    origin,
+    definitions: _definitions,
+    values: _values,
+    ...kept
+  } = node as doom.Node & Unpainted
   const block = (origin as { readonly block?: unknown } | undefined)?.block
   return (typeof block === "string" && turned.has(block) ? { ...kept, origin } : kept) as doom.Node
 }

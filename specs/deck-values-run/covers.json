@@ -1,0 +1,29 @@
+{
+  "check": "checks-doom.md#deck-values-run",
+  "covers": [
+    {
+      "file": "packages/agent/src/operations/variables.ts",
+      "names": ["variables"],
+      "digest": "7f5b78bae027",
+      "blob": "55fb362d7579b3a63b1b4030a6bfe3d719268002"
+    },
+    {
+      "file": "packages/doom/src/history/value-rules.ts",
+      "names": ["valuesAfter"],
+      "digest": "4fc66bb5d1ec",
+      "blob": "8d5b54afd0cb53848cfd1b7f49dcb1672f116515"
+    },
+    {
+      "file": "packages/doom/src/intents/intent-copy.ts",
+      "names": ["compileVariables"],
+      "digest": "8d198670c730",
+      "blob": "89a6747576b72762d002c27ca9e7c0ed58df72fe"
+    },
+    {
+      "file": "apps/web/src/editor/design-panel/own-values.tsx",
+      "names": ["clearedValues"],
+      "digest": "3415ce3a08c3",
+      "blob": "e61d205e665fa08dba14d45ab48ce05619483f12"
+    }
+  ]
+}

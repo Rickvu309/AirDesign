@@ -122,7 +122,7 @@ test("names a fault by rule, kind and field, and each way a saved trace can chan
 })
 
 test("keeps a fixed list of clean seeds for ci and the gate, and hunts from a random seed it prints", async () => {
-  for (const mix of ["blocks", "plain"]) {
+  for (const mix of ["blocks", "plain", "values"]) {
     assert.ok(fixedSeeds[mix].length > 0, mix)
     assert.equal(new Set(fixedSeeds[mix]).size, fixedSeeds[mix].length, mix)
   }
@@ -150,8 +150,8 @@ test("runs seeds on the real edit path and gives the same trace for one seed twi
   const run = storm("--seeds", "8", "--from", "1", "--json")
   assert.equal(run.status, 0, run.stdout + run.stderr)
   const result = JSON.parse(run.stdout)
-  assert.equal(result.seeds, 16)
-  assert.deepEqual(Object.keys(result.runs), ["blocks", "plain"])
+  assert.equal(result.seeds, 24)
+  assert.deepEqual(Object.keys(result.runs), ["blocks", "plain", "values"])
   assert.deepEqual(result.traces.broken, [])
   assert.ok(result.traces.replayed > 0)
   assert.equal(result.from, 1)

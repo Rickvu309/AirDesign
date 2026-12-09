@@ -67,18 +67,22 @@ function sandbox(start: ScriptStart): Sandbox {
   const parse = vm.getProp(json, "parse")
   const stringify = vm.getProp(json, "stringify")
   json.dispose()
+  const named = vm.unwrapResult(
+    vm.evalCode('(key, value) => typeof value === "number" && !Number.isFinite(value) ? String(value) : value'),
+  )
   const box: Sandbox = {
     vm,
     dispose: () => {
       parse.dispose()
       stringify.dispose()
+      named.dispose()
       vm.dispose()
     },
   }
   const send = (message: FromScript) => box.job?.port.postMessage(message)
   const textOf = (arg: QuickJSHandle | undefined) => {
     if (arg === undefined) return undefined
-    const text = vm.unwrapResult(vm.callFunction(stringify, vm.undefined, arg))
+    const text = vm.unwrapResult(vm.callFunction(stringify, vm.undefined, arg, named))
     try {
       return vm.typeof(text) === "string" ? vm.getString(text) : undefined
     } finally {

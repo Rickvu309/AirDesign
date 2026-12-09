@@ -12,7 +12,7 @@ export const fixedSeedsFile = "tooling/storm/pr-seeds.json"
 
 export const fixedSeeds = JSON.parse(fs.readFileSync(path.join(root, fixedSeedsFile), "utf8"))
 
-export const mixes = ["blocks", "plain"]
+export const mixes = ["blocks", "plain", "values"]
 
 export const defaultOut = path.join(os.homedir(), ".cache", "airdesign", "storm")
 
@@ -20,11 +20,11 @@ export class UsageError extends Error {}
 
 const faultsFile = "tests/storm/faults.json"
 
-const usage = `pnpm storm                  run the fixed seeds in ${fixedSeedsFile} (${String(fixedSeeds.blocks.length)} blocks, ${String(fixedSeeds.plain.length)} plain) and replay every trace in ${faultsFile}, as ci and the gate do
+const usage = `pnpm storm                  run the fixed seeds in ${fixedSeedsFile} (${String(fixedSeeds.blocks.length)} blocks, ${String(fixedSeeds.plain.length)} plain, ${String(fixedSeeds.values.length)} values) and replay every trace in ${faultsFile}, as ci and the gate do
 pnpm storm --minutes <n>    hunt: run seeds of each mix for n minutes, a fraction allowed, from a random seed it prints
 pnpm storm --seeds <n>      hunt: run n seeds of each mix from a random seed it prints
 pnpm storm --from <seed>    with --minutes or --seeds, start at this seed instead
-pnpm storm --mix <mix>      run only blocks (blocks, styles and agent calls beside plain edits) or plain (plain edits only) seeds
+pnpm storm --mix <mix>      run only blocks (blocks, styles and agent calls beside plain edits), plain (plain edits only) or values (blocks with an agent that sets and clears the deck's own values) seeds
 pnpm storm --seed <n>       replay one seed, of the blocks mix unless --mix says otherwise
 pnpm storm --replay <file>  replay a saved trace
 pnpm storm --fault <id>     replay the trace of one entry in ${faultsFile}

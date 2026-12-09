@@ -40,7 +40,7 @@ export function fieldValue(values: unknown, field: string): unknown {
   return at
 }
 
-function withValueAt(value: unknown, path: readonly string[], next: unknown): unknown {
+export function withValueAt(value: unknown, path: readonly string[], next: unknown): unknown {
   const [key, ...rest] = path
   if (key === undefined) return next
   if (Array.isArray(value)) return value.map((each, at) => (String(at) === key ? withValueAt(each, rest, next) : each))
