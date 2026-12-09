@@ -222,4 +222,17 @@ export const scenarios = [
     ],
     expect: [{ undone: "run-0" }],
   },
+  {
+    name: "a block's data change undone after another tab dimmed it and undid that",
+    steps: [
+      ["a", "paste"],
+      ["a", "redraw"],
+      ["b", "catchUp"],
+      ["b", "dim"],
+      ["b", "undo"],
+      ["a", "catchUp"],
+      ["a", "undo"],
+    ],
+    expect: [{ linked: true }],
+  },
 ]

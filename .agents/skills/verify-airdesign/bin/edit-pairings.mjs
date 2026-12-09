@@ -69,6 +69,8 @@ export function faultsOf(scenario, result, S) {
     const layer = set === undefined ? undefined : result.end.fold.nodes.get(set.node)
     if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
       faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
+    if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
+      faults.push("the block lost its link")
   }
   return faults
 }

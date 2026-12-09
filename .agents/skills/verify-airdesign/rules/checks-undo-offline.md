@@ -91,3 +91,14 @@ Run `pnpm check:specs run-undo-rework`, then `tests/run-undo-rework-replay.test.
 An Undo of a run carries the revision of the whole deck it read (`readBase`). When the server refuses it stale, or an edit it read was set aside, the tab catches up, reads the run again (`runUndoReworker` in `packages/live/src/run-undo-rework.ts`) and works the undo out in place at the head of its queue on what the server holds (`onStanding`), with the new revision as its base. The model fails when the undo lands without its base, when a rework reuses the run it first read, and with a 4th rework.
 
 Leaves out: other tabs' writes inside the run's layers and the person's edits queued behind the undo (`packages/live/src/doom-run-undo-rework.test.ts`), a reload, which loses the press, so the undo is set aside with the same notice, and redo. The server's own run undo over MCP reads and lands under one lock on the deck row (`withDoomWrite`), so no edit lands between its read and its write.
+
+## undo-keeps-link
+
+Run `pnpm check:specs undo-keeps-link`, then `tests/undo-keeps-link-replay.test.ts`, which walks every edge through two tabs.
+
+- `Drawn`: a linked chart shows its own data.
+- `KeepsLink`: an undo of a data change, with nothing left changed inside the chart by anyone else, leaves it linked to the data it had.
+
+An undo or redo worked out on a step decides the chart's link itself (`keepsLink` in `packages/doom/src/history/undo-keeps-link.ts`): when the chart was linked before the step and the undo puts back layers the server would otherwise unlink it for, or the step's link still stands because another writer put it back, the undo writes the link it had, unless a field inside the chart that a redraw would not keep now differs from before the step. The server then has nothing to complete. A chart that was unlinked before the step stays unlinked. The model fails when the undo writes the link back only while it is the link's last writer, as main did.
+
+Leaves out: the other tab undoing its unlink after the person's undo, redo, and a tab that has not caught up (`undo-link`).

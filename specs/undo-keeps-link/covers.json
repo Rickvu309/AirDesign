@@ -1,0 +1,23 @@
+{
+  "check": "checks-undo-offline.md#undo-keeps-link",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/undo.ts",
+      "names": ["undo"],
+      "digest": "a6f2bba4200e",
+      "blob": "51f1cb18faf4cce3c9d8b392cf2fefb76cde886b"
+    },
+    {
+      "file": "packages/doom/src/history/undo-keeps-link.ts",
+      "names": ["keepsLink"],
+      "digest": "e5168417efb7",
+      "blob": "c9ad92f073657bf6b075f5deb03dda0a149144a7"
+    },
+    {
+      "file": "packages/doom/src/model/linked-block.ts",
+      "names": ["completedEdit", "detachingWrites"],
+      "digest": "c4775f4d7547",
+      "blob": "40bf305452fcbeff08a3f7e3ea359a08ee8410a6"
+    }
+  ]
+}

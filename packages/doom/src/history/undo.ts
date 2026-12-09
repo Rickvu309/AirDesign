@@ -1,12 +1,13 @@
 import { type VariablesOf, reboundAfter } from "../model/index.js"
 import type { Author, Doom, Edit, Landed, RunUndo, Write } from "../model/index.js"
-import { type Bound, propOf, sameValue } from "../model/index.js"
+import { type Bound, descendantsOf, propOf, sameValue } from "../model/index.js"
 import { blockMark, handFieldOf, isHandWriteKey } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import { invert } from "./invert.js"
 import { boundBack } from "./bound-in-fold.js"
-import { type RunEdit, type Undone, invertRun } from "./invert-run.js"
+import { type RunEdit, type Undone, invertRun, valueIn } from "./invert-run.js"
+import { type LinkedBefore, keepsLink } from "./undo-keeps-link.js"
 import { landOn } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
 import { linkKeptOff } from "./link-back.js"
@@ -81,6 +82,33 @@ function boundOnStanding(
   return [{ ...write, value, ...(taken ? { base: fold.revs.get(write.node)!.get("bound")! } : {}) }]
 }
 
+function linkedBefore(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): LinkedBefore | undefined {
+  if ("run" in undoable) return undefined
+  if ("step" in undoable) {
+    const { before, step } = undoable
+    return {
+      origin: (root) => propOf(before.nodes.get(root), "origin"),
+      inside: (root) => descendantsOf(before, root).map((node) => node.id),
+      wrote: new Map(step.writes.flatMap((write) => (write.prop === "origin" ? [[write.node, write.value]] : []))),
+      changed: (node, key) => {
+        const was = before.nodes.get(node)
+        return was === undefined || !sameValue(valueIn(was, key), valueIn(fold.nodes.get(node)!, key))
+      },
+      since: step.rev,
+      mine: (at) => at === step.rev || owned.has(at),
+    }
+  }
+  const { pressed } = undoable
+  return {
+    origin: (root) => pressed.writes.find((write) => write.node === root && write.prop === "origin")?.value,
+    inside: () => [],
+    wrote: new Map(),
+    changed: () => true,
+    since: pressed.since,
+    mine: (at) => owned.has(at),
+  }
+}
+
 function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undone & { readonly last: Doom } {
   if ("step" in undoable)
     return { writes: invert(undoable.before, fold, undoable.step, owned), ...nothingStays, last: undoable.before }
@@ -98,7 +126,9 @@ function marksWithFields(writes: readonly Write[]): readonly Write[] {
 }
 
 export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refusal {
-  const { writes: inverted, last, ...stays } = inverse(fold, undoable, by.owned)
+  const { writes: restored, last, ...stays } = inverse(fold, undoable, by.owned)
+  const was = linkedBefore(fold, undoable, by.owned)
+  const inverted = was === undefined ? restored : [...restored, ...keepsLink(fold, restored, was)]
   const edit: Edit = {
     once: by.once,
     author: by.author,

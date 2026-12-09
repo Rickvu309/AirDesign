@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "ac7e84afdc05",
-      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
+      "digest": "a6f2bba4200e",
+      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",

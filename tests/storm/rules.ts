@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { fieldOf, followingLook } from "./look-followed.js"
 import { cellsOf } from "./value-cells.js"
-import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
+import { changedAfter, detachedSince, heldByBlock, keptLink, parentId, type Theirs } from "./block-undo.js"
 import { placedOf, plain } from "./placed-of.js"
 import { boundsBack } from "./bounds-back.js"
 import { runUndoneAfter } from "./run-undone.js"
@@ -219,11 +219,12 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
     if (deletedBy(pressed, node, theirs)) continue
     const wrote = new Set<string>(made.writes.flatMap((write) => (write.node === node ? [write.prop] : [])))
     const unlinked =
-      was.origin !== undefined && detachedSince(pressed, [made.before, pressed, after], node, writtenAfter(pressed, at))
+      was.origin !== undefined &&
+      detachedSince(pressed, [made.before, pressed, after], node, changedAfter(made, pressed, at))
+    const linkKept = keptLink(made, pressed, node)
     const back = (prop: string): boolean =>
       wrote.has(prop) &&
-      !theirs(node, prop) &&
-      !(prop === "origin" && unlinked) &&
+      (prop === "origin" ? linkKept || (!theirs(node, prop) && !unlinked) : !theirs(node, prop)) &&
       (markedField(prop) === undefined || back(markedField(prop)!))
     const place = placeOf(node, parentId(back("parent") ? made.before : pressed, node), pressed, after)
     if (place !== undefined) yield place
