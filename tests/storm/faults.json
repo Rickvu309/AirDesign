@@ -1,5 +1,24 @@
 {
-  "tracked": [],
+  "tracked": [
+    {
+      "id": "agent-fill-lost-to-later-redraw",
+      "rule": "write-kept",
+      "kind": "call-then-redraw",
+      "field": "fills",
+      "says": "An agent recoloured a layer inside a block, and a person's later data change drew the block's own colour back over it. Fixing it needs the deck to remember which layers were set by hand, which is a stored change for the owner.",
+      "step": 22,
+      "trace": {
+        "mix": "blocks",
+        "steps": 22,
+        "actors": ["a", "b", "agent"],
+        "draws": [
+          0, 0, 851128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 687596, 543251, 0, 931828, 0, 0, 0, 0, 523337, 495842, 0, 211940,
+          519451, 0, 0, 828373, 0, 0, 0, 0, 0, 0, 0, 0, 0, 285164, 317927, 680674, 0, 0, 0, 0, 0, 572891, 833095, 0, 0,
+          0, 0, 0, 0
+        ]
+      }
+    }
+  ],
   "fixed": [
     {
       "id": "look-then-data",

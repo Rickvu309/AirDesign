@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { type DoomRemote, createDoomDeck, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
-import { testTheme } from "@airdesign/doom/testing"
+import { placement, starts, testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 import { topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/queued-follow/view.mjs"
@@ -10,7 +10,7 @@ import { parseListDot, type ListGraph } from "./spec-graph.js"
 type Edge = ListGraph["edges"][number]
 
 const id = doom.nodeId
-const [deckNode, row, slide, card] = [id("q:1"), id("q:2"), id("q:3"), id("q:4")] as const
+const [deckNode, row, slide] = [id("q:1"), id("q:2"), id("q:3")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const start: doom.Edit = {
   once: "start",
@@ -23,21 +23,35 @@ const start: doom.Edit = {
     { node: row, prop: "parent", value: at(deckNode) },
     { node: slide, prop: "type", value: "slide" },
     { node: slide, prop: "parent", value: at(row) },
-    { node: card, prop: "type", value: "shape" },
-    { node: card, prop: "parent", value: at(slide) },
   ],
 }
-const colours = ["accent1", "accent2", "accent3"] as const
-const paint = (writer: 1 | 2 | 3): doom.Write => ({
-  node: card,
-  prop: "fills",
-  value: [{ kind: "solid", color: { var: colours[writer - 1] } }],
+const values = ["42", "57", "61", "70"] as const
+const words = (chars: string): doom.Text => ({
+  chars,
+  spans: [],
+  paras: [{}],
+  style: "body",
+  resize: "height",
+  alignV: "top",
 })
-const writerOf = (seen: doom.Doom) => {
-  const fills = doom.propOf(seen.nodes.get(card), "fills")
-  const colour = fills?.[0]?.kind === "solid" ? (fills[0].color as { readonly var?: string }).var : undefined
-  return colour === undefined ? 0 : colours.indexOf(colour as (typeof colours)[number]) + 1
-}
+const kpi = (value: string): doom.TreeNode => ({
+  type: "frame",
+  name: "KPI",
+  props: {
+    box: { x: 0, y: 0, w: 300, h: 80, rotation: 0, flipH: false, flipV: false },
+    origin: { block: "kpi", props: { value } },
+  },
+  children: [
+    {
+      type: "shape",
+      name: "Value",
+      props: { box: { x: 0, y: 0, w: 300, h: 80, rotation: 0, flipH: false, flipV: false }, text: words(value) },
+    },
+  ],
+})
+const valueOf = (seen: doom.Doom, root: doom.NodeId) =>
+  (doom.propOf(seen.nodes.get(root), "origin")?.props as { readonly value?: string } | undefined)?.value
+const writerOf = (seen: doom.Doom, root: doom.NodeId) => Math.max(0, values.indexOf(valueOf(seen, root) as never))
 
 async function replay(route: readonly Edge[]) {
   const remote = memoryDoomRemote(start)
@@ -62,18 +76,38 @@ async function replay(route: readonly Edge[]) {
     return opened.deck
   }
   const other = await join("b", "create", remote)
+  const placed = doom.intentWrites(other.view(), [{ op: "paste", piece: kpi(values[0]), parent: slide }], {
+    mint: other.mint,
+    placement,
+    starts,
+  })
+  if ("refused" in placed) throw new Error(JSON.stringify(placed))
+  expect(other.push(placed.writes).ok).toBe(true)
+  expect(await other.sync()).toEqual({ ok: true })
   const person = await join("a", "open", through)
+  const root = doom.childrenOf(person.view(), slide).at(-1)!.id
+  const change = (deck: typeof person, to: 1 | 2 | 3) => {
+    const view = deck.view()
+    const from = valueOf(view, root)
+    const writes = doom.intentWrites(
+      view,
+      [{ op: "rebuild", target: root, base: kpi(from ?? values[0]), next: kpi(values[to]) }],
+      { mint: deck.mint, placement, starts },
+    )
+    if ("refused" in writes) throw new Error(JSON.stringify(writes))
+    expect(deck.push(writes.writes).ok).toBe(true)
+  }
   let made = 0
   let recoloured = false
   let renamed = false
 
   for (const { action } of route) {
-    if (action === "Recolour") {
+    if (action === "ChangeData") {
       made += 1
-      expect(person.push([paint(made as 1 | 2)]).ok).toBe(true)
-    } else if (action === "OtherRecolours") {
+      change(person, made as 1 | 2)
+    } else if (action === "OtherChangesData") {
       await other.catchUp()
-      expect(other.push([paint(3)]).ok).toBe(true)
+      change(other, 3)
       expect(await other.sync()).toEqual({ ok: true })
       recoloured = true
     } else if (action === "OtherElsewhere") {
@@ -93,9 +127,9 @@ async function replay(route: readonly Edge[]) {
   const stored = await remote.open({ deck: person.deck })
   if (!stored.ok) throw new Error(JSON.stringify(stored))
   return {
-    val: writerOf(stored.fold),
-    by: writerOf(stored.fold),
-    vBy: writerOf(person.view()),
+    val: writerOf(stored.fold, root),
+    by: writerOf(stored.fold, root),
+    vBy: writerOf(person.view(), root),
     queue: person.pending().length,
     made,
     told: person.notices().length,
@@ -104,7 +138,7 @@ async function replay(route: readonly Edge[]) {
   }
 }
 
-it("replays every edge of the queued follow model through a tab whose recolours wait and another tab", async () => {
+it("replays every edge of the queued follow model through a tab whose data changes wait and another tab", async () => {
   const topic = topics(process.cwd()).find((topic: { name: string }) => topic.name === "queued-follow")
   if (topic === undefined) throw new Error("no queued-follow spec")
   const [dump] = await dumpTopics([topic])

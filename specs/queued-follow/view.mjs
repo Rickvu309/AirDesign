@@ -1,12 +1,12 @@
 const steps = {
-  Recolour: "the person recolours the layer while the tab cannot send, reading the colour it shows",
-  OtherRecolours: "another tab recolours the layer",
+  ChangeData: "the person changes the block's data while the tab cannot send, reading the data it shows",
+  OtherChangesData: "another tab changes the block's data",
   OtherElsewhere: "another tab renames the slide",
   CatchUp: "the tab catches up with the server",
   Send: "the tab sends its oldest waiting edit and catches up",
 }
 
-const writers = ["the file", "the person's first colour", "the person's second colour", "the other tab's colour"]
+const writers = ["the file's data", "the person's first data", "the person's second data", "the other tab's data"]
 
 const queued = (queue) => (Array.isArray(queue) ? queue.length : (String(queue).match(/e \|->/gu) ?? []).length)
 
@@ -16,9 +16,9 @@ export const state = (v) =>
 
 export const step = (action) => steps[action] ?? null
 
-export const group = (v) => (v.other ? "Recoloured by the other tab" : "Alone")
+export const group = (v) => (v.other ? "Changed by the other tab" : "Alone")
 
-export const colors = { Alone: "blue", "Recoloured by the other tab": "orange" }
+export const colors = { Alone: "blue", "Changed by the other tab": "orange" }
 
 export const title =
-  "Two waiting recolours beside another tab's: the tab shows each waiting edit with the base it is sent with, so it shows what will land"
+  "Two waiting data changes beside another tab's: the tab shows each waiting link with the base it is sent with, so it shows what will land"

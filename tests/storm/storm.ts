@@ -19,7 +19,7 @@ import {
   type Made,
   type Miss,
 } from "./rules.js"
-import { checkLanding, foldSide, rebound, staleIn, staleOn } from "./landing.js"
+import { checkLanding, foldSide, followsLook, rebound, staleIn, staleOn } from "./landing.js"
 import { scheduleOf } from "./schedule.js"
 
 export { operations, type Operation } from "./operations.js"
@@ -261,12 +261,13 @@ export async function storm(options: Options): Promise<Outcome> {
       before,
       after,
     ))
-      stop({
-        rule: "undo-restores",
-        ...rebound(after, missed),
-        ...overStale(missed, before, landing.before),
-        detail: `undo of ${made.once} left ${missed.detail}`,
-      })
+      if (!followsLook(after, missed))
+        stop({
+          rule: "undo-restores",
+          ...rebound(after, missed),
+          ...overStale(missed, before, landing.before),
+          detail: `undo of ${made.once} left ${missed.detail}`,
+        })
     schedule.count("check-undo-restores")
     return undone
   }

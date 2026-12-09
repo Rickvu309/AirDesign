@@ -65,11 +65,9 @@ export function healerOf(by: HealBy) {
         return by.thrown(edit.once, error)
       }
       if (answer.ok) return (await by.reach(answer.rev).catch(() => false)) ? undefined : offline
-      tries += 1
-      if (tries < 3) {
-        due = true
-        await by.catchUp().catch(() => undefined)
-      }
+      await by.catchUp().catch(() => undefined)
+      if (by.server().rev === fold.rev) tries += 1
+      if (tries < 3) due = true
       return undefined
     },
   }

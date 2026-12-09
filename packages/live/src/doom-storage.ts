@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import type { Queued } from "./doom-queue.js"
+import type { KeptPress, Queued } from "./doom-queue.js"
 import { dropDeck } from "./device-sweep.js"
 import { accountKey, finished, scoped, storeName, transaction } from "./device.js"
 import { readFoldRows, writeFoldRows, type Written } from "./fold-rows.js"
@@ -56,13 +56,27 @@ const doomRoleKey = (deck: string): string => `${deck}\u0004role`
 
 const stampLength = 11
 
+const pairs = (raw: unknown): raw is readonly (readonly [doom.NodeId, unknown])[] =>
+  Array.isArray(raw) && raw.every((pair) => Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string")
+
+function readPress(raw: unknown): KeptPress | undefined {
+  if (typeof raw !== "object" || raw === null) return undefined
+  const { since, owned, measuredIn, lines } = raw as Partial<Record<keyof KeptPress, unknown>>
+  if (typeof since !== "number" || !Number.isSafeInteger(since) || !Array.isArray(owned)) return undefined
+  if (!owned.every((once) => typeof once === "string") || !pairs(measuredIn) || !pairs(lines)) return undefined
+  const frames = measuredIn as readonly (readonly [doom.NodeId, doom.NodeId | null])[]
+  if (!frames.every(([, frame]) => frame === null || typeof frame === "string")) return undefined
+  return { since: doom.rev(since), owned: owned as readonly string[], measuredIn: frames, lines }
+}
+
 function readQueued(raw: unknown): Queued | undefined {
   if (typeof raw !== "object" || raw === null) return undefined
-  const { edit, after, follows, afterRead } = raw as {
+  const { edit, after, follows, afterRead, pressed } = raw as {
     edit?: doom.Edit
     after?: unknown
     follows?: unknown
     afterRead?: unknown
+    pressed?: unknown
   }
   if (edit === undefined || typeof edit.once !== "string" || !Array.isArray(edit.writes)) return undefined
   if (
@@ -71,7 +85,13 @@ function readQueued(raw: unknown): Queued | undefined {
     !after.every((once): once is string | null => once === null || typeof once === "string")
   )
     return undefined
-  const queued = { edit, after, ...(typeof follows === "string" ? { follows } : {}) }
+  const press = readPress(pressed)
+  const queued = {
+    edit,
+    after,
+    ...(typeof follows === "string" ? { follows } : {}),
+    ...(press === undefined ? {} : { pressed: press }),
+  }
   if (edit.readBase === undefined) return queued
   if (
     !Number.isSafeInteger(edit.readBase) ||

@@ -48,6 +48,8 @@ import {
   relayDue,
   relayLanded,
   remember,
+  pressedRow,
+  turnedFrom,
   type Pressed,
 } from "./turn-replay.js"
 
@@ -75,7 +77,7 @@ export function connected(
   let queue: readonly Queued[] = firstQueue
   let undoSteps: Step[] = []
   let redoSteps: Step[] = []
-  const turned = new Map<string, Pressed>()
+  const turned = turnedFrom(first, firstQueue)
   const relaid = new Set<string>()
   let notices: readonly Notice[] = []
   const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
@@ -380,6 +382,7 @@ export function connected(
     edit: doom.Edit,
     trial: (made: Queued) => doom.Doom | doom.Refusal,
     follows?: string,
+    pressed?: Pressed,
   ): (Sent & { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }) | Refused {
     const made = queueEditOn(server, before, projection.read(server, queue).provisional, edit)
     if (doom.isRefusal(made)) return { ok: false, refused: made }
@@ -390,6 +393,7 @@ export function connected(
       {
         ...made,
         ...(follows === undefined ? {} : { follows }),
+        ...pressedRow(pressed),
       },
     ]
     projection.append(server, queue, after, edit.once)
@@ -434,7 +438,8 @@ export function connected(
       from.pop()
       return { ok: false, reason: "changed" }
     }
-    const pushed = enqueue(now, undone.edit, () => undone.after)
+    const pressed = pressedOn(server, now, undone.edit.writes, step.onces, undoable)
+    const pushed = enqueue(now, undone.edit, () => undone.after, undefined, pressed)
     if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
     from.pop()
     to.push({
@@ -445,7 +450,7 @@ export function connected(
       ...(guarded ? { guarded: true } : {}),
       made: clock(),
     })
-    remember(turned, pushed.once, pressedOn(server, now, pushed.writes, step.onces, undoable))
+    remember(turned, pushed.once, pressed)
     return { ok: true, once: pushed.once, saved: pushed.saved }
   }
 
@@ -480,7 +485,8 @@ export function connected(
       return [...stays.kept, ...stays.left, ...stays.waiting].length === 0
         ? { ok: false, reason: "nothing" }
         : { ok: false, reason: "left", ...stays }
-    const pushed = enqueue(now, undone.edit, () => undone.after)
+    const pressed = pressedOn(server, now, undone.edit.writes, [], undoable)
+    const pushed = enqueue(now, undone.edit, () => undone.after, undefined, pressed)
     if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
     redoSteps.push({
       onces: [pushed.once],
@@ -489,7 +495,7 @@ export function connected(
       run,
       made: clock(),
     })
-    remember(turned, pushed.once, pressedOn(server, now, pushed.writes, [], undoable))
+    remember(turned, pushed.once, pressed)
     return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
   }
 

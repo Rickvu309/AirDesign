@@ -42,17 +42,27 @@ A tab learns what the server held before its step from the edits it catches up w
 
 Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
 
+## undo-reload
+
+Run `pnpm check:specs undo-reload`, then `tests/undo-reload-replay.test.ts`, which walks every edge through a page that reloads from the device's saved queue and another tab.
+
+- `UndoPutsServerBack`: once the rename and its undo have landed, the undo has put back what the server held just before the rename, unless another tab renamed the layer after it, and nobody is told of a refusal.
+
+A saved queue row of an undo or redo keeps its press (`keptPress`); the page that reads it back puts the press into its memory again (`pressFrom`). While every edit of the undone step still waits, it rebuilds that step, so the undo is worked out from what the server held just before the step landed. Once the step has landed it works the undo out from the server on its first send, leaving what another writer set since the press (`onStandingOnly`), and leaving a block unlinked that someone else detached since (`linkKeptOff`). Older tab code reads the row and ignores the press.
+
+Leaves out: run undo, redo, a crash that loses the last write to the device, and a reload in the moment between the step landing and the undo being worked out again in the same drain.
+
 ## queued-follow
 
-Run `pnpm check:specs queued-follow`, then `tests/queued-follow-replay.test.ts`, which walks every edge through a tab whose recolours wait and another tab.
+Run `pnpm check:specs queued-follow`, then `tests/queued-follow-replay.test.ts`, which walks every edge through a tab whose data changes of one block wait and another tab.
 
-- `ShowsWhatLands`: once the tab has caught up, it shows the colour the server will hold when its waiting edits have landed.
-- `LastLands`: with no other tab in the way, the person's last colour lands and nobody is told of a refusal.
+- `ShowsWhatLands`: once the tab has caught up, it shows the data the server will hold when its waiting edits have landed.
+- `LastLands`: with no other tab in the way, the person's last data change lands and nobody is told of a refusal.
 - `Agreed`: once the queue is empty, the tab shows what the server holds.
 
-The tab shows each waiting edit with the base it is sent with (`appliedOn`). A base that names a waiting edit follows it to that edit's place in the view (`followedEdit`); without that, a second waiting colour leaves the screen whenever the tab catches up with an edit elsewhere. An undo or redo the tab works out again before it sends it shows on top instead (`reworks`).
+The tab shows a waiting edit per field (`appliedOn`). A field whose base gives later edits their meaning, such as a block's link, its bindings or a layer's place, shows with the base it is sent with, so the tab shows what the server will hold. A base that names a waiting edit follows it to that edit's place in the view (`followedEdit`); without that, a second waiting data change leaves the screen whenever the tab catches up with an edit elsewhere. A value the person typed or picked, a compare-and-set field such as text or a fill, shows as theirs until the server answers, so their own words never blink out before the refusal notice. An undo or redo the tab works out again before it sends it shows on top (`reworks`).
 
-Leaves out: undo and redo (`undo-behind`, `line-ends`).
+Leaves out: undo and redo (`undo-behind`, `undo-reload`, `line-ends`).
 
 ## bound-tabs
 

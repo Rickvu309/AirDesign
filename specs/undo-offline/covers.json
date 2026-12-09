@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "bb6f3306a2cf",
-      "blob": "4c0f42bd27193d5e629ef76bb83e9fe0cd966660"
+      "digest": "99487ad41be7",
+      "blob": "28673163a97a375fae146deff3e5e3247df70e0d"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -17,19 +17,19 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["landed", "queueEditOn", "releasedBases", "releaseBases"],
       "digest": "c98db5807a37",
-      "blob": "ded492087e59c3abbb197eb435e3edcfb94edcbf"
+      "blob": "017c16cf0802c964701085c974354ed85529ed2b"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["pressedOn", "catchingUpResolves", "onStanding"],
-      "digest": "84a54803ce7b",
-      "blob": "bdc1ac8a5112370c6bb9fdc4acab53136d0c7295"
+      "digest": "3d44e64f94c6",
+      "blob": "b89a8a7676e5ab3056d7203e6937c46b4a845de3"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["onStandingOnly", "undo", "inverse"],
-      "digest": "83b6681dfc25",
-      "blob": "5e3a6426d3de81e9100e7c61ec2f494641ae93eb"
+      "digest": "f14d68b3bbda",
+      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
     },
     {
       "file": "packages/doom/src/history/standing-layers.ts",

@@ -8,6 +8,7 @@ import { boundBack } from "./bound-in-fold.js"
 import { type RunEdit, type Undone, invertRun } from "./invert-run.js"
 import { landOn } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
+import { linkKeptOff } from "./link-back.js"
 import type { Measure } from "../layout/index.js"
 import { type Refusal, isRefusal } from "../model/index.js"
 import { type LayerPositions, onStandingLayers } from "./standing-layers.js"
@@ -55,7 +56,8 @@ function onStandingOnly(fold: Doom, pressed: Pressed, owned: ReadonlySet<Rev>): 
     const ends = endsOnly(fold, write, pressed, fold.revs.get(write.node)!.get(write.prop)!)
     return ends === undefined ? [] : [ends]
   })
-  return onStandingLayers(fold, kept, pressed.since, pressed.since, pressed.measuredIn)
+  const linked = linkKeptOff(fold, kept, pressed.since, (at) => owned.has(at))
+  return onStandingLayers(fold, linked, pressed.since, pressed.since, pressed.measuredIn)
 }
 
 function boundOnStanding(
