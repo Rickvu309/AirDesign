@@ -1,4 +1,12 @@
-import { catalog, pendingFontsMeta, projectTools, readOnce, toolInputSchema, viewTools } from "@airdesign/catalog"
+import {
+  catalog,
+  pendingFontsMeta,
+  productVersion,
+  projectTools,
+  readOnce,
+  toolInputSchema,
+  viewTools,
+} from "@airdesign/catalog"
 import { McpServer } from "@modelcontextprotocol/server"
 
 import { callTool, type DeckHost, instructions, refused, type Session } from "@airdesign/agent"
@@ -14,7 +22,7 @@ export function serverInfo({ app, site }: Origins) {
   return {
     name: "app.airdesign/studio",
     title: "AirDesign",
-    version: "0.0.1",
+    version: productVersion,
     description: "Make and edit slide decks without doing the design work.",
     websiteUrl: site,
     icons: [

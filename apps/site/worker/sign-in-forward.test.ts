@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+const rootVersion = (
+  JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }
+).version
+
 import worker, { signInPagePaths } from "./sign-in-forward.js"
 import { signInRoutes, signOutRoutes } from "@airdesign/catalog"
 
@@ -117,7 +121,7 @@ describe("sign-in forwarding", () => {
     expect(seen).toEqual([])
   })
 
-  it("answers the site's own commit at /version and does not ask the API", async () => {
+  it("answers the product version and the site's own commit at /version and does not ask the API", async () => {
     const outbound = vi.spyOn(globalThis, "fetch")
     const commit = "a".repeat(40)
     const response = await worker.fetch(new Request("https://airdesign.app/version"), {
@@ -126,7 +130,7 @@ describe("sign-in forwarding", () => {
       ASSETS: assets,
     })
     expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ commit })
+    expect(await response.json()).toEqual({ version: rootVersion, commit })
     expect(outbound).not.toHaveBeenCalled()
     expect(seen).toEqual([])
     outbound.mockRestore()

@@ -1,5 +1,7 @@
 import type { ServerResponse } from "node:http"
 
+import { productVersion } from "@airdesign/catalog"
+
 import { sendJson } from "./http-response.js"
 
 type HealthVisit = { readonly options: { readonly commit?: string | undefined }; readonly res: ServerResponse }
@@ -13,6 +15,7 @@ export const healthRoutes = [
   {
     method: "GET" as const,
     path: "/version",
-    serve: async ({ options, res }: HealthVisit) => sendJson(res, 200, { commit: options.commit ?? "unknown" }),
+    serve: async ({ options, res }: HealthVisit) =>
+      sendJson(res, 200, { version: productVersion, commit: options.commit ?? "unknown" }),
   },
 ]

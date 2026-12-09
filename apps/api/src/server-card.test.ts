@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+
 import { mcpRoutes } from "@airdesign/catalog"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
@@ -5,6 +7,9 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 import { postgresInfo, serve, signInByCode, testResource } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 
+const rootVersion = (
+  JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }
+).version
 const siteOrigin = "https://site.example"
 const readHeaders = {
   "access-control-allow-origin": "*",
@@ -76,7 +81,7 @@ it("shows its server card to anyone before sign-in, with the MCP address and the
   expect(info).toMatchObject({
     name: "app.airdesign/studio",
     title: "AirDesign",
-    version: "0.0.1",
+    version: rootVersion,
     description: "Make and edit slide decks without doing the design work.",
     websiteUrl: siteOrigin,
     icons: [{ src: "https://app.example/favicon-art.svg" }, { src: "https://app.example/apple-touch-icon.png" }],

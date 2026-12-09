@@ -1,4 +1,4 @@
-import { signInPaths, signOutPaths } from "@airdesign/catalog"
+import { productVersion, signInPaths, signOutPaths } from "@airdesign/catalog"
 import { signedInDestination } from "../src/access/app-destination.ts"
 
 type Env = {
@@ -17,7 +17,7 @@ export default {
     const url = new URL(request.url)
     if (request.method === "GET" && url.pathname === "/version") {
       const commit = env.COMMIT !== undefined && env.COMMIT.length > 0 ? env.COMMIT : "unknown"
-      return Response.json({ commit })
+      return Response.json({ version: productVersion, commit })
     }
     if (signInPagePaths.includes(url.pathname)) {
       const destination = signedInDestination(request.headers.get("cookie") ?? "", env.APP_ORIGIN, url.search)

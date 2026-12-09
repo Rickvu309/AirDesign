@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto"
+import { readFileSync } from "node:fs"
 import { request } from "node:http"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -96,19 +97,23 @@ afterAll(async () => {
   await deck.end()
 })
 
+const rootVersion = (
+  JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }
+).version
+
 describe("GET /version", () => {
-  it("answers the commit the API was started with", async () => {
+  it("answers the product version and the commit the API was started with", async () => {
     const api = await start({ commit: "abc123def" })
     const reply = await ask(api.base, "GET", "/version")
     expect(reply.status).toBe(200)
-    expect(reply.json).toEqual({ commit: "abc123def" })
+    expect(reply.json).toEqual({ version: rootVersion, commit: "abc123def" })
   })
 
   it("answers unknown when no commit was given", async () => {
     const api = await start({})
     const reply = await ask(api.base, "GET", "/version")
     expect(reply.status).toBe(200)
-    expect(reply.json).toEqual({ commit: "unknown" })
+    expect(reply.json).toEqual({ version: rootVersion, commit: "unknown" })
   })
 
   it("needs no session", async () => {

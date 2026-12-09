@@ -24,16 +24,17 @@ A plain run twice changes nothing the second time. `--check` reads every generat
 
 Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`, `safe`, the `check` step it pairs with in `tooling/check/check-steps.mjs`, and `needs` (generators that run first).
 
-| Generator          | Writes                                                              | Safe                                                     |
-| ------------------ | ------------------------------------------------------------------- | -------------------------------------------------------- |
-| `packs-page`       | `docs/packs.md`                                                     | yes                                                      |
-| `doors`            | each door a `pack.yml` declares under `door:`                       | yes                                                      |
-| `todo-ceiling`     | `metadata.todo_ceiling` in `packwerk.yml`                           | yes to lower it, a decision to raise it                  |
-| `feature-index`    | the list in `.agents/skills/verify-airdesign/features/README.md`    | yes                                                      |
-| `taste-catalog`    | the block, measure and part lists and new names in `names.json`     | yes                                                      |
-| `agent-operations` | the operation list and each operation's bullet in the execute guide | yes                                                      |
-| `lockfile`         | `pnpm-lock.yaml`                                                    | yes                                                      |
-| `timing-records`   | the three timing records                                            | a decision: they change alone, in their own pull request |
+| Generator          | Writes                                                                          | Safe                                                     |
+| ------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `packs-page`       | `docs/packs.md`                                                                 | yes                                                      |
+| `doors`            | each door a `pack.yml` declares under `door:`                                   | yes                                                      |
+| `todo-ceiling`     | `metadata.todo_ceiling` in `packwerk.yml`                                       | yes to lower it, a decision to raise it                  |
+| `feature-index`    | the list in `.agents/skills/verify-airdesign/features/README.md`                | yes                                                      |
+| `taste-catalog`    | the block, measure and part lists and new names in `names.json`                 | yes                                                      |
+| `agent-operations` | the operation list and each operation's bullet in the execute guide             | yes                                                      |
+| `product-version`  | `packages/catalog/src/product-version.ts`, from the root `package.json` version | yes                                                      |
+| `lockfile`         | `pnpm-lock.yaml`                                                                | yes                                                      |
+| `timing-records`   | the three timing records                                                        | a decision: they change alone, in their own pull request |
 
 The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names. Each page but the first declares where it comes in with an `After: <page>` line under its title, the page name without `.md`, so the list keeps the order a person meets the features. To add a feature, add the page with its `After:` line and run `pnpm regen`. A deleted index is rebuilt from its last committed copy.
 
