@@ -343,7 +343,7 @@ export const radar = defineBlock({
           }),
         )
     }
-    const named = groups()
+    const named = form === "legend" ? [] : groups()
     const { key, labels, group } = kit.legendNames(entries, named, "diagram")
     const taken = [...spokes.map(({ box }) => box), ...(group === undefined ? [] : named[group]!.map(({ box }) => box))]
     const step = (2 * Math.PI) / criteria.length
