@@ -110,6 +110,8 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       const slides = doom.slidesOf(view).map((slide) => slide.id)
       await warmDoomFonts(document, view, slides, openingFontWait).catch(() => undefined)
       void loadDeckBlocks(view).catch(() => undefined)
+      const unheard = opened.deck.subscribe(() => void loadDeckBlocks(opened.deck.view()).catch(() => undefined))
+      stop.signal.addEventListener("abort", unheard)
       if (!current || gone) return
       setOpening({ status: "ready", deck: toldDeck(opened.deck), id: deck })
     })

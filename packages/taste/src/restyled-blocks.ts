@@ -15,7 +15,7 @@ import {
 
 import { BlockPropertyError, BuildBudgetError, withinBudget } from "./tree/index.js"
 import { variablesOf } from "./variables/index.js"
-import { block, definitionNamed, filledKit, linkedTree } from "./catalog/index.js"
+import { block, definitionNamed, filledKit, filledTree, linkedTree, roomOfLayer } from "./catalog/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 
@@ -121,12 +121,21 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
     fitWidth ? room?.w : undefined,
     fitHeight ? room?.h : undefined,
   )
-  const same = form === nextForm && sameValue(was.frame, next.frame)
+  const hugs = propOf(node, "sizing")?.h === "hug"
+  const heldRoom = roomOfLayer(node)
+  const nextRoom = room === undefined ? heldRoom : hugs ? { w: room.w } : { w: room.w, h: room.h }
+  const plain = linkedTree(definition, was, form, prior)
+  const base = filledTree(definition, plain, heldRoom, before)
+  const fills = base !== plain
+  const same = form === nextForm && sameValue(was.frame, next.frame) && !fills
   if (same && !monoChanged && !refit) return undefined
-  const base = linkedTree(definition, was, form, prior)
   const legacyBase = monoChanged ? withoutMonoBindings(base) : base
   if (same && legacyBase === base && !refit) return undefined
-  const rebuilt = same ? base : linkedTree(definition, next, nextForm, prior, variables)
+  const rebuilt = same
+    ? base
+    : fills
+      ? filledTree(definition, linkedTree(definition, next, nextForm, variables), nextRoom, at.deck)
+      : linkedTree(definition, next, nextForm, prior, variables)
   return {
     op: "rebuild" as const,
     target: node.id,

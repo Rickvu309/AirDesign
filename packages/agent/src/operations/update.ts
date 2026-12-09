@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
-import { rebuildOf } from "@airdesign/taste"
+import { rebuildOf, roomOfLayer } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
-import { blockPictures, expanded, roomOf } from "../block-edit.js"
+import { blockPictures, expanded } from "../block-edit.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { defineOperation } from "../operation.js"
@@ -37,7 +37,7 @@ export const update = defineOperation({
     }
     const given = await blockPictures(at, origin.block, props)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) =>
-      rebuildOf(origin, given, { theme, size, values, room: roomOf(doom.propOf(node, "box")) }),
+      rebuildOf(origin, given, { theme, size, values, room: roomOfLayer(node) }),
     )
     const unknownIcon = blockIconRefusal(next, props, ["props"])
     if (unknownIcon !== undefined) return at.refuse(unknownIcon)

@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block } from "@airdesign/taste"
+import { block, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
@@ -36,7 +36,11 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       block(name, props, { theme, size, values, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
     )
   const into = at.node(parent, "parent")
-  const placed = given.box === undefined ? blockFreeBox(at.view, into.id, String(name), drawn()) : { box: given.box }
+  const free = () => blockFreeBox(at.view, into.id, String(name), drawn())
+  const first = given.box === undefined ? free() : { box: given.box }
+  const spare = "fields" in first ? spareHeld(at.view, into.id) : undefined
+  if (spare !== undefined) await at.edit({ op: "update", target: spare.target, box: { h: spare.h } })
+  const placed = spare === undefined ? first : free()
   if ("fields" in placed) at.refuse(placed)
   const { box } = placed
   const piece = drawn(box, "free" in placed ? placed.free : undefined)

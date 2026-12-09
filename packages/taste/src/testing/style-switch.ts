@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../catalog/block-list.js"
 import type { Need } from "../variables/index.js"
-import { block, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
+import { block, formats, placementRules, rebuildOf, roomOfLayer, startRules, styles, variablesOf } from "../index.js"
 import { sheetVariantsOf } from "./cards.js"
 import { sampleOf } from "./samples.js"
 import { switchStyle, switchVariables } from "./switch-style.js"
@@ -110,12 +110,11 @@ function treeOf(fold: doom.Doom, node: doom.Node): Readonly<Record<string, unkno
 
 function rebuildFor(fold: doom.Doom, root: doom.Node, rebuilds: Map<string, Rebuild>): Rebuild {
   const { theme, size } = doom.deckOf(fold)
-  const { w, h } = doom.propOf(root, "box")!
+  const room = roomOfLayer(root)
   const origin = doom.propOf(root, "origin")!
-  const room = { w, h }
   return remembered(
     rebuilds,
-    `${jsonOf(origin)}|${jsonOf(theme)}|${String(size.w)}x${String(size.h)}|${String(w)}x${String(h)}`,
+    `${jsonOf(origin)}|${jsonOf(theme)}|${String(size.w)}x${String(size.h)}|${String(room.w)}x${String(room.h)}`,
     () => rebuildOf(origin, {}, { theme, size, room }),
   )
 }

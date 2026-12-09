@@ -10,6 +10,7 @@ import {
   formats,
   placementRules,
   rebuildOf,
+  roomOfLayer,
   startRules,
   styles,
   variablesOf,
@@ -78,8 +79,7 @@ export function rebuilt(fold: doom.Doom, props: object): doom.Doom {
 function rebuildResult(fold: doom.Doom, props: object) {
   const root = rootOf(fold)
   const { theme, size } = doom.deckOf(fold)
-  const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, props, { theme, size, room: { w, h } })
+  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, props, { theme, size, room: roomOfLayer(root) })
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
     mint: () => doom.nodeId(`rebuilt:${String((minted += 1))}`),
     placement: placementRules,

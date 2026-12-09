@@ -1,5 +1,6 @@
 - name: a line drawn through a sentence
   finds:
+    - empty-band
     - line-crosses-text
   script: |
     const s = slide()

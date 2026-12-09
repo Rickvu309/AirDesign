@@ -42,7 +42,7 @@
   script: |
     const s = slide()
     title(s, "What customers told us")
-    block(s, "customer-quote")
+    block(s, "customer-quote", {}, { w: v["layout.region.body.w"], h: v["layout.region.body.h"] })
 - name: a centred customer quote
   script: |
     const s = slide()
@@ -58,7 +58,7 @@
   script: |
     const s = slide()
     title(s, "One decision today")
-    block(s, "statement")
+    block(s, "statement", {}, { w: v["layout.region.body.w"], h: v["layout.region.body.h"] })
 - name: a centred statement
   script: |
     const s = slide()

@@ -1,8 +1,13 @@
 import {
   type DeckValues,
+  type Doom,
+  childrenOf as layersIn,
+  deckOf,
+  propOf,
   type End,
   type NodeId,
   type Props,
+  type Resolved,
   type Theme,
   type TreeNode,
   type Variables,
@@ -16,7 +21,6 @@ import {
   BlockPropertyError,
   BuildBudgetError,
   givenProps,
-  spellingDistance,
   spendBuild,
   unlessSpent,
   withinBudget,
@@ -30,7 +34,7 @@ import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthThatFits } from "./width-that-fits.js"
 import type { definitions } from "./block-list.js"
-import { blockDefinitions, definitionNamed, isRetired } from "./block-names.js"
+import { blockDefinitions, definitionNamed } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import { laidOut } from "./laid-out.js"
@@ -41,9 +45,13 @@ import { px } from "./problem-words.js"
 import { faultIn } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
+import { filled, fillSortOf, keepsType } from "./block-fill.js"
+import { fillStops } from "./fill-stops.js"
+import { definitionOf } from "./block-lookup.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
+export { roomOfLayer } from "./block-room.js"
 
 let defaultVariables: Variables | undefined
 const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
@@ -193,34 +201,6 @@ type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
 
-function closestBlocks(name: string): readonly string[] {
-  const ranked = [...blockDefinitions.values()]
-    .map((each) => ({ name: each.name, distance: spellingDistance(name, each.name) }))
-    .sort((left, right) => left.distance - right.distance || (left.name < right.name ? -1 : 1))
-  const best = ranked[0]!.distance
-  return ranked
-    .slice(0, 2)
-    .filter(({ distance }) => distance <= best + 1)
-    .map((each) => each.name)
-}
-
-const kitSkill = 'airdesign_read_skill({ name: "kit" }) lists every block.'
-
-function definitionOf(name: unknown): Definition {
-  const definition = typeof name === "string" ? definitionNamed(name) : undefined
-  if (definition !== undefined) return definition
-  if (typeof name !== "string" || name === "") throw new BlockPropertyError("block", `Name a block. ${kitSkill}`)
-  if (isRetired(name))
-    throw new BlockPropertyError(
-      "block",
-      `The ${name} block was retired, so it cannot be redrawn. Its layers stay on the slide and take edits as layers. To redraw this content, delete it and insert another block. ${kitSkill}`,
-    )
-  throw new BlockPropertyError(
-    "block",
-    `No block has that name. The closest spelling is ${closestBlocks(name).join(" or ")}. ${kitSkill}`,
-  )
-}
-
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
   const partBindings: Readonly<Record<string, string | undefined>> | undefined = definitionNamed(owner)?.partBindings
@@ -261,6 +241,11 @@ export function linkedTree(
   return { ...tree, props: { ...(tree.props as Settable), origin } }
 }
 
+export function filledTree(definition: Definition, tree: TreeNode, room: Room, deck: Deck, known?: Resolved) {
+  const stops = fillStops(deck, keepsType(definition.name))
+  return filled(tree, room, fillSortOf(definition.name, definition.layout), stops, deck, known)
+}
+
 type Draw = ((form: string, width?: number, level?: number, height?: number) => TreeNode) & {
   readonly levels: number
 }
@@ -299,7 +284,9 @@ export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
   const definition = definitionOf(origin.block)
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const width = definition.fitWidth === true ? room.w : undefined
-  return drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room))
+  const plain = drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room))
+  const tree = filledTree(definition, plain, room, deck)
+  return { tree, fills: tree !== plain }
 }
 
 function chooser(definition: Definition, draw: Draw, deck: Deck) {
@@ -364,6 +351,8 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
   }
   if (laid === undefined) return tree
   definition.fit?.(laid)
+  const hugs = (tree.props as Settable).sizing?.h === "hug"
+  const fill = () => filledTree(definition, tree, room, deck, hugs ? laid.drawn : undefined)
   const limit = limitOf(fillsOf(tree, definition), laid.variables)
   if (width > limit.w)
     throw new BlockPropertyError(
@@ -396,7 +385,7 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
       `${definition.name}: at ${String(at)} px wide ${laid.fault}.${cheapest} ${fix}${own}`,
     )
   }
-  return tree
+  return fill()
 }
 
 function advised(error: unknown, definition: Definition, raw: unknown, room: Room, deck: Deck): unknown {
@@ -456,12 +445,33 @@ export function sketchAt(
   return definition.sketchOf?.(origin.props, kit, deck.theme, frame)
 }
 
+export function spareHeld(fold: Doom, parent: NodeId) {
+  const deck = deckOf(fold)
+  const filled = layersIn(fold, parent).flatMap((node) => {
+    const origin = propOf(node, "origin")
+    const box = propOf(node, "box")
+    if (origin === undefined || box === undefined || definitionNamed(origin.block) === undefined) return []
+    const { fills } = drawnAt(origin, deck, box)
+    if (!fills) return []
+    const plain = drawnAt(origin, deck, { w: box.w }).tree
+    const { doom: laid, slides } = laidOut(origin.block, plainAt(plain), deck)
+    const [drawn] = resolveSlide(laid, slides[0]!, estimate)
+    return drawn === undefined || drawn.box.h >= box.h ? [] : [{ target: node.id, y: box.y, h: Math.ceil(drawn.box.h) }]
+  })
+  return filled.toSorted((a, b) => b.y - a.y)[0]
+}
+
+const plainAt = (tree: TreeNode): TreeNode => {
+  const props = tree.props as Settable
+  return { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0 } } }
+}
+
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   givenProps(definition.name, given)
   return withinBudget(definition.name, () => {
-    const base = drawnAt(origin, deck, room)
+    const base = drawnAt(origin, deck, room).tree
     const next = fittedAdvised(definition, given, room, deck)
     return keepTableSlots({ ...origin, block: definition.name }, base, next)
   })

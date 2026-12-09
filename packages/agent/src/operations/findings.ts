@@ -22,6 +22,7 @@ const worstFirst = [
   "figure-hairline-gap",
   "figure-detail-off",
   "squeezed-chart",
+  "empty-band",
   "low-contrast",
   "missing-image",
   "broken-word",
@@ -43,7 +44,7 @@ const worstFirst = [
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
 
 const layoutChecks =
-  "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, squeezed charts, title gaps, source lines, "
+  "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, empty bands, squeezed charts, title gaps, source lines, "
 const pictureChecks = "pictures, "
 const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",

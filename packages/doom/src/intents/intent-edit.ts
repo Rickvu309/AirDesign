@@ -99,16 +99,22 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       compiled = compileIntent(view, intent, by.mint, by.placement, by.starts, { ...stepReading, measure: baked })
     }
     if ("refused" in compiled) return { ...compiled, at }
-    const settled = settledStep(view, compiled)
-    const next = applyStep(view, {
-      ...onTop(view, {
-        once: `${by.once}#${at}`,
-        author: by.author,
-        writes: settled,
-        ...(by.phase !== undefined && at === 0 ? { phase: by.phase } : {}),
-      }),
-      rev: rev(view.rev + 1),
-    })
+    const stepped = (asked: readonly Write[]) => {
+      const settled = settledStep(view, asked)
+      const next = applyStep(view, {
+        ...onTop(view, {
+          once: `${by.once}#${at}`,
+          author: by.author,
+          writes: settled,
+          ...(by.phase !== undefined && at === 0 ? { phase: by.phase } : {}),
+        }),
+        rev: rev(view.rev + 1),
+      })
+      return { settled, next }
+    }
+    const plain = stepped(compiled)
+    const refitted = by.refit === undefined || isRefusal(plain.next) ? [] : by.refit(view, plain.settled, plain.next)
+    const { settled, next } = refitted.length === 0 ? plain : stepped([...compiled, ...refitted])
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
     if (countsOf(next).slides === 0 && countsOf(view).slides > 0) emptied = at
     const before = view
@@ -144,7 +150,6 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       measure,
       starts: by.starts,
       variables: by.placement.variables,
-      ...(by.refit === undefined ? {} : { refit: by.refit }),
       ...(by.phase === undefined ? {} : { phase: by.phase }),
     })
     if (isRefusal(landing) && landing.refused === "last-slide")

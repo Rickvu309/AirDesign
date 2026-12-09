@@ -91,6 +91,8 @@ describe("a block's size", () => {
   })
 })
 
+const keepTheirHeight = ["callout-box", "definition", "kpi", "persona"]
+
 describe("a block without a box", () => {
   const by = agent(formats[0]!.size)
   let created: { deck: string; slides: string[] }
@@ -106,7 +108,7 @@ describe("a block without a box", () => {
   `
 
   it.each(blocks().filter((listed) => !("fills" in listed)))(
-    "places $name in the slide's free body area at its default size",
+    "places $name in the slide's free body area and fills its height",
     async ({ name: block }) => {
       const { deck, slides } = created
       const answer = await by.execute(
@@ -126,11 +128,13 @@ describe("a block without a box", () => {
       expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
       const { body, size, box, problems } = answer.fields.result
       expect(ignoringEmptyPictures(problems)).toEqual([])
-      expect({ w: box.w, h: box.h }).toEqual(size)
+      expect(box.w).toBe(size.w)
       expect(box.x).toBeGreaterThanOrEqual(body.x)
       expect(box.y).toBeGreaterThan(body.y)
       expect(box.x + box.w).toBeLessThanOrEqual(body.x + body.w)
-      expect(box.y + box.h).toBeLessThanOrEqual(body.bottom)
+      expect(box.y + box.h).toBeLessThanOrEqual(body.bottom + 1)
+      if (keepTheirHeight.includes(block)) expect(box.h).toBe(size.h)
+      else expect(box.y + box.h).toBeGreaterThanOrEqual(body.bottom - 1)
     },
   )
 

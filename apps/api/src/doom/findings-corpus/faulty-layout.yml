@@ -7,6 +7,7 @@
     title(s, "Where the margin went")
 - name: words that spill out of a small box
   finds:
+    - empty-band
     - overflow
   script: |
     const s = slide()
@@ -56,6 +57,7 @@
     source(s)
 - name: an icon on a consulting deck, which uses none
   finds:
+    - empty-band
     - icon-off-style
   script: |
     const s = slide()
@@ -89,6 +91,7 @@
     source(s)
 - name: a hidden table cell that a data change drops
   finds:
+    - empty-band
     - block-edits-dropped
   script: |
     const s = slide()
@@ -97,4 +100,12 @@
     const cell = get({ target: t }).nodes.find((node) => node.text === "May 2027")
     update({ target: cell.id, hidden: true })
     update({ target: t, props: { rows: [["Market", "Date"], ["France", "March 2027"]] } })
+    source(s)
+- name: the ask given a box that stops at the middle of the body, over an empty lower half
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "We ask the board for 14 million dollars")
+    block(s, "the-ask", {}, { w: v["layout.region.body.w"], h: 340 })
     source(s)
