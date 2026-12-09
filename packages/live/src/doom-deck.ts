@@ -234,7 +234,7 @@ export function connected(
     waiting: () => queue.length > 0,
     send: async (edit) => {
       const answer = await remote.edit({ deck, edit })
-      if (answer.ok) queue = healedUnder(queue, edit, answer.rev)
+      if (answer.ok) await save({ queue: (queue = healedUnder(queue, edit, answer.rev)) })
       return answer
     },
     once: nextOnce,
