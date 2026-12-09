@@ -84,6 +84,17 @@ function stacked(tree: TreeNode) {
   expect(totals.length).toBeGreaterThan(0)
 }
 
+function shares(tree: TreeNode) {
+  const layers = descendants(tree)
+  const groups = new Set(starts(layers, "Segment: ").map(({ name }) => name!.split(" in ").at(-1)!))
+  for (const group of groups) {
+    const segments = ends(starts(layers, "Segment: "), ` in ${group}`)
+    const labels = ends(starts(layers, "Value: "), ` in ${group}`)
+    if (labels.length === segments.length) expectSum(whole, labels.map(value))
+  }
+  expect(groups.size).toBeGreaterThan(0)
+}
+
 const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
   treemap(tree) {
     const tiles = groups(tree, "Tile: ")
@@ -147,7 +158,7 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
   },
   "bar/stacked": stacked,
   "stacked-column": stacked,
-  "stacked-column/100%": stacked,
+  "stacked-column/100%": shares,
   waterfall(tree) {
     const values = groups(tree, "Value: ").map(value)
     expectSum(values.at(-1)!, values.slice(0, -1))

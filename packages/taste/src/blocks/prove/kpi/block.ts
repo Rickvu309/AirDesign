@@ -1,4 +1,14 @@
-import { choice, emphases, emphasis, items, keysOf, text, type Emphasis, type Item } from "../../../tree/index.js"
+import {
+  BlockPropertyError,
+  choice,
+  emphases,
+  emphasis,
+  items,
+  keysOf,
+  text,
+  type Emphasis,
+  type Item,
+} from "../../../tree/index.js"
 import { type PartNode, type Place, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -58,9 +68,18 @@ export const kpi = defineBlock({
       [],
       "used in the row variant, with a signed comparison or benchmark for each figure",
     ),
+    focus: text(
+      "",
+      'in the row variant, the label of the figure the title is about, drawn in the accent with the others quiet; "" keeps every figure equal',
+    ),
   },
   variants: [...emphases, "row"],
-  build: ({ value, label, reference, emphasis, variant, figures }, kit) => {
+  build: ({ value, label, reference, emphasis, variant, figures, focus }, kit) => {
+    if (variant === "single" && focus !== "")
+      throw new BlockPropertyError(
+        "focus",
+        'kpi: focus picks a figure in the row variant; for one figure use emphasis and give focus ""',
+      )
     if (variant === "single")
       return metric(
         kit,
@@ -72,6 +91,11 @@ export const kpi = defineBlock({
           sizing: { w: "fixed", h: "hug" },
         },
         label.trim() || undefined,
+      )
+    if (focus !== "" && !figures.some((figure) => figure.label === focus))
+      throw new BlockPropertyError(
+        "focus",
+        `kpi: focus must be "" or one of ${figures.map((figure) => JSON.stringify(figure.label)).join(", ")}`,
       )
     const keys = keysOf(figures.map((figure) => figure.label))
     return gridFrame(
@@ -91,7 +115,7 @@ export const kpi = defineBlock({
           kit,
           keys[col]!,
           figure,
-          emphasis,
+          focus === "" ? emphasis : figure.label === focus ? "emphasised" : "muted",
           { cell: { row: 0, col }, sizing: { w: "fill", h: "hug" } },
           key,
         )

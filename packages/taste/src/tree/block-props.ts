@@ -342,6 +342,14 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
   ) as Values<S>
 }
 
+export function pick(meaning: string): Property<string | null> {
+  return {
+    type: meaning,
+    default: null,
+    accepts: (value): value is string | null => value === null || text("").accepts(value),
+  }
+}
+
 export function reference(fallback: number | null, meaning = "a number, or null for none"): Property<number | null> {
   return {
     type: meaning,

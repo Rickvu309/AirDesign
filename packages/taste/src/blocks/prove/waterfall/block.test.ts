@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { bold, bottom, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { bold, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
 
 describe("the waterfall block", () => {
   const steps = [-12, 8, 15, -6, -18, 4, -22, -9, 6]
@@ -63,5 +63,106 @@ describe("the waterfall block", () => {
     expect(() => drawn("waterfall", { steps: [["Dec 25", 3]] })).toThrow(
       /waterfall: give the start, every step and the end different names/,
     )
+  })
+
+  const definitions = {
+    title: "",
+    start: ["Satellite accounts", 277],
+    steps: [
+      ["Retail", -55],
+      ["Our method", 222],
+      ["Computing", 3],
+      ["Footwear", -25],
+      ["Neighbour", 200],
+      ["Embedded", -54],
+    ],
+    subtotals: ["Our method", "Neighbour"],
+    end: "Earlier study",
+  }
+
+  it("stands a subtotal on the zero line at its level, unsigned and bold, and runs the next step from it", () => {
+    const chart = drawn("waterfall", definitions)
+    const zero = chart.at("Zero line").y
+    const scale = chart.at("Bar: Satellite accounts").h / 277
+    expect(bottom(chart.at("Bar: Our method"))).toBeCloseTo(zero)
+    expect(chart.at("Bar: Our method").h).toBeCloseTo(222 * scale)
+    expect(chart.fill("Bar: Our method")).toEqual({ kind: "solid", color: { var: "total" } })
+    expect(chart.text("Value: Our method").chars).toBe("222")
+    expect(bold(chart.text("Value: Our method"))).toBe(true)
+    expect(bottom(chart.at("Bar: Computing"))).toBeCloseTo(zero - 222 * scale)
+    expect(chart.text("Value: Earlier study").chars).toBe("146")
+    expect(chart.problems()).toEqual([])
+  })
+
+  it("refuses a subtotal that is not the running total, naming the running total", () => {
+    expect(() =>
+      drawn("waterfall", {
+        ...definitions,
+        steps: [
+          ["Retail", -55],
+          ["Our method", 230],
+        ],
+        subtotals: ["Our method"],
+      }),
+    ).toThrow(/waterfall: the subtotal "Our method" is 230 but the steps before it add up to 222/)
+    expect(() => drawn("waterfall", { ...definitions, subtotals: ["Nowhere"] })).toThrow(
+      /waterfall: each subtotal must name a step/,
+    )
+  })
+
+  const margin = {
+    title: "",
+    start: ["FY25", 14.3],
+    steps: [
+      ["Price", -0.8],
+      ["Mix", -0.6],
+      ["Wages", -0.4],
+      ["Energy", -0.3],
+    ],
+    end: "FY26",
+  }
+
+  it("breaks the axis when the steps are small next to the totals, so each step reads", () => {
+    const chart = drawn("waterfall", margin)
+    const plot = chart.plot()
+    expect(chart.has("Axis break: FY25")).toBe(true)
+    expect(chart.has("Axis break: FY26")).toBe(true)
+    const fall = 14.3 - 12.2
+    const drop = bottom(chart.at("Bar: Energy")) - chart.at("Bar: Price").y
+    expect(drop / plot.h).toBeGreaterThan(0.3)
+    const breakMark = chart.at("Axis break: FY25")
+    expect(breakMark.y).toBeGreaterThan(chart.at("Bar: FY25").y)
+    expect(bottom(breakMark)).toBeLessThan(bottom(chart.at("Bar: FY25")))
+    expect(chart.text("Value: FY26").chars).toBe("12.2")
+    expect(fall).toBeCloseTo(2.1)
+    expect(chart.problems()).toEqual([])
+  })
+
+  it("prints the claimed change on a bracket from the first bar to the last, clear of every value", () => {
+    const chart = drawn("waterfall", { ...margin, change: "−15%" })
+    const bracket = chart.at("Change bracket")
+    expect(bracket.x).toBeCloseTo(centre(chart.at("Bar: FY25")))
+    expect(right(bracket)).toBeCloseTo(centre(chart.at("Bar: FY26")))
+    expect(bottom(bracket)).toBeLessThan(chart.at("Value: FY25").y)
+    expect(chart.text("Change").chars).toBe("−15%")
+    expect(bottom(chart.at("Change"))).toBeLessThanOrEqual(bracket.y)
+    expect(chart.at("Change").y).toBeGreaterThanOrEqual(0)
+    expect(centre(chart.at("Change"))).toBeCloseTo(centre(bracket))
+    expect(chart.problems()).toEqual([])
+    expect(drawn("waterfall", margin).has("Change bracket")).toBe(false)
+  })
+
+  it("keeps the zero line and no break when the steps span much of the totals or cross zero", () => {
+    expect(drawn("waterfall", {}).has("Axis break: Dec 25")).toBe(false)
+    expect(drawn("waterfall", definitions).has("Axis break: Satellite accounts")).toBe(false)
+    expect(
+      drawn("waterfall", {
+        ...margin,
+        steps: [
+          ["Write-off", -20],
+          ["Recovery", 6],
+        ],
+      }).has("Axis break: FY25"),
+    ).toBe(false)
   })
 })

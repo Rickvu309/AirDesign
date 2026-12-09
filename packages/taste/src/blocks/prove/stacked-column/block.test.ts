@@ -79,8 +79,10 @@ describe("the stacked column block", () => {
     const bottom = chart.at("Zero line").y
     expect(chart.at("Segment: Services in 2026").y).toBeCloseTo(top)
     expect(chart.at("Segment: Cloud in 2025").h / (bottom - top)).toBeCloseTo(0.6)
-    expect(chart.text("Value: Cloud in 2026").chars).toBe("40%")
-    expect(chart.text("Total: 2025").chars).toBe("100%")
+    expect(chart.text("Value: Cloud in 2025").chars).toBe("60%")
+    expect(chart.text("Value: Cloud in 2026").chars).toBe("40")
+    expect(chart.has("Total: 2025")).toBe(false)
+    expect(chart.has("Note")).toBe(false)
     expect(chart.has("Key")).toBe(false)
     expect(middle(chart.at("Part: Services"))).toBeCloseTo(middle(chart.at("Segment: Services in 2026")))
     expect(middle(chart.at("Part: Cloud"))).toBeCloseTo(middle(chart.at("Segment: Cloud in 2026")))
@@ -117,6 +119,31 @@ describe("the stacked column block", () => {
         }),
       ).toThrow(/stacked-column: give each part one value of zero or more per period, 5 values/)
     expect(() => drawn("stacked-column", { focus: "" })).toThrow(/stacked-column: focus must be one of "Cloud"/)
+  })
+
+  it("lights the first part when the agent names no focus", () => {
+    const chart = drawn("stacked-column", {
+      periods: ["2025", "2026"],
+      parts: [
+        ["Retail", [10, 12]],
+        ["Cloud", [5, 9]],
+      ],
+    })
+    expect(chart.fill("Segment: Retail in 2025")).toEqual({ kind: "solid", color: { var: "accent1" } })
+    expect(chart.text("Part: Retail").spans).toEqual([{ end: 6, bold: true }])
+  })
+
+  it("says shares are rounded only when a stack's printed shares do not add up to 100", () => {
+    const thirds = drawn("stacked-column", {
+      variant: "100%",
+      periods: ["2025", "2026"],
+      parts: [
+        ["A", [1, 1]],
+        ["B", [1, 1]],
+        ["C", [1, 2]],
+      ],
+    })
+    expect(thirds.text("Note").chars).toMatch(/^Shares are rounded to the nearest percentage/)
   })
 })
 

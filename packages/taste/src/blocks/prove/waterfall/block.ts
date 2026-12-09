@@ -1,7 +1,8 @@
-import { BlockPropertyError, row, rows, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, fixedFacts, names, niceTickStep, row, rows, text, keysOf } from "../../../tree/index.js"
 import {
+  changeBracket,
+  changeMeaning,
   chartFrame,
-  zeroAxis,
   digitsOf,
   shown,
   signed,
@@ -12,6 +13,7 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 
 const half = 1 / 2
 
@@ -23,12 +25,37 @@ type Step = {
   readonly tone: "positive" | "negative" | "total"
 }
 
+const baseline = (kit: Kit, at: number) =>
+  kit.part("value-axis", {
+    name: "Zero axis",
+    ticks: [],
+    side: "bottom",
+    baseline: "default",
+    baselineAt: at,
+    baselineName: "Zero line",
+    baselineAlign: "after",
+  })
+
+function brokenBase(bars: readonly Step[], kit: Kit): number {
+  const floats = bars.filter(({ tone }) => tone !== "total")
+  if (floats.length === 0) return 0
+  const levels = bars.flatMap(({ from, to }) => [from, to])
+  const top = Math.max(...levels)
+  const low = Math.min(...floats.flatMap(({ from, to }) => [from, to]))
+  if (low <= 0 || top <= 0 || Math.min(...levels.filter((level) => level !== 0)) < 0) return 0
+  if ((top - low) / top >= kit.number("{layout.region.waterfall.breakShare}")) return 0
+  const span = top - low
+  const step = niceTickStep(span)
+  const base = Math.floor((low - span * kit.number("{layout.region.waterfall.breakRoom}")) / step) * step
+  return base > 0 ? base : 0
+}
+
 export const waterfall = defineBlock({
   name: "waterfall",
   evidence: ["Two totals and the changes between them"],
   purpose: "Bridge two totals.",
   guidance:
-    "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. Keep step names short.",
+    "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. To show a subtotal between steps, add it as a step whose value is the running total there and name it in `subtotals`. Keep step names short. When the steps are small next to the totals, the axis breaks so each step reads.",
   layout: "plot",
   minimum: { w: "{sizing.waterfall.minimum.w}", h: "{sizing.waterfall.minimum.h}" },
   props: {
@@ -46,33 +73,55 @@ export const waterfall = defineBlock({
       ["Aug", -9],
       ["Sep", 6],
     ]),
+    subtotals: names(
+      [],
+      { min: 0, max: 8 },
+      "step names drawn as subtotals, each step's value the running total there",
+    ),
     end: text("Sep 26", "the ending total's name; its value is the start plus every step"),
+    change: text("", changeMeaning),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
   },
   variants: [],
-  build: ({ source, title, subtitle, start, steps, end, suffix }, kit) => {
+  build: ({ source, title, subtitle, start, steps, subtotals, end, change, suffix }, kit) => {
     if (steps.some(([, value]) => value === null))
       throw new BlockPropertyError("steps", "waterfall: give every step a number")
     const names = [start[0], ...steps.map(([name]) => name), end]
     if (new Set(names).size !== names.length)
       throw new BlockPropertyError("steps", "waterfall: give the start, every step and the end different names")
+    if (subtotals.some((name) => !steps.some(([step]) => step === name)))
+      throw new BlockPropertyError("subtotals", "waterfall: each subtotal must name a step")
+    const digits = digitsOf([start[1], ...steps.map(([, value]) => value)])
+    const unit = fixedFacts.decimalBase ** -digits
     let level = start[1]
     const bars: readonly Step[] = [
       { name: start[0], from: 0, to: level, value: level, tone: "total" },
       ...steps.map(([name, value]): Step => {
         const from = level
+        if (subtotals.includes(name)) {
+          if (Math.abs(value! - level) > unit + Number.EPSILON * Math.abs(level))
+            throw new BlockPropertyError(
+              "steps",
+              `waterfall: the subtotal "${name}" is ${shown(value!, digits, "")} but the steps before it add up to ${shown(level, digits, "")}`,
+            )
+          level = value!
+          return { name, from: 0, to: level, value: level, tone: "total" }
+        }
         level += value!
         return { name, from, to: level, value: value!, tone: value! < 0 ? "negative" : "positive" }
       }),
       { name: end, from: 0, to: level, value: level, tone: "total" },
     ]
     const keys = keysOf(names)
-    const levels = bars.flatMap(({ from, to }) => [from, to])
-    const lowest = Math.min(0, ...levels)
-    const high = Math.max(0, ...levels)
+    const base = brokenBase(bars, kit)
+    const floor = (value: number) => (value === 0 ? base : value)
+    const levels = bars.flatMap(({ from, to }) => [floor(from), to])
+    const lowest = Math.min(base, ...levels)
+    const high = Math.max(base, ...levels)
     const low = lowest - (lowest < 0 ? (high - lowest) * kit.number("{layout.region.waterfall.roomBelowZero}") : 0)
-    const digits = digitsOf([start[1], ...steps.map(([, value]) => value)])
+    const lowestFloat = Math.min(...bars.flatMap(({ from, to, tone }) => (tone === "total" ? [] : [from, to])))
+    const breakAt = base + (lowestFloat - base) * half
     return chartFrame(
       "Waterfall chart",
       "{layout.region.body.w}",
@@ -105,9 +154,18 @@ export const waterfall = defineBlock({
                     kit.part(
                       "bar",
                       { name: `Bar: ${key}`, orientation: "vertical", tone },
-                      { plot: { x: i, y: [from, to] } },
+                      { plot: { x: i, y: [floor(from), to] } },
                     ),
                   ]),
+              ...(total && base > 0
+                ? [
+                    kit.part(
+                      "axis-break",
+                      { name: `Axis break: ${key}`, orientation: "horizontal" },
+                      { plot: { x: i, y: breakAt, align: "center-center" }, sizing: { w: "fill", h: "fixed" } },
+                    ),
+                  ]
+                : []),
               kit.part(
                 "value-label",
                 {
@@ -116,7 +174,7 @@ export const waterfall = defineBlock({
                   emphasis: total ? "emphasised" : "default",
                   side: falls ? "below" : "above",
                 },
-                { plot: { x: i, y: falls ? to : Math.max(from, to) } },
+                { plot: { x: i, y: falls ? to : Math.max(floor(from), to) } },
               ),
               kit.part(
                 "label",
@@ -125,7 +183,8 @@ export const waterfall = defineBlock({
               ),
             ]
           }),
-          zeroAxis(kit, "horizontal"),
+          baseline(kit, base),
+          ...changeBracket(kit, change, bars.length - 1, high),
         ],
       ),
       kit,
