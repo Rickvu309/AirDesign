@@ -15,6 +15,7 @@ export const segment = definePart({
     fill: choice(["solid", "outline"], "solid"),
     on: choice(["zero", "segment"], "zero"),
     orientation: choice(["vertical", "horizontal"], "vertical"),
+    tint: choice(["full", "light"], "full"),
   },
   variants: emphases,
   settings: {
@@ -27,9 +28,10 @@ export const segment = definePart({
       lightest: "{part.segment.shade.lightest}",
     },
     gap: { weight: "{part.segment.gap}", color: "background" },
+    tinted: "{part.segment.tint}",
     ramps: fillSettings("segment"),
   },
-  build: ({ name, emphasis, shade, ramp, fill, on, orientation }, { lit, rest, shades, gap, ramps }) => ({
+  build: ({ name, emphasis, shade, ramp, fill, on, orientation, tint }, { lit, rest, shades, gap, ramps, tinted }) => ({
     type: "shape",
     name,
     props: {
@@ -46,7 +48,11 @@ export const segment = definePart({
           ? { fills: [{ kind: "solid", color: ramps[ramp] }] }
           : {
               fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
-              ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
+              ...(emphasis === "emphasised"
+                ? tint === "light"
+                  ? { opacity: tinted }
+                  : {}
+                : { opacity: shades[shade] }),
             }),
       ...(fill === "solid" && on === "segment"
         ? {
