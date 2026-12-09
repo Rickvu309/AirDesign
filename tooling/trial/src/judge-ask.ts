@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { exec, newMark, stopMarked } from "./exec.ts"
-import { picturePrompt, type Ask, type Pick } from "./judge.ts"
+import { JudgeFailed, picturePrompt, type Ask, type Pick } from "./judge.ts"
 import type { Runner } from "./runner.ts"
 import { privateFolder } from "./scratch.ts"
 import type { Task } from "./task.ts"
@@ -38,7 +38,7 @@ const parentEnv = (): Record<string, string> =>
 
 export const askWith =
   (task: Task, runner: Runner): Ask =>
-  async (call, folder) => {
+  async (call, folder, budgetUsd) => {
     const scratch = privateFolder()
     const home = path.join(scratch.dir, "home")
     const state = path.join(home, ".claude")
@@ -48,7 +48,13 @@ export const askWith =
     const judge: Task = {
       ...task,
       prompt: picturePrompt,
-      agent: { ...task.agent, model: call.model, tools: ["Read"], args: ["--max-turns", "6"], permissions: "check" },
+      agent: {
+        ...task.agent,
+        model: call.model,
+        tools: ["Read"],
+        args: ["--max-turns", "6", "--max-budget-usd", String(budgetUsd)],
+        permissions: "check",
+      },
     }
     const mark = `${newMark()}:judge:`
     const transcript = path.join(folder, "transcript.jsonl")
@@ -62,11 +68,12 @@ export const askWith =
       })
       const text = readFileSync(transcript, "utf8")
       const reading = runner.read(text)
-      if (ran.timedOut) throw new Error(`no answer in ${askMinutes} minutes`)
-      if (reading.void !== undefined) throw new Error(`${reading.void.reason}: ${reading.void.detail}`)
+      const cost = reading.counts.costUsd
+      if (ran.timedOut) throw new JudgeFailed(`no answer in ${askMinutes} minutes`, cost)
+      if (reading.void !== undefined) throw new JudgeFailed(`${reading.void.reason}: ${reading.void.detail}`, cost)
       const said = finalText(text)
       const verdict = readPick(said)
-      if (verdict === undefined) throw new Error(`no pick in the answer: ${said.slice(0, 200)}`)
+      if (verdict === undefined) throw new JudgeFailed(`no pick in the answer: ${said.slice(0, 200)}`, cost)
       return { ...verdict, costUsd: reading.counts.costUsd }
     } finally {
       runner.finish(place, false)

@@ -252,7 +252,7 @@ const judge = async (
   const folder = path.resolve(cwd, target)
   const plan = readPlan(folder)
   const cap = Number(values.cap)
-  if (values.cap === undefined || !(cap > 0))
+  if (values.cap === undefined || !(Number.isFinite(cap) && cap > 0))
     throw new SetupError("judge needs --cap <dollars>, the most it may spend on judges, such as --cap 25")
   const round = roundOf(plan, values.refs === undefined ? undefined : path.resolve(cwd, values.refs))
   const task = loadTask(plan.task)
