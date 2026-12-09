@@ -237,3 +237,6 @@ jobs:
             echo "mutation crashed, exit $code. Its lines above say why."
             exit "$code"
           fi
+      - name: Report new tests that pass without their change
+        if: ${{ !cancelled() }}
+        run: node tooling/vitest/guards-on-base.mjs --base HEAD^1
