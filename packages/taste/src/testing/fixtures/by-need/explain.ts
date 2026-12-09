@@ -17,6 +17,7 @@ import { driverEquation } from "../../../blocks/explain/driver-equation/testing/
 import { dynamicView } from "../../../blocks/explain/dynamic-view/testing/fixture.js"
 import { entityRelationship } from "../../../blocks/explain/entity-relationship/testing/fixture.js"
 import { eventDriven } from "../../../blocks/explain/event-driven/testing/fixture.js"
+import { figure } from "../../../blocks/explain/figure/testing/fixture.js"
 import { fishbone } from "../../../blocks/explain/fishbone/testing/fixture.js"
 import { fiveForces } from "../../../blocks/explain/five-forces/testing/fixture.js"
 import { flowchart } from "../../../blocks/explain/flowchart/testing/fixture.js"
@@ -81,6 +82,7 @@ export const explain = {
   "dynamic-view": dynamicView,
   "entity-relationship": entityRelationship,
   "event-driven": eventDriven,
+  figure,
   fishbone,
   "five-forces": fiveForces,
   flowchart,

@@ -27,6 +27,22 @@ export type Rod = Named & {
   readonly radius: number
 }
 export type SolidPart = Box | Cylinder | Rod
+export type Turned = Named & {
+  readonly kind: "turned"
+  readonly at: Triple
+  readonly axis: "x" | "y" | "z"
+  readonly profile: readonly (readonly [number, number])[]
+}
+export type Ball = Named & { readonly kind: "ball"; readonly at: Triple; readonly radius: number }
+export type Collar = { readonly at: number; readonly radius: number; readonly length: number }
+export type Pipe = Named & {
+  readonly kind: "pipe"
+  readonly points: readonly Triple[]
+  readonly radius: number
+  readonly bend: number
+  readonly collars: readonly Collar[]
+}
+export type RoundPart = Turned | Ball | Pipe
 type On = Named & { readonly on: string }
 export type Ticks = On & {
   readonly kind: "ticks"
@@ -53,7 +69,7 @@ export type Needle = On & {
   readonly turn: number
 }
 export type Detail = Ticks | Knurl | Ring | Dots | Needle
-export type Part = SolidPart | Detail
+export type Part = SolidPart | RoundPart | Detail
 export type Group = { readonly name: string; readonly apart: Triple }
 export type Scene = {
   readonly camera: Camera
@@ -63,9 +79,10 @@ export type Scene = {
 }
 
 const { reach } = f
-const kinds = ["box", "cylinder", "rod", "ticks", "knurl", "ring", "dots", "needle"] as const
+const kinds = ["box", "cylinder", "rod", "turned", "ball", "pipe", "ticks", "knurl", "ring", "dots", "needle"] as const
 const tones = ["base", "structure", "subject", "lit"] as const
 const solids: ReadonlySet<string> = new Set(["box", "cylinder", "rod"])
+const bodies: ReadonlySet<string> = new Set([...solids, "turned", "ball", "pipe"])
 
 const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 const listed = (words: readonly string[]) =>
@@ -123,10 +140,66 @@ const groupPlace: Read<Triple> = (value, where) => {
     throw error
   }
 }
+const listOf =
+  <T>(each: Read<T>, least: number, most: number, shape: string): Read<readonly T[]> =>
+  (value, where) =>
+    Array.isArray(value) && value.length >= least && value.length <= most
+      ? value.map((item: unknown, at) => each(item, `${where} ${String(at + 1)}`))
+      : fail("parts", `${where} is a list of ${String(least)} to ${String(most)} ${shape}`)
+const pairOf: Read<readonly [number, number]> = (value, where) =>
+  Array.isArray(value) && value.length === 2
+    ? [number(-reach, reach)(value[0], `${where} position`), number(0, reach)(value[1], `${where} radius`)]
+    : fail("parts", `${where} is two numbers, [position, radius]`)
+const profileOf: Read<readonly (readonly [number, number])[]> = (value, where) => {
+  const profile = listOf(pairOf, 2, figureCaps.profile, "[position, radius] pairs")(value, `${where} point`)
+  profile.forEach(([position], at) => {
+    const before = profile[at - 1]?.[0]
+    if (before !== undefined && position < before)
+      fail(
+        "parts",
+        `${where} positions only rise: point ${String(at + 1)} at ${String(position)} comes after ${String(before)}`,
+      )
+  })
+  const solid = profile.some(([s0, r0], at) => {
+    const next = profile[at + 1]
+    return next !== undefined && next[0] - s0 >= f.smallest && Math.max(r0, next[1]) >= f.smallest
+  })
+  return solid
+    ? profile
+    : fail("parts", `${where} has no volume: give two points ${String(f.smallest)} or more apart with a radius above 0`)
+}
+const routeOf: Read<readonly Triple[]> = (value, where) => {
+  const points = listOf(place, 2, figureCaps.route, "[x, y, z] points")(value, `${where} point`)
+  points.forEach((point, at) => {
+    const before = points[at - 1]
+    if (before !== undefined && Math.hypot(...point.map((each, axis) => each - before[axis]!)) < f.smallest)
+      fail("parts", `${where} points ${String(at)} and ${String(at + 1)} are the same point; drop one`)
+  })
+  return points
+}
+const collarKeys = ["at", "radius", "length"]
+const collarOf: Read<Collar> = (value, where) => {
+  if (!isRecord(value)) return fail("parts", `${where} is { at: 0 to 1 along the pipe, radius, length }`)
+  exact(value, "parts", collarKeys, `${where} takes at, radius and length`)
+  return {
+    at: number(0, 1)(value.at, `${where} at`),
+    radius: size(value.radius, `${where} radius`),
+    length: size(value.length, `${where} length`),
+  }
+}
 const fields = {
   box: { ...shared, at: place, size: triple(size), round: number(0, reach), bevel: number(0, reach) },
   cylinder: { ...shared, at: place, radius: size, height: size },
   rod: { ...shared, at: place, axis: choice(["x", "y"]), length: size, radius: size },
+  turned: { ...shared, at: place, axis: choice(["x", "y", "z"]), profile: profileOf },
+  ball: { ...shared, at: place, radius: size },
+  pipe: {
+    ...shared,
+    points: routeOf,
+    radius: size,
+    bend: size,
+    collars: listOf(collarOf, 0, figureCaps.collars, "collars"),
+  },
   ticks: {
     ...shared,
     on: nameOf,
@@ -151,7 +224,13 @@ const fields = {
   },
   needle: { ...shared, on: nameOf, at: place, length: size, turn: number(0, 1) },
 } satisfies Record<(typeof kinds)[number], Record<string, Read<unknown>>>
-const optional: Readonly<Record<string, number>> = { round: 0, bevel: 0, major: 0 }
+const optional: Readonly<Record<string, number | readonly never[]>> = {
+  round: 0,
+  bevel: 0,
+  major: 0,
+  bend: 0,
+  collars: [],
+}
 const needed = {
   ticks: { x: ["length", "every"], y: ["length", "every"], round: ["radius", "count"] },
 } as const
@@ -179,7 +258,21 @@ function readPart(raw: unknown, at: number): Part {
     else read[key] = reader(raw[key], `${label} ${key}`)
   }
   if (raw.group !== undefined) read.group = nameOf(raw.group, `${label} group`)
-  return read as Part
+  return kind === "pipe" ? pipeOf(read as Pipe & { bend?: number }, raw.bend === undefined, label) : (read as Part)
+}
+
+function pipeOf(pipe: Pipe, bendless: boolean, label: string): Pipe {
+  const bend = bendless ? pipe.radius * 2 + pipe.radius / 2 : pipe.bend
+  if (bend / pipe.radius < f.tightest)
+    fail(
+      "parts",
+      `${label} bend is the radius its centre line turns on, at least ${String(f.tightest)} times the pipe radius of ${String(pipe.radius)}`,
+    )
+  pipe.collars.forEach(({ radius }, at) => {
+    if (radius <= pipe.radius)
+      fail("parts", `${label} collar ${String(at + 1)} radius is wider than the pipe's ${String(pipe.radius)}`)
+  })
+  return { ...pipe, bend }
 }
 
 function readCamera(raw: unknown): Camera {
@@ -234,7 +327,7 @@ function settled(parts: readonly Part[], groups: readonly Group[]): readonly Par
   const byName = new Map<string, Part>()
   const groupNames = new Set(groups.map(({ name }) => name))
   for (const part of parts)
-    if (part.group !== undefined && solids.has(part.kind) && !groupNames.has(part.group))
+    if (part.group !== undefined && bodies.has(part.kind) && !groupNames.has(part.group))
       fail(
         "parts",
         `"${part.name}" is in group "${part.group}", which groups does not name: add { name: "${part.group}" } to groups, or leave group out for a part that stays put`,
@@ -278,7 +371,7 @@ export function readScene(raw: unknown): Scene {
   const given = isRecord(raw) ? raw : {}
   const { camera, pose, groups, parts } = given
   if (!Array.isArray(parts) || parts.length === 0)
-    return fail("parts", "parts is a list of boxes, cylinders and rods, with their details")
+    return fail("parts", "parts is a list of boxes, cylinders, rods, turned parts, balls and pipes, with their details")
   if (parts.length > figureCaps.parts)
     return fail(
       "parts",

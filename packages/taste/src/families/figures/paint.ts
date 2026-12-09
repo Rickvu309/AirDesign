@@ -1,11 +1,14 @@
 import { BlockPropertyError, type TemplateNode, type TemplateProps, drawBlock } from "../../tree/index.js"
 import { type Flat, project, viewOf } from "./camera.js"
-import { type Tally, paintOrder } from "./depth.js"
+import { type Piece, type Tally, isRound, overlapOnScreen, paintOrder, planesOf, pointsOf } from "./depth.js"
 import { interlocked } from "./overlap.js"
 import { coreOf } from "./contact.js"
 import { quoted, sinkSays, sizesOf } from "./rest.js"
+import { sharedVolume } from "./volume.js"
 import { type Faces, type Mark, type Stroke, facesOf, knurlOf, marksOf } from "./faces.js"
 import { type Prism, holds, offsetsOf, prismsOf } from "./prisms.js"
+import { type Round, roundsOf } from "./round.js"
+import { roundFaces } from "./shade.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
 import type { Detail, Scene, Tone } from "./scene.js"
 
@@ -13,7 +16,7 @@ type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
 export type Alias = `{${string}}`
 type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
-type Piece = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[] }
+type Drawn = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[] }
 export type FigureRoom = {
   readonly w: number
   readonly h: number
@@ -40,13 +43,17 @@ const crease = solid({ var: "text2" }, "{opacity.400}")
 const filled = (fill: Fill): Look => ({ fills: [fill], strokes: [], weight: hairline })
 const lined = (stroke: Fill, weight: Alias = hairline): Look => ({ fills: [], strokes: [stroke], weight })
 
-function solidPieces(prism: Prism, faces: Faces, room: FigureRoom): readonly Piece[] {
+function solidPieces(
+  prism: { readonly name: string; readonly tone: Tone },
+  faces: Faces,
+  room: FigureRoom,
+): readonly Drawn[] {
   const lit = prism.tone === "lit"
   const { lift } = room
   const ground = (tint: number | undefined) =>
     solid(tint === undefined ? { var: "background" } : { var: "background", tint })
   const body = lit ? solid({ var: "accent1", tint: room.litBody }) : ground(lift?.top)
-  const pieces: Piece[] = [{ name: prism.name, look: filled(body), rings: [faces.hull] }]
+  const pieces: Drawn[] = [{ name: prism.name, look: filled(body), rings: [faces.hull] }]
   faces.shades.forEach((rings, shade) => {
     if (rings.length === 0) return
     const fill = lit
@@ -113,7 +120,7 @@ function commandsOf({ points, closed, curved }: Stroke): readonly Command[] {
   })
 }
 
-function layersOf(piece: Piece, place: (point: Flat) => Flat, height: number, tally: Tally): readonly TemplateNode[] {
+function layersOf(piece: Drawn, place: (point: Flat) => Flat, height: number, tally: Tally): readonly TemplateNode[] {
   const rings = piece.rings.map((ring) => {
     const placed = { ...ring, points: ring.points.map(place) }
     tally.work += placed.points.length * f.pointWork
@@ -189,9 +196,53 @@ function detailPieces(
   ]
 }
 
+function runsOf(ordered: readonly Piece[], view: ReturnType<typeof viewOf>) {
+  const runs: Piece[][] = []
+  for (const piece of ordered) {
+    const run = runs.at(-1)
+    const head = run?.[0]
+    const joins =
+      run !== undefined &&
+      head !== undefined &&
+      isRound(piece) &&
+      isRound(head) &&
+      piece.pipe &&
+      head.pipe &&
+      piece.part === head.part &&
+      (run as Round[]).some((each) => each.stations.some((station) => piece.stations.includes(station))) &&
+      (run as Round[]).every(
+        (each) =>
+          each.stations.some((station) => piece.stations.includes(station)) || !overlapOnScreen(each, piece, view),
+      )
+    if (joins) run.push(piece)
+    else runs.push([piece])
+  }
+  return runs
+}
+
+function loftOf(run: readonly Round[]) {
+  const sorted = [...run].sort((a, b) => a.stations[0]!.s - b.stations[0]!.s)
+  return {
+    stations: [sorted[0]!.stations[0]!, ...sorted.map((each) => each.stations.at(-1)!)],
+    ends: [sorted[0]!.ends[0], sorted.at(-1)!.ends[1]] as const,
+    pipe: true,
+  }
+}
+
 export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { work: 0, limit: figureCaps.steps }) {
   const { pad } = room
   const prisms = prismsOf(scene)
+  const rounds = roundsOf(scene, offsetsOf(scene), figureCaps.pieces - prisms.length)
+  if (rounds === undefined)
+    throw new BlockPropertyError(
+      "parts",
+      `figure: these parts make more than ${String(figureCaps.pieces)} solid pieces, the most a figure draws: use shorter profiles, fewer bends or fewer parts`,
+    )
+  const slow = () =>
+    new BlockPropertyError(
+      "parts",
+      "figure: this figure takes too long to draw: use fewer parts, or fewer round parts and details",
+    )
   const crossing = interlocked(prisms, tally)
   if (crossing !== undefined) {
     const cores = prisms.map(coreOf)
@@ -204,8 +255,17 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
       }`,
     )
   }
+  const shared = sharedVolume([...prisms, ...rounds], tally)
+  if (shared === "slow") throw slow()
+  if (shared !== undefined) {
+    throw new BlockPropertyError(
+      "parts",
+      `figure: ${shared[0] === shared[1] ? `"${shared[0]}" passes through itself` : `${quoted(shared)} pass through each other`}. Parts meet flush, tangent or rim on surface: move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face`,
+    )
+  }
   const view = viewOf(scene.camera)
-  const { pieces, order, cycles, stuck, tangled } = paintOrder(prisms, view, tally)
+  const { pieces, order, cycles, stuck, tangled, slow: late } = paintOrder([...prisms, ...rounds], view, tally)
+  if (late === true) throw slow()
   if (stuck !== undefined)
     throw new BlockPropertyError(
       "parts",
@@ -218,9 +278,15 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
     )
   const offset = offsetsOf(scene)
   const details = scene.parts.filter((part): part is Detail => "on" in part)
-  const pieceList = order.flatMap((at) => {
-    const prism = pieces[at]!
-    const hosts = pieces.filter((each) => each.part === prism.part)
+  const ordered = order.map((at) => pieces[at]!)
+  const pieceList = runsOf(ordered, view).flatMap((run) => {
+    const prism = run[0]!
+    if (tally.work > tally.limit) throw slow()
+    if (isRound(prism))
+      return solidPieces(prism, roundFaces(prism.pipe ? loftOf(run as Round[]) : prism, view, tally), room).filter(
+        ({ rings }) => rings.length > 0,
+      )
+    const hosts = pieces.filter((each) => each.part === prism.part).filter((each): each is Prism => !isRound(each))
     const on = details.filter((detail) => detail.on === prism.part.name)
     return [
       ...solidPieces(prism, facesOf(prism, view), room),
@@ -240,18 +306,23 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
   const [w, h] = room.fill === true ? [room.w, room.h] : [drawnW, drawnH]
   const [left, top] = [(w - drawnW) / 2 + pad, (h - drawnH) / 2 + pad]
   const place = ([x, y]: Flat): Flat => [(x - minX) * scale + left, (y - minY) * scale + top]
-  const layers = pieceList.flatMap((piece) => layersOf(piece, place, h, tally))
-  if (tally.work > tally.limit)
-    throw new BlockPropertyError(
-      "parts",
-      "figure: this figure takes too long to draw: use fewer parts, or fewer round parts and details",
-    )
+  const layers = pieceList.flatMap((piece) => {
+    if (tally.work > tally.limit) throw slow()
+    return layersOf(piece, place, h, tally)
+  })
+  if (tally.work > tally.limit) throw slow()
   const seen = new Map<string, number>()
   const named = layers.map((layer) => {
     const count = (seen.get(layer.name) ?? 0) + 1
     seen.set(layer.name, count)
     return count === 1 ? layer : { ...layer, name: `${layer.name} (${String(count)})` }
   })
-  const solids = order.map((at) => pieces[at]!).map(({ name, footprint, z0, z1 }) => ({ name, footprint, z0, z1 }))
+  const solids = ordered.map((piece) => ({
+    name: piece.name,
+    part: piece.part.name,
+    planes: planesOf(piece),
+    points: pointsOf(piece),
+    ...(isRound(piece) ? {} : { footprint: piece.footprint, z0: piece.z0, z1: piece.z1 }),
+  }))
   return { w, h, layers: named, cycles, solids, work: tally.work, fits: layers.length <= figureCaps.layers }
 }

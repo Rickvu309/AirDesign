@@ -1,6 +1,7 @@
 The camera, extrusion, shading and detail geometry in this folder are ported from
 the anatomy agent skill (https://github.com/wheresryan22/anatomy, kit/iso-kit.ts),
-which carries this notice:
+and the turned parts, smooth tone bands, pipe bends and pipe chunks from its
+kit/lathe.mjs and kit/tube.mjs, which carry this notice:
 
 MIT License
 

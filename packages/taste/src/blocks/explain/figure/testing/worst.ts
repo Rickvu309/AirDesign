@@ -129,3 +129,72 @@ export const links = (pairs: number, azimuth = -80, elevation = 30) => ({
     ]
   }).flat(),
 })
+
+export const pulleys = (count: number) => ({
+  parts: Array.from({ length: count }, (_, at) =>
+    lit(
+      {
+        name: `Pulley ${String(at)}`,
+        kind: "turned",
+        at: [0, 0, at * 3],
+        axis: "z",
+        profile: [
+          [0, 40],
+          [1, 40],
+          [1, 30],
+          [2, 30],
+          [2, 40],
+          [3, 40],
+        ],
+      },
+      at,
+    ),
+  ),
+})
+
+export const balls = (count: number) => ({
+  parts: Array.from({ length: count }, (_, at) =>
+    lit(
+      {
+        name: `Ball ${String(at)}`,
+        kind: "ball",
+        at: [(at % 10) * 20, Math.floor(at / 10) * 20, (at % 3) * 0.5],
+        radius: 10,
+      },
+      at,
+    ),
+  ),
+})
+
+export const zigzag = (pipes: number) => ({
+  camera: { azimuth: 30, elevation: 20 },
+  parts: Array.from({ length: pipes }, (_, k) =>
+    lit(
+      {
+        name: `Line ${String(k)}`,
+        kind: "pipe",
+        radius: 1,
+        bend: 1.5,
+        points: Array.from({ length: 24 }, (_, at) => [at * 4, (at % 2) * 3.9, k * 3]),
+      },
+      k,
+    ),
+  ),
+})
+
+export const lattice = (rods: number, pipes: number) => ({
+  camera: { azimuth: 35, elevation: 30 },
+  parts: [
+    ...Array.from({ length: rods }, (_, at) =>
+      lit({ name: `Rod ${String(at)}`, kind: "rod", axis: "y", at: [at * 12, -60, 0], length: 120, radius: 2 }, at),
+    ),
+    ...Array.from({ length: pipes }, (_, k) => ({
+      name: `Weave ${String(k)}`,
+      kind: "pipe",
+      tone: "subject",
+      radius: 1.5,
+      bend: 3,
+      points: Array.from({ length: 24 }, (_, at) => [at * 12 - 12, k * 9 - 50, (at + k) % 2 === 0 ? 5 : -5]),
+    })),
+  ],
+})
