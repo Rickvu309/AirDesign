@@ -15,7 +15,7 @@ description: "Run when a slide explains how something works: draw a real machine
 
 ## Size it
 
-A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine really has them. Under 40, add the missing real parts. For a vehicle, building or plant, draw the one assembly that carries the idea.
+A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine has them. Under 40, add the missing real parts. For a vehicle, building or plant, draw the one assembly that carries the idea.
 
 ## Truth first
 
@@ -56,7 +56,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 - **Solids, never wireframes.** Give parts real thickness; only strips and plates on a face are under 1 unit.
 - **The tone ladder.** `base` for the plate, feet and floor, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
 - **Small, precise detail that belongs to a part.** Screws at corners, collars under posts, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
-- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. No arrows, leader lines or labels in the drawing: words go in the title, subtitle or text beside the block. Name parts with `pins: [{ on, label }]`: a numbered dot on each and a key beside it.
+- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. Draw no arrows or words as parts; `pins` name them.
 - **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
 ## What the block cannot do yet
@@ -66,9 +66,10 @@ Nothing tilts but a pipe's legs: turned parts run along x, y or z, cylinders sta
 ## Place it and check it
 
 1. Count the parts: under 40 is a sketch, so add the base set and a collar under every post. `findings({ kind: 'block', block: 'figure', ...figure })` tries it apart and names any refusal.
-2. A new deck's first slide is its title slide: insert a new slide for the figure, with one-line `title` and `subtitle` (left out, it shows its sample's words).
-3. Read `findings({ target: slide })` and look at `screenshot({ target: slide })`: is it at once a real object, solid, with one lit part?
-4. Look closer: draw only the lit part's assembly on a scratch slide, screenshot it, remove the slide, and add real parts wherever a region is bare.
+2. A new deck's first slide is its cover: put the figure on a new slide whose title, a text with `textStyle: 'title'`, holds the claim. Give the figure no `title` or `box`: it takes as much of the body as is free.
+3. Name three to seven parts the reader must find with `pins: [{ on: a part's name, label }]`; a hidden part gets no label.
+4. Read `findings({ target: slide })` and look at `screenshot({ target: slide })`: is it a real, solid object with one lit part?
+5. Look closer: draw the lit assembly alone on a scratch slide, remove it, and fill bare regions with real parts.
 
 ## When it refuses
 
@@ -81,7 +82,6 @@ Each note holds one of these:
 - **are named**, **a name of 1 to 40 letters:** names are unique (Screw 1, Screw 2) and use letters, digits, spaces and `. , ' ( ) / # & + : -`.
 - **a list**, **is an object**, **has kind**, **drop**, **is a number from**, **a whole number**, **is three numbers**, **tone is**, **axis is**, **camera**, **pose**: use the shape and values the note names.
 - **at most**, **holds**, **takes too long to draw:** fewer parts or details, shorter names, or two figures.
-- **of height:** it needs too much height for its room: give the block a narrower `box` beside the text, or its own slide with one-line title and subtitle.
 
 ## A worked example
 
@@ -100,9 +100,8 @@ const corners = (dx, dy) => [
   [-dx, dy],
   [dx, dy],
 ];
+insert({ parent: slide, kind: 'text', textStyle: 'title', text: 'Three turns of the crank make one turn of the wheel' });
 const figure = {
-  title: 'Three turns of the crank make one turn of the wheel',
-  subtitle: 'A 12-tooth pinion drives a 36-tooth wheel: a third of the speed, three times the force',
   camera: { azimuth: 125, elevation: 32 },
   groups: [
     { name: 'gears', apart: [0, 0, 40] },
@@ -169,6 +168,11 @@ const figure = {
       mark: 1.5,
     }),
     part('Output needle', 'needle', 'structure', { on: 'Output dial', at: [12, 0, 53], length: 14, turn: 0.25 }),
+  ],
+  pins: [
+    { on: 'Wheel', label: 'Wheel, 36 teeth' },
+    { on: 'Pinion', label: 'Pinion, 12 teeth' },
+    { on: 'Crank arm', label: 'Crank' },
   ],
 };
 findings({ kind: 'block', block: 'figure', ...figure });

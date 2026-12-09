@@ -31,7 +31,6 @@ export type Sketch = {
       readonly commands: readonly { readonly to: Flat; readonly via?: readonly [Flat, Flat] }[]
     }[]
   }[]
-  readonly pins: readonly Flat[]
   readonly camera: { readonly azimuth: number; readonly elevation: number }
   readonly apart: number
 }

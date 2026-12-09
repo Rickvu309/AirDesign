@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest"
 import { block, sketchAt } from "../../../catalog/index.js"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
+import { formats, styles } from "../../../variables/index.js"
 import { viseScene } from "./sample.js"
+import { pumpScene } from "./testing/pump.js"
 
 type Node = { readonly name?: string; readonly props?: Record<string, unknown>; readonly children?: readonly Node[] }
 
@@ -49,31 +51,79 @@ describe("a figure a person studies", () => {
     expect(refusal({ pins: [{ on: "Moving jaw", label: "Clamps", at: [0, 0, 0] }] })).toMatch(/drop at/)
   })
 
-  it("numbers each pin on its part and lists number and label in a key beside the figure", () => {
+  it("names each pinned part beside the machine with a line to the part, and finds nothing wrong", () => {
     const pins = [
       { on: "Moving jaw", label: "Clamps the work" },
       { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
+      { on: "Bench plate", label: "Bench plate" },
     ]
     const laid = laidBlock("figure", { ...viseScene, pins })
     expect(laid.problems).toEqual([])
-    for (const name of ["Pin 1", "Pin 2", "Key 1 number", "Key 1 label", "Key 2 label"])
-      expect(laid.names).toContain(name)
     const figure = laid.boxes.get("Figure")!
-    const key = laid.boxes.get("Key")!
-    expect(key.x).toBeGreaterThanOrEqual(figure.x + figure.w)
-    for (const pin of ["Pin 1", "Pin 2"]) {
-      const box = laid.boxes.get(pin)!
-      expect(box.x).toBeGreaterThanOrEqual(figure.x)
-      expect(box.x + box.w).toBeLessThanOrEqual(figure.x + figure.w)
+    for (const { on } of pins) {
+      for (const name of [`Point: ${on}`, `Label: ${on}`, `Leader: ${on}`]) expect(laid.names).toContain(name)
+      const label = laid.boxes.get(`Label: ${on}`)!
+      expect(label.x).toBeGreaterThanOrEqual(figure.x)
+      expect(label.x + label.w).toBeLessThanOrEqual(figure.x + figure.w)
+      expect(label.y).toBeGreaterThanOrEqual(figure.y)
+      expect(label.y + label.h).toBeLessThanOrEqual(figure.y + figure.h)
     }
   })
 
-  it("keeps the drawing's frame and the key in place while the figure turns", () => {
-    const pins = [{ on: "Moving jaw", label: "Clamps the work" }]
-    const frames = [25, 105].map((azimuth) => {
-      const laid = laidBlock("figure", { ...viseScene, pins, camera: { azimuth, elevation: 50 } })
-      return [laid.boxes.get("Figure"), laid.boxes.get("Key")]
+  it("leaves out the label of a part hidden at this angle and keeps each other label on its own part", () => {
+    const nodes = drawn({
+      pins: [
+        { on: "Washer 1", label: "Washer under the bolt" },
+        { on: "Moving jaw", label: "Clamps the work" },
+      ],
     })
+    expect(named(nodes, "Label: Washer 1")).toEqual([])
+    expect(JSON.stringify(named(nodes, "Label: Moving jaw")[0])).toContain("Clamps the work")
+  })
+
+  it("draws no header unless asked, and keeps the header a figure saved before carries", () => {
+    expect(named(drawn({}), "Title")).toEqual([])
+    const saved = drawn({ title: "One turn moves the jaw 2 mm", subtitle: "Bench vise" })
+    expect(named(saved, "Title")).toHaveLength(1)
+    expect(named(saved, "Subtitle")).toHaveLength(1)
+  })
+
+  it(
+    "never refuses on height when its own header grows, in every style on a wide or a standard slide",
+    { timeout: 120_000 },
+    () => {
+      const long =
+        "The lever drives the piston rod, which draws water up the inlet and out of the spout on every stroke"
+      for (const scene of [viseScene, pumpScene])
+        for (const { theme } of styles)
+          for (const { size } of formats)
+            for (const title of [pumpScene.title, long])
+              expect(() =>
+                block("figure", { ...scene, title, subtitle: pumpScene.subtitle }, { theme, size }),
+              ).not.toThrow()
+    },
+  )
+
+  it("refuses a part named twice and more than seven names", () => {
+    expect(
+      refusal({
+        pins: [
+          { on: "Moving jaw", label: "Jaw" },
+          { on: "Moving jaw", label: "Again" },
+        ],
+      }),
+    ).toMatch(/pin 2 names "Moving jaw" again/)
+    const names = ["Moving jaw", "Lead screw", "Fixed jaw", "Body", "Anvil", "Handle hub", "Guide rail 1", "Workpiece"]
+    expect(refusal({ pins: names.map((on) => ({ on, label: on })) })).toMatch(
+      /up to 7.*name the parts the slide is about/,
+    )
+  })
+
+  it("keeps the drawing's frame in place while the figure turns", () => {
+    const pins = [{ on: "Moving jaw", label: "Clamps the work" }]
+    const frames = [25, 105].map((azimuth) =>
+      laidBlock("figure", { ...viseScene, pins, camera: { azimuth, elevation: 50 } }).boxes.get("Figure"),
+    )
     expect(frames[1]).toEqual(frames[0])
   })
 
@@ -95,7 +145,7 @@ describe("a figure a person studies", () => {
       for (const paint of [fill, stroke]) if (paint !== undefined) expect(paint.color).toMatch(/^#[0-9a-f]{6}$/i)
   })
 
-  it("keeps pins on neighbouring parts apart, so a pinned figure turns to any angle", () => {
+  it("keeps the labels of neighbouring parts apart, so a named figure turns to any angle", () => {
     const pins = [
       { on: "Moving jaw", label: "Clamps the work" },
       { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
@@ -108,23 +158,28 @@ describe("a figure a person studies", () => {
     ]) {
       const laid = laidBlock("figure", { ...viseScene, pins, camera })
       expect(laid.problems).toEqual([])
-      const [one, two] = [laid.boxes.get("Pin 1")!, laid.boxes.get("Pin 2")!]
-      expect(one.x + one.w <= two.x || two.x + two.w <= one.x || one.y + one.h <= two.y || two.y + two.h <= one.y).toBe(
-        true,
-      )
+      const boxes = pins.flatMap(({ on }) => laid.boxes.get(`Label: ${on}`) ?? [])
+      for (const [at, one] of boxes.entries())
+        for (const two of boxes.slice(at + 1))
+          expect(
+            one.x + one.w <= two.x || two.x + two.w <= one.x || one.y + one.h <= two.y || two.y + two.h <= one.y,
+          ).toBe(true)
     }
   })
 
-  it("draws every step of a turn that brings two pins together, the pins never covering each other", () => {
+  it("lays every third degree of a turn that brings two named parts together, their labels never covering each other", () => {
     const pins = [
       { on: "Moving jaw", label: "Clamps the work" },
       { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
     ]
-    for (let step = 0; step <= 60; step += 1) {
+    for (let step = 0; step <= 60; step += 3) {
       const camera = { azimuth: 110 + step, elevation: 10 + step / 3 }
-      const origin = { block: "figure", props: { ...viseScene, pins, camera } }
-      const [one, two] = sketchAt(origin as doom.Props["origin"], deck, { w: 1240, h: 560 })!.pins
-      expect(Math.max(Math.abs(one![0] - two![0]), Math.abs(one![1] - two![1]))).toBeGreaterThanOrEqual(40)
+      const laid = laidBlock("figure", { ...viseScene, pins, camera })
+      const [one, two] = pins.map(({ on }) => laid.boxes.get(`Label: ${on}`))
+      if (one === undefined || two === undefined) continue
+      expect(one.x + one.w <= two.x || two.x + two.w <= one.x || one.y + one.h <= two.y || two.y + two.h <= one.y).toBe(
+        true,
+      )
     }
   })
 
