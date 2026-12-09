@@ -4,7 +4,7 @@ import { BlockPropertyError } from "../../../tree/index.js"
 import { figureCaps, paintFigure, readScene, type Tally } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
-import { balls, column, lattice, links, pile, pulleys, rings, studs, zigzag } from "./testing/worst.js"
+import { balls, column, lattice, links, pile, profiles, pulleys, rings, studs, zigzag } from "./testing/worst.js"
 
 const room = {
   w: 1680,
@@ -106,6 +106,7 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
     [`${String(figureCaps.parts)} turned pulleys`]: pulleys(figureCaps.parts),
     [`${String(figureCaps.parts)} balls`]: balls(figureCaps.parts),
     "six pipes bent at every point": zigzag(6),
+    "26 turned parts of 24-point profiles, which held the API's thread past 2 s": profiles(26),
   }))
     it(`stops drawing ${name} at the step cap and says it takes too long`, () => {
       const { work, refusal } = painted(raw)
