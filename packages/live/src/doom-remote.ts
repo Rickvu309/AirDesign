@@ -162,7 +162,7 @@ export function memoryDoomRemote(
       if (accepted !== undefined) return { ok: true, deck: id.deck, rev: accepted }
       const read = doom.readEdit(wire(body.edit), stored.fold)
       if (doom.isRefusal(read)) return { ok: false, refusal: "edit", ...read }
-      const landed = { ...read, rev: doom.rev(stored.fold.rev + 1) }
+      const landed = { ...doom.completedEdit(stored.fold, read), rev: doom.rev(stored.fold.rev + 1) }
       const landing = doom.landEdit(stored.fold, landed, {
         accepting: true,
         counts: () => doom.countsOf(stored.fold),

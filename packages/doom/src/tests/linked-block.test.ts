@@ -7,6 +7,7 @@ import { childrenOf, parentOf, propOf } from "../model/index.js"
 import type { Author, Doom, Landed, Write } from "../model/index.js"
 import { type NodeId, nodeId } from "../model/index.js"
 import { land } from "../history/index.js"
+import { completedEdit } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
 import { agent, ids, person } from "../testing/sample-deck.js"
@@ -222,5 +223,36 @@ describe("an undo links a block again only when nobody has since changed it in a
     expect(runUndone(doom, later.after, run.edit)).toContainEqual(
       expect.objectContaining({ node: root, prop: "origin" }),
     )
+  })
+})
+
+describe("an edit lands with the detaches the deck it lands on calls for", () => {
+  const sent = (writes: readonly Write[], readBase?: number) => ({
+    once: "sent",
+    author: person,
+    writes,
+    ...(readBase === undefined ? {} : { readBase }),
+  })
+
+  it("detaches a linked block when a layer in it is resized by an edit worked out while it looked detached", () => {
+    const { doom, root, value } = placedBlock()
+    const resize: Write = { node: value, prop: "box", value: spot(40, 24, 200, 96) }
+    expect(completedEdit(doom, sent([resize])).writes).toEqual([resize, detached(root)])
+  })
+
+  it("lands a recolour, a move that unbinds a width, a relink and an edit worked out on a read deck as sent", () => {
+    const { doom, root, value } = placedBlock()
+    const resize: Write = { node: value, prop: "box", value: spot(40, 24, 200, 96) }
+    const kept = [
+      sent([{ node: value, prop: "fills", value: solid("accent3") }]),
+      sent([
+        { node: root, prop: "box", value: spot(500, 300, 600, 300) },
+        { node: root, prop: "bound", value: null },
+        { node: value, prop: "bound", value: null },
+      ]),
+      sent([resize, { node: root, prop: "origin", value: propOf(doom.nodes.get(root), "origin")! }]),
+      sent([resize], doom.rev),
+    ]
+    for (const edit of kept) expect(completedEdit(doom, edit)).toBe(edit)
   })
 })

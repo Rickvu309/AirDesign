@@ -207,11 +207,12 @@ export async function editDoom(
     const part = partOf(stored)
     if (part === undefined) return refusal("payload")
     if (!still(part)) return refusal("stale")
-    const read = doom.readEdit(parsed.edit, part)
-    if (doom.isRefusal(read)) return editRefusal(read)
-    const unsafe = definitionRefused(part, read.writes)
+    const asked = doom.readEdit(parsed.edit, part)
+    if (doom.isRefusal(asked)) return editRefusal(asked)
+    const unsafe = definitionRefused(part, asked.writes)
     if (unsafe !== undefined)
       return editRefusal({ refused: "shape", prop: unsafe.field as doom.WriteKey, field: unsafe.note })
+    const read = doom.completedEdit(part, asked)
     const landed = { ...read, rev: doom.rev(part.rev + 1) }
     const landing = doom.landEdit(part, landed, {
       accepting: true,
