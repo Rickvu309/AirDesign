@@ -17,7 +17,7 @@ const lengthOf = (points: readonly (readonly number[])[]) =>
   )
 
 function volumeOf(part: Body) {
-  if (part.kind === "ball") return (2 * 2 * Math.PI * part.radius * part.radius * part.radius) / f.triple
+  if (part.kind === "ball") return (Math.PI * part.radius * part.radius * part.radius) / f.sphere
   if (part.kind === "pipe") return Math.PI * part.radius ** 2 * lengthOf(part.points)
   if (part.kind === "turned")
     return part.profile.reduce((sum, [s0, r0], at) => {

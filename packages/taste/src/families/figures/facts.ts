@@ -76,6 +76,7 @@ export const figureFacts = counts({
   pivot: 1e-18,
   close: 1e-12,
   corners: 4,
+  sphere: 0.75,
   tightest: 1.5,
   smoothTurn: 25,
   ballStations: 24,
