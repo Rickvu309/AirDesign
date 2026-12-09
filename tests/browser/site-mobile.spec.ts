@@ -11,7 +11,7 @@ import {
 } from "../site-mobile/site-rules.ts"
 import { pagesIn, serveSite, signedOut, stylesOf, type ServedSite } from "./site-server.ts"
 
-const paths = ["/", "/sign-in", "/sign-in/check", "/sign-in/expired", "/privacy", "/terms"]
+const paths = ["/", "/sign-in", "/sign-in/check", "/sign-in/expired", "/privacy", "/terms", "/mcp"]
 const phone = { width: 390, height: 844 }
 const widths = [{ width: 320, height: 568 }, phone, { width: 844, height: 390 }]
 
@@ -36,7 +36,7 @@ async function open(page: Page, path: string) {
 test("every built page keeps zoom on, reaches under the notch, answers the keyboard, and gates hover on a mouse", () => {
   const built = pagesIn(site.dist)
   expect(built.map((page) => page.path).sort()).toEqual(
-    ["/", "/privacy", "/sign-in", "/sign-in/check", "/sign-in/expired", "/terms"].sort(),
+    ["/", "/mcp", "/privacy", "/sign-in", "/sign-in/check", "/sign-in/expired", "/terms"].sort(),
   )
   const findings = built.flatMap(({ path, html }) => {
     const css = stylesOf(site.dist, html)
