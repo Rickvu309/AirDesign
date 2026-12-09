@@ -19,7 +19,7 @@ import standard from "../../files/variables/formats/standard.json" with { type: 
 import wide from "../../files/variables/formats/wide.json" with { type: "json" }
 import type { Need } from "./needs.js"
 import { partVariablesByName } from "./part-variables.js"
-import { style, styleMadeFrom, styleOf, styles } from "./styles.js"
+import { style, baseStyleOf, styleOf, styles } from "./styles.js"
 
 type Size = { readonly w: number; readonly h: number }
 
@@ -56,7 +56,7 @@ const formatOf = ({ w, h }: Size) => formats.find(({ size }) => size.w === w && 
 
 const fallback = style("neutral")!
 
-const styleBehind = (theme: Theme) => styleOf(theme) ?? styleMadeFrom(theme)
+const styleBehind = (theme: Theme) => styleOf(theme) ?? baseStyleOf(theme)
 
 export function variableLayersOf(theme: Theme, size: Size, values: DeckValues = {}): readonly VariableLayer[] {
   const found = styleBehind(theme)

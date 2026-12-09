@@ -127,7 +127,7 @@ export function styleOf(theme: Theme): { readonly style: Style; readonly variant
   return undefined
 }
 
-export function styleMadeFrom(theme: Theme): { readonly style: Style; readonly variant?: string } | undefined {
+export function baseStyleOf(theme: Theme): { readonly style: Style; readonly variant?: string } | undefined {
   const alike = (each: Theme) =>
     sameValue(each.textStyles, theme.textStyles) && sameValue(each.effectStyles, theme.effectStyles)
   for (const each of styles) {
@@ -138,7 +138,7 @@ export function styleMadeFrom(theme: Theme): { readonly style: Style; readonly v
   return undefined
 }
 
-export const deckStyle = (theme: Theme): Style => (styleOf(theme) ?? styleMadeFrom(theme))?.style ?? neutralStyle
+export const deckStyle = (theme: Theme): Style => (styleOf(theme) ?? baseStyleOf(theme))?.style ?? neutralStyle
 
 export type StyleText = {
   readonly summary: string

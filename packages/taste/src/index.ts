@@ -20,7 +20,7 @@ export {
   offeredStyles,
   retiredStyleIds,
   style,
-  styleMadeFrom,
+  baseStyleOf,
   type Style,
   styleOf,
   styleText,
