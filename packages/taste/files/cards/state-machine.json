@@ -25,7 +25,7 @@
   "rules": [
     {
       "id": "state-machine-one-lifecycle",
-      "rule": "Can the reader identify one object and read the rounded boxes as its named states throughout its lifecycle?",
+      "rule": "Can the reader identify one object and read the state boxes as its named states throughout its lifecycle?",
       "source": {
         "id": "G4-NOTATION-UML",
         "section": "§§14.2.1, 14.2.3.4 and 14.2.4.4, behaviour of an individual object and state notation."

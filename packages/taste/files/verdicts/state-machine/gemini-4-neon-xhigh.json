@@ -1,28 +1,47 @@
 {
   "block": "state-machine",
   "definition": "sha256:149058b9ff089453f895a92a422a297e7ce4e4ac9263ea38063df4d96b606e25",
-  "checklist": "sha256:635549edb7de419a201a43efa8bfcaa0bbe03a5e3c65320f9719d77b4534a9a0",
+  "checklist": "sha256:f938d2a8a4160687045ece5b7d80459f7e161a609ae50e2adc3aeb3c1cd84402",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:6e23bd086727b0b85eca26899e7961b7055a83a678ac714bcc4a707b6824cef8"
-  },
-  "answers": {
-    "house": {
-      "state-machine-one-lifecycle": {
-        "answer": "no",
-        "evidence": "The subtitle names one object ('Stripe card payment') and the five light-grey, blue-bordered boxes show its named lifecycle states ('Awaiting card', 'Authorized', 'Captured', 'Refund pending', 'Refunded') from entry to completion, but none of the boxes are rounded: all five state boxes and the 'State' legend swatch are sharp-cornered 90-degree rectangles."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:149058b9ff089453f895a92a422a297e7ce4e4ac9263ea38063df4d96b606e25",
+      "checklist": "sha256:635549edb7de419a201a43efa8bfcaa0bbe03a5e3c65320f9719d77b4534a9a0",
+      "images": {
+        "house": "sha256:6e23bd086727b0b85eca26899e7961b7055a83a678ac714bcc4a707b6824cef8"
+      },
+      "decisions": {
+        "state-machine-one-lifecycle": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "state-machine-one-lifecycle": {
+            "answer": "no",
+            "evidence": "The subtitle names one object ('Stripe card payment') and the five light-grey, blue-bordered boxes show its named lifecycle states ('Awaiting card', 'Authorized', 'Captured', 'Refund pending', 'Refunded') from entry to completion, but none of the boxes are rounded: all five state boxes and the 'State' legend swatch are sharp-cornered 90-degree rectangles."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "state-machine-one-lifecycle",
+          "reasons": [
+            "The state-machine card now asks about state boxes, not rounded boxes, so the decision on the old question no longer applies."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "state-machine-one-lifecycle": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }
