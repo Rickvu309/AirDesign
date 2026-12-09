@@ -2,7 +2,7 @@ import { catalogFamily, type FontFamily } from "./catalog.js"
 import { namedFace } from "./named-face.js"
 import twins from "./twins.json" with { type: "json" }
 
-export { fontRevision, type FontFamily } from "./catalog.js"
+export { fontCatalogLoaded, fontRevision, loadFontCatalog, type FontFamily } from "./catalog.js"
 
 export function resolveFont(name: string): FontFamily | undefined {
   const twin = twins.find((font) => font.family.toLowerCase() === name.toLowerCase())?.prefer

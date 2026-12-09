@@ -7,6 +7,8 @@ import { defineConfig } from "vite"
 const root = path.resolve(import.meta.dirname, "../..")
 const deckView = path.resolve(import.meta.dirname, "deck-view.html")
 const tasteCatalog = `${root}/packages/taste/dist/src/catalog`
+const fontsDist = `${root}/packages/fonts/dist`
+const fullFontCatalog = `${fontsDist}/catalog.js`
 const fullBlockList = /\/packages\/taste\/dist\/src\/catalog\/(block-list|block-names|by-need\/[^/]+)\.js$/
 const blockChunk =
   /\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.json$|\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.js$/
@@ -29,6 +31,19 @@ export default defineConfig({
           if (full !== undefined)
             this.error(`${chunk.fileName} holds ${path.relative(root, full)}: the browser loads blocks on demand`)
         }
+      },
+    },
+    {
+      name: "font-catalog-on-demand",
+      enforce: "pre",
+      resolveId(source, importer) {
+        if (source !== "./catalog.js" || importer?.startsWith(`${fontsDist}/`) !== true) return
+        return path.join(fontsDist, "catalog-on-demand.js")
+      },
+      generateBundle(_options, bundle) {
+        for (const chunk of Object.values(bundle))
+          if (chunk.type === "chunk" && fullFontCatalog in chunk.modules)
+            this.error(`${chunk.fileName} holds the full font catalog: the browser loads it on demand`)
       },
     },
     {

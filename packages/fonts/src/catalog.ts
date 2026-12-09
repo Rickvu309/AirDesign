@@ -1,35 +1,16 @@
-import catalog from "./catalog.json" with { type: "json" }
+import file from "./catalog.json" with { type: "json" }
+import { readCatalog } from "./catalog-families.js"
 
-export type FontFamily = {
-  readonly family: string
-  readonly category: string
-  readonly folder: string
-  readonly license: string
-  readonly notice: string
-}
+export type { FontFamily } from "./catalog-families.js"
+
+const catalog = readCatalog(file)
 
 export const fontRevision: string = catalog.revision
-const geist: FontFamily = {
-  family: "Geist",
-  category: "Sans Serif",
-  folder: "local",
-  license: "OFL",
-  notice: "Geist-OFL.txt",
-}
 
-export const fontCatalog: readonly FontFamily[] = [
-  ...catalog.families.map((font) => (font.family === geist.family ? geist : font)),
-  {
-    family: "Liberation Sans Narrow",
-    category: "Sans Serif",
-    folder: "local",
-    license: "GPL-2.0-with-font-exception",
-    notice: "LiberationSansNarrow-LICENSE.txt",
-  },
-]
+export const loadFontCatalog = async (): Promise<void> => {}
 
-const byName = new Map(fontCatalog.map((font) => [font.family.toLowerCase(), font]))
+export const fontCatalogLoaded = (): boolean => true
 
-export function catalogFamily(name: string): FontFamily | undefined {
-  return byName.get(name.toLowerCase())
+export function catalogFamily(name: string): import("./catalog-families.js").FontFamily | undefined {
+  return catalog.byName.get(name.toLowerCase())
 }

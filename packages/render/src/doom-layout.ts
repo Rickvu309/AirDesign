@@ -1,7 +1,9 @@
 import * as doom from "@airdesign/doom"
 import {
   exactFace,
+  fontCatalogLoaded,
   fontRevision,
+  loadFontCatalog,
   loadFontLayout,
   hanLanguage,
   layoutRequests,
@@ -87,6 +89,7 @@ class BrowserLayout {
     }
   >()
   private collecting: Set<Entry> | undefined
+  private catalogPending = false
 
   private readonly doc: Document
   private readonly loader: FontLoader
@@ -94,6 +97,17 @@ class BrowserLayout {
   constructor(doc: Document, loader: FontLoader) {
     this.doc = doc
     this.loader = loader
+  }
+
+  private awaitCatalog(): void {
+    if (this.catalogPending) return
+    this.catalogPending = true
+    const settle = () => {
+      this.catalogPending = false
+      this.publish()
+    }
+    loadFontLayout().catch(() => undefined)
+    loadFontCatalog().then(settle, () => setTimeout(settle, 1_000))
   }
 
   entry(request: Request): Entry {
@@ -167,6 +181,10 @@ class BrowserLayout {
       }
       const measure = doom.measureWithLayout((input) => {
         if (this.engine !== undefined) return paragraphLayout(this.engine, input, input.locale ?? locale, get)
+        if (!fontCatalogLoaded()) {
+          this.awaitCatalog()
+          return undefined
+        }
         for (const request of layoutRequests(input.runs)) get(request)
         return undefined
       })
@@ -406,6 +424,15 @@ export function useDoomMeasure(value: doom.Doom, slide?: doom.NodeId, priority =
   return useMemo(() => use?.measure() ?? layout?.measure(locale) ?? withoutFonts, [use, version, layout, locale])
 }
 
+const catalogBefore = (limit?: number): Promise<boolean> =>
+  beforeFontDeadline(
+    loadFontCatalog().then(
+      () => true,
+      () => false,
+    ),
+    limit,
+  )
+
 export async function warmDoomFonts(
   doc: Document,
   value: doom.Doom,
@@ -413,7 +440,7 @@ export async function warmDoomFonts(
   limit: number,
 ): Promise<void> {
   const layout = layoutFor(doc)
-  if (layout === undefined) return
+  if (layout === undefined || !(await catalogBefore(limit))) return
   const wanted = new Set<Entry>()
   const { theme } = doom.deckOf(value)
   for (const slide of slides)
@@ -457,6 +484,7 @@ export async function prepareDoomFonts(
 ): Promise<{ readonly measure: doom.Measure; readonly release: () => void } | "fonts" | "capacity"> {
   const layout = layoutFor(doc)
   if (layout === undefined) return { measure: withoutFonts, release: () => {} }
+  if (!(await catalogBefore())) return "fonts"
   const use = new FontUse(layout, deckLocale(value), 2)
   const release = use.start()
   let live = true
@@ -507,6 +535,7 @@ export function hasPendingText(node: doom.Resolved): boolean {
 export function bakeFontState(doc: Document, value: doom.Doom, frame: doom.NodeId): "ready" | "pending" | "failed" {
   const layout = layoutFor(doc)
   if (layout === undefined) return "ready"
+  if (!fontCatalogLoaded()) return "pending"
   const { required } = doom.bakeTextLayers(value, frame)
   const { theme } = doom.deckOf(value)
   const use = new FontUse(layout, deckLocale(value), 1)
