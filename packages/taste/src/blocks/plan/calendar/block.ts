@@ -83,7 +83,7 @@ export const calendar = defineBlock({
       const when = time?.trim() ?? ""
       if (!date?.trim()) {
         if (end?.trim()) refuse(`Give a start date for ${words}.`)
-        notes.push({ copy: `Date to confirm · ${words}${when === "" ? "" : ` · ${when}`}` })
+        notes.push({ copy: `Date to confirm: ${words}${when === "" ? "" : `, ${when}`}` })
         return []
       }
       const from = calendarDay("events", date.trim(), words)
@@ -102,7 +102,7 @@ export const calendar = defineBlock({
             ? `${String(firstDay)}–${String(lastDay)} ${lastMonth}`
             : `${String(firstDay)} ${firstMonth}–${String(lastDay)} ${lastMonth}`
         notes.push({
-          copy: `${range} · ${display}${display === words ? "" : ` (${words})`}${spans && when !== "" ? ` · ${when}` : ""}`,
+          copy: `${range}: ${display}${display === words ? "" : ` (${words})`}${spans && when !== "" ? `, ${when}` : ""}`,
           ...(interval === undefined ? {} : { interval }),
         })
       }
@@ -111,13 +111,13 @@ export const calendar = defineBlock({
     const scope =
       week === ""
         ? monthName.format(first)
-        : `${String(start.getUTCDate())} ${monthName.format(start)} – ${String(scopeEnd.getUTCDate())} ${monthName.format(scopeEnd)}`
+        : `${String(start.getUTCDate())} ${monthName.format(start)} to ${String(scopeEnd.getUTCDate())} ${monthName.format(scopeEnd)}`
     const columns = shared(weekdays.map(() => 1))
     const gap = "{space.025}"
     const roomy = (width ?? kit.number("{layout.region.body.w}")) >= kit.number("{layout.region.calendar.roomyWidth}")
     const dayInset = roomy ? "{space.150}" : "{space.050}"
     const dayTop = roomy && count < rules.mostWeeks ? "{space.100}" : "{space.025}"
-    const timeGap = roomy ? " · " : "\n"
+    const timed = (when: string) => (when === "" ? "" : roomy ? ` (${when})` : `\n${when}`)
     const intervalMark = (interval: number) => (intervals === 1 ? "↔" : `↔ ${String(interval)}`)
     const heads = weekdays.map((_, col): Child => {
       const day = weekdays[(col + offset) % fixedFacts.daysPerWeek]!.slice(0, rules.abbreviation)
@@ -186,7 +186,7 @@ export const calendar = defineBlock({
                   name: `${key}: ${event}`,
                   text:
                     interval === undefined
-                      ? `${featured ? `**${display}**` : display}${when === "" ? "" : timeGap + when}`
+                      ? `${featured ? `**${display}**` : display}${timed(when)}`
                       : day.getTime() === from.getTime()
                         ? `${intervalMark(interval)} ${display}`
                         : intervalMark(interval),
@@ -213,7 +213,7 @@ export const calendar = defineBlock({
               name: "Event notes",
               text: notes
                 .map(({ copy, interval }) =>
-                  interval === undefined || intervals === 1 ? copy : `${intervalMark(interval)} · ${copy}`,
+                  interval === undefined || intervals === 1 ? copy : `${intervalMark(interval)}, ${copy}`,
                 )
                 .join("   /   "),
               size: "caption",

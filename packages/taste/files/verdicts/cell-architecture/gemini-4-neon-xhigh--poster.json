@@ -1,29 +1,48 @@
 {
   "block": "cell-architecture",
   "variant": "poster",
-  "definition": "sha256:a2f8d90ce1336943b792bbc42b044e28bdf86cc0d80209a12dd93cdcffe869bb",
+  "definition": "sha256:0b8f5a401b994bd8851fd77646f1281c22e05c09befefc0228638b364c9237ae",
   "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:849005e1eaa7b7fe122663244ec33bc2c777de35523c14ca080804f8dd1a6132"
-  },
-  "answers": {
-    "house": {
-      "cell-architecture-key": {
-        "answer": "yes",
-        "evidence": "At bottom left, a single swatch pairs the light-blue shading and blue outline used across Cell 2's three-stage pipeline (Orders API, Order workers, Orders table) with 'Shaded: part of the failed cell'; none of the already-named items are duplicated—not the three thin dashed cell frames ('Cell 1 · Names A–H', 'Cell 2 · Names I–Q · failed: database down, 33% of customers', 'Cell 3 · Names R–Z'), not the uniform grey arrows ('HTTPS', 'Events', 'SQL'), and not the Route 53, Fargate, Lambda, or Aurora icons inside their titled cards."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a2f8d90ce1336943b792bbc42b044e28bdf86cc0d80209a12dd93cdcffe869bb",
+      "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
+      "images": {
+        "house": "sha256:849005e1eaa7b7fe122663244ec33bc2c777de35523c14ca080804f8dd1a6132"
+      },
+      "decisions": {
+        "cell-architecture-key": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "At bottom left, a single swatch pairs the light-blue shading and blue outline used across Cell 2's three-stage pipeline (Orders API, Order workers, Orders table) with 'Shaded: part of the failed cell'; none of the already-named items are duplicated—not the three thin dashed cell frames ('Cell 1 · Names A–H', 'Cell 2 · Names I–Q · failed: database down, 33% of customers', 'Cell 3 · Names R–Z'), not the uniform grey arrows ('HTTPS', 'Events', 'SQL'), and not the Route 53, Fargate, Lambda, or Aurora icons inside their titled cards."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "cell-architecture-key",
+          "reasons": [
+            "its words were redrawn without the banned marks; Opus 5.5 and Sonnet 5.5 judged the new drawing"
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "cell-architecture-key": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }

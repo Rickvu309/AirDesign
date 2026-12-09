@@ -328,7 +328,7 @@ const partitionReplicas = partitionShards.flatMap((shard) =>
 )
 const partitionProps = {
   title: "Each Orders shard has a follower in West",
-  scope: "Orders table · East and West database hosts",
+  scope: "Orders table on the East and West database hosts",
   key: "accountId",
   strategy: "hash",
   ranges: partitionBands.map((label, index) => ({ label, shard: partitionShards[index]! })),

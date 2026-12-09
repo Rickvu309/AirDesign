@@ -1,6 +1,6 @@
 {
   "block": "document-excerpt",
-  "definition": "sha256:a03a04cb3de8caf6b1a70e5678c1074cc1f220783d317b6a4b0ac8ef711764f6",
+  "definition": "sha256:f91165b7828520d3c8e1a9abad88b5acc10d208ec31185807fcb8da909641203",
   "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "anthropic",
@@ -8,34 +8,72 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ef52a0062422c35cf874cce05f00c5e5ae2b5e06da2b0f7999a6c71f8be311a5"
+    "house": "sha256:752fc3541bafda5efe40c5cfa419800341e1afafaffa8f7bb0d79a568fc46b23"
   },
   "answers": {
     "house": {
       "document-excerpt-01": {
         "answer": "yes",
-        "evidence": "Two blue rectangles outline the Section 1 sentence and the phrase 'have attained to the Age of twenty five Years' on the page scan."
+        "evidence": "On the page image, two passages are boxed in blue: the Section 1 sentence on legislative Powers and the phrase 'have attained to the Age of twenty five Years'."
       },
       "document-excerpt-02": {
         "answer": "yes",
-        "evidence": "The two enlarged quotes in grey boxes each have a blue leader line running to the matching blue box on the page."
+        "evidence": "Thin blue leader lines run from each enlarged quote in the grey boxes at left to its blue-boxed passage on the page."
       },
       "document-excerpt-03": {
         "answer": "yes",
-        "evidence": "The whole Senate Manual page 569 is shown, with the heading, Article I and the footnotes around the marked passages."
+        "evidence": "The whole page is shown, from the 'Constitution of the United States of America' header down to the page number 569, so the boxes sit in context in Article I."
       },
       "document-excerpt-04": {
         "answer": "yes",
-        "evidence": "The line under the headline reads 'U.S. Constitution · Senate Manual p. 569', and the page number 569 is visible on the scan."
+        "evidence": "The grey subtitle reads 'U.S. Constitution, Senate Manual p. 569', and the page itself shows ARTICLE I, SECTION 1 and the number 569."
       },
       "document-excerpt-05": {
         "answer": "yes",
-        "evidence": "The headline and source line are separate from the quotes, and the quotes are in curly quotation marks on grey cards, so no author comment reads as document text."
+        "evidence": "The document's words appear only in quotation marks inside grey boxes or in the page image, while the author's headline 'Article I establishes Congress and sets eligibility' is in bold and separate."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold headline is near-black on white and the grey source line is darker than 4.5:1."
+        "evidence": "Bold near-black headline on white and dark grey subtitle on white; the quotes are near-black on light grey."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a03a04cb3de8caf6b1a70e5678c1074cc1f220783d317b6a4b0ac8ef711764f6",
+      "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+      "images": {
+        "house": "sha256:ef52a0062422c35cf874cce05f00c5e5ae2b5e06da2b0f7999a6c71f8be311a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two blue rectangles outline the Section 1 sentence and the phrase 'have attained to the Age of twenty five Years' on the page scan."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "The two enlarged quotes in grey boxes each have a blue leader line running to the matching blue box on the page."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The whole Senate Manual page 569 is shown, with the heading, Article I and the footnotes around the marked passages."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The line under the headline reads 'U.S. Constitution · Senate Manual p. 569', and the page number 569 is visible on the scan."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The headline and source line are separate from the quotes, and the quotes are in curly quotation marks on grey cards, so no author comment reads as document text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold headline is near-black on white and the grey source line is darker than 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

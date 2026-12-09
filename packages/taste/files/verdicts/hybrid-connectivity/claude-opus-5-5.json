@@ -1,6 +1,6 @@
 {
   "block": "hybrid-connectivity",
-  "definition": "sha256:04187b71f95d75e9bea8d20950cbb316cae7953908a85470bd64f4c76fd28d03",
+  "definition": "sha256:624a117dde710a7e74ce40e24c1862d0b4ea4e9582a9f8bebdc199afaf5fbbea",
   "checklist": "sha256:c179c9b45ccb11cd2a02d68268e3ed07f2049aa079e6c6df8306b366c12e12e8",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:56cc819d1d7a7adfdf9739e76d0813f61546fa0835c5daf7e3195039827f6229"
+    "house": "sha256:f5e9ede5857bb0e877d88874daabf570cc09c58df16fab3f938b9b44a7179fab"
   },
   "answers": {
     "house": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Separate dashed frames are titled 'On-premises' and 'AWS Cloud', with the Direct Connect handoff named at 'Equinix DC2' on the link between them; key calls the dashes 'Estate edge'."
+        "evidence": "Two separate dashed boxes, 'On-premises' and 'AWS Cloud', with the key calling the dashed outline the 'Estate edge' that both links cross."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router (Cisco ASR) runs to Transit gateway via Direct Connect at Equinix DC2, and VPN device (Fortigate) runs to the AWS VPN gateway."
+        "evidence": "Direct Connect runs from the Cisco ASR 'Core router' to the AWS 'Transit gateway' via Equinix DC2; IPsec VPN runs from the Fortigate 'VPN device' to the AWS 'VPN gateway'."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', the latter with per-tunnel scope."
+        "evidence": "Links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', giving technology, bandwidth and per-tunnel scope."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Top link says 'Normal traffic' with blue-bordered end cards; lower link says 'Takes over on failure', matching the title 'VPN takes over if Direct Connect fails'."
+        "evidence": "Top link says 'Normal traffic' with blue-bordered end cards; bottom link says 'Takes over on failure', and the title says VPN takes over if Direct Connect fails."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Only the four terminating devices and two cross-estate links are drawn; no internal routing tables or subnets appear."
+        "evidence": "Only the two cross-estate links and their four terminating devices appear; no internal routing tables or subnets are drawn."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Key covers the arrow (Transport, capacity), blue border (Normal route), plain grey fill (Backup) and dashed frame (Estate edge), every mark in the drawing."
+        "evidence": "Key explains the arrow ('Transport, capacity'), blue border ('Normal route'), grey fill ('Backup') and dashed box ('Estate edge')."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All four cards have bold names: Core router, VPN device, Transit gateway, VPN gateway."
+        "evidence": "All four cards carry bold names: Core router, VPN device, Transit gateway, VPN gateway."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Card text such as 'ROUTER · CISCO ASR Core router' is near-black on light grey, high contrast."
+        "evidence": "Black text on pale grey cards, such as 'GATEWAY, FORTIGATE', reads at high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'VPN takes over if Direct Connect fails' is bold near-black on white; frame headings 'On-premises' and 'AWS Cloud' are dark grey on white."
+        "evidence": "Bold near-black title 'VPN takes over if Direct Connect fails' on white is high contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key is a row of four notation swatches for a two-link network diagram."
+        "evidence": "No stacked chart: the key lists an arrow, a blue normal-route border, a grey backup fill and a dashed estate edge."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key row sits loose below the two frames with no surrounding box."
+        "evidence": "The four key entries sit in a single row on white beneath the diagram with no enclosing box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries differ by form: an arrow, a bordered box, an unbordered grey box and a dashed box, each with a word label."
+        "evidence": "Entries differ by form, not just colour: arrow glyph, solid-outline swatch, borderless fill swatch and dashed-outline swatch, each with a word."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words 'Normal route', 'Backup', 'Estate edge' are dark grey on white, above 4.5:1."
+        "evidence": "Key text such as 'Estate edge' is dark grey on white and clearly legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:04187b71f95d75e9bea8d20950cbb316cae7953908a85470bd64f4c76fd28d03",
+      "checklist": "sha256:c179c9b45ccb11cd2a02d68268e3ed07f2049aa079e6c6df8306b366c12e12e8",
+      "images": {
+        "house": "sha256:56cc819d1d7a7adfdf9739e76d0813f61546fa0835c5daf7e3195039827f6229"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Separate dashed frames are titled 'On-premises' and 'AWS Cloud', with the Direct Connect handoff named at 'Equinix DC2' on the link between them; key calls the dashes 'Estate edge'."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router (Cisco ASR) runs to Transit gateway via Direct Connect at Equinix DC2, and VPN device (Fortigate) runs to the AWS VPN gateway."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', the latter with per-tunnel scope."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Top link says 'Normal traffic' with blue-bordered end cards; lower link says 'Takes over on failure', matching the title 'VPN takes over if Direct Connect fails'."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Only the four terminating devices and two cross-estate links are drawn; no internal routing tables or subnets appear."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Key covers the arrow (Transport, capacity), blue border (Normal route), plain grey fill (Backup) and dashed frame (Estate edge), every mark in the drawing."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All four cards have bold names: Core router, VPN device, Transit gateway, VPN gateway."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Card text such as 'ROUTER · CISCO ASR Core router' is near-black on light grey, high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'VPN takes over if Direct Connect fails' is bold near-black on white; frame headings 'On-premises' and 'AWS Cloud' are dark grey on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is a row of four notation swatches for a two-link network diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row sits loose below the two frames with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by form: an arrow, a bordered box, an unbordered grey box and a dashed box, each with a word label."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words 'Normal route', 'Backup', 'Estate edge' are dark grey on white, above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

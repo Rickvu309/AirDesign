@@ -35,7 +35,7 @@ export const figurePanels = defineBlock({
     ),
     aspect: aspect(413 / 320),
     panels: { ...panelProperty, type: `${panelProperty.type}. ${split}` },
-    credit: text("Adapted from O’Shea et al., PLOS One (2026), figure 2 · CC BY 4.0"),
+    credit: text("Adapted from O’Shea et al., PLOS One (2026), figure 2. CC BY 4.0"),
   },
   variants: [],
   advice: split,

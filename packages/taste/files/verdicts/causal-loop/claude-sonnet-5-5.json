@@ -1,6 +1,6 @@
 {
   "block": "causal-loop",
-  "definition": "sha256:86e4dd9c43dfc3d353f85b987dfe1c2a3454ec8c7721577e7e0f1a9e6d441e35",
+  "definition": "sha256:da3ba04f5c705167727c070681d7c045d9c7f84ad3fd327813c5ec4afaea6e3f",
   "checklist": "sha256:c37170fd57386944e192f501c2bc8738d52c9d3576ffdd5109df02477043e790",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d50c20aff0682e84366eeae4072536ba2b128c670efe4a5298da7c32f5db7c66"
+    "house": "sha256:b44a87eedaa5a36570e71ab767f60e015096915fb71dfa3a0d35cc83684270f4"
   },
   "answers": {
     "house": {
       "causal-loop-variables": {
         "answer": "yes",
-        "evidence": "Five changeable quantities are named (Status calls, Hours on calls, Service backlog, Staffing pressure, Staffed hours), joined by arrows each with a sign; no uncertain link needs qualifying."
+        "evidence": "Nodes are changeable quantities, Service backlog, Status calls, Hours on calls, Staffing pressure and Staffed hours, and each arrow is a claimed influence with a sign; none is marked uncertain."
       },
       "causal-loop-link-polarity": {
         "answer": "yes",
-        "evidence": "All six arrows carry a sign: five '+' and one '−' on the Staffed hours to Service backlog link."
+        "evidence": "All six links carry a sign: + on backlog→Status calls, Status calls→Hours on calls, Hours on calls→backlog, backlog→Staffing pressure, '+ delay' on pressure→Staffed hours, and − on Staffed hours→backlog."
       },
       "causal-loop-loop-polarity": {
         "answer": "yes",
-        "evidence": "R1 'Call spiral' and B1 'Staffing' are named at the centre of their loops with R for reinforcing and B for balancing in the key, and each loop closes back on Service backlog."
+        "evidence": "'R1 Call spiral' sits inside the left loop and 'B1 Staffing' inside the right loop, each named and typed, and each loop closes back on Service backlog."
       },
       "causal-loop-delays-goals": {
         "answer": "yes",
-        "evidence": "The Staffing pressure to Staffed hours link is marked '+ delay' and B1 shows its goal as 'Target: <40'."
+        "evidence": "The Staffing pressure→Staffed hours link reads '+ delay' and the balancing loop is labelled 'Target: <40'."
       },
       "causal-loop-focus": {
         "answer": "yes",
-        "evidence": "Two loops are drawn symmetrically around Service backlog with no crossing lines."
+        "evidence": "Two loops share the central Service backlog and no lines cross."
       },
       "causal-loop-notation": {
         "answer": "yes",
-        "evidence": "Variables are plain bold text with no boxes or circles, and the loops run along curved arcs."
+        "evidence": "Variables are bold plain text with no boxes or circles, and the links curve in arcs around the two loops."
       },
       "causal-loop-scope": {
         "answer": "yes",
-        "evidence": "One feedback story with five variables and two labelled loops, R1 and B1."
+        "evidence": "Five variables and two labelled loops (R1 and B1), within the limits of nine and three."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title 'Why a service backlog can feed itself' on white."
+        "evidence": "The large near-black title 'Why a service backlog can feed itself' sits on white."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "No tags or status pills are present; loop names R1 and B1 are plain bold text beside short names."
+        "evidence": "No tags: loop names R1 and B1 are plain text in the loop centres, not pills or badges."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "No tags: R1 'Call spiral' and B1 'Staffing Target: <40' are plain stacked text blocks at the centre of each loop, not pills."
+        "evidence": "The tag condition is absent: the slide has bold variable names and the captions 'R1 Call spiral' and 'B1 Staffing Target: <40' as plain text, with no pill or filled badge to render on one line."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "No status tags; the diagram has signed arrows and loop labels only."
+        "evidence": "The status-tag condition is absent: the loop names R1 and B1 are unfilled grey-navy text in the loop centres, and the key line only explains R, B, + and −."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No tags with fill colour; all marks are grey text and lines."
+        "evidence": "No tags are drawn; the loop captions are unfilled text."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -66,28 +66,118 @@
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "No tags are drawn; text is dark on white."
+        "evidence": "No tags present; text is plain dark navy on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each variable name sits at the end of its arrows and each loop name sits inside its loop."
+        "evidence": "Each + or − sign sits on its own arrow, and 'delay' is attached to the pressure→hours link."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'service backlog' matches the Service backlog variable and the key words 'reinforcing' and 'balancing' match R and B."
+        "evidence": "Variable names are plain business terms and the key explains R, B, + and −."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is five bold variable names linked by curved signed arrows around Service backlog."
+        "evidence": "No horizontal bars; the exhibit is a causal loop with five named variables and curved arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "R1 and B1 are defined in the key as reinforcing and balancing loops, so no unexplained abbreviation."
+        "evidence": "R1 and B1 are explained in the key line 'R reinforcing loop, B balancing loop'; no other abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold labels on white and the grey key text above 4.5:1."
+        "evidence": "Bold navy variable names are on white; the lighter grey key text is still above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:86e4dd9c43dfc3d353f85b987dfe1c2a3454ec8c7721577e7e0f1a9e6d441e35",
+      "checklist": "sha256:c37170fd57386944e192f501c2bc8738d52c9d3576ffdd5109df02477043e790",
+      "images": {
+        "house": "sha256:d50c20aff0682e84366eeae4072536ba2b128c670efe4a5298da7c32f5db7c66"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Five changeable quantities are named (Status calls, Hours on calls, Service backlog, Staffing pressure, Staffed hours), joined by arrows each with a sign; no uncertain link needs qualifying."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "All six arrows carry a sign: five '+' and one '−' on the Staffed hours to Service backlog link."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 'Call spiral' and B1 'Staffing' are named at the centre of their loops with R for reinforcing and B for balancing in the key, and each loop closes back on Service backlog."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The Staffing pressure to Staffed hours link is marked '+ delay' and B1 shows its goal as 'Target: <40'."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "Two loops are drawn symmetrically around Service backlog with no crossing lines."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Variables are plain bold text with no boxes or circles, and the loops run along curved arcs."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "One feedback story with five variables and two labelled loops, R1 and B1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title 'Why a service backlog can feed itself' on white."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags or status pills are present; loop names R1 and B1 are plain bold text beside short names."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags: R1 'Call spiral' and B1 'Staffing Target: <40' are plain stacked text blocks at the centre of each loop, not pills."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags; the diagram has signed arrows and loop labels only."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags with fill colour; all marks are grey text and lines."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag; the diagram is monochrome grey and navy."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags are drawn; text is dark on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each variable name sits at the end of its arrows and each loop name sits inside its loop."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'service backlog' matches the Service backlog variable and the key words 'reinforcing' and 'balancing' match R and B."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is five bold variable names linked by curved signed arrows around Service backlog."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R1 and B1 are defined in the key as reinforcing and balancing loops, so no unexplained abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold labels on white and the grey key text above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

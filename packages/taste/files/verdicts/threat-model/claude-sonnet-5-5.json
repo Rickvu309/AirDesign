@@ -1,6 +1,6 @@
 {
   "block": "threat-model",
-  "definition": "sha256:a3e1cb0864a34cbca20954b63af8ee4b6accd9754bf6c05673dcdc950f74b114",
+  "definition": "sha256:98f3b5caed878e4777a1c701b8cdf48ffe0939816f667aa191ffaf7a176b857c",
   "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e18f59aa4fb3fea3e6daf3230e66002841055c7fc297c306ea6bdafea6a8bfda"
+    "house": "sha256:dea3d0d5c6695967992205243bff0afaa963246d7ab9155b7886174e18e52ff1"
   },
   "answers": {
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "Rectangles for Mobile app and Payment provider, ovals 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment, two horizontal lines for the Order records store, and labelled arrows for flows."
+        "evidence": "Rectangles Mobile app and Payment provider are external entities, ovals 1.0-3.0 processes, Order records parallel lines a data store, arrows flows."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "A blue dashed vertical line separates 'Public internet' from 'Payments network', crossed by the Checkout request, Charge request and Payment webhook flows."
+        "evidence": "A dashed blue line separates Public internet from Payments network, crossed by Checkout request, Charge request and Payment webhook."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 sits on the Checkout request crossing, pin 2 by the Payment webhook flow, pin 3 on the Checkout oval and pin 4 on the Order records store."
+        "evidence": "Pins sit on Checkout request crossing (1), Payment webhook (2), Checkout process (3) and Order records store (4)."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "Numbered dark discs 1 to 4 on the diagram match four entries at the right with the same numbered discs."
+        "evidence": "Black numbered discs 1-4 on the diagram match the numbered entries at right."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Entries name Information disclosure, Spoofing, Denial of service and Repudiation, each with a one-line description such as 'Forged webhook marks order paid'."
+        "evidence": "Entries are headed Information disclosure, Spoofing, Denial of service, Repudiation, each with a one-line problem."
       },
       "threat-model-response": {
         "answer": "yes",
-        "evidence": "Three entries give a concrete mitigation (encrypt in transit, verify its signature, rate limit per device) and the fourth says 'Mitigation to be defined'."
+        "evidence": "Entries 1-3 give a Mitigate line; entry 4 says 'Mitigation to be defined'."
       },
       "threat-model-notation-key": {
         "answer": "yes",
-        "evidence": "Bottom key explains rectangle, oval, parallel lines, arrow, dashed line and filled disc."
+        "evidence": "Key lists rectangle, oval, parallel lines, arrow, dashed line and filled disc."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Flow labels like 'Charge order' and 'Paid order' sit beside their arrows, and 'Order records' sits between the store lines."
+        "evidence": "Flow labels such as 'Charge order' sit beside their arrows; entity and process names are inside shapes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title phrase 'Order records' is the same name used on the store, and flow names are plain words."
+        "evidence": "Order records, Checkout, Payments, Fulfilment in the headline match the shapes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: a data flow diagram with pins and a key list."
+        "evidence": "No horizontal bars: the exhibit is a data flow diagram of rectangles, ovals and a data store with four numbered threat discs."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are used; terms such as Mobile app and Payment provider are written in full."
+        "evidence": "No invented abbreviations; STRIDE names are spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white, and mid-grey zone names and key text still above 4.5:1."
+        "evidence": "Dark labels on white; grey key text above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Only the threat to Order records still lacks a mitigation' on white."
+        "evidence": "'Only the threat to Order records still lacks a mitigation' is near-black bold on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a3e1cb0864a34cbca20954b63af8ee4b6accd9754bf6c05673dcdc950f74b114",
+      "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
+      "images": {
+        "house": "sha256:e18f59aa4fb3fea3e6daf3230e66002841055c7fc297c306ea6bdafea6a8bfda"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "Rectangles for Mobile app and Payment provider, ovals 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment, two horizontal lines for the Order records store, and labelled arrows for flows."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "A blue dashed vertical line separates 'Public internet' from 'Payments network', crossed by the Checkout request, Charge request and Payment webhook flows."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 sits on the Checkout request crossing, pin 2 by the Payment webhook flow, pin 3 on the Checkout oval and pin 4 on the Order records store."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "Numbered dark discs 1 to 4 on the diagram match four entries at the right with the same numbered discs."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Entries name Information disclosure, Spoofing, Denial of service and Repudiation, each with a one-line description such as 'Forged webhook marks order paid'."
+          },
+          "threat-model-response": {
+            "answer": "yes",
+            "evidence": "Three entries give a concrete mitigation (encrypt in transit, verify its signature, rate limit per device) and the fourth says 'Mitigation to be defined'."
+          },
+          "threat-model-notation-key": {
+            "answer": "yes",
+            "evidence": "Bottom key explains rectangle, oval, parallel lines, arrow, dashed line and filled disc."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flow labels like 'Charge order' and 'Paid order' sit beside their arrows, and 'Order records' sits between the store lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title phrase 'Order records' is the same name used on the store, and flow names are plain words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: a data flow diagram with pins and a key list."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used; terms such as Mobile app and Payment provider are written in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white, and mid-grey zone names and key text still above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Only the threat to Order records still lacks a mitigation' on white."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -5,6 +5,7 @@ import { BlockPropertyError } from "../tree/index.js"
 import { slideLineProblems } from "../catalog/slide-line-problems.js"
 import { blockDefinitions, resolvedTree } from "../catalog/index.js"
 import { iconProblems } from "../icon-problems.js"
+import { markProblems } from "../mark-problems.js"
 import { kitFor, parts } from "../parts/index.js"
 import { piece, pieces } from "../pieces.js"
 import { placementRules } from "../placement-rules.js"
@@ -65,6 +66,13 @@ function findingsOf({ fold, slide, layers }: Drawn, measure: doom.Measure): read
     ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules),
     ...slideLineProblems(fold, layers),
     ...iconProblems(fold, [slide]),
+    ...markProblems(
+      fold,
+      doom.descendantsOf(fold, slide).flatMap(({ id: node }) => {
+        const value = doom.propOf(fold.nodes.get(node), "text")
+        return value === undefined ? [] : [{ node, prop: "text" as const, value }]
+      }),
+    ),
   ]
   return problems.map(({ code, node, with: other, ...rest }) => ({
     code,

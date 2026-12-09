@@ -13,7 +13,7 @@ const jobExamples = {
       block: "statement",
       use: "Open with the deck’s central claim and one line of context.",
       props: {
-        kicker: "Operations review · December 2026",
+        kicker: "Operations review, December 2026",
         statement: "Regional intake can halve its review time",
         support: "Results from a six-week test across three service desks",
       },

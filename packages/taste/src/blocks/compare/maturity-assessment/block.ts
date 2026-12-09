@@ -24,7 +24,7 @@ export const maturityAssessment = defineBlock({
   props: {
     title: filled("Release checks have the farthest to go"),
     model: filled("Platform operations maturity model"),
-    period: filled("Q3 2026 assessment · Q1 2027 targets"),
+    period: filled("Q3 2026 assessment and Q1 2027 targets"),
     levels,
     areas: items(
       ["name", "current", "target"],
@@ -97,7 +97,7 @@ export const maturityAssessment = defineBlock({
             const aim = indexOf(target, "target")
             const missing = [now === null ? "Not assessed" : "", aim === null ? "Target unset" : ""]
               .filter(Boolean)
-              .join(" · ")
+              .join(", ")
             const tags =
               now === aim
                 ? [{ level: now, label: "Both" }]
@@ -161,7 +161,7 @@ export const maturityAssessment = defineBlock({
         kit.part("label", {
           name: "Assessment period",
           text: areas.some(({ current, target }) => current.trim() !== "" && Number(current) === Number(target))
-            ? `${period} · Both = current and target`
+            ? `${period}. Both = current and target`
             : period,
           size: "caption",
           emphasis: "muted",

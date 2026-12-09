@@ -40,7 +40,7 @@ export const vendorShortlist = defineBlock({
   minimum: { w: "{sizing.vendorShortlist.minimum.w}", h: "{sizing.vendorShortlist.minimum.h}" },
   props: {
     title: text("The panel recommends Fenwick for the payroll pilot", titleMeaning),
-    subtitle: text("UK payroll pilot · May 2026 · Accuracy and recovery, 0–4 overall", subtitleMeaning),
+    subtitle: text("UK payroll pilot, May 2026. Accuracy and recovery scored 0–4 overall", subtitleMeaning),
     vendors: records(
       {
         name: filled("Fenwick Payroll"),

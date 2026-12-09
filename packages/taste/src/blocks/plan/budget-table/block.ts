@@ -6,8 +6,8 @@ import { gridOf, none, readTable, ruledRows, shared, stacked } from "../../../fa
 
 const budgetRules = counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, mostLines: 8 })
 const figure = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(e?)$/u
-const nothing = /^(?:0|[-–—])$/u
-const noSpend = "—"
+const nothing = /^(?:0|[-\u2013\u2014])$/u
+const noSpend = "0"
 const notCosted = "Not yet costed"
 const estimated = "Figures marked e are estimates."
 const totalName = "Total"
@@ -25,7 +25,7 @@ const budgetProps = (rows: readonly (readonly string[])[]) => ({
     list(text(""), [], gridMost.columns),
     rows,
     gridMost.rows,
-    "rows of text cells: the header first with the currency and unit, such as $ million, chosen so figures keep three digits, then one period per column, earliest first; then one row per cost line with a figure for each period, e after an estimate, a dash where nothing is spent and an empty cell where the cost is not known yet; a row that carries only a name starts a group",
+    "rows of text cells: the header first with the currency and unit, such as $ million, chosen so figures keep three digits, then one period per column, earliest first; then one row per cost line with a figure for each period, e after an estimate, 0 where nothing is spent and an empty cell where the cost is not known yet; a row that carries only a name starts a group",
   ),
 })
 
@@ -39,7 +39,7 @@ function costOf(line: string, said: string): Cost {
   if (found === null)
     throw new BlockPropertyError(
       "rows",
-      `budget-table: write each cost of ${JSON.stringify(line)} as a figure in the header's unit, such as 1,200, with e after an estimate, such as 450e, a dash where nothing is spent, or nothing where it is not known yet, not ${JSON.stringify(said)}.`,
+      `budget-table: write each cost of ${JSON.stringify(line)} as a figure in the header's unit, such as 1,200, with e after an estimate, such as 450e, 0 where nothing is spent, or nothing where it is not known yet, not ${JSON.stringify(said)}.`,
     )
   const [, whole = "", fraction = "", mark] = found
   return {
@@ -225,12 +225,12 @@ export const budgetTable = defineBlock({
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:
-    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, a dash where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
+    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, 0 where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
   layout: "grid",
   minimum: { w: "{sizing.budgetTable.minimum.w}" },
   props: budgetProps([
     ["$ million", "2027", "2028", "2029"],
-    ["Store fit-out", "1.20", "0.30", "—"],
+    ["Store fit-out", "1.20", "0.30", "0"],
     ["Crew hiring and training", "0.45", "0.38", "0.38"],
     ["Delivery vans", "0.60", "0.20", "0.20"],
     ["Software licences", "0.12", "0.14", "0.16e"],

@@ -107,8 +107,8 @@ export const requestPathScenario: Scenario = {
   script: (slide) => centeredBlockScript(slide, "request-path", checkoutPath),
   landed: (end) =>
     iconsIn(end, "aws").length === 4 &&
-    textsOf(end).some((text) => text.includes("Checkout budget (99th percentile) · 300 ms")) &&
-    textsOf(end).some((text) => text.includes("Network transit · 30 ms")),
+    textsOf(end).some((text) => text.includes("Checkout budget (99th percentile): 300 ms")) &&
+    textsOf(end).some((text) => text.includes("Network transit: 30 ms")),
   wrong: (slide) => {
     const { hops: _hops, ...untimed } = checkoutPath
     return centeredBlockScript(slide, "request-path", untimed)

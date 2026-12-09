@@ -1,6 +1,6 @@
 {
   "block": "agenda",
-  "definition": "sha256:70054ec773a830dafe5497d3a5020a1ef0173f2df3e468323e12a8427ea188c4",
+  "definition": "sha256:27e4c0cfc96cb2763b15217aa59bf2d2a33a4aa4af14494eb7feaf2648800377",
   "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
   "judge": {
     "vendor": "anthropic",
@@ -8,49 +8,49 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:6a82ce2c3033a5844a6bc691b3d04c278b0479d9fc7701660af0825700acb1cc"
+    "house": "sha256:5af99f8243d7f0be8376bfc1d3e799bfa9b344b89b3d70d19830d5b715b05d99"
   },
   "answers": {
     "house": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "Items are numbered 1–4 running Nordic pilot results, Benelux launch, Germany entry decision, Germany hiring plan, a logical meeting sequence."
+        "evidence": "Items run 1 Nordic pilot results, 2 Benelux launch and store plan, 3 Germany entry decision, 4 Germany hiring plan, a plausible meeting sequence with each name matching a discussion topic."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Four agenda items, with no sub-topics listed under them."
+        "evidence": "Four numbered items, with no sub-topics listed under any of them."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "Each item is a short one-line topic such as 'Germany hiring plan', without sentences or sub-bullets."
+        "evidence": "Each item is a short noun phrase on one line, e.g. 'Germany hiring plan', with only a small meta line beneath and no sub-bullets."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Item 3 'Germany entry decision' is in blue with a filled blue number circle while items 1, 2 and 4 stay in place in muted grey."
+        "evidence": "Item 3 'Germany entry decision' is in blue with a filled blue number disc, while items 1, 2 and 4 stay grey in their original positions."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Each item has a meta line with time, lead and purpose, e.g. '30 min · Lea · Decision', '15 min · Jonas · Discussion'."
+        "evidence": "Each item carries duration, lead and purpose, e.g. '30 min, Lea, Decision' and '15 min, Jonas, Discussion'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "Items name topics only ('Nordic pilot results') and state no findings or messages."
+        "evidence": "Only topic names appear; no results or messages such as pilot figures are stated, 'Nordic pilot results' just names the topic."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the agenda is a numbered vertical list of topics with meta lines."
+        "evidence": "No horizontal bars: the slide is a vertical numbered list of four agenda topics with grey disc numbers."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each numbered circle 1–4 sits beside its own item title, with a meta line directly below such as '30 min · Lea · Decision' tying time, presenter and purpose to 'Germany entry decision'."
+        "answer": "n/a",
+        "evidence": "No labels pointing at an exhibit: the slide is a plain numbered list of four agenda items (Nordic pilot results through Germany hiring plan), each a title over a '20 min, Ana, Information' style meta line, with item 3 highlighted in blue."
       },
       "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The purpose words Information, Decision and Discussion are plain terms, and the highlighted item 3 'Germany entry decision' is tagged 'Decision' with the same word."
+        "answer": "n/a",
+        "evidence": "No chart or diagram labels to compare with exhibit text; the only text is the agenda titles themselves, e.g. 'Germany entry decision' with '30 min, Lea, Decision' beneath, next to grey number badges 1-4."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate-grey item titles and meta lines on white, the bright blue title for item 3 on white, and a white '3' inside the solid blue circle all read with strong contrast."
+        "answer": "n/a",
+        "evidence": "No exhibit labels present; the agenda is mid-grey item titles and smaller grey meta lines on a white page, with only the third title and its filled number circle in bright blue."
       }
     }
   },
@@ -75,6 +75,82 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Muted items are mid-dark slate grey on white and the current item is medium blue on white; both read above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:70054ec773a830dafe5497d3a5020a1ef0173f2df3e468323e12a8427ea188c4",
+      "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+      "images": {
+        "house": "sha256:6a82ce2c3033a5844a6bc691b3d04c278b0479d9fc7701660af0825700acb1cc"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "agenda-deck-order": {
+            "answer": "yes",
+            "evidence": "Items are numbered 1–4 running Nordic pilot results, Benelux launch, Germany entry decision, Germany hiring plan, a logical meeting sequence."
+          },
+          "agenda-item-count": {
+            "answer": "yes",
+            "evidence": "Four agenda items, with no sub-topics listed under them."
+          },
+          "agenda-topic-names": {
+            "answer": "yes",
+            "evidence": "Each item is a short one-line topic such as 'Germany hiring plan', without sentences or sub-bullets."
+          },
+          "agenda-current-marked": {
+            "answer": "yes",
+            "evidence": "Item 3 'Germany entry decision' is in blue with a filled blue number circle while items 1, 2 and 4 stay in place in muted grey."
+          },
+          "agenda-meeting-fields": {
+            "answer": "yes",
+            "evidence": "Each item has a meta line with time, lead and purpose, e.g. '30 min · Lea · Decision', '15 min · Jonas · Discussion'."
+          },
+          "agenda-not-a-summary": {
+            "answer": "yes",
+            "evidence": "Items name topics only ('Nordic pilot results') and state no findings or messages."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the agenda is a numbered vertical list of topics with meta lines."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered circle 1–4 sits beside its own item title, with a meta line directly below such as '30 min · Lea · Decision' tying time, presenter and purpose to 'Germany entry decision'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The purpose words Information, Decision and Discussion are plain terms, and the highlighted item 3 'Germany entry decision' is tagged 'Decision' with the same word."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate-grey item titles and meta lines on white, the bright blue title for item 3 on white, and a white '3' inside the solid blue circle all read with strong contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:27e4c0cfc96cb2763b15217aa59bf2d2a33a4aa4af14494eb7feaf2648800377",
+      "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+      "images": {
+        "house": "sha256:5af99f8243d7f0be8376bfc1d3e799bfa9b344b89b3d70d19830d5b715b05d99"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each grey meta line sits directly under its topic name and number disc, so '25 min, Jonas, Information' clearly belongs to item 2."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words such as 'Information', 'Decision', 'Discussion' and full topic names; no jargon or code terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey topic text and grey meta text on a plain white background, and the blue current item is a saturated mid blue, all readable at AA."
           }
         }
       }

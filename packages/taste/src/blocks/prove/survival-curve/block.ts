@@ -197,7 +197,7 @@ function steps(key: string, estimates: readonly Estimate[], kit: Kit): readonly 
     return [
       kit.part(
         "step-line",
-        { name: `Survival step: ${key} · ${String(at)}`, emphasis: "emphasised" },
+        { name: `Survival step: ${key}, ${String(at)}`, emphasis: "emphasised" },
         {
           box: stepBox,
           plot: { x: [from, at], y: before },
@@ -208,7 +208,7 @@ function steps(key: string, estimates: readonly Estimate[], kit: Kit): readonly 
         : [
             kit.part(
               "step-line",
-              { name: `Event change: ${key} · ${String(at)}`, emphasis: "emphasised" },
+              { name: `Event change: ${key}, ${String(at)}`, emphasis: "emphasised" },
               {
                 box: stepBox,
                 sizing: { w: "fixed", h: "fill" },
@@ -245,7 +245,7 @@ function drawnArm([, treatment, estimates, , censorTimes]: Arm, key: string, end
                   : [
                       kit.part(
                         "point",
-                        { name: `Event mark: ${key} · ${String(x)}`, tone: "ink", fill: "ring" },
+                        { name: `Event mark: ${key}, ${String(x)}`, tone: "ink", fill: "ring" },
                         { plot: { x, y } },
                       ),
                     ],
@@ -255,7 +255,7 @@ function drawnArm([, treatment, estimates, , censorTimes]: Arm, key: string, end
     ...curve,
     ...censorTimes.flatMap((at): Child[] => {
       const y = estimateAt(estimates, at)
-      return y === null ? [] : [censorMark(kit, `Censor: ${key} · ${String(at)}`, { x: at, y })]
+      return y === null ? [] : [censorMark(kit, `Censor: ${key}, ${String(at)}`, { x: at, y })]
     }),
   ]
 }
@@ -476,7 +476,7 @@ export const survivalCurve = defineBlock({
               kit.part(
                 "label",
                 {
-                  name: `Risk count: ${key} · ${String(time)}`,
+                  name: `Risk count: ${key}, ${String(time)}`,
                   text: String(counts[index] ?? "NA"),
                   size: "caption",
                   fit: "hug",

@@ -116,7 +116,7 @@ export const pressMentions = defineBlock({
           publication: "CBC News",
           line: "Artemis II crew breaks distance record, loops around the moon and heads for home",
         },
-        { publication: "Astronomy", line: "Artemis 2 astronauts fly around moon — and farther than any human" },
+        { publication: "Astronomy", line: "As it happened: Artemis 2 flies past Moon, sees a total eclipse" },
         {
           publication: "CTV News",
           line: "Canada’s Hansen becomes first non-American astronaut sent on moon mission",

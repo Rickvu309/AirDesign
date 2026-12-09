@@ -86,7 +86,7 @@ export const positioningMap = defineBlock({
   minimum: { w: "{sizing.positioningMap.minimum.w}", h: "{sizing.positioningMap.minimum.h}" },
   props: {
     title: text("Lyriq pairs 303 miles of range with a 7-hour charge", titleMeaning),
-    subtitle: text("Range (mi) vs. 240 V charge time (h) · 2025 U.S. electric SUVs", subtitleMeaning),
+    subtitle: text("Range (mi) vs. 240 V charge time (h) for 2025 U.S. electric SUVs", subtitleMeaning),
     across: filled("240 V charge time (hours)", "the attribute across, with its unit"),
     up: filled("EPA range (miles)", "the attribute up, with its unit"),
     source: sourceProperty,

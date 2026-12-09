@@ -1,7 +1,7 @@
 {
   "block": "event-driven",
   "variant": "poster",
-  "definition": "sha256:98f16201f7a29411bd0c5a30bc0e2a0d06264401a88cf517fc0784003daeb4c9",
+  "definition": "sha256:c53970c7428e15ca3008d086eef0bf98107e7cf69509ff96c96bd1460f14fd53",
   "checklist": "sha256:c909736c41896aa8d5559a38c7c9959f0482c34132e3fc6dea7874e0a4846ccf",
   "judge": {
     "vendor": "anthropic",
@@ -9,73 +9,73 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:a1f6985843b8946d0df25f721fdf8eae2677bbf36d8d8ad093cd582ca0a91470"
+    "house": "sha256:646c83f114cfd61c4d839d9fd39a2be23de7c196a60adfc8ac67b86cf2fa250f"
   },
   "answers": {
     "house": {
       "event-driven-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Order and stock events reach each consumer through its own subscription' names both event families."
+        "evidence": "Title 'Order and stock events reach each consumer through its own subscription' names the order and stock event families."
       },
       "event-driven-broker-fan-out": {
         "answer": "yes",
-        "evidence": "Checkout and Payments publish into orders, which copies to shipping-sub and email-sub; Warehouse publishes into stock, which goes to restock-sub."
+        "evidence": "Checkout and Payments feed the orders topic, which fans to shipping-sub and email-sub; Warehouse feeds stock, which goes to restock-sub, each reaching its own consumer."
       },
       "event-driven-topic-event-types": {
         "answer": "yes",
-        "evidence": "orders lists 'Order placed, Order paid' and stock lists 'Stock reserved, Stock low', distinct from the topic names."
+        "evidence": "orders card lists 'Order placed, Order paid' and stock card lists 'Stock reserved, Stock low', separate from the topic names."
       },
       "event-driven-subscription-identity": {
         "answer": "yes",
-        "evidence": "Three named subscription cards shipping-sub, email-sub, restock-sub, each tied to a topic and one consumer."
+        "evidence": "shipping-sub, email-sub and restock-sub are three named subscription cards, each with one arrow to Shipping, Email or Restocking."
       },
       "event-driven-flow-order": {
         "answer": "yes",
-        "evidence": "Columns run Publishers, Topics, Subscriptions, Consumers left to right, with numbered steps 1 to 9 in handoff order."
+        "evidence": "Columns run Publishers, Topics, Subscriptions, Consumers left to right, with numbered hand-offs 1 to 9 following that order."
       },
       "event-driven-scenario-focus": {
         "answer": "yes",
-        "evidence": "Only the two topics and their publishers and consumers are shown; no other brokers or internals."
+        "evidence": "Only the order and stock topics and their consumers are shown; no unrelated brokers or internals."
       },
       "event-driven-notation-key": {
         "answer": "yes",
-        "evidence": "Key covers Stage, Service, Shaded and numbered hand-off arrow, plus a Steps list 1-9; no duplicated labels for in-place card names."
+        "evidence": "Key explains Stage dashed border, Service grey fill, shaded topic fill and numbered hand-off arrow, with a Steps list 1 to 9 for the numbers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbered circles sit on each arrow and map to the Steps list such as '4 Copies order events'."
+        "evidence": "Numbered circles sit on each arrow and the Steps list names each hand-off, e.g. 4 Copies order events."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step text 'Sends order placed' and 'Pulls order events' uses the same wording as the card text."
+        "evidence": "Steps text 'Sends order placed', 'Pushes stock low' reuses the event names printed on the topic cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the image shows three rows of service cards in four dashed columns joined by numbered arrows."
+        "evidence": "No horizontal bars: service cards in four dashed columns with numbered arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only 'PUB/SUB' and the '-sub' names from the cards appear; no new abbreviation was invented."
+        "evidence": "Cards use full words (Subscription, Topic, Cloud Run, Pub/Sub); no shortened term is invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on near-black circles and dark text on light cards are high contrast."
+        "evidence": "Dark text on light grey cards and white numbered dots on dark navy circles are high contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack; the key lists Stage, Service, Shaded and arrow samples plus a numbered step list."
+        "evidence": "No stacked chart: the key lists four marks in a row plus a numbered Steps list."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and Steps list sit in open space below the diagram without a surrounding frame."
+        "evidence": "Key and Steps sit as a free row under the diagram with no surrounding box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Swatches mimic the mark shapes (dashed box, grey tile, outlined blue box, arrow) with text, and numbered circles match the arrows."
+        "evidence": "Swatches differ in form (dashed outline, grey tile, blue bordered box, arrow) and each has text beside it."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white for key and step entries."
+        "evidence": "Dark navy key and step text on white background."
       }
     }
   },
@@ -152,6 +152,82 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "'Shaded: fans each event out to every subscription' and the other key labels are dark slate on white above the Steps list."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:98f16201f7a29411bd0c5a30bc0e2a0d06264401a88cf517fc0784003daeb4c9",
+      "checklist": "sha256:c909736c41896aa8d5559a38c7c9959f0482c34132e3fc6dea7874e0a4846ccf",
+      "images": {
+        "house": "sha256:a1f6985843b8946d0df25f721fdf8eae2677bbf36d8d8ad093cd582ca0a91470"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Order and stock events reach each consumer through its own subscription' names both event families."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into orders, which copies to shipping-sub and email-sub; Warehouse publishes into stock, which goes to restock-sub."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "orders lists 'Order placed, Order paid' and stock lists 'Stock reserved, Stock low', distinct from the topic names."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "Three named subscription cards shipping-sub, email-sub, restock-sub, each tied to a topic and one consumer."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns run Publishers, Topics, Subscriptions, Consumers left to right, with numbered steps 1 to 9 in handoff order."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only the two topics and their publishers and consumers are shown; no other brokers or internals."
+          },
+          "event-driven-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers Stage, Service, Shaded and numbered hand-off arrow, plus a Steps list 1-9; no duplicated labels for in-place card names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered circles sit on each arrow and map to the Steps list such as '4 Copies order events'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text 'Sends order placed' and 'Pulls order events' uses the same wording as the card text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the image shows three rows of service cards in four dashed columns joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'PUB/SUB' and the '-sub' names from the cards appear; no new abbreviation was invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on near-black circles and dark text on light cards are high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; the key lists Stage, Service, Shaded and arrow samples plus a numbered step list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and Steps list sit in open space below the diagram without a surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatches mimic the mark shapes (dashed box, grey tile, outlined blue box, arrow) with text, and numbered circles match the arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white for key and step entries."
           }
         }
       }

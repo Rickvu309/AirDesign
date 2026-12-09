@@ -58,7 +58,7 @@ const links: readonly ZoneLink[] = [
   { from: "Azure Private Link", to: "Azure SQL", over: "SQL" },
 ]
 
-export const zoneName = ({ name, rank }: Ranked) => `${name.trim()} · ${rank.trim()}`
+export const zoneName = ({ name, rank }: Ranked) => `${name.trim()} (${rank.trim()})`
 
 function policy(
   ranked: readonly Ranked[],
@@ -78,7 +78,7 @@ function policy(
   if (unranked !== undefined)
     refuse(
       "zones",
-      "give every zone a name and a trust rank, such as Internet · untrusted; for zones without a rank, use architecture",
+      "give every zone a name and a trust rank, such as untrusted for Internet; for zones without a rank, use architecture",
     )
   const zoneOf = new Map(elements.map(({ name, zone }) => [name.trim(), zone.trim()]))
   const stray = elements.find(({ zone }) => !named.includes(zone.trim()))
@@ -126,7 +126,7 @@ export const trustZones = defineBlock({
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",
   guidance: [
     "Use `threat-model` for STRIDE threats and mitigations and `architecture` for zones without a trust rank or controls.",
-    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as Internet · untrusted, Edge · low trust, Data · restricted. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that.`,
+    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and restricted for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
   minimum: (props) =>

@@ -97,7 +97,7 @@ export const video = defineBlock({
             clipFrame(poster, clip),
             kit.part("caption", {
               name: "Caption",
-              text: time === "" ? caption : `${caption.trim()}\u00a0·\u00a0${time}`,
+              text: time === "" ? caption : `${caption.trim()}\u00a0(${time})`,
             }),
           ],
         ),

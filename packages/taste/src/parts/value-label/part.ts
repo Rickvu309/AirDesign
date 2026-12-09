@@ -48,7 +48,7 @@ export const valueLabel = definePart({
       "compact dial": { style: "heading", figures: "tabular" },
       share: { style: "body" },
     },
-    missing: "—",
+    missing: "n/a",
     onAccent: { var: "background" },
   },
   build: (

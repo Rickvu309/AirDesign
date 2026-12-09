@@ -38,7 +38,7 @@ function screenCases(kit: Kit): readonly (Case & { readonly children: readonly T
       children: [
         label("Metric", "Freight revenue"),
         kit.part("big-number", { name: "Value", text: "1,248.75", size: "medium" }),
-        caption("Period", "$M · Europe · FY26"),
+        caption("Period", "$M, Europe, FY26"),
       ],
     },
   ]

@@ -108,7 +108,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     order: "given",
     scale: "ordered",
   },
-  "confusion-matrix": { subtitle: "Support ticket counts · US holdout set · 2025" },
+  "confusion-matrix": { subtitle: "Support ticket counts, US holdout set, 2025" },
   "control-chart": {
     samples: [
       ["W1", 10],

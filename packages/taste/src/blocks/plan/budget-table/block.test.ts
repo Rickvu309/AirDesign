@@ -31,11 +31,11 @@ const header = ["$ thousand", "2027", "2028"]
 
 describe("the budget table", () => {
   it("adds a total for each cost line and a total row, so the figures always add up", () => {
-    const { rows } = drawn({ rows: [header, ["Store fit-out", "1,200", "300"], ["Delivery vans", "600.5", "—"]] })
+    const { rows } = drawn({ rows: [header, ["Store fit-out", "1,200", "300"], ["Delivery vans", "600.5", "0"]] })
     expect(rows.map(({ texts }) => texts)).toEqual([
       ["$ thousand", "2027", "2028", "Total"],
       ["Store fit-out", "1,200", "300", "1,500"],
-      ["Delivery vans", "600.5", "—", "600.5"],
+      ["Delivery vans", "600.5", "0", "600.5"],
       ["Total", "1,800.5", "300", "2,100.5"],
     ])
   })

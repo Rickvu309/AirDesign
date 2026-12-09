@@ -1,28 +1,45 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
-  "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+  "definition": "sha256:a432676f80c15bd332d4e9e12f9eb2ec36f15b1bcf9c3e1d5243d7b7b1029c68",
+  "checklist": "sha256:37ed3d719d53acb362b322adede0b4d3310d00aa23735824ccae05e1e18b9658",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
-  },
-  "answers": {
-    "house": {
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale: this 5x5 risk matrix uses discrete ordinal rating cells for Impact (Minor 1 to Catastrophic 5) and Likelihood (1 lowest to 5 highest), with R1-R6 centered inside blue-shaded grid cells and no axis line or ticks."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
+      },
+      "decisions": {
+        "axis-round-ticks": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale: this 5x5 risk matrix uses discrete ordinal rating cells for Impact (Minor 1 to Catastrophic 5) and Likelihood (1 lowest to 5 highest), with R1-R6 centered inside blue-shaded grid cells and no axis line or ticks."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "axis-round-ticks",
+          "reasons": ["the grid now names each priority zone; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "axis-round-ticks": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }

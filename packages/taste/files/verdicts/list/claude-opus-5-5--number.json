@@ -1,7 +1,7 @@
 {
   "block": "list",
   "variant": "number",
-  "definition": "sha256:86b8225fc3c8006d04bf2404785f4584b7d686c4baaf34747527bbdaf8fbf86e",
+  "definition": "sha256:125f0c8c0527669a4064e1ada290d64996c88ca7f3b44f991b9afde7d2cf8777",
   "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
   "judge": {
     "vendor": "anthropic",
@@ -9,62 +9,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:545c9012900d5b3762050e6c937d5c376ca90e9f91f4e922aaa9807422dab2a0"
+    "house": "sha256:f5429a9fc43b4803db1f85544407adb757b906e82769bf20bc8402045f6233bc"
   },
   "answers": {
     "house": {
       "list-length": {
         "answer": "yes",
-        "evidence": "Five numbered complaints, 1 to 5."
+        "evidence": "The list holds five numbered complaints, 1 to 5."
       },
       "list-flat": {
         "answer": "yes",
-        "evidence": "Single level numbered list with no nested items."
+        "evidence": "All five items sit at one level with no sub-items."
       },
       "list-similar-lengths": {
         "answer": "yes",
-        "evidence": "Shortest 'Slow postal returns' (3 words) and longest 'Different prices in the app' / 'Late replies from live chat' (5 words), under twice the shortest."
+        "evidence": "Items range from 'Slow postal returns (35%)' to 'Hard-to-find loyalty points (21%)', well within twice the shortest length."
       },
       "list-varied-starts": {
         "answer": "yes",
-        "evidence": "Items start Unclear, Slow, Different, Hard-to-find, Late, all different words with no articles."
+        "evidence": "Items begin with different words: Unclear, Slow, Different, Hard-to-find, Late; none starts with an article."
       },
       "list-no-argument": {
         "answer": "yes",
-        "evidence": "Items are short complaint labels with a percentage; no causal reasoning."
+        "evidence": "Each item is a short complaint label with a share, e.g. 'Late replies from live chat (14%)', with no cause-and-effect reasoning."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items are adjective + noun phrases followed by '· NN%', e.g. 'Slow postal returns · 35%'."
+        "evidence": "Every item is an adjective-led noun phrase followed by a percentage in brackets."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Ranked by share, the items are numbered 1-5 in descending order 42%, 35%, 28%, 21%, 14%."
+        "evidence": "Complaints are ranked by share, 42% down to 14%, and numbered 1. to 5. in that order."
       },
       "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "Not unordered: the complaints are ranked by share of interviews and use numerals 1. to 5., not bullets."
+        "evidence": "Not unordered: the complaints are ranked by interview share and numbered 1-5, from 42% to 14%."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list above a grey rule."
+        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list above a rule."
       },
       "list-item-terminators": {
         "answer": "n/a",
-        "evidence": "No bullet items: entries are numbered 1. to 5. and each ends with a percentage."
+        "evidence": "No bullet items: entries use numerals '1.' to '5.' rather than bullets."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: entries use plain numerals followed by a period."
+        "evidence": "No icons: each item is led only by its numeral, e.g. '3. Different prices in the app'."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Regular dark navy list text on white, high contrast."
+        "evidence": "List text is near-black on white, far above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy heading on white, high contrast."
+        "evidence": "Bold near-black heading on white is high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:86b8225fc3c8006d04bf2404785f4584b7d686c4baaf34747527bbdaf8fbf86e",
+      "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+      "images": {
+        "house": "sha256:545c9012900d5b3762050e6c937d5c376ca90e9f91f4e922aaa9807422dab2a0"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-length": {
+            "answer": "yes",
+            "evidence": "Five numbered complaints, 1 to 5."
+          },
+          "list-flat": {
+            "answer": "yes",
+            "evidence": "Single level numbered list with no nested items."
+          },
+          "list-similar-lengths": {
+            "answer": "yes",
+            "evidence": "Shortest 'Slow postal returns' (3 words) and longest 'Different prices in the app' / 'Late replies from live chat' (5 words), under twice the shortest."
+          },
+          "list-varied-starts": {
+            "answer": "yes",
+            "evidence": "Items start Unclear, Slow, Different, Hard-to-find, Late, all different words with no articles."
+          },
+          "list-no-argument": {
+            "answer": "yes",
+            "evidence": "Items are short complaint labels with a percentage; no causal reasoning."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All items are adjective + noun phrases followed by '· NN%', e.g. 'Slow postal returns · 35%'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Ranked by share, the items are numbered 1-5 in descending order 42%, 35%, 28%, 21%, 14%."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not unordered: the complaints are ranked by share of interviews and use numerals 1. to 5., not bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list above a grey rule."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: entries are numbered 1. to 5. and each ends with a percentage."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: entries use plain numerals followed by a period."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Regular dark navy list text on white, high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy heading on white, high contrast."
+          }
+        }
+      }
+    }
+  ]
 }

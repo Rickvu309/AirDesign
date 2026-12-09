@@ -1,6 +1,6 @@
 {
   "block": "location-map",
-  "definition": "sha256:d7d086ea4929332ad3a49c316ce5226f302913d760ac689a43b7caa32d67e75b",
+  "definition": "sha256:4b63fe94d652f82dbb08bb963975a5349d8e3f167656d60fadc48ea6d87023f5",
   "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
   "judge": {
     "vendor": "anthropic",
@@ -8,13 +8,13 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:feff00ed8da241c5ede18bb352c0392a50850954081c564006fa2f33c295e06e"
+    "house": "sha256:10ebf5620c8a0bc498330c6a6ac66bd24d03a76a0dedbaf039a2f907cc612e06"
   },
   "answers": {
     "house": {
       "location-map-labels": {
         "answer": "yes",
-        "evidence": "Each blue pin has its bold name right beside it: Birmingham depot, Norwich depot, Newport depot and Plymouth depot; no key is needed."
+        "evidence": "Each blue pin carries a bold name right beside it: Birmingham depot, Norwich depot, Newport depot, Plymouth depot; no numbered key is needed."
       },
       "location-map-not-colour-only": {
         "answer": "n/a",
@@ -22,36 +22,90 @@
       },
       "location-map-simple-base": {
         "answer": "yes",
-        "evidence": "The base is flat grey regions with thin white boundaries and no towns, roads or rivers, which is quieter than the bright blue pins."
+        "evidence": "The base is flat light-grey ITL1 regions with thin white borders on a pale panel; no towns, roads or rivers, and the blue pins stand out."
       },
       "location-map-legend-order": {
         "answer": "n/a",
-        "evidence": "Only one marker type and no key: the four depots share one blue pin style."
+        "evidence": "Single marker type: every site is a blue depot pin, so no key is drawn."
       },
       "location-map-inset": {
         "answer": "n/a",
-        "evidence": "No crowded or outlying sites: the four depots are spread out across England and Wales within the main view."
+        "evidence": "No crowded or outlying sites: the four depots are well spread from Plymouth to Norwich within the main view."
       },
       "location-map-traceable-label": {
         "answer": "n/a",
-        "evidence": "No moved labels: each depot name sits directly next to its own pin."
+        "evidence": "No label is moved off its marker: each depot name touches its own pin."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The depot names are bold near-black text over the light grey land fill, giving strong contrast."
+        "evidence": "Bold near-black depot names on the light grey land fill read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold header \"Four depots span southern Britain\" is near-black on white."
+        "evidence": "Bold near-black title 'Four depots span southern Britain' on white is high contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source names the dataset: \"Office for National Statistics (UK ITL1 boundaries, Jan 2025)\" under the Open Government Licence v.3.0."
+        "evidence": "Source cites 'Office for National Statistics (UK ITL1 boundaries, Jan 2025)' plus OS data, and the subtitle flags the sites as illustrative."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The three-line source note is mid-grey regular text on white, dark enough for normal-size reading."
+        "evidence": "Source text is mid-dark grey on white at body size, readable above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d7d086ea4929332ad3a49c316ce5226f302913d760ac689a43b7caa32d67e75b",
+      "checklist": "sha256:81d34eb9571aa694fee90e7c0a9e1b2b5e443427ced92242588f1932eec1277f",
+      "images": {
+        "house": "sha256:feff00ed8da241c5ede18bb352c0392a50850954081c564006fa2f33c295e06e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "location-map-labels": {
+            "answer": "yes",
+            "evidence": "Each blue pin has its bold name right beside it: Birmingham depot, Norwich depot, Newport depot and Plymouth depot; no key is needed."
+          },
+          "location-map-not-colour-only": {
+            "answer": "n/a",
+            "evidence": "Only one marker type: all four depots use the same blue teardrop pin."
+          },
+          "location-map-simple-base": {
+            "answer": "yes",
+            "evidence": "The base is flat grey regions with thin white boundaries and no towns, roads or rivers, which is quieter than the bright blue pins."
+          },
+          "location-map-legend-order": {
+            "answer": "n/a",
+            "evidence": "Only one marker type and no key: the four depots share one blue pin style."
+          },
+          "location-map-inset": {
+            "answer": "n/a",
+            "evidence": "No crowded or outlying sites: the four depots are spread out across England and Wales within the main view."
+          },
+          "location-map-traceable-label": {
+            "answer": "n/a",
+            "evidence": "No moved labels: each depot name sits directly next to its own pin."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The depot names are bold near-black text over the light grey land fill, giving strong contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold header \"Four depots span southern Britain\" is near-black on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names the dataset: \"Office for National Statistics (UK ITL1 boundaries, Jan 2025)\" under the Open Government Licence v.3.0."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The three-line source note is mid-grey regular text on white, dark enough for normal-size reading."
+          }
+        }
+      }
+    }
+  ]
 }

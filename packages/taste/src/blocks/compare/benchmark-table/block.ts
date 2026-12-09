@@ -8,7 +8,7 @@ const rules = counts({ fewest: 2, most: 11, mostMeasures: 3 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const figure = /-?\d[\d,]*(?:\.\d+)?/u
-const missing = /^(?:n\/a|—|-)?$/iu
+const missing = /^(?:n\/a|\u2014|-)?$/iu
 const quoted = (said: string) => JSON.stringify(said)
 
 const amountOf = (said: string) => {

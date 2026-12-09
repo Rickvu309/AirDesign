@@ -11,7 +11,7 @@ const cases: readonly (Case & { readonly mark: string; readonly words: string; r
   { mark: "path", words: "Highlighted path" },
   { mark: "highlighted-node", words: "Critical path", emphasis: "emphasised" },
   { mark: "group", words: "Trust boundary", emphasis: "muted" },
-  { mark: "near-critical-node", words: "Near-critical · Up to 4 working days of total float", hard: "Long text" },
+  { mark: "near-critical-node", words: "Near-critical: up to 4 working days of total float", hard: "Long text" },
   { mark: "square", color: "accent2", words: "", hard: "Empty text" },
   { mark: "square", color: "accent1", words: "1,248.75", hard: "Number text" },
 ]

@@ -77,7 +77,7 @@ function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, 
     [
       kit.part("label", {
         name: `Standing: ${key}`,
-        text: `Gate ${String(at + 1)} · ${passed ? "Passed" : "Go / no-go"}`,
+        text: `Gate ${String(at + 1)}: ${passed ? "Passed" : "Go / no-go"}`,
         size: "small",
         align: "center",
         emphasis: "muted",

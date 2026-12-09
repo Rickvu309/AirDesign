@@ -1,0 +1,29 @@
+{
+  "block": "data-pipeline",
+  "variant": "poster",
+  "definition": "sha256:ae96ec5b98d9a6d31d8b73b17d75ab48fc384e80ec24e020bf4cc79b94f938e5",
+  "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:45eb706c8570e58d0cbaed4a03e34f1d673fc5d62db8a14a9a3951f55a270b77"
+  },
+  "answers": {
+    "house": {
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "All five Glue transform jobs state a schema or data quality operation: Click filter says 'Drops repeat clicks', Order schema and Stock schema say 'Checks columns', Sales join says 'Drops unknown IDs', and Stock balance says 'Drops stock below 0'."
+      }
+    }
+  },
+  "decisions": {
+    "data-pipeline-transform-purpose": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+    }
+  }
+}

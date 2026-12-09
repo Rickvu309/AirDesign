@@ -108,7 +108,7 @@ describe.each(stepped)("%s poster steps", (name) => {
     const links = sample(name).links as readonly { from: string; to: string; says?: string; over: string }[]
     path.slice(1).forEach((to, at) => {
       const link = links.find((each) => each.from === path[at] && each.to === to)!
-      expect(steps[at]).toBe(`${link.says} · ${link.over}`)
+      expect(steps[at]?.replaceAll("\u00a0", " ")).toBe(`${link.says} (${link.over})`)
     })
   })
 
@@ -264,7 +264,7 @@ describe("multi-region-failover poster limits", () => {
   it("states the recovery objectives under the finding and keys both routes", () => {
     const drawn = laid("multi-region-failover", props)
     expect(textsNamed(drawn, /^Objectives$/)).toEqual([
-      "Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s",
+      "Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s",
     ])
     const key = textsNamed(drawn, /^Key/).join(" ")
     expect(key).toContain("Normal route")

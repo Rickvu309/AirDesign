@@ -144,7 +144,7 @@ export const pareto = defineBlock({
           "value-label",
           {
             name: "Vital share",
-            text: `**${share}** · First ${String(vital)}`,
+            text: `**${share}** from the first ${String(vital)}`,
             from: "series",
             side: "above",
           },

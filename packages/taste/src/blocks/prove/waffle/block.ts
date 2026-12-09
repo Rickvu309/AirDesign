@@ -214,7 +214,7 @@ export const waffle = defineBlock({
         ? { part: "segment" as const, words: categories[k]!, props: { ramp: rampFill("sequential", steps[k]!) } }
         : { part: "heat-cell" as const, words: rest, props: { fill: "empty" } }),
     }))
-    const comparable = (text: string) => text.toLowerCase().replace(/[-‐‑–—]/g, " ")
+    const comparable = (text: string) => text.toLowerCase().replace(/[-\u2010\u2011\u2013\u2014]/g, " ")
     const named = categories.length === 1 && comparable(title).includes(comparable(categories[0]!))
     if (named && rest !== "")
       throw new BlockPropertyError(

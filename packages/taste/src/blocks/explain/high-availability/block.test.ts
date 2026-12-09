@@ -26,7 +26,7 @@ it("keeps a zone inset between each availability zone and its cards", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
   const inset = Number(variablesOf(deck.theme, deck.size)["part.boundary.zone.inset"])
   for (const [zone, card] of [
-    ["eu-west-1a · lost", "EC2 1a"],
+    ["eu-west-1a (lost)", "EC2 1a"],
     ["eu-west-1b", "EC2 1b"],
   ] as const)
     expect(named(card).x - named(zone).x).toBeGreaterThanOrEqual(inset)
@@ -36,7 +36,7 @@ it("draws the serving group as a dashed frame that both availability zones cross
   const { named } = drawn(name, {}, deck.theme, deck.size)
   const group = named("Auto Scaling group")
   const inset = Number(variablesOf(deck.theme, deck.size)["part.boundary.zone.inset"])
-  for (const zone of ["eu-west-1a · lost", "eu-west-1b"]) {
+  for (const zone of ["eu-west-1a (lost)", "eu-west-1b"]) {
     const band = named(zone)
     expect(band.x).toBeLessThan(group.x + group.w)
     expect(band.x + band.w).toBeGreaterThan(group.x + group.w)
@@ -52,7 +52,7 @@ it("draws the serving group as a dashed frame that both availability zones cross
 
 it("marks the failed zone in its name and refuses a route through it", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
-  expect(named("eu-west-1a · lost")).toBeDefined()
+  expect(named("eu-west-1a (lost)")).toBeDefined()
   expect(() => block(name, { path: ["Checkout ALB", "EC2 1a"] }, deck)).toThrow(/surviving route.*eu-west-1a/)
   expect(() => block(name, { lost: "" }, deck)).toThrow(/name the failed zone/)
 })

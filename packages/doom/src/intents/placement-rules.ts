@@ -25,6 +25,7 @@ export type PlacementRules = {
     doom: Doom,
     look: Pick<DeckLook, "theme" | "size" | "values">,
   ) => Iterable<Extract<Intent, { op: "rebuild" }>>
+  readonly olderDrawing?: (saved: string, drawn: string) => boolean
   readonly smallestFreeShare: { readonly w: number; readonly h: number }
   readonly edgeShare: number
   readonly freeMarginShare: number

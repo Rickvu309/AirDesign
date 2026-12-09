@@ -66,7 +66,7 @@ it("refuses four zones on a 4:3 slide", () => {
 
 it("shows each part's ID and mark, with a kept part under one name in both panels", () => {
   const { parts, used } = pairingOf(zones, { Current: current, Target: target })
-  const kept = parts.filter(({ does }) => does === "ID 3 · Kept")
+  const kept = parts.filter(({ does }) => does === "ID 3: Kept")
   expect(kept.map(({ text, zone }) => [text, zone])).toEqual([
     ["Order database", "Current"],
     ["Order database", "Target"],

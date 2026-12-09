@@ -2,6 +2,8 @@ import type { Child, LayoutFrame } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { ZoneLink } from "../zones/index.js"
 
+export const keySeparator = "; "
+
 export function protocolKey(links: readonly ZoneLink[], bold = false) {
   const meanings = new Map<string, string>()
   for (const { over, protocolMeaning } of links) {
@@ -9,13 +11,13 @@ export function protocolKey(links: readonly ZoneLink[], bold = false) {
     if (meaning) meanings.set(over.trim(), meaning)
   }
   const lines = [...meanings].map(([protocol, meaning]) => `${protocol}: ${meaning}`)
-  return [...(bold ? ["Bold word: protocol"] : []), ...lines].join(" · ")
+  return [...(bold ? ["Bold word: protocol"] : []), ...lines].join(keySeparator)
 }
 
 export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")
 
 export const wholeEntries = (entries: readonly string[]) =>
-  entries.map((entry) => entry.replaceAll(" ", "\u00a0")).join(" · ")
+  entries.map((entry) => entry.replaceAll(" ", "\u00a0")).join(keySeparator)
 
 export function fittingKey(options: readonly string[], width: number, kit: Kit) {
   return options.find((option) => kit.labelSize(option, "caption").w <= width) ?? options.at(-1)!

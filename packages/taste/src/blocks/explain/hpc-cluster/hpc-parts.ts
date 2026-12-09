@@ -22,9 +22,9 @@ const capacity = /^(?:[1-9]\d*|\d+\s*[–-]\s*[1-9]\d*)$/
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
 export const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) =>
-  `${name.trim()} partition · ${nodesOf(nodes)}`
+  `${name.trim()} partition (${nodesOf(nodes)})`
 
-export const partitionsZone = `${computeZone} · Slurm partitions`
+export const partitionsZone = `${computeZone}: Slurm partitions`
 
 export const nodesOf = (nodes: string) =>
   `${nodes.trim().replace(/\s*[–-]\s*/, "–")} ${nodes.trim() === "1" ? "node" : "nodes"}`

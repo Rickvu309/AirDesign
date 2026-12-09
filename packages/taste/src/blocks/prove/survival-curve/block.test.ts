@@ -8,16 +8,16 @@ describe("survival curve", () => {
   it("draws event steps and places each number at risk under its time tick", () => {
     const curve = drawn("survival-curve", {})
     const time = curve.at("Risk time: 12")
-    expect(centre(curve.at("Risk count: Treatment · 12"))).toBeCloseTo(centre(time))
-    expect(centre(curve.at("Risk count: Control · 12"))).toBeCloseTo(centre(time))
-    expect(curve.has("Survival step: Treatment · 1.4")).toBe(true)
-    expect(curve.has("Event change: Treatment · 1.4")).toBe(true)
-    expect(curve.has("Censor: Treatment · 5")).toBe(true)
+    expect(centre(curve.at("Risk count: Treatment, 12"))).toBeCloseTo(centre(time))
+    expect(centre(curve.at("Risk count: Control, 12"))).toBeCloseTo(centre(time))
+    expect(curve.has("Survival step: Treatment, 1.4")).toBe(true)
+    expect(curve.has("Event change: Treatment, 1.4")).toBe(true)
+    expect(curve.has("Censor: Treatment, 5")).toBe(true)
     expect(curve.text("Risk time: 30").chars).toBe("30")
-    expect(curve.text("Risk count: Treatment · 30").chars).toBe("52")
-    expect(curve.text("Risk count: Control · 30").chars).toBe("41")
+    expect(curve.text("Risk count: Treatment, 30").chars).toBe("52")
+    expect(curve.text("Risk count: Control, 30").chars).toBe("41")
     expect(curve.text("Note").chars.replace(/\s/gu, " ")).toContain("Vertical ticks mark censoring.")
-    expect(curve.at("Survival step: Treatment · 1.4").h).toBeCloseTo(
+    expect(curve.at("Survival step: Treatment, 1.4").h).toBeCloseTo(
       propOf(curve.node("Survival track: Control"), "stroke")?.weight ?? 0,
     )
   })
@@ -42,10 +42,10 @@ describe("survival curve", () => {
         ],
       ],
     })
-    expect(curve.text("Risk count: Pilot · 0").chars).toBe("NA")
+    expect(curve.text("Risk count: Pilot, 0").chars).toBe("NA")
     expect(curve.text("Note").chars.replace(/\s/gu, " ")).toContain("NA means unavailable.")
-    expect(curve.has("Survival step: Pilot · 6")).toBe(false)
-    expect(curve.has("Event change: Pilot · 8")).toBe(true)
+    expect(curve.has("Survival step: Pilot, 6")).toBe(false)
+    expect(curve.has("Event change: Pilot, 8")).toBe(true)
   })
 
   it("keeps the source when a saved curve uses the previous source property", () => {

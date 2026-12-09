@@ -1,0 +1,99 @@
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+
+import { startRules, variablesOf } from "../index.js"
+import { charsOf, layersOf, measure, rebuilt, savedDecks, slideOnly } from "./saved-decks.js"
+
+const savedPeerStrip = () => {
+  const { saved } = savedDecks().find(({ file }) => file.startsWith("2026-12-04"))!
+  const stored = saved.decks.find(
+    ({ format, fold }) => format === "wide" && JSON.stringify(fold).includes(`"peer-strip"`),
+  )!
+  const opened = doom.readFold(stored.fold)!
+  for (const slide of doom.slidesOf(opened)) {
+    const found = doom
+      .descendantsOf(opened, slide.id)
+      .find(({ id }) => doom.propOf(opened.nodes.get(id), "origin")?.block === "peer-strip")
+    if (found === undefined) continue
+    const fold = slideOnly(stored.fold, slide.id)
+    return { fold, root: fold.nodes.get(found.id)! }
+  }
+  throw new Error("no peer strip in the saved deck")
+}
+
+const westHub = (fold: doom.Doom, root: doom.Node) =>
+  layersOf({ fold, root }).find(({ node }) => /^West hub|^East hub/u.test(charsOf(node) ?? ""))!.node
+
+const typed = (fold: doom.Doom, node: doom.Node, chars: string) => {
+  const text = doom.propOf(node, "text")!
+  const landing = doom.land(
+    fold,
+    [
+      {
+        node: node.id,
+        prop: "text",
+        value: { ...text, chars, spans: text.spans.slice(0, 1).map((span) => ({ ...span, end: chars.length })) },
+      },
+    ],
+    {
+      author: { kind: "person", id: "corpus" },
+      once: `typed-${chars}`,
+      measure,
+      starts: startRules,
+      variables: variablesOf,
+    },
+  )
+  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  return landing.after
+}
+
+const westHubAt85 = (fold: doom.Doom, root: doom.Node) => {
+  const { peers: saved } = doom.propOf(root, "origin")!.props as {
+    readonly peers: readonly [string, number | null][]
+  }
+  const peers = saved.map(([name, value]) => [name, name === "West hub" ? 85 : value])
+  const after = rebuilt(fold, root, { peers })
+  if (typeof after === "string") throw new Error(after)
+  return charsOf(westHub(after, after.nodes.get(root.id)!))
+}
+
+it("shows the new number in an old deck's peer label after its data changes, in today's words", () => {
+  const { fold, root } = savedPeerStrip()
+  expect(charsOf(westHub(fold, root))).toBe("West hub \u00b7 81")
+  expect(westHubAt85(fold, root)).toBe("West hub: 85")
+})
+
+it("keeps a word a person typed into an old deck's peer label when its data changes", () => {
+  const { fold, root } = savedPeerStrip()
+  const edited = typed(fold, westHub(fold, root), "East hub \u00b7 81")
+  expect(westHubAt85(edited, edited.nodes.get(root.id)!)).toBe("East hub \u00b7 81")
+})
+
+it("keeps a mark a person typed in place of an old deck's dot when its data changes", () => {
+  const { fold, root } = savedPeerStrip()
+  const edited = typed(fold, westHub(fold, root), "West hub / 81")
+  expect(westHubAt85(edited, edited.nodes.get(root.id)!)).toBe("West hub / 81")
+})
+
+it("redraws an old deck's other peer labels in today's words when one value changes", () => {
+  const { fold, root } = savedPeerStrip()
+  const origin = doom.propOf(root, "origin")!.props as { readonly peers: readonly [string, number | null][] }
+  const after = rebuilt(fold, root, {
+    peers: origin.peers.map(([name, value]) => [name, name === "West hub" ? 85 : value]),
+  })
+  if (typeof after === "string") throw new Error(after)
+  const shown = layersOf({ fold: after, root: after.nodes.get(root.id)! }).flatMap(({ node }) => charsOf(node) ?? [])
+  expect(shown).toEqual(expect.arrayContaining(["West hub: 85", "South hub: 87", "East hub: 90", "Service target: 92"]))
+})
+
+it("keeps the capitals a person typed into another old peer label when one value changes", () => {
+  const { fold, root } = savedPeerStrip()
+  const east = layersOf({ fold, root }).find(({ node }) => /^East hub/u.test(charsOf(node) ?? ""))!.node
+  const edited = typed(fold, east, "EAST HUB \u00b7 90")
+  const origin = doom.propOf(root, "origin")!.props as { readonly peers: readonly [string, number | null][] }
+  const after = rebuilt(edited, edited.nodes.get(root.id)!, {
+    peers: origin.peers.map(([name, value]) => [name, name === "West hub" ? 85 : value]),
+  })
+  if (typeof after === "string") throw new Error(after)
+  expect(charsOf(after.nodes.get(east.id))).toBe("EAST HUB \u00b7 90")
+})

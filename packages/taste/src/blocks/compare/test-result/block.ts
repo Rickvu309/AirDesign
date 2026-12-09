@@ -143,7 +143,7 @@ export const testResult = defineBlock({
   minimum: { w: "{sizing.testResult.minimum.w}", h: "{sizing.testResult.minimum.h}" },
   props: {
     title: text("One-step checkout lifted completion", titleMeaning),
-    subtitle: filled("US mobile store · 4–17 May 2026", subtitleMeaning),
+    subtitle: filled("US mobile store, 4–17 May 2026", subtitleMeaning),
     ended: filled("Ended at the planned sample size", "why the test stopped, including whether it ended early"),
     measure: filled("Checkout completion rate", "one primary outcome reported by both arms"),
     control: filled("Two-step checkout", "the version the treatment was compared with"),
@@ -256,7 +256,7 @@ export const testResult = defineBlock({
           cells: values.map((value) => [
             kit.part("label", {
               name: "Guardrail",
-              text: `${name} · ${value === null ? "No data" : shown(value, digitsOf(values), "")}`,
+              text: `${name}: ${value === null ? "No data" : shown(value, digitsOf(values), "")}`,
               size: "small",
             }),
           ]),
@@ -318,7 +318,7 @@ export const testResult = defineBlock({
         gap: "{gap.group}",
       },
       [
-        chartHeader({ title: headline, subtitle: `${measure} · ${subtitle}` }, kit),
+        chartHeader({ title: headline, subtitle: `${measure}: ${subtitle}` }, kit),
         { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } },
         rowFrame("Outcome", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left", wrap: true }, [
           ...(invalid ? [kit.part("tag", { name: "Validity", text: "Sample ratio mismatch" })] : []),

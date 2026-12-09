@@ -31,7 +31,7 @@ export const annotatedPicture = defineBlock({
       rules.notes,
       "split more features across annotated-picture blocks",
     ),
-    caption: text("Jezero Crater · NASA/JPL-Caltech/MSSS"),
+    caption: text("Jezero Crater (NASA/JPL-Caltech/MSSS)"),
   },
   variants: [],
   build: ({ picture, aspect, title, notes, caption }, kit, form) => {

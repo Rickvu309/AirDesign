@@ -1,6 +1,6 @@
 {
   "block": "agent-architecture",
-  "definition": "sha256:6537e9c30dec1b3903b7028944731343b9ba1e39f55dad3a58ee8362674407b1",
+  "definition": "sha256:48bc34429b9b00836715f57dc533c2129a1cbfe1f7933ac2a3c4c8bc2a092491",
   "checklist": "sha256:a42ac12d0e55b3bd720f72a607a270b652ae83684f9007d21c6654b26f79d82d",
   "judge": {
     "vendor": "anthropic",
@@ -8,33 +8,33 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:baaa27c4481b8ce3d910f739d5360c3e5d17f96cf3cbeade9f287f60cbf72f94"
+    "house": "sha256:b802794b1c0b18ef0c4d17492b9a0fd14f60a14d6b2aaba995dfedb4cfcfd37f"
   },
   "answers": {
     "house": {
       "agent-architecture-one-decider": {
         "answer": "yes",
-        "evidence": "Only the 'Support agent' card (AGENTCORE, 'Decides next step') in the Agent stage decides; the Claude 'Reasoning model', 'Session memory' and 'Order lookup' tool cards are other stages it calls."
+        "evidence": "Only the 'Support agent' card in the Agent stage says 'Decides next step'; the Reasoning model, Session memory and Order lookup tool sit as separate parts it calls."
       },
       "agent-architecture-typed-access": {
         "answer": "yes",
-        "evidence": "Tool traffic is labelled 'Order ID call Lambda' and 'Order status result Lambda' while memory traffic is 'Gets order history DynamoDB' and 'Saves order history DynamoDB', so each purpose is readable."
+        "evidence": "Memory links read 'Gets order history DynamoDB' and 'Saves order history DynamoDB', while the tool links read 'Order ID call Lambda' and 'Order status result Lambda', so memory and tool access are distinct and purposeful."
       },
       "agent-architecture-result-loop": {
         "answer": "yes",
-        "evidence": "The 'Order status result' line from the Order lookup card runs back up into the bottom of the Support agent card, the same card that sent the 'Order ID call'."
+        "evidence": "The 'Order status result Lambda' line leaves the Order lookup tool, runs along the bottom and rises with an arrowhead into the Support agent card, the same card that sent the Order ID call."
       },
       "agent-architecture-guardrail-checkpoint": {
         "answer": "yes",
-        "evidence": "The 'Content filter' (GUARDRAIL BEDROCK, 'Screens prompts') card sits on the path between Support chat and the agent, on the 'Chat prompt' and 'Screened prompt' exchange."
+        "evidence": "The 'Content filter Screens prompts' guardrail card sits in the Inputs stage on the path between the 'Chat prompt HTTPS' arrow and the 'Screened prompt' arrow into the agent, so it checks the incoming prompt."
       },
       "agent-architecture-focus": {
         "answer": "yes",
-        "evidence": "Only seven cards are shown: channel, guardrail, memory, agent, model and a single Order lookup tool, matching the title's 'model, memory and tool'."
+        "evidence": "Only the channel, guardrail, memory, agent, model and one Order lookup tool appear, matching a title about one model, memory and tool; no deeper internals."
       },
       "agent-architecture-notation-key": {
         "answer": "yes",
-        "evidence": "The key explains the grey 'Part' fill, the dashed 'Stage' border and the arrow 'Link: what moves, protocol in bold'; icons are labelled by their cards."
+        "evidence": "The key explains the grey Part fill, the dashed Stage border and the arrow 'Link: what moves, protocol in bold'; icons are labelled by their cards and nothing is repeated."
       },
       "node-name": {
         "answer": "yes",
@@ -42,44 +42,126 @@
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale grey cards, high contrast."
+        "evidence": "Dark navy and charcoal text sits on pale grey cards with a very high contrast ratio, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each link label states what moves and the protocol, e.g. 'Plan request Bedrock', beside its own arrow."
+        "evidence": "Each link label names what moves and the protocol, e.g. 'Plan request Bedrock' beside the arrow from agent to model, so the target is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Support agent', 'model', 'memory' and 'tool' match the card names Support agent, Reasoning model, Session memory, Order lookup."
+        "evidence": "Link wording matches card wording, e.g. 'Order lookup', 'Session memory' and 'order history' appear in both cards and labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; the exhibit is a node-and-arrow diagram."
+        "evidence": "No horizontal bars; the slide is a boxes-and-arrows agent diagram in four dashed stages."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only established product and protocol names appear (HTTPS, AgentCore, Bedrock, DynamoDB, Lambda); none is invented to fit."
+        "evidence": "Labels use full service names such as AgentCore, Bedrock, DynamoDB, Lambda and HTTPS, with no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Link labels are dark on white and stage names are mid grey on white, both legible."
+        "evidence": "Link labels are dark charcoal text with bold protocol names on white, clearly above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart; the key lists a part swatch, a stage outline and an arrow."
+        "evidence": "No stacked chart: the key is a one-line strip with Part, Stage and Link samples under the diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key runs as a plain row at the bottom with no enclosing box."
+        "evidence": "The key sits as a bare row along the bottom with no enclosing box or frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries are matched by shape: a filled grey square, a dashed outline and an arrow, mirroring the cards, stages and links."
+        "evidence": "Key entries are drawn as the actual marks: a filled grey swatch, a dashed outline and an arrow, each beside its text, so shape and pattern identify them."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text is dark on white."
+        "evidence": "Key text 'Part', 'Stage' and 'Link: what moves, protocol in bold' is dark on white, well over 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6537e9c30dec1b3903b7028944731343b9ba1e39f55dad3a58ee8362674407b1",
+      "checklist": "sha256:a42ac12d0e55b3bd720f72a607a270b652ae83684f9007d21c6654b26f79d82d",
+      "images": {
+        "house": "sha256:baaa27c4481b8ce3d910f739d5360c3e5d17f96cf3cbeade9f287f60cbf72f94"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "agent-architecture-one-decider": {
+            "answer": "yes",
+            "evidence": "Only the 'Support agent' card (AGENTCORE, 'Decides next step') in the Agent stage decides; the Claude 'Reasoning model', 'Session memory' and 'Order lookup' tool cards are other stages it calls."
+          },
+          "agent-architecture-typed-access": {
+            "answer": "yes",
+            "evidence": "Tool traffic is labelled 'Order ID call Lambda' and 'Order status result Lambda' while memory traffic is 'Gets order history DynamoDB' and 'Saves order history DynamoDB', so each purpose is readable."
+          },
+          "agent-architecture-result-loop": {
+            "answer": "yes",
+            "evidence": "The 'Order status result' line from the Order lookup card runs back up into the bottom of the Support agent card, the same card that sent the 'Order ID call'."
+          },
+          "agent-architecture-guardrail-checkpoint": {
+            "answer": "yes",
+            "evidence": "The 'Content filter' (GUARDRAIL BEDROCK, 'Screens prompts') card sits on the path between Support chat and the agent, on the 'Chat prompt' and 'Screened prompt' exchange."
+          },
+          "agent-architecture-focus": {
+            "answer": "yes",
+            "evidence": "Only seven cards are shown: channel, guardrail, memory, agent, model and a single Order lookup tool, matching the title's 'model, memory and tool'."
+          },
+          "agent-architecture-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the grey 'Part' fill, the dashed 'Stage' border and the arrow 'Link: what moves, protocol in bold'; icons are labelled by their cards."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Support chat, Content filter, Session memory, Support agent, Reasoning model, Order lookup."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale grey cards, high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each link label states what moves and the protocol, e.g. 'Plan request Bedrock', beside its own arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Support agent', 'model', 'memory' and 'tool' match the card names Support agent, Reasoning model, Session memory, Order lookup."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; the exhibit is a node-and-arrow diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established product and protocol names appear (HTTPS, AgentCore, Bedrock, DynamoDB, Lambda); none is invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Link labels are dark on white and stage names are mid grey on white, both legible."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key lists a part swatch, a stage outline and an arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key runs as a plain row at the bottom with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries are matched by shape: a filled grey square, a dashed outline and an arrow, mirroring the cards, stages and links."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark on white."
+          }
+        }
+      }
+    }
+  ]
 }

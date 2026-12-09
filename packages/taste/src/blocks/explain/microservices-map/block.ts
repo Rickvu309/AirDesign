@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsLink } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import { keySeparator, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 
 type Lane = Item<"name" | "team", "icon">
@@ -62,7 +62,7 @@ const fits = ({ zones, links }: Input, limits: typeof slide | typeof poster) =>
 
 const formOf = (input: Input) => rowsFormOf(input.size, fits(input, slide))
 
-const laneName = ({ name, team }: Lane) => `${name.trim()} · ${team.trim()}`
+const laneName = ({ name, team }: Lane) => `${name.trim()} (${team.trim()})`
 
 function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   if (zones.length < 2) refuse("zones", `Give two or more domain lanes, each named with its owning team. ${neighbours}`)
@@ -173,8 +173,8 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
     ...(calls.has("event") ? ["Dashed arrow: asynchronous event"] : []),
   ])
   const protocols = protocolKey(input.links, true)
-  const key = `**Key** · ${marks}${protocols === "" ? "" : ` · ${wholeEntries(protocols.split(" · "))}`}`
-  const heading = `${input.product.trim()} microservices map · ${input.finding.trim()}`
+  const key = `**Key:** ${marks}${protocols === "" ? "" : `${keySeparator}${wholeEntries(protocols.split(keySeparator))}`}`
+  const heading = `${input.product.trim()} microservices map: ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.microservicesMap.minimum.w}"))
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(

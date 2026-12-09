@@ -254,7 +254,7 @@ export function stepRoute(
     const write = (told: string) =>
       label === undefined ? `**${String(at + 1)}.** ${told}` : `**${String(at + 1)}. ${label}**\n${told}`
     const plain = write(does)
-    const told = over === "" ? plain : write(`${does}\u00a0·\u00a0${over}`)
+    const told = over === "" ? plain : write(`${does}\u00a0(${over})`)
     return tall(told) <= tall(plain) ? told : plain
   })
   const stepWords = stepTexts.map((text, at) => ({ ...word(`Step ${String(at + 1)}`, text), key: stepKeys[at]! }))

@@ -30,7 +30,7 @@ export const delta = definePart({
   settings: {
     comparison: { styles: { regular: "body2", small: "caption" }, color: { var: "text2" } },
     table: { style: "body2", fill: true, alignV: "top" },
-    missing: "—",
+    missing: "n/a",
     styles: { regular: "body", small: "label" },
     inks: { good: "{part.delta.good}", bad: "{part.delta.bad}", neutral: "{part.delta.neutral}" },
   },

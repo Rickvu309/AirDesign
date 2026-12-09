@@ -219,7 +219,7 @@ export const journeyMap = defineBlock({
           : [
               label(
                 `Evidence: ${key}`,
-                level === low && (low < high || level === lowFeeling) ? `**Low point** · ${reason}` : reason,
+                level === low && (low < high || level === lowFeeling) ? `**Low point:** ${reason}` : reason,
               ),
             ],
       ),

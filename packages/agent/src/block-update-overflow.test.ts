@@ -27,7 +27,7 @@ function longerNames(name: string, suffix: string) {
 
 it.each([
   { name: "component-view", format: "wide", suffix: " Customer Identity Gateway" },
-  { name: "component-view", format: "standard", suffix: " Hub" },
+  { name: "component-view", format: "standard", suffix: " Hub Gateway" },
   { name: "system-landscape", format: "standard", suffix: " Hub" },
 ])(
   "refuses an update to $name ($format) with the words insert refuses the same props with",

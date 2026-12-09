@@ -1,6 +1,6 @@
 {
   "block": "document-excerpt",
-  "definition": "sha256:a03a04cb3de8caf6b1a70e5678c1074cc1f220783d317b6a4b0ac8ef711764f6",
+  "definition": "sha256:f91165b7828520d3c8e1a9abad88b5acc10d208ec31185807fcb8da909641203",
   "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "anthropic",
@@ -8,34 +8,72 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ef52a0062422c35cf874cce05f00c5e5ae2b5e06da2b0f7999a6c71f8be311a5"
+    "house": "sha256:752fc3541bafda5efe40c5cfa419800341e1afafaffa8f7bb0d79a568fc46b23"
   },
   "answers": {
     "house": {
       "document-excerpt-01": {
         "answer": "yes",
-        "evidence": "On the page image, Section 1 and the phrase \"have attained to the Age of twenty five Years\" are each outlined with a thin blue box."
+        "evidence": "Two thin blue rectangles on the page image outline Section 1 and the phrase 'have attained to the Age of twenty five Years'."
       },
       "document-excerpt-02": {
         "answer": "yes",
-        "evidence": "Blue leader lines run from each enlarged grey quote box to its matching blue-outlined passage on the page."
+        "evidence": "Each enlarged quote in a grey panel has a blue leader line running to its outlined passage on the page."
       },
       "document-excerpt-03": {
         "answer": "yes",
-        "evidence": "The whole Senate Manual page is shown, from the \"Constitution of the United States of America\" heading to the footnotes and page number 569."
+        "evidence": "The whole Senate Manual page is shown, from the 'CONSTITUTION OF THE UNITED STATES OF AMERICA' header to page number 569, so the marked lines sit in context under Article I."
       },
       "document-excerpt-04": {
         "answer": "yes",
-        "evidence": "The line \"U.S. Constitution · Senate Manual p. 569\" names the document and page, and the page shows ARTICLE I, Sections 1 and 2."
+        "evidence": "The caption 'U.S. Constitution, Senate Manual p. 569' names the document and page, and the page shows 'ARTICLE I' and section numbers."
       },
       "document-excerpt-05": {
         "answer": "yes",
-        "evidence": "The author's header and source line are in bold or grey slide type above the quotes, while the document's words sit in quotation marks in grey boxes."
+        "evidence": "The author's headline 'Article I establishes Congress and sets eligibility' is bold and unquoted, while the document words sit in curly quotes inside grey panels."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold header \"Article I establishes Congress and sets eligibility\" is near-black on white."
+        "evidence": "Bold near-black headline and mid-grey source caption on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a03a04cb3de8caf6b1a70e5678c1074cc1f220783d317b6a4b0ac8ef711764f6",
+      "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+      "images": {
+        "house": "sha256:ef52a0062422c35cf874cce05f00c5e5ae2b5e06da2b0f7999a6c71f8be311a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "On the page image, Section 1 and the phrase \"have attained to the Age of twenty five Years\" are each outlined with a thin blue box."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Blue leader lines run from each enlarged grey quote box to its matching blue-outlined passage on the page."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The whole Senate Manual page is shown, from the \"Constitution of the United States of America\" heading to the footnotes and page number 569."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The line \"U.S. Constitution · Senate Manual p. 569\" names the document and page, and the page shows ARTICLE I, Sections 1 and 2."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The author's header and source line are in bold or grey slide type above the quotes, while the document's words sit in quotation marks in grey boxes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold header \"Article I establishes Congress and sets eligibility\" is near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }

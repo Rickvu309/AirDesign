@@ -276,7 +276,7 @@ const html = `<!doctype html>
 
         <div class="meta-row">
           <span class="badge">GOOD DECK</span>
-          <span class="meta-text">Unlimited decks · PDF export · $0 forever</span>
+          <span class="meta-text">Unlimited decks, PDF export, $0 forever</span>
         </div>
       </div>
 

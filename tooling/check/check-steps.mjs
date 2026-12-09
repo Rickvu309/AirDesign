@@ -334,6 +334,13 @@ const rows = [
     verdict: "warn",
   },
   { name: "block-names-kept", kind: "rule", command: "node", args: ["tooling/source-checks/block-names-kept.mjs"] },
+  {
+    name: "banned-marks",
+    kind: "rule",
+    command: "node",
+    args: ["tooling/source-checks/banned-marks.mjs"],
+    gate: { order: 22 },
+  },
   { name: "deck-shapes-kept", kind: "rule", command: "node", args: ["tooling/source-checks/deck-shapes-kept.mjs"] },
   { name: "reload-stamp", kind: "rule", command: "node", args: ["tooling/source-checks/reload-stamp.mjs"] },
   { name: "storm-faults-kept", kind: "rule", command: "node", args: ["tooling/storm/storm-faults-kept.mjs"] },

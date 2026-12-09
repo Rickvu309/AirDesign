@@ -1,6 +1,6 @@
 {
   "block": "control-chart",
-  "definition": "sha256:b7235f306a7144d129967926b0dd109d1e708232d55ffdd2a500a965a64f9ee6",
+  "definition": "sha256:13e3be43a4196cee49974223a516b42191d3b0d571e57b8c4f25135df494834a",
   "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
   "judge": {
     "vendor": "anthropic",
@@ -8,85 +8,85 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:cd9d1f48dd90ce78028a825a740f3282b757ed0bfff24a2b724854f06e350210"
+    "house": "sha256:06d26cfb2fcc0e17e0116253a0fd1045a40ddb49da23b88eb10481e858c01405"
   },
   "answers": {
     "house": {
       "control-chart-time": {
         "answer": "yes",
-        "evidence": "Points run in week order W1 to W12 against 'Weekly median check-in wait (min)'."
+        "evidence": "Points run W1 to W12 in week order against 'Weekly median check-in wait (min)'."
       },
       "control-chart-centre": {
         "answer": "yes",
-        "evidence": "Dotted centre line plus solid upper and lower limits, labelled 'Upper control limit', 'Centre line', 'Lower control limit'."
+        "evidence": "A dotted centre line and solid upper and lower control limits are drawn, labelled 'Upper control limit', 'Centre line', 'Lower control limit' at the right."
       },
       "control-chart-limits": {
         "answer": "n/a",
-        "evidence": "No warning limits: only upper and lower 3 sigma control limits around a dotted centre line."
+        "evidence": "No warning limits: only one pair of solid 3-sigma control limits is drawn on each side of the W8 break."
       },
       "control-chart-signal": {
         "answer": "yes",
-        "evidence": "W4 is a large red dot annotated 'W4: 45 min, above limit'; note says 'Large dots = outside limits'."
+        "evidence": "The W4 point is a large red dot above the upper limit, annotated 'W4: 45 min, above limit', while other points are small blue dots."
       },
       "control-chart-method": {
         "answer": "yes",
-        "evidence": "A vertical rule before W8 splits old (W1-W7) and new (W8-W12) limit segments; note says new desk opened in W8."
+        "evidence": "A vertical line between W7 and W8 splits the limits; old limits (~40/29/19) end there and new limits (~33/24/15) start at W8, with the note 'New check-in desk opened in W8'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Limit names sit at the right end of their lines, and the W4 callout has a leader to the red dot."
+        "evidence": "Limit names sit at the right end of their own lines, and the W4 callout has a leader down to the red dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Upper control limit' and 'above limit' match the title's 'exceeded the control limit'."
+        "evidence": "The 'Upper control limit' label matches the title's 'exceeded the control limit' and the callout's 'above limit'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Week ticks, limit names and the W4 callout are horizontal."
+        "evidence": "Week ticks, axis numbers, limit names and the W4 callout are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: week labels W1 to W12."
+        "evidence": "No very long category name: x categories are short week codes W1 to W12."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a weekly line with control limits."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Limit labels and the bold W4 callout are near-black on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "'W4: 45 min, above limit' is bold near-black on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'One wait-time spike exceeded the control limit'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only W4 (red, 45 min) lies above the upper control limit, as the title says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The wait-time-spike title is bold near-black on white; the Riverside clinic subtitle is dark grey with AA contrast."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source: 'AirDesign, Riverside clinic weekly check-in waits, August-October 2026 (illustrative)'."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The clinic check-in-waits source beneath the 3 sigma method note is dark grey on white, above 4.5:1."
+        "evidence": "No horizontal bars: the exhibit is a line-and-dot individuals control chart."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Limit labels are written out in full at the right ('Upper control limit', 'Centre line', 'Lower control limit') rather than UCL/CL/LCL; the only short forms are 'min', defined in the subtitle '(min)', and week ticks W1–W12, which the 'Weekly' subtitle and the 'opened in W8' note establish."
+        "evidence": "Only conventional short forms appear, 'W' week numbers under a 'Weekly' subtitle and 'min' for minutes; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Limit labels and week ticks are dark grey on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value callout 'W4: 45 min, above limit' is bold black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'One wait-time spike exceeded the control limit' tops the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the single breach, which the lone red W4 dot above the upper limit shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Weekly median check-in wait (min), Riverside clinic, Aug–Oct 2026' gives measure, place and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The spike headline is heavy navy type and the Riverside clinic wait-time subtitle is slate grey at large size, both clear against the white chart area."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'AirDesign, Riverside clinic weekly check-in waits, August–October 2026 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is mid grey on white at body size."
       }
     }
   },
@@ -103,6 +103,94 @@
           "label-new-abbreviations": {
             "answer": "no",
             "evidence": "Week ticks use 'W1'-'W12' and the callout 'W4', an abbreviation for week never defined in the subtitle or notes."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b7235f306a7144d129967926b0dd109d1e708232d55ffdd2a500a965a64f9ee6",
+      "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
+      "images": {
+        "house": "sha256:cd9d1f48dd90ce78028a825a740f3282b757ed0bfff24a2b724854f06e350210"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "Points run in week order W1 to W12 against 'Weekly median check-in wait (min)'."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line plus solid upper and lower limits, labelled 'Upper control limit', 'Centre line', 'Lower control limit'."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits: only upper and lower 3 sigma control limits around a dotted centre line."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 is a large red dot annotated 'W4: 45 min, above limit'; note says 'Large dots = outside limits'."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "A vertical rule before W8 splits old (W1-W7) and new (W8-W12) limit segments; note says new desk opened in W8."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Limit names sit at the right end of their lines, and the W4 callout has a leader to the red dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Upper control limit' and 'above limit' match the title's 'exceeded the control limit'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Week ticks, limit names and the W4 callout are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: week labels W1 to W12."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a weekly line with control limits."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Limit labels and the bold W4 callout are near-black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "'W4: 45 min, above limit' is bold near-black on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'One wait-time spike exceeded the control limit'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only W4 (red, 45 min) lies above the upper control limit, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The wait-time-spike title is bold near-black on white; the Riverside clinic subtitle is dark grey with AA contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source: 'AirDesign, Riverside clinic weekly check-in waits, August-October 2026 (illustrative)'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The clinic check-in-waits source beneath the 3 sigma method note is dark grey on white, above 4.5:1."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Limit labels are written out in full at the right ('Upper control limit', 'Centre line', 'Lower control limit') rather than UCL/CL/LCL; the only short forms are 'min', defined in the subtitle '(min)', and week ticks W1–W12, which the 'Weekly' subtitle and the 'opened in W8' note establish."
           }
         }
       }

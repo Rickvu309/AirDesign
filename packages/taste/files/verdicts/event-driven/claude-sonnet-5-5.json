@@ -1,6 +1,6 @@
 {
   "block": "event-driven",
-  "definition": "sha256:8203832bc474a491ee1712157f4555134ea13f716fac51ec1dc4132116246075",
+  "definition": "sha256:f99ace0df88e8f7044a9ee03a7e6177040713110f5a48c58772085cd0663ff95",
   "checklist": "sha256:b112ec4eccb13862185b466fe71d0703c4e632c5e231e342b887c1b765674ffd",
   "judge": {
     "vendor": "anthropic",
@@ -8,7 +8,7 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:33af15fa935a9d064d2ab58b142f19beb016f8d4c70999008892aa14754749ed"
+    "house": "sha256:93b9e5fbc5484bfe3519eb721afa312aecbc1e034d532cec4b69d2e12ca430e3"
   },
   "answers": {
     "house": {
@@ -18,71 +18,71 @@
       },
       "event-driven-broker-fan-out": {
         "answer": "yes",
-        "evidence": "Checkout and Payments feed the single 'orders' topic, which then splits to shipping-sub and email-sub and on to Shipping and Email."
+        "evidence": "Checkout and Payments send into the single orders topic, which copies to shipping-sub and email-sub, ending at Shipping and Email consumers."
       },
       "event-driven-topic-event-types": {
         "answer": "yes",
-        "evidence": "The orders topic card lists 'Order placed, Order paid' as event types, separate from the topic name 'orders'."
+        "evidence": "The orders topic card carries 'Order placed, Order paid' as event types on its own line, distinct from the topic name 'orders'."
       },
       "event-driven-subscription-identity": {
         "answer": "yes",
-        "evidence": "shipping-sub and email-sub are separate named subscription cards, each linked by an arrow from the topic and to one consumer."
+        "evidence": "shipping-sub (keeps 7 days) and email-sub (retries 5 times) are separate named subscription cards, each linked by its own arrow to one consumer."
       },
       "event-driven-flow-order": {
         "answer": "yes",
-        "evidence": "Four dashed stages read left to right: Publishers, Topic, Subscriptions, Consumers, with arrows in that order."
+        "evidence": "Four dashed columns read left to right: Publishers, Topic, Subscriptions, Consumers, with arrows labelled send, copy, pull/push."
       },
       "event-driven-scenario-focus": {
         "answer": "yes",
-        "evidence": "Only one topic and the two order consumers are drawn; no other brokers or service internals appear."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every card has a bold name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on light grey and pale blue cards, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Arrow labels such as 'Order placed send' and 'Order events pull' sit on the specific connector they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Arrow labels say 'Order placed' and 'Order events', matching the event names in the topic card."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; the image is a four-column flow diagram of cards and arrows."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'PUB/SUB' and '-sub' suffixes appear, which are the product and subscription names themselves, not invented shortenings."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark label text on a white background beside arrows, high contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart; the key only holds Stage, Shaded and Hand-off entries."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is a single free row of swatches and text under the diagram with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each entry has a swatch drawn in the mark's own shape plus text ('Stage', 'Shaded: fans each event out…'), so dashed outline and arrow shape also match."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white in the key row, clearly legible."
+        "evidence": "Only the orders topic and its two subscriptions and consumers appear; no other brokers or service internals are drawn."
       },
       "event-driven-notation-key": {
         "answer": "yes",
-        "evidence": "Key has three entries: dashed Stage box, blue-bordered shaded box (fans each event out to every subscription) and grey hand-off arrow. These cover the dashed stage frames, the shaded orders topic and the elbow arrows. Pub/Sub and Cloud Run icons sit inside cards that name them and are not repeated in the key."
+        "evidence": "Key under the diagram explains the dashed Stage border, the blue shaded fan-out box and the hand-off arrow; nothing else uses a distinct mark."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold visible name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy card text on pale grey or light blue fills, and grey stage headings on white, read clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Arrow labels such as 'Order placed send' and 'Order events pull' sit on the connector they describe, naming the event and the action."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Event names 'Order placed' and 'Order paid' on arrows match the topic card text, and consumer names match their cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows service cards and arrows in four dashed columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (send, copy, pull, push); 'PUB/SUB' and 'CLOUD RUN' are product names, no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text sits on white or pale fills along the connectors, high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key has three items (dashed stage, blue shaded box, arrow), not stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a plain row below the diagram with no enclosing frame or background panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each entry is a differently shaped swatch (dashed outline, blue bordered box, arrow) with a text description beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white background, clearly legible."
       }
     }
   },
@@ -199,6 +199,90 @@
           "event-driven-notation-key": {
             "answer": "yes",
             "evidence": "Key below the diagram explains dashed Stage box, blue shaded topic, and hand-off arrow; cards are named in place and not repeated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8203832bc474a491ee1712157f4555134ea13f716fac51ec1dc4132116246075",
+      "checklist": "sha256:b112ec4eccb13862185b466fe71d0703c4e632c5e231e342b887c1b765674ffd",
+      "images": {
+        "house": "sha256:33af15fa935a9d064d2ab58b142f19beb016f8d4c70999008892aa14754749ed"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Order events fan out to separate subscriptions' names the order event family being followed."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments feed the single 'orders' topic, which then splits to shipping-sub and email-sub and on to Shipping and Email."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "The orders topic card lists 'Order placed, Order paid' as event types, separate from the topic name 'orders'."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-sub and email-sub are separate named subscription cards, each linked by an arrow from the topic and to one consumer."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Four dashed stages read left to right: Publishers, Topic, Subscriptions, Consumers, with arrows in that order."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only one topic and the two order consumers are drawn; no other brokers or service internals appear."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey and pale blue cards, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Arrow labels such as 'Order placed send' and 'Order events pull' sit on the specific connector they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Arrow labels say 'Order placed' and 'Order events', matching the event names in the topic card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the image is a four-column flow diagram of cards and arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'PUB/SUB' and '-sub' suffixes appear, which are the product and subscription names themselves, not invented shortenings."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark label text on a white background beside arrows, high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key only holds Stage, Shaded and Hand-off entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a single free row of swatches and text under the diagram with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each entry has a swatch drawn in the mark's own shape plus text ('Stage', 'Shaded: fans each event out…'), so dashed outline and arrow shape also match."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white in the key row, clearly legible."
+          },
+          "event-driven-notation-key": {
+            "answer": "yes",
+            "evidence": "Key has three entries: dashed Stage box, blue-bordered shaded box (fans each event out to every subscription) and grey hand-off arrow. These cover the dashed stage frames, the shaded orders topic and the elbow arrows. Pub/Sub and Cloud Run icons sit inside cards that name them and are not repeated in the key."
           }
         }
       }

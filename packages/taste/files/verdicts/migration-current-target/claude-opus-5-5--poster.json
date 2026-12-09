@@ -1,7 +1,7 @@
 {
   "block": "migration-current-target",
   "variant": "poster",
-  "definition": "sha256:dd007cb9323ff67d13d2d59d42b3522a3605f98d2fc289dddfac7432e67882ca",
+  "definition": "sha256:815adc5a04e6f492daad3b2a63c66d7f33ee6fcbee8ae9abdaa1bf11fc9eaf18",
   "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
   "judge": {
     "vendor": "anthropic",
@@ -9,58 +9,120 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:3d070cf318837755c77f9662f3152f3c9acafed8d4d25632ff9348ecce90db5c"
+    "house": "sha256:4ef7b63393851c68a396461b886d9488f3cc2bdfdd651944ac2bcbbbcdff65cb"
   },
   "answers": {
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both panels show the shop's system (Storefront, Orders, Reports, Monitoring) with one card per part at matching detail."
+        "evidence": "Both panels show the shop workload named in the title as five cards each (Storefront, a services part, Orders, Reports, Monitoring) at the same product level."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Panels titled 'Current' and 'Target' share five zone columns: Web, Services, Data, Reports, Operations."
+        "evidence": "Dashed 'Current' and 'Target' frames share five column headings, Web, Services, Data, Reports, Operations, with cards in matching slots."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "IDs 1, 3, 4 and 5 appear in both panels, e.g. ID 5 Monitoring moves from Prometheus to Azure Monitor."
+        "evidence": "IDs 1, 3, 4 and 5 recur in both panels, e.g. 'Reports ID 4' moves from JasperReports to Power BI and 'Monitoring ID 5' from Prometheus to Azure Monitor."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Each card carries a change word such as 'ID 2 · Removed' or 'ID 6 · Added', keyed below."
+        "evidence": "Each card ends with a keyed change word: Replaced (IDs 1, 4, 5), Removed (ID 2), Kept (ID 3), Added (ID 6)."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "Export job (ID 2 · Removed) is only in Current; Events (ID 6 · Added) is only in Target."
+        "evidence": "'Export job ID 2: Removed' sits only in Current and 'Events ID 6: Added' only in Target, matching the key 'Added: Target only, Removed: Current only'."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "Change marks are words on each card (Replaced, Kept), readable without colour."
+        "evidence": "All change marks are printed words on the cards, readable without any colour coding."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines the dotted state frame, the ID rule and Kept/Replaced/Added/Removed; icons are labelled by card text."
+        "evidence": "Key defines the dashed frame as a state, the ID rule and Kept/Replaced/Added/Removed; tool logos are named by their cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits inside its own card, e.g. 'Reports' with 'REPORT · POWER BI' above it."
+        "evidence": "Bold column headings like 'Reports' and 'Operations' sit directly above their card columns across both panels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Card names 'Orders', 'Reports', 'Monitoring' match the title's 'orders database', 'report and monitoring tiers'."
+        "evidence": "The title's 'replaces' and 'keeps its orders database' match the card marks 'Replaced' and 'Orders ID 3: Kept'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: five-column card diagram in two state panels."
+        "evidence": "No horizontal bars: the poster is two rows of five component cards."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations; labels spell out JASPERREPORTS, PROMETHEUS, AZURE MONITOR and use only the common 'ID'."
+        "evidence": "Only product names (NGINX, POSTGRESQL, POWER BI) and 'ID' appear; no abbreviation is invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black card text on light grey fill and black key text on white are clearly legible."
+        "evidence": "Black card text on light grey and bold black headings on white read at high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:dd007cb9323ff67d13d2d59d42b3522a3605f98d2fc289dddfac7432e67882ca",
+      "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
+      "images": {
+        "house": "sha256:3d070cf318837755c77f9662f3152f3c9acafed8d4d25632ff9348ecce90db5c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both panels show the shop's system (Storefront, Orders, Reports, Monitoring) with one card per part at matching detail."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Panels titled 'Current' and 'Target' share five zone columns: Web, Services, Data, Reports, Operations."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "IDs 1, 3, 4 and 5 appear in both panels, e.g. ID 5 Monitoring moves from Prometheus to Azure Monitor."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Each card carries a change word such as 'ID 2 · Removed' or 'ID 6 · Added', keyed below."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "Export job (ID 2 · Removed) is only in Current; Events (ID 6 · Added) is only in Target."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "Change marks are words on each card (Replaced, Kept), readable without colour."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines the dotted state frame, the ID rule and Kept/Replaced/Added/Removed; icons are labelled by card text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits inside its own card, e.g. 'Reports' with 'REPORT · POWER BI' above it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Card names 'Orders', 'Reports', 'Monitoring' match the title's 'orders database', 'report and monitoring tiers'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: five-column card diagram in two state panels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; labels spell out JASPERREPORTS, PROMETHEUS, AZURE MONITOR and use only the common 'ID'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black card text on light grey fill and black key text on white are clearly legible."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,5 +1,19 @@
 import * as doom from "@airdesign/doom"
 
+const joiningWords = new Set(["of", "by", "from", "the", "with", "checked", "to", "and"])
+const missingWords = new Set(["n/a", "tbd", "?", "0", "\u2012", "\u2013", "\u2014", "\u2015"])
+const between = /[\s\u00b7\u2027\u2219\u22c5,:;.()]+/u
+const wordsOf = (chars: string) =>
+  chars
+    .replace(/\s\u00b7\s0\s\S+$/u, "")
+    .replace(/\s[\u2012-\u2015]\s/gu, " ")
+    .split(between)
+    .filter((word) => word !== "" && !joiningWords.has(word.toLowerCase()))
+    .map((word) => (missingWords.has(word.toLowerCase()) ? "\u2205" : word.charAt(0).toLowerCase() + word.slice(1)))
+    .sort()
+    .join(" ")
+const sameWords = (one: string, other: string) => wordsOf(one) === wordsOf(other)
+
 import {
   type Drawn,
   canon,
@@ -102,10 +116,12 @@ export function switchFindings(
   })
 }
 
+const same = (one: string, other: string) => one === other || sameWords(one, other)
+
 function without(words: readonly string[], gone: readonly string[]): readonly string[] {
   const left = [...words]
   for (const each of gone) {
-    const at = left.indexOf(each)
+    const at = left.findIndex((shown) => same(shown, each))
     if (at !== -1) left.splice(at, 1)
   }
   return left

@@ -11,7 +11,7 @@ const cases: readonly (Case & { readonly share: number; readonly label: string }
   { emphasis: "default", share: 0.42, label: "42%" },
   { emphasis: "emphasised", share: 0.72, label: "72%" },
   { emphasis: "muted", share: 1, label: "100%" },
-  { hard: "Long text", share: 0.58, label: "58% · Supplier audits across all regions" },
+  { hard: "Long text", share: 0.58, label: "58% of supplier audits across all regions" },
   { hard: "Empty text", share: 0, label: "" },
   { hard: "Number text", share: 0.9825, label: "98.25%" },
 ]

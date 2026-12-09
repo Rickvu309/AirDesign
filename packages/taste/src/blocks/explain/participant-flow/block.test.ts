@@ -10,7 +10,7 @@ it("accounts for screened and randomised participants and keeps zeros visible", 
   const layers = layersOf("participant-flow", theme, wide)
   expect(layers.find(({ name }) => name === "Heading")?.chars).toBe("104 of 108 randomised participants were analysed")
   expect(layers.find(({ name }) => name === "Caption")?.chars).toBe(
-    "Illustrative trial · Text reminders vs usual care · Participant counts through week 12",
+    "Illustrative trial: text reminders vs usual care, with participant counts to week 12",
   )
   expect(layers.find(({ name }) => name === "Eligibility")?.chars).toBe("Assessed for eligibility (n = 128)")
   expect(layers.find(({ name }) => name === "Randomisation")?.chars).toBe("Randomised (n = 108)")

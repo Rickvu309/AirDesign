@@ -1,0 +1,28 @@
+{
+  "block": "risk-matrix",
+  "definition": "sha256:a432676f80c15bd332d4e9e12f9eb2ec36f15b1bcf9c3e1d5243d7b7b1029c68",
+  "checklist": "sha256:37ed3d719d53acb362b322adede0b4d3310d00aa23735824ccae05e1e18b9658",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:30168508943576491bc250d29b2c0ef81c632349c33eb490c1c259935100d14b"
+  },
+  "answers": {
+    "house": {
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: this is a 5x5 risk-matrix heatmap of discrete ordinal bands, with rows labelled Minor 1, Limited 2, Moderate 3, Significant 4, Catastrophic 5 and grid columns labelled 1 through 5, rather than a continuous numeric axis."
+      }
+    }
+  },
+  "decisions": {
+    "axis-round-ticks": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply: the axes are ordinal 1 to 5 bands"
+    }
+  }
+}

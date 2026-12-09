@@ -37,7 +37,7 @@ describe("value map", () => {
     const highest = layers.find(({ name }) => name === "Highest value")
     const southeast = layers.find(({ name }) => name === "Region: South East (England) (TLJ)")
     const leader = layers.find(({ name }) => name === "Leader: Highest value")
-    expect(highest?.chars).toBe("Highest · 36.4%\nSouth East (England)")
+    expect(highest?.chars).toBe("Highest: 36.4%\nSouth East (England)")
     expect(leader?.ends).toEqual([southeast?.id, highest?.id])
     const tied = block(
       "value-map",

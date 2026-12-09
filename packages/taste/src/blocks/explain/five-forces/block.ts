@@ -60,7 +60,7 @@ export const fiveForces = defineBlock({
   props: {
     heading: filled("Buyers have the upper hand on short UK flights", "the conclusion about competitive pressure"),
     scope: filled(
-      "Scheduled passenger airlines · UK domestic routes",
+      "Scheduled passenger airlines on UK domestic routes",
       `one industry's name and its geographic or product boundary. ${advice}`,
     ),
     entrants: evidence("Scarce airport slots"),
@@ -127,7 +127,7 @@ export const fiveForces = defineBlock({
                 "node",
                 {
                   name: title,
-                  text: titleHasRating ? `${title} · ${ratingText}` : title,
+                  text: titleHasRating ? `${title}: ${ratingText}` : title,
                   treatment: "panel",
                   emphasis: strongest ? "emphasised" : "default",
                 },

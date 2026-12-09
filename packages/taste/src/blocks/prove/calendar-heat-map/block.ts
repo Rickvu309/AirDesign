@@ -113,7 +113,7 @@ function strip(
   )
   const weeks = Array.from({ length: rules.weeks }, (_, week): LayoutFrame =>
     gridFrame(
-      `Week: ${year} · ${String(week + 1)}`,
+      `Week: ${year}, ${String(week + 1)}`,
       {
         box: { ...box, w: dayWidth, h: gridHeight },
         sizing: { w: "fixed", h: "fixed" },
@@ -259,7 +259,7 @@ export const calendarHeatMap = defineBlock({
                   ({ value, label, day, symbol }) =>
                     `${symbol} ${label} ${format.format(value)} on ${dateName.format(day)}`,
                 )
-                .join(" · "),
+                .join("; "),
               size: "caption",
             }),
           ]),

@@ -81,10 +81,10 @@ describe("the agenda block", () => {
   it("sets every item's time, lead and purpose under its own topic, nearer that topic than the next one", () => {
     const map = drawn(board)
     expect(map.texts("Detail")).toEqual([
-      "20\u00a0min · Ana · Information",
-      "25\u00a0min · Jonas · Information",
-      "30\u00a0min · Lea · Decision",
-      "15\u00a0min · Jonas · Discussion",
+      "20\u00a0min, Ana, Information",
+      "25\u00a0min, Jonas, Information",
+      "30\u00a0min, Lea, Decision",
+      "15\u00a0min, Jonas, Discussion",
     ])
     const topics = map.boxes("Topic")
     const asides = map.boxes("Detail")
@@ -129,7 +129,7 @@ describe("the agenda block", () => {
       ...board,
       items: [board.items[0]!, { topic: "Germany entry decision", time: "", lead: "Lea", purpose: "" }],
     })
-    expect(map.texts("Detail")[1]).toBe("To be confirmed · Lea · To be confirmed")
+    expect(map.texts("Detail")[1]).toBe("To be confirmed, Lea, To be confirmed")
   })
 
   it("lights the item in focus, mutes the rest, and leaves every item plain with no focus", () => {

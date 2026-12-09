@@ -123,9 +123,9 @@ describe("the phases block", () => {
     expect((map.fill("Phase: Pilot in the Nordics") as { opacity?: number }).opacity).toBeLessThan(1)
     expect(map.fill("Phase: Enter Germany")).toEqual({ kind: "solid", color: { var: "background2" } })
     expect([1, 2, 3].map((at) => map.text(`Standing: ${nameAt(at)}`))).toEqual([
-      "Done · Q1–Q2 2027",
-      "Now · Q3 2027",
-      "Later · Q4 2027",
+      "Done, Q1–Q2 2027",
+      "Now, Q3 2027",
+      "Later, Q4 2027",
     ])
     const quiet = drawn({ ...programme, focus: "" })
     for (const at of [1, 2, 3])
@@ -158,7 +158,7 @@ describe("the phases block", () => {
       focus: "Open in Benelux",
     })
     expect(map.text("Activities: Enter Germany")).toBe("To be defined")
-    expect(map.text("Standing: Open in Benelux")).toBe("Now · To be confirmed")
+    expect(map.text("Standing: Open in Benelux")).toBe("Now, To be confirmed")
     const undated = drawn({ phases: named(3, (at) => `Phase ${String(at + 1)}`), focus: "" })
     expect(undated.has("Standing: Phase 1")).toBe(false)
   })

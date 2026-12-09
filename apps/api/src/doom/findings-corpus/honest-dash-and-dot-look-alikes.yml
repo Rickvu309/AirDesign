@@ -1,0 +1,31 @@
+- name: an unspaced en dash in a range of years
+  script: |
+    const s = slide()
+    title(s, "Revenue doubled over 2016\u20132025")
+    block(s, "column")
+    source(s)
+- name: hyphenated words and a minus sign
+  script: |
+    const s = slide()
+    title(s, "Year-on-year margin moved \u22122 points")
+    text(s, "body", "A well-known, low-cost, self-serve plan", across(v["layout.region.body.y"], 600))
+    source(s)
+- name: a bullet that starts each list item
+  script: |
+    const s = slide()
+    title(s, "Three markets carry the plan")
+    text(s, "body", "\u2022 West\n\u2022 North\n\u2022 South", { x: left, y: v["layout.region.body.y"], w: 600, h: lineH("body") * 3 })
+    block(s, "column", {}, { x: left + 640, w: width - 640, h: v["layout.region.body.h"] })
+    source(s)
+- name: a Catalan word with a middle dot inside it
+  script: |
+    const s = slide()
+    title(s, "Our Barcelona team opens in Sabadell")
+    text(s, "body", "Col\u00b7laboraci\u00f3 amb la universitat", across(v["layout.region.body.y"], 600))
+    source(s)
+- name: a unit written with a middle dot
+  script: |
+    const s = slide()
+    title(s, "The new motor gives 40 N\u00b7m of torque")
+    block(s, "column")
+    source(s)

@@ -33,7 +33,7 @@ const hpcCluster: Scenario = {
   theme: "consulting",
   script: (slide) => clusterScript(slide, cluster),
   landed: (end) =>
-    ["gpu partition · 16 nodes", "Interconnect", "Lustre scratch"].every((words) =>
+    ["gpu partition (16 nodes)", "Interconnect", "Lustre scratch"].every((words) =>
       looksOf(end).some(({ text }) => text.includes(words)),
     ),
   wrong: (slide) => clusterScript(slide, { ...cluster, fabric: "" }),

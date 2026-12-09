@@ -96,7 +96,7 @@ describe("the stage gate", () => {
   it("names each gate by its decision over its diamond, as go or no-go, with what must be shown to pass", () => {
     const map = drawn({})
     expect(map.words("Gate: Contract award")).toBe("Contract award")
-    expect(map.words("Standing: Contract award")).toBe("Gate 2 · Go / no-go")
+    expect(map.words("Standing: Contract award")).toBe("Gate 2: Go / no-go")
     expect(map.words("Criteria: Contract award")).toBe("Go when the best bid fits the approved budget")
     for (const gate of gates) {
       const words = map.box(`Decision: ${gate}`)!
@@ -107,11 +107,11 @@ describe("the stage gate", () => {
 
   it("marks the current stage, the stages before it done and the gates before it passed, in words", () => {
     const map = drawn({})
-    expect(map.words("Standing: Budget approval")).toBe("Gate 1 · Passed")
+    expect(map.words("Standing: Budget approval")).toBe("Gate 1: Passed")
     expect(stages.map((name) => map.words(`State: ${name}`))).toEqual(["Done", "Now", "Later", "Later"])
     expect(map.fill("Diamond: Budget approval")).not.toEqual(map.fill("Diamond: Contract award"))
     const bare = drawn({ current: "" })
-    expect(bare.words("Standing: Budget approval")).toBe("Gate 1 · Go / no-go")
+    expect(bare.words("Standing: Budget approval")).toBe("Gate 1: Go / no-go")
     expect(bare.words("State: Plan")).toBeUndefined()
   })
 

@@ -96,7 +96,7 @@ export const compositionBar = defineBlock({
   minimum: { w: "{sizing.compositionBar.minimum.w}" },
   props: {
     title: text("Checkout takes a third of store staff hours", titleMeaning),
-    subtitle: text("Harbor Home, all stores, 2026 · Share of 1.2M staff hours", subtitleMeaning),
+    subtitle: text("Harbor Home, all stores, 2026: share of 1.2M staff hours", subtitleMeaning),
     parts: rows([
       ["Checkout", 34],
       ["Stocking shelves", 27],

@@ -1,6 +1,6 @@
 {
   "block": "participant-flow",
-  "definition": "sha256:a476d8bf073497ba3f8f3fbfc0993f99e6efa55891761d169aad985c808433eb",
+  "definition": "sha256:5af24692f1f7da0af4d268c93bb56b0304e69686c745bba72450ae1e26df9358",
   "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d099dce771a92f1c0b28989ea840328784092524169cc58cbf50f905d7b81f8f"
+    "house": "sha256:468208b3693db2bec75a0d6ea106a47f46822b7fa0f764c936106face3f7833b"
   },
   "answers": {
     "house": {
       "participant-flow-entry": {
         "answer": "yes",
-        "evidence": "'Assessed for eligibility (n = 128)' branches to 'Excluded (n = 20)': Ineligible 12, Declined 6, Schedule conflict 2, before 'Randomised (n = 108)'."
+        "evidence": "Enrolment row shows Assessed for eligibility (n = 128) with a side box Excluded (n = 20) split into Ineligible 12, Declined 6 and Schedule conflict 2 before Randomised (n = 108)."
       },
       "participant-flow-allocation": {
         "answer": "yes",
-        "evidence": "Text reminders 'Allocated (n = 54)' and Usual care 'Allocated (n = 54)'."
+        "evidence": "Allocation boxes read 'Text reminders: Allocated (n = 54)' and 'Usual care: Allocated (n = 54)', each group named in bold."
       },
       "participant-flow-intervention": {
         "answer": "yes",
-        "evidence": "Text reminders: Received 52, Completed treatment 51; Usual care: Received 54, Completed treatment 54."
+        "evidence": "Text reminders: Received 52, Completed treatment 51 with 1 stopped early; Usual care: Received 54, Completed treatment 54, 0 stopped early."
       },
       "participant-flow-follow-up": {
         "answer": "yes",
-        "evidence": "Completed follow-up 51 and Lost 3 (Unreachable) for text reminders; 53 and Lost 1 (Moved away) for usual care."
+        "evidence": "Follow-up row gives Completed follow-up 51 and Lost 3 (Unreachable) for text reminders, and Completed 53 and Lost 1 (Moved away) for usual care."
       },
       "participant-flow-analysis": {
         "answer": "yes",
-        "evidence": "Analysed (n = 51) with Excluded 3 and Analysed (n = 53) with Excluded 1, each giving the reason 'No visit record'."
+        "evidence": "Primary analysis boxes show Analysed (n = 51) with Excluded (n = 3): No visit record, and Analysed (n = 53) with Excluded (n = 1): No visit record."
       },
       "participant-flow-trace": {
         "answer": "yes",
-        "evidence": "Each arm has its own column of boxes down the phase rows Enrolment, Allocation, Follow-up, Primary analysis, with losses in the row where they occur."
+        "evidence": "Two columns under the Randomised split run down through Allocation, Follow-up and Primary analysis rows with arrows; each loss (withdrew 2, unreachable 3, moved away 1) sits in its own column at its phase."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Phase labels Enrolment, Allocation, Follow-up and Primary analysis sit at the left of their own row of boxes."
+        "evidence": "Left-column phase names (Enrolment, Allocation, Follow-up, Primary analysis) sit level with their row of boxes, and each count is printed inside its own box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'randomised' and 'analysed' match the box labels 'Randomised (n = 108)' and 'Analysed (n = 51/53)'."
+        "evidence": "Title says '104 of 108 randomised participants were analysed' and the boxes use the same words Randomised (n = 108) and Analysed (51, 53)."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a two-arm CONSORT-style flow of text boxes."
+        "evidence": "No horizontal bars: the exhibit is a two-column flow of grey and lavender boxes joined by arrows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Phase labels are bold near-black on white."
+        "evidence": "Phase names are bold near-black on white, and box text is dark slate on pale grey or pale lavender fills, well above 4.5:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Box text is near-black on pale lavender and light grey fills, e.g. 'Lost to follow-up (n = 3)'."
+        "evidence": "Text inside the flow boxes, e.g. 'Lost to follow-up (n = 3): Unreachable', is dark grey on a very light grey fill, clearly legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title '104 of 108 randomised participants were analysed' is bold near-black on white."
+        "evidence": "Headline '104 of 108 randomised participants were analysed' is large bold black on white and the subtitle is dark grey on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Counts such as '(n = 54)' and '(n = 20)' are dark text on light fills, well above 4.5:1."
+        "evidence": "The n values such as 'Randomised (n = 108)' in bold are dark navy text on the pale lavender band, high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a476d8bf073497ba3f8f3fbfc0993f99e6efa55891761d169aad985c808433eb",
+      "checklist": "sha256:8b606a8f3774f5f7c58f15aabe23c200be06f3588edd6bd43b52b6f5ea09cdb1",
+      "images": {
+        "house": "sha256:d099dce771a92f1c0b28989ea840328784092524169cc58cbf50f905d7b81f8f"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "participant-flow-entry": {
+            "answer": "yes",
+            "evidence": "'Assessed for eligibility (n = 128)' branches to 'Excluded (n = 20)': Ineligible 12, Declined 6, Schedule conflict 2, before 'Randomised (n = 108)'."
+          },
+          "participant-flow-allocation": {
+            "answer": "yes",
+            "evidence": "Text reminders 'Allocated (n = 54)' and Usual care 'Allocated (n = 54)'."
+          },
+          "participant-flow-intervention": {
+            "answer": "yes",
+            "evidence": "Text reminders: Received 52, Completed treatment 51; Usual care: Received 54, Completed treatment 54."
+          },
+          "participant-flow-follow-up": {
+            "answer": "yes",
+            "evidence": "Completed follow-up 51 and Lost 3 (Unreachable) for text reminders; 53 and Lost 1 (Moved away) for usual care."
+          },
+          "participant-flow-analysis": {
+            "answer": "yes",
+            "evidence": "Analysed (n = 51) with Excluded 3 and Analysed (n = 53) with Excluded 1, each giving the reason 'No visit record'."
+          },
+          "participant-flow-trace": {
+            "answer": "yes",
+            "evidence": "Each arm has its own column of boxes down the phase rows Enrolment, Allocation, Follow-up, Primary analysis, with losses in the row where they occur."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Phase labels Enrolment, Allocation, Follow-up and Primary analysis sit at the left of their own row of boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'randomised' and 'analysed' match the box labels 'Randomised (n = 108)' and 'Analysed (n = 51/53)'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a two-arm CONSORT-style flow of text boxes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Phase labels are bold near-black on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Box text is near-black on pale lavender and light grey fills, e.g. 'Lost to follow-up (n = 3)'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title '104 of 108 randomised participants were analysed' is bold near-black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Counts such as '(n = 54)' and '(n = 20)' are dark text on light fills, well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

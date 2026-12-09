@@ -217,14 +217,14 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
     const rows = groups(tree, "Category: ")
     for (const total of starts(children(child(tree, "Total")), "Value: ")) {
       const parts = rows.map((row) => words(child(row, total.name!)))
-      if (parts.includes("—")) expect(words(total)).toBe("—")
+      if (parts.includes("TBD")) expect(words(total)).toBe("TBD")
       else expectSum(value(total), parts.map(figure))
     }
   },
   "budget-table"(tree) {
     const rows = groups(tree, "Line: ")
     const total = child(tree, "Total")
-    const cost = (cell: TreeNode) => (words(cell) === "—" ? exact(0) : value(cell))
+    const cost = (cell: TreeNode) => (words(cell) === "0" ? exact(0) : value(cell))
     for (const row of rows)
       expectSum(
         value(child(row, "Total")),

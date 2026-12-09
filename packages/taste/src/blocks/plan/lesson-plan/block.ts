@@ -48,7 +48,7 @@ export const lessonPlan = defineBlock({
   minimum: { w: "{sizing.lessonPlan.minimum.w}", h: "{sizing.lessonPlan.minimum.h}" },
   props: {
     title: text("More than half the workshop is paired practice", titleMeaning),
-    subtitle: text("Feedback workshop · Toronto · 2026", subtitleMeaning),
+    subtitle: text("Feedback workshop, Toronto, 2026", subtitleMeaning),
     activities: list(
       activity,
       [

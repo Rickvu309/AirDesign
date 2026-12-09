@@ -3,9 +3,9 @@
   "unit": "part/cell",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:3fd65da5751f1d779c4670ed834369be24e8d596657978148372ed7c879065ca",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:55c3a9855e16174f021888c0f35524c4b03034e5dcbc62855c14de04adf58474",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -50,9 +50,9 @@
       ]
     },
     "clinical.contrast.wide": {
-      "data": "sha256:87ddc175901431e08f8297cac1824485368bfef0f889b1a7bba7419bdc6c29b7",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:da90039e178dae13c2bab0422eca716799da70349af1e999d7ae2d439f65004e",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -97,9 +97,9 @@
       ]
     },
     "clinical.dense.standard": {
-      "data": "sha256:d4c82e5c6f45172d5dc221c3a39a7de345d8fc2051485f8a91f03c417cb6e357",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:c73db88baf251a6598de2a21829a21f0b81781feff146299f76024f68445b47d",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -144,9 +144,9 @@
       ]
     },
     "clinical.dense.wide": {
-      "data": "sha256:03218272519c9d17b4e4408ce20e671a748faefcfbc4765f11b98f1c97593fb9",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:8c9ab324585fe55abd6fad98d68cf7f789189f8eec1972ef30e59b1bc6c57143",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -191,9 +191,9 @@
       ]
     },
     "clinical.standard": {
-      "data": "sha256:d4c82e5c6f45172d5dc221c3a39a7de345d8fc2051485f8a91f03c417cb6e357",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:c73db88baf251a6598de2a21829a21f0b81781feff146299f76024f68445b47d",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -238,9 +238,9 @@
       ]
     },
     "clinical.wide": {
-      "data": "sha256:03218272519c9d17b4e4408ce20e671a748faefcfbc4765f11b98f1c97593fb9",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:8c9ab324585fe55abd6fad98d68cf7f789189f8eec1972ef30e59b1bc6c57143",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -285,9 +285,9 @@
       ]
     },
     "consulting.dense.standard": {
-      "data": "sha256:ce0fe41df89a9b9f4580b23f9cacef0b81def7bcf3ba256228adca433531a62d",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:11b84558c4486a79d7cf725a3deec1786ab9080b0554d1e40c23b2804da75ebd",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -332,9 +332,9 @@
       ]
     },
     "consulting.dense.wide": {
-      "data": "sha256:ae1638f8eab7b46232d1328e551081b8255c6a9b1eee73c1e532fd90e47b89b6",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:aef537cedb81445cee482583de82ad91d7bb7d6223589fb4d43dc0e1eb33c9d2",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -379,9 +379,9 @@
       ]
     },
     "consulting.standard": {
-      "data": "sha256:67d7fe9bd3e93ec9c12fd5059ea6e344fc2054c93d368280c3f926133fcd257d",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:fb3e76c083ea3491dff725ec383cb3e66d7c476ccdde91c5fa4826bf593f1528",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -426,9 +426,9 @@
       ]
     },
     "consulting.wide": {
-      "data": "sha256:26d44b9eac42cacdba99943563d6d5d846ddd050131c1ed3bdd5b8333ffa1b6f",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:66e9bb7ed10f35cd6c351bc9ae879ee4eab1f7e975261d936840d28fee392fd8",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -473,9 +473,9 @@
       ]
     },
     "editorial.research.standard": {
-      "data": "sha256:2cc1f1859928f9706ccf9cc0d802775a425e66fadeb5cd47ac98d6ebbda63c87",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:5cc943ad70605615359ce20ada794177fdf903382f0aa60d2a48399566082396",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -520,9 +520,9 @@
       ]
     },
     "editorial.research.wide": {
-      "data": "sha256:cd2b7ea0fedf95b4decd90636cec9bbc2055c1e02b725e7907b527123cea0546",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:78225df19c5eb0dab65e8030fd7f1831053553ee5aad153c20c26cecfeee48aa",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -567,9 +567,9 @@
       ]
     },
     "editorial.standard": {
-      "data": "sha256:0b3652a7827a6b5982ec96fd48cbe786dfc12157b4490de92ec15327b278d56a",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:b7421f3faab0869f2952e67ba4454f0655eeeade0b2ac87de8fcfdbdc21fa192",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -614,9 +614,9 @@
       ]
     },
     "editorial.wide": {
-      "data": "sha256:d67f3b4444cccfbd208da589ea76594b30be269e99d8906c4a781bd51707e85e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:72e4a572d6cf4721e7166cdb138570e4ba7535d8bcb8c6995e6c1071df20be16",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -661,8 +661,8 @@
       ]
     },
     "house.standard": {
-      "data": "sha256:42b6e05fd5a2d569c4360ea636fe64af008946033b34dc7e85a40c912c6680b4",
-      "by": "the part's stress sample, with the findings the old themes' gold carries",
+      "data": "sha256:2716d7e4105c21071fc5809af4a7f8a71b94f9ad17fe96e4f0fc0515e935bda4",
+      "by": "no judge",
       "at": "2026-12-09",
       "findings": [
         {
@@ -708,8 +708,8 @@
       ]
     },
     "house.wide": {
-      "data": "sha256:15542396da7c6ca974b418a58cfb549cc4edebbb292e1e9884f669238c620fb5",
-      "by": "the part's stress sample, with the findings the old themes' gold carries",
+      "data": "sha256:b61b5cc9f4244e49a4194a34bc78399ca1bc84a6057d64bce9b4c9af37d978ed",
+      "by": "no judge",
       "at": "2026-12-09",
       "findings": [
         {
@@ -755,9 +755,9 @@
       ]
     },
     "midnight.briefing.standard": {
-      "data": "sha256:e7806092d174b9ab1283b5cb15a3972e12e8277d63fec487235d940f3a2e2963",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:320d9bca5d12b2409568b977a3fc177108466bcc6ead5f8a155fca326f192975",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -802,9 +802,9 @@
       ]
     },
     "midnight.briefing.wide": {
-      "data": "sha256:f072713afef3b74e371984c661b508fd5e12b511776a136abd772ad1144b19c0",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:8f160811c3a180e6213c9d34c55f0cc09fb8212af0b330d330b6d82e0aef1f85",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -849,9 +849,9 @@
       ]
     },
     "midnight.growth.standard": {
-      "data": "sha256:b956570fb210166ffb3847dc1a3e96e3242d3e4724eaf4d361b8a7c593d75c40",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:9ded6c514e4387acb34805d8bbe8c23550086f6fb6cd3c4bfe482b1ce5198cba",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -896,9 +896,9 @@
       ]
     },
     "midnight.growth.wide": {
-      "data": "sha256:1fd59e55f51210805668f74ba8e44aa7bc934ad9ac20669a6fa22ab1740d969e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:07d62b30ea56bee1ca431556af9d0d67781b92598970ad8c626f02aaa2b37bc0",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -943,9 +943,9 @@
       ]
     },
     "midnight.standard": {
-      "data": "sha256:e7806092d174b9ab1283b5cb15a3972e12e8277d63fec487235d940f3a2e2963",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:320d9bca5d12b2409568b977a3fc177108466bcc6ead5f8a155fca326f192975",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -990,9 +990,9 @@
       ]
     },
     "midnight.wide": {
-      "data": "sha256:f072713afef3b74e371984c661b508fd5e12b511776a136abd772ad1144b19c0",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:8f160811c3a180e6213c9d34c55f0cc09fb8212af0b330d330b6d82e0aef1f85",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1037,9 +1037,9 @@
       ]
     },
     "neutral.calm.standard": {
-      "data": "sha256:4354b78218e7b917660f06d17fb8cf27561a764e073dad4d39d6b847bbea26fd",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:902b3df940b43afb1e515ba256131da6fef646e37f849da2fa5883720440ad1f",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1084,9 +1084,9 @@
       ]
     },
     "neutral.calm.wide": {
-      "data": "sha256:6f021ce91693d237abd88c1a1800d61f798f62b00ade844dc9d827cca4ff128e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:2a8e4acfe0421df36e6edecf2ea1af78efde9cfb4f93f02f1a4d64b0f1718dcb",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1131,9 +1131,9 @@
       ]
     },
     "neutral.dense.standard": {
-      "data": "sha256:5d3227244c1e5cd6843f5e05f61895632990f9750016507ad3a80830da0d6732",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:b5d3f9ca00978f5e8a9b87e886071e98f420d073168b35b1f84d476a2d2a8c03",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1178,9 +1178,9 @@
       ]
     },
     "neutral.dense.wide": {
-      "data": "sha256:cb35cf9a7f94db2507f6a03ae40fc9374e34fe248e3e65c4ea35ab368e67aa83",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:a99f0a101f13c4190e684e5b0e67b35211fde9e02840049ab2afaf1401824de3",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1225,9 +1225,9 @@
       ]
     },
     "neutral.standard": {
-      "data": "sha256:5d3227244c1e5cd6843f5e05f61895632990f9750016507ad3a80830da0d6732",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:b5d3f9ca00978f5e8a9b87e886071e98f420d073168b35b1f84d476a2d2a8c03",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1272,9 +1272,9 @@
       ]
     },
     "neutral.wide": {
-      "data": "sha256:cb35cf9a7f94db2507f6a03ae40fc9374e34fe248e3e65c4ea35ab368e67aa83",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:a99f0a101f13c4190e684e5b0e67b35211fde9e02840049ab2afaf1401824de3",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1319,9 +1319,9 @@
       ]
     },
     "technical.dense.standard": {
-      "data": "sha256:c950082739e214b2c1996b66ddef124e26d60756bdde833a1e0725b2a669d516",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:a8584a09b3f4982f662b07d7db4904e95f917e7bdc0a6748731c01b0edc342ed",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1366,9 +1366,9 @@
       ]
     },
     "technical.dense.wide": {
-      "data": "sha256:a3c6606d39b66fba4ed92dec9ebf3e71298e60866782eadea76dff3d1b1b3e2e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:d31911a572d843f23095c648b17f19669d47fcbda964736b83491393a2a43cdd",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1413,9 +1413,9 @@
       ]
     },
     "technical.standard": {
-      "data": "sha256:c950082739e214b2c1996b66ddef124e26d60756bdde833a1e0725b2a669d516",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:a8584a09b3f4982f662b07d7db4904e95f917e7bdc0a6748731c01b0edc342ed",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",
@@ -1460,9 +1460,9 @@
       ]
     },
     "technical.wide": {
-      "data": "sha256:a3c6606d39b66fba4ed92dec9ebf3e71298e60866782eadea76dff3d1b1b3e2e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "data": "sha256:d31911a572d843f23095c648b17f19669d47fcbda964736b83491393a2a43cdd",
+      "by": "no judge",
+      "at": "2026-12-09",
       "findings": [
         {
           "code": "overflow",

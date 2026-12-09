@@ -1,6 +1,6 @@
 {
   "block": "request-path",
-  "definition": "sha256:55b1538f88e0f74b0dc10b9fee1295d399ec2189dea7ec97329a04cfc4621bb0",
+  "definition": "sha256:af49527df11aba8d382dc46e351a19329f5b24b9a3d44fa5639c4d82a27ddded",
   "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
   "judge": {
     "vendor": "anthropic",
@@ -8,58 +8,120 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:37ceedb5dba2220fd7e50401c052089658f407c4c2fc6430f23e6e9b976e53b8"
+    "house": "sha256:e55838b68a5121e057141d4039c5a1a7e4ac98d3c6c75b4392bfd9503600baed"
   },
   "answers": {
     "house": {
       "request-path-request-scope": {
         "answer": "yes",
-        "evidence": "Title 'The orders store takes half the checkout budget' and the four hops Edge, Load balancer, Checkout API and Orders store all belong to one checkout request."
+        "evidence": "All four hops (Edge, Load balancer, Checkout API, Orders store) belong to one checkout request named in the title and budget."
       },
       "request-path-request-order": {
         "answer": "yes",
-        "evidence": "Left to right: Edge (CloudFront), Load balancer, Checkout API, Orders store, linked by HTTPS, HTTPS and SQL arrows."
+        "evidence": "Left-to-right arrows labelled HTTPS, HTTPS, SQL link Edge -> Load balancer -> Checkout API -> Orders store."
       },
       "request-path-hop-allocation": {
         "answer": "yes",
-        "evidence": "Bold 20 ms, 20 ms, 80 ms, 150 ms sit under each hop, and a strip headed 'Checkout budget (99th percentile) · 300 ms' spans the whole chain below."
+        "evidence": "Bold ms under each card (20, 20, 80, 150) and a bar spanning the whole chain below 'Checkout budget (99th percentile): 300 ms'."
       },
       "request-path-end-to-end-budget": {
         "answer": "yes",
-        "evidence": "One named budget 'Checkout budget (99th percentile) · 300 ms' covers all hops, with a separate blue 'Network transit · 30 ms' segment."
+        "evidence": "One named 'Checkout budget (99th percentile): 300 ms' spans the strip; a separate blue 'Network transit: 30 ms' allowance is named."
       },
       "request-path-timing-meaning": {
         "answer": "n/a",
-        "evidence": "No measured timings: every number is a planned allocation, 20, 20, 80, 150 and 30 ms summing to 300 ms."
+        "evidence": "No measured timings are shown; all numbers are planned allocations (20, 20, 80, 150, 30 ms)."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Key entries like 'Orders store · 150 ms' name the strip segment and match the hop's ms figure."
+        "evidence": "Hop times sit directly under their cards and legend swatches name each segment."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Hop names in cards (Edge, Load balancer, Checkout API, Orders store) are repeated identically in the budget key."
+        "evidence": "Legend names (Edge, Load balancer, Checkout API, Orders store) equal the card names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The one horizontal strip is a single segmented budget bar with a legend below, not bars with category labels beside them."
+        "evidence": "No category labels beside horizontal bars; one segmented strip with a legend beneath."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only ms, HTTPS and SQL appear, all standard terms; the percentile is spelled '99th percentile'."
+        "evidence": "Only ms, HTTPS, SQL and API; none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black bold ms values and dark key text on white are legible."
+        "evidence": "Bold near-black ms values and dark legend text on white."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each hop card has a bold name: Edge, Load balancer, Checkout API, Orders store."
+        "evidence": "Each card has a bold name: Edge, Load balancer, Checkout API, Orders store."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on light grey cards is well above 4.5:1."
+        "evidence": "The four hop cards carry near-black text such as 'Receives checkout' on pale grey fill, far above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:55b1538f88e0f74b0dc10b9fee1295d399ec2189dea7ec97329a04cfc4621bb0",
+      "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
+      "images": {
+        "house": "sha256:37ceedb5dba2220fd7e50401c052089658f407c4c2fc6430f23e6e9b976e53b8"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "request-path-request-scope": {
+            "answer": "yes",
+            "evidence": "Title 'The orders store takes half the checkout budget' and the four hops Edge, Load balancer, Checkout API and Orders store all belong to one checkout request."
+          },
+          "request-path-request-order": {
+            "answer": "yes",
+            "evidence": "Left to right: Edge (CloudFront), Load balancer, Checkout API, Orders store, linked by HTTPS, HTTPS and SQL arrows."
+          },
+          "request-path-hop-allocation": {
+            "answer": "yes",
+            "evidence": "Bold 20 ms, 20 ms, 80 ms, 150 ms sit under each hop, and a strip headed 'Checkout budget (99th percentile) · 300 ms' spans the whole chain below."
+          },
+          "request-path-end-to-end-budget": {
+            "answer": "yes",
+            "evidence": "One named budget 'Checkout budget (99th percentile) · 300 ms' covers all hops, with a separate blue 'Network transit · 30 ms' segment."
+          },
+          "request-path-timing-meaning": {
+            "answer": "n/a",
+            "evidence": "No measured timings: every number is a planned allocation, 20, 20, 80, 150 and 30 ms summing to 300 ms."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Key entries like 'Orders store · 150 ms' name the strip segment and match the hop's ms figure."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hop names in cards (Edge, Load balancer, Checkout API, Orders store) are repeated identically in the budget key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The one horizontal strip is a single segmented budget bar with a legend below, not bars with category labels beside them."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only ms, HTTPS and SQL appear, all standard terms; the percentile is spelled '99th percentile'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold ms values and dark key text on white are legible."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each hop card has a bold name: Edge, Load balancer, Checkout API, Orders store."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey cards is well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

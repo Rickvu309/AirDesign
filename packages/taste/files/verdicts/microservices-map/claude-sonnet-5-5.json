@@ -1,6 +1,6 @@
 {
   "block": "microservices-map",
-  "definition": "sha256:f9305f17a939e5339d278581af7e7f860877382dc3f6cdb87f22bd5b5d461d72",
+  "definition": "sha256:f13320bee17640937feadc5f584f890834a1303aa35532060f6e1e956a33c5e4",
   "checklist": "sha256:8152d2af407e6e8e68d30136dbf049451fd35f86574751d3febf8afed76bb777",
   "judge": {
     "vendor": "anthropic",
@@ -8,70 +8,144 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:58057a267984b8b12f82cca8eb9e7f41010ce3f6d72a5620f0fa08466e8cf11b"
+    "house": "sha256:0093128b770fd43ce491a1fd700bbbe1254ad1a8973a64b68fe86ed536b266e0"
   },
   "answers": {
     "house": {
       "microservices-map-domains": {
         "answer": "yes",
-        "evidence": "Two dashed lanes named Ordering and Payments, each with a service and a store."
+        "evidence": "Two dashed lanes are named by business domain: 'Ordering' and 'Payments'."
       },
       "microservices-map-teams": {
         "answer": "yes",
-        "evidence": "Lane headings read 'Ordering · Checkout team' and 'Payments · Money team'."
+        "evidence": "Lane headings give owners: 'Ordering (Checkout team)' and 'Payments (Money team)'; ownership does not vary inside a lane."
       },
       "microservices-map-service-stores": {
         "answer": "yes",
-        "evidence": "Order store (Aurora) beside Order service, Ledger (MySQL) beside Charges; the key says a card beside a service is its own store."
+        "evidence": "Order service sits beside Order store (Aurora) and Charges beside Ledger (MySQL), each inside its own lane."
       },
       "microservices-map-call-kinds": {
         "answer": "yes",
-        "evidence": "Solid arrow POST /charges is synchronous; dashed arrows 'Delivers PaymentMade' and 'Publishes PaymentMade' are asynchronous events."
+        "evidence": "The Order service to Charges call is a solid arrow ('POST /charges HTTPS') while the bus links are dashed arrows (Publishes, Delivers PaymentMade Kafka)."
       },
       "microservices-map-contracts": {
         "answer": "yes",
-        "evidence": "The call carries 'POST /charges HTTPS' and the events carry 'PaymentMade Kafka'."
+        "evidence": "Arrow labels give the API operation 'POST /charges' and the event 'PaymentMade' between caller and consumer."
       },
       "microservices-map-cross-domain-handoff": {
         "answer": "yes",
-        "evidence": "The Event bus (Kafka) under both lanes carries PaymentMade from Charges up to Order service."
+        "evidence": "The wide Event bus (Kafka) beneath both lanes receives from Charges and delivers to Order service."
       },
       "microservices-map-key": {
         "answer": "yes",
-        "evidence": "Key line covers dashed frame, card beside service, plain card, solid and dashed arrows, bold protocol word and HTTPS."
+        "evidence": "Key line explains dashed frame, store card, plain shared card, solid arrow, dashed arrow, bold protocol word and HTTPS."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Bold names: Order store, Order service, Charges, Ledger, Event bus."
+        "evidence": "Each card has a bold name: Order store, Order service, Charges, Ledger, Event bus."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the pale blue service and store tiles and on the grey Event bus band."
+        "evidence": "Near-black text on very pale blue or grey cards."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title is near-black; lane headings in mid-grey on white pass 4.5:1."
+        "evidence": "The centred title 'Basketful microservices map: Orders hear of payments only through the bus' is bold near-black on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Delivers PaymentMade Kafka' sits under the Order service dashed arrow and 'Publishes PaymentMade Kafka' under Charges."
+        "evidence": "Labels such as 'Publishes PaymentMade Kafka' sit on the dashed arrow they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'PaymentMade' is the same event name on both dashed arrows."
+        "evidence": "The title's 'through the bus' matches 'Event bus' and the PaymentMade label on both arrows."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two dashed domain lanes of tiles above a single grey Event bus band."
+        "evidence": "No horizontal bars: cards in two dashed lanes above a bus strip."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "HTTPS is explained in the key as 'secure web'; other names are technologies."
+        "evidence": "HTTPS is glossed in the key as 'secure web'; Kafka, Go, Java, MySQL are product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Arrow labels 'POST /charges HTTPS' and 'Publishes PaymentMade Kafka' are dark navy on white."
+        "evidence": "Near-black arrow labels on white; grey lane headings readable."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f9305f17a939e5339d278581af7e7f860877382dc3f6cdb87f22bd5b5d461d72",
+      "checklist": "sha256:8152d2af407e6e8e68d30136dbf049451fd35f86574751d3febf8afed76bb777",
+      "images": {
+        "house": "sha256:58057a267984b8b12f82cca8eb9e7f41010ce3f6d72a5620f0fa08466e8cf11b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "microservices-map-domains": {
+            "answer": "yes",
+            "evidence": "Two dashed lanes named Ordering and Payments, each with a service and a store."
+          },
+          "microservices-map-teams": {
+            "answer": "yes",
+            "evidence": "Lane headings read 'Ordering · Checkout team' and 'Payments · Money team'."
+          },
+          "microservices-map-service-stores": {
+            "answer": "yes",
+            "evidence": "Order store (Aurora) beside Order service, Ledger (MySQL) beside Charges; the key says a card beside a service is its own store."
+          },
+          "microservices-map-call-kinds": {
+            "answer": "yes",
+            "evidence": "Solid arrow POST /charges is synchronous; dashed arrows 'Delivers PaymentMade' and 'Publishes PaymentMade' are asynchronous events."
+          },
+          "microservices-map-contracts": {
+            "answer": "yes",
+            "evidence": "The call carries 'POST /charges HTTPS' and the events carry 'PaymentMade Kafka'."
+          },
+          "microservices-map-cross-domain-handoff": {
+            "answer": "yes",
+            "evidence": "The Event bus (Kafka) under both lanes carries PaymentMade from Charges up to Order service."
+          },
+          "microservices-map-key": {
+            "answer": "yes",
+            "evidence": "Key line covers dashed frame, card beside service, plain card, solid and dashed arrows, bold protocol word and HTTPS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names: Order store, Order service, Charges, Ledger, Event bus."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the pale blue service and store tiles and on the grey Event bus band."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title is near-black; lane headings in mid-grey on white pass 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Delivers PaymentMade Kafka' sits under the Order service dashed arrow and 'Publishes PaymentMade Kafka' under Charges."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'PaymentMade' is the same event name on both dashed arrows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two dashed domain lanes of tiles above a single grey Event bus band."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS is explained in the key as 'secure web'; other names are technologies."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Arrow labels 'POST /charges HTTPS' and 'Publishes PaymentMade Kafka' are dark navy on white."
+          }
+        }
+      }
+    }
+  ]
 }

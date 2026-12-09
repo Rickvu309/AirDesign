@@ -1,6 +1,6 @@
 {
   "block": "trust-zones",
-  "definition": "sha256:d34af51a444b689c9051853f4453a13d5125c9af1539c30a3463e2df994dac42",
+  "definition": "sha256:a8820aca6aead1159f109d7e1d65d42f9a0877408d1feba46618df4be5b6a518",
   "checklist": "sha256:3d1ea49bf8b3abed6c58499edc0554d776bc3c8af675860cf990b7b5dc386224",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:7319c9645e3d61d1159c3409bf917fc1c9c73d0177ecb411608bdc6deeffb4ce"
+    "house": "sha256:1bec41187256ef776f751cc4923e04561e71278843dc5502cdc7d1470c5d4075"
   },
   "answers": {
     "house": {
       "trust-zones-ranked-zones": {
         "answer": "yes",
-        "evidence": "Frames are headed 'Internet · untrusted', 'Edge · low trust' and 'Data · restricted', and the subtitle says zones run from least to most trusted."
+        "evidence": "Zones are titled 'Internet (untrusted)', 'Edge (low trust)', 'Data (restricted)'; subtitle says they run least to most trusted."
       },
       "trust-zones-visible-enforcement": {
         "answer": "yes",
-        "evidence": "Internet to Edge crosses the 'Application Gateway' firewall card, and Edge to Data lands on the 'Azure Private Link' private endpoint card."
+        "evidence": "Internet-to-Edge goes through Application Gateway (firewall), Edge-to-Data through Azure Private Link."
       },
       "trust-zones-directions": {
         "answer": "yes",
-        "evidence": "Arrowheads point into the gates (Customers to Application Gateway, web servers to Private Link), and the gate cards say 'Allows HTTPS in' and 'Allows SQL in'; the key says arrowhead toward destination."
+        "evidence": "Arrowheads point inward and gate cards say 'Allows HTTPS in' and 'Allows SQL in'."
       },
       "trust-zones-allowed-policy": {
         "answer": "yes",
-        "evidence": "Gate cards state 'Allows HTTPS in' and 'Allows SQL in', and the subtitle adds 'Everything else is denied in both directions.'"
+        "evidence": "Each gate names its allowed protocol and the subtitle says everything else is denied in both directions."
       },
       "trust-zones-trust-meaning": {
         "answer": "n/a",
-        "evidence": "No zero-trust claim is made: the title says 'Only HTTPS and SQL cross into safer zones', a zone-based policy rather than per-request authorization."
+        "evidence": "No zero-trust claim; the slide describes zone-based allow rules."
       },
       "trust-zones-scope": {
         "answer": "yes",
-        "evidence": "The drawing shows five cards, mostly the gates and zones; Web servers and Azure SQL appear only as endpoints of the two allowed crossings."
+        "evidence": "Only gates and endpoints; internals limited to web servers and database."
       },
       "trust-zones-key": {
         "answer": "yes",
-        "evidence": "Key explains the arrow as 'Allowed traffic, arrowhead toward its destination' and the dashed box as 'Dashed frame: trust zone'."
+        "evidence": "Key explains the allowed-traffic arrow and dashed trust-zone frame."
       },
       "node-name": {
         "answer": "yes",
@@ -46,48 +46,138 @@
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The five zone cards, including the firewall and private endpoint gates, use black bold product names under small uppercase type lines on pale grey."
+        "evidence": "Gate card text such as 'Allows HTTPS in' is near-black on pale grey, far above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "HTTPS and SQL labels sit on their own arrows, e.g. 'SQL' on the elbow line from Azure Virtual Machines to Private Link."
+        "evidence": "HTTPS and SQL labels sit on their arrows; zone names at the top left of each frame."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Arrow labels HTTPS and SQL are the same terms used in the title and the gate text 'Allows SQL in'."
+        "evidence": "'HTTPS' and 'SQL' match the headline and gate text."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: three dashed zone frames holding cards."
+        "evidence": "No horizontal bars: the exhibit is three dashed zone frames (Internet, Edge, Data) holding grey cards."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "HTTPS and SQL appear in the title before the labels, and no other abbreviations are used."
+        "evidence": "Only HTTPS and SQL, standard; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white and grey zone names are above 4.5:1."
+        "evidence": "Dark labels on white; grey zone titles above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title on white and a dark subtitle sentence."
+        "evidence": "'Only HTTPS and SQL cross into safer zones' is near-black bold on white and the denial subtitle is dark text, both far above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: key has just an arrow sample and a dashed frame sample."
+        "evidence": "No stacked chart: the key has just an allowed-traffic arrow and a dashed trust-zone swatch."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key line below the zones sits on white with no frame; its only dashed box is the zone sample."
+        "evidence": "Key sits loose beneath the zones."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key samples are a drawn arrow and a dashed-outline swatch, the same shapes used for the flows and zone frames."
+        "evidence": "Arrow and dashed-frame swatches match marks by shape."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' are dark slate words beside their samples under the zones."
+        "evidence": "'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' are dark text on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d34af51a444b689c9051853f4453a13d5125c9af1539c30a3463e2df994dac42",
+      "checklist": "sha256:3d1ea49bf8b3abed6c58499edc0554d776bc3c8af675860cf990b7b5dc386224",
+      "images": {
+        "house": "sha256:7319c9645e3d61d1159c3409bf917fc1c9c73d0177ecb411608bdc6deeffb4ce"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "Frames are headed 'Internet · untrusted', 'Edge · low trust' and 'Data · restricted', and the subtitle says zones run from least to most trusted."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "Internet to Edge crosses the 'Application Gateway' firewall card, and Edge to Data lands on the 'Azure Private Link' private endpoint card."
+          },
+          "trust-zones-directions": {
+            "answer": "yes",
+            "evidence": "Arrowheads point into the gates (Customers to Application Gateway, web servers to Private Link), and the gate cards say 'Allows HTTPS in' and 'Allows SQL in'; the key says arrowhead toward destination."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "Gate cards state 'Allows HTTPS in' and 'Allows SQL in', and the subtitle adds 'Everything else is denied in both directions.'"
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim is made: the title says 'Only HTTPS and SQL cross into safer zones', a zone-based policy rather than per-request authorization."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "The drawing shows five cards, mostly the gates and zones; Web servers and Azure SQL appear only as endpoints of the two allowed crossings."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "Key explains the arrow as 'Allowed traffic, arrowhead toward its destination' and the dashed box as 'Dashed frame: trust zone'."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name: Customers, Application Gateway, Azure Virtual Machines, Azure Private Link, Azure SQL."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The five zone cards, including the firewall and private endpoint gates, use black bold product names under small uppercase type lines on pale grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "HTTPS and SQL labels sit on their own arrows, e.g. 'SQL' on the elbow line from Azure Virtual Machines to Private Link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Arrow labels HTTPS and SQL are the same terms used in the title and the gate text 'Allows SQL in'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: three dashed zone frames holding cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS and SQL appear in the title before the labels, and no other abbreviations are used."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white and grey zone names are above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title on white and a dark subtitle sentence."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key has just an arrow sample and a dashed frame sample."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key line below the zones sits on white with no frame; its only dashed box is the zone sample."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key samples are a drawn arrow and a dashed-outline swatch, the same shapes used for the flows and zone frames."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' are dark slate words beside their samples under the zones."
+          }
+        }
+      }
+    }
+  ]
 }

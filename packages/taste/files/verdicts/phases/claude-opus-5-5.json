@@ -1,6 +1,6 @@
 {
   "block": "phases",
-  "definition": "sha256:17aa37907808ed90a8470ea2f333452e0b6cada903a74fc07087f9188e256a64",
+  "definition": "sha256:460350f66ac87669979121ccfbf505e655feb62212b83c0fa35dba893ef8af8c",
   "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:78d712d74e82253c5774d4942d49eca25edfd29efbc2eb691ec98797f30bee8e"
+    "house": "sha256:caa85e9a2f54341a11e47b38e7faf69e1568cd0ab1a90cf6ddba41915f290297"
   },
   "answers": {
     "house": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "Three chevrons point right in sequence: Pilot in the Nordics → Open in Benelux → Enter Germany, with no loop."
+        "evidence": "Three chevrons point right in sequence, Pilot in the Nordics to Open in Benelux to Enter Germany, with dates advancing from Q1 2027 to Q2 2028 and no return arrow."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "Three phases are shown."
+        "evidence": "Exactly three phase chevrons are shown, within the 3 to 10 range."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "Names are short verb + noun phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
+        "evidence": "Chevron names are short verb-and-noun phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Each numbered list of three activities sits directly under its own chevron and within its width."
+        "evidence": "Each numbered list of three activities is left-aligned under its own chevron and ends before the next chevron's column, e.g. 'Take the Germany decision to the board' stays under Enter Germany."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "'Open in Benelux' is solid bright blue with 'Now'; the first is pale blue marked 'Done'; 'Enter Germany' is pale grey with dark readable text marked 'Later'."
+        "evidence": "Open in Benelux is a saturated blue chevron with white text and 'Now, Q3 2027'; the Nordics chevron is pale blue tagged 'Done', and Enter Germany is a pale grey chevron with dark, fully legible text tagged 'Later'."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "Each phase has its period under the chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
+        "evidence": "Each chevron has its period directly below it: 'Done, Q1–Q2 2027', 'Now, Q3 2027', 'Later, Q4 2027–Q2 2028'."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All activities are verb-led phrases, e.g. 'Read margin and visits monthly', 'Hire 120 roles in two hubs'."
+        "evidence": "All nine activities open with an imperative verb: Open, Read, Write, Sign, Price, Open, Take, Hire, Open."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Each phase's activities are numbered 1–3 in the order they occur."
+        "evidence": "Activities under each phase are numbered 1., 2., 3. in their order of execution."
       },
       "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "Not unordered: every activity list is numbered 1. 2. 3., with no bulleted lists."
+        "evidence": "No unordered list: every phase's activities are a numbered 1 to 3 sequence rather than bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list follows its chevron name and a status line such as 'Now · Q3 2027'."
+        "evidence": "Each list is introduced by its chevron name and a bold grey status-and-date line such as 'Now, Q3 2027'."
       },
       "list-item-terminators": {
         "answer": "n/a",
-        "evidence": "No bullet items: activities are numbered lines like '3. Open the first 30 stores'."
+        "evidence": "No bullet items: the activities are numbered lines like '2. Price the first ten leases' with no bullet glyphs."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: activities are led only by numerals."
+        "evidence": "No icons on list items: activities are led by plain numerals 1. 2. 3."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Activity text is near-black on white; chevron labels are dark on pale fills and white on the bright blue one."
+        "evidence": "Activity text is near-black on white and the bold date lines are mid-dark grey on white, both comfortably above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:17aa37907808ed90a8470ea2f333452e0b6cada903a74fc07087f9188e256a64",
+      "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
+      "images": {
+        "house": "sha256:78d712d74e82253c5774d4942d49eca25edfd29efbc2eb691ec98797f30bee8e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "phases-one-direction": {
+            "answer": "yes",
+            "evidence": "Three chevrons point right in sequence: Pilot in the Nordics → Open in Benelux → Enter Germany, with no loop."
+          },
+          "phases-count": {
+            "answer": "yes",
+            "evidence": "Three phases are shown."
+          },
+          "phases-short-names": {
+            "answer": "yes",
+            "evidence": "Names are short verb + noun phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
+          },
+          "phases-activities-under": {
+            "answer": "yes",
+            "evidence": "Each numbered list of three activities sits directly under its own chevron and within its width."
+          },
+          "phases-current-marked": {
+            "answer": "yes",
+            "evidence": "'Open in Benelux' is solid bright blue with 'Now'; the first is pale blue marked 'Done'; 'Enter Germany' is pale grey with dark readable text marked 'Later'."
+          },
+          "phases-durations": {
+            "answer": "yes",
+            "evidence": "Each phase has its period under the chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All activities are verb-led phrases, e.g. 'Read margin and visits monthly', 'Hire 120 roles in two hubs'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Each phase's activities are numbered 1–3 in the order they occur."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not unordered: every activity list is numbered 1. 2. 3., with no bulleted lists."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list follows its chevron name and a status line such as 'Now · Q3 2027'."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: activities are numbered lines like '3. Open the first 30 stores'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: activities are led only by numerals."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Activity text is near-black on white; chevron labels are dark on pale fills and white on the bright blue one."
+          }
+        }
+      }
+    }
+  ]
 }

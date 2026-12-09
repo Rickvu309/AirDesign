@@ -16,7 +16,8 @@ export const redactionTimeBox = 4_500
 
 const measureBudget = 1_000
 const turn = () => new Promise<void>((resolve) => setImmediate(resolve))
-const placeholderChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;!?%$€£&()/+-–—'’“”"
+const placeholderChars =
+  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;!?%$€£&()/+-\u2013\u2014'’“”"
 const redactionAuthor: doom.Author = { kind: "person", id: "airdesign" }
 const chunkChars = 3_000
 export const modelChars = 24_000

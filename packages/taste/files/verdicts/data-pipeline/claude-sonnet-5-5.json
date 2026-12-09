@@ -1,6 +1,6 @@
 {
   "block": "data-pipeline",
-  "definition": "sha256:96092da98e11d64557360855eaff744d9ba1e92bf6af5ec7225146b63f8a5987",
+  "definition": "sha256:28db89a8a48d524b83b404733ebdcfae8b1204b65a0284422d776dbfc5f05884",
   "checklist": "sha256:794e3e9f4e8e13b742dce2ee02b0d721fd302edabfa2dbadd6d5a47f9aa3aba3",
   "judge": {
     "vendor": "anthropic",
@@ -8,82 +8,168 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:f954c6a2c6af08b8e9e587157d0a30b97bd49912c250ecf71c6ca1d37e418327"
+    "house": "sha256:447ae9d0ecba9a59ee6c2c2a8e5219c4a3612369e6b8897e4dd2070a7e07bdb6"
   },
   "answers": {
     "house": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Tax events enrich point-of-sale orders' names the datasets and outcome the pipeline follows."
+        "evidence": "The title 'Tax events enrich point-of-sale orders' names the data the pipeline follows."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Dashed columns read Bronze intake, Quality checks, Silver storage left to right, following intake, transform, store order."
+        "evidence": "Three dashed columns, Bronze intake, Quality checks and Silver storage, group datasets and jobs by role and read left to right in story order."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Blue-bordered S3 datasets (orders_raw, tax_raw, orders_clean, tax_clean) are separate from grey Glue jobs (Order schema, Duplicate removal) joined by labelled arrows."
+        "evidence": "Blue-bordered dataset cards orders_raw, tax_raw, orders_clean and tax_clean are separate from grey job cards Order schema and Duplicate removal, with arrows between them."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Each column holds two named parts, and the tax_raw arrow forks to both Order schema and Duplicate removal, showing a branch."
+        "evidence": "Each of the three stages shows two named parts, and tax_raw feeds two jobs ('Tax events' to Order schema and to Duplicate removal) while Order schema takes in both raw orders and tax events."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Jobs read 'Enforces order schema' and 'Drops duplicate tax events', stating a schema and a quality operation."
+        "evidence": "Job cards state their operations, 'Enforces order schema' and 'Drops duplicate tax events'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "All cards are datasets or jobs on named AWS services (Amazon S3, Glue, Glue Spark); nothing deeper than that."
+        "evidence": "Only datasets (DATASET, AMAZON S3) and jobs (JOB, GLUE and GLUE SPARK) appear, with no deeper internals."
       },
       "data-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key covers dashed 'Stage' and the arrow 'Lineage: data transport'; DATASET and JOB types are already labelled on the cards."
+        "evidence": "The key explains the dashed 'Stage' box and the 'Lineage: data transport' arrow, and dataset or job types are labelled on the cards themselves."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each card has a bold name: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+        "evidence": "Every card has a bold name: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on light blue dataset cards and pale grey job cards is well above 4.5:1."
+        "evidence": "Near-black text on pale blue dataset cards and pale grey job cards."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Arrow labels such as 'Raw orders S3' and 'Unique tax events S3' sit on their own arrows between the correct cards."
+        "evidence": "Arrow captions name the payload and protocol, e.g. 'Unique tax events S3' on the arrow to tax_clean."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Arrow 'Raw orders' matches the card text 'Raw orders' and 'Clean orders' matches orders_clean's description."
+        "evidence": "Captions such as 'Raw orders' and 'Clean orders' match the descriptions in orders_raw and orders_clean."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is cards and arrows in three stage columns."
+        "evidence": "No horizontal bars; the exhibit is a three-stage pipeline of cards and arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only service names S3 and Glue appear, as in the card headers; no invented short forms."
+        "evidence": "S3, Glue and Spark are real AWS service names printed in each card's type line, and the other labels are spelled out, such as 'Duplicate removal' and 'Unique tax events'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate arrow labels on white with strong contrast."
+        "evidence": "Dark captions with bold S3 on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart; the key has a dashed stage swatch and an arrow."
+        "evidence": "No stack; the key shows only a dashed Stage box and an arrow sample."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key sits as a plain row under the columns with no surrounding box."
+        "evidence": "The key row sits bare under the diagram; only the small dashed sample box is drawn."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Swatches are a dashed rectangle and an arrow with text labels, so shape and text carry the meaning."
+        "evidence": "The key entries show a dashed rectangle and an arrow shape next to their words."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Stage' and 'Lineage: data transport' are near-black text on the white slide margin beside small grey swatches, about 15:1."
+        "evidence": "'Stage' and 'Lineage: data transport' are dark text on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:96092da98e11d64557360855eaff744d9ba1e92bf6af5ec7225146b63f8a5987",
+      "checklist": "sha256:794e3e9f4e8e13b742dce2ee02b0d721fd302edabfa2dbadd6d5a47f9aa3aba3",
+      "images": {
+        "house": "sha256:f954c6a2c6af08b8e9e587157d0a30b97bd49912c250ecf71c6ca1d37e418327"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Tax events enrich point-of-sale orders' names the datasets and outcome the pipeline follows."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Dashed columns read Bronze intake, Quality checks, Silver storage left to right, following intake, transform, store order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Blue-bordered S3 datasets (orders_raw, tax_raw, orders_clean, tax_clean) are separate from grey Glue jobs (Order schema, Duplicate removal) joined by labelled arrows."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Each column holds two named parts, and the tax_raw arrow forks to both Order schema and Duplicate removal, showing a branch."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Jobs read 'Enforces order schema' and 'Drops duplicate tax events', stating a schema and a quality operation."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "All cards are datasets or jobs on named AWS services (Amazon S3, Glue, Glue Spark); nothing deeper than that."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers dashed 'Stage' and the arrow 'Lineage: data transport'; DATASET and JOB types are already labelled on the cards."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light blue dataset cards and pale grey job cards is well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Arrow labels such as 'Raw orders S3' and 'Unique tax events S3' sit on their own arrows between the correct cards."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Arrow 'Raw orders' matches the card text 'Raw orders' and 'Clean orders' matches orders_clean's description."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is cards and arrows in three stage columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only service names S3 and Glue appear, as in the card headers; no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate arrow labels on white with strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key has a dashed stage swatch and an arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits as a plain row under the columns with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatches are a dashed rectangle and an arrow with text labels, so shape and text carry the meaning."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Stage' and 'Lineage: data transport' are near-black text on the white slide margin beside small grey swatches, about 15:1."
+          }
+        }
+      }
+    }
+  ]
 }

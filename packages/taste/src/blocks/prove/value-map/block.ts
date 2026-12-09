@@ -155,7 +155,7 @@ export const valueMap = defineBlock({
             columnFrame("Peak reading", { sizing: hug, padding: { ...flat, t: besideMap ? "{space.500}" : 0 } }, [
               kit.part(
                 "label",
-                { name: "Highest value", text: `**Highest · ${printed(high)}**\n${peak.name}`, size: "caption" },
+                { name: "Highest value", text: `**Highest: ${printed(high)}**\n${peak.name}`, size: "caption" },
                 { box: originBox("{sizing.scale.w}", 0), sizing: { w: "fixed", h: "hug" } },
               ),
             ]),

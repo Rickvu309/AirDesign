@@ -17,7 +17,7 @@ const rules = {
 const minimum = { w: "{sizing.cohortTable.minimum.w}", h: "{sizing.cohortTable.minimum.h}" } as const
 const advice = "Group cohorts by quarter or split the table across slides with the same elapsed periods."
 const blockName = "cohort-table"
-const missing = "—"
+const missing = "n/a"
 const firstPaid = "First paid"
 const values = list(reference(null), [], rules.months)
 const date = filled("")
@@ -185,7 +185,7 @@ export const cohortTable = defineBlock({
             true,
           ),
           ...rates.map((rate, at) => {
-            const key = `${start} · ${String(at + 1)}`
+            const key = `${start}, ${String(at + 1)}`
             return holder(
               `Month: ${key}`,
               row,
@@ -217,7 +217,7 @@ export const cohortTable = defineBlock({
       kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
       kit.part("label", {
         name: "Cohort timing",
-        text: `M1 = first month after ${when} · Blank = future${unread ? ` · ${missing} = no reading` : ""}`,
+        text: `M1 = first month after ${when}; blank = future${unread ? `; ${missing} = no reading` : ""}`,
         size: "caption",
         emphasis: "muted",
       }),

@@ -250,7 +250,7 @@ export const systemContext = defineBlock({
         ),
         kit.part("label", {
           name: "Key",
-          text: "**Key**  ·  Tinted box: system in scope  ·  Plain box: external system\nPerson icon: person  ·  Arrow: direction of interaction",
+          text: "**Key:** Tinted box: system in scope; Plain box: external system\nPerson icon: person; Arrow: direction of interaction",
           size: "caption",
         }),
         ...(abbreviations.trim()

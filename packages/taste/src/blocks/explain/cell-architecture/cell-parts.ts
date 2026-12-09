@@ -15,9 +15,7 @@ const mirrored = /\b(?:availability zones?|AZs?|regions?|mirrors?)\b/i
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
 export const cellHeading = (cell: string, failed: string, failure: string, keys = "") =>
-  [cell.trim(), keys.trim(), cell.trim() === failed.trim() ? `failed: ${failure.trim()}` : ""]
-    .filter(Boolean)
-    .join(" · ")
+  `${[cell.trim(), keys.trim()].filter(Boolean).join(": ")}${cell.trim() === failed.trim() ? `, failed (${failure.trim()})` : ""}`
 
 const roleIn = (role: string, cell: string) => `${role.trim()} in ${cell.trim()}`
 

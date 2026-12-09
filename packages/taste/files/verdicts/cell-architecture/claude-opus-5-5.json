@@ -1,6 +1,6 @@
 {
   "block": "cell-architecture",
-  "definition": "sha256:f0d5d51ad2014583036604cb1e20d23b9c17f7fc05bbb8b8e050186384de60fa",
+  "definition": "sha256:340241297c42be5bebefd4d6dfa42e5cd95e4681925c25f3a7cb937c1fc5069d",
   "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
   "judge": {
     "vendor": "anthropic",
@@ -8,61 +8,61 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:3559f353ea9b579a9b7d8c3411d8605f2ecf286b8d72bf762f4dca031dda8848"
+    "house": "sha256:fa46b4ee8448045d07314c53dbe42f1fe4b452d0c25cf74d1358e5732e7a6d8d"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "Route 53 card says 'Key: customer name'; routes are labelled 'Names A–M' to Cell 1 and 'Names N–Z' to Cell 2."
+        "evidence": "The Route 53 cell router card states 'Key: customer name', and its two links are labelled 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS' to Cell 2."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Cell 1 and Cell 2 dashed boundaries each hold Orders API (Fargate) and its own Orders table (Aurora)."
+        "evidence": "Cell 1 and Cell 2 dashed boundaries each hold the same Fargate 'Orders API' and Aurora 'Orders table' pair, so each cell has its own database."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "Route 53 sits in the 'Routing layer' column outside both cells; API and database sit inside each cell."
+        "evidence": "The Cell router sits alone in the 'Routing layer' column left of both dashed cells, while each API and Orders table sits inside its own cell."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Cell 2 cards are shaded pale blue and the boundary reads 'Cell 2 · failed: database down: 50% of orders'; its route is 'Names N–Z'."
+        "evidence": "Cell 2's two cards are shaded pale blue with a heavy blue border and the boundary is titled 'Cell 2, failed (database down: 50% of orders)', tied to the Names N–Z route."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "'Names A–M HTTPS' leads to the unshaded Cell 1 Orders API."
+        "evidence": "The 'Names A–M HTTPS' route runs from the router into the unshaded Cell 1 Orders API in the same picture."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Cell 2's database failure stops half the orders' is bold near-black on white, left-aligned above the Routing layer column."
+        "evidence": "Bold near-black title 'Cell 2's database failure stops half the orders' on white; column heads are mid grey on white."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Cards are named Route 53, Orders API and Orders table."
+        "evidence": "Each card has a bold name: Route 53, Orders API, Orders table."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "'AWS FARGATE Orders API Takes orders' and 'AMAZON AURORA Orders table' read black on light grey in Cell 1 and on the pale lavender failed-cell shading in Cell 2."
+        "evidence": "Black text sits on light grey cards and on the pale blue shaded failed cards alike, both with strong contrast."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key holds one shaded-cell swatch."
+        "evidence": "No stack: the single key entry is a shaded swatch for the failed cell in an architecture diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Single key entry sits bare beneath Cell 2."
+        "evidence": "The one key entry sits openly below Cell 2 with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Swatch repeats the blue outline as well as the fill, and the cell label says 'failed'."
+        "evidence": "The key swatch repeats the failed cards' heavy outlined box shape, and the failed cell is also named 'failed' in its heading text."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Shaded: part of the failed cell' is dark text on white centred under the Cell 2 boundary."
+        "evidence": "The single key entry under Cell 2, a pale-blue swatch followed by the words about the failed cell, is set in near-black type on the white page."
       },
       "cell-architecture-key": {
-        "answer": "no",
-        "evidence": "The only key entry is 'Shaded: part of the failed cell', which repeats the in-place heading 'Cell 2 · failed: database down'; the dashed Cell 1/Cell 2 borders and grey routing/SQL arrows get no key entry."
+        "answer": "yes",
+        "evidence": "The one key entry, a pale-blue swatch with a bright blue border, explains the shaded Orders API and Orders table cards in Cell 2. The dashed cell outlines are labelled in place ('Cell 1', 'Cell 2, failed') and the solid arrows carry 'HTTPS'/'SQL' labels, so the key repeats nothing."
       }
     }
   },
@@ -79,6 +79,86 @@
           "cell-architecture-key": {
             "answer": "no",
             "evidence": "Key only explains the shaded swatch; the arrow lines with bold protocol text and the dashed cell outlines are not in the key."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f0d5d51ad2014583036604cb1e20d23b9c17f7fc05bbb8b8e050186384de60fa",
+      "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+      "images": {
+        "house": "sha256:3559f353ea9b579a9b7d8c3411d8605f2ecf286b8d72bf762f4dca031dda8848"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "Route 53 card says 'Key: customer name'; routes are labelled 'Names A–M' to Cell 1 and 'Names N–Z' to Cell 2."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 dashed boundaries each hold Orders API (Fargate) and its own Orders table (Aurora)."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits in the 'Routing layer' column outside both cells; API and database sit inside each cell."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Cell 2 cards are shaded pale blue and the boundary reads 'Cell 2 · failed: database down: 50% of orders'; its route is 'Names N–Z'."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "'Names A–M HTTPS' leads to the unshaded Cell 1 Orders API."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Cell 2's database failure stops half the orders' is bold near-black on white, left-aligned above the Routing layer column."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cards are named Route 53, Orders API and Orders table."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "'AWS FARGATE Orders API Takes orders' and 'AMAZON AURORA Orders table' read black on light grey in Cell 1 and on the pale lavender failed-cell shading in Cell 2."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key holds one shaded-cell swatch."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Single key entry sits bare beneath Cell 2."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatch repeats the blue outline as well as the fill, and the cell label says 'failed'."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Shaded: part of the failed cell' is dark text on white centred under the Cell 2 boundary."
+          },
+          "cell-architecture-key": {
+            "answer": "no",
+            "evidence": "The only key entry is 'Shaded: part of the failed cell', which repeats the in-place heading 'Cell 2 · failed: database down'; the dashed Cell 1/Cell 2 borders and grey routing/SQL arrows get no key entry."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:340241297c42be5bebefd4d6dfa42e5cd95e4681925c25f3a7cb937c1fc5069d",
+      "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+      "images": {
+        "house": "sha256:fa46b4ee8448045d07314c53dbe42f1fe4b452d0c25cf74d1358e5732e7a6d8d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-key": {
+            "answer": "no",
+            "evidence": "The key has only one entry, 'Shaded: part of the failed cell'; the dashed cell boundary, grey card fill and arrow style are never explained."
           }
         }
       }

@@ -4,6 +4,7 @@ import {
   type FigureProblem,
   type IconProblem,
   type LineProblem,
+  type MarkProblem,
   type PlaceholderProblem,
   variablesOf,
 } from "@airdesign/taste"
@@ -22,6 +23,7 @@ export type Finding =
   | FigureProblem
   | IconProblem
   | LineProblem
+  | MarkProblem
   | PlaceholderProblem
   | ReturnType<typeof doom.shapeProblems>[number]
   | DroppedEdits
@@ -189,6 +191,12 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
         : `${problem.body} is a display face, hard to read at body size. Set the body in a sans or serif text face, or use ${problem.heading} for both.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
+    case "em-dash":
+      return problem.to === "n/a"
+        ? `${named(fold, node)}: a lone dash marks a missing value; write "n/a".`
+        : `${named(fold, node)}: "${problem.words}" uses ${problem.count === 1 ? "a dash" : `${String(problem.count)} dashes`} as punctuation; write "${problem.to}", or use a colon, parentheses, two sentences, or "to" for a range.`
+    case "middle-dot":
+      return `${named(fold, node)}: "${problem.words}" joins labels with ${problem.count === 1 ? "a dot" : `${String(problem.count)} dots`}; write "${problem.to}", or put each label on its own line.`
   }
 }
 

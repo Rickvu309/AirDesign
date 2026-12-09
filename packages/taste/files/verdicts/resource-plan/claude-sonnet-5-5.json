@@ -1,6 +1,6 @@
 {
   "block": "resource-plan",
-  "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+  "definition": "sha256:8f29f0b292da8971bd97ec3f1daa0175221c38e8b5820d2c467d67799d98ec59",
   "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
   "judge": {
     "vendor": "anthropic",
@@ -8,61 +8,61 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+    "house": "sha256:d4e2fa7a6f6165ca968481967e71777c68e1ae9f30802324cc9c7a0a48340615"
   },
   "answers": {
     "house": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Columns are four monthly periods: Apr ’27, May ’27, Jun ’27, Jul ’27."
+        "evidence": "Columns Apr '27, May '27, Jun '27, Jul '27 are monthly intervals."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The corner header 'Resource · staff hours' states one measure and every row (surveys, installation, training, total, capacity) uses staff hours."
+        "evidence": "Column header reads 'Resource (staff hours)'; only staff hours appear."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and Jun ’27 demand 216 is flagged with a blue ↑ as over capacity."
+        "evidence": "A Capacity row (160, 176, 192, 144) under Total demand; Jun 216 is flagged with a blue up-arrow as over capacity."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "Total demand row sums components in the same hours: 64, 136 and 216 match the rows above."
+        "evidence": "Total demand 64, 136, 216 equal the column sums in staff hours; Jul is TBD."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "Training shows a real 0 in Apr, while unknown Jul training is a dash explained by the note '— = not yet known', and the Jul total is withheld."
+        "evidence": "Training April shows a real 0; unknown July allocation is 'TBD', explained by the footnote 'TBD = not yet known'."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "Four periods and three resource categories."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: hours are printed digits such as 48, 72 and 112 in right-aligned month columns."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows divided by hairlines and heavier rules; no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numbers on white and blue ↑ 216 at about 5.9:1; grey footnote is still readable."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "All hour values are near-black on white, and the blue 216 passes 4.5:1."
+        "evidence": "Four periods and three resource rows."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month columns (Apr ’27 to Jul ’27) head each number column, rows are named Site surveys, Installation, Training, Total demand, Capacity, and the footnote explains '—' and '↑'; the blue ↑ 216 is Jun total demand."
+        "evidence": "Row names (Site surveys, Installation, Training, Total demand, Capacity) and month headings label each cell."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline 'June needs 24 more staff hours' matches 216 demand vs 192 capacity in Jun ’27; the header says 'staff hours' and the footnote 'over capacity' matches the ↑ marker."
+        "evidence": "Headline's 'staff hours' matches the header; 'over capacity' matches the footnote."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a staff-hours table with months across and Site surveys, Installation, Training rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black numbers and row labels on white, blue bold '↑ 216' on white about 5:1, slate header text and grey footnote on white above 4.5:1."
+        "evidence": "Near-black row labels on white; grey headers above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by hairline rules only, no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on white cells."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers are near-black on white; the flagged 216 is blue on white at roughly 5.5:1."
       }
     }
   },
@@ -90,15 +90,70 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Columns are four monthly periods: Apr ’27, May ’27, Jun ’27, Jul ’27."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The corner header 'Resource · staff hours' states one measure and every row (surveys, installation, training, total, capacity) uses staff hours."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and Jun ’27 demand 216 is flagged with a blue ↑ as over capacity."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "Total demand row sums components in the same hours: 64, 136 and 216 match the rows above."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "Training shows a real 0 in Apr, while unknown Jul training is a dash explained by the note '— = not yet known', and the Jul total is withheld."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "Four periods and three resource categories."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: hours are printed digits such as 48, 72 and 112 in right-aligned month columns."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows divided by hairlines and heavier rules; no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numbers on white and blue ↑ 216 at about 5.9:1; grey footnote is still readable."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All hour values are near-black on white, and the blue 216 passes 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month columns (Apr ’27 to Jul ’27) head each number column, rows are named Site surveys, Installation, Training, Total demand, Capacity, and the footnote explains '—' and '↑'; the blue ↑ 216 is Jun total demand."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline 'June needs 24 more staff hours' matches 216 demand vs 192 capacity in Jun ’27; the header says 'staff hours' and the footnote 'over capacity' matches the ↑ marker."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black numbers and row labels on white, blue bold '↑ 216' on white about 5:1, slate header text and grey footnote on white above 4.5:1."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "house": {
-      "judgedHash": "sha256:ea31fdf93907eb354f20ea498387ed72fe33333a657d8c1a4cbed9c2614d2ff0",
-      "freshHash": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    }
-  }
+  ]
 }

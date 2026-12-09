@@ -9,7 +9,7 @@ export const cellSettings = {
   head: { style: "label", color: { var: "text2" }, alignV: "bottom" },
   body: { style: "body2", alignV: "top" },
   compact: { style: "caption", alignV: "top" },
-  missing: "—",
+  missing: "n/a",
 } as const
 
 export function cellText({

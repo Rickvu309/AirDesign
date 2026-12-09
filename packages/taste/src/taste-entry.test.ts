@@ -25,6 +25,7 @@ describe("the taste entry", () => {
       "hitsOf",
       "iconProblems",
       "lineProblems",
+      "markProblems",
       "needs",
       "newDeckTheme",
       "offeredStyles",

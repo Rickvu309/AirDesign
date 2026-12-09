@@ -23,7 +23,7 @@ export const highAvailabilityScenario: Scenario = {
     "Show how our checkout in AWS eu-west-1 keeps serving when availability zone eu-west-1a fails: a load balancer health-checks checkout servers in eu-west-1a and eu-west-1b, each writing to the RDS orders database across both zones, and the standby in eu-west-1b is promoted.",
   theme: "technical",
   script: highAvailability,
-  landed: (end) => texts(end, "high-availability").some((text) => /eu-west-1a\s+·\s+lost/.test(text)),
+  landed: (end) => texts(end, "high-availability").some((text) => /eu-west-1a\s+\(lost\)/.test(text)),
   wrong: (slide) => highAvailability(slide, { lost: "" }),
   reason: "tool",
 }

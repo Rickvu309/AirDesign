@@ -52,7 +52,7 @@ export const peerStrip = defineBlock({
   minimum: { w: "{sizing.peerStrip.minimum.w}", h: "{sizing.peerStrip.minimum.h}" },
   props: {
     title: filled("North hub leads in on-time dispatch"),
-    metric: filled("On-time dispatch (%) · Q3 2026"),
+    metric: filled("On-time dispatch (%), Q3 2026"),
     peers: { ...peerRows, type: `${peerRows.type}. Give 2 to 8 peers. ${advice}` },
     focus: filled("North hub"),
     benchmark: reference(92),
@@ -122,7 +122,7 @@ export const peerStrip = defineBlock({
             {
               key: "Benchmark",
               value: benchmark,
-              text: `${benchmarkName} · ${String(benchmark)}`,
+              text: `${benchmarkName}: ${String(benchmark)}`,
               emphasis: "default",
               mark: "Benchmark rule",
             },
@@ -130,7 +130,7 @@ export const peerStrip = defineBlock({
     const peerLabels: Annotation[] = ordered.map(([name, value], index) => ({
       key: `Peer: ${keys[index]!}`,
       value,
-      text: `${name} · ${String(value)}`,
+      text: `${name}: ${String(value)}`,
       emphasis: name === focus ? "emphasised" : "muted",
       mark: markName(value),
     }))

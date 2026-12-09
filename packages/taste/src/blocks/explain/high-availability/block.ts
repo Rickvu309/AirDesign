@@ -50,7 +50,7 @@ const links: readonly ZoneLink[] = [
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
 
-export const lostName = (zone: string) => `${zone} · lost`
+export const lostName = (zone: string) => `${zone} (lost)`
 
 function availability(
   elements: readonly Part[],
@@ -182,7 +182,7 @@ export const highAvailability = defineBlock({
           name: "High availability poster",
           title,
           note: "",
-          region: `${region.trim()} · normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          region: `${region.trim()}: normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
           group: elements.find((part) => zoneOf(part) !== "")!.layer.trim(),
           parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
           bands: zones.map(drawn),
@@ -246,7 +246,7 @@ export const highAvailability = defineBlock({
         kit.part(
           "boundary",
           {
-            name: `${region.trim()} · normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+            name: `${region.trim()}: normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
             outline: "zone",
             icon: "",
           },

@@ -1,14 +1,23 @@
 {
   "block": "state-machine",
-  "definition": "sha256:149058b9ff089453f895a92a422a297e7ce4e4ac9263ea38063df4d96b606e25",
+  "definition": "sha256:0f159165eb11719b9cfd81ca7ec5be8aa27e2c52f04ed21a1423c2b4f746e0c0",
   "checklist": "sha256:f938d2a8a4160687045ece5b7d80459f7e161a609ae50e2adc3aeb3c1cd84402",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {},
-  "answers": {},
+  "images": {
+    "house": "sha256:6a076122748f8164d6b9812cbcfa76fb0778cd57b6f615d317d70856a43ffa2d"
+  },
+  "answers": {
+    "house": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies one object—a Stripe card payment—and all five state boxes read as its named lifecycle states from entry to completion: Awaiting card (requires_payment_method), Authorized (requires_capture), Captured (succeeded), Refund pending (refund.pending), and Refunded (refund.succeeded)."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:149058b9ff089453f895a92a422a297e7ce4e4ac9263ea38063df4d96b606e25",
@@ -43,5 +52,12 @@
         }
       ]
     }
-  ]
+  ],
+  "decisions": {
+    "state-machine-one-lifecycle": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+    }
+  }
 }

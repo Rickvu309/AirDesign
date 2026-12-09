@@ -1,6 +1,6 @@
 {
   "block": "video",
-  "definition": "sha256:8e290fe4dfae765949d9479a75d3b3bd6059bcbfc56684684d6fb350825edb15",
+  "definition": "sha256:20228ab7e42152bc10b19153e0b0b0cfb15d0f9b5d9f93dcc85162005c57fe55",
   "checklist": "sha256:79aeeceb664dd6045167ea1d255901b2d7631b6a5e1b8229def4e860f159f151",
   "judge": {
     "vendor": "anthropic",
@@ -8,34 +8,72 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ed8a708344c8778b6df9789e00ec3fad92ec386622cdbd1d164b6ed53ac2a1a5"
+    "house": "sha256:f1f583209db41b745082e945bee72b39ce6c7e943fddd999a77c9a04a9bbdcb6"
   },
   "answers": {
     "house": {
       "video-titled": {
         "answer": "yes",
-        "evidence": "Live text under the frame says what the clip shows: \"NASA's recap of the Artemis II launch, from the crew walkout to liftoff\"."
+        "evidence": "Live caption under the frame reads 'NASA’s recap of the Artemis II launch, from the crew walkout to liftoff, with English captions (2:06)'."
       },
       "video-holds-without-playing": {
         "answer": "yes",
-        "evidence": "Without playback the slide still shows the caption, a poster of the four orange-suited crew walking out, and the length \"2:06\"."
+        "evidence": "Caption, a poster of the four orange-suited crew walking out under NASA logos, and the length '(2:06)' are all visible without playback."
       },
       "video-poster-is-evidence": {
         "answer": "yes",
-        "evidence": "The poster frame is the crew walkout itself (four astronauts in orange suits in front of the NASA building), not a black or title frame."
+        "evidence": "The poster is a live frame of the crew walkout in orange launch suits, a moment the caption says the clip covers."
       },
       "video-one-play-mark": {
         "answer": "yes",
-        "evidence": "A single dark circular play button sits at the frame's centre at chest height between two astronauts, clear of every face."
+        "evidence": "One dark circular play button sits at the centre of the frame, in the gap between the second and third astronauts, clear of all faces."
       },
       "video-own-aspect": {
         "answer": "yes",
-        "evidence": "The frame is about 1440×810 px, a 16:9 shape, and the people look naturally proportioned."
+        "evidence": "The frame is about 1440 by 810, a 16:9 shape, and the crew's proportions look natural, not stretched."
       },
       "video-captioned": {
         "answer": "yes",
-        "evidence": "The caption says the clip comes \"with English captions\"."
+        "evidence": "The caption states the clip comes 'with English captions'."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e290fe4dfae765949d9479a75d3b3bd6059bcbfc56684684d6fb350825edb15",
+      "checklist": "sha256:79aeeceb664dd6045167ea1d255901b2d7631b6a5e1b8229def4e860f159f151",
+      "images": {
+        "house": "sha256:ed8a708344c8778b6df9789e00ec3fad92ec386622cdbd1d164b6ed53ac2a1a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "video-titled": {
+            "answer": "yes",
+            "evidence": "Live text under the frame says what the clip shows: \"NASA's recap of the Artemis II launch, from the crew walkout to liftoff\"."
+          },
+          "video-holds-without-playing": {
+            "answer": "yes",
+            "evidence": "Without playback the slide still shows the caption, a poster of the four orange-suited crew walking out, and the length \"2:06\"."
+          },
+          "video-poster-is-evidence": {
+            "answer": "yes",
+            "evidence": "The poster frame is the crew walkout itself (four astronauts in orange suits in front of the NASA building), not a black or title frame."
+          },
+          "video-one-play-mark": {
+            "answer": "yes",
+            "evidence": "A single dark circular play button sits at the frame's centre at chest height between two astronauts, clear of every face."
+          },
+          "video-own-aspect": {
+            "answer": "yes",
+            "evidence": "The frame is about 1440×810 px, a 16:9 shape, and the people look naturally proportioned."
+          },
+          "video-captioned": {
+            "answer": "yes",
+            "evidence": "The caption says the clip comes \"with English captions\"."
+          }
+        }
+      }
+    }
+  ]
 }

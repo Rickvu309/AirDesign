@@ -1,0 +1,64 @@
+{
+  "block": "vendor-shortlist",
+  "definition": "sha256:a4d77bd6706788f4193143e96e8ca2025ee3fc1715ece5d719c739cbba3519a1",
+  "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0a39781f1f0627b1e7cf9850222fcea15f59d58817a712185bc6049f78fdff43"
+  },
+  "answers": {
+    "house": {
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags: the two light-grey vendor cards (Fenwick Payroll and Marsh Payroll) show plain bold footer lines (\"Preferred for pilot\" and \"Reserve finalist\") directly on the card background with no pill, border, or container fill."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: each card ends with unstyled bold text (\"Preferred for pilot\" on Fenwick Payroll, \"Reserve finalist\" on Marsh Payroll) flush-left on the light-grey card surface rather than a boxed or pill-shaped tag."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: vendor recommendations appear as plain bold bottom lines (\"Preferred for pilot\" and \"Reserve finalist\") under the Strengths and Concerns bullet lists, alongside blue circular score markers (4 / 4 and 2 / 4)."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: there are no filled or outlined tag pills—both \"Preferred for pilot\" and \"Reserve finalist\" sit directly on the uniform pale-grey card fill in the same dark bold type as the headings."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the slide has no tag components with separate tag fills, instead placing dark bold verdict text (\"Preferred for pilot\" and \"Reserve finalist\") straight onto the light-grey vendor card backgrounds."
+      }
+    }
+  },
+  "decisions": {
+    "tag-short": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "tag-one-line": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "tag-status-phrase": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "tag-visible-meaning": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "tag-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    }
+  }
+}

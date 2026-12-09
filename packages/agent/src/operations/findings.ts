@@ -3,6 +3,7 @@ import {
   block,
   BlockPropertyError,
   brandProblems,
+  markProblems,
   placeholderProblems,
   problemRules,
   variablesOf,
@@ -47,6 +48,8 @@ const worstFirst = [
   "icon-off-style",
   "figure-label-hidden",
   "figure-slabs",
+  "em-dash",
+  "middle-dot",
 ]
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
@@ -58,13 +61,14 @@ const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
-const ownChecks = "placeholder text, icons, figures, and colours, type sizes and fonts off the deck's own"
+const ownChecks =
+  "placeholder text, icons, figures, em dashes and middle dots, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 
 const themed = ["fills", "strokes", "text", "radius"] as const
 
-function offTheme(view: doom.Doom, layers: readonly doom.NodeId[]): readonly Problem[] {
+function ownChoices(view: doom.Doom, layers: readonly doom.NodeId[]): readonly Problem[] {
   const writes = layers.flatMap((node) =>
     themed.flatMap((prop) => {
       const value = doom.propOf(view.nodes.get(node), prop)
@@ -72,7 +76,10 @@ function offTheme(view: doom.Doom, layers: readonly doom.NodeId[]): readonly Pro
     }),
   )
   const { theme, size, values } = doom.deckOf(view)
-  return worded(view, doom.themeProblems(view, writes, variablesOf(theme, size, values)))
+  return worded(view, [
+    ...doom.themeProblems(view, writes, variablesOf(theme, size, values)),
+    ...markProblems(view, writes),
+  ])
 }
 
 type Scope = {
@@ -98,7 +105,7 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
   ]
   const found = [
     ...laid.problems,
-    ...offTheme(view, layers),
+    ...ownChoices(view, layers),
     ...worded(view, shaped),
     ...(deck === undefined ? [] : worded(view, brandProblems(view))),
   ]

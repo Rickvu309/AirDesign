@@ -58,7 +58,7 @@ export const label = definePart({
       "table heading": { style: "label", color: { var: "text2" }, alignV: "bottom", fill: true },
       "table stub": { style: "body2", fill: true },
     },
-    missing: "—",
+    missing: "n/a",
     gap: "{part.label.gap}",
     onAccent: { var: "background" },
     backdrop: "{part.label.backdrop}",

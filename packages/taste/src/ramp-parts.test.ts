@@ -40,7 +40,7 @@ describe("the heat cell", () => {
             const bound = doom.propOf(cell.stored, "bound") ?? {}
             if (fill === "missing") {
               expect(fillOf(cell.stored), label).toMatchObject({ color: { var: "background" } })
-              expect(doom.propOf(cell.stored, "text")?.chars, label).toBe(value === "" ? "—" : value)
+              expect(doom.propOf(cell.stored, "text")?.chars, label).toBe(value === "" ? "n/a" : value)
             } else {
               expect(bound["fills.0.color"], label).toBe(`part.heat-cell.${fill.replace(" ", ".")}`)
               if (value !== "")

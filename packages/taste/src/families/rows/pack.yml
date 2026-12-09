@@ -21,6 +21,6 @@ door:
     rows-layout.ts: [RowsInput, RowsLink, rowsLayout]
     rows-order.ts: [dropAdvice, orderAdvice, reorderable, shortLabels]
     rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
-    rows-view.ts: [fittingKey, keyLines, protocolKey, rowsView, wholeEntries]
+    rows-view.ts: [fittingKey, keyLines, keySeparator, protocolKey, rowsView, wholeEntries]
   testing.ts:
     dark-marks.ts: [darkMarks]

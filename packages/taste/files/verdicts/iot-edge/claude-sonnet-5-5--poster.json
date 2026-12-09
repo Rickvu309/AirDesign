@@ -1,7 +1,7 @@
 {
   "block": "iot-edge",
   "variant": "poster",
-  "definition": "sha256:485209ffa44c3c756bff21a963b4045549c32459b9066e77903a590e3ee67ef2",
+  "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
   "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
   "judge": {
     "vendor": "anthropic",
@@ -9,74 +9,152 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:93f767292c1289f2f16bcaac3c787399837c996cb6aec252ca029e5016f1a741"
+    "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
   },
   "answers": {
     "house": {
       "iot-edge-device-fan-in": {
         "answer": "yes",
-        "evidence": "Three device groups (Vibration, Temperature, Pressure sensors) feed the Line 3 gateway via steps 1, 2 and 3."
+        "evidence": "Vibration, Temperature and Pressure sensor groups each have an arrow (1, 2, 3) into the single Line 3 gateway."
       },
       "iot-edge-edge-cloud-zones": {
         "answer": "yes",
-        "evidence": "Four dashed stages in order: Devices, Plant edge, Cloud ingestion, Cloud destinations."
+        "evidence": "Four dashed stages run left to right: Devices, Plant edge, Cloud ingestion, Cloud destinations, with the gateway alone in Plant edge and AWS IoT Core on the cloud side."
       },
       "iot-edge-buffer-location": {
         "answer": "yes",
-        "evidence": "The highlighted gateway card reads 'GATEWAY · GREENGRASS · 24-hour reading buffer' before step 4's uplink."
+        "evidence": "The Line 3 gateway card, in Plant edge before the uplink, reads '24-hour reading buffer'."
       },
       "iot-edge-link-protocol-roles": {
         "answer": "yes",
-        "evidence": "Steps text: 'over Modbus' for 1 to 3 and 'Uploads batches over MQTT (publish and subscribe)' for step 4."
+        "evidence": "Steps 1 to 3 say 'over Modbus' for devices to gateway and step 4 'Uploads batches over MQTT' for the uplink to AWS IoT Core."
       },
       "iot-edge-focus": {
         "answer": "yes",
-        "evidence": "Title and numbered path follow readings from sensors via the gateway and AWS IoT Core to three destinations."
+        "evidence": "Title and arrows follow the readings from sensors through the gateway to IoT Core and three destinations; no management route is drawn."
       },
       "iot-edge-notation-key": {
         "answer": "yes",
-        "evidence": "Key row covers heavy outline, Part, Stage and numbered link arrow, with a Steps list for the numbers."
+        "evidence": "Key explains the heavy blue outline for the edge gateway, grey Part tile, dashed Stage and numbered link step, and Steps 1 to 7 define the numbers."
       },
       "iot-edge-step-order": {
         "answer": "yes",
-        "evidence": "Numbers 1 to 3 go devices into gateway, 4 to AWS IoT Core, then 5, 6 and 7 to Timestream, Redshift and Lambda."
+        "evidence": "Steps 1 to 3 are device uploads, 4 is gateway to IoT Core, and 5 to 7 are the cloud destinations, matching telemetry flow."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbered badges sit directly on each arrow and map to the Steps list."
+        "evidence": "Each card has a bold name and numbered circles on each arrow tie to Steps text such as '5 Writes recent readings'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Steps wording such as 'Sends vibration readings' matches card names like Vibration sensors."
+        "evidence": "Title's 'readings' matches 'Sends vibration readings' in Steps and the gateway's 'reading buffer'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four dashed stage frames with grey tiles, and black numbered circles sitting on the arrows."
+        "evidence": "No horizontal bars: service cards in four dashed stages."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "MQTT is glossed as publish and subscribe in step 4; other terms are product names."
+        "evidence": "MQTT is expanded in Steps as '(publish and subscribe)'; other names are product names like AWS IoT Core."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on near-black circles; Steps text is dark on white."
+        "evidence": "Dark text on light grey cards, white digits on near-black circles, dark text on the light blue gateway."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bar: a key row of four samples plus a numbered Steps list."
+        "evidence": "No stack: the key is a row of four marks plus a numbered Steps list."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key row and Steps list have no enclosing box."
+        "evidence": "Key row and Steps list sit freely under the diagram with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Samples have distinct forms: heavy blue box, grey tile, dashed frame, arrow."
+        "evidence": "Entries differ by shape: heavy blue-outlined tile, plain grey tile, dashed outline, arrow; each has a text label."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key row and Steps lines such as 'Sends pressure readings over Modbus' are dark navy on white."
+        "evidence": "Near-black key and step text on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:485209ffa44c3c756bff21a963b4045549c32459b9066e77903a590e3ee67ef2",
+      "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+      "images": {
+        "house": "sha256:93f767292c1289f2f16bcaac3c787399837c996cb6aec252ca029e5016f1a741"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Three device groups (Vibration, Temperature, Pressure sensors) feed the Line 3 gateway via steps 1, 2 and 3."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Four dashed stages in order: Devices, Plant edge, Cloud ingestion, Cloud destinations."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The highlighted gateway card reads 'GATEWAY · GREENGRASS · 24-hour reading buffer' before step 4's uplink."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps text: 'over Modbus' for 1 to 3 and 'Uploads batches over MQTT (publish and subscribe)' for step 4."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "Title and numbered path follow readings from sensors via the gateway and AWS IoT Core to three destinations."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "Key row covers heavy outline, Part, Stage and numbered link arrow, with a Steps list for the numbers."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1 to 3 go devices into gateway, 4 to AWS IoT Core, then 5, 6 and 7 to Timestream, Redshift and Lambda."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered badges sit directly on each arrow and map to the Steps list."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps wording such as 'Sends vibration readings' matches card names like Vibration sensors."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four dashed stage frames with grey tiles, and black numbered circles sitting on the arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MQTT is glossed as publish and subscribe in step 4; other terms are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on near-black circles; Steps text is dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar: a key row of four samples plus a numbered Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row and Steps list have no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Samples have distinct forms: heavy blue box, grey tile, dashed frame, arrow."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key row and Steps lines such as 'Sends pressure readings over Modbus' are dark navy on white."
+          }
+        }
+      }
+    }
+  ]
 }

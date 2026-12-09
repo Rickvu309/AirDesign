@@ -1,7 +1,7 @@
 {
   "block": "comparison",
   "variant": "versus",
-  "definition": "sha256:e941fa11eb0bf7e79634799bfbd338d3eeb8d4a3c989bb7554bb28fab1587caf",
+  "definition": "sha256:1ab1ca1f62a695fc8e0db4f77736c3100c96701a3d9aade7b312803ef2aa82d2",
   "checklist": "sha256:d395f9ee1fba009ee5d9b9267afdfc7674198c67e184e58f2305ac30c083924e",
   "judge": {
     "vendor": "anthropic",
@@ -9,74 +9,152 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:a38635222c4ec17a925f529558713d21404de556c37f359cd021210c5f54a21a"
+    "house": "sha256:52d3280bb0948bc2780c8e76a74a910a58c29649446c13c486652f11122df7d4"
   },
   "answers": {
     "house": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects only: Branch dispatch on the left and Shared dispatch on the right, joined by a 'vs' marker."
+        "evidence": "Two subjects sit side by side: 'Current: branch dispatch' and 'Proposed: shared dispatch'."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column above its bullets."
+        "evidence": "Each column opens with a bold heading above its bullets that names its subject."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Each row pairs counterparts: overnight vs as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+        "evidence": "Both columns run on assignment timing, queue and urgent calls, e.g. 'Each branch uses its own queue' faces 'All branches use a shared queue'."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Both sides are columns on one grid with equal widths and rows at the same heights, not separate cards."
+        "evidence": "Both columns share one grid with the same heading height and the same three bullet rows aligned across, split by a central 'vs'."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a rule, a heading and three bullets in the same order; neither has an extra box."
+        "evidence": "Each column has a top rule, a heading and three bullets, with no extra box or picture in either."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Both headings sit at y about 407 and both rules at y about 353, so the first bullets start level at y about 476."
+        "evidence": "Both headings sit at the same height below the rule, and the first bullets start level on the same line."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the Proposed column has the blue top rule; the Current column has a thin grey rule."
+        "evidence": "Only the proposed column has a blue top rule; the current column's rule is thin light grey."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch on the right, and both headings name their state."
+        "evidence": "The current state is left with the heading 'Current: branch dispatch' and the proposed state is right with 'Proposed: shared dispatch', split by a 'vs' marker."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headings on white; the grey 'vs' mark is dark slate and bold, still above 4.5:1."
+        "evidence": "The bold near-black title 'Shared dispatch would assign jobs as calls arrive' and the column headings are on white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet is a subject plus present-tense verb clause, e.g. 'Branches assign jobs overnight' and 'One team assigns jobs as calls arrive'."
+        "evidence": "Every bullet is a short subject-verb-object clause, such as 'Branches assign jobs overnight' and 'One team assigns jobs as calls arrive'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered list: the three points per side are dot-bulleted contrasts such as 'Branches assign jobs overnight', not a ranked sequence."
+        "evidence": "The ordered-list condition is absent: each column is an unordered list of three round-dot bullets, such as 'Each branch uses its own queue', whose order carries no sequence or rank."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Points are unordered and carried by round bullet dots in both columns."
+        "evidence": "Items have no sequence or priority and use round bullet dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each bullet list is introduced by a bold state heading (Current / Proposed) directly above."
+        "evidence": "Each list is introduced by its bold heading, 'Current: branch dispatch' or 'Proposed: shared dispatch'."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each bullet stops on its final word, e.g. 'Each branch uses its own queue' and 'Urgent calls go to the next free crew'."
+        "evidence": "Every bullet ends on its last word of text, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew', with the line finishing cleanly after the final noun."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Items carry plain round bullets rather than icons, so there are no icon changes."
+        "evidence": "No icon-led list: items use plain dot bullets, identical in both columns."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on white background in both columns."
+        "evidence": "Near-black bullet text on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:e941fa11eb0bf7e79634799bfbd338d3eeb8d4a3c989bb7554bb28fab1587caf",
+      "checklist": "sha256:d395f9ee1fba009ee5d9b9267afdfc7674198c67e184e58f2305ac30c083924e",
+      "images": {
+        "house": "sha256:a38635222c4ec17a925f529558713d21404de556c37f359cd021210c5f54a21a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects only: Branch dispatch on the left and Shared dispatch on the right, joined by a 'vs' marker."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column above its bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Each row pairs counterparts: overnight vs as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Both sides are columns on one grid with equal widths and rows at the same heights, not separate cards."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns have a rule, a heading and three bullets in the same order; neither has an extra box."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both headings sit at y about 407 and both rules at y about 353, so the first bullets start level at y about 476."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the Proposed column has the blue top rule; the Current column has a thin grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch on the right, and both headings name their state."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold headings on white; the grey 'vs' mark is dark slate and bold, still above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet is a subject plus present-tense verb clause, e.g. 'Branches assign jobs overnight' and 'One team assigns jobs as calls arrive'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: the three points per side are dot-bulleted contrasts such as 'Branches assign jobs overnight', not a ranked sequence."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Points are unordered and carried by round bullet dots in both columns."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bullet list is introduced by a bold state heading (Current / Proposed) directly above."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet stops on its final word, e.g. 'Each branch uses its own queue' and 'Urgent calls go to the next free crew'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items carry plain round bullets rather than icons, so there are no icon changes."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white background in both columns."
+          }
+        }
+      }
+    }
+  ]
 }

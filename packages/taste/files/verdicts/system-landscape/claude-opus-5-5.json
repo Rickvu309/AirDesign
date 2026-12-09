@@ -1,6 +1,6 @@
 {
   "block": "system-landscape",
-  "definition": "sha256:76e7d7d18f96f3930bcfd6ae065e4fe7a14e636af92922a29bc5673cf7d01656",
+  "definition": "sha256:cff0d2eeb037dddfeb74a0457e16a9632008426c2b0db635f6b7512ed78ee712",
   "checklist": "sha256:450c64789d3077e890b64df30033992b46eccbc5b8385f2984d10359d656e7b5",
   "judge": {
     "vendor": "anthropic",
@@ -8,90 +8,184 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:bbab5fbeeea87f2b2cb82caab9e887213098d90354790c83015c36346b65c3d8"
+    "house": "sha256:1a106e4f3ef2b8dd6dab6234fbd60649bc5ae4b92a033148815c125cf065c45c"
   },
   "answers": {
     "house": {
       "system-landscape-estate-scope": {
         "answer": "yes",
-        "evidence": "The title names 'Northwind Freight system landscape'. Six identical SOFTWARE SYSTEM cards sit two per domain across Sales, Operations and Finance."
+        "evidence": "Title names 'Northwind Freight system landscape', and Sales, Operations and Finance each hold two same-sized system cards side by side."
       },
       "system-landscape-whole-systems": {
         "answer": "yes",
-        "evidence": "Each card is a whole system, such as Customer portal, Shipment tracker or General ledger, with no internal containers or services drawn inside."
+        "evidence": "All six cards are typed 'SOFTWARE SYSTEM' (Customer portal, Quote engine, Shipment tracker, Warehouse system, Billing system, General ledger) with no internal containers drawn."
       },
       "system-landscape-domain-peers": {
         "answer": "yes",
-        "evidence": "Three dashed peer frames name business domains (Sales, Operations, Finance), and each system sits inside one, for example Billing system in Finance."
+        "evidence": "Three dashed frames labelled Sales, Operations and Finance (keyed 'business domain') each enclose their two systems."
       },
       "system-landscape-ownership": {
         "answer": "yes",
-        "evidence": "Every card states an owner, for example 'Owner: Digital team', 'Owner: Stock team' and 'Owner: Finance team'."
+        "evidence": "Every card ends with an explicit owner line, e.g. 'Owner: Digital team', 'Owner: Stock team', 'Owner: Finance team'."
       },
       "system-landscape-cross-domain-flow": {
         "answer": "yes",
-        "evidence": "Labelled arrows cross domains: 'Sends bookings HTTPS' (Sales to Operations) and 'Sends deliveries Kafka' (Shipment tracker to Billing system)."
+        "evidence": "Arrows cross domain frames with labels such as 'Sends deliveries Kafka' from Shipment tracker (Operations) to Billing system (Finance)."
       },
       "system-landscape-key": {
         "answer": "yes",
-        "evidence": "The key explains the dashed frame (business domain), the icon (main technology), the arrow (flow), the bold word (protocol) and each protocol name. Nothing labelled in place is repeated."
+        "evidence": "Key explains the dashed frame (business domain), icon (main technology), arrow (flow) and bold protocol word, and spells out HTTPS, Kafka and SFTP."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All six cards have a bold name, such as Quote engine and Warehouse system."
+        "evidence": "Each card has a bold name such as Quote engine or General ledger."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Every card opens with the type line 'SOFTWARE SYSTEM'."
+        "evidence": "Every card is headed 'SOFTWARE SYSTEM' in capitals above its name."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Each card has a one-line duty, such as 'Takes bookings', 'Plans picking' or 'Books revenue'."
+        "evidence": "Each card has a short duty line: Takes bookings, Prices quotes, Tracks shipments, Plans picking, Issues invoices, Books revenue."
       },
       "node-technology": {
         "answer": "n/a",
-        "evidence": "There are no containers or components: every node is typed 'SOFTWARE SYSTEM' in this landscape view."
+        "evidence": "No containers or components: all six nodes are software systems, with technology only hinted by icons."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The only meaningful border, the dashed domain frame, is explained in the key as 'Dashed frame: business domain'. All system cards share one shape."
+        "evidence": "The only border carrying meaning is the dashed domain frame, which the key defines as 'business domain'."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "All six system cards use the same pale lavender fill, so colour is applied consistently across nodes."
+        "evidence": "All six system cards share one pale blue fill, so colour is applied uniformly to the single node type."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The card text is near-black on pale lavender, well above 4.5:1."
+        "evidence": "Card text is near-black on pale blue, e.g. 'Owner: Pricing team', well above 4.5:1."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The title gives the type and scope: 'Northwind Freight system landscape'."
+        "evidence": "Title begins 'Northwind Freight system landscape', naming the landscape diagram type and the company estate."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title is on white."
+        "evidence": "The centred headline 'Northwind Freight system landscape: Billing waits on the shipment tracker' runs in large bold dark navy over white, above the three domain frames."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each flow label sits on its own arrow in the gap between frames, for example 'Sends stock values SFTP' between Warehouse system and General ledger."
+        "evidence": "Each flow label is centred in a break on its own arrow, e.g. 'Sends stock values SFTP' between Warehouse system and General ledger."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The flow labels reuse card terms: 'Sends quotes' for Quote engine and 'Sends bookings' for 'Takes bookings'. The title's 'shipment tracker' matches the card."
+        "evidence": "Title's 'Billing' and 'shipment tracker' match the card names 'Billing system' and 'Shipment tracker'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars: the slide is three domain frames of system cards with arrows."
+        "evidence": "No horizontal bars: three dashed domain frames with system cards and flow arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The key spells out each short form used on the arrows: 'HTTPS: secure web' and 'SFTP: secure file transfer'."
+        "evidence": "The only abbreviations, HTTPS and SFTP, are spelled out in the key as secure web and secure file transfer."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The flow labels are dark text with bold black protocols on white."
+        "evidence": "Arrow labels are near-black on white with bold protocols; domain names Sales, Operations, Finance are bold mid-grey on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:76e7d7d18f96f3930bcfd6ae065e4fe7a14e636af92922a29bc5673cf7d01656",
+      "checklist": "sha256:450c64789d3077e890b64df30033992b46eccbc5b8385f2984d10359d656e7b5",
+      "images": {
+        "house": "sha256:bbab5fbeeea87f2b2cb82caab9e887213098d90354790c83015c36346b65c3d8"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "system-landscape-estate-scope": {
+            "answer": "yes",
+            "evidence": "The title names 'Northwind Freight system landscape'. Six identical SOFTWARE SYSTEM cards sit two per domain across Sales, Operations and Finance."
+          },
+          "system-landscape-whole-systems": {
+            "answer": "yes",
+            "evidence": "Each card is a whole system, such as Customer portal, Shipment tracker or General ledger, with no internal containers or services drawn inside."
+          },
+          "system-landscape-domain-peers": {
+            "answer": "yes",
+            "evidence": "Three dashed peer frames name business domains (Sales, Operations, Finance), and each system sits inside one, for example Billing system in Finance."
+          },
+          "system-landscape-ownership": {
+            "answer": "yes",
+            "evidence": "Every card states an owner, for example 'Owner: Digital team', 'Owner: Stock team' and 'Owner: Finance team'."
+          },
+          "system-landscape-cross-domain-flow": {
+            "answer": "yes",
+            "evidence": "Labelled arrows cross domains: 'Sends bookings HTTPS' (Sales to Operations) and 'Sends deliveries Kafka' (Shipment tracker to Billing system)."
+          },
+          "system-landscape-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed frame (business domain), the icon (main technology), the arrow (flow), the bold word (protocol) and each protocol name. Nothing labelled in place is repeated."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six cards have a bold name, such as Quote engine and Warehouse system."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Every card opens with the type line 'SOFTWARE SYSTEM'."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each card has a one-line duty, such as 'Takes bookings', 'Plans picking' or 'Books revenue'."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no containers or components: every node is typed 'SOFTWARE SYSTEM' in this landscape view."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The only meaningful border, the dashed domain frame, is explained in the key as 'Dashed frame: business domain'. All system cards share one shape."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All six system cards use the same pale lavender fill, so colour is applied consistently across nodes."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The card text is near-black on pale lavender, well above 4.5:1."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title gives the type and scope: 'Northwind Freight system landscape'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title is on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each flow label sits on its own arrow in the gap between frames, for example 'Sends stock values SFTP' between Warehouse system and General ledger."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The flow labels reuse card terms: 'Sends quotes' for Quote engine and 'Sends bookings' for 'Takes bookings'. The title's 'shipment tracker' matches the card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars: the slide is three domain frames of system cards with arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key spells out each short form used on the arrows: 'HTTPS: secure web' and 'SFTP: secure file transfer'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The flow labels are dark text with bold black protocols on white."
+          }
+        }
+      }
+    }
+  ]
 }

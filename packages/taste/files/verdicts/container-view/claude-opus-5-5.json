@@ -1,6 +1,6 @@
 {
   "block": "container-view",
-  "definition": "sha256:304b652ddb97ba475a823674a1ffe699efe5d532cd04a5077e45a3891bbd1154",
+  "definition": "sha256:88ed3af9120c3cdf9826ba40773bbdae4131989a8538cbccaeb9d1e5ef9510d5",
   "checklist": "sha256:66dc4dcccb24de89b742c6eee8b776008ac911f6a77b9ad7b1fcec05a77d58d3",
   "judge": {
     "vendor": "anthropic",
@@ -8,102 +8,208 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d70d2bed43f320aa93dc63210ac1f90c99cbf488677143ade0c098cb2c308f6c"
+    "house": "sha256:c3ed838966840a2f5b27142adcb73864229fdf7f32f3a00300b8d3aa55ed4eaa"
   },
   "answers": {
     "house": {
       "container-view-one-system": {
         "answer": "yes",
-        "evidence": "A dashed frame named 'Trailwatch' encloses Ranger app, Closure service, Alert worker and Closure store."
+        "evidence": "One dashed frame labelled 'Trailwatch' encloses Ranger app, Closure service, Alert worker and Closure store."
       },
       "container-view-container-level": {
         "answer": "yes",
-        "evidence": "Enclosed cards are a web app, a service, a worker and a database, each a single opaque card."
+        "evidence": "The enclosed cards are a React web app, two Go processes and a MySQL database, each shown as a single opaque card."
       },
       "container-view-external-context": {
         "answer": "yes",
-        "evidence": "Persons Ranger and Dispatcher sit above the frame and systems Identity service and Email relay sit right, each linked to the container they use."
+        "evidence": "Persons Ranger and Dispatcher sit above the frame and systems Identity service and Email relay to its right, each with an arrow to the container it uses or that uses it."
       },
       "container-view-technology": {
         "answer": "yes",
-        "evidence": "Cards state REACT, GO, GO and MYSQL in their type line."
+        "evidence": "Every enclosed card names its technology: REACT, GO, GO, MYSQL."
       },
       "container-view-protocol": {
         "answer": "yes",
-        "evidence": "Container links read 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
+        "evidence": "Container-to-container links read 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
       },
       "container-view-no-layers": {
         "answer": "yes",
-        "evidence": "Containers are placed in a 2×2 grid inside the system frame with no layer bands."
+        "evidence": "Cards are placed in a simple two-by-two grid inside the frame with no horizontal layer bands."
       },
       "container-view-scope-title": {
         "answer": "yes",
-        "evidence": "Title begins 'Trailwatch container diagram'."
+        "evidence": "Title starts 'Trailwatch container diagram', giving type and system."
       },
       "container-view-type-and-role": {
         "answer": "yes",
-        "evidence": "Each card gives a type (PERSON, WEB APP, SERVICE, WORKER, DATABASE, SOFTWARE SYSTEM) and a role like 'Routes crews'."
+        "evidence": "Cards carry kind labels like 'PERSON', 'WORKER, GO', 'SOFTWARE SYSTEM' plus role lines such as 'Routes crews' or 'Sends alerts'."
       },
       "container-view-key": {
         "answer": "yes",
-        "evidence": "Key explains dashed frame, tinted vs plain cards, arrow, bold protocol and each protocol name."
+        "evidence": "The key explains the dashed system frame, tinted container cards, plain outside cards, call arrows, bold protocol words, and glosses each protocol."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Bold names on all eight cards, e.g. Dispatcher, Alert worker, Email relay."
+        "evidence": "Every card has a bold name, e.g. Ranger, Dispatcher, Closure service, Email relay."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Type is the first line of every card, e.g. 'WORKER · GO'."
+        "evidence": "Each card states its kind in caps (PERSON, WEB APP, SERVICE, WORKER, DATABASE, SOFTWARE SYSTEM), and the key ties tinted cards to 'container'."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Each card has a duty line: Patrols park, Accepts closures, Holds closures, Sends alerts."
+        "evidence": "Each card has a short duty line, e.g. 'Patrols park', 'Holds closures', 'Checks logins'."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Containers name React, Go and MySQL."
+        "evidence": "Each container lists its technology after its kind: REACT, GO, GO, MYSQL."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The dashed system frame and tinted/plain card styles are decoded in the key."
+        "evidence": "The dashed system frame and the tinted vs plain card fills are decoded in the key line."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "All four containers share the pale blue tint; all people and external systems are plain grey."
+        "evidence": "All four containers share the pale blue tint, and persons and external systems all use the plain grey fill."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "'WORKER · GO Alert worker Saves closures' and the other Trailwatch cards are black on pale blue; PERSON and SOFTWARE SYSTEM cards are black on light grey."
+        "evidence": "Black card text sits on pale blue and pale grey fills."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each relationship label sits on its arrow, e.g. 'Sends alerts SMTP' to Email relay."
+        "evidence": "Each relationship label sits on its own arrow, e.g. 'Sends alerts SMTP' between Alert worker and Email relay."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'saves every closure' in the title matches Alert worker 'Saves closures' and the 'Saves closures SQL' link."
+        "evidence": "Arrow labels reuse card terms, e.g. 'Logs closures' on the Ranger arrow and as the Ranger app duty line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the view is a dashed Trailwatch frame holding four tinted container cards, with two people above and two external systems to the right."
+        "evidence": "No horizontal bars: this is a C4 container diagram of eight cards and arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "HTTPS, HTTP, SQL and SMTP are all defined in the key's second line."
+        "evidence": "HTTPS, HTTP, SQL and SMTP are all glossed in the second key line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Relationship labels such as 'Checks logins OpenID Connect' and 'Sends alerts SMTP' are black on the white gaps between cards."
+        "evidence": "Relationship labels are black on white with bold protocol words."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Title names the diagram type (container diagram) and system (Trailwatch)."
+        "evidence": "The title names 'Trailwatch container diagram', giving type and scope."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Trailwatch container diagram · One worker saves every closure' is bold black text on white above the person cards."
+        "evidence": "The heading about one worker saving every closure sits in dark navy semibold in the white gap just above the Ranger and Dispatcher person cards."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:304b652ddb97ba475a823674a1ffe699efe5d532cd04a5077e45a3891bbd1154",
+      "checklist": "sha256:66dc4dcccb24de89b742c6eee8b776008ac911f6a77b9ad7b1fcec05a77d58d3",
+      "images": {
+        "house": "sha256:d70d2bed43f320aa93dc63210ac1f90c99cbf488677143ade0c098cb2c308f6c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "container-view-one-system": {
+            "answer": "yes",
+            "evidence": "A dashed frame named 'Trailwatch' encloses Ranger app, Closure service, Alert worker and Closure store."
+          },
+          "container-view-container-level": {
+            "answer": "yes",
+            "evidence": "Enclosed cards are a web app, a service, a worker and a database, each a single opaque card."
+          },
+          "container-view-external-context": {
+            "answer": "yes",
+            "evidence": "Persons Ranger and Dispatcher sit above the frame and systems Identity service and Email relay sit right, each linked to the container they use."
+          },
+          "container-view-technology": {
+            "answer": "yes",
+            "evidence": "Cards state REACT, GO, GO and MYSQL in their type line."
+          },
+          "container-view-protocol": {
+            "answer": "yes",
+            "evidence": "Container links read 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
+          },
+          "container-view-no-layers": {
+            "answer": "yes",
+            "evidence": "Containers are placed in a 2×2 grid inside the system frame with no layer bands."
+          },
+          "container-view-scope-title": {
+            "answer": "yes",
+            "evidence": "Title begins 'Trailwatch container diagram'."
+          },
+          "container-view-type-and-role": {
+            "answer": "yes",
+            "evidence": "Each card gives a type (PERSON, WEB APP, SERVICE, WORKER, DATABASE, SOFTWARE SYSTEM) and a role like 'Routes crews'."
+          },
+          "container-view-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed frame, tinted vs plain cards, arrow, bold protocol and each protocol name."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names on all eight cards, e.g. Dispatcher, Alert worker, Email relay."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Type is the first line of every card, e.g. 'WORKER · GO'."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each card has a duty line: Patrols park, Accepts closures, Holds closures, Sends alerts."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Containers name React, Go and MySQL."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The dashed system frame and tinted/plain card styles are decoded in the key."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All four containers share the pale blue tint; all people and external systems are plain grey."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "'WORKER · GO Alert worker Saves closures' and the other Trailwatch cards are black on pale blue; PERSON and SOFTWARE SYSTEM cards are black on light grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each relationship label sits on its arrow, e.g. 'Sends alerts SMTP' to Email relay."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'saves every closure' in the title matches Alert worker 'Saves closures' and the 'Saves closures SQL' link."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the view is a dashed Trailwatch frame holding four tinted container cards, with two people above and two external systems to the right."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS, HTTP, SQL and SMTP are all defined in the key's second line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Relationship labels such as 'Checks logins OpenID Connect' and 'Sends alerts SMTP' are black on the white gaps between cards."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Title names the diagram type (container diagram) and system (Trailwatch)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Trailwatch container diagram · One worker saves every closure' is bold black text on white above the person cards."
+          }
+        }
+      }
+    }
+  ]
 }
