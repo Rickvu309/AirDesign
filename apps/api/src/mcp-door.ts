@@ -38,6 +38,7 @@ export async function answeredAtMcpDoor({ req, res, body, options }: Asked): Pro
   if (!opensInstallPage(req)) return false
   await body()
   res.setHeader("vary", "accept, authorization")
+  res.setHeader("cache-control", "no-store")
   redirect(res, options.siteOrigin + installPagePath)
   return true
 }

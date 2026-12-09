@@ -64,6 +64,7 @@ it("sends a browser or web fetcher that opens the MCP address to the install pag
     expect(opened.status, String(accept)).toBe(302)
     expect(opened.headers.get("location")).toBe("https://site.example/mcp")
     expect(opened.headers.get("vary")).toBe("accept, authorization")
+    expect(opened.headers.get("cache-control")).toBe("no-store")
   }
 })
 
