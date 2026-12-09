@@ -62,7 +62,7 @@ const pairs = (raw: unknown): raw is readonly (readonly [doom.NodeId, unknown])[
 function readPress(raw: unknown): KeptPress | undefined {
   if (typeof raw !== "object" || raw === null) return undefined
   const { since, owned, measuredIn, lines } = raw as Partial<Record<keyof KeptPress, unknown>>
-  if (typeof since !== "number" || !Number.isSafeInteger(since) || !Array.isArray(owned)) return undefined
+  if (typeof since !== "number" || !Number.isSafeInteger(since) || since < 0 || !Array.isArray(owned)) return undefined
   if (!owned.every((once) => typeof once === "string") || !pairs(measuredIn) || !pairs(lines)) return undefined
   const frames = measuredIn as readonly (readonly [doom.NodeId, doom.NodeId | null])[]
   if (!frames.every(([, frame]) => frame === null || typeof frame === "string")) return undefined
