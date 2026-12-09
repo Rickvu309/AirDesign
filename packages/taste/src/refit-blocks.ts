@@ -27,12 +27,13 @@ export const refitBlocks: doom.Refit = (before, writes, after) => {
     if (origin === undefined || was === undefined || now === undefined || !doom.onDeck(after.nodes, id)) return []
     if (unloadedBlocks([origin.block]).length > 0) return []
     const sized = definitionNamed(origin.block)?.fitHeight === true
-    if (sized ? was.w === now.w && was.h === now.h : was.h === now.h) return []
+    const tall = was.h !== now.h
+    if (!tall && (was.w === now.w || (!sized && doom.propOf(node, "sizing")?.h === "hug"))) return []
     if (writes.some((write) => write.node === id && write.prop === "origin")) return []
     if (doom.descendantsOf(after, id).some((each) => touched.has(each.id))) return []
     try {
       const base = drawnAt(origin, doom.deckOf(before), sized ? was : roomOfLayer(before.nodes.get(id)))
-      const next = drawnAt(origin, doom.deckOf(after), now)
+      const next = drawnAt(origin, doom.deckOf(after), sized || tall ? now : roomOfLayer(node))
       return sized || base.fills || next.fills ? [{ op: "rebuild", target: id, base: base.tree, next: next.tree }] : []
     } catch (error) {
       if (error instanceof BlockPropertyError) return []

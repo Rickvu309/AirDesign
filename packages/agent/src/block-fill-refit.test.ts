@@ -55,6 +55,28 @@ describe("a block refits when its box changes height", () => {
     expect(subtree(by.saved(), id)).toEqual(before)
   })
 
+  it.each(["options-table", "next-steps", "card-grid"])(
+    "refits a filled %s to a narrower box, so its rows stay inside it",
+    async (name) => {
+      const by = agent()
+      const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+      const id = (
+        await by.execute(
+          `insert({ kind: "block", block: "${name}", parent: get().slides[0], box: { x: 120, y: 280, w: 1680, h: 680 } })`,
+          deck,
+        )
+      ).fields.result as doom.NodeId
+      const before = subtree(by.saved(), id)
+      const narrowed = await by.execute(`update({ target: "${id}", box: { w: 1200 } })`, deck)
+      expect(narrowed.fields).toMatchObject({ ok: true })
+      const after = drawnBlock(by.saved(), id)
+      expect(after.reach).toBeLessThanOrEqual(after.h + 1)
+      expect(after.h).toBeGreaterThanOrEqual(680)
+      expect((await by.undo(deck, narrowed.fields.runId)).fields).toMatchObject({ ok: true })
+      expect(subtree(by.saved(), id)).toEqual(before)
+    },
+  )
+
   it("keeps a block filled through a style switch", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
