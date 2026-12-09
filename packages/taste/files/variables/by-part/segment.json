@@ -4,7 +4,6 @@
   "part.segment.shade.light": "{opacity.200}",
   "part.segment.shade.lightest": "{opacity.100}",
   "part.segment.gap": "{stroke.thin}",
-  "part.segment.tint": "{opacity.650}",
   "part.segment.sequential.1": "{color.ramp.sequential.1}",
   "part.segment.sequential.2": "{color.ramp.sequential.2}",
   "part.segment.sequential.3": "{color.ramp.sequential.3}",
