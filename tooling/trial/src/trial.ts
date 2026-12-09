@@ -4,6 +4,7 @@ import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { probeModel, runAttempt, type Clock, type RunRecord, type Slot } from "./attempt.ts"
 import { alive, onExit } from "./exec.ts"
+import { holderLine, holderOf } from "./stop.ts"
 import { runners, type Runner } from "./runner.ts"
 import { SetupError, type Primary, type Task } from "./task.ts"
 import type { VoidReason } from "./transcript.ts"
@@ -114,11 +115,11 @@ export const lockFolder = (folder: string): (() => void) => {
   const file = path.join(folder, "lock")
   for (let tries = 0; ; tries++) {
     try {
-      writeFileSync(file, `${process.pid}\n`, { flag: "wx" })
+      writeFileSync(file, `${holderLine(process.pid)}\n`, { flag: "wx" })
       break
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error
-      const holder = Number(readFileSync(file, "utf8").trim())
+      const holder = holderOf(readFileSync(file, "utf8")).pid
       if (tries > 0 || (Number.isInteger(holder) && holder > 0 && alive(holder)))
         throw new SetupError(
           `another trial (pid ${holder}) is running in ${folder}; wait for it to finish or pass another --out`,
@@ -127,7 +128,7 @@ export const lockFolder = (folder: string): (() => void) => {
     }
   }
   const release = () => {
-    if (existsSync(file) && readFileSync(file, "utf8").trim() === String(process.pid)) rmSync(file, { force: true })
+    if (existsSync(file) && holderOf(readFileSync(file, "utf8")).pid === process.pid) rmSync(file, { force: true })
   }
   const forget = onExit(release)
   return () => {

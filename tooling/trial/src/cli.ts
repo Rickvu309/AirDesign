@@ -1,8 +1,10 @@
 import { mkdirSync } from "node:fs"
 import path from "node:path"
+import { setTimeout as sleep } from "node:timers/promises"
 import { parseArgs } from "node:util"
 import type { Clock } from "./attempt.ts"
 import { stopLeftScopes } from "./exec.ts"
+import { startOf, stopTrial } from "./stop.ts"
 import { formatTally } from "./format.ts"
 import { judgedRound, judgeModels, keepRound, roundOf, runJudge, scoreFolder, scoreLine, type Ask } from "./judge.ts"
 import { askWith } from "./judge-ask.ts"
@@ -34,12 +36,16 @@ export type CliOptions = {
 
 const wipedOnReboot = ["/tmp", "/var/tmp", "/dev/shm"]
 
+const stopPoll = 250
+const stopTries = 480
+
 const usage = `usage: trial <command> [options]
 
 commands:
   run <task.json> --arms a,b [--runs n]    run each arm n times (default 5), alternating a b b a, and test the difference
   noise <task.json> --arm a [--runs n]     run one arm 2n times as two halves and test it against itself
   show <folder>                            tally a finished or stopped trial folder again, without running agents
+  stop <folder>                            stop the trial running in <folder>: only the process its lock names, which stops its runs
   judge <folder> --cap <usd>               ask two judge models in both orders which exhibit lands its claim better:
                                            one arm against --refs <dir>/<brief>.png, or the second arm against the first
 
@@ -305,7 +311,7 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
     command === undefined ||
     target === undefined ||
     extra.length > 0 ||
-    !["run", "noise", "show", "judge"].includes(command)
+    !["run", "noise", "show", "judge", "stop"].includes(command)
   )
     return fail(
       io,
@@ -315,6 +321,18 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
         : `trial ${command} ${target ?? ""}`.trim() + " is not a command trial knows",
       true,
     )
+  if (command === "stop") {
+    const { code, message } = await stopTrial(path.resolve(cwd, target), {
+      startOf,
+      signal: (pid) => process.kill(pid, "SIGINT"),
+      settle: () => sleep(stopPoll),
+      tries: stopTries,
+    })
+    if (json) io.out(JSON.stringify({ code, message }))
+    else if (code === 0) io.out(message)
+    else io.err(message)
+    return code
+  }
   const stray = stopLeftScopes()
   if (stray > 0) io.err(`trial: stopped ${stray} control group(s) of runs a killed trial left running`)
   const left = removeLeftFolders()
