@@ -5,7 +5,8 @@ import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Ans
 import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
 import { readAnswer } from "./deck-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
-import { OpRefused, newPlan, opRefusal, runOperation, type Plan } from "./execute-ops.js"
+import { slipNote } from "./script-slip.js"
+import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
 import { operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
@@ -80,7 +81,7 @@ function at(line: number | undefined): string {
   return line === undefined ? "" : ` at line ${String(line)}`
 }
 
-function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { ok: false }>): Answer {
+function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { ok: false }>, script: string): Answer {
   if (end.stop === "busy")
     return told(false, {
       ok: false,
@@ -115,7 +116,7 @@ function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { 
     ok: false,
     refusal: "script",
     ...line,
-    note: `Nothing landed. The script threw ${end.name ?? "Error"}: ${end.message ?? ""}${at(end.line)}.`,
+    note: `Nothing landed. ${slipNote(script, end.name ?? "Error", end.message ?? "", end.line)}`,
     ...logs,
   })
 }
@@ -208,15 +209,34 @@ async function create(creation: Creation, once: string, host: DeckHost) {
 async function createFromScript(script: string, once: string, host: DeckHost): Promise<Answer> {
   const made: { current?: Creation } = {}
   let failure: Answer | undefined
+  let declined: { op: number; said: string; answer: Readonly<Record<string, unknown>> } | undefined
   let ops = 0
   let shared = false
+  let deckless = false
+  let account = false
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
     const called = operationOf(verb)
+    if (called?.deck === undefined && called?.readsNoDeck === true) {
+      deckless = true
+      try {
+        return { ok: true, value: await runDeckless(ops, verb as Verb, fields) }
+      } catch (thrown) {
+        if (!(thrown instanceof OpRefused)) throw thrown
+        declined = { op: ops, said: thrown.said, answer: thrown.answer }
+        return { ok: false, message: thrown.message }
+      }
+    }
     if (called?.deck === undefined || called.deck === "needed") {
-      failure = refused("field", { note: "Send a deck id to read or edit a deck." })
+      const plain = "Send a deck id to read or edit a deck."
+      failure = refused("field", {
+        note: deckless
+          ? `Operation ${String(ops)} (${verb}) reads a deck: send a deck id to read or edit a deck.`
+          : plain,
+      })
       return { ok: false, message: String(failure.fields.note) }
     }
+    account = true
     const refuse = (answer: Answer): never => {
       failure = called.labels === false ? answer : told(false, opSaid(ops, verb, answer).fields)
       throw new Declined()
@@ -234,8 +254,12 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   const end = await scripts.run({ account: host.account, script, operation })
   if (!end.ok) {
     const failed =
-      failure === undefined ? {} : { refused: { op: ops, said: String(failure.fields.note), answer: failure.fields } }
-    return stopped({ ops, ...failed }, end)
+      failure !== undefined
+        ? { refused: { op: ops, said: String(failure.fields.note), answer: failure.fields } }
+        : declined !== undefined
+          ? { refused: declined }
+          : {}
+    return stopped({ ops, ...failed }, end, script)
   }
   if (failure !== undefined) return failure
   const kept = resultOf(end)
@@ -247,7 +271,11 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
         note: "Use createDeck({ name, style }) or createDeck({ template }), or send a deck id.",
       })
     const cut = kept.cut === undefined ? "" : ` ${kept.cut}`
-    const lead = shared ? sharingChanged : "Nothing changed: the script only read templates."
+    const lead = shared
+      ? sharingChanged
+      : account
+        ? "Nothing changed: the script only read templates."
+        : "Nothing changed: the script read no deck."
     return answered(`${lead}${cut}`, {
       ok: true,
       ...(kept.result === undefined ? {} : { result: kept.result }),
@@ -324,7 +352,7 @@ async function executeOn(
     script: input.script,
     operation: (verb, fields) => answerOp(plan, verb, fields),
   })
-  if (!end.ok) return stopped(plan, end)
+  if (!end.ok) return stopped(plan, end, input.script)
   const compiled =
     plan.intents.length === 0
       ? undefined

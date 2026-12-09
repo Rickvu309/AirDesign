@@ -28,8 +28,30 @@ describe("void and cut-off runs", () => {
   it("voids the older usage-limit message that carries no error flag", async () => {
     const dir = project({ arms: { a: { env: { FAKE_VOID: "old-limit" } } } })
     const done = await trial(dir, "noise", "task.json", "--arm", "a", "--runs", "1", "--retries", "0")
-    expect(done.err).toContain("01-a-1 void (rate-limit): Claude AI usage limit reached|1765000000")
-    expect(done.out).toContain("stopped: rate-limit on 01-a-1")
+    expect(done.err).toContain("01-a-1 void (usage-limit): Claude AI usage limit reached|1765000000")
+    expect(done.out).toContain("stopped: usage-limit on 01-a-1")
+  })
+
+  it("stops at the first usage limit without a retry", async () => {
+    const dir = project({ arms: { a: {}, b: { env: { FAKE_VOID: "usage-limit" } } } })
+    const done = await trial(dir, "run", "task.json", "--arms", "a,b", "--runs", "2", "--retries", "2")
+    expect(done.code).toBe(1)
+    expect(done.err).toContain("02-b void (usage-limit): You've hit your weekly limit")
+    expect(done.out).toContain("stopped: usage-limit on 02-b; finished runs are kept")
+    expect(readdirSync(path.join(dir, "out", "runs", "02-b"))).toEqual(["1"])
+  })
+
+  it("asks the model once in the agent's own environment before any setup, and stops plainly when it does not answer", async () => {
+    for (const [given, said] of [
+      ["usage-limit", "usage-limit: You've hit your weekly limit"],
+      ["login", "login: Not logged in"],
+    ]) {
+      const dir = project({ setup: "touch set-up.txt", arms: { a: {}, b: { env: { FAKE_PROBE: given! } } } })
+      const done = await trial(dir, "run", "task.json", "--arms", "a,b", "--runs", "1")
+      expect(done.code).toBe(2)
+      expect(done.err).toContain(`arm b's agent did not answer one request before setup (${said!}`)
+      expect(existsSync(path.join(dir, "out", "runs"))).toBe(false)
+    }
   })
 
   it("stops on a limit that outlasts the retries, keeps finished runs and finishes on the same command", async () => {

@@ -18,7 +18,7 @@ const recorded: readonly (readonly [string, Record<string, unknown>, VoidReason]
   [
     "5-hour limit (agent-journey limit-runs, 11 runs)",
     { ...limited(429, "You've hit your 5-hour limit · resets 4:50pm (UTC)"), api_error_type: "rate_limit_error" },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "credentials cooling down, sonnet (design-house void/c11-429, 10 runs)",
@@ -48,17 +48,26 @@ const recorded: readonly (readonly [string, Record<string, unknown>, VoidReason]
       num_turns: 1,
       result: "Claude AI usage limit reached|1765000000",
     },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "limit text with no status",
     { type: "result", subtype: "success", is_error: true, num_turns: 1, result: "You've hit your limit · resets 3pm" },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "credit balance",
     { type: "result", subtype: "success", is_error: true, num_turns: 1, result: "Credit balance is too low" },
-    "rate-limit",
+    "usage-limit",
+  ],
+  [
+    "weekly limit from a gateway sign-in (trial out/noise-three-slides-3, 2026-12-08)",
+    {
+      ...limited(429, "You've hit your weekly limit · resets Dec 10, 9pm (UTC)"),
+      api_error_type: "rate_limit_error",
+      api_error: "usage_limit_reached",
+    },
+    "usage-limit",
   ],
   ["overload with status", limited(529, "API Error: 529 Overloaded"), "overloaded"],
   [
@@ -88,17 +97,17 @@ const recorded: readonly (readonly [string, Record<string, unknown>, VoidReason]
   [
     "5-hour limit with an error flag",
     { type: "result", subtype: "success", is_error: true, num_turns: 1, result: "5-hour limit reached ∙ resets 3pm" },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "weekly limit with an error flag",
     { type: "result", subtype: "success", is_error: true, num_turns: 1, result: "Weekly limit reached" },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "Opus weekly limit with an error flag",
     { type: "result", subtype: "success", is_error: true, num_turns: 1, result: "Opus weekly limit reached" },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "a generic error the agent flags",
@@ -120,7 +129,7 @@ const recorded: readonly (readonly [string, Record<string, unknown>, VoidReason]
       num_turns: 1,
       result: "Claude usage limit reached. Your limit will reset at 3pm",
     },
-    "rate-limit",
+    "usage-limit",
   ],
   [
     "an overload with no error flag",

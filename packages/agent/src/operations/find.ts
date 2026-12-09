@@ -17,6 +17,7 @@ function otherKind(kind: unknown): string {
 
 export const find = defineOperation({
   name: "find",
+  readsNoDeck: true,
   fields: ["query", "kind"],
   guide: "kit",
   example: 'find({ query: "funnel with stages" })',

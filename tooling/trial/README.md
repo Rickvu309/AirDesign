@@ -17,6 +17,8 @@ pnpm trial show ~/trials/my-branch
 
 `noise` runs one arm against itself and shows its spread. Run it on main first, because that spread decides how many runs a comparison needs. `--dry-run` prints the order and writes nothing. `--json` answers in JSON, an error as one `{"error": "..."}` document. `pnpm trial --help` lists every option.
 
+Before any setup, each arm's agent answers one short request in its own environment; if it does not, from a usage limit or a bad sign-in, the trial stops and sets nothing up. A usage limit during the trial stops it at once, never retried; a short rate limit is retried.
+
 Exit 0 means done. 1 means something to act on: runs missing, a trial stopped by a limit, or an arm that differs from itself. 2 means a usage or setup error.
 
 ## How many runs

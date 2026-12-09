@@ -98,8 +98,10 @@ export function newPlan(
   }
 }
 
+type Nodes = { readonly view: { readonly nodes: ReadonlyMap<doom.NodeId, doom.Node> } }
+
 export function opRefusal(
-  plan: Plan,
+  plan: Nodes,
   op: number,
   verb: Verb,
   answer: Readonly<Record<string, unknown>>,
@@ -120,7 +122,7 @@ export function opRefusal(
   }
 }
 
-function stop(plan: Plan, op: number, verb: Verb, result: Answer, asked?: unknown): never {
+function stop(plan: Nodes, op: number, verb: Verb, result: Answer, asked?: unknown): never {
   throw new OpRefused(opRefusal(plan, op, verb, result.fields, asked))
 }
 
@@ -206,10 +208,20 @@ const fieldsOf = (raw: unknown): Readonly<Record<string, unknown>> =>
       ? {}
       : { target: raw }
 
-function known(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<string, unknown>>) {
+function known(plan: Nodes, op: number, verb: Verb, fields: Readonly<Record<string, unknown>>) {
   const allowed = new Set(verbFields[verb])
   const unknown = Object.keys(fields).find((key) => !allowed.has(key))
   if (unknown !== undefined) stop(plan, op, verb, refused("field", { field: unknown, fault: "unknown" }))
+}
+
+const noDeck: Nodes = { view: { nodes: new Map() } }
+
+export async function runDeckless(op: number, verb: Verb, raw: unknown): Promise<unknown> {
+  const operation = deckOperationOf(verb)
+  if (operation?.readsNoDeck !== true) throw new Error(`${verb} reads a deck, so it cannot run without one`)
+  const fields = fieldsOf(raw)
+  known(noDeck, op, verb, fields)
+  return operation.run({ refuse: (answer) => stop(noDeck, op, verb, answer) }, fields)
 }
 
 function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string): doom.Node {

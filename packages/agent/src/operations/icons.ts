@@ -10,6 +10,7 @@ const isPack = (pack: unknown): pack is IconPack => (iconPacks as readonly unkno
 
 export const icons = defineOperation({
   name: "icons",
+  readsNoDeck: true,
   fields: ["query", "pack"],
   example: 'icons({ query: "load balancer", pack: "aws" })',
   run: (at, { query, pack }) => {

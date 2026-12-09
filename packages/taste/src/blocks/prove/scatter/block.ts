@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
+import type { Child, Property } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { niceTicks } from "../../../tree/index.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
@@ -11,6 +11,11 @@ import { sourceProperty } from "../../../families/charts/index.js"
 const rules = counts({ least: 8, most: 500, named: 12 })
 
 type Known = Placed
+
+const fewer = (items: Property<readonly Plotted[]>): Property<readonly Plotted[]> => ({
+  ...items,
+  type: `${items.type}. For fewer than ${String(rules.least)} items, use the positioning-map block: it plots a handful of named items on two measures`,
+})
 
 const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
 
@@ -46,28 +51,30 @@ export const scatter = defineBlock({
     subtitle: text("Sales per square metre against store size, 18 UK stores, FY25", subtitleMeaning),
     across: filled("Store size, thousand m²", "the measure across, with its unit"),
     up: filled("Sales per m², £ thousand", "the measure up, with its unit"),
-    items: plotted(
-      [
-        ["Leeds", 1.4, 13.6],
-        ["York", 2.3, 11.9],
-        ["Bath", 2.0, 5.2],
-        ["Exeter", 2.2, 11.4],
-        ["Derby", 2.6, 10.8],
-        ["Hull", 2.9, 10.1],
-        ["Leicester", 3.1, 9.6],
-        ["Cardiff", 3.3, 10.4],
-        ["Norwich", 3.6, 9.1],
-        ["Bristol", 3.9, 8.8],
-        ["Nottingham", 4.1, 8.2],
-        ["Sheffield", 4.4, 8.6],
-        ["Newcastle", 4.6, 7.6],
-        ["Liverpool", 4.9, 7.9],
-        ["Edinburgh", 5.1, 7.1],
-        ["Manchester", 5.5, 6.8],
-        ["Birmingham", 5.8, 6.2],
-        ["Glasgow", 6.3, 6.0],
-      ],
-      { min: rules.least, max: rules.most },
+    items: fewer(
+      plotted(
+        [
+          ["Leeds", 1.4, 13.6],
+          ["York", 2.3, 11.9],
+          ["Bath", 2.0, 5.2],
+          ["Exeter", 2.2, 11.4],
+          ["Derby", 2.6, 10.8],
+          ["Hull", 2.9, 10.1],
+          ["Leicester", 3.1, 9.6],
+          ["Cardiff", 3.3, 10.4],
+          ["Norwich", 3.6, 9.1],
+          ["Bristol", 3.9, 8.8],
+          ["Nottingham", 4.1, 8.2],
+          ["Sheffield", 4.4, 8.6],
+          ["Newcastle", 4.6, 7.6],
+          ["Liverpool", 4.9, 7.9],
+          ["Edinburgh", 5.1, 7.1],
+          ["Manchester", 5.5, 6.8],
+          ["Birmingham", 5.8, 6.2],
+          ["Glasgow", 6.3, 6.0],
+        ],
+        { min: rules.least, max: rules.most },
+      ),
     ),
     named: names(
       ["Bath"],

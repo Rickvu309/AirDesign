@@ -108,6 +108,40 @@ export type AttemptInput = {
 const parentEnv = (): Record<string, string> =>
   Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
 
+const probeMinutes = 2
+
+export const probeModel = async (task: Task, arm: Arm, runner: Runner): Promise<void> => {
+  const scratch = privateFolder()
+  const workspace = path.join(scratch.dir, "workspace")
+  const home = path.join(scratch.dir, "home")
+  const state = path.join(home, ".claude")
+  const tmp = path.join(scratch.dir, "tmp")
+  for (const dir of [workspace, state, tmp]) mkdirSync(dir, { recursive: true, mode: 0o700 })
+  const place = { workspace, state, home, tmp, parent: parentEnv(), given: { TRIAL_PROBE: "1", ...arm.env } }
+  const asked: Task = {
+    ...task,
+    prompt: "Answer with the one word ok.",
+    agent: { ...task.agent, tools: [], args: ["--max-turns", "1"] },
+  }
+  const mark = `${newMark()}:probe:`
+  try {
+    const launch = runner.launch(asked, place)
+    const transcript = path.join(scratch.dir, "probe.jsonl")
+    const ran = await exec({ ...launch, cwd: workspace, timeoutMs: probeMinutes * 60_000, stdoutTo: transcript, mark })
+    const found = ran.timedOut
+      ? { reason: "timeout", detail: `no answer in ${probeMinutes} minutes` }
+      : runner.read(readFileSync(transcript, "utf8")).void
+    if (found !== undefined)
+      throw new SetupError(
+        `arm ${arm.name}'s agent did not answer one request before setup (${found.reason}: ${found.detail.split("\n")[0]}). Nothing was set up. Check its sign-in and limits, then run the same command again.`,
+      )
+  } finally {
+    runner.finish(place, false)
+    scratch.release()
+    await stopMarked(mark)
+  }
+}
+
 export const runAttempt = async (input: AttemptInput): Promise<RunRecord> => {
   const { task, arm, slot, attempt, folder, runner } = input
   const workspace = path.join(folder, "workspace")

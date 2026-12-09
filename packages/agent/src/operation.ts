@@ -60,16 +60,33 @@ export const defineAccountOperation = <const Name extends string, const Field ex
   operation: AccountOperation<Name, Field>,
 ): AccountOperation<Name, Field> => operation
 
-export type Operation<Name extends string = string, Field extends string = string> = {
+export type DecklessContext = Pick<OperationContext, "refuse">
+
+type OperationBase<Name extends string, Field extends string> = {
   readonly deck?: undefined
   readonly name: Name
   readonly fields: readonly Field[]
-  readonly writes?: true
-  readonly open?: Readonly<Record<string, unknown>>
   readonly guide?: string
   readonly example: string
-  readonly run: (at: OperationContext, fields: Readonly<Partial<Record<Field, unknown>>>) => unknown
 }
+
+type Given<Field extends string> = Readonly<Partial<Record<Field, unknown>>>
+
+export type Operation<Name extends string = string, Field extends string = string> = OperationBase<Name, Field> &
+  (
+    | {
+        readonly readsNoDeck?: undefined
+        readonly writes?: true
+        readonly open?: Readonly<Record<string, unknown>>
+        readonly run: (at: OperationContext, fields: Given<Field>) => unknown
+      }
+    | {
+        readonly readsNoDeck: true
+        readonly writes?: undefined
+        readonly open?: undefined
+        readonly run: (at: DecklessContext, fields: Given<Field>) => unknown
+      }
+  )
 
 export const defineOperation = <const Name extends string, const Field extends string>(
   operation: Operation<Name, Field>,

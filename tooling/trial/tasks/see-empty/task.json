@@ -1,11 +1,12 @@
 {
-  "name": "see-overflow",
-  "prompt": "In AirDesign, the deck \"North plan\" has one slide, and nobody has it open. Something on that slide would look wrong to a reader. Find it, fix it without dropping any of the slide's words, and finish the run when the slide looks clean.",
+  "name": "see-empty",
+  "prompt": "In AirDesign, the deck \"North plan\" has one slide, and nobody has it open. Something on that slide would look wrong to a reader. Find it, fix it without dropping or adding words, and finish the run when the slide looks clean.",
   "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up && node \"$TRIAL_TASK_DIR/slide.ts\" seed",
   "checks": [
     { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/../three-slides/deck.ts\" read" },
     { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"one deck\"" },
-    { "name": "no overflow", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"no overflow\"" },
+    { "name": "no empty band", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"no empty band\"" },
+    { "name": "no problems", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"no problems\"" },
     { "name": "every reason kept", "run": "node \"$TRIAL_TASK_DIR/slide.ts\" \"every reason kept\"" }
   ],
   "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
