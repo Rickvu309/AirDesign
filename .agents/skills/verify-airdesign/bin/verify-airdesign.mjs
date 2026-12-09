@@ -432,7 +432,12 @@ try {
   } else if (command === "suites") {
     const { suitesCommand } = await import("./suites.mjs")
     process.stdout.write(`${JSON.stringify(await suitesCommand(rest, { repo, evidenceRoot }))}\n`)
-  } else if (command === "prove" && (rest.includes("--set") || rest.includes("--list") || rest.includes("--seeds"))) {
+  } else if (command === "prove" && rest.includes("--help")) {
+    process.stdout.write(usage)
+  } else if (
+    command === "prove" &&
+    ["--set", "--list", "--seeds", "--views", "--agents"].some((word) => rest.includes(word))
+  ) {
     const { proveSetCommand } = await import("./prove-sets.mjs")
     process.exitCode = await proveSetCommand(rest, { repo })
   } else if (command === "prove") {

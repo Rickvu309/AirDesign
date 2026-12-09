@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
+import { mkdirSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
-import { baseTree, installIn } from "./proof.mjs"
+import { redTest } from "./prove-red.mjs"
+import { visibleBoxes, visibleChecks } from "./prove-visible.mjs"
 import { heldPull } from "../../../../tooling/where/held.mjs"
 import { readStorm, trackedFaults } from "./prove-storm.mjs"
 import { judgesBox } from "./prove-judges.mjs"
@@ -30,40 +31,6 @@ const here = ".agents/skills/verify-airdesign/bin"
 const cli = `node ${here}/verify-airdesign.mjs`
 const vitest = "node_modules/vitest/vitest.mjs"
 const journey = "block-round-trip"
-
-const redTest = async (ctx) => {
-  const [file, name] = ctx.redTest.split("::")
-  const report = path.join(ctx.scratch, "red.json")
-  const args = ["run", file, "-t", name, "--reporter=json", `--outputFile.json=${report}`]
-  const counts = () => {
-    const read = existsSync(report) ? JSON.parse(readFileSync(report, "utf8")) : {}
-    rmSync(report, { force: true })
-    return { passed: read.numPassedTests ?? 0, failed: read.numFailedTests ?? 0 }
-  }
-  await ctx.exec(["node", [vitest, ...args]])
-  const head = counts()
-  if (head.failed > 0 || head.passed === 0)
-    return { status: "FAIL", evidence: `at head ${String(head.passed)} passed, ${String(head.failed)} failed` }
-  const commit = ctx.git(["rev-parse", "--verify", `${ctx.base}^{commit}`])
-  const carry = [{ file, added: false, bytes: readFileSync(path.join(ctx.repo, file)) }]
-  const dir = baseTree(ctx.repo, commit, carry, path.join(ctx.scratch, "trees"))
-  try {
-    installIn(dir)
-    await ctx.exec(["node", [vitest, ...args]], { cwd: dir })
-    const base = counts()
-    if (base.failed === 0)
-      return {
-        status: "FAIL",
-        evidence: `not red at ${commit.slice(0, 8)} with the head's ${file}: ${String(base.passed)} passed, 0 failed`,
-      }
-    return {
-      status: "PASS",
-      evidence: `red at ${commit.slice(0, 8)} with the head's test file (${String(base.failed)} failed), green at head (${String(head.passed)} passed)`,
-    }
-  } finally {
-    execFileSync("git", ["worktree", "remove", "--force", dir], { cwd: ctx.repo, stdio: "ignore" })
-  }
-}
 
 const models = async (ctx) => {
   const { readFacts } = await import("./prove.mjs")
@@ -212,6 +179,7 @@ const checks = {
   ...editChecks(short),
   review: { shows: () => "a fresh agent's review", waitsFor: "a review, not a command" },
   trial: { shows: () => "trial on main and on the head", waitsFor: "the trial tool, not a command yet" },
+  ...visibleChecks,
 }
 
 export const boxes = [
@@ -245,6 +213,7 @@ export const boxes = [
   ["POWER", "Live", "agent over MCP and Aira completes the scenario", "review"],
   ["POWER", "Trial", "turns, tokens and skiair judgement no worse", "trial"],
   ["POWER", "Perf", "first call under 1,000 tokens, answers under byte caps", "review"],
+  ...visibleBoxes,
 ].map(([set, box, what, check]) => ({ set, box, what, check }))
 
 export const setFor = {
@@ -253,6 +222,7 @@ export const setFor = {
   EDITS: "a change to edit order, undo, saving, heal, two tabs or offline replay, run beside STORE",
   TOOL: "a change to a tool: prove, regen, where, ts-packwerk, skiair, storm or a check",
   POWER: "a change to what an agent can call over MCP or in Aira",
+  VISIBLE: "a change a person sees: paint, a block, a part, a style or a view; needs --views",
 }
 
 export const setNames = [...new Set(boxes.map(({ set }) => set))]
@@ -275,6 +245,10 @@ export function readSetArgs(args) {
     "--minutes": "minutes",
     "--count": "count",
     "--from": "from",
+    "--against": "base",
+    "--views": "views",
+    "--style": "style",
+    "--view-timeout": "viewTimeout",
   }
   for (let at = 0; at < args.length; at += 1) {
     const word = args[at]
@@ -284,6 +258,7 @@ export function readSetArgs(args) {
     else if (word === "--list") flags.list = true
     else if (word === "--local") flags.local = true
     else if (word === "--seeds") flags.seeds = true
+    else if (word === "--agents") flags.agents = true
     else if (word in valued) {
       const value = args[at + 1]
       if (value === undefined || value.startsWith("--")) throw new UsageError(`${word} needs a value`)
@@ -292,6 +267,10 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
+  if (flags.set === undefined && (flags.views || flags.agents)) {
+    flags.named = [flags.views && "views", flags.agents && "agents"].filter(Boolean)
+    return flags
+  }
   readEditFlags(flags, (message) => {
     throw new UsageError(message)
   })
@@ -311,6 +290,8 @@ export function readSetArgs(args) {
       throw new UsageError(`${flags.set} needs --packs a,b: the packs the unit names`)
     if (needs === "redTest" && !/^[^:]+::.+$/.test(flags.redTest ?? ""))
       throw new UsageError(`${flags.set} needs --red-test <file>::<test name>`)
+    if (needs === "views" && flags.views === undefined)
+      throw new UsageError(`${flags.set} needs --views <block, part or script file>`)
   }
   return flags
 }
@@ -319,6 +300,9 @@ export const rowsOf = (set, only) =>
   boxes
     .filter((row) => row.set === set && (only === undefined || row.check === only))
     .map((row) => ({ ...row, ...checks[row.check] }))
+
+export const rowsFor = (flags) =>
+  flags.named ? rowsOf("VISIBLE").filter((row) => flags.named.includes(row.check)) : rowsOf(flags.set, flags.only)
 
 export const limitOf = (row, ctx) => (typeof row.limit === "function" ? row.limit(ctx) : row.limit)
 
@@ -378,14 +362,28 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
   }
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
-  const ctx = { ...flags, repo, base, head, git, scratch, ran: {}, cleanups: [], flagsAgain: againFlags(flags) }
+  const ctx = {
+    ...flags,
+    repo,
+    base,
+    head,
+    git,
+    scratch,
+    ran: {},
+    cleanups: [],
+    flagsAgain: againFlags(flags),
+    headRef: flags.head,
+    say: (line) => say(line),
+  }
   const cleanUp = () => {
     for (const each of ctx.cleanups.splice(0)) each()
     rmSync(scratch, { recursive: true, force: true })
   }
   const { takeMachineLock } = await import(pathToFileURL(path.join(repo, "tooling/check/machine-lock.mjs")).href)
   const say = (line) => (flags.json ? undefined : out.write(`${line}\n`))
-  say(`prove ${flags.set}: ${flags.head === undefined ? "HEAD " : ""}${head.slice(0, 10)} against ${base.slice(0, 8)}`)
+  say(
+    `prove ${flags.set ?? flags.named.join(" and ")}: ${flags.head === undefined ? "HEAD " : ""}${head.slice(0, 10)} against ${base.slice(0, 8)}`,
+  )
   const results = []
   let interrupted
   let group
@@ -397,7 +395,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     process.exit(1)
   })
   try {
-    for (const row of rowsOf(flags.set, flags.only)) {
+    for (const row of rowsFor(flags)) {
       if (interrupted !== undefined) break
       const shown = row.shows(ctx)
       const before = load()
@@ -434,7 +432,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     unlisten()
     cleanUp()
   }
-  const skipped = rowsOf(flags.set, flags.only).slice(results.length)
+  const skipped = rowsFor(flags).slice(results.length)
   const why = interrupted ?? "stopped by --fail-fast"
   for (const row of skipped) {
     results.push({ box: row.box, what: row.what, status: "NOT RUN", evidence: why, command: row.shows(ctx) })

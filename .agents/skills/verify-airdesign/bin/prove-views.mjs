@@ -1,0 +1,330 @@
+import { execFileSync, spawn } from "node:child_process"
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { cleaning, launchAt, newCleanup } from "./proof.mjs"
+import { cachedTree } from "./views-trees.mjs"
+import { readExports } from "./views-files.mjs"
+import { comparePictures, drawSheet } from "./views-sheet.mjs"
+import { openBrowser } from "./browser.mjs"
+import { lastJson, tail } from "./prove-readers.mjs"
+
+const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
+const journey = fileURLToPath(new URL("../views/views-journey.mjs", import.meta.url))
+const scratchRoot = path.join(os.homedir(), "tmp", "verify-airdesign-scratch")
+const stylesDir = "packages/taste/files/procedures/choose-style/styles"
+
+export const viewTitles = {
+  editor: "Editor canvas",
+  thumbnail: "Slide list thumbnail",
+  grid: "Grid view",
+  present: "Present mode",
+  guest: "Guest link",
+  chat: "Chat deck view",
+  server: "Server painter, no tab open",
+  pdf: "PDF export",
+  png: "PNG export",
+  pptx: "PowerPoint export",
+}
+export const exportViews = ["pdf", "png", "pptx"]
+
+export function viewsScript(what, { exists = existsSync, read = (file) => readFileSync(file, "utf8") } = {}) {
+  if (exists(what) && statSync(what).isFile()) return { label: path.basename(what), script: read(what) }
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(what))
+    throw new Error(`--views takes a block or part name, or a script file an agent would send; ${what} is neither`)
+  const name = JSON.stringify(what)
+  return {
+    label: what,
+    script: [
+      'const s = insert({ kind: "slide" })',
+      `try { insert({ kind: "block", block: ${name}, parent: s }) } catch (error) { copy({ from: ${JSON.stringify(`kit/${what}`)}, parent: s }) }`,
+      "s",
+    ].join("\n"),
+  }
+}
+
+export function judgedStyles(
+  repo,
+  ref = "HEAD",
+  list = (args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }),
+) {
+  return list(["ls-tree", `${ref}:${stylesDir}`])
+    .split("\n")
+    .map((line) => line.split("\t").at(-1))
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => file.slice(0, -5))
+    .sort()
+}
+
+const percent = (share) => `${(share * 100).toFixed(share < 0.001 ? 3 : 1)}%`
+
+const oneLine = (text) => {
+  const [first, ...rest] = String(text).split("\n")
+  const cause = rest.find((line) => /\berror\b/i.test(line))
+  return cause === undefined ? first.slice(0, 240) : `${first.slice(0, 200)} | ${cause.trim().slice(0, 200)}`
+}
+
+export function cellOf(side, style, view) {
+  if (side.error !== undefined) return { error: oneLine(side.error), side: true }
+  const drawn = side.manifest?.styles?.[style]
+  if (drawn === undefined) return { error: `${side.name}: the journey stopped before ${style}` }
+  if (drawn.error !== undefined) return { error: drawn.error }
+  if (drawn.refused !== undefined)
+    return side.key === "before" ? { fresh: `new: ${drawn.refused}` } : { error: `refused: ${drawn.refused}` }
+  const got = drawn.views?.[view]
+  if (got === undefined) return { error: `${view} was not reached` }
+  if (got.error !== undefined) return { error: got.error }
+  if (!exportViews.includes(view)) return { picture: got.file }
+  const read = side.readExport(view, got.file)
+  return { picture: read.picture, valid: read.valid, why: read.why, file: got.file }
+}
+
+export function rowOf(view, styles, before, after, compared) {
+  const faults = []
+  const differs = []
+  const freshNames = []
+  styles.forEach((style, at) => {
+    const [left, right] = [before[at], after[at]]
+    for (const [cell, who] of [
+      [left, "main"],
+      [right, "head"],
+    ]) {
+      if (cell.side) faults.push(cell.error)
+      else if (cell.error) faults.push(`${who} ${style}: ${oneLine(cell.error)}`)
+      else if (cell.valid === false && who === "head") faults.push(`head ${style}: ${cell.why}`)
+      else if (!cell.fresh && cell.picture === undefined) faults.push(`${who} ${style}: no picture (${cell.why})`)
+    }
+    if (left.fresh) freshNames.push(style)
+    const result = compared[at]
+    if (result?.error) faults.push(`${style}: ${result.error}`)
+    else if (result && !result.same) differs.push(`${style} ${result.size ?? percent(result.share)}`)
+  })
+  const mainInvalid = before
+    .map((cell, at) => (cell.valid === false ? `${styles[at]}: ${cell.why}` : undefined))
+    .filter(Boolean)
+  const valid = exportViews.includes(view)
+    ? after.some((cell) => cell.error)
+      ? "not drawn"
+      : after.every((cell) => cell.valid)
+        ? `valid on head (${after.find((cell) => cell.why)?.why ?? "checked"})`
+        : "INVALID on head"
+    : undefined
+  const fresh = freshNames.length
+  const newOnes = fresh > 0 && fresh < styles.length ? `; new on head: ${freshNames.join(", ")}` : ""
+  const unique = [...new Set(faults)]
+  const verdict =
+    unique.length > 0
+      ? `FAILED: ${unique[0]}${unique.length > 1 ? ` and ${String(unique.length - 1)} more` : ""}`
+      : fresh === styles.length
+        ? `new on head in ${String(styles.length)} styles`
+        : differs.length === 0
+          ? `same in ${String(styles.length - fresh)} of ${String(styles.length - fresh)}${newOnes}`
+          : `differs in ${String(differs.length)} of ${String(styles.length - fresh)}: ${differs.join(", ")}${newOnes}`
+  return {
+    view,
+    title: viewTitles[view],
+    failed: faults.length > 0,
+    differs: differs.length,
+    fresh,
+    verdict,
+    valid,
+    mainInvalid,
+    faults,
+  }
+}
+
+export function viewsTable(rows, styles) {
+  return [
+    `| view | ${String(styles.length)} styles, main against head | export file |`,
+    "| --- | --- | --- |",
+    ...rows.map(
+      (row) =>
+        `| ${row.title} | ${row.verdict} | ${row.valid ?? ""}${row.mainInvalid.length > 0 ? `; main invalid: ${row.mainInvalid.join(", ")}` : ""} |`,
+    ),
+  ]
+}
+
+export function viewsVerdict(rows, sheet) {
+  const failed = rows.filter((row) => row.failed)
+  if (failed.length > 0) {
+    const verdicts = [...new Set(failed.map((row) => row.verdict))]
+    const said =
+      verdicts.length === 1 && failed.length > 1
+        ? `${String(failed.length)} views ${verdicts[0]}`
+        : failed.map((row) => `${row.view} ${row.verdict}`).join("; ")
+    return { status: "FAIL", evidence: `${said.slice(0, 600)}; sheet ${sheet}` }
+  }
+  const differ = rows.filter((row) => row.differs > 0).map((row) => `${row.view} ${String(row.differs)}`)
+  const fresh = rows.every((row) => row.fresh > 0)
+  const said = fresh
+    ? "new on head"
+    : differ.length === 0
+      ? "every view the same as main"
+      : `differ from main: ${differ.join(", ")}`
+  return { status: "PASS", evidence: `${String(rows.length)} views captured, exports valid, ${said}; sheet ${sheet}` }
+}
+
+const exec = (command, args, env) =>
+  new Promise((resolve) => {
+    const child = spawn(command, args, { env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"] })
+    let output = ""
+    child.stdout.on("data", (chunk) => (output += chunk))
+    child.stderr.on("data", (chunk) => (output += chunk))
+    child.on("error", (error) => resolve({ status: 127, output: `${output}${error.message}\n` }))
+    child.on("close", (status) => resolve({ status: status ?? 1, output }))
+  })
+
+const stateOf = (run) => JSON.parse(readFileSync(path.join(scratchRoot, run, "state.json"), "utf8"))
+
+async function draw(side, spec, out) {
+  const folder = path.join(out, side.key)
+  const file = path.join(out, `${side.key}-spec.json`)
+  writeFileSync(file, JSON.stringify({ ...spec, out: folder }))
+  const ran = await exec(process.execPath, [cli, "journey", side.run, journey], {
+    VERIFY_AIRDESIGN_REPO: side.repo,
+    VIEWS_SPEC: file,
+  })
+  const manifest = path.join(folder, "manifest.json")
+  if (!existsSync(manifest)) return { error: `${side.name}: the views journey wrote nothing: ${tail(ran.output)}` }
+  return { manifest: JSON.parse(readFileSync(manifest, "utf8")), journey: lastJson(ran.output)?.evidence }
+}
+
+export async function captureSides({ repo, sides, spec, out, launch = launchAt, tree = cachedTree, say }) {
+  const cleanup = newCleanup()
+  const runtime = { repo }
+  return cleaning({
+    cleanup,
+    keep: false,
+    runtime,
+    body: async () => {
+      const clock = Date.now()
+      const start = async (side) => {
+        if (side.ref === undefined) return launch(repo, true, cleanup)
+        const commit = execFileSync("git", ["-C", repo, "rev-parse", "--verify", `${side.ref}^{commit}`], {
+          encoding: "utf8",
+        }).trim()
+        return tree(repo, commit, { launch, cleanup })
+      }
+      const started = await Promise.allSettled(sides.map(start))
+      const ready = sides.map((side, at) => {
+        const done = started[at]
+        if (done.status === "rejected")
+          return {
+            ...side,
+            error: `${side.name} stack did not start: ${String(done.reason?.message ?? done.reason).slice(0, 300)}`,
+          }
+        const state = stateOf(done.value)
+        return { ...side, run: done.value, repo: state.repo ?? repo, commit: state.commit }
+      })
+      say(`views: both stacks up in ${String(Math.round((Date.now() - clock) / 1000))} s`)
+      const drawn = []
+      for (const side of ready) {
+        if (side.error !== undefined) {
+          drawn.push(side)
+          continue
+        }
+        const at = Date.now()
+        drawn.push({ ...side, ...(await draw(side, spec, out)) })
+        say(
+          `views: drew ${spec.styles.length} styles on ${side.name} in ${String(Math.round((Date.now() - at) / 1000))} s`,
+        )
+      }
+      return drawn
+    },
+  })
+}
+
+export async function proveViews({ repo, what, styles, base, head, limitSeconds = 90, say = () => {}, launch, tree }) {
+  const out = path.join(
+    os.homedir(),
+    "tmp",
+    "verify-airdesign",
+    `views-${new Date().toISOString().replace(/[:.]/g, "-")}-${String(process.pid)}`,
+  )
+  mkdirSync(out, { recursive: true })
+  const { label, script } = viewsScript(what)
+  const chosen = styles ?? judgedStyles(repo, head ?? "HEAD")
+  const short = (ref) => execFileSync("git", ["-C", repo, "rev-parse", "--short=8", ref], { encoding: "utf8" }).trim()
+  const sides = [
+    { key: "before", name: `main ${short(base)}`, ref: base },
+    { key: "after", name: `head ${short(head ?? "HEAD")}`, ref: head },
+  ]
+  const drawn = await captureSides({
+    repo,
+    sides,
+    spec: { script, styles: chosen, limitSeconds },
+    out,
+    launch,
+    tree,
+    say,
+  })
+  const exported = drawn.flatMap((side) =>
+    Object.values(side.manifest?.styles ?? {}).flatMap((style) =>
+      exportViews.filter((view) => style.views?.[view]?.file).map((view) => ({ view, file: style.views[view].file })),
+    ),
+  )
+  const clock = Date.now()
+  const files = readExports(exported, { profile: path.join(out, "lo-profile") })
+  say(`views: read ${String(exported.length)} export files in ${String(Math.round((Date.now() - clock) / 1000))} s`)
+  const [before, after] = drawn.map((side) => ({ ...side, readExport: (_, file) => files.get(file) }))
+  const views = Object.keys(viewTitles)
+  const cells = (side) => views.map((view) => chosen.map((style) => cellOf(side, style, view)))
+  const [left, right] = [cells(before), cells(after)]
+  const compareClock = Date.now()
+  const browser = await openBrowser()
+  let rows
+  try {
+    rows = []
+    for (const [index, view] of views.entries()) {
+      const pairs = chosen.map((_, at) => [left[index][at].picture, right[index][at].picture])
+      const both = pairs.map((pair) => pair.every(Boolean))
+      const results = await comparePictures(
+        pairs.filter((_, at) => both[at]),
+        browser,
+      )
+      const compared = both.map((has) => (has ? results.shift() : undefined))
+      rows.push({
+        ...rowOf(view, chosen, left[index], right[index], compared),
+        before: left[index],
+        after: right[index],
+      })
+    }
+  } finally {
+    await browser.close()
+  }
+  say(
+    `views: compared ${String(views.length * chosen.length)} pairs in ${String(Math.round((Date.now() - compareClock) / 1000))} s`,
+  )
+  const caption = (style, cell) => `${style}${cell.fresh ? ", new" : cell.valid === false ? ", INVALID" : ""}`
+  const sheetRows = rows.map((row) => ({
+    title: row.title,
+    verdict: row.verdict,
+    before: row.before.map((cell, at) => ({
+      ...cell,
+      caption: caption(chosen[at], cell),
+      text: cell.fresh ? "new on head: main refuses it" : (cell.error ?? cell.why ?? ""),
+    })),
+    after: row.after.map((cell, at) => ({
+      ...cell,
+      caption: caption(chosen[at], cell),
+      text: cell.error ?? cell.why ?? "",
+    })),
+  }))
+  const sheet = await drawSheet({
+    rows: sheetRows,
+    styles: chosen,
+    labels: {
+      title: `${label}: every view, ${before.name} left, ${after.name} right`,
+      before: before.name,
+      after: after.name,
+    },
+    out,
+  })
+  const table = viewsTable(rows, chosen)
+  writeFileSync(
+    path.join(out, "views.md"),
+    `${[`# ${label}: ${before.name} against ${after.name}`, "", ...table, "", `Sheet: ${sheet}`].join("\n")}\n`,
+  )
+  return { ...viewsVerdict(rows, sheet), table, sheet, out }
+}

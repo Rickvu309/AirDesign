@@ -1,15 +1,20 @@
 import { spawnSync } from "node:child_process"
 import { unlessHeld } from "../../../../tooling/where/held.mjs"
 import { againFlags } from "./prove-edits-checks.mjs"
-import { rowsOf } from "./prove-sets.mjs"
+import { rowsFor } from "./prove-sets.mjs"
 
 export const nextCommand = (flags, verdict, held) => unlessHeld(unheldNext(flags, verdict), held)
 
+const asked = (flags) =>
+  flags.named
+    ? flags.named.map((check) => (check === "views" ? `--views ${flags.views}` : "--agents")).join(" ")
+    : `--set ${flags.set}${flags.views ? ` --views ${flags.views}` : ""}`
+
 const unheldNext = (flags, verdict) => {
-  const again = `pnpm prove --set ${flags.set}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${againFlags(flags)}${flags.local ? " --local" : ""}`
+  const again = `pnpm prove ${asked(flags)}${flags.style ? ` --style ${flags.style}` : ""}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${againFlags(flags)}${flags.local ? " --local" : ""}`
   const live = flags.live ? `${again} --live` : again
   if (verdict.verdict === "PASS")
-    return flags.live || !rowsOf(flags.set).some((row) => row.live) ? "pnpm land" : `${again} --live`
+    return flags.live || !rowsFor(flags).some((row) => row.live) ? "pnpm land" : `${again} --live`
   const first = verdict.boxes[0]
   if (first.evidence === "needs --live") return `${again} --live`
   if (first.evidence.startsWith("waits for")) return `none: ${first.box} ${first.evidence}`
