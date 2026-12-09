@@ -1,10 +1,12 @@
 import { type Reader, describe, naming, reject } from "./read-kit.js"
+import type { Write } from "./doom.js"
+import type { NodeId } from "./ids.js"
 import { categoryOf, fitsVariable, oldVariableNames, type VariableValue } from "./variables.js"
 
 export type DeckValues = Readonly<Record<string, VariableValue>>
 export type ValueWriteKey = `values.${string}`
 
-export const valueLimits = { count: 256, name: 80 } as const
+export const valueLimits = { count: 256, name: 80, bytes: 16_384 } as const
 
 const namePattern = /^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9-]{1,40}){1,5}$/
 const writePrefix = "values."
@@ -28,6 +30,30 @@ export function readValueWriteKey(raw: unknown): ValueWriteKey | undefined {
 export const valueOf = (key: ValueWriteKey): string => key.slice(writePrefix.length)
 
 export const valueWriteKey = (name: string): ValueWriteKey => `${writePrefix}${name}`
+
+export const valueCells = (node: NodeId, values: DeckValues): Write[] =>
+  Object.entries(values).map(([name, value]) => ({ node, prop: valueWriteKey(name), value }))
+
+export type ValueFault = ValueNameFault | "kind"
+
+export const valueFault = (name: string, value: unknown): ValueFault | undefined =>
+  valueNameFault(name) ?? (value === null || fitsVariable(name, value) ? undefined : "kind")
+
+export type ValueChanges = Readonly<Record<string, VariableValue | null>>
+
+export const readValueChanges: Reader<ValueChanges> = (raw) => {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return reject()
+  const names = Object.keys(raw)
+  if (names.length === 0 || names.length > valueLimits.count) return reject(names.length === 0 ? "shape" : "limit")
+  const read: Record<string, VariableValue | null> = {}
+  for (const name of names) {
+    const value = (raw as Record<string, unknown>)[name]
+    read[name] = naming(name, () =>
+      valueFault(name, value) === undefined ? (value as VariableValue | null) : reject(),
+    )
+  }
+  return read
+}
 
 export function readDeckValue(name: string, raw: unknown): VariableValue {
   if (valueNameFault(name) !== undefined || !fitsVariable(name, raw)) return reject()
@@ -62,4 +88,4 @@ export function withDeckValue(
 }
 
 export const fitsDeckValues = (map: DeckValues | undefined): boolean =>
-  Object.keys(map ?? {}).length <= valueLimits.count
+  Object.keys(map ?? {}).length <= valueLimits.count && JSON.stringify(map ?? {}).length <= valueLimits.bytes

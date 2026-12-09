@@ -60,7 +60,7 @@ const valueOf = (fold: doom.Doom, name: keyof typeof fields): unknown =>
 const lookValue = (name: keyof typeof fields) => doom.boundValue(wanted, fields[name].name, fields[name].field)
 
 async function staleDeck(first = stale) {
-  const remote = memoryDoomRemote(first, undefined, { values: true })
+  const remote = memoryDoomRemote(first)
   const made = await remote.create({ deck: "replay" })
   if (!made.ok) throw new Error(JSON.stringify(made))
   return remote

@@ -3,6 +3,9 @@ import {
   type Doom,
   type Write,
   applyEdit,
+  deckNode,
+  emptyDoom,
+  liveClone,
   isRefusal,
   propOf,
   props,
@@ -16,7 +19,7 @@ import { noPlaceholders, redactDeck } from "../redact/index.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
 import { rules } from "../testing/problem-rules.js"
 import { changingWrites, foldToJson } from "../model/index.js"
-import { applyValuing, invert } from "../testing/index.js"
+import { invert } from "../testing/index.js"
 import { ids, once, person, sampleDeck } from "../testing/sample-deck.js"
 
 const wire = (value: unknown): unknown => JSON.parse(JSON.stringify(value))
@@ -24,7 +27,7 @@ const wire = (value: unknown): unknown => JSON.parse(JSON.stringify(value))
 const cell = (name: string, value: unknown): Write => ({ node: ids.deck, prop: `values.${name}` as never, value })
 
 const valuing = (doom: Doom, writes: readonly Write[]) =>
-  applyValuing(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
+  applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
 
 function valued(doom: Doom, writes: readonly Write[]): Doom {
   const landed = valuing(doom, writes)
@@ -65,18 +68,46 @@ describe("a deck's own values", () => {
     })
   })
 
-  it("refuses a value written without the test door, a whole map, and a cell on any layer but the deck", () => {
+  it("lands a value cell on every path, and refuses a whole map and a cell on any layer but the deck", () => {
     const doom = sampleDeck()
-    const asked = (writes: readonly Write[]) =>
-      applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
-    expect(asked([cell("radius.card", 14)])).toMatchObject({ refused: "shape", prop: "values.radius.card" })
-    expect(asked([{ node: ids.deck, prop: "values", value: { "radius.card": 14 } }])).toMatchObject({
-      refused: "shape",
+    expect(propOf(valued(doom, [cell("radius.card", 14)]).nodes.get(ids.deck), "values")).toEqual({
+      "radius.card": 14,
     })
     expect(valuing(doom, [{ node: ids.deck, prop: "values", value: { "radius.card": 14 } }])).toMatchObject({
       refused: "shape",
     })
     expect(valuing(doom, [{ ...cell("radius.card", 14), node: ids.slide }])).toMatchObject({ refused: "shape" })
+  })
+
+  it("refuses a width or height of zero or less, where a bound box could not hold it, and keeps other layout values free", () => {
+    for (const [name, value] of [
+      ["layout.slide.w", -100],
+      ["layout.region.body.w", 0],
+      ["layout.region.headToHead.h", -1],
+    ] as const) {
+      expect(valuing(sampleDeck(), [cell(name, value)]), name).toMatchObject({ refused: "shape" })
+      expect(stored({ [name]: value }).tab(), name).toBeUndefined()
+    }
+    const free = valued(sampleDeck(), [cell("layout.region.body.w", 1200), cell("layout.region.chart.offset", -4)])
+    expect(propOf(free.nodes.get(ids.deck), "values")).toEqual({
+      "layout.region.body.w": 1200,
+      "layout.region.chart.offset": -4,
+    })
+  })
+
+  it("refuses a value past the map's byte cap, naming the cell", () => {
+    const series = (at: number) =>
+      cell(
+        `chart.big${String(at)}`,
+        Array.from({ length: 32 }, () => 12345.678),
+      )
+    const full = valued(
+      sampleDeck(),
+      Array.from({ length: 40 }, (_, at) => series(at)),
+    )
+    expect(JSON.stringify(propOf(full.nodes.get(ids.deck), "values")).length).toBeLessThanOrEqual(16_384)
+    const over = Array.from({ length: 10 }, (_, at) => series(40 + at))
+    expect(valuing(full, over)).toMatchObject({ refused: "limit", prop: expect.stringMatching(/^values\.chart\.big/) })
   })
 
   it.each([
@@ -114,7 +145,7 @@ describe("a deck's own values", () => {
     expect(stored({}).server()).toBeUndefined()
   })
 
-  it("holds 256 names and refuses the 257th, in a stored map and through the door", () => {
+  it("holds 256 names and refuses the 257th, in a stored map and as a write", () => {
     expect(stored(many(256)).tab()).toBeDefined()
     expect(stored(many(257)).entry()).toMatchObject({ refused: "limit", field: "radius.r256" })
     expect(stored(many(257)).tab()).toBeUndefined()
@@ -161,7 +192,7 @@ describe("a deck's own values", () => {
     expect(propOf(valued(after, back).nodes.get(ids.deck), "values")).toEqual({ "radius.card": 14 })
   })
 
-  it("leaves a template made from a deck without the deck's values", () => {
+  it("keeps the deck's values in a template made from it, and clones them as cells a fresh deck lands", () => {
     const doom = valued(sampleDeck(), [cell("radius.card", 14)])
     const { doom: redacted } = redactDeck(doom, noPlaceholders, {
       keepImages: false,
@@ -175,6 +206,9 @@ describe("a deck's own values", () => {
       fonts: { served: () => true, fallback: { heading: "Inter", body: "Inter" } },
     })
     const deck = [...redacted.nodes.values()].find((node) => node.type === "deck")
-    expect(propOf(deck, "values")).toBeUndefined()
+    expect(propOf(deck, "values")).toEqual({ "radius.card": 14 })
+    const cloned = applyEdit(emptyDoom, { ...liveClone(redacted), rev: rev(1) })
+    if (isRefusal(cloned)) throw new Error(JSON.stringify(cloned))
+    expect(propOf(deckNode(cloned), "values")).toEqual({ "radius.card": 14 })
   })
 })

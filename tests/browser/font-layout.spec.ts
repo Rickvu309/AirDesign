@@ -192,7 +192,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "index",
     "rolldown-runtime",
     "color",
-    "changing-writes",
+    "bound",
     "dist",
     "shortcut-copy",
     "createLucideIcon",

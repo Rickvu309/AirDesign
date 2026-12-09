@@ -50,6 +50,7 @@ import { shapeNames } from "../layout/index.js"
 import { cropField } from "../model/index.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
+import { type ValueChanges, readValueChanges } from "../model/index.js"
 import type { Variables } from "../model/index.js"
 
 export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/index.js"
@@ -62,6 +63,7 @@ export type DeckLook = {
   readonly theme?: Theme
   readonly colors?: { readonly [K in ColorVar]?: Hex }
   readonly fonts?: { readonly heading?: string; readonly body?: string }
+  readonly values?: ValueChanges
 }
 export type SlideGroup = NodeId | "new"
 export type Direction = (typeof directions)[number]
@@ -340,6 +342,7 @@ const read = variant("op", {
       ...pickFrom(lookFields, ["name", "language"]),
       ...pickFrom(placeFields, ["theme", "colors", "fonts", "nameFollows"]),
       size: readDeckSize,
+      values: readValueChanges,
     },
   ),
 })

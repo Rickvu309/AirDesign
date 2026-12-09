@@ -1,3 +1,5 @@
+import { fieldValue, withValueAt } from "./bound.js"
+import { sameValue } from "./changing-writes.js"
 import type { Doom, Write } from "./doom.js"
 import { isLive, parentOf, propOf } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
@@ -50,14 +52,29 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
     .map((node) => ({ node, prop: "origin", value: null }))
 }
 
+function followsLook(fold: Doom, write: Write, bound: unknown): boolean {
+  const fields = Object.keys((bound ?? {}) as object).filter((field) => field.split(".")[0] === write.prop)
+  if (fields.length === 0) return false
+  const was = (fold.nodes.get(write.node) as Readonly<Record<string, unknown>> | undefined)?.[write.prop]
+  if (was === undefined || (typeof was !== "object" && fields.some((field) => field.includes(".")))) return false
+  const sent = { [write.prop]: write.value }
+  const looked = fields.reduce<unknown>(
+    (held, field) => withValueAt(held, field.split(".").slice(1), fieldValue(sent, field)),
+    was,
+  )
+  return sameValue(looked, write.value)
+}
+
 export function completedEdit<E extends { readonly writes: readonly Write[]; readonly readBase?: unknown }>(
   fold: Doom,
   edit: E,
 ): E {
   if (edit.readBase !== undefined) return edit
+  const tied = new Map(edit.writes.flatMap((write) => (write.prop === "bound" ? [[write.node, write.value]] : [])))
+  const boundOf = (node: NodeId) => (tied.has(node) ? tied.get(node) : propOf(fold.nodes.get(node), "bound"))
   const detaching = detachingWrites(
     fold,
-    edit.writes.filter((write) => write.prop !== "bound"),
+    edit.writes.filter((write) => write.prop !== "bound" && !followsLook(fold, write, boundOf(write.node))),
   )
   return detaching.length === 0 ? edit : { ...edit, writes: [...edit.writes, ...detaching] }
 }

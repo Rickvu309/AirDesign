@@ -46,14 +46,14 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
-      "digest": "147af8235912",
-      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+      "digest": "05406fcb795f",
+      "blob": "4b22fc62790954b9d7bb6fd32ba7de1440315091"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "3377a51223b81eca11a3426d2e0c0cbeeffa2427"
+      "blob": "d8b333078ef21ec6e385169a6d3a56763940b809"
     }
   ]
 }

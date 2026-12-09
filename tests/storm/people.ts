@@ -1,13 +1,15 @@
 import * as doom from "@airdesign/doom"
 import { openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
-import { placementRules, startRules, variablesOf } from "@airdesign/taste"
+import { startRules, variablesOf } from "@airdesign/taste"
 import { blockRoots, intentWrites, placedPiece, rebuilt, recolour, restyle, skippedBlock } from "./blocks.js"
 import { holdsSaved, savedStep } from "./saved-blocks.js"
 import { card, deckName, deckNode, frame, layers, placed, slide, title, under, words } from "./deck.js"
 import { marked, type Ledger, type Marks } from "./ledger.js"
-import { handsOf, isShown, type Finding, type Hand, type Made, type Tracked } from "./rules.js"
-import { agentActs, blockActs, plainActs, plainKinds, type Operation } from "./operations.js"
+import { handsOf, isShown, type Finding, type Made, type Tracked } from "./rules.js"
+import { agentActs, agentKinds, blockActs, plainActs, plainKinds, type Operation } from "./operations.js"
 import type { Schedule } from "./schedule.js"
+import { valuesChange } from "./values-change.js"
+import { called, type Called, type CallBy } from "./agent-call.js"
 import { deviceOf, wireTo, type Device } from "./stand-ins.js"
 
 export type Page = {
@@ -352,26 +354,7 @@ function agentWrites(target: doom.NodeId, choice: number, made: number): doom.Wr
   ]
 }
 
-type Called = { readonly edit: doom.Edit; readonly marks: Marks } | string
-
-type CallBy = Omit<Parameters<typeof doom.intentSession>[1], "placement" | "starts">
-
 const accents = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
-
-function called(fold: doom.Doom, intents: readonly doom.Intent[], by: CallBy, look: number): Called {
-  const session = doom.intentSession(fold, { ...by, placement: placementRules, starts: startRules })
-  let hand: readonly Hand[] = []
-  for (const [at, intent] of intents.entries()) {
-    const was = session.view()
-    const stepped = session.step(intent, false).next()
-    if (!stepped.done) return "baked"
-    if ("refused" in stepped.value) return `refused ${stepped.value.refused}`
-    if (at === look) hand = handsOf(was, stepped.value.changedWrites)
-  }
-  const finished = session.finish(estimate)
-  if ("refused" in finished) return `refused ${finished.refused}`
-  return { edit: finished.edit, marks: { hand } }
-}
 
 export function agentOf(schedule: Schedule, server: DoomRemote, ledger: Ledger) {
   const runs: string[] = []
@@ -419,8 +402,17 @@ export function agentOf(schedule: Schedule, server: DoomRemote, ledger: Ledger) 
       : { ...call, marks: { ...call.marks, redraw: { root, next: rebuild.next }, lookFirst: !first } }
   }
 
+  function valuesCall(fold: doom.Doom, choice: number, by: CallBy): Called {
+    const { clears, values } = valuesChange(choice)
+    const what = `agent ${clears ? "clears" : "sets"} values`
+    schedule.note(`  ${what} ${JSON.stringify(values)}`)
+    schedule.count(`op-${what}`)
+    const call = called(fold, [{ op: "variables", values }], by, -1)
+    return typeof call === "string" ? call : { ...call, marks: { ...call.marks, restyle: true } }
+  }
+
   async function act(choice: number, kind: number) {
-    schedule.count(`act-${agentActs[kind]!}`)
+    schedule.count(`act-${agentActs[kind] ?? "agent values"}`)
     const opened = await server.open({ deck: deckName })
     if (!opened.ok) return
     const fold = opened.fold
@@ -438,7 +430,8 @@ export function agentOf(schedule: Schedule, server: DoomRemote, ledger: Ledger) 
     const author = { kind: "agent" as const, id: "aira", run }
     let call: Called | undefined
     if (kind >= 2 && phase !== "stop") {
-      call = blockCall(fold, kind, choice, { author, once, mint, ...(phase === "start" ? { phase } : {}) })
+      const by = { author, once, mint, ...(phase === "start" ? { phase } : {}) }
+      call = kind >= agentKinds ? valuesCall(fold, choice, by) : blockCall(fold, kind, choice, by)
       if (typeof call === "string" && phase === "start") {
         schedule.note(`  agent ${run} ${call}`)
         call = undefined

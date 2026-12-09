@@ -115,3 +115,39 @@ it("redoes a block an undo took away in the style the deck has now", async () =>
     await client.close()
   }
 })
+
+it("brings a deleted card and block back at the deck's own values an agent set, still bound and linked, and a style switch keeps them", async () => {
+  const { client, call } = await connectAgent()
+  try {
+    const { deck } = await call("execute", { script: "createDeck()" })
+    await savedIn(deck, "consulting")
+    const slide = doom.readNodeId((await call("execute", { deck, script: 'insert({ kind: "slide" })' })).result)!
+    const made = await call("execute", {
+      deck,
+      script: `const card = insert({ parent: ${JSON.stringify(slide)}, kind: "frame", layout: "row", radius: "{radius.card}", gap: "{gap.group}", box: { x: 0, y: 0, w: 400, h: 300 } }); const block = insert({ parent: ${JSON.stringify(slide)}, kind: "block", block: "recommendation" }); [card, block]`,
+    })
+    const [card, block] = made.result as [doom.NodeId, doom.NodeId]
+    const origin = doom.propOf((await opened(deck)).fold.nodes.get(block), "origin")
+    expect(origin).toBeDefined()
+    const deleted = await call("execute", { deck, script: `remove({ targets: ["${card}", "${block}"] })` })
+    const own = { "radius.card": 13, "gap.group": 40 }
+    await call("execute", { deck, script: `variables({ values: ${JSON.stringify(own)} })` })
+    await call("undo_run", { deck, runId: deleted.runId })
+    const back = await opened(deck)
+    const cardNode = back.fold.nodes.get(card)
+    expect(doom.propOf(cardNode, "radius")).toBe(13)
+    expect((doom.propOf(cardNode, "layout") as { gap?: unknown }).gap).toBe(40)
+    expect(doom.propOf(cardNode, "bound")).toEqual({ radius: "radius.card", "layout.gap": "gap.group" })
+    expect(doom.propOf(back.fold.nodes.get(block), "origin")).toEqual(origin)
+    expect([...back.fold.nodes.values()].filter((node) => "hand" in node)).toEqual([])
+    expect(back.stale).toEqual([])
+    await call("execute", { deck, script: 'variables({ style: "editorial" })' })
+    const switched = await opened(deck)
+    expect(doom.deckOf(switched.fold).values).toEqual(own)
+    expect(doom.propOf(switched.fold.nodes.get(card), "radius")).toBe(13)
+    expect(doom.propOf(switched.fold.nodes.get(block), "origin")).toBeDefined()
+    expect(switched.stale).toEqual([])
+  } finally {
+    await client.close()
+  }
+})

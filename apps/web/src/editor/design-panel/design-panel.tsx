@@ -29,6 +29,7 @@ import { panelTitle } from "./panel-title"
 import { ThemePicker } from "./design-theme-picker"
 import { selectionBlock, type Selection } from "../deck-session/index"
 import { HiddenLockedLayers } from "./hidden-locked"
+import { clearedValues } from "./own-values"
 import { geometryOf } from "@/editing/slide-geometry"
 import { figureAbove } from "@/editing/figure-turn"
 import { FigureRow } from "./figure-row"
@@ -137,6 +138,15 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
                   const next = style(id)?.theme
                   if (next === undefined || blocks.held()) return
                   const compiled = intentWrites(client.view(), [{ op: "variables", theme: next }], {
+                    mint: client.mint,
+                  })
+                  if (compiled !== null) client.push(compiled.writes)
+                }}
+                values={doom.deckOf(view).values}
+                onClearValues={() => {
+                  const held = doom.deckOf(client.view()).values
+                  if (held === undefined || blocks.held()) return
+                  const compiled = intentWrites(client.view(), [{ op: "variables", values: clearedValues(held) }], {
                     mint: client.mint,
                   })
                   if (compiled !== null) client.push(compiled.writes)

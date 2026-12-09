@@ -1,0 +1,27 @@
+{
+  "name": "brand-values",
+  "prompt": "In AirDesign, make a new deck of exactly five slides for a quarterly plan, built from blocks: a cover, a row of three cards, a timeline, a bar chart and a recommendation. Our brand draws cards with 14 px corners and puts 32 px between grouped items: give the deck those as its own values, so they hold whatever style the deck uses. Then switch the deck to the editorial style and keep the brand's corners and spacing. Finish the run when the deck is done.",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" read" },
+    { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one deck\"" },
+    { "name": "five slides", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"five slides\"" },
+    { "name": "the brand's own values", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"the brand's own values\"" },
+    { "name": "the editorial style", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"the editorial style\"" },
+    { "name": "every bound layer follows", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"every bound layer follows\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 10,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1", "--max-turns", "40"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}

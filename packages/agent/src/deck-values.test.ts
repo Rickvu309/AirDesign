@@ -1,6 +1,6 @@
 import { catalog, projectTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { applyValuing, foldToJson, testTheme } from "@airdesign/doom/testing"
+import { foldToJson, testTheme } from "@airdesign/doom/testing"
 import { variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
@@ -36,7 +36,7 @@ function withOwnValues(fold: doom.Doom, values: Readonly<Record<string, number>>
   const cells = Object.entries(values).map(([name, value]) => ({ node: deck, prop: `values.${name}` as never, value }))
   const valued = (writes: readonly doom.Write[]) => {
     const author = { kind: "person", id: "door" } as const
-    const next = applyValuing(fold, { once: "own-values", author, rev: doom.rev(fold.rev + 1), writes })
+    const next = doom.applyEdit(fold, { once: "own-values", author, rev: doom.rev(fold.rev + 1), writes })
     if (doom.isRefusal(next)) throw new Error(JSON.stringify(next))
     return next
   }
@@ -111,7 +111,7 @@ it("opens a deck holding its own values, resolves every bound radius and gap fro
   expect(painted(reopened)).toEqual(painted(fold()))
 })
 
-it("refuses every way an agent could write a deck's own values, over MCP and in Aira, and leaves the deck as it was", async () => {
+it("refuses every way but variables({ values }) to write a deck's own values, over MCP and in Aira, and leaves the deck as it was", async () => {
   const by = agent()
   const made = await by.call("execute", { script: 'createDeck({ name: "Brand", style: "consulting" })' })
   const deck = made.fields.deck as string
@@ -119,7 +119,6 @@ it("refuses every way an agent could write a deck's own values, over MCP and in 
   const before = JSON.stringify(foldToJson(fold()))
   const deckId = String(doom.deckNode(fold())!.id)
   const scripts = [
-    'variables({ values: { "radius.card": 12 } })',
     'variables({ "radius.card": 12 })',
     'variables({ variables: { "radius.card": 12 } })',
     `update({ target: "${deckId}", values: { "radius.card": 12 } })`,

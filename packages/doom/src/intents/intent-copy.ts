@@ -7,7 +7,7 @@ import type { Write } from "../model/index.js"
 import type { Bound } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { deckOf as deckLookOf } from "../model/index.js"
-import { sameValue } from "../model/index.js"
+import { sameValue, valueWriteKey, withDeckValue } from "../model/index.js"
 import { compileRebuild } from "./intent-rebuild.js"
 import { refitBox } from "../layout/index.js"
 
@@ -57,7 +57,7 @@ export function compileDefine(draft: Draft, intent: Extract<Intent, { op: "defin
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {
   const deck = deckNode(draft.doom) ?? stop("missing")
-  const { name, nameFollows, language, size, theme: newTheme, colors, fonts } = intent
+  const { name, nameFollows, language, size, theme: newTheme, colors, fonts, values } = intent
   if (
     name === undefined &&
     nameFollows === undefined &&
@@ -65,7 +65,8 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     size === undefined &&
     newTheme === undefined &&
     colors === undefined &&
-    fonts === undefined
+    fonts === undefined &&
+    values === undefined
   )
     stop("shape", deck.id, "deck", "missing", { code: "deck-look" })
   const before = deckLookOf(draft.doom)
@@ -81,13 +82,15 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     ...(size === undefined ? {} : { size }),
     ...(next === undefined ? {} : { theme: next }),
   })
-  const look = {
-    theme: next ?? before.theme,
-    size: size ?? before.size,
-    ...(before.values === undefined ? {} : { values: before.values }),
+  let own = before.values
+  for (const [key, value] of Object.entries(values ?? {})) {
+    if (sameValue(own?.[key] ?? null, value)) continue
+    draft.writes.push({ node: deck.id, prop: valueWriteKey(key), value })
+    own = withDeckValue(own, key, value)
   }
+  const look = { theme: next ?? before.theme, size: size ?? before.size, ...(own === undefined ? {} : { values: own }) }
   const resized = !sameValue(before.size, look.size)
-  if (!resized && sameValue(before.theme, look.theme)) return
+  if (!resized && sameValue(before.theme, look.theme) && sameValue(before.values, own)) return
   const rebuilt = new Set<NodeId>()
   for (const rebuild of draft.placement.restyle?.(draft.doom, look) ?? []) {
     compileRebuild(draft, rebuild)

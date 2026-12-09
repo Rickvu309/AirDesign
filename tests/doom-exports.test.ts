@@ -31,7 +31,7 @@ it("hands other packs only the Doom names they import", () => {
     artMatrix bakeLayout bakeTextLayers bindable boundValue bytesOf categoryOf channels charsByFace childrenOf
     cleanedMedia colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
-    duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift flows foldToJson fontFace fontSamples freedEnds
+    duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
     graphemes hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
     intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
@@ -46,13 +46,13 @@ it("hands other packs only the Doom names they import", () => {
     slideBackground slideClone slideGroups slideKeyText slideLayoutChecked slideLayoutProblems slideOf slideShape slidesOf solveLayout spotAlong
     staleBindings storedFace storedShape strokeDash styleWrite svgToInk textArea textFont textFromMarkdown textLimits
     textLooks textToMarkdown themeProblems themeVariables tinted touchedSlides undo unfittedBox uniformAlign uniformColor
-    unmeasuredTexts viewOf wrapDegrees wrapRotation`.split(/\s+/),
+    unmeasuredTexts valueFault valueLimits viewOf withDeckValue wrapDegrees wrapRotation`.split(/\s+/),
   )
 })
 
 it("hands tests and the bench the Doom names only they import, behind @airdesign/doom/testing", () => {
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
-    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply applyMarking applyValuing board
+    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply applyMarking board
     boardDeckIntents boxMatrix build colorVars compileIntent compileIntents compiled content corpus defaults
     elementsOnDeck foldToJson freeLineEnds ids invert invertRun logoCorpus minter nameFromTitleWrites notesText placeSlide
     placement privacyCorpus seededDraw sharedFoldJson slideOf starts testTheme textHeight themeProblems variableCategories`.split(

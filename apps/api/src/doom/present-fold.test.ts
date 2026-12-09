@@ -118,3 +118,18 @@ it("builds the shown deck a reader would read from its JSON, without reading it 
 it("answers nothing for a fold with no deck", () => {
   expect(presentFold(doom.emptyDoom)).toBeUndefined()
 })
+
+it("leaves the deck's own values out, since every layer already holds the value it paints", () => {
+  const source = landed(deck(), [
+    { node: startIds.deck, prop: "values.radius.card" as never, value: 14 },
+    { node: startIds.title, prop: "radius", value: 14 },
+    { node: startIds.title, prop: "bound", value: { radius: "radius.card" } },
+  ])
+  const shown = presentFold(source)!
+  expect(doom.propOf(shown.nodes.get(startIds.deck), "values")).toBeUndefined()
+  expect(doom.propOf(shown.nodes.get(startIds.deck), "theme")).toEqual(
+    doom.propOf(source.nodes.get(startIds.deck), "theme"),
+  )
+  expect(doom.propOf(shown.nodes.get(startIds.title), "radius")).toBe(14)
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"values"')
+})

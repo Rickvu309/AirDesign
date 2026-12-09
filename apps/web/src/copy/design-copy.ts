@@ -6,6 +6,8 @@ const layerCount = (count: number, kind: string) =>
 
 export const fontLoadFailed = (where: "this frame" | "these slides") => `Unable to load a font in ${where}.`
 
+const ownKinds = new Intl.ListFormat("en", { style: "long", type: "conjunction" })
+
 export const designCopy = {
   slide: (number: number) => `Slide ${String(number)}`,
   background: "Background",
@@ -33,6 +35,29 @@ export const designCopy = {
   layoutFontFailed: `${fontLoadFailed("this frame")} Try again.`,
   themeBlocksFailed: "Unable to load a block in this deck. Check your connection, or reload the page.",
   themeBlocksPending: "Blocks are still loading.",
+  ownValues: {
+    summary: (kinds: readonly string[]) => (kinds.length === 0 ? "Own values" : `Own ${ownKinds.format(kinds)}`),
+    value: (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value)),
+    clear: "Clear",
+    clearLabel: "Clear the deck's own values",
+    show: "Show each of the deck's own values",
+    kinds: {
+      radius: "corners",
+      spacing: "spacing",
+      sizing: "sizes",
+      layout: "layout",
+      color: "colors",
+      fontFamily: "fonts",
+      fontSize: "type sizes",
+      fontWeight: "weights",
+      strokeWidth: "lines",
+      strokeStyle: "lines",
+      opacity: "opacity",
+      blur: "blur",
+      chart: "charts",
+      part: "block parts",
+    },
+  },
   layoutMeasuring: "Measuring text…",
   layoutFontPending: "Fonts are still loading.",
   removeAutoLayout: frameCopy.removeAutoLayout,

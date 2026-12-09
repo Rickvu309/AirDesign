@@ -16,14 +16,14 @@
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun"],
-      "digest": "0888b501e7d9",
-      "blob": "8ec605b6ebc95cb60f5a85a2d43cdbdd5bd1647c"
+      "digest": "7e6db2cb7c14",
+      "blob": "fbfb2c9a09f52f50532f644e6655257ba619c7a8"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "017c16cf0802c964701085c974354ed85529ed2b"
+      "blob": "d8b333078ef21ec6e385169a6d3a56763940b809"
     }
   ]
 }

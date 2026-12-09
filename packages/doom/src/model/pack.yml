@@ -1,12 +1,23 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 310
-max_lines: 5574
+max_public_names: 317
+max_lines: 5632
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
-    bound.ts: [VariablesOf, fieldValue, healWrites, reboundAfter, reboundWrites, restyles, staleBindings, unboundWrites]
+    bound.ts:
+      [
+        VariablesOf,
+        fieldValue,
+        healWrites,
+        reboundAfter,
+        reboundWrites,
+        restyles,
+        staleBindings,
+        unboundWrites,
+        withValueAt,
+      ]
     changing-writes.ts: [changingWrites, sameValue]
     color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
     deck-definitions.ts:
@@ -25,7 +36,20 @@ door:
         withDefinition,
       ]
     deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
-    deck-values.ts: [DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue]
+    deck-values.ts:
+      [
+        DeckValues,
+        ValueChanges,
+        fitsDeckValues,
+        isValueWriteKey,
+        readValueChanges,
+        valueCells,
+        valueFault,
+        valueLimits,
+        valueOf,
+        valueWriteKey,
+        withDeckValue,
+      ]
     hand-marks.ts: [handFieldOf, isHandWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

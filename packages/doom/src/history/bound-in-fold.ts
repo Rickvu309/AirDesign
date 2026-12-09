@@ -1,5 +1,5 @@
 import { type Bound, type Doom, type Landed, type NodeId, type Rev, type WriteKey } from "../model/index.js"
-import { fieldValue, propOf, restyles as restyling, sameValue } from "../model/index.js"
+import { fieldValue, propOf, restyles as restyling, sameValue, withValueAt } from "../model/index.js"
 
 const restyles = (doom: Doom, { node, prop }: Landed["writes"][number]): boolean =>
   doom.nodes.get(node)?.type === "deck" && restyling(prop)
@@ -41,6 +41,19 @@ export function runBoundBack(
   const held = propOf(now.nodes.get(node), "bound")
   const value = boundBack(held, back, restores)
   return sameValue(value ?? {}, held ?? {}) ? undefined : value
+}
+
+export function followingLook(now: Doom, node: NodeId, prop: string, value: unknown, after: Bound | null | undefined) {
+  const layer = now.nodes.get(node)
+  const held = propOf(layer, "bound")
+  let next = value
+  for (const [field, name] of Object.entries(after === undefined ? (held ?? {}) : (after ?? {}))) {
+    if (propOfField(field) !== prop || held?.[field] !== name) continue
+    const shown = fieldValue(layer, field)
+    if (shown !== undefined && fieldValue({ [prop]: next }, field) !== undefined)
+      next = withValueAt(next, field.split(".").slice(1), shown)
+  }
+  return next
 }
 
 export function boundInFold(before: Doom, after: Doom, landed: Landed): ReadonlyMap<NodeId, Bound | null> {

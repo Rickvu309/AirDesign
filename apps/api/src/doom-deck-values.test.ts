@@ -39,9 +39,6 @@ async function deckHolding(values: object) {
   return deck
 }
 
-const stored = async (deck: never) =>
-  (await admin.query("select id, node, revs from deck.doom_node where deck = $1 order by id", [deck])).rows
-
 it("opens a deck holding its own values, and lands an edit beside them", async () => {
   const deck = await deckHolding({ "radius.card": 14, "gap.group": 32 })
   const answer = await openDoom(pool, { deck }, email)
@@ -56,23 +53,24 @@ it("opens a deck holding its own values, and lands an edit beside them", async (
   expect(renamed).toMatchObject({ ok: true })
 })
 
-it("refuses a value cell and a whole map on the tab's edit route, and leaves the stored deck as it was", async () => {
+it("lands value cells on the tab's edit route for an editor, refuses a whole map and a bad value, and stores only what landed", async () => {
   const deck = await deckHolding({ "radius.card": 14 })
-  const before = await stored(deck)
-  for (const write of [
-    { node: startIds.deck, prop: "values.radius.card", value: 12 },
-    { node: startIds.deck, prop: "values.gap.group", value: 32 },
-    { node: startIds.deck, prop: "values.radius.card", value: null },
-    { node: startIds.deck, prop: "values", value: { "radius.card": 12 } },
-  ]) {
-    const refused = await editDoom(
-      pool,
-      { deck, edit: { once: `own-${write.prop}`, author: person, writes: [write] } },
-      email,
-    )
-    expect(refused, write.prop).toMatchObject({ ok: false, refused: "shape" })
-  }
-  expect(await stored(deck)).toEqual(before)
+  const edit = (once: string, writes: readonly object[], by = email) =>
+    editDoom(pool, { deck, edit: { once, author: person, writes } }, by)
+  for (const [once, write] of [
+    ["whole", { node: startIds.deck, prop: "values", value: { "radius.card": 12 } }],
+    ["negative", { node: startIds.deck, prop: "values.radius.card", value: -5 }],
+    ["no-width", { node: startIds.deck, prop: "values.layout.region.body.w", value: 0 }],
+    ["theme", { node: startIds.deck, prop: "values.color.palette.accent1", value: "accent1" }],
+  ] as const)
+    expect(await edit(once, [write]), once).toMatchObject({ ok: false, refused: "shape" })
+  expect(await edit("set", [{ node: startIds.deck, prop: "values.gap.group", value: 32 }])).toMatchObject({ ok: true })
+  expect(await edit("clear", [{ node: startIds.deck, prop: "values.radius.card", value: null }])).toMatchObject({
+    ok: true,
+  })
+  const opened = await openDoom(pool, { deck }, email)
+  if (!opened.ok) throw new Error(JSON.stringify(opened))
+  expect(doom.deckOf(doom.readFold(JSON.parse(JSON.stringify(opened.fold)))!).values).toEqual({ "gap.group": 32 })
 })
 
 it("leaves a deck whose stored map breaks the reader unread by the tab, and refuses an edit to it", async () => {

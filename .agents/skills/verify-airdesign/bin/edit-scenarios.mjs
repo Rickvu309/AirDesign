@@ -170,4 +170,14 @@ export const scenarios = [
       ["a", "online"],
     ],
   },
+  {
+    name: "an agent sets a deck value while a tab's style switch waits, then the tab reloads",
+    steps: [
+      ["a", "offline"],
+      ["a", "style", 1],
+      ["agent", "values"],
+      ["a", "reload"],
+    ],
+    expect: [{ node: "frame", bound: "radius", follows: "radius" }],
+  },
 ]

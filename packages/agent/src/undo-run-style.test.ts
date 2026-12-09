@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { applyValuing, starts, testTheme } from "@airdesign/doom/testing"
+import { starts, testTheme } from "@airdesign/doom/testing"
 import { style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
@@ -99,7 +99,7 @@ it("brings back hand-set fields as set and unbound, and takes the deck's own val
   const deckId = doom.deckNode(fold)!.id
   const author = { kind: "person", id: "tab" } as const
   const writes = [{ node: deckId, prop: "values.gap.group" as never, value: 40 }]
-  const valued = applyValuing(fold, { once: "own-gap", author, rev: doom.rev(fold.rev + 1), writes })
+  const valued = doom.applyEdit(fold, { once: "own-gap", author, rev: doom.rev(fold.rev + 1), writes })
   if (doom.isRefusal(valued)) throw new Error(JSON.stringify(valued))
   by.host.decks.set(deck as never, valued)
   expect((await by.undo(deck, deleted.fields.runId)).fields).toMatchObject({ ok: true })

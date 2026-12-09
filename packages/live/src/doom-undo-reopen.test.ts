@@ -78,7 +78,16 @@ async function tabs(page = Number.POSITIVE_INFINITY) {
     return doom.propOf(stored.fold.nodes.get(card), "name")
   }
   const reload = async () => (await open()).deck
-  return { mine: opened.deck, plan, other, nameOnServer, reload }
+  const valued = async (value: number) => {
+    const edit: doom.Edit = {
+      once: `v-${String((others += 1))}`,
+      author: { kind: "person", id: "c" },
+      writes: [{ node: deckNode, prop: "values.radius.card" as never, value }],
+    }
+    const landed = await remote.edit({ deck: opened.deck.deck, edit })
+    expect(landed, JSON.stringify(landed)).toMatchObject({ ok: true })
+  }
+  return { mine: opened.deck, plan, other, valued, nameOnServer, reload }
 }
 
 const rename = (mine: DoomDeck, name: string) =>
@@ -99,6 +108,19 @@ it("puts back another tab's name on Ctrl+Z when the tab learns its rename landed
   expect(mine.undo().ok).toBe(true)
   await send(mine, plan)
   expect(await nameOnServer()).toBe("Theirs")
+})
+
+it("reads past another writer's deck value in the edits it missed, so Ctrl+Z puts back the name the server held", async () => {
+  const { mine, plan, other, valued, nameOnServer } = await tabs()
+  await valued(14)
+  await other("Theirs")
+  rename(mine, "Mine")
+  await send(mine, plan, ["cursor"])
+  expect(await nameOnServer()).toBe("Mine")
+  expect(mine.undo().ok).toBe(true)
+  await send(mine, plan)
+  expect(await nameOnServer()).toBe("Theirs")
+  expect(doom.deckNode(mine.view())?.values).toEqual({ "radius.card": 14 })
 })
 
 it("reads the edits it missed across several pages of the log, and only once", async () => {

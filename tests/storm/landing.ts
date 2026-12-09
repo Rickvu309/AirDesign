@@ -22,9 +22,9 @@ export const followsLook = (after: doom.Doom, missed: Miss) =>
   rebound(after, missed).kind === "rebound" && staleOn(after, missed.node, missed.field) === undefined
 
 function staleBindings(fold: doom.Doom) {
-  const { theme, size } = doom.deckOf(fold)
+  const { theme, size, values } = doom.deckOf(fold)
   return doom
-    .staleBindings(fold, variablesOf(theme, size))
+    .staleBindings(fold, variablesOf(theme, size, values))
     .filter((each) => each.wanted !== undefined && isShown(fold, each.node))
 }
 

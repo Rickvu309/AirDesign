@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { danglingLink } from "./stray-entries.js"
 import { type DoomRemote, memoryDoomRemote } from "@airdesign/live"
-import { deckName, start } from "./deck.js"
+import { deckName, deckNode, start } from "./deck.js"
 import { drawsFrom, type Source } from "./draws.js"
-import { agentKinds, blockKinds, plainAgentKinds, plainKinds, type Mix } from "./operations.js"
+import { agentKinds, blockKinds, plainAgentKinds, plainKinds, valuesAgentKinds, type Mix } from "./operations.js"
 import { ledgerOf, type Ledger } from "./ledger.js"
 import { agentOf, crowdOf, type Person } from "./people.js"
 import {
@@ -65,7 +65,7 @@ export async function storm(options: Options): Promise<Outcome> {
   const ledger = ledgerOf()
   const plainMix = options.mix === "plain"
   const personSlots = plainMix ? plainKinds : 2 * plainKinds + blockKinds
-  const agentSlots = plainMix ? plainAgentKinds : agentKinds
+  const agentSlots = plainMix ? plainAgentKinds : options.mix === "values" ? valuesAgentKinds : agentKinds
   let step = 0
   let finding: Finding | undefined
   const found = (seen: Omit<Finding, "step">) => {
@@ -336,12 +336,20 @@ export async function storm(options: Options): Promise<Outcome> {
     if (!result.ok) return
     const after = await converged("after the run's undo")
     schedule.count("check-run-undo-own")
+    const relooked = [...written].some((each) => each.startsWith(`${deckNode}/values.`))
+    const followsLook = (stray: { readonly node: doom.NodeId; readonly field: string }) =>
+      relooked &&
+      Object.keys(doom.propOf(after.nodes.get(stray.node), "bound") ?? {}).some(
+        (field) => field.split(".")[0] === stray.field,
+      ) &&
+      staleOn(after, stray.node, stray.field) === undefined
     for (const stray of strayChanges(fold, after, written))
-      stop({
-        rule: "run-undo-own",
-        ...overStale(stray, fold),
-        detail: `${run} changed ${stray.detail}`,
-      })
+      if (!followsLook(stray))
+        stop({
+          rule: "run-undo-own",
+          ...overStale(stray, fold),
+          detail: `${run} changed ${stray.detail}`,
+        })
     const edits = answer.ok
       ? landed.map((edit, at) => ({
           ...edit,

@@ -336,5 +336,7 @@ const mayBeNegative: ReadonlySet<string> = new Set(["layout", "letterSpacing", "
 export function fitsVariable(name: string, value: unknown): boolean {
   const category = categoryOf(name)
   if (category === undefined || !fitsKind(value, category.kinds)) return false
-  return mayBeNegative.has(category.name) || typeof value !== "number" || value >= 0
+  if (typeof value !== "number") return true
+  if (/\.[wh]$/.test(name)) return value > 0
+  return mayBeNegative.has(category.name) || value >= 0
 }

@@ -1,5 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, brandProblems, placeholderProblems, problemRules } from "@airdesign/taste"
+import {
+  block,
+  BlockPropertyError,
+  brandProblems,
+  placeholderProblems,
+  problemRules,
+  variablesOf,
+} from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
@@ -54,7 +61,7 @@ const ownChecks = "placeholder text, icons, figures, and colours, type sizes and
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 
-const themed = ["fills", "strokes", "text"] as const
+const themed = ["fills", "strokes", "text", "radius"] as const
 
 function offTheme(view: doom.Doom, layers: readonly doom.NodeId[]): readonly Problem[] {
   const writes = layers.flatMap((node) =>
@@ -63,7 +70,8 @@ function offTheme(view: doom.Doom, layers: readonly doom.NodeId[]): readonly Pro
       return value === undefined ? [] : [{ node, prop, value }]
     }),
   )
-  return worded(view, doom.themeProblems(view, writes))
+  const { theme, size, values } = doom.deckOf(view)
+  return worded(view, doom.themeProblems(view, writes, variablesOf(theme, size, values)))
 }
 
 type Scope = {
