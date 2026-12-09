@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "b4753adfec31",
-      "blob": "a83928a3dfe8042ef14f3818a9e8810edab1172b"
+      "digest": "798b9ac4d716",
+      "blob": "7a9327916d37c51afe5ace3f61b991589923c9d9"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -29,13 +29,13 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["readGap", "shown", "shownAfter", "queueEdit", "queueEditOn", "dropped"],
       "digest": "e0db92013422",
-      "blob": "3fc636ad1fa9a5872cde0a7cd2878648028d6475"
+      "blob": "3377a51223b81eca11a3426d2e0c0cbeeffa2427"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "0c09a3d1e0d4",
-      "blob": "0379d41ceb7d76418cee1ebf57ee900216c2f463"
+      "digest": "c4ca186e57c9",
+      "blob": "b5b0bf57092553c5143c741cff6290d3b07d6071"
     },
     {
       "file": "packages/doom/src/history/land.ts",

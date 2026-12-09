@@ -93,6 +93,17 @@ async function replay(route: readonly Edge[]) {
   let wentOff = false
   let resized = false
   let made = 0
+  let third: Awaited<ReturnType<typeof join>> | undefined
+  const writerOf = (seen: doom.Doom) => {
+    const rev = seen.revs.get(root)?.get("origin")
+    const once = [...seen.onces].find(([, each]) => each === rev)?.[0]
+    return once === undefined ? -1 : (writers.get(once) ?? -1)
+  }
+  const served = async () => {
+    const stored = await remote.open({ deck: person.deck })
+    if (!stored.ok) throw new Error(JSON.stringify(stored))
+    return stored.fold
+  }
 
   const settles = () => !gate.cut && person.pending().length === 0
   const step = async (number: number, act: () => { ok: boolean; once?: string }) => {
@@ -132,22 +143,18 @@ async function replay(route: readonly Edge[]) {
       expect(await other.sync()).toEqual({ ok: true })
       if (settles()) await person.catchUp()
     } else if (action === "OtherReshapes") {
-      const third = await join("c", "open", remote)
-      expect(third.push([{ node: label, prop: "box", value: box(0, 140) }]).ok).toBe(true)
+      if (third === undefined) throw new Error("the other tab never saw the person's unlink")
+      const resize = third.push([{ node: label, prop: "box", value: box(0, 140) }])
+      expect(resize.ok).toBe(true)
+      if ("once" in resize) writers.set(resize.once, 5)
       expect(await third.sync()).toEqual({ ok: true })
       resized = true
       if (settles()) await person.catchUp()
     } else throw new Error(`no step for ${action}`)
+    if (third === undefined && writerOf(await served()) === 1) third = await join("c", "open", remote)
   }
 
-  const stored = await remote.open({ deck: person.deck })
-  if (!stored.ok) throw new Error(JSON.stringify(stored))
-  const fold = stored.fold
-  const writerOf = (seen: doom.Doom) => {
-    const rev = seen.revs.get(root)?.get("origin")
-    const once = [...seen.onces].find(([, each]) => each === rev)?.[0]
-    return once === undefined ? -1 : (writers.get(once) ?? -1)
-  }
+  const fold = await served()
   const changed = [...writers].some(([once, number]) => number === 3 && fold.onces.has(once))
   const refused = person
     .notices()
@@ -185,7 +192,15 @@ it("replays every edge of the block link model through two tabs", async () => {
     for (const edge of graph.edges.filter((each) => each.from === from)) {
       const target = graph.states.get(edge.to)!
       const route = [...path, edge]
-      const { before: _before, vBefore: _vBefore, knew: _knew, vReshaped: _vReshaped, queue, ...wanted } = target
+      const {
+        before: _before,
+        vBefore: _vBefore,
+        knew: _knew,
+        vReshaped: _vReshaped,
+        overLink: _overLink,
+        queue,
+        ...wanted
+      } = target
       expect(await replay(route), `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`).toEqual({
         ...wanted,
         queue: (queue as readonly unknown[]).length,

@@ -232,7 +232,7 @@ export {
   definitionLimits,
   definitionWriteKey,
   descendantsOf,
-  detachingWrites,
+  completedEdit,
   doomFaces,
   emptyDoom,
   familyOf,

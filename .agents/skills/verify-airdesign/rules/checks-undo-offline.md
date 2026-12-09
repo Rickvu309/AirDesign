@@ -19,7 +19,8 @@ Run `pnpm check:specs undo-link`, then `tests/undo-link-replay.test.ts`, which w
 - `NoLinkBack`: once everything has landed, a block another tab unlinked stays unlinked; no undo or data change of the person's links it again.
 - `NoLinkOverSeenReshape`: an undo worked out after the tab saw another tab resize a layer inside the block it unlinked leaves the block unlinked, so no later redraw takes that resize away.
 - `UndoTakesBack`: with no other tab in the way, the undo links the block again and puts the layer back.
-- `DataLands`: with no other tab in the way and no such resize seen, the data change lands.
+- `DataLands`: with no other tab in the way and no such resize seen or landed, the data change lands.
+- `KeepsResizeOverLink`: a resize another tab worked out while it still showed the block unlinked, landing after the person's undo linked it again, unlinks the block where it lands (`completedEdit`), so no data change redraws the resize away. It fails when the server lands the resize as sent.
 - `ToldWhenRefused`: a data change that did not land was refused with a notice.
 - `Agreed`: once the queue is empty, the tab shows what the server holds.
 

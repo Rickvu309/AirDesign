@@ -4,13 +4,20 @@ const steps = {
   ChangeData: "the person changes the block's data",
   Send: "the tab sends its oldest queued step",
   OtherUnlinks: "another tab unlinks the block",
-  OtherReshapes: "another tab resizes a layer inside the block the person unlinked",
+  OtherReshapes: "another tab, still showing the person's unlink, resizes a layer inside the block",
   GoOffline: "the person's tab goes offline",
   Reconnect: "the person's tab reconnects",
 }
 
 const links = ["unlinked", "linked to the first data", "linked to the changed data"]
-const writers = ["the file", "the person's unlink", "the person's undo", "the person's data change", "the other tab"]
+const writers = [
+  "the file",
+  "the person's unlink",
+  "the person's undo",
+  "the person's data change",
+  "the other tab",
+  "the server, unlinking under the other tab's resize",
+]
 
 const queued = (queue) => (Array.isArray(queue) ? queue.length : (String(queue).match(/\d/gu) ?? []).length)
 

@@ -1,8 +1,8 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 309
-max_lines: 5562
+max_public_names: 310
+max_lines: 5574
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
@@ -77,7 +77,7 @@ door:
     limits.ts: [bytesOf, firstPiece, limits]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
-    linked-block.ts: [detachingWrites, keptByHand]
+    linked-block.ts: [completedEdit, detachingWrites, keptByHand]
     list-numbers.ts: [listNumbers]
     live-runs.ts: [liveRuns, runsOf]
     markdown.ts: [textFromMarkdown, textToMarkdown]

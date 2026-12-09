@@ -158,7 +158,7 @@ it("fails a default run when a data change binds a width a person set back to th
 
 it("fails a default run when a duplicate takes a layer out of the block it copies", async () => {
   const finding = await caught(duplicateTakesChild, 1)
-  expect([finding?.rule, finding?.field]).toEqual(["copy-keeps-source", "parent"])
+  expect([finding?.rule, finding?.field]).toEqual(["copy-keeps-source", "origin"])
 })
 
 it("fails a default run on an undo that misses a field", async () => {

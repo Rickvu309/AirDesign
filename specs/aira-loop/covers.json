@@ -28,8 +28,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
-      "digest": "dccbbc68b951",
-      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
+      "digest": "afba111709ff",
+      "blob": "b5b0bf57092553c5143c741cff6290d3b07d6071"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",
@@ -47,7 +47,7 @@
       "file": "packages/mcp/src/server.ts",
       "names": ["createServer"],
       "digest": "9c16060a9f40",
-      "blob": "f03193ae346ee0e2d31f25077cc34e0f9e99e58b"
+      "blob": "05872af69ab9302197cd6a938da32e5e8c459e72"
     },
     {
       "file": "packages/catalog/src/mcp-routes.ts",

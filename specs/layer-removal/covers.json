@@ -4,8 +4,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql", "removeDeletedLayers"],
-      "digest": "3aac85bc2f53",
-      "blob": "66deb09e19fa0e922b54ba76f59c71c6bb710259"
+      "digest": "99b60eec108d",
+      "blob": "b5b0bf57092553c5143c741cff6290d3b07d6071"
     },
     {
       "file": "apps/api/src/platform/migrations/0049-lock-decks-for-layer-removal.ts",

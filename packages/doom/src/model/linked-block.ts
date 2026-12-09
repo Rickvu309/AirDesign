@@ -49,3 +49,15 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
     .filter((root) => !relinked.has(root) && isLive(fold.nodes.get(root)) && placed.get(root) !== null)
     .map((node) => ({ node, prop: "origin", value: null }))
 }
+
+export function completedEdit<E extends { readonly writes: readonly Write[]; readonly readBase?: unknown }>(
+  fold: Doom,
+  edit: E,
+): E {
+  if (edit.readBase !== undefined) return edit
+  const detaching = detachingWrites(
+    fold,
+    edit.writes.filter((write) => write.prop !== "bound"),
+  )
+  return detaching.length === 0 ? edit : { ...edit, writes: [...edit.writes, ...detaching] }
+}

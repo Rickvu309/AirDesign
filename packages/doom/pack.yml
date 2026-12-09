@@ -85,7 +85,7 @@ door:
         definitionWriteKey,
         deckTexts,
         descendantsOf,
-        detachingWrites,
+        completedEdit,
         keptByHand,
         doomFaces,
         emptyDoom,
