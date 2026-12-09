@@ -45,6 +45,7 @@ const worstFirst = [
   "line-corner",
   "line-bends",
   "icon-off-style",
+  "figure-label-hidden",
   "figure-slabs",
 ]
 
