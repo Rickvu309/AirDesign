@@ -5,9 +5,21 @@ import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
 import { runCli } from "./cli.ts"
 import { scratchDir } from "./fixture.ts"
-import { callEstimateUsd, pairVerdict, scoreRound, type Answered, type Ask, type Call, type Pick } from "./judge.ts"
+import {
+  callEstimateUsd,
+  judgeModels,
+  JudgeFailed,
+  pairVerdict,
+  roundOf,
+  runJudge,
+  scoreRound,
+  type Answered,
+  type Ask,
+  type Call,
+  type Pick,
+} from "./judge.ts"
 import { finalText, readPick } from "./judge-ask.ts"
-import { order } from "./trial.ts"
+import { order, readPlan } from "./trial.ts"
 
 vi.setConfig({ testTimeout: 30_000 })
 
@@ -61,11 +73,16 @@ const trialFolder = (arms: readonly string[], briefs: readonly string[], runs = 
   return { root, folder, refs }
 }
 
-type Seen = { readonly call: Call; readonly a: Buffer; readonly b: Buffer }
+type Seen = { readonly call: Call; readonly folder: string; readonly a: Buffer; readonly b: Buffer }
 
 const standIn = (choose: (call: Call) => "first" | "second" | "tie", seen: Seen[] = []): Ask => {
   return async (call, folder) => {
-    seen.push({ call, a: readFileSync(path.join(folder, "A.png")), b: readFileSync(path.join(folder, "B.png")) })
+    seen.push({
+      call,
+      folder,
+      a: readFileSync(path.join(folder, "A.png")),
+      b: readFileSync(path.join(folder, "B.png")),
+    })
     const side = choose(call)
     const pick: Pick = side === "tie" ? "tie" : (side === "first") === (call.order === "ab") ? "A" : "B"
     return { pick, reason: "stand-in", costUsd: callEstimateUsd[call.model]! }
@@ -89,6 +106,12 @@ const judge = async (cwd: string, ask: Ask | undefined, ...args: string[]) => {
   )
   return { code, out: out.join("\n"), err: err.join("\n") }
 }
+
+const ledgerUsd = (folder: string) =>
+  readFileSync(path.join(folder, "judge", "ledger.jsonl"), "utf8")
+    .trim()
+    .split("\n")
+    .reduce((sum, line) => sum + (JSON.parse(line) as { costUsd: number }).costUsd, 0)
 
 const show = async (cwd: string, folder: string) => {
   const out: string[] = []
@@ -119,6 +142,19 @@ describe("judge", () => {
           refs,
           "--cap",
           "0",
+        )
+      ).code,
+    ).toBe(2)
+    expect(
+      (
+        await judge(
+          root,
+          standIn(() => "tie", seen),
+          "trial",
+          "--refs",
+          refs,
+          "--cap",
+          "Infinity",
         )
       ).code,
     ).toBe(2)
@@ -159,6 +195,89 @@ describe("judge", () => {
     expect(seen).toHaveLength(3)
   })
 
+  it("charges at least each call's estimate, before the call, whatever the judge reports", async () => {
+    const { root, folder, refs } = trialFolder(["main"], ["column", "table"])
+    let asked = 0
+    const free = await judge(
+      root,
+      async () => {
+        asked++
+        return { pick: "tie", reason: "", costUsd: 0 }
+      },
+      "trial",
+      "--refs",
+      refs,
+      "--cap",
+      "0.2",
+    )
+    expect(free.code).toBe(1)
+    expect(asked).toBe(3)
+    expect(ledgerUsd(folder)).toBeLessThanOrEqual(0.2)
+    const dear = trialFolder(["main"], ["column"])
+    const budgets: number[] = []
+    await judge(
+      dear.root,
+      async (call, _folder, budget) => {
+        budgets.push(budget)
+        if (call.order === "ba") throw new JudgeFailed("no pick in the answer", 0.5)
+        return { pick: "tie", reason: "", costUsd: 0.3 }
+      },
+      "trial",
+      "--refs",
+      dear.refs,
+      "--cap",
+      "2",
+    )
+    expect(budgets).toEqual([2, 1.7])
+    expect(ledgerUsd(dear.folder)).toBeCloseTo(0.8)
+  })
+
+  it("refuses a second judge on the same folder while the first runs", async () => {
+    const { folder, refs } = trialFolder(["main"], ["column"])
+    const round = roundOf(readPlan(folder), refs)
+    let asked = 0
+    const options = {
+      cap: 0.3,
+      dry: false,
+      models: judgeModels,
+      say: () => {},
+      ask: async () => {
+        asked++
+        await new Promise((resolve) => setImmediate(resolve))
+        return { pick: "tie" as const, reason: "", costUsd: 0.075 }
+      },
+    }
+    const [first, second] = await Promise.allSettled([
+      runJudge(folder, round, options),
+      runJudge(folder, round, options),
+    ])
+    expect(first.status).toBe("fulfilled")
+    expect(second.status).toBe("rejected")
+    expect(ledgerUsd(folder)).toBeLessThanOrEqual(0.3)
+    expect(asked).toBe(4)
+  })
+
+  it("refuses a ledger line it cannot price, before any call", async () => {
+    const { root, folder, refs } = trialFolder(["main"], ["column"])
+    mkdirSync(path.join(folder, "judge"), { recursive: true })
+    for (const line of ['{"id":"x","costUsd":"abc"}', "{broken"]) {
+      writeFileSync(path.join(folder, "judge", "ledger.jsonl"), `${line}\n`)
+      const seen: Seen[] = []
+      const refused = await judge(
+        root,
+        standIn(() => "tie", seen),
+        "trial",
+        "--refs",
+        refs,
+        "--cap",
+        "25",
+      )
+      expect(refused.code).toBe(2)
+      expect(refused.err).toContain("holds no cost")
+      expect(seen).toEqual([])
+    }
+  })
+
   it("asks both models in both orders, with the pictures swapped", async () => {
     const { root, refs } = trialFolder(["main"], ["column"], 1)
     const seen: Seen[] = []
@@ -179,6 +298,8 @@ describe("judge", () => {
       ["claude-sonnet-5-5", "ba"],
     ])
     const [ab, ba] = seen
+    for (const each of seen) expect(path.basename(each.folder)).toMatch(/^[0-9a-f]{12}$/)
+    expect(new Set(seen.map((each) => each.folder)).size).toBe(4)
     expect(ab!.a.equals(ba!.b)).toBe(true)
     expect(ab!.b.equals(ba!.a)).toBe(true)
     expect(ab!.a.equals(ab!.b)).toBe(false)

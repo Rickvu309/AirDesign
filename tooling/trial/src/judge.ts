@@ -1,10 +1,11 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas"
+import { createHash } from "node:crypto"
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { assertJudgeVendor } from "../../judge/judge-models.mjs"
 import { removeTree } from "./scratch.ts"
 import { SetupError } from "./task.ts"
-import { readPlan, readRecords, type Plan } from "./trial.ts"
+import { lockFolder, readPlan, readRecords, type Plan } from "./trial.ts"
 
 export type Pick = "A" | "B" | "tie"
 
@@ -21,7 +22,16 @@ export type Call = {
   readonly second: string
 }
 
-export type Ask = (call: Call, folder: string) => Promise<Answer>
+export class JudgeFailed extends Error {
+  readonly costUsd: number
+
+  constructor(message: string, costUsd: number) {
+    super(message)
+    this.costUsd = costUsd
+  }
+}
+
+export type Ask = (call: Call, folder: string, budgetUsd: number) => Promise<Answer>
 
 export const judgeModels = ["claude-opus-5-5", "claude-sonnet-5-5"] as const
 
@@ -148,7 +158,7 @@ export const writePair = async (
   call: Call,
   frames: Map<string, Promise<Buffer>> = new Map(),
 ): Promise<string> => {
-  const dir = path.join(judgeDir(folder), "pairs", call.id)
+  const dir = path.join(judgeDir(folder), "pairs", createHash("sha256").update(call.id).digest("hex").slice(0, 12))
   removeTree(dir)
   mkdirSync(dir, { recursive: true })
   const [a, b] = call.order === "ab" ? [call.first, call.second] : [call.second, call.first]
@@ -168,8 +178,22 @@ export const spentUsd = (folder: string): number => {
   return readFileSync(file, "utf8")
     .split("\n")
     .filter((line) => line.trim() !== "")
-    .reduce((sum, line) => sum + Number((JSON.parse(line) as { costUsd?: number }).costUsd ?? 0), 0)
+    .reduce((sum, line, at) => {
+      let cost: unknown
+      try {
+        cost = (JSON.parse(line) as { costUsd?: unknown }).costUsd
+      } catch {}
+      if (typeof cost !== "number" || !Number.isFinite(cost) || cost < 0)
+        throw new SetupError(`line ${at + 1} of ${file} holds no cost; mend it before judging again`)
+      return sum + cost
+    }, 0)
 }
+
+const charge = (folder: string, call: Call, costUsd: number) =>
+  appendFileSync(
+    ledgerFile(folder),
+    `${JSON.stringify({ id: call.id, model: call.model, costUsd, at: new Date().toISOString() })}\n`,
+  )
 
 export const estimateUsd = (model: string): number => {
   const estimate = callEstimateUsd[model]
@@ -213,7 +237,17 @@ export type JudgeResult = {
 const money = (usd: number) => `$${usd.toFixed(2)}`
 
 export const runJudge = async (folder: string, round: Round, options: JudgeOptions): Promise<JudgeResult> => {
-  if (!(options.cap > 0)) throw new SetupError("judge needs --cap <dollars>, the most it may spend on judges")
+  if (!(Number.isFinite(options.cap) && options.cap > 0))
+    throw new SetupError("judge needs --cap <dollars>, the most it may spend on judges")
+  const release = lockFolder(folder)
+  try {
+    return await judgeLocked(folder, round, options)
+  } finally {
+    release()
+  }
+}
+
+const judgeLocked = async (folder: string, round: Round, options: JudgeOptions): Promise<JudgeResult> => {
   for (const model of options.models) assertJudgeVendor({ model, vendor: "anthropic" }, { recording: true })
   const plan = readPlan(folder)
   const calls = callsOf(pairsOf(plan, round, pictures(folder)), options.models)
@@ -240,19 +274,20 @@ export const runJudge = async (folder: string, round: Round, options: JudgeOptio
         stopped: `stopped before ${call.id}: ${money(spent)} spent, and its ${money(estimateUsd(call.model))} would pass the cap of ${money(options.cap)}`,
       }
     const dir = await writePair(folder, call, frames)
+    const held = estimateUsd(call.model)
+    charge(folder, call, held)
     let answer: Answer | undefined
     let error: string | undefined
+    let reported = 0
     try {
-      answer = await options.ask(call, dir)
+      answer = await options.ask(call, dir, Math.floor((options.cap - spent) * 100) / 100)
+      reported = answer.costUsd
     } catch (thrown) {
       error = thrown instanceof Error ? thrown.message : String(thrown)
+      if (thrown instanceof JudgeFailed) reported = thrown.costUsd
     }
     asked++
-    const costUsd = answer?.costUsd ?? estimateUsd(call.model)
-    appendFileSync(
-      ledgerFile(folder),
-      `${JSON.stringify({ id: call.id, model: call.model, costUsd, at: new Date().toISOString() })}\n`,
-    )
+    if (Number.isFinite(reported) && reported > held) charge(folder, call, reported - held)
     if (answer === undefined)
       return {
         ...base,
