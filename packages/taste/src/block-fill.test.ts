@@ -66,6 +66,22 @@ describe("a block fills the box it is given", () => {
     },
   )
 
+  it("gives a card's spare height to its picture and keeps the card's words right under it", () => {
+    const own = drawn("card-grid").root.children.at(-1)!.children
+    drawn("card-grid", body)
+      .root.children.at(-1)!
+      .children.forEach((card, at) => {
+        const [picture, words] = card.children
+        const [ownPicture, ownWords] = own[at]!.children
+        expect(picture!.box.h).toBeGreaterThan(ownPicture!.box.h)
+        expect(words!.box.y).toBe(picture!.box.y + picture!.box.h)
+        expect(card.box.h - words!.box.y - words!.box.h).toBeCloseTo(
+          own[at]!.box.h - ownWords!.box.y - ownWords!.box.h,
+          0,
+        )
+      })
+  })
+
   it("grows each row of a list to at most its zoom and three quarters more", () => {
     const own = drawn("takeaways").root.children
     const tall = drawn("takeaways", { w: 1680, h: 2_000 }).root

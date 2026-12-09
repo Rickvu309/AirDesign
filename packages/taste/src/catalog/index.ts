@@ -1,10 +1,5 @@
 import {
   type DeckValues,
-  type Doom,
-  childrenOf as layersIn,
-  deckOf,
-  propOf,
-  type NodeId,
   type Props,
   type Resolved,
   type Theme,
@@ -411,27 +406,6 @@ export function sketchAt(
   const definition = definitionOf(origin.block)
   const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
   return definition.sketchOf?.(origin.props, kit, deck.theme, frame)
-}
-
-export function spareHeld(fold: Doom, parent: NodeId) {
-  const deck = deckOf(fold)
-  const filled = layersIn(fold, parent).flatMap((node) => {
-    const origin = propOf(node, "origin")
-    const box = propOf(node, "box")
-    if (origin === undefined || box === undefined || definitionNamed(origin.block) === undefined) return []
-    const { fills } = drawnAt(origin, deck, box)
-    if (!fills) return []
-    const plain = drawnAt(origin, deck, { w: box.w }).tree
-    const { doom: laid, slides } = laidOut(origin.block, plainAt(plain), deck)
-    const [drawn] = resolveSlide(laid, slides[0]!, estimate)
-    return drawn === undefined || drawn.box.h >= box.h ? [] : [{ target: node.id, y: box.y, h: Math.ceil(drawn.box.h) }]
-  })
-  return filled.toSorted((a, b) => b.y - a.y)[0]
-}
-
-const plainAt = (tree: TreeNode): TreeNode => {
-  const props = tree.props as Settable
-  return { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0 } } }
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {

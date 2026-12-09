@@ -40,7 +40,6 @@
     source(s) }
 - name: twelve slides with body gaps split six, three and three
   finds:
-    - empty-band
     - body-gap
   script: |
     { const s = slide()
@@ -99,7 +98,6 @@
     source(s) }
 - name: twelve slides with body gaps split seven, three and two
   finds:
-    - empty-band
     - body-gap
   script: |
     { const s = slide()
@@ -174,7 +172,6 @@
     text(s, "caption", "Source: FY26 segment report", across(900, lineH("caption"))) }
 - name: six mixed slides, one with dark words on an accent fill
   finds:
-    - empty-band
     - low-contrast
   script: |
     { const s = slide()

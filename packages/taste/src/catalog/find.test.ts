@@ -116,3 +116,11 @@ describe("find's index", () => {
     )
   })
 })
+
+describe("the fill-the-body guide and the blocks", () => {
+  const questions = [...blockDefinitions.keys(), "question", "list", "agenda", "checklist", "decision tree"]
+  it.each(questions)("never shows the fill-the-body guide among the hits find shows for %s", (query) => {
+    const shown = shownOf(findScored(query), 5)
+    expect(shown.map(({ unit }) => unit.name)).not.toContain("fill-the-body")
+  })
+})

@@ -130,7 +130,12 @@ function chosen(root: Laid): Group | undefined {
   return broad[0] ?? groups.toSorted((a, b) => b.span - a.span || a.depth - b.depth)[0]
 }
 
-function padded(node: TreeNode, more: { readonly t?: number; readonly b?: number }): TreeNode {
+function padded(node: TreeNode, asked: { readonly t?: number; readonly b?: number }): TreeNode {
+  const more = Object.fromEntries(Object.entries(asked).filter(([, add]) => Math.round(add) !== 0)) as {
+    readonly t?: number
+    readonly b?: number
+  }
+  if (more.t === undefined && more.b === undefined) return node
   const props = propsOf(node)
   const layout = props.layout as Layout | undefined
   if (layout === undefined || layout.mode === "none") return node
@@ -157,9 +162,92 @@ function replaced(tree: TreeNode, swap: ReadonlyMap<TreeNode, TreeNode>): TreeNo
   return own.children === undefined ? own : { ...own, children: own.children.map((child) => replaced(child, swap)) }
 }
 
-function grown(root: Laid, spare: number, most: number): TreeNode {
+type Run = { readonly laid: Laid; readonly items: number; readonly depth: number }
+
+const hugsText = (node: TreeNode) => {
+  const { text, sizing } = propsOf(node)
+  return text !== undefined && (sizing?.h === "hug" || text.resize === "height" || text.resize === "widthAndHeight")
+}
+
+function runsOf(at: Laid, lines: boolean, depth = 0): readonly Run[] {
+  const { text } = propsOf(at.node)
+  const shown = at.kids.filter((kid) => propsOf(kid.node).hidden !== true)
+  const own = [
+    ...(modeOf(at.node) === "column" && shown.length >= 2 ? [{ laid: at, items: shown.length, depth }] : []),
+    ...(lines && text !== undefined && text.paras.length >= 2 && hugsText(at.node)
+      ? [{ laid: at, items: text.paras.length, depth }]
+      : []),
+  ]
+  const open = shown.filter((kid) => (propsOf(kid.node).sizing?.h ?? "fixed") !== "fixed" || hugsText(kid.node))
+  return [...own, ...open.flatMap((kid) => runsOf(kid, lines, depth + 1))]
+}
+
+function unbound(props: Settable, moved: (field: string) => boolean) {
+  const { bound, ...rest } = props as Settable & { readonly bound?: Readonly<Record<string, string>> }
+  const kept = Object.entries(bound ?? {}).filter(([field]) => !moved(field))
+  return { ...rest, ...(kept.length === 0 ? {} : { bound: Object.fromEntries(kept) }) }
+}
+
+function pictureIn(at: Laid): Laid | undefined {
+  const shown = at.kids.filter((kid) => propsOf(kid.node).hidden !== true)
+  const own = shown.find((kid) => {
+    const props = propsOf(kid.node) as Settable & { readonly role?: string }
+    return props.role === "picture" && (props.sizing?.h ?? "fixed") === "fixed"
+  })
+  if (own !== undefined) return own
+  const open = shown.filter((kid) => (propsOf(kid.node).sizing?.h ?? "fixed") !== "fixed")
+  return open.map(pictureIn).find((found) => found !== undefined)
+}
+
+function spread(at: Laid, more: number, most: number, lines: boolean) {
+  const picture = pictureIn(at)
+  if (picture !== undefined) {
+    const props = propsOf(picture.node)
+    const box = props.box as Props["box"]
+    const node = {
+      ...picture.node,
+      props: { ...unbound(props, (field) => field === "box.h"), box: { ...box, h: box.h + more } } as Settable,
+    }
+    return { from: picture.node, node, used: more }
+  }
+  const run = runsOf(at, lines).toSorted((a, b) => b.items - a.items || a.depth - b.depth)[0]
+  if (run === undefined) return undefined
+  const each = Math.min(more / (run.items - 1), (most * run.laid.drawn.box.h) / run.items)
+  const props = propsOf(run.laid.node)
+  const layout = props.layout as Layout | undefined
+  const node: TreeNode =
+    props.text !== undefined && run.laid.kids.length === 0
+      ? {
+          ...run.laid.node,
+          props: {
+            ...unbound(props, (field) => field.startsWith("text.")),
+            text: {
+              ...props.text,
+              paras: props.text.paras.map((para, index) =>
+                index === 0 ? para : { ...para, spaceBefore: (para.spaceBefore ?? 0) + each },
+              ),
+            },
+          } as Settable,
+        }
+      : {
+          ...run.laid.node,
+          props: {
+            ...unbound(props, (field) => field === "layout.gap"),
+            layout: { ...layout, gap: (layout as { readonly gap: number }).gap + each },
+          } as Settable,
+        }
+  return { from: run.laid.node, node, used: each * (run.items - 1) }
+}
+
+function grown(root: Laid, spare: number, most: number, lines: boolean) {
   const group = chosen(root)
-  if (group === undefined) return root.node
+  if (group === undefined) {
+    const lone = spread(root, spare, most, lines)
+    return {
+      tree: lone === undefined ? root.node : replaced(root.node, new Map([[lone.from, lone.node]])),
+      centre: false,
+    }
+  }
   const side = across(modeOf(group.parent.node))
   const rows = side ? new Set(group.members.map(({ drawn }) => Math.round(drawn.box.y))).size : group.members.length
   const swap = new Map<TreeNode, TreeNode>()
@@ -167,11 +255,15 @@ function grown(root: Laid, spare: number, most: number): TreeNode {
     const more = Math.min(spare / rows, most * member.drawn.box.h)
     const cells =
       modeOf(member.node) === "grid" ? (member.node.children ?? []).filter((kid) => kid.type === "frame") : []
-    if (side) swap.set(member.node, padded(member.node, { b: more }))
-    else if (cells.length === 0) swap.set(member.node, padded(member.node, { t: more / 2, b: more / 2 }))
+    if (side) {
+      const inner = spread(member, more, most, lines)
+      const rest = more - (inner?.used ?? 0)
+      const spaced = inner === undefined ? member.node : replaced(member.node, new Map([[inner.from, inner.node]]))
+      swap.set(member.node, rest < 1 ? spaced : padded(spaced, { b: rest }))
+    } else if (cells.length === 0) swap.set(member.node, padded(member.node, { t: more / 2, b: more / 2 }))
     else for (const cell of cells) swap.set(cell, padded(cell, { t: more / 2, b: more / 2 }))
   }
-  return replaced(root.node, swap)
+  return { tree: replaced(root.node, swap), centre: true }
 }
 
 function held(tree: TreeNode, h: number, top: number): TreeNode {
@@ -201,7 +293,10 @@ export function filled(
   const zoom = steps ? largest(tree, { ...room, h: room.h }, stops, deck, plain.drawn.box.h) : undefined
   const [start, first] = zoom === undefined ? [tree, plain] : [zoom.made, zoom.tried]
   const spare = room.h - first.drawn.box.h
-  const grew = sort === "grow" && sizing.h === "hug" && spare >= 1 ? grown(first, spare, stops.most) : start
+  const growing = sort === "grow" && sizing.h === "hug" && spare >= 1
+  const { tree: grew, centre } = growing
+    ? grown(first, spare, stops.most, !stops.keepType)
+    : { tree: start, centre: true }
   const left = room.h - (grew === start ? first : laid(grew, deck, room)).drawn.box.h
-  return held(grew, room.h, Math.max(0, left) / 2)
+  return held(grew, room.h, centre ? Math.max(0, left) / 2 : 0)
 }

@@ -98,17 +98,14 @@ describe("an agent places a table block", () => {
           script: `
             const rebuilt = "${placed.fields.result}"
             update({ target: rebuilt, props: ${JSON.stringify(props)} })
-            const fresh = insert({ kind: "block", block: "table", parent: "${slides[0]}", box: { x: 120, y: 700 }, ...${JSON.stringify(props)} })
+            const fresh = insert({ kind: "block", block: "table", parent: insert({ kind: "slide" }), box: { x: 120, y: 280 }, ...${JSON.stringify(props)} })
             ;[rebuilt, fresh]
           `,
         })
         expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
         const [rebuilt, fresh] = answer.fields.result
         const fold = by.fold(deck)
-        expect(treeOf(fold, fresh)).toEqual({
-          ...treeOf(fold, rebuilt),
-          box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 700 },
-        })
+        expect(treeOf(fold, fresh)).toEqual(treeOf(fold, rebuilt))
       })
 
   it("keeps a hand-edited cell while the rows change, and reads the rows back from origin", async () => {

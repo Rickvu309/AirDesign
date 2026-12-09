@@ -96,7 +96,7 @@ export function registerCopiedBlocks(file = 1, total = 1) {
               const props = ${JSON.stringify(props)}
               const rebuilt = "${placed.fields.result}"
               update({ target: rebuilt, props })
-              const fresh = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: 120, y: 480 }, ...props })
+              const fresh = insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box: { x: 120, y: 120 }, ...props })
               ;[rebuilt, fresh, get({ target: rebuilt }).origin]
                 `,
               })
@@ -110,10 +110,7 @@ export function registerCopiedBlocks(file = 1, total = 1) {
               expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
               const [rebuilt, fresh, origin] = answer.fields.result
               expect(origin).toMatchObject({ block, props })
-              expect(treeOf(fold, fresh), block).toEqual({
-                ...treeOf(fold, rebuilt),
-                box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
-              })
+              expect(treeOf(fold, fresh), block).toEqual(treeOf(fold, rebuilt))
             })
           })
         }
