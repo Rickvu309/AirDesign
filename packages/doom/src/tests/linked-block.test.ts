@@ -298,4 +298,15 @@ describe("an edit lands with the detaches the deck it lands on calls for", () =>
     const sided: Write = { node: value, prop: "stroke", value: { ...stroke, sides: { t: 3 } } }
     expect(completedEdit(held, sent([sided, tie])).writes).toEqual([sided, tie, detached(root)])
   })
+
+  it("lands a recolour with the mark a newer tab writes beside it as sent, keeping the block linked", () => {
+    const { doom, value, label } = placedBlock()
+    const marked = sent([
+      { node: value, prop: "fills", value: solid("accent3") },
+      { node: value, prop: "hand.fills" as never, value: true },
+      { node: label, prop: "text", value: words("Net revenue") },
+      { node: label, prop: "hand.text.chars" as never, value: true },
+    ])
+    expect(completedEdit(doom, marked)).toBe(marked)
+  })
 })
