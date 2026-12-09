@@ -1,0 +1,105 @@
+- name: a cover copied from the kit
+  script: |
+    const s = slide()
+    copy({ from: "kit/cover", parent: s, box: { x: left, y: v["layout.region.body.y"] } })
+- name: a cover set in the title style
+  script: |
+    const s = slide()
+    text(s, "title", "Q3 2026 business review", across(260, lineH("title")))
+    text(s, "body", "Northwind Retail board of directors", across(340, lineH("body")))
+    text(s, "caption", "December 2026", across(400, lineH("caption")))
+- name: a cover title in the middle of the slide
+  script: |
+    const s = slide()
+    text(s, "title", "Q3 2026 business review", across(420, lineH("title")))
+    text(s, "body", "Northwind Retail board of directors", across(500, lineH("body")))
+- name: a divider with only its title
+  script: |
+    const s = slide()
+    title(s, "Section 2: Where the margin went")
+- name: a divider with a title and one line under it
+  script: |
+    const s = slide()
+    title(s, "Where the margin went")
+    text(s, "body", "Discounting, freight and mix over the last four quarters", across(v["layout.region.title.y"] + 120, lineH("body")))
+- name: a divider with a kicker, a title and one line
+  script: |
+    const s = slide()
+    text(s, "caption", "Section 2", across(240, lineH("caption")))
+    text(s, "title", "Where the margin went", across(280, lineH("title")))
+    text(s, "body", "Discounting, freight and mix", across(360, lineH("body")))
+- name: a centred section number above its title
+  script: |
+    const s = slide()
+    text(s, "bigNumber", "03", across(mid(300), 140))
+    text(s, "title", "What we ask the board", across(mid(300) + 160, lineH("title")))
+- name: a thank-you closing slide
+  script: |
+    const s = slide()
+    text(s, "title", "Thank you", across(440, lineH("title")))
+    text(s, "body", "Questions to the finance team", across(520, lineH("body")))
+- name: a customer quote under its title
+  script: |
+    const s = slide()
+    title(s, "What customers told us")
+    block(s, "customer-quote")
+- name: a centred customer quote
+  script: |
+    const s = slide()
+    title(s, "What customers told us")
+    block(s, "customer-quote", {}, { y: mid(300) })
+- name: a centred quote with its source
+  script: |
+    const s = slide()
+    title(s, "What customers told us")
+    block(s, "customer-quote", {}, { y: mid(300) })
+    source(s, "Source: customer interviews, November 2026")
+- name: a statement under its title
+  script: |
+    const s = slide()
+    title(s, "One decision today")
+    block(s, "statement")
+- name: a centred statement
+  script: |
+    const s = slide()
+    title(s, "One decision today")
+    block(s, "statement", {}, { y: mid(320) })
+- name: a big number with one line under it
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    text(s, "bigNumber", "$48.2M", across(v["layout.region.body.y"], 200))
+    text(s, "body", "Q3 revenue, up 12% on last year", across(v["layout.region.body.y"] + 220, lineH("body")))
+- name: a big number with a line under it and a source
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    text(s, "bigNumber", "$48.2M", across(v["layout.region.body.y"], 200))
+    text(s, "body", "Q3 revenue, up 12% on last year", across(v["layout.region.body.y"] + 220, lineH("body")))
+    source(s)
+- name: a centred big number with a source
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    text(s, "bigNumber", "$48.2M", across(mid(260), 200))
+    text(s, "body", "Q3 revenue, up 12% on last year", across(mid(260) + 220, lineH("body")))
+    source(s)
+- name: two text columns of unequal length
+  script: |
+    const s = slide()
+    title(s, "Two options")
+    text(s, "body", "Option A\n\n- keeps price\n- loses 2 points", { x: left, y: v["layout.region.body.y"], w: 800, h: 300 })
+    text(s, "body", "Option B\n\n- raises price 4%\n- keeps margin\n- risks 4% of SMB\n- one quarter to act\n- needs board sign-off\n- pilots in two regions\n- reports monthly\n- reviewed in Q2\n- finance owns it\n- sales trains reps\n- legal reviews terms", { x: left + 880, y: v["layout.region.body.y"], w: 800, h: 640 })
+    source(s)
+- name: words on the left and a colour field on the right half
+  script: |
+    const s = slide()
+    title(s, "Our stores in 2026")
+    insert({ parent: s, kind: "shape", fill: "accent2", box: { x: 1000, y: 0, w: 920, h: 1080 } })
+    text(s, "body", "Forty stores opened in 2026, half in the north.", { x: left, y: v["layout.region.body.y"], w: 800, h: 200 })
+- name: a sharp photo shown at its own size
+  script: |
+    const s = slide()
+    title(s, "Freight costs took three points of margin")
+    insert({ parent: s, kind: "picture", fill: { image: sharpPhoto }, box: { x: left, y: 300, w: 800, h: 600 } })
+    source(s)

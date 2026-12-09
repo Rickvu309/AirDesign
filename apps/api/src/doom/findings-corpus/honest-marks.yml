@@ -1,0 +1,199 @@
+- name: a grey y-axis with a two-line axis title beside it
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Plot", box: { x: 160, y: 300, w: 1000, h: 400 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Y axis", fill: "text2", box: { x: 0, y: 0, w: 2, h: 400 } })
+    insert({ parent: c, kind: "text", name: "Axis title", text: "Revenue, $m\nfrom 2020 to 2026", box: { x: 16, y: 0, w: 400, h: 80 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar 1", fill: "accent1", box: { x: 120, y: 200, w: 80, h: 200 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar 2", fill: "accent1", box: { x: 240, y: 100, w: 80, h: 300 } })
+- name: a target line across a bar chart
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Plot", box: { x: 160, y: 300, w: 1000, h: 400 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar 1", fill: "accent1", box: { x: 100, y: 200, w: 80, h: 200 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar 2", fill: "accent1", box: { x: 600, y: 100, w: 80, h: 300 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Target line", fill: "accent2", box: { x: 400, y: 0, w: 2, h: 400 } })
+    insert({ parent: c, kind: "text", name: "Target", text: "Target", box: { x: 408, y: 0, w: 160, h: 30 } })
+- name: bar chart rows with the bar above its label
+  script: |
+    const s = slide()
+    const r0 = insert({ parent: s, kind: "frame", name: "Row 0", box: { x: 160, y: 300, w: 1000, h: 80 } })
+    insert({ parent: r0, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 0, y: 0, w: 100, h: 10 } })
+    insert({ parent: r0, kind: "text", name: "Label", text: "Region 1, 10% of revenue", box: { x: 0, y: 20, w: 700, h: 40 } })
+    const r1 = insert({ parent: s, kind: "frame", name: "Row 1", box: { x: 160, y: 390, w: 1000, h: 80 } })
+    insert({ parent: r1, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 0, y: 0, w: 250, h: 10 } })
+    insert({ parent: r1, kind: "text", name: "Label", text: "Region 2, 25% of revenue", box: { x: 0, y: 20, w: 700, h: 40 } })
+    const r2 = insert({ parent: s, kind: "frame", name: "Row 2", box: { x: 160, y: 480, w: 1000, h: 80 } })
+    insert({ parent: r2, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 0, y: 0, w: 400, h: 10 } })
+    insert({ parent: r2, kind: "text", name: "Label", text: "Region 3, 40% of revenue", box: { x: 0, y: 20, w: 700, h: 40 } })
+- name: bar chart rows with the label left and the bar right
+  script: |
+    const s = slide()
+    const r0 = insert({ parent: s, kind: "frame", name: "Row 0", box: { x: 160, y: 300, w: 1200, h: 40 } })
+    insert({ parent: r0, kind: "text", name: "Label", text: "Region 1", box: { x: 0, y: 0, w: 200, h: 40 } })
+    insert({ parent: r0, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 220, y: 14, w: 100, h: 12 } })
+    const r1 = insert({ parent: s, kind: "frame", name: "Row 1", box: { x: 160, y: 360, w: 1200, h: 40 } })
+    insert({ parent: r1, kind: "text", name: "Label", text: "Region 2", box: { x: 0, y: 0, w: 200, h: 40 } })
+    insert({ parent: r1, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 220, y: 14, w: 250, h: 12 } })
+    const r2 = insert({ parent: s, kind: "frame", name: "Row 2", box: { x: 160, y: 420, w: 1200, h: 40 } })
+    insert({ parent: r2, kind: "text", name: "Label", text: "Region 3", box: { x: 0, y: 0, w: 200, h: 40 } })
+    insert({ parent: r2, kind: "shape", shape: "rect", name: "Bar", fill: "accent1", box: { x: 220, y: 14, w: 400, h: 12 } })
+- name: a score bar in a card with its label under it
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Score card", box: { x: 160, y: 300, w: 500, h: 200 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Score", fill: "accent1", box: { x: 24, y: 24, w: 180, h: 8 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "Customer score 3.6 of 5", box: { x: 24, y: 44, w: 400, h: 40 } })
+- name: an accent rule above the footer
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Footer rule", fill: "accent1", box: { x: 160, y: 1000, w: 1600, h: 2 } })
+    insert({ parent: s, kind: "text", name: "Footer", text: "Source: company filings 2026", box: { x: 160, y: 1010, w: 600, h: 30 } })
+- name: a short rule above a KPI figure in a card grid
+  script: |
+    const s = slide()
+    const c0 = insert({ parent: s, kind: "frame", name: "KPI 0", box: { x: 160, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c0, kind: "shape", shape: "rect", name: "Dash", fill: "accent1", box: { x: 24, y: 24, w: 40, h: 4 } })
+    insert({ parent: c0, kind: "text", name: "Figure", text: "$12m", box: { x: 24, y: 40, w: 300, h: 80 } })
+    const c1 = insert({ parent: s, kind: "frame", name: "KPI 1", box: { x: 700, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c1, kind: "shape", shape: "rect", name: "Dash", fill: "accent1", box: { x: 24, y: 24, w: 40, h: 4 } })
+    insert({ parent: c1, kind: "text", name: "Figure", text: "$12m", box: { x: 24, y: 40, w: 300, h: 80 } })
+    const c2 = insert({ parent: s, kind: "frame", name: "KPI 2", box: { x: 1240, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c2, kind: "shape", shape: "rect", name: "Dash", fill: "accent1", box: { x: 24, y: 24, w: 40, h: 4 } })
+    insert({ parent: c2, kind: "text", name: "Figure", text: "$12m", box: { x: 24, y: 40, w: 300, h: 80 } })
+- name: a bracket under a span of columns
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Col A", text: "2024", box: { x: 160, y: 300, w: 200, h: 40 } })
+    insert({ parent: s, kind: "text", name: "Col B", text: "2025", box: { x: 400, y: 300, w: 200, h: 40 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Span", fill: "text2", box: { x: 160, y: 350, w: 440, h: 3 } })
+    insert({ parent: s, kind: "text", name: "Span label", text: "Two-year plan", box: { x: 160, y: 360, w: 440, h: 40 } })
+- name: a coloured strip across the top of a section header
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 8 } })
+    insert({ parent: s, kind: "text", name: "Kicker", text: "Section 2", box: { x: 160, y: 20, w: 400, h: 40 } })
+- name: a rule under a table header
+  script: |
+    const s = slide()
+    const t = insert({ parent: s, kind: "frame", name: "Table", box: { x: 160, y: 300, w: 1200, h: 300 } })
+    insert({ parent: t, kind: "text", name: "H1", text: "Region", box: { x: 0, y: 0, w: 400, h: 40 } })
+    insert({ parent: t, kind: "text", name: "H2", text: "Revenue", box: { x: 600, y: 0, w: 400, h: 40 } })
+    insert({ parent: t, kind: "shape", shape: "rect", name: "Header rule", fill: "accent1", box: { x: 0, y: 44, w: 1200, h: 3 } })
+    insert({ parent: t, kind: "text", name: "R1", text: "North", box: { x: 0, y: 56, w: 400, h: 40 } })
+    insert({ parent: t, kind: "text", name: "R2", text: "$12m", box: { x: 600, y: 56, w: 400, h: 40 } })
+- name: a timeline spine with dots
+  script: |
+    const s = slide()
+    const t = insert({ parent: s, kind: "frame", name: "Timeline", box: { x: 160, y: 300, w: 1600, h: 200 } })
+    insert({ parent: t, kind: "shape", shape: "rect", name: "Spine", fill: "accent1", box: { x: 0, y: 40, w: 1600, h: 4 } })
+    insert({ parent: t, kind: "shape", shape: "ellipse", name: "Dot 0", fill: "accent1", box: { x: 0, y: 32, w: 20, h: 20 } })
+    insert({ parent: t, kind: "text", name: "Label 0", text: "Q1 launch", box: { x: 0, y: 64, w: 300, h: 40 } })
+    insert({ parent: t, kind: "shape", shape: "ellipse", name: "Dot 1", fill: "accent1", box: { x: 600, y: 32, w: 20, h: 20 } })
+    insert({ parent: t, kind: "text", name: "Label 1", text: "Q2 launch", box: { x: 600, y: 64, w: 300, h: 40 } })
+    insert({ parent: t, kind: "shape", shape: "ellipse", name: "Dot 2", fill: "accent1", box: { x: 1200, y: 32, w: 20, h: 20 } })
+    insert({ parent: t, kind: "text", name: "Label 2", text: "Q3 launch", box: { x: 1200, y: 64, w: 300, h: 40 } })
+- name: a timeline spine with labels under it
+  script: |
+    const s = slide()
+    const t = insert({ parent: s, kind: "frame", name: "Timeline", box: { x: 160, y: 300, w: 1600, h: 200 } })
+    insert({ parent: t, kind: "shape", shape: "rect", name: "Spine", fill: "accent1", box: { x: 0, y: 0, w: 1600, h: 4 } })
+    insert({ parent: t, kind: "text", name: "Label 0", text: "Q1 launch", box: { x: 0, y: 16, w: 300, h: 40 } })
+    insert({ parent: t, kind: "text", name: "Label 1", text: "Q2 launch", box: { x: 600, y: 16, w: 300, h: 40 } })
+    insert({ parent: t, kind: "text", name: "Label 2", text: "Q3 launch", box: { x: 1200, y: 16, w: 300, h: 40 } })
+- name: a divider between two columns
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Left", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 160, y: 300, w: 700, h: 200 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Divider", fill: "accent1", box: { x: 900, y: 300, w: 2, h: 200 } })
+    insert({ parent: s, kind: "text", name: "Right", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 940, y: 300, w: 700, h: 200 } })
+- name: a progress bar on its track
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "Progress", box: { x: 160, y: 300, w: 800, h: 100 } })
+    insert({ parent: p, kind: "shape", shape: "rect", name: "Track", fill: "background2", box: { x: 0, y: 0, w: 800, h: 8 } })
+    insert({ parent: p, kind: "shape", shape: "rect", name: "Fill", fill: "accent1", box: { x: 0, y: 0, w: 560, h: 8 } })
+    insert({ parent: p, kind: "text", name: "Label", text: "70% of plan reached by June", box: { x: 0, y: 20, w: 800, h: 40 } })
+- name: a progress fill with a caption under it
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "Progress", box: { x: 160, y: 300, w: 800, h: 100 } })
+    insert({ parent: p, kind: "shape", shape: "rect", name: "Fill", fill: "accent1", box: { x: 0, y: 0, w: 300, h: 8 } })
+    insert({ parent: p, kind: "text", name: "Label", text: "38% of the budget used", box: { x: 0, y: 20, w: 800, h: 40 } })
+- name: a progress fill in a KPI card
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "KPI", box: { x: 160, y: 300, w: 600, h: 200 }, fill: "background2" })
+    insert({ parent: p, kind: "text", name: "Figure", text: "72%", box: { x: 24, y: 24, w: 300, h: 80 } })
+    insert({ parent: p, kind: "shape", shape: "rect", name: "Fill", fill: "accent1", box: { x: 24, y: 120, w: 200, h: 8 } })
+    insert({ parent: p, kind: "text", name: "Caption", text: "of seats sold by launch week", box: { x: 24, y: 140, w: 500, h: 40 } })
+- name: an underlined link
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Link", text: "Read the full report", box: { x: 160, y: 300, w: 600, h: 40 }, underline: true, color: "accent1" })
+- name: an accent y-axis with the plot to its right
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Plot", box: { x: 160, y: 300, w: 1000, h: 400 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Y axis", fill: "accent1", box: { x: 0, y: 0, w: 2, h: 400 } })
+    insert({ parent: c, kind: "text", name: "Series label", text: "Revenue, $m\nfrom 2020 to 2026", box: { x: 16, y: 0, w: 400, h: 80 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Bar", fill: "accent2", box: { x: 120, y: 200, w: 80, h: 200 } })
+- name: a bracket beside a list with its label on the left
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Item A", text: "Build", box: { x: 160, y: 300, w: 300, h: 40 } })
+    insert({ parent: s, kind: "text", name: "Item B", text: "Buy", box: { x: 160, y: 360, w: 300, h: 40 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Bracket", fill: "accent1", box: { x: 480, y: 300, w: 3, h: 100 } })
+    insert({ parent: s, kind: "text", name: "Label", text: "Two ways\nto get there", box: { x: 500, y: 330, w: 300, h: 80 } })
+- name: a bracket left of a list
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Bracket", fill: "text2", box: { x: 160, y: 300, w: 3, h: 100 } })
+    insert({ parent: s, kind: "text", name: "Items", text: "Build in house\nBuy a vendor", box: { x: 180, y: 300, w: 400, h: 100 } })
+- name: a legend key beside a two-line label
+  script: |
+    const s = slide()
+    const l = insert({ parent: s, kind: "frame", name: "Legend", box: { x: 160, y: 300, w: 600, h: 120 } })
+    insert({ parent: l, kind: "shape", shape: "rect", name: "Key", fill: "accent1", box: { x: 0, y: 18, w: 32, h: 3 } })
+    insert({ parent: l, kind: "text", name: "Label", text: "England average\nall regions", box: { x: 44, y: 0, w: 400, h: 80 } })
+- name: a labelled reference line in a chart
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Plot", box: { x: 160, y: 300, w: 1000, h: 400 } })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "Target line", fill: "accent2", box: { x: 400, y: 0, w: 2, h: 400 } })
+    insert({ parent: c, kind: "text", name: "Target", text: "Target", box: { x: 408, y: 0, w: 160, h: 30 } })
+- name: an underline under the active tab
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Tab", text: "Overview", box: { x: 160, y: 300, w: 200, h: 40 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Tab line", fill: "accent1", box: { x: 160, y: 344, w: 200, h: 3 } })
+    insert({ parent: s, kind: "text", name: "Tab 2", text: "Detail", box: { x: 400, y: 300, w: 200, h: 40 } })
+- name: a gantt bar with a caption under it
+  script: |
+    const s = slide()
+    const g = insert({ parent: s, kind: "frame", name: "Gantt", box: { x: 160, y: 300, w: 1200, h: 200 } })
+    insert({ parent: g, kind: "text", name: "Task", text: "Build", box: { x: 0, y: 0, w: 200, h: 40 } })
+    insert({ parent: g, kind: "shape", shape: "rect", name: "Task bar", fill: "accent1", box: { x: 240, y: 12, w: 300, h: 12 } })
+    insert({ parent: g, kind: "text", name: "Note", text: "Six weeks, two teams, one release", box: { x: 240, y: 32, w: 700, h: 40 } })
+- name: a full-width rule over a section label
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Section rule", fill: "accent1", box: { x: 160, y: 300, w: 1600, h: 3 } })
+    insert({ parent: s, kind: "text", name: "Section", text: "Delivery", box: { x: 160, y: 316, w: 400, h: 40 } })
+- name: two stacked bar segments
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Seg A", fill: "accent1", box: { x: 160, y: 300, w: 600, h: 10 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Seg B", fill: "accent2", box: { x: 760, y: 300, w: 300, h: 10 } })
+    insert({ parent: s, kind: "text", name: "Caption", text: "Revenue split by region", box: { x: 160, y: 320, w: 900, h: 40 } })
+- name: a status bar left of a two-line row
+  script: |
+    const s = slide()
+    const r = insert({ parent: s, kind: "frame", name: "Row", box: { x: 160, y: 300, w: 1200, h: 80 } })
+    insert({ parent: r, kind: "shape", shape: "rect", name: "Status", fill: "accent2", box: { x: 0, y: 0, w: 6, h: 80 } })
+    insert({ parent: r, kind: "text", name: "Row words", text: "Project Atlas\nOn track, ships in May", box: { x: 20, y: 0, w: 800, h: 80 } })
+- name: a thin highlight bar under a number
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Number", text: "$12m", box: { x: 160, y: 300, w: 300, h: 120 } })
+    insert({ parent: s, kind: "shape", shape: "rect", name: "Under", fill: "accent1", box: { x: 160, y: 424, w: 300, h: 6 } })

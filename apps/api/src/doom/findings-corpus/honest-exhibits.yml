@@ -1,0 +1,54 @@
+- name: a KPI block with a title and a source
+  script: |
+    const s = slide()
+    title(s, "Revenue reached a record")
+    block(s, "kpi")
+    source(s)
+- name: a column chart with its takeaway beside it
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column", {}, { w: 900, h: 500 })
+    text(s, "body", "Growth came from enterprise; SMB was flat.", { x: left + 960, y: v["layout.region.body.y"], w: 700, h: 200 })
+    source(s)
+- name: a column chart at its default size
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column")
+    source(s)
+- name: a stacked column chart with its legend
+  script: |
+    const s = slide()
+    title(s, "Revenue by segment")
+    block(s, "stacked-column")
+    source(s)
+- name: a short column chart centred in the body
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column", {}, { y: mid(440), h: 440 })
+    source(s)
+- name: an options table with a title and a source
+  script: |
+    const s = slide()
+    title(s, "Options compared")
+    block(s, "options-table")
+    source(s)
+- name: an agenda under its title
+  script: |
+    const s = slide()
+    title(s, "Agenda")
+    block(s, "agenda")
+- name: next steps with a source
+  script: |
+    const s = slide()
+    title(s, "Next steps")
+    block(s, "next-steps")
+    source(s)
+- name: phases with a source
+  script: |
+    const s = slide()
+    title(s, "Three steps to recover margin")
+    block(s, "phases")
+    source(s)
