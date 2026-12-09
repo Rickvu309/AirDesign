@@ -28,8 +28,9 @@ import type {
   Turned,
   TurnedRun,
 } from "./doom-deck-types.js"
-import { catchDoom, foldCaught, followDoom } from "./doom-follow.js"
+import { catchDoom, foldCaught, followDoom, waitFor } from "./doom-follow.js"
 import { healerOf } from "./doom-heal.js"
+import { pressFromLog } from "./press-before.js"
 import { offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { dropNotices, setAsideBy } from "./doom-set-aside.js"
@@ -49,6 +50,8 @@ import {
   relayLanded,
   remember,
   pressedRow,
+  readStale,
+  refusedNotices,
   turnedFrom,
   type Pressed,
 } from "./turn-replay.js"
@@ -236,6 +239,8 @@ export function connected(
     reach,
     catchUp,
     thrown: link.thrown,
+    pause: options.pause ?? waitFor,
+    kick: () => void sync(),
   })
 
   let reworked = 0
@@ -255,16 +260,8 @@ export function connected(
     if (kept === undefined) return false
     queue = kept.queue
     forget(kept.gone)
-    for (const [name, { refused, node, prop }] of kept.refused)
-      notices = [
-        ...notices,
-        { once: name, refused, ...(node === undefined ? {} : { node }), ...(prop === undefined ? {} : { prop }) },
-      ]
-    const changed = new Set([...kept.gone, ...kept.steps.keys()])
-    for (const each of queue) {
-      const because = each.afterRead?.find((name) => changed.has(name))
-      if (because !== undefined) drop(each.edit.once, { refused: "stale", because })
-    }
+    notices = [...notices, ...refusedNotices(kept.refused)]
+    for (const [name, because] of readStale(queue, kept)) drop(name, { refused: "stale", because })
     if (queue === kept.queue) projection.adopt(fold, queue, kept.view, kept.provisional)
     undoSteps = relaySteps(undoSteps, kept.steps)
     redoSteps = relaySteps(redoSteps, kept.steps)
@@ -296,6 +293,11 @@ export function connected(
           await save({ queue })
           tell()
         }
+        continue
+      }
+      const logged = pressFromLog(turned, head.edit, server, (rev) => since({ deck, rev }))
+      if (logged !== undefined) {
+        await logged
         continue
       }
       const stood = relayDue(turned, relaid, once) && (await standOnly(once))

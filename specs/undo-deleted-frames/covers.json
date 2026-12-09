@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "99487ad41be7",
-      "blob": "28673163a97a375fae146deff3e5e3247df70e0d"
+      "digest": "534be4b5e40f",
+      "blob": "ff1c6104816dbf733c5742fe2df64bd1d37ef552"
     },
     {
       "file": "packages/live/src/doom-steps.ts",

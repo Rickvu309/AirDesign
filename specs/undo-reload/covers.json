@@ -4,8 +4,14 @@
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["keptPress", "pressFrom", "onStanding"],
-      "digest": "ded3e756df92",
-      "blob": "b89a8a7676e5ab3056d7203e6937c46b4a845de3"
+      "digest": "6150afc97f37",
+      "blob": "656fa93238c72e74b767274834cbccaa9f1d78ec"
+    },
+    {
+      "file": "packages/live/src/press-before.ts",
+      "names": ["pressFromLog"],
+      "digest": "6ca73630bd1c",
+      "blob": "267ba27aad26ebe063c6b515dc057c92a1b396a7"
     }
   ]
 }

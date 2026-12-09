@@ -2,6 +2,7 @@ const steps = {
   Undo: "the person presses Ctrl+Z",
   OtherRenames: "another tab renames the same layer",
   Reload: "the page reloads and reads its saved queue back",
+  ReloadUnread: "the page reloads and cannot read the server's log",
   SendRename: "the tab sends the rename",
   SendUndo: "the tab sends the undo",
 }

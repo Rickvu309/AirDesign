@@ -4,14 +4,14 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "99487ad41be7",
-      "blob": "28673163a97a375fae146deff3e5e3247df70e0d"
+      "digest": "534be4b5e40f",
+      "blob": "ff1c6104816dbf733c5742fe2df64bd1d37ef552"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["pressedOn", "relayLanded", "relayDue", "onStanding"],
-      "digest": "4d44ea2c776e",
-      "blob": "b89a8a7676e5ab3056d7203e6937c46b4a845de3"
+      "digest": "8a643b7e8439",
+      "blob": "656fa93238c72e74b767274834cbccaa9f1d78ec"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

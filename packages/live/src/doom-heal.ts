@@ -37,18 +37,37 @@ export type HealBy = {
   readonly reach: (rev: number) => Promise<boolean>
   readonly catchUp: () => Promise<unknown>
   readonly thrown: (once: string, error: unknown) => Synced
+  readonly pause: (ms: number) => Promise<void>
+  readonly kick: () => void
 }
+
+const firstPause = 100
+
+const longestPause = 800
 
 export function healerOf(by: HealBy) {
   let due = false
   let tries = 0
+  let lost = 0
+  let paused = false
   const owe = () => {
     due = true
     tries = 0
+    lost = 0
+  }
+  const ready = () => due && !paused
+  const wait = () => {
+    paused = true
+    const ms = Math.min(firstPause * 2 ** lost, longestPause)
+    lost += 1
+    void by.pause(ms).then(() => {
+      paused = false
+      if (due) by.kick()
+    })
   }
   return {
-    due: () => due,
-    wanted: () => due && by.edits() && healWrites(by.server()).length > 0,
+    due: ready,
+    wanted: () => ready() && by.edits() && healWrites(by.server()).length > 0,
     folded: (before: doom.Doom, edit: doom.Edit) => (restyling(before, edit) ? owe() : undefined),
     reopened: (before: doom.Doom, after: doom.Doom) => (restyled(before, after) ? owe() : undefined),
     async heal(): Promise<Synced | undefined> {
@@ -66,7 +85,12 @@ export function healerOf(by: HealBy) {
       }
       if (answer.ok) return (await by.reach(answer.rev).catch(() => false)) ? undefined : offline
       await by.catchUp().catch(() => undefined)
-      if (by.server().rev === fold.rev) tries += 1
+      if (by.server().rev !== fold.rev) {
+        due = true
+        wait()
+        return undefined
+      }
+      tries += 1
       if (tries < 3) due = true
       return undefined
     },

@@ -12,7 +12,7 @@ import {
   undoKeepsOneLayer,
 } from "./plants.js"
 import { replayTraces } from "../../tooling/storm/storm.mjs"
-import { storm, type Plant } from "./storm.js"
+import { actors, storm, type Plant } from "./storm.js"
 
 it("runs one seed the same way twice", async () => {
   const once = await storm({ source: { seed: 7 } })
@@ -98,8 +98,14 @@ it.each(fixedTraces.map((entry) => [entry.id, entry] as const))(
   },
 )
 
+const seedFour = async (): Promise<FixedTrace> => {
+  const run = await storm({ source: { seed: 4 } })
+  const trace = { mix: "blocks" as const, steps: run.steps, actors: [...actors], draws: run.draws }
+  return { id: "seed-4", says: "A default run.", rule: "undo-restores", trace }
+}
+
 it("excuses a tracked trace only when it fails with that entry's rule, kind and field at that entry's step", async () => {
-  const fixed = fixedTraces.find((each) => each.id === "undo-snaps-stale-width")!
+  const fixed = await seedFour()
   const planted = (await replayed(fixed.trace, undoKeepsOneLayer)).finding!
   const entry: TrackedFault = {
     id: fixed.id,
@@ -138,7 +144,7 @@ it("fails a default run when an agent call that sets a fill and then changes the
 })
 
 it("fails a default run when a data change binds a width a person set back to the style", async () => {
-  const finding = await caught(redrawRebindsWidth, 228)
+  const finding = await caught(redrawRebindsWidth, 98)
   expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["write-kept", "later-redraw", "box.w"])
 })
 
@@ -147,12 +153,9 @@ it("fails a default run when a duplicate takes a layer out of the block it copie
   expect([finding?.rule, finding?.field]).toEqual(["copy-keeps-source", "parent"])
 })
 
-it("fails a default run on an undo that misses a field with no stale binding, though another field holds one", async () => {
-  for (const id of ["undo-snaps-stale-width"]) {
-    const entry = fixedTraces.find((each) => each.id === id)!
-    const finding = (await replayed(entry.trace, undoKeepsOneLayer)).finding
-    expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["undo-restores", undefined, "name"])
-  }
+it("fails a default run on an undo that misses a field", async () => {
+  const finding = (await replayed((await seedFour()).trace, undoKeepsOneLayer)).finding
+  expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["undo-restores", undefined, "name"])
 })
 
 it("finds a style switch that leaves a block it should redraw as drawn", async () => {

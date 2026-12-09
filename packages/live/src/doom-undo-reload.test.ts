@@ -169,3 +169,78 @@ it("takes back a pasted block when the paste landed and the page reloaded with i
   expect(again.pending()).toEqual([])
   expect(again.notices()).toEqual([])
 })
+
+async function undoneDetach(reload: boolean) {
+  const { remote, page, join } = pages()
+  const device = memoryStorage()
+  const first = { gone: false }
+  const through = page(first)
+  const gate = { allow: 0, closed: false, caught: false }
+  const wire: DoomRemote = {
+    ...through,
+    async edit(body) {
+      if (gate.closed && gate.allow <= 0) throw new TypeError("offline")
+      gate.allow -= 1
+      return through.edit(body)
+    },
+    async since(body, signal) {
+      if (gate.closed && gate.allow <= 0 && !gate.caught) throw new TypeError("offline")
+      return through.since(body, signal)
+    },
+  }
+  const mine = await join("a", "create", device, wire)
+  const theirs = await join("b", "open", memoryStorage(), remote)
+  const pasted = doom.intentWrites(mine.view(), [{ op: "paste", piece: kpi, parent: slide }], {
+    mint: mine.mint,
+    placement,
+    starts,
+  })
+  if ("refused" in pasted) throw new Error(JSON.stringify(pasted))
+  expect(mine.push(pasted.writes).ok).toBe(true)
+  await settle(mine, theirs)
+  const root = doom.childrenOf(mine.view(), slide).at(-1)!.id
+  const label = doom.childrenOf(mine.view(), root).find((child) => doom.propOf(child, "name") === "Label")!.id
+
+  gate.closed = true
+  expect(mine.push([{ node: label, prop: "parent", value: null }]).ok).toBe(true)
+  expect(mine.undo().ok).toBe(true)
+  const next = { ...kpi, props: { ...kpi.props, origin: { block: "kpi", props: { value: "57" } } } }
+  const rebuild = doom.intentWrites(theirs.view(), [{ op: "rebuild", target: root, base: kpi, next }], {
+    mint: theirs.mint,
+    placement,
+    starts,
+  })
+  if ("refused" in rebuild) throw new Error(JSON.stringify(rebuild))
+  expect(theirs.push(rebuild.writes).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  gate.allow = 1
+  await mine.sync()
+  gate.caught = true
+  await mine.catchUp()
+  gate.caught = false
+  expect(mine.pending()).toHaveLength(1)
+  await mine.saved()
+
+  let tab = mine
+  if (reload) {
+    first.gone = true
+    tab = await join("a", "open", device, page({ gone: false }))
+  } else gate.closed = false
+  await settle(tab, theirs)
+  const stored = await remote.open({ deck: "replay" })
+  if (!stored.ok) throw new Error(JSON.stringify(stored))
+  return { stored: stored.fold, root, label, notices: tab.notices() }
+}
+
+it("links a chart again with another writer's data when the page reloads with an undo of the person's detach waiting", async () => {
+  const kept = await undoneDetach(false)
+  const reloaded = await undoneDetach(true)
+  expect(doom.parentOf(kept.stored.nodes.get(kept.label))?.id).toBe(kept.root)
+  expect(doom.propOf(kept.stored.nodes.get(kept.root), "origin")).toEqual({ block: "kpi", props: { value: "57" } })
+  expect(doom.parentOf(reloaded.stored.nodes.get(reloaded.label))?.id).toBe(reloaded.root)
+  expect(doom.propOf(reloaded.stored.nodes.get(reloaded.root), "origin")).toEqual({
+    block: "kpi",
+    props: { value: "57" },
+  })
+  expect(reloaded.notices).toEqual(kept.notices)
+})
