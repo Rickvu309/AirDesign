@@ -78,7 +78,7 @@ export function deckPlace(view: doom.Doom, block: string, given: unknown): Redra
   const drawn = doom.expand(found, given, parts)
   if (doom.isInstanceFault(drawn)) return { note: faultNote(entry, drawn) }
   const placed = tree(drawn.layer, { block, v, props: drawn.props as Origin["props"] })
-  return { base: placed, next: placed }
+  return { base: placed, next: { ...placed, props: { ...(placed.props as doom.Props), hand: { block: true } } } }
 }
 
 export function deckDefinitions(view: doom.Doom) {

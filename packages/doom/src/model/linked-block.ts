@@ -1,10 +1,10 @@
 import { fieldValue, restyles, withValueAt } from "./bound.js"
 import { sameValue } from "./changing-writes.js"
-import type { Doom, Write } from "./doom.js"
+import type { Doom, Node, Write } from "./doom.js"
 import { isLive, parentOf, propOf } from "./doom-walk.js"
-import { isHandWriteKey } from "./hand-marks.js"
+import { handFields, handWriteKey, isHandWriteKey, markedInside } from "./hand-marks.js"
 import type { NodeId } from "./ids.js"
-import type { Props, WriteKey } from "./props.js"
+import type { PropName, Props, WriteKey } from "./props.js"
 
 const handEdits: ReadonlySet<WriteKey> = new Set(["text", "fills", "strokes", "hidden"])
 const rootPlacement: ReadonlySet<WriteKey> = new Set([
@@ -81,4 +81,48 @@ export function completedEdit<E extends { readonly writes: readonly Write[]; rea
     edit.writes.filter((write) => write.prop !== "bound" && !followsLook(fold, write, boundOf(write.node))),
   )
   return detaching.length === 0 ? edit : { ...edit, writes: [...edit.writes, ...detaching] }
+}
+
+type Fields = Readonly<Record<string, unknown>>
+
+function changedKeys(was: Fields, now: Fields): readonly string[] {
+  const differs = (key: string) => {
+    if (key !== "paras") return !sameValue(was[key], now[key])
+    const [held, given] = [(was.paras ?? []) as readonly unknown[], (now.paras ?? []) as readonly unknown[]]
+    return given.some((para, at) => !sameValue(para, held[at] ?? held.at(-1)))
+  }
+  const changed = [...new Set([...Object.keys(was), ...Object.keys(now)])].filter(differs)
+  return changed.includes("chars") ? [...new Set([...changed, "spans"])] : changed
+}
+
+function fieldsWritten(node: Node, write: Write): readonly string[] {
+  const prop = write.prop as PropName
+  const was = propOf(node, prop) as unknown
+  if (!markedInside.has(prop)) return sameValue(was ?? null, write.value ?? null) ? [] : [prop]
+  return changedKeys((was ?? {}) as Fields, (write.value ?? {}) as Fields)
+    .map((key) => `${prop}.${key}`)
+    .filter((field) => handFields().has(field))
+}
+
+export function handWrites(fold: Doom, writes: readonly Write[]): readonly Write[] {
+  const redrawn = new Set(
+    writes.flatMap((write) => (write.prop === "origin" && write.value !== null ? [write.node] : [])),
+  )
+  const created = new Set(writes.flatMap((write) => (write.prop === "type" ? [write.node] : [])))
+  const told = new Set(writes.flatMap((write) => (isHandWriteKey(write.prop) ? [`${write.node}/${write.prop}`] : [])))
+  const before: Up = (id) => parentOf(fold.nodes.get(id))?.id
+  const marks = new Map<string, Write>()
+  for (const write of writes) {
+    const node = fold.nodes.get(write.node)
+    if (node === undefined || created.has(write.node) || isHandWriteKey(write.prop)) continue
+    const roots = rootsHolding(fold, write.node, before)
+    if (roots.length === 0 || roots.some((root) => redrawn.has(root))) continue
+    if (!keptByHand(write.prop, roots[0] === write.node)) continue
+    for (const field of fieldsWritten(node, write)) {
+      const prop = handWriteKey(field)
+      const cell = `${write.node}/${prop}`
+      if (!told.has(cell)) marks.set(cell, { node: write.node, prop, value: true })
+    }
+  }
+  return [...marks.values()]
 }

@@ -67,7 +67,7 @@ describe("a placed block stays linked to its definition", () => {
     ]
     for (const writes of edits) {
       const { after, edit } = landed(doom, writes)
-      expect(edit.writes).toEqual(writes)
+      expect(edit.writes.filter(({ prop }) => !prop.startsWith("hand."))).toEqual(writes)
       expect(linked(after, root)).toBe(true)
     }
   })
@@ -223,6 +223,22 @@ describe("an undo links a block again only when nobody has since changed it in a
     expect(runUndone(doom, later.after, run.edit)).toContainEqual(
       expect.objectContaining({ node: root, prop: "origin" }),
     )
+  })
+
+  it("puts a redraw's origin back when another person since recoloured a layer in it or moved it, which marks those fields", () => {
+    const { doom, root, value } = placedBlock()
+    const redraw = compiled(doom, { op: "rebuild", target: root, base: kpi(first), next: kpi(second) }, minter("r"))
+    const redrawn = by(doom, person, redraw)
+    const box = propOf(redrawn.after.nodes.get(root), "box")!
+    const marked = by(redrawn.after, other, [
+      { node: value, prop: "fills", value: solid("accent3") },
+      { node: root, prop: "box", value: { ...box, x: box.x + 40 } },
+    ])
+    expect(propOf(marked.after.nodes.get(value), "hand")).toEqual({ fills: true })
+    expect(propOf(undoneBy(doom, marked.after, redrawn.edit).nodes.get(root), "origin")).toEqual({
+      block: "kpi",
+      props: first,
+    })
   })
 })
 

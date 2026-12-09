@@ -87,6 +87,16 @@ const person = {
     const made = root === undefined ? undefined : tab.code.blocks.rebuilt(view, root, choice)
     return made === undefined ? { ok: false, why: "no block" } : pushed(intent(tab, () => made))
   },
+  recolour: (tab, world) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const kid =
+      root === undefined ? undefined : tab.code.doom.descendantsOf(view, root).find((each) => each.type === "shape")
+    if (kid === undefined) return { ok: false, why: "no block" }
+    const fills = tab.code.blocks.recolour(world.step)
+    world.recoloured = { node: kid.id, fills }
+    return pushed(tab.deck.push([{ node: kid.id, prop: "fills", value: fills }]))
+  },
   detachChild: (tab) => {
     const view = tab.deck.view()
     const root = blockRoot(tab.code, view)

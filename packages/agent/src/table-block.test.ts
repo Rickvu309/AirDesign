@@ -152,7 +152,10 @@ describe("an agent places a table block", () => {
       await by.decks.edit(read.deck, {
         once: "hide-north-stores",
         author: { kind: "person", id: "quan" },
-        writes: [{ node: cell.id, prop: "hidden", value: true }],
+        writes: [
+          { node: cell.id, prop: "hidden", value: true },
+          { node: cell.id, prop: "hand.hidden" as never, value: true },
+        ],
       }),
     ).toMatchObject({ ok: true })
     const args = {

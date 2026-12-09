@@ -2,6 +2,7 @@ import type { Doom, Node, Write } from "../model/index.js"
 import { descendantsOf, parentOf, propOf } from "../model/index.js"
 import type { NodeId, Rev } from "../model/index.js"
 import { readWriteKey } from "../model/index.js"
+import { propWrites } from "./doom-tree.js"
 
 export function linkedInserts(writes: readonly Write[]): ReadonlySet<NodeId> {
   const created = new Set(writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
@@ -75,10 +76,10 @@ export function restoreInsertedBlock(before: Doom, now: Doom, root: NodeId): rea
   if (tree.some(({ id }) => now.nodes.has(id))) return []
   return tree.flatMap<Write>((node) => {
     const { id, type, rev: _rev, ...values } = node
-    const props = Object.entries(values).flatMap(([key, value]): Write[] => {
-      const prop = readWriteKey(key)
-      return prop === undefined || prop === "parent" ? [] : [{ node: id, prop, value }]
-    })
+    const props = propWrites(
+      id,
+      Object.fromEntries(Object.entries(values).filter(([key]) => key !== "parent" && readWriteKey(key) !== undefined)),
+    )
     return [
       { node: id, prop: "type", value: type },
       ...props,

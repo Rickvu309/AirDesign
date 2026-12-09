@@ -69,6 +69,48 @@ it("lands a mark cell from the tab and on the server, and refuses a whole map", 
   expect(answer).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
 })
 
+const bar = doom.nodeId("q:9")
+const solid = (name: "accent2" | "accent3") => [{ kind: "solid" as const, color: { var: name } }]
+const linked: doom.Edit = {
+  ...start,
+  writes: [
+    ...start.writes,
+    { node: frame, prop: "origin", value: { block: "kpi", props: {} } },
+    mark(frame, "block"),
+    { node: bar, prop: "type", value: "shape" },
+    { node: bar, prop: "parent", value: { id: frame, at: doom.orderKeyBetween(null, null) } },
+    { node: bar, prop: "fills", value: solid("accent2") },
+  ],
+}
+const handOf = (view: doom.Doom) => doom.propOf(view.nodes.get(bar), "hand")
+const fillsOf = (view: doom.Doom) => doom.propOf(view.nodes.get(bar), "fills")
+
+it("marks a field set inside a block in both tabs, and undo, redo and an offline replay keep marks and fields agreeing", async () => {
+  const { cut, mine, theirs } = await tabs(linked)
+  expect(mine.push([{ node: bar, prop: "fills", value: solid("accent3") }]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect([handOf(theirs.view()), fillsOf(theirs.view())]).toEqual([{ fills: true }, solid("accent3")])
+  expect(mine.undo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect([handOf(theirs.view()), fillsOf(theirs.view())]).toEqual([undefined, solid("accent2")])
+  expect(mine.redo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  cut.off = true
+  expect(mine.push([{ node: bar, prop: "hidden", value: true }]).ok).toBe(true)
+  await theirs.catchUp()
+  expect(theirs.push([{ node: bar, prop: "fills", value: solid("accent2") }]).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  cut.off = false
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect(mine.notices()).toEqual([])
+  expect(handOf(mine.view())).toEqual({ fills: true, hidden: true })
+  expect(fillsOf(mine.view())).toEqual(solid("accent2"))
+  expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
+})
+
 it("keeps a deck's marks on the device and reopens them exactly", async () => {
   const { mine } = await tabs(carrying)
   const storage = deviceStorage("marks")

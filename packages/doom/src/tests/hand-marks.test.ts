@@ -205,26 +205,23 @@ describe("marks of fields set by hand", () => {
     expect(resolved(withMarks)).not.toContain("hand")
   })
 
-  it("leaves a copy without marks and the source with them, for a duplicate, a paste and a whole deck", () => {
+  it("carries marks to a duplicate, a paste, a slide and a whole deck, and keeps the source's", () => {
     const doom = marked(sampleDeck(), [mark(ids.card, "block"), mark(ids.title, "fills")])
     let minted = 0
     const mint = () => `c:${(minted += 1)}` as NodeId
     const duplicate = duplicateWrites(doom, [ids.card], mint)
-    expect(duplicate.writes.filter(({ prop }) => prop.startsWith("hand"))).toEqual([])
     const duplicated = land(doom, duplicate.writes)
     expect(handOf(duplicated, ids.card)).toEqual({ block: true })
-    expect(handOf(duplicated, duplicate.made.get(ids.card)!)).toBeUndefined()
-    expect(handOf(duplicated, duplicate.made.get(ids.title)!)).toBeUndefined()
+    expect(handOf(duplicated, duplicate.made.get(ids.card)!)).toEqual({ block: true })
+    expect(handOf(duplicated, duplicate.made.get(ids.title)!)).toEqual({ fills: true })
     const pasted = land(doom, pasteWrites({ view: doom, roots: [ids.card] }, doom, ids.slide, mint).writes)
-    expect([...pasted.nodes.values()].filter((node) => propOf(node, "hand") !== undefined).map(({ id }) => id)).toEqual(
-      [ids.card, ids.title],
-    )
+    expect([...pasted.nodes.values()].filter((node) => propOf(node, "hand") !== undefined)).toHaveLength(4)
     const read = readEdit(wire(liveClone(doom)), emptyDoom)
     expect(read).not.toMatchObject({ refused: expect.anything() })
     const clone = applyEdit(emptyDoom, { ...(read as Exclude<typeof read, { refused: unknown }>), rev: rev(1) })
-    expect(isRefusal(clone) || anyMarks(clone)).toBe(false)
+    expect(isRefusal(clone) ? undefined : handOf(clone, ids.title)).toEqual({ fills: true })
     const slide = applyEdit(emptyDoom, { ...slideClone(doom, ids.slide), rev: rev(1) })
-    expect(isRefusal(slide) || anyMarks(slide)).toBe(false)
+    expect(isRefusal(slide) ? undefined : handOf(slide, ids.card)).toEqual({ block: true })
   })
 
   it("leaves a template made from a deck without its marks", () => {

@@ -3,13 +3,14 @@ import { deckNode, namedDefinition, propOf, sameValue } from "../model/index.js"
 import type { End, Geometry } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
-import type { PropName, Props } from "../model/index.js"
+import type { Props } from "../model/index.js"
 import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
+import { propWrites } from "./doom-tree.js"
 
 type Slot = NonNullable<Props["parent"]>
 type Mint = (source: NodeId) => NodeId
 
-const skipped = new Set(["id", "rev", "type", "parent", "hand"])
+const skipped = new Set(["id", "rev", "type", "parent"])
 
 export type Copies = {
   readonly writes: readonly Write[]
@@ -36,9 +37,7 @@ function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<Nod
   const id = mint(root)
   map.set(root, id)
   writes.push({ node: id, prop: "type", value: node.type }, { node: id, prop: "parent", value: slot })
-  for (const [key, value] of Object.entries(node)) {
-    if (!skipped.has(key)) writes.push({ node: id, prop: key as PropName, value })
-  }
+  writes.push(...propWrites(id, Object.fromEntries(Object.entries(node).filter(([key]) => !skipped.has(key)))))
   for (const child of siblingsOf(view, root)) {
     const at = slotOf(view, child)?.at
     if (at !== undefined) copyTree(view, child, { id, at }, mint, map, writes)

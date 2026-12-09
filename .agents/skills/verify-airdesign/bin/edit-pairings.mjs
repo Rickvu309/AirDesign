@@ -65,6 +65,10 @@ export function faultsOf(scenario, result, S) {
     }
     if (each.undone !== undefined && result.end.fold.runs.get(each.undone)?.undone !== true)
       faults.push(`${each.undone} is not undone`)
+    const set = result.recoloured
+    const layer = set === undefined ? undefined : result.end.fold.nodes.get(set.node)
+    if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
+      faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
   }
   return faults
 }
@@ -94,7 +98,7 @@ export async function play(trees, scenario, pairing, layers) {
     log.push(`roll to ${pairing.to} with a's typing waiting`)
   }
   await settle(world)
-  return { log, end: await outcome(world), S: world.S }
+  return { log, end: await outcome(world), S: world.S, recoloured: world.recoloured }
 }
 
 export async function runPairings(trees, chosen, only) {

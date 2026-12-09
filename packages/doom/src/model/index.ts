@@ -50,7 +50,7 @@ export {
   valueWriteKey,
   withDeckValue,
 } from "./deck-values.js"
-export { handFieldOf, isHandWriteKey, marksAfter } from "./hand-marks.js"
+export { blockMark, drawnFresh, handFieldOf, handOf, handWriteKey, isHandWriteKey, marksAfter } from "./hand-marks.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,
@@ -149,7 +149,7 @@ export {
 export { bytesOf, firstPiece, limits } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
-export { completedEdit, detachingWrites, keptByHand } from "./linked-block.js"
+export { completedEdit, detachingWrites, handWrites, keptByHand } from "./linked-block.js"
 export { listNumbers } from "./list-numbers.js"
 export { liveRuns, runsOf } from "./live-runs.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
