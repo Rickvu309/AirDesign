@@ -90,6 +90,7 @@ class BrowserLayout {
   >()
   private collecting: Set<Entry> | undefined
   private catalogPending = false
+  private catalogWait = 1_000
 
   private readonly doc: Document
   private readonly loader: FontLoader
@@ -107,7 +108,16 @@ class BrowserLayout {
       this.publish()
     }
     loadFontLayout().catch(() => undefined)
-    loadFontCatalog().then(settle, () => setTimeout(settle, 1_000))
+    loadFontCatalog().then(
+      () => {
+        this.catalogWait = 1_000
+        settle()
+      },
+      () => {
+        setTimeout(settle, this.catalogWait)
+        this.catalogWait = Math.min(this.catalogWait * 2, 30_000)
+      },
+    )
   }
 
   entry(request: Request): Entry {

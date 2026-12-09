@@ -1,20 +1,30 @@
 import { deckFormat } from "@airdesign/catalog"
+import { staleBuild } from "@airdesign/live"
 import { useEffect, useState, useSyncExternalStore } from "react"
 
 const reloadedKey = "airdesign.reloaded-for"
+const safeMomentWait = 10 * 60_000
 
 type Page = {
   readonly store: () => Pick<Storage, "getItem" | "setItem">
   readonly reload: () => void
+  readonly build: () => string
 }
 
-const browserPage: Page = { store: () => sessionStorage, reload: () => window.location.reload() }
+const entryOf = (doc: Document): string => doc.querySelector('script[type="module"][src]')?.getAttribute("src") ?? ""
+
+const browserPage: Page = {
+  store: () => sessionStorage,
+  reload: () => window.location.reload(),
+  build: () => entryOf(document),
+}
 
 export function reloadOnce(page: Page = browserPage): boolean {
+  const build = `${String(deckFormat)} ${page.build()}`
   try {
     const store = page.store()
-    if (store.getItem(reloadedKey) === String(deckFormat)) return false
-    store.setItem(reloadedKey, String(deckFormat))
+    if (store.getItem(reloadedKey) === build) return false
+    store.setItem(reloadedKey, build)
   } catch {
     return false
   }
@@ -50,26 +60,82 @@ function useHands(): boolean {
   return held || typing
 }
 
+type Stale = Pick<typeof staleBuild, "stale" | "subscribe" | "mark">
+
+type ChunkWindow = EventTarget & {
+  readonly document: Document
+  readonly navigator: { readonly onLine: boolean }
+  readonly location: { readonly href: string }
+  fetch(path: string, init: RequestInit): Promise<Response>
+}
+
+export function watchChunks(win: ChunkWindow = window, built: Stale = staleBuild): void {
+  const own = entryOf(win.document)
+  if (own === "") return
+  let asking = false
+  win.addEventListener("vite:preloadError", () => {
+    if (asking || built.stale() || !win.navigator.onLine) return
+    asking = true
+    win
+      .fetch(win.location.href, { cache: "no-store" })
+      .then(async (page) => {
+        const html = page.ok && page.headers.get("content-type")?.includes("text/html") === true
+        if (html && !(await page.text()).includes(own)) built.mark()
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        asking = false
+      })
+  })
+}
+
+const onLine = () => navigator.onLine
+
+function useOnline(): boolean {
+  return useSyncExternalStore((changed) => {
+    window.addEventListener("online", changed)
+    window.addEventListener("offline", changed)
+    return () => {
+      window.removeEventListener("online", changed)
+      window.removeEventListener("offline", changed)
+    }
+  }, onLine)
+}
+
 type Newer = {
   newer(): boolean
   saved(): Promise<boolean>
   subscribe(listener: () => void): () => void
 }
 
-export function useNewerReload(deck: Newer, busy: boolean, page: Page = browserPage): boolean {
+export function useNewerReload(
+  deck: Newer,
+  busy: boolean,
+  page: Page = browserPage,
+  built: Stale = staleBuild,
+): boolean {
   const newer = useSyncExternalStore(deck.subscribe, deck.newer, deck.newer)
+  const stale = useSyncExternalStore(built.subscribe, built.stale, built.stale)
+  const online = useOnline()
   const hands = useHands()
-  const [stuck, setStuck] = useState(false)
-  const waiting = newer && !stuck && !busy && !hands
+  const [refused, setRefused] = useState(false)
+  const [late, setLate] = useState(false)
+  const wanted = (newer || stale) && online
+  const waiting = wanted && !refused && !busy && !hands
   useEffect(() => {
     if (!waiting) return
     let live = true
     void deck.saved().then((kept) => {
-      if (live && kept && !reloadOnce(page)) setStuck(true)
+      if (live && kept && !reloadOnce(page)) setRefused(true)
     })
     return () => {
       live = false
     }
   }, [waiting, deck, page])
-  return stuck
+  useEffect(() => {
+    if (!wanted) return
+    const wait = setTimeout(() => setLate(true), safeMomentWait)
+    return () => clearTimeout(wait)
+  }, [wanted])
+  return refused || late
 }

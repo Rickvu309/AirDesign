@@ -1,4 +1,3 @@
-import { deckFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import {
   createDoomDeck,
@@ -103,7 +102,15 @@ function deviceOf() {
 async function replay(route: readonly { readonly edge: Edge; readonly target: State }[], initial: State) {
   const shared = memoryDoomRemote(start)
   const device = deviceOf()
-  const world = { server: 1, web: 1, made: [] as string[], busy: false, reloadedFrom: 0, stuck: false }
+  const world = {
+    server: 1,
+    web: 1,
+    made: [] as string[],
+    busy: false,
+    reloadedFrom: 0,
+    reloadedKey: null as string | null,
+    stuck: false,
+  }
   type Tab = { code: number; deck: DoomDeck; alive: boolean; held: (() => void)[] }
   let tab: Tab | undefined
 
@@ -150,21 +157,23 @@ async function replay(route: readonly { readonly edge: Edge; readonly target: St
   }
 
   const page = {
+    build: () => `code ${String(tab?.code)}`,
     store: () => ({
-      getItem: () => (world.reloadedFrom === tab?.code ? String(deckFormat) : null),
-      setItem: () => {
+      getItem: () => world.reloadedKey,
+      setItem: (_key: string, value: string) => {
+        world.reloadedKey = value
         world.reloadedFrom = tab?.code ?? 0
       },
     }),
     reload: () => undefined,
   }
 
-  async function reopen() {
+  async function reopen(landed: number) {
     const old = tab!
     old.alive = false
     old.held.length = 0
     world.stuck = false
-    await open(world.web, "open")
+    await open(landed, "open")
   }
 
   async function taken() {
@@ -218,14 +227,14 @@ async function replay(route: readonly { readonly edge: Edge; readonly target: St
     else if (action === "Reload") {
       expect(await deck.saved()).toBe(true)
       expect(reloadOnce(page)).toBe(true)
-      await reopen()
+      await reopen(target.code as number)
     } else if (action === "GiveUp") {
       expect(await deck.saved()).toBe(true)
       expect(reloadOnce(page)).toBe(false)
       world.stuck = true
     } else if (action === "Press") {
       expect(await deck.saved()).toBe(true)
-      await reopen()
+      await reopen(world.web)
     } else throw new Error(`unknown step ${action}`)
     await reaches(target, `${view.state(now)} -${action}-> ${view.state(target)}`)
     now = target

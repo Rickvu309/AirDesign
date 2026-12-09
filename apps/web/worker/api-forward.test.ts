@@ -16,6 +16,8 @@ import {
   feedbackRoute,
   forwardSecretHeader,
   oauthRoutes,
+  reloadHeader,
+  reloadStamp,
   signInRoutes,
   signOutRoutes,
 } from "@airdesign/catalog"
@@ -177,6 +179,21 @@ describe("API forwarding", () => {
     expect(response.status).toBe(201)
     expect(await response.text()).toBe("saved")
     expect(assets).toEqual([])
+  })
+
+  it("stamps every answer it forwards with the reload stamp of the build it serves, and leaves assets alone", async () => {
+    const answer = await worker.fetch(
+      new Request(`https://example.com${deckRoutes.star.path}`, { method: "POST" }),
+      env(),
+    )
+    expect(answer.headers.get(reloadHeader)).toBe(String(reloadStamp))
+    expect(await answer.text()).toBe("saved")
+    const moved = await worker.fetch(new Request(`https://example.com${signInRoutes.link.path}`), env())
+    expect(moved.status).toBe(302)
+    expect(moved.headers.get(reloadHeader)).toBe(String(reloadStamp))
+    expect(moved.headers.get("set-cookie")).toBe("airdesign.session=abc; Path=/")
+    const page = await worker.fetch(new Request("https://example.com/"), env())
+    expect(page.headers.get(reloadHeader)).toBeNull()
   })
 
   it("passes each line of an Aira turn through as the API writes it, before the turn ends", async () => {

@@ -234,7 +234,7 @@ it("sends a signed-out visitor to sign in when the guest read fails", async () =
 
 it("waits for the person to stop typing to Aira before it reloads onto newer code, then says so", async () => {
   vi.stubGlobal("sessionStorage", browser.sessionStorage)
-  browser.sessionStorage.setItem("airdesign.reloaded-for", String(deckFormat))
+  browser.sessionStorage.setItem("airdesign.reloaded-for", `${String(deckFormat)} `)
   onTestFinished(() => browser.sessionStorage.clear())
   const shared = memoryDoomRemote(grown.edit)
   let deployed = false

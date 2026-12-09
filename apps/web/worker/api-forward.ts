@@ -1,4 +1,11 @@
-import { browserApiPaths, countryHeader, forwardSecretHeader, productVersion } from "@airdesign/catalog"
+import {
+  browserApiPaths,
+  countryHeader,
+  forwardSecretHeader,
+  productVersion,
+  reloadHeader,
+  reloadStamp,
+} from "@airdesign/catalog"
 
 type Env = {
   API_ORIGIN?: string
@@ -12,7 +19,7 @@ const wellKnown = "/.well-known/"
 type Visit = Request & { cf?: { country?: unknown } }
 
 export default {
-  fetch(request: Visit, env: Env): Promise<Response> | Response {
+  async fetch(request: Visit, env: Env): Promise<Response> {
     const url = new URL(request.url)
     if (request.method === "GET" && url.pathname === "/version") {
       const commit = env.COMMIT !== undefined && env.COMMIT.length > 0 ? env.COMMIT : "unknown"
@@ -31,6 +38,9 @@ export default {
     }
     const country = request.cf?.country
     if (typeof country === "string") forwarded.headers.set(countryHeader, country)
-    return fetch(forwarded, { redirect: "manual", signal: request.signal })
+    const answer = await fetch(forwarded, { redirect: "manual", signal: request.signal })
+    const stamped = new Response(answer.body, answer)
+    stamped.headers.set(reloadHeader, String(reloadStamp))
+    return stamped
   },
 }

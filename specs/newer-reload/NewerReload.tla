@@ -7,7 +7,12 @@
 \* writes not yet committed, each a copy of the queue (keepDoom in packages/live/src/doom-storage.ts), and device is
 \* the queue the device holds. waiting counts the writes the send must see committed before it sends the next edit.
 \* taken is the edits the server holds, once each (onces). newer says the tab heard a newer answer: it stops sending
-\* and reading. busy is a gesture, a text edit, an agent run or present mode, which ends in an edit.
+\* and reading. busy is a gesture, a text edit, an agent run, present mode or an export, which ends in an edit.
+\* Stale says the served web bundle carries a higher reload stamp than the tab's code. The worker in
+\* apps/web/worker/api-forward.ts stamps every answer and the tab polls without pause, so the tab hears it at once
+\* (staleBuild in packages/live/src/stale-build.ts). Stale never stops sending; the tab only reloads at the same quiet
+\* moment. A reload may land on the code it left (a cached page, or a deploy that still serves both bundles); the
+\* person's own Reload lands on the served bundle.
 \* The tab reloads only when nothing is busy and the device holds every edit (useNewerReload in
 \* apps/web/src/lib/newer-build.ts), and only once from a given code (reloadOnce): reloaded is the code it last
 \* reloaded from. A reload that brings back the same code gives up (stuck) and shows one notice. The person may then
@@ -86,24 +91,26 @@ Read ==
 
 Quiet == ~busy /\ writes = <<>>
 
-Reopen ==
-  /\ code' = web /\ queue' = device /\ newer' = FALSE /\ stuck' = FALSE /\ waiting' = 0
+Stale == web > code
+
+Reopen(landed) ==
+  /\ code' = landed /\ queue' = device /\ newer' = FALSE /\ stuck' = FALSE /\ waiting' = 0
   /\ UNCHANGED <<web, server, writes, device, taken, made, busy>>
 
 Reload ==
-  /\ newer /\ ~stuck /\ Quiet /\ reloaded # code
+  /\ (newer \/ Stale) /\ ~stuck /\ Quiet /\ reloaded # code
   /\ reloaded' = code
-  /\ Reopen
+  /\ \E landed \in {code, web} : Reopen(landed)
 
 GiveUp ==
-  /\ newer /\ ~stuck /\ Quiet /\ reloaded = code
+  /\ (newer \/ Stale) /\ ~stuck /\ Quiet /\ reloaded = code
   /\ stuck' = TRUE
   /\ UNCHANGED <<code, web, server, queue, writes, device, waiting, taken, made, newer, busy, reloaded>>
 
 Press ==
   /\ stuck /\ Quiet
   /\ UNCHANGED reloaded
-  /\ Reopen
+  /\ Reopen(web)
 
 Next == ShipServer \/ ShipWeb \/ Grab \/ LetGo \/ Store \/ Send \/ Read \/ Reload \/ GiveUp \/ Press
 
@@ -114,7 +121,7 @@ Spec ==
 
 NoEditLost == \A e \in made : e \in taken \/ e \in Held(queue)
 
-CurrentNeverStops == code >= server => ~newer /\ ~stuck
+CurrentNeverStops == code >= server /\ ~Stale => ~newer /\ ~stuck
 
 NoSecondReload == reloaded = code => ~ENABLED Reload
 

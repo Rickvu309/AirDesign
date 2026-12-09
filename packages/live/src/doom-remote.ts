@@ -2,6 +2,7 @@ import {
   readDeckId,
   doomRoutes,
   formatHeaders,
+  reloadHeader,
   type DeckId,
   type DoomCaught,
   type DoomLanded,
@@ -12,6 +13,7 @@ import {
   type TabSelection,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { staleBuild } from "./stale-build.js"
 
 export type DoomRemote = {
   create(body: { readonly deck: string; readonly source?: "aira" }): Promise<DoomOpened>
@@ -59,6 +61,7 @@ export async function post(path: string, body: unknown, signal?: AbortSignal): P
     body: JSON.stringify(body),
     ...(signal === undefined ? {} : { signal }),
   })
+  staleBuild.heard(response.headers.get(reloadHeader))
   if (response.status === 401) return { ok: false, refusal: "session" }
   if (response.status >= 500)
     throw new FailedAnswer(`AirDesign did not answer: ${String(response.status)}`, response.status)

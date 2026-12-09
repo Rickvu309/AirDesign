@@ -203,7 +203,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "wide",
     "styles",
     "variables",
-    "doom-deck-open",
+    "newer-build",
     "usage-load",
     "copy",
     "loader-circle",
