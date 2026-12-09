@@ -23,6 +23,7 @@ export type FigureRoom = {
   readonly fill?: boolean
   readonly pad: number
   readonly shade: readonly Alias[]
+  readonly shares?: readonly number[]
   readonly lift?: { readonly top: number; readonly shade: readonly number[] }
   readonly litBody: number
   readonly litShade: readonly number[]
@@ -54,15 +55,23 @@ function solidPieces(
     solid(tint === undefined ? { var: "background" } : { var: "background", tint })
   const body = lit ? solid({ var: "accent1", tint: room.litBody }) : ground(lift?.top)
   const pieces: Drawn[] = [{ name: prism.name, look: filled(body), rings: [faces.hull] }]
-  faces.shades.forEach((rings, shade) => {
-    if (rings.length === 0) return
+  const stacked = (shade: number): Fill => {
+    const shares = room.shares
+    if (faces.nested !== true || shares === undefined) return solid({ var: "text" }, room.shade[shade]!)
+    const above = shares[shade + 1] ?? 0
+    return { kind: "solid", color: { var: "text" }, opacity: 1 - (1 - shares[shade]!) / (1 - above) }
+  }
+  const order = faces.shades.map((_, shade) => shade)
+  for (const shade of faces.nested === true ? order.reverse() : order) {
+    const rings = faces.shades[shade]!
+    if (rings.length === 0) continue
     const fill = lit
       ? solid({ var: "accent1", tint: room.litShade[shade]! })
       : lift === undefined
-        ? solid({ var: "text" }, room.shade[shade]!)
+        ? stacked(shade)
         : ground(lift.shade[shade]!)
     pieces.push({ name: `${prism.name} shade`, look: filled(fill), rings })
-  })
+  }
   if (faces.creases.length > 0) pieces.push({ name: `${prism.name} crease`, look: lined(crease), rings: faces.creases })
   pieces.push({
     name: `${prism.name} edge`,

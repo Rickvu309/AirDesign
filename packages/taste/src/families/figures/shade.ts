@@ -90,6 +90,25 @@ function levelOf(pair: Pair, u: number, view: View, tally: Tally): Level {
   return { ...pair, u, arcs: arcsBy(labeller(pair, u, view), tally) }
 }
 
+function nestedOf(level: Level, tone: number): Level {
+  const mapped = level.arcs.map((arc) => ({
+    ...arc,
+    label: arc.label < 0 ? hidden : arc.label <= tone ? tone : lightest,
+  }))
+  const merged: Arc[] = []
+  for (const arc of mapped) {
+    const last = merged.at(-1)
+    if (last !== undefined && last.label === arc.label) merged[merged.length - 1] = { ...last, to: arc.to }
+    else merged.push(arc)
+  }
+  const [first, last] = [merged[0]!, merged.at(-1)!]
+  if (merged.length > 1 && first.label === last.label) {
+    merged.shift()
+    merged[merged.length - 1] = { ...last, to: first.to + turn }
+  }
+  return { ...level, arcs: merged.length === 1 ? [{ label: merged[0]!.label, from: 0, to: turn }] : merged }
+}
+
 const bendOf = (low: Station, high: Station) => low.corner !== undefined && low.corner === high.corner
 
 function evenly(stations: readonly Station[]) {
@@ -282,7 +301,13 @@ function facesOfLoft({ stations, ends, pipe }: Loft, view: View, tally: Tally): 
   const curve = pipe ? (level: Level) => bendOf(level.low, level.high) : () => even
   runs.forEach((run, index) => {
     const levels = run.flatMap((pair, at) => refined(pair, view, tally, at === 0))
-    sheets(levels, view, shades, curve)
+    for (let tone = 0; tone < lightest; tone += 1)
+      sheets(
+        levels.map((level) => nestedOf(level, tone)),
+        view,
+        shades,
+        curve,
+      )
     edgeLevels.push(levels[0]!, levels.at(-1)!)
     const before = previous
     previous = levels.at(-1)
@@ -304,7 +329,9 @@ function facesOfLoft({ stations, ends, pipe }: Loft, view: View, tally: Tally): 
     if (end === "cap" && facing) {
       const tone = shadeOf(outward, view)
       const ring = along(level, 0, turn, view).slice(0, -1)
-      if (tone !== undefined) shades[tone]!.push({ points: ring, closed: true, curved: ring.map(() => true) })
+      if (tone !== undefined)
+        for (let layer = tone; layer < lightest; layer += 1)
+          shades[layer]!.push({ points: ring, closed: true, curved: ring.map(() => true) })
     }
     return facing
   })
@@ -333,6 +360,7 @@ function facesOfLoft({ stations, ends, pipe }: Loft, view: View, tally: Tally): 
       outline: kept(outline, cut, true, curved),
       shades,
       creases,
+      nested: true,
     }
   }
   const sides = stations.map((station) => silhouette(station, eye, view))
@@ -372,5 +400,5 @@ function facesOfLoft({ stations, ends, pipe }: Loft, view: View, tally: Tally): 
       return [{ points: arc, closed: false, curved: curvedRun(arc.length - 1) }]
     }),
   ]
-  return { hull: body, outline, shades, creases }
+  return { hull: body, outline, shades, creases, nested: true }
 }

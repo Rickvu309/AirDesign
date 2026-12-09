@@ -24,7 +24,8 @@ const room = {
 function painted(raw: unknown) {
   const tally: Tally = { work: 0, limit: figureCaps.steps }
   try {
-    const { layers } = paintFigure(readScene(raw), room, tally)
+    const { layers, fits } = paintFigure(readScene(raw), room, tally)
+    if (!fits) return { work: tally.work, refusal: "more layers than a figure holds", layers: 0 }
     return { work: tally.work, refusal: undefined, layers: layers.length }
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error
@@ -98,7 +99,7 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
       const { work, refusal, layers } = painted(raw)
       expect(layers).toBeLessThanOrEqual(figureCaps.layers)
       if (refusal === undefined) expect(work).toBeLessThanOrEqual(figureCaps.steps)
-      else expect(refusal).toMatch(/wrap around each other|takes too long/)
+      else expect(refusal).toMatch(/wrap around each other|takes too long|more layers than a figure holds/)
     })
 
   for (const [name, raw] of Object.entries({

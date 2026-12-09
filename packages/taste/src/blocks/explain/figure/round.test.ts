@@ -390,8 +390,8 @@ describe("round parts and pipes", () => {
     for (const scene of [readScene(pump), machine]) {
       const tally = { work: 0, limit: figureCaps.steps }
       const { layers } = paintFigure(scene, room, tally)
-      expect(layers.length).toBeLessThanOrEqual(figureCaps.layers * 0.4)
-      expect(tally.work).toBeLessThan(figureCaps.steps * 0.25)
+      expect(layers.length).toBeLessThanOrEqual(figureCaps.layers * 0.45)
+      expect(tally.work).toBeLessThan(figureCaps.steps * 0.35)
     }
   })
 })

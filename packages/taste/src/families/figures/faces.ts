@@ -13,6 +13,7 @@ export type Faces = {
   readonly outline: readonly Stroke[]
   readonly shades: readonly (readonly Stroke[])[]
   readonly creases: readonly Stroke[]
+  readonly nested?: true
 }
 export type Mark = {
   readonly points: readonly Point[]
