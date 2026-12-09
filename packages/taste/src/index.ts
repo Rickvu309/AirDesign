@@ -11,6 +11,7 @@ export { placeholderProblems, type PlaceholderProblem } from "./placeholder-prob
 export type { LineProblem } from "./line-problems.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"
+export { refitBlocks } from "./refit-blocks.js"
 export { problemRules } from "./problem-rules.js"
 export { startContent } from "./start-content.js"
 export { startRules } from "./start-rules.js"

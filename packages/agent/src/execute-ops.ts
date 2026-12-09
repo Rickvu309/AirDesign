@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { placementRules, startRules, variablesOf } from "@airdesign/taste"
+import { placementRules, refitBlocks, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
@@ -75,6 +75,7 @@ export function newPlan(
     mint: ids.mint,
     placement: placementRules,
     starts: startRules,
+    refit: refitBlocks,
     pictures,
     ...(runId === undefined ? { phase: "start" as const } : {}),
   })

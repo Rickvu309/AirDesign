@@ -24,7 +24,7 @@ it("hands other packs only the Doom names they import", () => {
     LandBy Landed Layer LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType
     MissingGlyphs Natural Node NodeId NodeKind NodeType OrderKey Outline Paint Para Paragraphs Parts PictureProblem
     PixelSize PlacedBox Placeholder PlaceholderVocabulary Placeholders PlacementRules Point Pressed ProblemRules PropName
-    Props RedactName RedactText Redactable Refusal Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine
+    Props RedactName RedactText Redactable Refit Refusal Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine
     ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit Secrets Sides Site SlideContent Span StartRules StrokeStyle
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead

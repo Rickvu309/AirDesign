@@ -9,7 +9,7 @@ import { rev } from "../model/index.js"
 import { kindOf } from "../model/index.js"
 import { applyStep, countsOf } from "../history/index.js"
 import { changingWrites } from "../model/index.js"
-import { landCompiled, settledStep } from "../history/index.js"
+import { type Refit, landCompiled, settledStep } from "../history/index.js"
 import { measureWith } from "../layout/index.js"
 import { isRefusal } from "../model/index.js"
 import type { Author, Edit, Doom, Write } from "../model/index.js"
@@ -35,6 +35,7 @@ export type EditBy = {
   readonly boxes?: Reading["boxes"]
   readonly pictures?: Reading["pictures"]
   readonly measure?: Measure
+  readonly refit?: Refit
 }
 
 export type Bake = { readonly fold: Doom; readonly frame: NodeId }
@@ -143,6 +144,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       measure,
       starts: by.starts,
       variables: by.placement.variables,
+      ...(by.refit === undefined ? {} : { refit: by.refit }),
       ...(by.phase === undefined ? {} : { phase: by.phase }),
     })
     if (isRefusal(landing) && landing.refused === "last-slide")

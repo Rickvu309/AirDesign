@@ -53,34 +53,33 @@ export function hullOf(points: readonly Flat[]): readonly number[] {
 
 export const convexHull = (points: readonly Flat[]): readonly Flat[] => hullOf(points).map((at) => points[at]!)
 
-export function roundedPlan(
-  x: number,
-  y: number,
-  w: number,
-  d: number,
-  r: number,
-  steps = f.cornerSteps,
-): readonly Flat[] {
+export type Plan = { readonly points: readonly Flat[]; readonly curved: readonly boolean[] }
+
+export function roundedPlan(x: number, y: number, w: number, d: number, r: number, steps = f.cornerSteps): Plan {
   const radius = Math.max(0, Math.min(r, w / 2, d / 2))
   if (radius === 0)
-    return [
-      [x, y],
-      [x + w, y],
-      [x + w, y + d],
-      [x, y + d],
-    ]
+    return {
+      points: [
+        [x, y],
+        [x + w, y],
+        [x + w, y + d],
+        [x, y + d],
+      ],
+      curved: [false, false, false, false],
+    }
   const corners: readonly (readonly [number, number, number])[] = [
     [x + w - radius, y + radius, -f.quarterTurn],
     [x + w - radius, y + d - radius, 0],
     [x + radius, y + d - radius, f.quarterTurn],
     [x + radius, y + radius, f.halfTurn],
   ]
-  return corners.flatMap(([cx, cy, start]) =>
+  const points = corners.flatMap(([cx, cy, start]) =>
     Array.from({ length: steps + 1 }, (_, step): Flat => {
       const angle = (start + (f.quarterTurn * step) / steps) * radians
       return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
     }),
   )
+  return { points, curved: points.map((_, at) => at % (steps + 1) !== steps) }
 }
 
 export const circle = (cx: number, cy: number, radius: number, steps: number): readonly Flat[] =>

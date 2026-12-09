@@ -69,6 +69,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
       origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
     const held = propOf(node, "box")
     const fitWidth = definition.fitWidth === true
+    const fitHeight = definition.fitHeight === true && propOf(node, "sizing")?.h === "fixed"
     let was: ReturnType<typeof definition.build>
     try {
       was = definition.build(
@@ -81,6 +82,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
         }),
         form,
         fitWidth ? held?.w : undefined,
+        fitHeight ? held?.h : undefined,
       )
     } catch (error) {
       if (error instanceof BlockPropertyError) continue
@@ -113,6 +115,7 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
       filledKit(definition, origin.props, { theme, size, values, room: room ?? {} }),
       nextForm,
       fitWidth ? room?.w : undefined,
+      fitHeight ? room?.h : undefined,
     )
     const same = form === nextForm && sameValue(was.frame, next.frame)
     if (same && !monoChanged && !refit) continue
