@@ -1,7 +1,9 @@
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
+import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { test, type Stack } from "./api-stack"
 import { openEditor, savedNode, type Opened } from "./editor-deck"
+import { covers } from "./gesture"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -63,4 +65,83 @@ test("scrubbing a figure's angle draws it live without writing, writes once on r
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
   await page.keyboard.press(`${mod}+z`)
   await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(before)
+})
+
+test("dragging a figure's turn grip turns it live and writes once on release; Alt and an arrow key step it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("turn", "turn-step", "undo")
+  const opened = await openEditor(page, context, stack)
+  const figure = await placeFigure(stack, opened)
+  const before = await cameraOf(stack, opened, figure)
+  const box = await page.locator(`[data-slide-box] [data-node="${figure}"]`).boundingBox()
+  if (box === null) throw new Error("the figure is not painted")
+  await page.mouse.click(box.x + 20, box.y + 20)
+  const grip = await page.locator('[data-grip="turn"]').boundingBox()
+  if (grip === null) throw new Error("no turn grip on a selected figure")
+  const written = edits(page)
+  const [x, y] = [grip.x + grip.width / 2, grip.y + grip.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (let step = 1; step <= 12; step += 1) await page.mouse.move(x + step * 8, y + step * 2)
+  await expect(page.locator(`[data-figure-live="${figure}"]`)).toHaveCount(1)
+  expect(written.count()).toBe(0)
+  await page.mouse.up()
+  await expect(page.locator("[data-figure-live]")).toHaveCount(0)
+  await expect.poll(() => cameraOf(stack, opened, figure)).not.toEqual(before)
+  expect(written.count()).toBe(1)
+  const dragged = await cameraOf(stack, opened, figure)
+  const turned = (dragged as { azimuth: number }).azimuth
+  await page.keyboard.press("Alt+ArrowLeft")
+  await expect
+    .poll(async () => ((await cameraOf(stack, opened, figure)) as { azimuth: number }).azimuth)
+    .toBe(turned + 15)
+  await page.keyboard.press("Alt+ArrowLeft")
+  await expect
+    .poll(async () => ((await cameraOf(stack, opened, figure)) as { azimuth: number }).azimuth)
+    .toBe(turned + 30)
+  expect(written.count()).toBeGreaterThan(1)
+  await page.keyboard.press(`${mod}+z`)
+  await expect
+    .poll(async () => ((await cameraOf(stack, opened, figure)) as { azimuth: number }).azimuth)
+    .toBe(turned + 15)
+  await page.keyboard.press(`${mod}+z`)
+  await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(dragged)
+  await page.keyboard.press(`${mod}+z`)
+  await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(before)
+})
+
+test("in present mode a drag turns the figure for this viewer only, and a click still moves on", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("turn", "turn-step")
+  const opened = await openEditor(page, context, stack)
+  const figure = await placeFigure(stack, opened)
+  const before = await cameraOf(stack, opened, figure)
+  await page.getByRole("button", { name: presentCopy.present, exact: true }).click()
+  const shown = page.locator(`[data-present-show] [data-node="${figure}"]`)
+  await expect(shown).toBeVisible()
+  const box = await shown.boundingBox()
+  if (box === null) throw new Error("the figure is not shown")
+  const written = edits(page)
+  const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (let step = 1; step <= 10; step += 1) await page.mouse.move(x + step * 10, y)
+  await page.mouse.up()
+  await expect(page.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
+  await page.keyboard.press("Alt+ArrowRight")
+  await expect(page.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
+  expect(written.count()).toBe(0)
+  expect(await cameraOf(stack, opened, figure)).toEqual(before)
+  await expect(page.locator("[data-present-end]")).toHaveCount(0)
+  await page.mouse.click(x, y)
+  await expect(page.locator("[data-present-end]").first()).toBeVisible()
+  await page.keyboard.press("ArrowLeft")
+  await page.keyboard.press("ArrowLeft")
+  await expect(page.locator("[data-figure-live]")).toHaveCount(0)
 })

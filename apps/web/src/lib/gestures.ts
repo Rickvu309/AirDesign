@@ -23,7 +23,18 @@ type Chord = {
 export type Keys = Chord & ({ readonly key: string } | { readonly code: string })
 
 type Pointing = {
-  readonly on: "element" | "picture" | "corner" | "edge" | "rotate" | "end" | "crop" | "slide" | "ruler" | "guide"
+  readonly on:
+    | "element"
+    | "picture"
+    | "corner"
+    | "edge"
+    | "rotate"
+    | "turn"
+    | "end"
+    | "crop"
+    | "slide"
+    | "ruler"
+    | "guide"
   readonly drag: boolean
   readonly shift?: true
   readonly mod?: true
@@ -155,6 +166,13 @@ export const gestures = [
     where: ["slide"],
   },
   { id: "rotate", group: "size", keys: [], pointing: [{ on: "rotate", drag: true }], where: ["slide"] },
+  { id: "turn", group: "size", keys: [], pointing: [{ on: "turn", drag: true }], where: ["slide", "show"] },
+  {
+    id: "turn-step",
+    group: "size",
+    keys: arrows.map((key) => ({ key, alt: true })),
+    where: ["element", "show"],
+  },
   { id: "line-end", group: "size", keys: [], pointing: [{ on: "end", drag: true }], where: ["slide"] },
   { id: "crop", group: "size", keys: [], pointing: [{ on: "picture", drag: false, double: true }], where: ["slide"] },
   { id: "crop-drag", group: "size", keys: [], pointing: [{ on: "crop", drag: true }], where: ["slide"] },

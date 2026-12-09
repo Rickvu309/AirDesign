@@ -446,7 +446,11 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
 export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> =>
   definitionOf(origin.block).propsOf(origin.props)
 
-export function sketchAt(origin: Props["origin"], deck: Deck, frame: { readonly w: number; readonly h: number }) {
+export function sketchAt(
+  origin: Props["origin"],
+  deck: Deck,
+  frame: { readonly w: number; readonly h: number; readonly rough?: boolean },
+) {
   const definition = definitionOf(origin.block)
   const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
   return definition.sketchOf?.(origin.props, kit, deck.theme, frame)

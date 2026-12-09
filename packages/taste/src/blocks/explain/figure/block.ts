@@ -192,11 +192,12 @@ export const figure = defineBlock({
       title.trim() === "" && subtitle.trim() === "" ? [shown] : [header, shown],
     )
   },
-  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, frame) =>
+  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) =>
     liveFigure(
       readScene(scene),
-      { ...frame, fill: true, ...looks(kit) },
+      { w, h, fill: true, ...looks(kit) },
       (alias) => kit.number(alias),
       (color) => resolveColor(color, theme),
+      rough === true,
     ),
 })

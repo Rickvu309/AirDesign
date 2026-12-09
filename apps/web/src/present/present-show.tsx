@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react"
+import { useCallback, useRef, type MouseEvent } from "react"
 import type { Props } from "@airdesign/doom"
 import type { SlideSize } from "@/editing/canvas-zoom"
 import { presentCopy } from "@/copy/present-copy"
@@ -8,6 +8,7 @@ import { focusOnOpen } from "@/present/present-focus"
 import { FittedSlide, StageButton, type SlidePaint } from "@/present/present-stage"
 import { TransitionLayers } from "@/present/transition-layers"
 import type { LayerPairs } from "@/present/morph-pairs"
+import { type ShownSlide, usePresentTurns } from "@/present/present-turn"
 
 export type PresentShowProps = {
   readonly title: string
@@ -27,6 +28,7 @@ export type PresentShowProps = {
   readonly transitionOf?: (index: number) => Props["transition"] | null
   readonly morphOf?: (from: number, to: number) => LayerPairs
   readonly onFollow?: (point: { readonly x: number; readonly y: number; readonly show: Element }) => boolean
+  readonly shownOf?: (index: number) => ShownSlide | undefined
 }
 
 function held(event: MouseEvent) {
@@ -123,6 +125,12 @@ function noPairs(): LayerPairs {
 }
 
 export function PresentShow(props: PresentShowProps) {
+  const stage = useRef<HTMLElement | null>(null)
+  const opened = useCallback((node: HTMLElement | null) => {
+    stage.current = node
+    focusOnOpen(node)
+  }, [])
+  usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
   const step = props.ended ? props.onStop : props.onNext
   const onStage =
     step === undefined
@@ -140,7 +148,7 @@ export function PresentShow(props: PresentShowProps) {
       data-controls={props.controls}
       className={cn("fixed inset-0 z-50 bg-stage outline-none select-none", !props.controls && "cursor-none")}
       tabIndex={-1}
-      ref={focusOnOpen}
+      ref={opened}
       {...(onStage === undefined ? {} : { onClick: onStage })}
       {...(props.onWake === undefined ? {} : { onPointerMove: props.onWake })}
     >

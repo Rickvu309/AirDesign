@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { BlockPropertyError, rebuildOf } from "@airdesign/taste"
 import { designCopy } from "@/copy/design-copy"
-import { type FigurePose, poseProps } from "@/editing/figure-turn"
+import { type FigurePose, type LiveFigure, afterPaint, poseProps } from "@/editing/figure-turn"
 import { intentWrites } from "./editor-intents"
 import { tellRefusal } from "./refusal-told"
+import type { EditorClient } from "./use-deck"
 
 export function figureWrites(view: doom.Doom, mint: () => doom.NodeId, block: doom.NodeId, pose: FigurePose) {
   const node = view.nodes.get(block)
@@ -18,4 +19,11 @@ export function figureWrites(view: doom.Doom, mint: () => doom.NodeId, block: do
     tellRefusal(designCopy.figureRefused)
     return null
   }
+}
+
+export function writeTurn(client: EditorClient, block: doom.NodeId, pose: FigurePose, live: LiveFigure | null) {
+  live?.draw(pose)
+  const made = figureWrites(client.view(), client.mint, block, pose)
+  if (made !== null) client.push(made.writes)
+  if (live !== null) afterPaint(live.end)
 }

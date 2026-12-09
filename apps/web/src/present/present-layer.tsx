@@ -5,6 +5,7 @@ import type { SlidePaint } from "@/present/present-stage"
 import { nextShown } from "@/present/present-steps"
 import { PresenterView } from "@/present/presenter-view"
 import type { Present } from "@/present/use-present"
+import type { ShownSlide } from "@/present/present-turn"
 
 export function PresentLayer({
   present,
@@ -14,6 +15,7 @@ export function PresentLayer({
   paint,
   notesOf,
   onFollow,
+  shownOf,
 }: {
   present: Present
   title: string
@@ -22,6 +24,7 @@ export function PresentLayer({
   paint: SlidePaint
   notesOf?: (index: number) => string
   onFollow?: (point: { readonly x: number; readonly y: number; readonly show: Element }) => boolean
+  shownOf?: (index: number) => ShownSlide | undefined
 }) {
   const { show } = present
   if (show === null || size === null) return null
@@ -60,6 +63,7 @@ export function PresentLayer({
       transitionOf={present.transitionOf}
       morphOf={present.morphOf}
       {...(onFollow === undefined ? {} : { onFollow })}
+      {...(shownOf === undefined ? {} : { shownOf })}
     />,
     document.body,
   )
