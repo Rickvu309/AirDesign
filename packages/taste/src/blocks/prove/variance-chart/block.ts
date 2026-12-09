@@ -119,7 +119,7 @@ export const varianceChart = defineBlock({
             {
               cell: { row: 0, col: 1 },
               sizing: { w: "fill", h: "fill" },
-              x: valueScale(shown),
+              x: valueScale(shown).scale,
               y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
             },
             [...marks, zeroAxis(kit, "vertical")],

@@ -226,3 +226,18 @@ describe("the column block", () => {
     expect(chart.problems()).toEqual([])
   })
 })
+
+it("cuts a bar that dwarfs the rest with a break mark, keeping its true value", () => {
+  const chart = drawn("bar", {
+    rows: [
+      ["EV only", 13281],
+      ["Hybrid", 2959],
+      ["Petrol", 2410],
+    ],
+  })
+  expect(chart.has("Axis break: EV only")).toBe(true)
+  expect(chart.text("Value: EV only").chars).toBe("13,281")
+  expect(chart.at("Bar: EV only").w / chart.at("Bar: Hybrid").w).toBeCloseTo(1.3)
+  expect(chart.problems()).toEqual([])
+  expect(drawn("bar", {}).has("Axis break: Germany")).toBe(false)
+})

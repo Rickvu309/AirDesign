@@ -124,12 +124,12 @@ export function seriesBars(
     return { name, segments, total, incomplete, hasShares }
   })
   const scale = normalised
-    ? valueScale([["Share", 1]])
+    ? valueScale([["Share", 1]]).scale
     : valueScale(
         rows.flatMap(({ name, segments, total }) =>
           stacked ? [[name, total] as const] : segments.map(({ value }) => [name, value] as const),
         ),
-      )
+      ).scale
   const markText = (value: number, total: number) =>
     normalised ? shown((value / total) * fixedFacts.percentPerWhole, 0, "%") : shown(value, digits, suffix)
   const band = {

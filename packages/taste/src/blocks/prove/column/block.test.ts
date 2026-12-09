@@ -42,4 +42,25 @@ describe("the column block", () => {
       /column: the change bracket draws on the single variant/,
     )
   })
+
+  it("cuts a column that dwarfs the rest with a break mark, keeping its true value, so the others read", () => {
+    const chart = drawn("column", {
+      rows: [
+        ["EV only", 13281],
+        ["Hybrid", 2959],
+        ["Petrol", 2410],
+        ["Diesel", 1980],
+      ],
+    })
+    expect(chart.has("Axis break: EV only")).toBe(true)
+    expect(chart.text("Value: EV only").chars).toBe("13,281")
+    const cut = chart.at("Column: EV only")
+    const next = chart.at("Column: Hybrid")
+    expect(cut.h / next.h).toBeCloseTo(1.3)
+    const mark = chart.at("Axis break: EV only")
+    expect(mark.y).toBeGreaterThan(cut.y)
+    expect(mark.y).toBeLessThan(next.y)
+    expect(chart.problems()).toEqual([])
+    expect(drawn("column", { rows: revenue }).has("Axis break: 2024")).toBe(false)
+  })
 })

@@ -185,7 +185,7 @@ export const rankedList = defineBlock({
       noValue,
     )
     const keys = keysOf(shown.map(({ name }) => name))
-    const { max } = valueScale(given)
+    const { max } = valueScale(given).scale
     const ceiling = max / (1 - kit.number("{layout.region.rankedList.valueRoom}"))
     return columnFrame(
       "Ranked list",
