@@ -15,11 +15,9 @@ description: "Run when a slide explains how something works: draw a real machine
 - Backpressure: a water tower whose float valve shuts the inlet when the tank is full.
 - A hash that sends each key to one bucket: a mail sorting rack with numbered pigeonholes.
 
-Stacked slabs read as nothing, one plate with a few marks as bland; a machine you could build cures both.
-
 ## Size it
 
-A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine really has them. Under 40, add the missing real parts. The block holds 200 parts, 1,500 drawn layers and 32,768 bytes. For a vehicle, building or plant, draw the one assembly that carries the idea.
+A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine really has them. For a vehicle, building or plant, draw the one assembly that carries the idea.
 
 ## Truth first
 
@@ -30,7 +28,7 @@ Before any geometry, write the real numbers: sizes, counts, ratios, limits, read
 Grouped, each part resting on another:
 
 - **Base:** plate, four feet, corner screws, a ruler strip with ticks, a label plate with two screws.
-- **Structure:** posts, rails, frames, bridges, end stops, collars where a post meets the plate.
+- **Structure:** posts, rails, frames, bridges, end stops, a collar under each post.
 - **Mechanism:** what moves and what carries it: shafts, gears, carriages, levers.
 - **Controls:** knobs, cranks and handles with knurls, a dial with ticks and a needle.
 - **The subject:** the one part the slide is about. It alone is `lit`.
@@ -52,44 +50,43 @@ Parts that come off together share a `group`. List each group once in `groups` w
 
 ## The camera
 
-`azimuth` puts the reader on the floor at (cos azimuth, sin azimuth): 40 looks from plus x and plus y, 125 from minus x and plus y. `elevation` is 10 to 80; 30 suits most machines, 40 to 50 looks into something open or onto a dial. Face the mechanism toward the reader; if walls hide the lit part, raise the elevation or try another azimuth.
+`azimuth` puts the reader at (cos azimuth, sin azimuth) on the floor: 40 from plus x and plus y, 125 from minus x and plus y. `elevation` is 10 to 80; 30 suits most machines, 40 to 50 looks into something open or onto a dial. Face the mechanism toward the reader; if walls hide the lit part, raise the elevation or try another azimuth.
 
 ## Craft rules
 
 - **Solids, never wireframes.** Give parts real thickness; only strips and plates on a face are under 1 unit.
 - **The tone ladder.** `base` for the plate, feet and floor, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
-- **Small, precise detail that belongs to a part.** Screws at corners, collars at joints, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
+- **Small, precise detail that belongs to a part.** Screws at corners, collars under posts, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
 - **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. No arrows, leader lines or labels in the drawing: words go in the title, subtitle or text beside the block.
-- **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes; a washer sits under a bolt head, not around it.
+- **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
 ## What the block cannot do yet
 
-No round parts but upright cylinders and rods along x or y: no balls, cones, domes, tilted or turned parts. No hollow parts: a tray or tank is a floor and four walls. No pipes, cables or coil springs: a pipe is rods meeting at small boxes, a spring thin stacked cylinders. No engraved text: readings go in the title. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism. No colour beyond the four tones.
+No round parts but upright cylinders and rods along x or y: no balls, cones, domes, tilted or turned parts. No hollow parts: a tray or tank is a floor and four walls. No pipes, cables or coil springs: a pipe is rods meeting at small boxes, a spring thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
 
 ## Place it and check it
 
-1. Count the parts: under 40 is a sketch, so add the base set and a collar at every joint. `findings({ kind: 'block', block: 'figure', ...figure })` tries it apart and names any refusal.
+1. Count the parts: under 40 is a sketch, so add the base set and a collar under every post. `findings({ kind: 'block', block: 'figure', ...figure })` tries it apart and names any refusal.
 2. A new deck's first slide is its title slide: insert a new slide for the figure, with one-line `title` and `subtitle` (left out, it shows its sample's words).
 3. Read `findings({ target: slide })` and look at `screenshot({ target: slide })`: is it at once a real object, solid, with one lit part?
 4. Look closer: draw only the lit part's assembly on a scratch slide, screenshot it, remove the slide, and add real parts wherever a region is bare.
 
 ## When it refuses
 
-Each note names the part and holds one of these:
+Each note holds one of these:
 
 - **pass through each other:** two solids share volume. Move one to touch, or split one into the pieces that show around the other. **wrap around each other:** split one where it crosses the other.
 - **exactly one part the tone lit:** keep `lit` on the part the slide is about.
 - **sits on**, **is a knurl**, **moves with:** `on` names a solid exactly; a knurl needs a cylinder or rod; a detail takes its solid's group, so drop its `group`.
 - **which groups does not name:** list the group in `groups`, or drop `group`.
 - **are named**, **a name of 1 to 40 letters:** names are unique (Screw 1, Screw 2) and use letters, digits, spaces and `. , ' ( ) / # & + : -`.
-- **a list**, **is an object**, **has kind**, **drop**: parts and groups are lists of objects with their kind's keys.
-- **is a number from**, **a whole number**, **is three numbers**, **tone is**, **axis is**, **camera**, **pose**: use the values the note names.
+- **a list**, **is an object**, **has kind**, **drop**, **is a number from**, **a whole number**, **is three numbers**, **tone is**, **axis is**, **camera**, **pose**: use the shape and values the note names.
 - **at most**, **holds**, **takes too long to draw:** fewer parts or details, shorter names, or two figures.
-- **needs this much height:** use a new slide and one-line title and subtitle.
+- **of height:** too tall for its room: give the block a narrower `box` beside the text, or its own slide with one-line title and subtitle.
 
 ## A worked example
 
-A bench gear train, 44 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
+A bench gear train, 41 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
 
 ```
 const slide = insert({ kind: 'slide' })
@@ -126,8 +123,6 @@ const figure = {
       major: 5,
       mark: -1.5,
     }),
-    box('Label plate', 'base', [36, 36, 0], [36, 10, 0.8], { round: 1 }),
-    ...[39, 69].map((x, i) => cyl(`Label screw ${i + 1}`, 'base', [x, 41, 0.8], 1.2, 0.5)),
     cyl('Input pad', 'structure', [-36, 0, 0], 8, 4),
     cyl('Output pad', 'structure', [12, 0, 0], 10, 4),
     cyl('Input shaft low', 'structure', [-36, 0, 4], 3, 10, gears),
@@ -177,8 +172,6 @@ const figure = {
 }
 findings({ kind: 'block', block: 'figure', ...figure })
 insert({ kind: 'block', block: 'figure', parent: slide, ...figure })
-findings({ target: slide })
-screenshot({ target: slide })
 ```
 
 The craft follows the open-source anatomy agent skill (MIT, github.com/wheresryan22/anatomy), retold in our own words.
