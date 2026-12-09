@@ -36,9 +36,10 @@ function catalog(): Promise<typeof import("../../packages/catalog/src/index.ts")
 }
 
 async function postJson(production: Production, path: string, body: unknown, cookie: string): Promise<unknown> {
+  const { formatHeaders } = await catalog()
   const answer = await fetch(`${production.web}${path}`, {
     method: "POST",
-    headers: { "content-type": "application/json", cookie },
+    headers: { "content-type": "application/json", ...formatHeaders, cookie },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(30_000),
   })

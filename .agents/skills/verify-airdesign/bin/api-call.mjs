@@ -1,3 +1,5 @@
+import { formatHeaders } from "../../../../packages/catalog/src/deck-format.ts"
+
 function answerOf(type, text) {
   const rows = text.split("\n").filter((line) => line.trim() !== "")
   if (type.includes("ndjson")) return { lines: rows.map((line) => JSON.parse(line)) }
@@ -9,7 +11,12 @@ function answerOf(type, text) {
 export async function call(origin, method, pathname, body, cookie, headers = {}) {
   const response = await fetch(`${origin}${pathname}`, {
     method,
-    headers: { "content-type": "application/json", ...headers, ...(cookie === undefined ? {} : { cookie }) },
+    headers: {
+      "content-type": "application/json",
+      ...formatHeaders,
+      ...headers,
+      ...(cookie === undefined ? {} : { cookie }),
+    },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   const text = await response.text()
