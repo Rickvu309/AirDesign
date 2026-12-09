@@ -155,12 +155,6 @@
   "data change: architecture, saved 2026-12-04-a47bd72236, wide, at links.3.says": [
     "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
   ],
-  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.name": [
-    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: New words shows Donor tour 10 am, expected \"New words\""
-  ],
-  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.time": [
-    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: Donor tour shows Donor tour 10 am, expected \"New words\""
-  ],
   "data change: calendar-heat-map, saved 2026-12-04-a47bd72236, standard, at source": [
     "other words changed: lost [\"Mon\",\"Fri\",\"Mon\",\"Fri\"], gained [\"Sun\",\"Sat\",\"Sun\",\"Sat\"]"
   ],
@@ -184,6 +178,12 @@
   ],
   "data change: calendar-heat-map, saved 2026-12-04-a47bd72236, wide, at unit": [
     "other words changed: lost [\"Mon\",\"Fri\",\"Mon\",\"Fri\"], gained [\"Sun\",\"Sat\",\"Sun\",\"Sat\"]"
+  ],
+  "data change: cohort-table, saved 2026-12-04-a47bd72236, standard, at entry": [
+    "other words changed: lost [\"M1 = first month after first payment · Blank = future · — = no reading\"], gained []"
+  ],
+  "data change: cohort-table, saved 2026-12-04-a47bd72236, wide, at entry": [
+    "other words changed: lost [\"M1 = first month after first payment · Blank = future · — = no reading\"], gained []"
   ],
   "data change: confusion-matrix, saved 2026-12-04-a47bd72236, standard, at subtitle": [
     "other words changed: lost [\"Count\",\"0–199\",\"200–399\",\"400–599\",\"600–780\"], gained []"

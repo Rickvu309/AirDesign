@@ -112,18 +112,23 @@ function figuresOf(chars: string) {
 
 const placesOf = (number: string) => number.split(".")[1]?.length ?? 0
 
-function sameFigures(a: string, b: string): boolean {
-  const [one, two] = [figuresOf(a), figuresOf(b)]
-  if (one.words !== two.words || one.numbers.length !== two.numbers.length) return false
-  return one.numbers.every((number, at) => {
-    const other = two.numbers[at]!
+function sameNumbers(one: readonly string[], two: readonly string[]): boolean {
+  if (one.length !== two.length) return false
+  return one.every((number, at) => {
+    const other = two[at]!
     const places = Math.min(placesOf(number), placesOf(other))
     return Number(number).toFixed(places) === Number(other).toFixed(places)
   })
 }
 
-function mergedText(now: Text, was: Text, wanted: Text): Text {
-  const retyped = !sameFigures(now.chars, was.chars)
+function sameFigures(a: string, b: string, printed: boolean): boolean {
+  const [one, two] = [figuresOf(a), figuresOf(b)]
+  if (printed && one.numbers.length > 0) return sameNumbers(one.numbers, two.numbers)
+  return one.words === two.words && sameNumbers(one.numbers, two.numbers)
+}
+
+function mergedText(now: Text, was: Text, wanted: Text, printed: boolean): Text {
+  const retyped = !sameFigures(now.chars, was.chars, printed)
   const redrawn = plain(was.chars) !== plain(wanted.chars)
   const styled = !sameValue([now.chars, now.spans], [was.chars, was.spans])
   const words = retyped || (styled && !redrawn) ? now : wanted
@@ -131,7 +136,7 @@ function mergedText(now: Text, was: Text, wanted: Text): Text {
   return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
 }
 
-function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
+function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>, printed: boolean): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
   const now = propOf(pair.current, "bound") ?? {}
   const was = propOf(pair.base, "bound") ?? {}
@@ -139,7 +144,7 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
     const prop = field.split(".")[0] as PropName
     if (!keptByHand(prop, root)) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
-    const merged = { [prop]: mergedValue(prop, pair, root, ids) }
+    const merged = { [prop]: mergedValue(prop, pair, root, ids, printed) }
     return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
   }
   const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
@@ -150,15 +155,21 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
   return kept.length === 0 ? undefined : Object.fromEntries(kept)
 }
 
-function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
-  if (prop === "bound") return mergedBound(pair, root, ids)
+function mergedValue(
+  prop: PropName,
+  pair: Pair,
+  root: boolean,
+  ids: ReadonlyMap<NodeId, NodeId>,
+  printed: boolean,
+): unknown {
+  if (prop === "bound") return mergedBound(pair, root, ids, printed)
   const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
   if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
     if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, printed)
   }
   const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
   return sameValue(now, was) || redrawn ? wanted : now
@@ -256,6 +267,8 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   }
   const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
   if (dropped.length > 0) findBase(target, base.root)
+  const placedAt = draft.doom.revs.get(target.id)?.get("type")
+  const printedAt = (node: Node) => placedAt !== undefined && draft.doom.revs.get(node.id)?.get("text") === placedAt
   const writes = draft.writes
   const first = writes.length
   for (const each of pairs) {
@@ -273,7 +286,13 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const wrote = new Set<string>()
     for (const prop of props) {
       if (unmerged.has(prop)) continue
-      const value = mergedValue(prop as PropName, each, root, ids)
+      const value = mergedValue(
+        prop as PropName,
+        each,
+        root,
+        ids,
+        each.current !== undefined && printedAt(each.current),
+      )
       const asserts = prop === "bound" && Object.keys(value ?? {}).some((field) => wrote.has(field.split(".")[0]!))
       if (sameValue(propOf(each.current, prop as PropName), value) && !asserts) continue
       wrote.add(prop)
