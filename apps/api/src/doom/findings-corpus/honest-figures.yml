@@ -1,0 +1,18 @@
+- name: the figure block's own vise
+  script: |
+    const s = slide()
+    title(s, "One turn of the lead screw moves the jaw 2 mm")
+    block(s, "figure", { title: "", subtitle: "" })
+    source(s)
+- name: a capped block on a plate, assembled
+  script: |
+    const s = slide()
+    title(s, "The cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 26], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 30], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 40, "every": 4, "mark": 2}]})
+    source(s)
+- name: a capped block on a plate, taken apart
+  script: |
+    const s = slide()
+    title(s, "The cap lifts off the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "pose": {"apart": 1}, "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 26], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 30], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 40, "every": 4, "mark": 2}]})
+    source(s)

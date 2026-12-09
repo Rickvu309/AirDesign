@@ -1,0 +1,40 @@
+- name: a figure cap floating 0.5 above its block
+  finds:
+    - figure-hairline-gap
+  script: |
+    const s = slide()
+    title(s, "How the cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 26.5], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 30.5], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 40, "every": 4, "mark": 2}]})
+    source(s)
+- name: a figure cap hanging 20 above its block
+  finds:
+    - figure-unsupported
+  script: |
+    const s = slide()
+    title(s, "How the cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 46], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 50], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 40, "every": 4, "mark": 2}]})
+    source(s)
+- name: a figure cap sunk 0.3 into its block, shown apart
+  finds:
+    - figure-sunk
+  script: |
+    const s = slide()
+    title(s, "How the cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "pose": {"apart": 1}, "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 25.7], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 29.7], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 40, "every": 4, "mark": 2}]})
+    source(s)
+- name: a figure scale running past its plate
+  finds:
+    - figure-detail-off
+  script: |
+    const s = slide()
+    title(s, "How the cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "groups": [{"name": "cap", "apart": [0, 0, 30]}], "parts": [{"name": "Plate", "kind": "box", "tone": "base", "at": [-50, -30, 0], "size": [100, 60, 6]}, {"name": "Stud -40 -25", "kind": "cylinder", "tone": "base", "at": [-40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud -40 25", "kind": "cylinder", "tone": "base", "at": [-40, 25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 -25", "kind": "cylinder", "tone": "base", "at": [40, -25, 6], "radius": 3, "height": 2}, {"name": "Stud 40 25", "kind": "cylinder", "tone": "base", "at": [40, 25, 6], "radius": 3, "height": 2}, {"name": "Block", "kind": "box", "tone": "structure", "at": [-20, -15, 6], "size": [40, 30, 20]}, {"name": "Cap", "kind": "cylinder", "tone": "lit", "group": "cap", "at": [0, 0, 26], "radius": 10, "height": 4}, {"name": "Cap ring", "kind": "ring", "on": "Cap", "tone": "base", "at": [0, 0, 30], "radius": 7}, {"name": "Post", "kind": "cylinder", "tone": "structure", "at": [30, 0, 6], "radius": 4, "height": 16}, {"name": "Scale", "kind": "ticks", "on": "Plate", "tone": "base", "at": [-45, -28, 6], "axis": "x", "length": 120, "every": 4, "mark": 2}]})
+    source(s)
+- name: a figure of three stacked boxes
+  finds:
+    - figure-slabs
+  script: |
+    const s = slide()
+    title(s, "How the cap seals the block")
+    block(s, "figure", {"title": "", "subtitle": "", "parts": [{"name": "Bottom", "kind": "box", "tone": "structure", "at": [0, 0, 0], "size": [60, 60, 20]}, {"name": "Middle", "kind": "box", "tone": "lit", "at": [10, 10, 20], "size": [40, 40, 20]}, {"name": "Top", "kind": "box", "tone": "structure", "at": [20, 20, 40], "size": [20, 20, 20]}]})
+    source(s)

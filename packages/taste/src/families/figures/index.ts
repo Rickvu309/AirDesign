@@ -1,5 +1,6 @@
 export { paintFigure } from "./paint.js"
 export type { Tally } from "./depth.js"
 export { figureCaps } from "./facts.js"
+export { markSizes } from "./figure-sizes.js"
 export { type Scene, readScene } from "./scene.js"
 export { type FigureProblem, figureProblems } from "./checks.js"
