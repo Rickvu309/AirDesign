@@ -5,7 +5,6 @@ import {
   acceptedWithoutRow,
   appliedOn,
   followedEdit,
-  detachedAgain,
   dropped,
   healedUnder,
   landed,
@@ -140,7 +139,7 @@ export function connected(
     const before = queue
     const result = dropped(queue, once)
     if (result.gone.length === 0) return
-    queue = detachedAgain(server, result.queue, before, result.gone)
+    queue = result.queue
     forget(result.gone)
     notices = [...notices, ...dropNotices(before, result.gone, once, refusal)]
   }
