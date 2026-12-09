@@ -148,7 +148,10 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
           return { w: w + kit.number("{sizing.gitGraph.nameSlack}"), h }
         },
         pointer: pointerSize,
-        mark: (order) => size(`^${String(order)}`, "caption"),
+        mark: (order) => {
+          const { w, h } = size(`^${String(order)}`, "caption")
+          return { w: w + kit.number("{sizing.gitGraph.markSlack}"), h }
+        },
       },
       {
         commit: { w: kit.number("{sizing.gitGraph.commit.w}"), h: kit.number("{sizing.gitGraph.commit.h}") },

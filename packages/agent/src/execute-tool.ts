@@ -388,6 +388,7 @@ async function executeOn(
       rev,
       ...(runId === undefined ? {} : { runId }),
       ...(plan.names.size === 0 ? {} : { names: Object.fromEntries(plan.names) }),
+      ...(plan.retired === undefined ? {} : { retired: plan.retired }),
       problems: landed === undefined ? [] : listed(landed.problems.problems),
       ...(landed?.unchanged === true ? { unchanged: true } : {}),
       ...(landed === undefined || landed.bakedLayouts.length === 0 ? {} : { bakedLayouts: landed.bakedLayouts }),

@@ -130,7 +130,7 @@
     },
     "house.standard": {
       "data": "sha256:f650123d2e29dfc1764d25e62ce5fa7b3e17e14b65467bd0749d48f86ac5112b",
-      "by": "no judge",
+      "by": "House draws no icons, so placed icons get the advice every no-icon theme gives",
       "at": "2026-12-09",
       "findings": [
         {
@@ -142,7 +142,7 @@
     },
     "house.wide": {
       "data": "sha256:f650123d2e29dfc1764d25e62ce5fa7b3e17e14b65467bd0749d48f86ac5112b",
-      "by": "no judge",
+      "by": "House draws no icons, so placed icons get the advice every no-icon theme gives",
       "at": "2026-12-09",
       "findings": [
         {

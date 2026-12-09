@@ -37,6 +37,7 @@ export type Plan = {
   readonly changedWrites: Set<doom.Write>
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
+  retired?: string
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
 }
 
@@ -291,6 +292,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     },
     read: () => {
       plan.read = true
+    },
+    retired: (note) => {
+      plan.retired = note
     },
   }
 }
