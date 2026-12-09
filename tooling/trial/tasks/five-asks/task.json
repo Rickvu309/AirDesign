@@ -17,7 +17,7 @@
   "stepMinutes": 25,
   "agent": {
     "runner": "claude",
-    "model": "haiku",
+    "model": "claude-haiku-5-5",
     "minutes": 15,
     "tools": ["mcp__airdesign"],
     "args": ["--max-budget-usd", "1.5", "--max-turns", "60"]
