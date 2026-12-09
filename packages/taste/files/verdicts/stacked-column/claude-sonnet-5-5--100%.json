@@ -1,15 +1,803 @@
 {
   "block": "stacked-column",
   "variant": "100%",
-  "definition": "sha256:db71fb62ae2e552636bec5fbba320919708e883d40955d9cf679ea7c463a49ec",
+  "definition": "sha256:b707349151fa65447a2b2b10ac49887547dca8c9a28e01e59c93549997fe0945",
   "checklist": "sha256:73b9bffc355c00ce49f14467fca9e29b431823d3fef15c9931759dc06479c10f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-04",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-09",
+  "images": {
+    "clinical": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308",
+    "consulting": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308",
+    "editorial": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308",
+    "midnight": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308",
+    "neutral": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308",
+    "technical": "sha256:85fe7f47512a6ce369fe0d83f7f162cba681650d7e4af53796b4814a80cda308"
+  },
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are distinct parts of each department's applicants, e.g. 64% and 36% for A."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Only two segments per column, Admitted and Rejected."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Blue Admitted is on the baseline in every column and Rejected grey sits above, same order throughout."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "Not a varying-totals variant; all columns are the same height 100%, with no totals printed above."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted are named to the right of column F, level with its segments."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments; every part is a positive share."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Every column rises to the same top, with pairs such as 64 and 36 summing to 100."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under the columns and direct part names at the right identify each element."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected correspond to the headline's admitted."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Department letters and part names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: the axis shows single grey letters A, B, C, D, E and F under blue and grey stacks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels beside horizontal bars: department letters sit under the vertical stacks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters below the axis and dark part names are legible on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: six upright stacks A to F rise from the baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: value labels such as 64% and 36% are inside the segments, not at column ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: A's 64% and 36% are shares of applicants, not changes."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: department A to F are drawn as filled stacks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the labels run from 25 to 94 with A showing 64% and 36%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are two digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 64% on bright blue and dark 36% on grey are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline Only two departments admitted a majority of applicants."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A at 64% and B at 63% have Admitted above half, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with the key claim, only two departments."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley, graduate admissions by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header identifies the entity, % of applicants and autumn 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and slate subtitle stand out against the white background at the top of the slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites Bickel, Hammel and O'Connell (1975), UCBAdmissions in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the axis letters."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Text begins at the left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source over white passes."
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "In column B, Admitted 63 and Rejected 37 are separate parts of the applicant total."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The chart compares departments A to F, six stacks."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each column has two segments."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted is the bottom blue segment in all six columns, Rejected always above."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals variant, all columns are normalised to the same top."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Names Rejected and Admitted are written right of the last column, aligned with F's segments, with no legend."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: B's blue 63 and grey 37 both stack upward from the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Columns all reach the same height and pairs such as 35 plus 65 add to 100."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column letters and directly placed part names say what each element is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle on admissions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: departments appear as letters A to F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with labels: A to F run along the bottom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters and black names on white are readable."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar marks: B and C are tall vertical stacks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside column labels: 35 and 65 are placed inside the C segments."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: B's white 63 on blue and dark 37 on grey are shares, not change values."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line is plotted: the six departments are stacked blue and grey blocks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: B's white 63 on blue and dark 37 on grey, and C's 35 and 65, are all plain positive numbers with no minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: the labels stay at two digits such as 66."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue and dark on mid grey are high enough."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There's a bold headline on top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Admitted above 50% only for A (64) and B (63), supporting the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key finding about two departments leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has UC Berkeley, graduate admissions, autumn 1973 and % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, unit (%) and period (autumn 1973) are given."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Bickel, Hammel and O'Connell 1975 UCBAdmissions data."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source is the last line below the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text on white passes."
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Column C splits into Admitted 35 and Rejected 65, distinct components of the applicants."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column, below the four-segment limit."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The blue Admitted segment of central interest sits on the baseline, in the same order in each column."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "Columns are normalised to equal height; no total is printed above any column."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Part names Rejected and Admitted are placed to the right of the last column, level with segments."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segment: column C stacks a blue 35 and a grey 65 upward from zero."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Each of the six columns reaches the full 100% height."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F and direct part names make the labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted wording matches the headline's admitted."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category names A to F are one letter."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit under vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey axis letters on white are readable."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on the slide: C and D columns are vertical blocks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: every number, such as 65 and 66, is printed inside its segment."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark is drawn: column C's blue 35 at the base and grey 65 above it are shares of applicants, with no delta bar or arrow."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series: each department is a two-colour stack."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative labels: the grey segments show positive shares like 37 and 75 above blue bases."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: the grey 94 and the blue 25 style labels are at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on blue and dark numerals on grey are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title is shown above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only columns A and B exceed half admitted, as the headline claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with Only two departments."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names UC Berkeley, by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header states the subject, unit % of applicants and period autumn 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline, grey subtitle, both on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites Bickel, Hammel and O'Connell (1975), UCBAdmissions."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Sits right beneath the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Flush with the left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white is adequate."
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Column D has Admitted 34 and Rejected 66, two non-overlapping parts of its applicants."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Departments A to F give six columns."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Just two segments in each column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted in blue is at the bottom of every column, with the segment order unchanged."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "All columns are equal 100% height, so there is no varying total to print."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted are named at the right of F, level with its grey and blue segments, no separate key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative parts: D has a blue 34 at the base and a grey 66 above it, both positive."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six columns end at the same height; for example 25 plus 75 for E."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each column has a letter and each colour a direct name, so it is clear what labels point at."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected agree with the admissions subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long labels on the axis: just the letters A through F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with side labels: the D and E letters sit below their columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey category letters on white pass."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars lying sideways: the exhibit is of vertical columns with Rejected on top."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside column labels: 34 and 66 are printed inside D's segments."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks in the exhibit: D's blue 34 and grey 66 are shares of applicants."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the departments are two-colour columns."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: column D has a blue 34 at the base and a grey 66 above it, both printed as plain positive numbers."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels do not exceed two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue and dark on grey segment numbers read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title is present in bold."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two tall blue columns A and B back the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the main finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names UC Berkeley graduate admissions by department, autumn 1973, in percent of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, unit and period are identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and grey text on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites the UCBAdmissions dataset by Bickel, Hammel and O'Connell."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source is directly under the axis."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source line begins at the left margin below the row of axis letters."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Quiet grey source type remains legible on the white background."
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Column E divides into Admitted 25 and Rejected 75, distinct parts."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six departmental totals are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted sits on the baseline everywhere, with Rejected above in the same sequence."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "The columns are all normalised to a common height; no totals above."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Names appear right of the last column at the heights of its segments."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: E's 25 and 75 both rise from the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Every column fills to the top at 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters on the axis and the part names at right identify the labels' targets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The terms Admitted and Rejected match the finding about admitted applicants."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the grey single letters A, B, C, D, E and F sit centred under the blue and grey columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No beside-bar labels: A to F are centred beneath the stacks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis letters in grey on white are legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: stack E's blue 25 and grey 75 rise vertically."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No labels outside column ends: E's 25 and 75 sit in the segments."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark: E's blue 25 and grey 75 are shares of applicants."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series: only blue and grey stacked columns appear, with Rejected grey above Admitted blue."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label from 25 to 94 is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels have two digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels on blue and grey are readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline above the columns."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Admitted majority only in A and B, as shown by the blue heights."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight-word title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title's first words give the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives institution, measure, department split, autumn 1973 and % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, unit and period are clear."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and subtitle text darker than mid-grey, sitting on the white page, with good legibility."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites UCBAdmissions via Bickel, Hammel and O'Connell (1975)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Placed beneath the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at the left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source type in slate grey is clear against white."
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Column F has Admitted 6 percent (the thin blue base) and Rejected 94, separate parts of its applicants."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns from A to F are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Blue Admitted at the baseline in every column, in a constant order."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: all six columns stand at the same 100% height, with nothing printed above F."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted are named at right, beside the F column and level with its segments."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No segment below zero: F is a small blue base under a grey 94."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six columns reach the same 100% top."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis letters and the direct segment names identify what each label refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are plain terms in line with the subtitle's admissions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long department names: axis tags are single letters from A to F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: tags A through F are below upright columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey letters on white are readable."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: F's thin blue base and tall grey top are vertical."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: F's 94 is inside its grey segment."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: F's 94 is a share of rejected applicants, no delta."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit has six columns with a grey top and blue base."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative labels: F's 94 and E's 75 are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels at most two digits plus percent."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue and dark on grey remain legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline appears in bold at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A and B have a taller blue part than grey, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key finding comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives institution, measure, autumn 1973 and % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header identifies who, what unit and when."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions, R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The line is placed directly under the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned with the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source over white is readable."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:3094e070a3192e108bc85a67263e999af85dff16a93e974f08fa772e48759398",

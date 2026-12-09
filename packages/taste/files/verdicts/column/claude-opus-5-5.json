@@ -1,153 +1,950 @@
 {
   "block": "column",
   "variant": "single",
-  "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+  "definition": "sha256:b039a891eba71774e8c75764109adb984b61e7805b9c4c837585000607805cc0",
   "checklist": "sha256:4fbf69a494da36b7953edb2eb6e8cf110caba8d7c558fbaf05616eb29d278e89",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
-    "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
-    "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
-    "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
-    "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
-    "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+    "clinical": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec",
+    "consulting": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec",
+    "editorial": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec",
+    "midnight": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec",
+    "neutral": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec",
+    "technical": "sha256:91810178a218f1636ff8f61e2a1b9fb57a61fa0bea0ed66f5dc54737ae2adbec"
   },
   "answers": {
     "clinical": {
-      "column-context": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are calendar months, Jan through Aug, along the axis."
+      },
+      "column-ranked": {
         "answer": "n/a",
-        "evidence": "No target or average in the message: the title is about July's peak, and the chart shows eight grey columns Jan-Aug with only Jul (622) in blue, no reference line needed."
+        "evidence": "Columns are time periods, not items: months Jan to Aug in calendar order with values 417 to 606."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of passenger counts; only Jul is recoloured blue as a highlight, not a second series."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "Only one series over time: eight single columns, no grouped pairs per month."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Gaps between columns, roughly two-thirds of a column width, are narrower than the columns."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: all eight months Jan to Aug have a column and a value, from 391 in Feb to 622 in Jul."
+        "evidence": "No missing period: all eight months from Jan to Aug have a column and a value."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Jul is the only blue column, and the title says traffic peaked in July 1960."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average matters: the headline is about the July peak, and the columns are compared directly."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is vertical columns on a month axis with values printed over each top."
+        "evidence": "No horizontal bars: values sit above vertical monthly columns."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "All values are positive and each label sits just above its column top, e.g. 417 over Jan and bold 622 over the blue Jul column."
+        "evidence": "All values are positive and their labels sit just above each column end, e.g. 417 over Jan."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: only absolute passenger columns, grey with a blue Jul highlight, no delta bars or arrows."
+        "evidence": "No variance marks: the chart shows absolute passenger columns only."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: monthly values are drawn as columns."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: every label is a positive thousands count between 391 and 622."
+        "evidence": "No negative values: the lowest column, Feb, is labelled 391 and sits well above the baseline."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: values are 391 to 622, already in thousands."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black on white, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each month label sits centred under its own column, so Jan clearly names the first column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Month abbreviations Jan to Aug match the subtitle's 'January to August 1960'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month labels Jan to Aug are set horizontally under the columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: all are three-letter months like Jan."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: month labels sit under vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Month labels are mid-dark grey on white, readable above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Airline traffic peaked in July 1960' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the peak in July 1960, which is the tallest column at 622."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline 'Airline traffic peaked in July 1960' has 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the subject 'Airline traffic peaked', the key point up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (international airline passengers, thousands), international coverage and period January to August 1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject is international airline passengers, unit thousands, period January to August 1960."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white; the grey subtitle is still clearly readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits directly under the month axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin, aligned with the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white is readable at AA."
       }
     },
     "consulting": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Categories are monthly periods of 1960 labelled Jan, Feb, Mar through Aug."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "No non-period categories: the eight columns are months running chronologically, with Feb dipping to 391."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "Single series: eight monthly columns in grey with one blue accent for July."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "No multiple series: each month has a single column, e.g. Mar 419 standing alone."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "The white gap between Jan and Feb is clearly thinner than either column."
+      },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug each have a drawn column with a value."
+        "evidence": "No missing period: the axis steps Jan, Feb, Mar ... Aug without a blank slot, each column carrying a number."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The blue accent sits on Jul with a bold 622 label, matching the 'peaked in July' headline."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average matters to the message: 'Airline traffic peaked in July 1960' is carried by a vivid blue Jul column among light grey ones, not by a benchmark."
+        "evidence": "The message is a peak month, not a comparison with a target or average; the exhibit shows only labelled monthly columns."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: eight upright columns sit on a horizontal baseline with month names beneath."
+        "evidence": "Chart uses vertical columns, not horizontal bars; labels like 417 sit above column tops."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive labels sit above the column ends, e.g. 535 over Jun, bold 622 over the bright blue Jul column, 606 over Aug."
+        "evidence": "Outside labels sit above column tops: 391 over Feb, 622 over Jul."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance bars or pins; just eight absolute monthly values."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: each month is a vertical grey column, with Jul in blue."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight passenger counts are positive and no minus signs appear."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are three digits (e.g. 417), already scaled to thousands per the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels like 417 sit on the white background with strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names sit directly below the columns they name, and each value sits right above its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Jul on the axis matches 'July' in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis and value text reads horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Categories are short abbreviations such as Feb and Mar, none long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Categories sit below upright columns, not beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey axis labels on the white background remain clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An identifiable bold headline sits above the grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title 'peaked in July' matches the blue Jul column being highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven-word title, well under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information 'traffic peaked' comes first, with the date after."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names passengers in thousands, international scope and the months Jan to Aug 1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title plus subtitle identify the unit (thousands), measure (passengers) and 1960 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title text is dark navy on white with very high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites the specific AirPassengers dataset from R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Attribution is immediately below the chart, under Jan to Aug."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is left-aligned with the headline's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source in mid-grey on white meets 4.5:1."
       }
     },
     "editorial": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The x axis runs through time: eight month abbreviations from Jan to Aug."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Columns are not non-period items; they are months in date order, Jan, Feb through Aug."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "Only international airline passengers are plotted, one column per month."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "Single-series time chart; there are no clusters, just one column per month Jan to Aug."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are wide and the spaces between them are narrower, about two-thirds of a column."
+      },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: a continuous Jan-Aug run of eight columns on a cream background, none blank or zero."
+        "evidence": "No missing period: eight consecutive months are drawn, Mar at 419 next to Apr at 461 with no empty slot."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The highlighted column is July, the month the headline names as the peak."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No benchmark is part of the message; the chart compares months directly with value labels above each column."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the marks are vertical columns rising from a bottom baseline."
+        "evidence": "No horizontal bars present; eight upright columns carry labels above."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Labels sit above each column end, e.g. 391 over the shortest Feb column and bold 622 over the rust Jul column."
+        "evidence": "Every positive value label is placed above its column end; there are no negatives."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: only level columns; the July emphasis is a rust fill, not a delta mark."
+        "evidence": "No change marks exist; only column heights with their totals."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: passenger counts are shown as upright columns, with Jul picked out in blue."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all eight labels are positive three-digit counts."
+        "evidence": "No negative values: even the Feb dip stays positive at 391."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "All values have at most three digits, like 535 and 606."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value text above the columns reads clearly on white, bold 622 included."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A reader can match Jul to the blue column directly above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis uses plain month names consistent with the subtitle period."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Category labels are horizontal, with no angled text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No lengthy names; the longest category label is three letters."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the month names lie under vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey category text such as Jan has sufficient contrast on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title present: 'Airline traffic peaked in July 1960'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The July peak is visible: Jul at 622 exceeds Aug at 606."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title counts 7 words in total."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title leads with what happened before saying when."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure, international coverage and the 1960 period all appear in the subtitle."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reader can tell the measure and unit (passengers, thousands) and the period (Jan to Aug 1960)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Headline is dark on white; the subtitle grey has adequate contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Identifies the particular series: AirPassengers in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source is placed beneath the x-axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source begins flush left under the chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-on-white source line remains legible."
       }
     },
     "midnight": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Each column is one month; the subtitle confirms January to August 1960."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Not applicable: each column is a 1960 month in calendar order, with Jul tallest at 622."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One data series in thousands of passengers; no second series or point markers appear."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "Lacks several series over time: one column per month, ranging from 391 to 622."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Spacing between Jul and Aug is less than either column's width."
+      },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: dark slate columns cover every month Jan to Aug with white value labels."
+        "evidence": "No missing period: Jan, Feb, Mar, Apr, May, Jun, Jul and Aug each have a drawn column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "A single bright-blue column at Jul marks the peak the title talks about; the rest are grey."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average in the message: on a dark slide, slate columns and one light-blue Jul column show the peak; no benchmark is cited."
+        "evidence": "Title says traffic peaked in July; no target or average is part of that message, and none is drawn."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: vertical slate and light-blue columns on a month axis."
+        "evidence": "No horizontal bars: this is a vertical column chart whose labels sit over the tops."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "White positive labels sit above each column top, e.g. 461 over Apr and bold 622 over the light-blue Jul column."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: white labels read 417 through 622, all positive."
-      }
-    },
-    "neutral": {
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: the eight months Jan-Aug each show a column, with Feb lowest at 391."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average in the message: light grey columns with a single royal-blue Jul column at 622, the title naming only the peak."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: upright columns with month labels under the baseline."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels sit above the column ends, e.g. 472 over May and 606 over Aug next to bold 622 over the royal-blue Jul."
+        "evidence": "Labels 461 and 472 sit above the Apr and May column tops."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the columns are plain levels; no delta bars or signed differences appear."
+        "evidence": "No delta marks: the exhibit plots monthly levels from 391 to 622."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: eight columns with labels above carry the data instead of a line."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: every label is a positive count of thousands."
+        "evidence": "No negative values: every label is a positive three-digit count such as 461 for Apr."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: passengers are given in thousands, peaking at 622."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels sit on white above the grey columns and are dark, so contrast is high."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Category labels align to column centres, e.g. Apr under the 461 column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same months the headline and subtitle mention."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels such as Mar and Jun run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: only short month labels appear, e.g. May and Jun."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bar-side labels; months are centred beneath vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a dark slate grey on white, meeting AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A headline in bold dark text tops the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline is a finding, and the chart shows Jul as the maximum month."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Short headline of seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Front-loaded: 'Airline traffic peaked' begins the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "'International airline passengers, January to August 1960, thousands' covers measure, scope and time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Scope is international airlines, measure passengers in thousands, period 1960."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Header text sits on white in dark colours, exceeding AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Specific source: Box, Jenkins and Reinsel's AirPassengers data."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source appears just below the plot area."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is aligned left at the same x as the subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is a dark enough grey for sufficient contrast."
       }
     },
-    "technical": {
+    "neutral": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Time periods only: short month names Jan to Aug under the eight columns."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "No ranked items here: monthly periods run from Jan (417) to Aug (606) left to right."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "A single monthly series from 391 to 622; the blue July column is the same series highlighted."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "No second series to group: every month carries just one passenger column."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Each gap is visibly narrower than the adjacent columns across all eight months."
+      },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: Jan through Aug all have columns and labels, none left empty."
+        "evidence": "No missing period: the lowest month is Feb, drawn at 391 rather than left blank or zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The title's July peak is the column in its own colour, with its 622 label in bold."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average matters: the pale blue-grey slide shows cool grey columns and one deep navy Jul column at 622 to mark the peak."
+        "evidence": "No average or goal is relevant; the story is the 622 high in Jul shown by a blue column."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: vertical columns stand on a grey baseline with month names below."
+        "evidence": "Not horizontal bars: values such as 535 sit over vertical columns."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive labels sit above the column tops, e.g. 419 over Mar and bold 622 over the deep navy Jul column."
+        "evidence": "Positive values 535, 622 and 606 are printed above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance elements present; the columns show monthly totals in thousands."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Column chart, not a line; every column carries its own value label."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative numbers appear; values range from 391 to 622 thousand."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Every label is three digits, e.g. 472, so nothing needs rounding."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals 535 and 606 on white exceed AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are unambiguous: each month name and value sits on its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain abbreviations like Aug correspond to 'August' in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text throughout, including the value labels above the columns."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: categories are compact month codes from Jan to Aug."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Not applicable: labels Jan to Aug lie on the x axis under columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category and value labels both sit on plain white with good contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A clear bold title line sits above the plot area."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States the main finding; the Jul column tops all the others."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Within the limit at seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Main point comes first, with 'in July 1960' trailing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle supplies the measure, the unit thousands and the period Jan to Aug 1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header names the measure with its unit and the months covered."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large bold title and grey subtitle are both legible on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the authors and the dataset name."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the chart area, after the Jan to Aug labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned source line at the chart's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Readable grey source text on a white background."
+      }
+    },
+    "technical": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Columns represent consecutive months, starting Jan (417) and ending Aug (606)."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "Periods, not items: the columns follow time from Jan to Aug, so Jun 535 sits before Jul 622."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series only: the grey and blue columns all measure the same passenger total."
+      },
+      "column-grouped-time": {
+        "answer": "n/a",
+        "evidence": "Not several series: one passengers column per month, with Jul highlighted blue."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Column width exceeds gap width throughout; Apr and May are separated by a narrower white strip."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period: Jun 535, Jul 622 and Aug 606 follow on directly, every month drawn as a solid column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Colour focus on Jul agrees with the headline, while Aug at 606 stays grey."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or mean is involved; the exhibit simply highlights the highest month in blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars run sideways; the marks are vertical columns Jan to Aug."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each outside label is directly above its column, including bold 622 above the blue Jul column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: plain grey level columns plus one blue Jul column carry the data."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line marks: the monthly series is drawn as columns from Jan to Aug."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: each column rises from the baseline, the smallest being 391."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Absent condition: the longest label is three digits (622)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for all eight values meets AA comfortably."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Feb sits under the 391 column; every label attaches to exactly one column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms: the axis Jul and the title's July refer to the highlighted month."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month names are flat horizontal text; none are rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels are three-letter months such as Aug and Feb."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars present; axis labels sit under each vertical column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Month text is dark grey on white, comfortably readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart opens with a bold title naming the July 1960 peak."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title message 'peaked in July 1960' is confirmed by the highlighted 622 column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words, far below the 15-word cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with subject and verb, then gives the month."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle identifies what (passengers), where (international) and when (Jan to Aug 1960)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure, unit and period are explicit across title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on the white background meet AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites the AirPassengers series by Box, Jenkins and Reinsel."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Attribution sits below the chart at bottom left."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Flush-left attribution matching the title alignment."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source grey on white passes AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:4fbf69a494da36b7953edb2eb6e8cf110caba8d7c558fbaf05616eb29d278e89",
+      "images": {
+        "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+        "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+        "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+        "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+        "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+        "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "No target or average in the message: the title is about July's peak, and the chart shows eight grey columns Jan-Aug with only Jul (622) in blue, no reference line needed."
+          },
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: all eight months Jan to Aug have a column and a value, from 391 in Feb to 622 in Jul."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is vertical columns on a month axis with values printed over each top."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All values are positive and each label sits just above its column top, e.g. 417 over Jan and bold 622 over the blue Jul column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: only absolute passenger columns, grey with a blue Jul highlight, no delta bars or arrows."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label is a positive thousands count between 391 and 622."
+          }
+        },
+        "consulting": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug each have a drawn column with a value."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "No target or average matters to the message: 'Airline traffic peaked in July 1960' is carried by a vivid blue Jul column among light grey ones, not by a benchmark."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: eight upright columns sit on a horizontal baseline with month names beneath."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels sit above the column ends, e.g. 535 over Jun, bold 622 over the bright blue Jul column, 606 over Aug."
+          }
+        },
+        "editorial": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: a continuous Jan-Aug run of eight columns on a cream background, none blank or zero."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the marks are vertical columns rising from a bottom baseline."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Labels sit above each column end, e.g. 391 over the shortest Feb column and bold 622 over the rust Jul column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: only level columns; the July emphasis is a rust fill, not a delta mark."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all eight labels are positive three-digit counts."
+          }
+        },
+        "midnight": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: dark slate columns cover every month Jan to Aug with white value labels."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "No target or average in the message: on a dark slide, slate columns and one light-blue Jul column show the peak; no benchmark is cited."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical slate and light-blue columns on a month axis."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "White positive labels sit above each column top, e.g. 461 over Apr and bold 622 over the light-blue Jul column."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: white labels read 417 through 622, all positive."
+          }
+        },
+        "neutral": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: the eight months Jan-Aug each show a column, with Feb lowest at 391."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "No target or average in the message: light grey columns with a single royal-blue Jul column at 622, the title naming only the peak."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: upright columns with month labels under the baseline."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels sit above the column ends, e.g. 472 over May and 606 over Aug next to bold 622 over the royal-blue Jul."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the columns are plain levels; no delta bars or signed differences appear."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label is a positive count of thousands."
+          }
+        },
+        "technical": {
+          "column-missing": {
+            "answer": "n/a",
+            "evidence": "No missing period: Jan through Aug all have columns and labels, none left empty."
+          },
+          "column-context": {
+            "answer": "n/a",
+            "evidence": "No target or average matters: the pale blue-grey slide shows cool grey columns and one deep navy Jul column at 622 to mark the peak."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical columns stand on a grey baseline with month names below."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels sit above the column tops, e.g. 419 over Mar and bold 622 over the deep navy Jul column."
+          }
+        }
+      }
+    }
+  ]
 }

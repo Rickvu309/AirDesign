@@ -1,675 +1,695 @@
 {
   "block": "waterfall",
-  "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
-  "checklist": "sha256:15be4f2ca5de5c14c77905b1f78d1652ec31b734f8a051c3c3b5832af6561666",
+  "definition": "sha256:027d4fcbee5a643c0646587f63bb6f6165c45d13d59889e890cd6182ec3529df",
+  "checklist": "sha256:a4447d9a40cfb7e98763236664980e1543c597e673cbce4e3ce3064d13f6aad5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-    "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-    "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
-    "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
-    "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
-    "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+    "clinical": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58",
+    "consulting": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58",
+    "editorial": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58",
+    "midnight": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58",
+    "neutral": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58",
+    "technical": "sha256:9b130445ed43724e01fe42dabf1bd416ddd5c6d191eee3933c952719f2185b58"
   },
   "answers": {
     "clinical": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Grey Dec 1959 bar (405) and grey Sep 1960 bar (508) both rise from the zero baseline at the bottom."
+        "evidence": "Starts with a slate Dec 1959 base bar of 405 and ends with Sep 1960 total of 508, both with a // axis break marker near the bottom."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Each step starts where the last ended: 405, +12 = 417, -26 = 391, +28 = 419, +42 = 461, +11 = 472, +63 = 535, +87 = 622, -16 = 606, -98 = 508 matches the end bar."
+        "evidence": "Jan +12 begins at the 405 top and Feb −26 starts where Jan ended, each bar picking up the prior level."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connector lines run from the end of each bar to the start of the next."
+        "evidence": "Thin grey connector lines link the end of each bar to the start of the next, e.g. from Jul to Aug."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Steps run Jan to Sep in calendar order between the Dec 1959 and Sep 1960 totals."
-      },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Labels carry +/- signs (+12, -26) and bars step up or down, so direction reads without colour."
-      },
-      "wf-variance-colour": {
-        "answer": "yes",
-        "evidence": "Increases dark green, decreases red, start and end bars neutral grey."
-      },
-      "wf-count": {
-        "answer": "yes",
-        "evidence": "Eleven bars in total, under fifteen."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels (+12, +87, 405) sit above their bars; negative labels (-26, -16, -98) sit below their bars."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each change label is outside its bar in the direction of the change: +87 above, -98 below."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negatives use a leading minus: -26, -16, -98."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are at most three digits (405, +87) with thousands stated in the subtitle."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black value labels on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month names sit centred under each bar, with Dec 1959 and Sep 1960 under the end bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain month names matching the subtitle's December 1959 to September 1960."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate month labels on white, about 7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Airline traffic rose to 622,000 in July before falling to 508,000'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The steps climb to a July peak of 622 (405+12-26+28+42+11+63+87) and end at 508 after -16 and -98."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (international airline passengers), period (December 1959 to September 1960) and unit (thousands)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title and subtitle name the subject (international airline passengers), unit (thousands) and period (Dec 1959 to Sep 1960)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the AirPassengers series by Box, Jenkins and Reinsel in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate text on white, about 7:1."
+        "evidence": "Contributions go Jan, Feb, Mar to Sep in calendar order between the Dec 1959 and Sep 1960 values."
       },
       "wf-subtotals": {
         "answer": "n/a",
-        "evidence": "Only the 405 start and 508 end totals appear as dark gray bars; the monthly +12 to -98 steps contain no subtotal bar."
+        "evidence": "No subtotal bars: only the two slate end bars and nine monthly change bars."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical floating columns with month names below; no horizontal bars."
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Labels carry signs, +87 for Jul and −98 for Sep, and bars step up or down, so direction is clear without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark green, decreases like −26 red, and the 405 and 508 bars are neutral slate."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Eleven bars in total, below fifteen."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: vertical waterfall columns from Dec 1959 405 to Sep 1960 508, with +12 style labels above rising columns and -26 below falling ones."
+        "evidence": "No horizontal bars: the waterfall floats vertical bars from Dec 1959 to Sep 1960."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive +12 and +87 labels sit above their bars, and negatives −26 and −98 sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Monthly delta bars carry labels outside the bar in the direction of change: +63 above Jun, −16 below Aug."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: green rises, red falls and grey totals are columns joined only by thin grey connector steps, with no plotted line series."
+        "evidence": "No line chart: a stepped waterfall from 405 to 508 with connectors only."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negatives use a leading minus consistently: −26, −16, −98."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are at most three digits (405, 508) because values are in thousands."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals such as 508 sit on white, not on the coloured bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names Dec 1959, Jan to Sep and Sep 1960 identify each bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Month labels follow the subtitle's December 1959 to September 1960."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All month labels, even Dec 1959, are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the axis labels are Dec 1959, Jan through Sep and Sep 1960, all short and shown in full."
+        "evidence": "Longest category is Dec 1959 or Sep 1960, short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels sit below vertical bars, not beside horizontal ones."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey month labels on white are readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title Airline traffic rose to 622,000 in July before falling to 508,000."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the July peak and fall to 508, both visible in the bars."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives international airline passengers, December 1959 to September 1960, thousands."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure passengers, unit thousands and period Dec 1959 to Sep 1960 are stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white have good contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white passes AA."
       }
     },
     "consulting": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Dark grey 405 and 508 end bars both stand on the zero baseline."
+        "evidence": "A 405 start bar and a 508 end bar in slate, each shown with a break mark since steps are small next to the totals."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Running total 405, 417, 391, 419, 461, 472, 535, 622, 606, 508 follows from the labelled steps and the last step lands on the 508 total bar."
+        "evidence": "Each step, such as Mar +28 following Feb −26, begins at the level where the previous bar ended."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connector lines join each bar end to the next bar start."
+        "evidence": "Thin grey horizontal connectors run between the bars along the whole chart."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Jan to Sep in time order between the two totals."
-      },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Signed labels (+63, -98) and visible up/down steps."
-      },
-      "wf-variance-colour": {
-        "answer": "yes",
-        "evidence": "Increases dark green, decreases red, end bars neutral dark grey."
-      },
-      "wf-count": {
-        "answer": "yes",
-        "evidence": "Eleven bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels above bars, negative labels (-26, -16, -98) below bars."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Change labels sit outside the bar in the direction of change."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Negatives all use a leading minus."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits, thousands in the subtitle."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month names centred under each bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain month names matching the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey (#666-like) month labels on white, about 5.7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Chart climbs to 622 in July and ends at 508."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, period and thousands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject (international airline passengers), unit (thousands) and period (Dec 1959 to Sep 1960) are all stated."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white, about 5.7:1."
+        "evidence": "Steps are in time order Jan to Sep between the first and last totals."
       },
       "wf-subtotals": {
         "answer": "n/a",
-        "evidence": "Just the opening 405 and closing 508 gray totals bracket the monthly changes; no intermediate subtotal bars."
+        "evidence": "No subtotal bars: only the slate 405 start and 508 end totals frame nine monthly steps."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Month labels sit beneath vertical columns, not beside horizontal bars."
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Plus and minus signs on +42 and −16 and the bars going up or down show direction."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Rises are green, falls are red, base 405 and total 508 are neutral slate-blue."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "There are eleven bars, under the fifteen cap."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: vertical waterfall columns in dark green, red and grey, with value labels such as +87 above and -98 below the column ends."
+        "evidence": "No horizontal bars: the Mar +28 and Apr +42 bars are upright."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "+28 sits above the Mar bar, −26 sits below the Feb bar, totals 405 and 508 above."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Delta labels sit outside their bars in the direction of the change, e.g. −98 under Sep."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a column waterfall whose only lines are thin grey connectors between column tops, with no point-labelled series."
+        "evidence": "No line series: the thin grey connectors between the green, red and slate bars are not a data line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negative changes all use a leading minus sign, −26, −16, −98."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels stay at three digits or fewer."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark text over white space, strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Beneath each bar the month or endpoint date is named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis months echo the subtitle's December 1959 to September 1960."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Category labels such as Dec 1959 and Jan lie flat, left to right along the axis."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: month abbreviations (Jan to Sep) and the two totals Dec 1959 and Sep 1960 sit untruncated under the axis."
+        "evidence": "All category labels are brief, the longest is Sep 1960."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels beside horizontal bars: month names are under vertical bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate axis text over white is legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold title at upper left reads Airline traffic rose to 622,000 in July before falling to 508,000."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rise to July and then drop to 508 is the shape of the chain of bars."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states passengers, December 1959 to September 1960, in thousands."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Passengers in thousands for Dec 1959 to Sep 1960 are identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both heading lines are dark on white, above AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line cites the AirPassengers series by Box, Jenkins and Reinsel."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white, sufficient contrast."
       }
     },
     "editorial": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Brown-grey 405 and 508 bars both rise from the zero baseline."
+        "evidence": "Begins with Dec 1959 at 405 and finishes with Sep 1960 at 508; both end bars carry a double-slash axis break."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606 and then -98 lands exactly at 508."
+        "evidence": "Each floating bar, for example Jun +63 after May +11, starts at the top or bottom of the prior bar."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connectors between consecutive bars."
+        "evidence": "Hairline connectors join one bar's end to the next bar's start, visible between Jul and Aug."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Jan to Sep in time order."
-      },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Signed labels and visible up/down steps."
-      },
-      "wf-variance-colour": {
-        "answer": "yes",
-        "evidence": "Increases dark green, decreases crimson, end bars neutral warm grey."
-      },
-      "wf-count": {
-        "answer": "yes",
-        "evidence": "Eleven bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels above bars, negative labels below."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Change labels outside the bars in the direction of change."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negatives with a leading minus."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month names under each bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain month names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm dark-grey months on cream, about 6:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Chart rises to 622 and ends at 508."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, period and thousands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject, unit (thousands) and period are stated in title and subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream, about 5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns with the month axis along the bottom; no horizontal bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: warm cream slide with vertical waterfall columns, +63 above the June rise and -16 below the August fall."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: dark green and crimson columns with grey step connectors only; the labels belong to columns, not to line points."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: short month labels and the endpoints Dec 1959 and Sep 1960 fit on the axis in full."
+        "evidence": "Contributions follow the time sequence of months Jan to Sep."
       },
       "wf-subtotals": {
         "answer": "n/a",
-        "evidence": "No subtotal bars: only the grey Dec 1959 start (405) and Sep 1960 end (508) totals stand from zero, and the months between are floating green and red delta bars."
+        "evidence": "No intermediate subtotal; the chart has only base and final totals plus change bars."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Signed labels, +11 or −26, and the rising or falling bars show direction without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Green for gains, red for losses like Aug −16, neutral slate for 405 and 508."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Count is eleven bars, within fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: Jun +63 and Jul +87 stand as vertical blocks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive labels like +42 are above their bars and negatives such as −98 below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Labels outside each change bar match the change direction, e.g. +87 above Jul."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series: bars Jan to Sep are floating blocks."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Consistent leading minus on −26, −16 and −98."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels have at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels sit against white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every bar has a month name or date label beneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain month names consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month names are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names; Dec 1959 is the longest."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Labels are not beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey category text on white is clear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline exists: Airline traffic rose to 622,000 in July before falling to 508,000."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Peak in July and later decline are what the bars show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle includes measure, December 1959 to September 1960 and thousands."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give passengers, thousands, and the Dec 1959 to Sep 1960 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is grey on white, readable."
       }
     },
     "midnight": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Light grey 405 and 508 bars both rise from the zero baseline."
+        "evidence": "The first bar Dec 1959 (405) and last bar Sep 1960 (508) are slate totals with diagonal axis-break marks, the steps being small next to them."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508 and the last step meets the 508 bar."
+        "evidence": "Apr +42 starts exactly where Mar's bar ended, and the same chaining holds across the sequence."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connectors between bars."
+        "evidence": "Thin connector lines run level from each bar end to the next bar start."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Jan to Sep in time order."
-      },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Signed labels and visible up/down steps."
-      },
-      "wf-variance-colour": {
-        "answer": "yes",
-        "evidence": "Increases mint green, decreases coral red, end bars neutral grey."
-      },
-      "wf-count": {
-        "answer": "yes",
-        "evidence": "Eleven bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels above bars, negative below."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Change labels outside the bar in the direction of change."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negatives with a leading minus."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on near-black navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month names under each bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain month names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue months on near-black, about 8:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Chart rises to 622 and ends at 508."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, period and thousands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject, unit (thousands) and period are stated."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on near-black."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on near-black, about 7:1."
+        "evidence": "Monthly steps run chronologically from Jan to Sep."
       },
       "wf-subtotals": {
         "answer": "n/a",
-        "evidence": "Light-gray 405 and 508 totals at the ends and mint/coral monthly steps; no subtotal bar in between."
+        "evidence": "No subtotals between the ends: Jan +12 through Sep −98 are all single-month steps."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark waterfall of vertical columns labelled by month underneath; no horizontal bars."
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Signed labels (+63, −16) and up or down steps convey increases and decreases."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases in green, decreases such as Sep −98 in red, totals in neutral slate."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Eleven bars only."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: dark navy waterfall of mint rises, coral falls and light grey totals as vertical columns, labels +87 above and -98 below."
+        "evidence": "No horizontal bars shown: a vertical rise at Jan +12 and a fall at Feb −26 are the shapes."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "+11 over May and −16 under Aug follow the above for positive, below for negative pattern."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels are outside the bar, up for rises and down for falls."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: only vertical columns with thin connector rules between them, no line series or markers."
+        "evidence": "No line chart here: the eleven bars from Dec 1959 to Sep 1960 are blocks."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negatives all show a leading minus: −26, −16, −98."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: 405 and 508 are the longest figures."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on the white page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month text under the axis identifies each step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis terms match the subtitle's months."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels run left to right."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: axis labels are short months plus Dec 1959 and Sep 1960, none shortened or wrapped."
+        "evidence": "No very long category: Jun and Sep 1960 are the widest axis labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal-bar labels: Jul and Aug sit beneath their vertical blocks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey labels on white have enough contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A clear bold title sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's rise to 622,000 and fall to 508,000 matches the peak at Jul and final 508 bar."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle includes the measure (international airline passengers), the period and thousands."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure, unit and period are all in the heading."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline over white, with the grey subtitle also dark enough against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites the AirPassengers series from Box, Jenkins and Reinsel."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text grey on white has adequate contrast."
       }
     },
     "neutral": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Slate-grey 405 and 508 bars both rise from the zero baseline."
+        "evidence": "Slate bars at both ends, 405 for Dec 1959 and 508 for Sep 1960, each with an axis-break slash."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508."
+        "evidence": "Each change bar, including Jul +87 after Jun, starts at the previous bar's end level."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connectors between bars."
+        "evidence": "Light connector lines join consecutive bars across the sequence."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Jan to Sep in time order."
-      },
-      "wf-direction": {
-        "answer": "yes",
-        "evidence": "Signed labels and visible up/down steps."
-      },
-      "wf-variance-colour": {
-        "answer": "yes",
-        "evidence": "Increases dark green, decreases red, end bars neutral grey."
-      },
-      "wf-count": {
-        "answer": "yes",
-        "evidence": "Eleven bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive labels above bars, negative below."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Change labels outside the bar in the direction of change."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negatives with a leading minus."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month names under each bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain month names."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey months on white, about 7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Chart rises to 622 and ends at 508."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, period and thousands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subject, unit (thousands) and period are stated."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white, about 5.7:1."
+        "evidence": "Order is chronological, Jan to Sep."
       },
       "wf-subtotals": {
         "answer": "n/a",
-        "evidence": "Only the gray 405 and 508 totals bookend the green and red monthly deltas; no subtotals."
+        "evidence": "No subtotal bars, just two totals at the ends."
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns with the axis labels Dec 1959 to Sep 1960 below; no horizontal bars."
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "The + and − signs plus the step up or down show direction."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Green marks increases, red marks the decreases −26, −16 and −98, with slate for totals."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Eleven bars shown."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: white-background vertical waterfall with teal rises, red falls and grey end totals 405 and 508, labelled above or below each column."
+        "evidence": "No horizontal bars: even the Aug −16 and Sep −98 red bars run vertically."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positives such as +28 are above the bar, negatives such as −26 below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Labels for the monthly change bars sit outside, in the direction of the change."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the chart is a column waterfall with grey connector steps between columns and no plotted line points."
+        "evidence": "No data line plotted: only slate, green and red bars sit on the axis."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negative values all take a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No four-digit labels: values stay at 3 digits or fewer such as +87."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers are dark on a white ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar has its month named underneath."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Months named plainly, matching the subtitle's date range."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are flat."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the axis shows Dec 1959, Jan to Sep, Sep 1960, all brief and complete."
+        "evidence": "No long category names: Mar, Apr and Dec 1959 fit under their bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No side labels beside bars: Feb and Mar are centred under their columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey month labels over white are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide opens with a bold title about traffic rising to 622,000."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible July high and September 508."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers passengers, December 1959 to September 1960, thousands."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure, unit thousands and period can be read from the title block."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title dark and subtitle grey on white meet AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Box, Jenkins and Reinsel's AirPassengers series."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white passes."
       }
     },
     "technical": {
       "wf-ends": {
         "answer": "yes",
-        "evidence": "Charcoal 405 and 508 bars both rise from the zero baseline."
+        "evidence": "Opening 405 bar and closing 508 bar are slate and both are drawn with an axis break at the lower part."
       },
       "wf-chain": {
         "answer": "yes",
-        "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508."
+        "evidence": "Every step starts at the previous level: Sep −98 starts at the Aug end and falls down to the 508 total."
       },
       "wf-assisting-lines": {
         "answer": "yes",
-        "evidence": "Thin grey connectors between bars."
+        "evidence": "Grey hairlines connect each bar's end to the next one."
       },
       "wf-order": {
         "answer": "yes",
-        "evidence": "Jan to Sep in time order."
+        "evidence": "Bars follow the time order Jan, Feb, Mar to Sep."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "No subtotals are shown; the only totals are the first and last bars."
       },
       "wf-direction": {
         "answer": "yes",
-        "evidence": "Signed labels and visible up/down steps."
+        "evidence": "Direction is readable from the signed labels like +12 and −26 and from bar movement."
       },
       "wf-variance-colour": {
         "answer": "yes",
-        "evidence": "Increases dark teal-green, decreases red, end bars neutral charcoal."
+        "evidence": "Gains are green, losses red and the base and total bars are neutral slate-blue."
       },
       "wf-count": {
         "answer": "yes",
-        "evidence": "Eleven bars."
+        "evidence": "Eleven bars, fewer than fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this waterfall uses vertical bars only, with Dec 1959 on the left."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive labels above bars, negative below."
+        "evidence": "Positive labels above and negative labels below their bars, e.g. +87 above Jul and −98 below Sep."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Change labels outside the bar in the direction of change."
+        "evidence": "Change labels are placed outside each bar in the direction of the change."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a bar waterfall ending in a 508 total."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All negatives with a leading minus."
+        "evidence": "Consistent minus-sign format on all negative changes."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "At most three digits."
+        "answer": "n/a",
+        "evidence": "No long numbers: the bold totals 405 and 508 above the slate end bars are three digits, in thousands."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on pale background."
+        "evidence": "Dark numerals above or below bars on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month names under each bar."
+        "evidence": "Month labels under each bar identify what it is."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain month names."
+        "evidence": "Axis month names agree with the subtitle period."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All horizontal."
+        "evidence": "All label text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Nothing long; the widest is Sep 1960."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars with labels at their left: month names run under the waterfall steps."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate months on pale background, about 7:1."
+        "evidence": "Grey labels on white pass."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title."
+        "evidence": "A bold title is present above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Chart rises to 622 and ends at 508."
+        "evidence": "Headline's July 622,000 high and 508,000 end correspond to the plotted bars."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, period and thousands."
+        "evidence": "Subtitle says international airline passengers, December 1959 to September 1960, thousands."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Subject, unit (thousands) and period are stated."
+        "evidence": "Passengers, thousands and the period are named."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title and slate subtitle on pale background."
+        "evidence": "Dark on white for both lines."
       },
       "source-line-specific": {
         "answer": "yes",
@@ -677,27 +697,7 @@
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Slate text on pale background, about 7:1."
-      },
-      "wf-subtotals": {
-        "answer": "n/a",
-        "evidence": "Slate 405 start and 508 end totals with teal and red monthly steps; no subtotal bar."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical waterfall columns with month labels along the x-axis; no horizontal bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: pale-blue slide with vertical waterfall columns, +87 printed above the July rise and -98 below the September fall."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: dark teal and red columns joined by thin grey step connectors; there is no line series with point value labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: month labels Jan to Sep and the totals Dec 1959 and Sep 1960 are short and fully visible."
+        "evidence": "Source text at the bottom is mid-grey against the white page and stays readable."
       }
     }
   },
@@ -1127,50 +1127,705 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0df3805ce69beeb9cdc5285236e744c468e124bd85715500ccc5a52a7054facb",
+      "checklist": "sha256:15be4f2ca5de5c14c77905b1f78d1652ec31b734f8a051c3c3b5832af6561666",
+      "images": {
+        "clinical": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
+        "consulting": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
+        "editorial": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
+        "midnight": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
+        "neutral": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
+        "technical": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Grey Dec 1959 bar (405) and grey Sep 1960 bar (508) both rise from the zero baseline at the bottom."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Each step starts where the last ended: 405, +12 = 417, -26 = 391, +28 = 419, +42 = 461, +11 = 472, +63 = 535, +87 = 622, -16 = 606, -98 = 508 matches the end bar."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connector lines run from the end of each bar to the start of the next."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Steps run Jan to Sep in calendar order between the Dec 1959 and Sep 1960 totals."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Labels carry +/- signs (+12, -26) and bars step up or down, so direction reads without colour."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases dark green, decreases red, start and end bars neutral grey."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars in total, under fifteen."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels (+12, +87, 405) sit above their bars; negative labels (-26, -16, -98) sit below their bars."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Each change label is outside its bar in the direction of the change: +87 above, -98 below."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negatives use a leading minus: -26, -16, -98."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are at most three digits (405, +87) with thousands stated in the subtitle."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black value labels on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names sit centred under each bar, with Dec 1959 and Sep 1960 under the end bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names matching the subtitle's December 1959 to September 1960."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate month labels on white, about 7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Airline traffic rose to 622,000 in July before falling to 508,000'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The steps climb to a July peak of 622 (405+12-26+28+42+11+63+87) and end at 508 after -16 and -98."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (international airline passengers), period (December 1959 to September 1960) and unit (thousands)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title and subtitle name the subject (international airline passengers), unit (thousands) and period (Dec 1959 to Sep 1960)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the AirPassengers series by Box, Jenkins and Reinsel in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate text on white, about 7:1."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "Only the 405 start and 508 end totals appear as dark gray bars; the monthly +12 to -98 steps contain no subtotal bar."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical floating columns with month names below; no horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical waterfall columns from Dec 1959 405 to Sep 1960 508, with +12 style labels above rising columns and -26 below falling ones."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: green rises, red falls and grey totals are columns joined only by thin grey connector steps, with no plotted line series."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the axis labels are Dec 1959, Jan through Sep and Sep 1960, all short and shown in full."
+          }
+        },
+        "consulting": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Dark grey 405 and 508 end bars both stand on the zero baseline."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Running total 405, 417, 391, 419, 461, 472, 535, 622, 606, 508 follows from the labelled steps and the last step lands on the 508 total bar."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connector lines join each bar end to the next bar start."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Jan to Sep in time order between the two totals."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Signed labels (+63, -98) and visible up/down steps."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases dark green, decreases red, end bars neutral dark grey."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels above bars, negative labels (-26, -16, -98) below bars."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Change labels sit outside the bar in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Negatives all use a leading minus."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits, thousands in the subtitle."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names centred under each bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names matching the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey (#666-like) month labels on white, about 5.7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Chart climbs to 622 in July and ends at 508."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, period and thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subject (international airline passengers), unit (thousands) and period (Dec 1959 to Sep 1960) are all stated."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white, about 5.7:1."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "Just the opening 405 and closing 508 gray totals bracket the monthly changes; no intermediate subtotal bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Month labels sit beneath vertical columns, not beside horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical waterfall columns in dark green, red and grey, with value labels such as +87 above and -98 below the column ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a column waterfall whose only lines are thin grey connectors between column tops, with no point-labelled series."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: month abbreviations (Jan to Sep) and the two totals Dec 1959 and Sep 1960 sit untruncated under the axis."
+          }
+        },
+        "editorial": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Brown-grey 405 and 508 bars both rise from the zero baseline."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606 and then -98 lands exactly at 508."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connectors between consecutive bars."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Jan to Sep in time order."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Signed labels and visible up/down steps."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases dark green, decreases crimson, end bars neutral warm grey."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels above bars, negative labels below."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Change labels outside the bars in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negatives with a leading minus."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names under each bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Warm dark-grey months on cream, about 6:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Chart rises to 622 and ends at 508."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, period and thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subject, unit (thousands) and period are stated in title and subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm grey subtitle on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream, about 5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns with the month axis along the bottom; no horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: warm cream slide with vertical waterfall columns, +63 above the June rise and -16 below the August fall."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: dark green and crimson columns with grey step connectors only; the labels belong to columns, not to line points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: short month labels and the endpoints Dec 1959 and Sep 1960 fit on the axis in full."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "No subtotal bars: only the grey Dec 1959 start (405) and Sep 1960 end (508) totals stand from zero, and the months between are floating green and red delta bars."
+          }
+        },
+        "midnight": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Light grey 405 and 508 bars both rise from the zero baseline."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508 and the last step meets the 508 bar."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connectors between bars."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Jan to Sep in time order."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Signed labels and visible up/down steps."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases mint green, decreases coral red, end bars neutral grey."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels above bars, negative below."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Change labels outside the bar in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negatives with a leading minus."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on near-black navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names under each bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue months on near-black, about 8:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Chart rises to 622 and ends at 508."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, period and thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subject, unit (thousands) and period are stated."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on near-black."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on near-black, about 7:1."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "Light-gray 405 and 508 totals at the ends and mint/coral monthly steps; no subtotal bar in between."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark waterfall of vertical columns labelled by month underneath; no horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: dark navy waterfall of mint rises, coral falls and light grey totals as vertical columns, labels +87 above and -98 below."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: only vertical columns with thin connector rules between them, no line series or markers."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: axis labels are short months plus Dec 1959 and Sep 1960, none shortened or wrapped."
+          }
+        },
+        "neutral": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Slate-grey 405 and 508 bars both rise from the zero baseline."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connectors between bars."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Jan to Sep in time order."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Signed labels and visible up/down steps."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases dark green, decreases red, end bars neutral grey."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels above bars, negative below."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Change labels outside the bar in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negatives with a leading minus."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names under each bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey months on white, about 7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Chart rises to 622 and ends at 508."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, period and thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subject, unit (thousands) and period are stated."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white, about 5.7:1."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "Only the gray 405 and 508 totals bookend the green and red monthly deltas; no subtotals."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns with the axis labels Dec 1959 to Sep 1960 below; no horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: white-background vertical waterfall with teal rises, red falls and grey end totals 405 and 508, labelled above or below each column."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the chart is a column waterfall with grey connector steps between columns and no plotted line points."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the axis shows Dec 1959, Jan to Sep, Sep 1960, all brief and complete."
+          }
+        },
+        "technical": {
+          "wf-ends": {
+            "answer": "yes",
+            "evidence": "Charcoal 405 and 508 bars both rise from the zero baseline."
+          },
+          "wf-chain": {
+            "answer": "yes",
+            "evidence": "Steps chain 405, 417, 391, 419, 461, 472, 535, 622, 606, 508."
+          },
+          "wf-assisting-lines": {
+            "answer": "yes",
+            "evidence": "Thin grey connectors between bars."
+          },
+          "wf-order": {
+            "answer": "yes",
+            "evidence": "Jan to Sep in time order."
+          },
+          "wf-direction": {
+            "answer": "yes",
+            "evidence": "Signed labels and visible up/down steps."
+          },
+          "wf-variance-colour": {
+            "answer": "yes",
+            "evidence": "Increases dark teal-green, decreases red, end bars neutral charcoal."
+          },
+          "wf-count": {
+            "answer": "yes",
+            "evidence": "Eleven bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive labels above bars, negative below."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Change labels outside the bar in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negatives with a leading minus."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "At most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on pale background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month names under each bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate months on pale background, about 7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Chart rises to 622 and ends at 508."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, period and thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subject, unit (thousands) and period are stated."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on pale background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate text on pale background, about 7:1."
+          },
+          "wf-subtotals": {
+            "answer": "n/a",
+            "evidence": "Slate 405 start and 508 end totals with teal and red monthly steps; no subtotal bar."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical waterfall columns with month labels along the x-axis; no horizontal bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: pale-blue slide with vertical waterfall columns, +87 printed above the July rise and -98 below the September fall."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: dark teal and red columns joined by thin grey step connectors; there is no line series with point value labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: month labels Jan to Sep and the totals Dec 1959 and Sep 1960 are short and fully visible."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-      "freshHash": "sha256:0910c2c4263776402b31093eddf1eec62183f38f888d1aed40cd37b58e7a0503",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-      "freshHash": "sha256:571814d4b64d4203036b1898dc52f65c90bbb6aa491945d917255eaf733ae282",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c6bf461501f65ee9a6dbc88158fb1a8d9b7049cbb967380e4c9b3955d3fb968f",
-      "freshHash": "sha256:c60b214fb5d36c587bcd41379aab9ff50b1e4cbd8a60b9415d3c17fcd000bdde",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 27
-    },
-    "midnight": {
-      "judgedHash": "sha256:30811e671b7c5e18649ce9821ff00871944bd00b85234d6e8c2e7b2120adde46",
-      "freshHash": "sha256:03741351b7c1d7f03ab528321ab2521294c468041d30c3ffe68250494dc10ba4",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:fd25a1db489c0d3eb5e54db8c7e6d866d3e95ae8e3f40934a0d9bf0dc17d5339",
-      "freshHash": "sha256:d7ed17089060335d31178ecbc3a83baebd97470442cfe200848b4cd7be12ad1f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 29
-    },
-    "technical": {
-      "judgedHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
-      "freshHash": "sha256:01e0f0e37a8e57a135d5696fd0a25d24b5b1415e212629b5387afed5919ae632",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
