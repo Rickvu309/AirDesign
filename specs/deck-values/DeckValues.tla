@@ -15,7 +15,8 @@ EXTENDS Naturals
 \* and then rebinds every field to the look it leaves; with nothing to put back it sends nothing. After a look edit
 \* lands, a tab heals: it sends the writes that bring every bound field to the look the server holds, landing only on
 \* the revision it read, with that revision as the base of every field it writes (healEdit in
-\* packages/live/src/doom-heal.ts); a refused heal is read again and resent, so it is one step here.
+\* packages/live/src/doom-heal.ts); a refused heal is read again and resent, so it is one step here. A deck that opens
+\* with a bound field out of step runs in specs/deck-values-open, so each model stays under its state limit.
 VARIABLES s, z, v1, v2, f1, f2, f3, f4, sBy, v1By, a, aS, aV1, aV2, aF1, aF2, aBefore, b, bS, bF1, bBefore, other, due
 
 vars == <<s, z, v1, v2, f1, f2, f3, f4, sBy, v1By, a, aS, aV1, aV2, aF1, aF2, aBefore, b, bS, bF1, bBefore, other, due>>

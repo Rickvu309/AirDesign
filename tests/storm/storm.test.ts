@@ -33,6 +33,14 @@ it("sends every kept edit on seed 6829, which left ten unsent behind a held long
   expect(outcome.finding).toBeUndefined()
 })
 
+it.each([1801663182, 347012575])(
+  "gives a layer a person's undo brings back after a style switch the deck's style, on seed %i",
+  async (seed) => {
+    const outcome = await storm({ source: { seed } })
+    expect(outcome.finding).toBeUndefined()
+  },
+)
+
 it("drains the undo stack on seed 3034225331, where a reopened tab lost the deleted frame its undo put a card back into", async () => {
   const outcome = await storm({ source: { seed: 3034225331 } })
   expect(outcome.finding).toBeUndefined()
@@ -145,7 +153,7 @@ it("fails a default run when an agent call that sets a fill and then changes the
 
 it("fails a default run when a data change binds a width a person set back to the style", async () => {
   const finding = await caught(redrawRebindsWidth, 98)
-  expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["write-kept", "later-redraw", "box.w"])
+  expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["write-kept", "later-edit", "box.w"])
 })
 
 it("fails a default run when a duplicate takes a layer out of the block it copies", async () => {

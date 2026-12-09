@@ -1,6 +1,9 @@
 import type { DoomRefusal } from "@airdesign/catalog"
+import type * as doom from "@airdesign/doom"
 import type { Notice } from "./doom-deck-types.js"
 import type { Queued } from "./doom-queue.js"
+
+export const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
 
 export function dropNotices(
   queue: readonly Queued[],

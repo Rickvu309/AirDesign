@@ -4,7 +4,7 @@ public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
 max_public_names: 317
-max_lines: 332
+max_lines: 333
 door:
   src/index.ts:
     src/model/index.ts:
@@ -90,6 +90,7 @@ door:
         doomFaces,
         emptyDoom,
         familyOf,
+        firstPiece,
         fitShift,
         flows,
         foldToJson,

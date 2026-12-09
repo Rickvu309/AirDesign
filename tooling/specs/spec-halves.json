@@ -27,5 +27,14 @@
   "undo-deleted-frames-painted": {
     "of": "undo-deleted-frames",
     "swaps": [["/\\ (made = 0 => ~paints)", "/\\ (made = 0 => paints)"]]
+  },
+  "deck-values-open": {
+    "of": "deck-values",
+    "swaps": [
+      ["f1 = 10 /\\ f2 = 30 /\\ f3 = 20", "f1 = 11 /\\ f2 = 30 /\\ f3 = 20"],
+      ["aF1 = 10", "aF1 = 11"],
+      ["bF1 = 10", "bF1 = 11"],
+      ["/\\ other = \"none\" /\\ due = FALSE", "/\\ other = \"opened\" /\\ due = TRUE"]
+    ]
   }
 }

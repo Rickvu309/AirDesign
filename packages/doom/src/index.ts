@@ -236,6 +236,7 @@ export {
   doomFaces,
   emptyDoom,
   familyOf,
+  firstPiece,
   fitShift,
   flows,
   foldToJson,
