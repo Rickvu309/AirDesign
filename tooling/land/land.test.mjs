@@ -469,6 +469,11 @@ same(
   early.said.some((line) => line.trim() === "queue      waiting for a ci check to start on the head"),
   true,
 )
+same(
+  "and its last line is the command that waits for every check and says READY",
+  early.said.at(-1),
+  "next       pnpm where --ready 394, which waits for every check on the head and prints READY or what failed",
+)
 
 const silent = harness({ reads: [pullAnswer({ contexts: [] })] })
 same("a head that never gets a check stops the queue step", await silent.run(), 1)

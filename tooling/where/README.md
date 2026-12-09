@@ -7,6 +7,7 @@ pnpm where                 this worktree: branch, main, changes, jobs, its pull 
 pnpm where --local         the worktree part only, with no network
 pnpm where 2499            another pull request, for a lead checking a worker
 pnpm where --wait          block until nothing is in motion, then report
+pnpm where --ready [<n>]   wait for every check on the head, then print READY, READY-EXCEPT or NOT READY: the hand-in
 pnpm where --json          the same report as JSON
 ```
 

@@ -95,6 +95,8 @@ same("a number, --wait, --timeout and --json parse", parseArgs(["#41", "--wait",
   wait: true,
   json: true,
   local: false,
+  ready: false,
+  expectRed: {},
   timeout: 30,
   number: 41,
 })
