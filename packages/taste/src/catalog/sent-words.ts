@@ -1,5 +1,6 @@
 import { BlockPropertyError, BuildBudgetError, buildSteps, clipped, stepsOf } from "../tree/index.js"
 import { UndrawableError } from "./laid-out.js"
+import { BlankPartError, RepeatedPartError } from "./template-joins.js"
 
 type Sent = Readonly<Record<string, unknown>>
 
@@ -79,6 +80,40 @@ function tooMany(block: string, sent: Sent, schema: Sent, error: BlockPropertyEr
     : new BlockPropertyError(key, note)
 }
 
+function repeated(block: string, sent: Sent, schema: Sent, error: RepeatedPartError) {
+  for (const [key, list] of Object.entries(sent)) {
+    if (!Object.hasOwn(schema, key) || !Array.isArray(list)) continue
+    const items = list.map((item) => JSON.stringify(item))
+    const again = items.findIndex((item, at) => items.indexOf(item) !== at)
+    if (again !== -1)
+      return new BlockPropertyError(
+        `${key}[${String(again)}]`,
+        `${block}: ${key}[${String(again)}] repeats ${key}[${String(items.indexOf(items[again]!))}]; remove it or make it different.`,
+      )
+  }
+  return error
+}
+
+function blankAt(value: unknown, at: string): string | undefined {
+  if (typeof value === "string") return value !== "" && value.trim() === "" ? at : undefined
+  if (Array.isArray(value)) return value.map((each, index) => blankAt(each, `${at}[${String(index)}]`)).find(Boolean)
+  if (typeof value === "object" && value !== null)
+    return Object.entries(value)
+      .map(([key, each]) => blankAt(each, `${at}.${key}`))
+      .find(Boolean)
+  return undefined
+}
+
+function blank(block: string, sent: Sent, schema: Sent, error: BlankPartError) {
+  const path = Object.entries(sent)
+    .filter(([key]) => Object.hasOwn(schema, key))
+    .map(([key, value]) => blankAt(value, key))
+    .find(Boolean)
+  return path === undefined
+    ? error
+    : new BlockPropertyError(path, `${block}: ${path} is only spaces; write words in it.`)
+}
+
 export function sentWords<T>(
   block: string,
   raw: unknown,
@@ -94,7 +129,11 @@ export function sentWords<T>(
     const named =
       error instanceof BuildBudgetError || error instanceof UndrawableError
         ? tooMany(block, sent, schema, error, draw)
-        : error
+        : error instanceof RepeatedPartError
+          ? repeated(block, sent, schema, error)
+          : error instanceof BlankPartError
+            ? blank(block, sent, schema, error)
+            : error
     named.message = clipped(named.message, sent)
     throw named
   }

@@ -21,10 +21,17 @@ function joining(props: Settable): NonNullable<TreeNode["props"]> {
   })
 }
 
+export class RepeatedPartError extends BlockPropertyError {}
+
+export class BlankPartError extends BlockPropertyError {}
+
 export function resolved(node: TemplateNode, bind: ReadBinding): TreeNode {
   const children = childrenOf(node)
-  const names = new Set(children.map((child) => child.name))
-  if (names.has("") || names.size !== children.length) throw new Error(`${node.name}: give each child a unique name`)
+  const names = children.map((child) => child.name)
+  if (names.includes("")) throw new BlankPartError("props", `${node.name}: an item has no name; give it words`)
+  const twice = names.find((name, at) => names.indexOf(name) !== at)
+  if (twice !== undefined)
+    throw new RepeatedPartError("props", `${node.name}: two of its items draw as one; make each item different`)
   return {
     type: node.type,
     name: node.name,

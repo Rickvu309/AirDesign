@@ -51,8 +51,16 @@ export function longest(fits: (length: number) => boolean, most: number) {
 
 export function longestWords(text: string, fits: (words: string) => boolean) {
   const words = text.split(/\s+/u)
-  const counts = words.map((_, at) => at + 1).filter((count) => count >= 2 && fits(words.slice(0, count).join(" ")))
-  return counts.length === 0 ? 0 : words.slice(0, counts.at(-1)).join(" ").length
+  const held = (count: number) => fits(words.slice(0, count).join(" "))
+  if (words.length < 2 || !held(2)) return 0
+  let most = 2
+  let over = words.length + 1
+  while (over - most > 1) {
+    const middle = Math.floor((most + over) / 2)
+    if (held(middle)) most = middle
+    else over = middle
+  }
+  return words.slice(0, most).join(" ").length
 }
 
 export function laneLimit(

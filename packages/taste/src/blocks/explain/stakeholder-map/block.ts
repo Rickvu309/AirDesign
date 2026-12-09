@@ -95,6 +95,9 @@ export const stakeholderMap = defineBlock({
         )
       return { from: keys[start]!, to: keys[end]!, says, step, sameRow: rows[start] === rows[end] }
     })
+    const pairs = joins.map(({ from, to }) => `${from} to ${to}`)
+    const again = (links as readonly Link[]).find((_, at) => pairs.indexOf(pairs[at]!) !== at)
+    if (again !== undefined) refuse("links", `${again.from} to ${again.to} is linked twice: say both in one label`)
     const groupKeys = keysOf(groups)
     return columnFrame(
       "Stakeholder map",

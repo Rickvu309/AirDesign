@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest"
 
 import { block, BlockPropertyError, style } from "../index.js"
 import { definitionNamed } from "./index.js"
+import { BuildBudgetError } from "../tree/index.js"
+import { stepsOf } from "../tree/testing.js"
 
 const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080 } }
 
@@ -17,6 +19,9 @@ function refusal(name: string, props: object): BlockPropertyError {
 }
 
 const draws = (name: string, props: object) => block(name, props, deck).type === "frame"
+
+const defaultOf = (name: string, key: string) =>
+  (definitionNamed(name)!.props as Readonly<Record<string, { readonly default: unknown }>>)[key]!.default
 
 const echoesLong = (note: string, sent: string) => note.includes(sent.slice(0, 41))
 
@@ -75,6 +80,75 @@ describe("a block's refusal names the prop the agent sent", () => {
     })
     expect(error.field).toBe("domains[0].name")
     expect(error.message).toBe("capability-map: domains[0].name contains a control character. Remove it.")
+  })
+})
+
+describe("a refusal names the item an agent sent twice", () => {
+  it.each([
+    ["next-steps", "steps"],
+    ["now-next-later", "items"],
+    ["multi-agent-system", "links"],
+  ])("%s names the repeated item of %s", (name, key) => {
+    const list = defaultOf(name, key) as readonly unknown[]
+    const error = refusal(name, { [key]: [...list, list.at(-1)] })
+    const last = String(list.length - 1)
+    expect(error.field).toBe(`${key}[${String(list.length)}]`)
+    expect(error.message).toBe(
+      `${name}: ${key}[${String(list.length)}] repeats ${key}[${last}]; remove it or make it different.`,
+    )
+  })
+
+  it("names a stakeholder link drawn twice", () => {
+    const links = defaultOf("stakeholder-map", "links") as readonly { from: string; to: string }[]
+    const error = refusal("stakeholder-map", { links: [...links, { ...links[0]!, says: "Letters" }] })
+    expect(error.field).toBe("links")
+    expect(error.message).toContain(`${links[0]!.from} to ${links[0]!.to} is linked twice`)
+  })
+})
+
+describe("blank text is refused by name", () => {
+  it("names a kubernetes cluster of only spaces", () => {
+    const error = refusal("kubernetes-cluster", { cluster: "   " })
+    expect(error.field).toBe("cluster")
+    expect(error.message).toBe("kubernetes-cluster: cluster is only spaces; write words in it.")
+  })
+
+  it("refuses text of only spaces and line breaks before building the block", () => {
+    const elements = defaultOf("architecture", "elements") as readonly object[]
+    const blank = " \n ".repeat(2_666)
+    const props = { elements: elements.map((element, at) => (at === 0 ? { ...element, type: blank } : element)) }
+    const { work, refused } = stepsOf("architecture", () => block("architecture", props, deck))
+    expect(refused?.field).toBe("elements[0].type")
+    expect(refused?.message).toBe(
+      "architecture: elements[0].type is only spaces and line breaks. Leave it empty or write words.",
+    )
+    expect(work).toBeLessThan(10)
+  })
+})
+
+describe("a pipeline link label of many short words gets the lane's shorten answer", () => {
+  it.each(["rag-pipeline", "data-pipeline"])("%s", (name) => {
+    const links = defaultOf(name, "links") as readonly object[]
+    const says = Array.from({ length: 2_000 }, () => "e\u0301")
+      .join(" ")
+      .slice(0, 5_990)
+    const error = refusal(name, { links: links.map((link, at) => (at === 0 ? { ...link, says } : link)) })
+    expect(error).not.toBeInstanceOf(BuildBudgetError)
+    expect(error.field).toBe("links")
+    expect(error.message).toMatch(new RegExp(`^${name}: shorten .+ to \\d+ characters or fewer for this lane`, "u"))
+    expect(echoesLong(error.message, says)).toBe(false)
+  })
+})
+
+describe("a refusal names text the block joins with no-break spaces", () => {
+  it("names a long protocolMeaning in a component view's key", () => {
+    const links = defaultOf("component-view", "links") as readonly object[]
+    const protocolMeaning = "Quarterly ".repeat(800).slice(0, limits.valueBytes - 1)
+    const error = refusal("component-view", {
+      links: links.map((link, at) => (at === 0 ? { ...link, protocolMeaning } : link)),
+    })
+    expect(error.field).toBe("links[0].protocolMeaning")
+    expect(echoesLong(error.message, protocolMeaning)).toBe(false)
   })
 })
 

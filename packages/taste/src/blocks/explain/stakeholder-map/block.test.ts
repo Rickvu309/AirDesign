@@ -92,6 +92,11 @@ describe("stakeholder-map", () => {
       { links: [{ from: "Ward nurses", to: "Patient forum", says: "Letters" }] },
       /neighbouring groups/,
     ],
+    [
+      "the same link twice",
+      { links: [...ward.links, { from: "Consultants", to: "Trust board", says: "Letters" }] },
+      /Consultants to Trust board is linked twice: say both in one label/,
+    ],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...ward, ...props })).toThrow(note)
   })
