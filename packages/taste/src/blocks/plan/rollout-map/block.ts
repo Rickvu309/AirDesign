@@ -191,7 +191,7 @@ export const rolloutMap = defineBlock({
       ...plotted([], { min: 0, max: rules.sites }),
       type: "a list containing one [place, longitude, latitude] row in decimal degrees, or an empty list for no pin",
     },
-    source: filled("Illustrative outpatient communications programme, 2027 plan", "the source of the rollout dates"),
+    source: text("", 'the source of the rollout dates, or "" when the material names none'),
   },
   variants: [],
   build: ({ heading, subtitle, phases, regions, sites, source }, kit) => {

@@ -21,7 +21,7 @@ Read `airdesign_read_skill({ name: "kit/<need>" })` to browse a need. Follow fam
 
 A legend pairs sample marks with labels when a block needs a separate key. A swatch is the small square of colour that keys a series.
 
-For an exhibit that accepts `source`, set it to the dataset, publication or analysis behind the figures.
+For an exhibit that accepts `source`, set it to the dataset, publication or analysis the material names, or leave it `""` when the material names none.
 
 {{needs}}
 

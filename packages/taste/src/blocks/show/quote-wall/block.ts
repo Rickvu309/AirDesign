@@ -120,7 +120,7 @@ export const quoteWall = defineBlock({
       ),
       type: `${String(quoteWallRules.fewest)} to ${String(quoteWallRules.most)} quote records. Put up to ${String(quoteWallRules.mostWords)} words in the words field and attribute each quote with person or role. Give a picture and a named person for every quote, or omit all pictures`,
     },
-    source: text("Interviews with 24 truck drivers, dispatchers and gate staff"),
+    source: text("", 'the interviews behind the quotes, or "" when the material names none'),
   },
   variants: [],
   build: ({ title, quotes, source }, kit) => {
