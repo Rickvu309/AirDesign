@@ -7,9 +7,9 @@ import { parse } from "yaml"
 
 import { slideFindings } from "./findings-corpus.js"
 
-type Exception = { readonly block: string; readonly finds: string; readonly because: string }
+export type Exception = { readonly block: string; readonly finds: string; readonly because?: string }
 
-const exceptions = parse(
+export const exceptions = parse(
   readFileSync(path.join(import.meta.dirname, "../findings-kit-exceptions.yml"), "utf8"),
 ) as readonly Exception[]
 
