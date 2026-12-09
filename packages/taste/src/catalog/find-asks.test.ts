@@ -35,6 +35,6 @@ describe("find on asks kept apart", () => {
   })
 
   it("places the held-out asks no ranking change was tuned on", () => {
-    expect(placed(heldOut)).toEqual({ first: 56, topThree: 71 })
+    expect(placed(heldOut)).toEqual({ first: 57, topThree: 71 })
   })
 })

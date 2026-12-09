@@ -102,6 +102,13 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
     expect(painted(dots(figureCaps.dots + 60)).refusal).toMatch(/at most 600 dots/)
   })
 
+  it("refuses a figure whose drawing passes the steps it may take", () => {
+    const scene = readScene(viseScene)
+    const { work } = paintFigure(scene, room)
+    expect(() => paintFigure(scene, room, { work: 0, limit: work - 1 })).toThrow(/takes too long to draw/)
+    expect(paintFigure(scene, room, { work: 0, limit: work }).work).toBe(work)
+  })
+
   it("names the parts of a cycle it could not order within the steps", () => {
     const turned = readScene({ ...viseScene, camera: { azimuth: -150, elevation: 25 } })
     expect(() => paintFigure(turned, room, { work: 0, limit: 0 })).toThrow(
