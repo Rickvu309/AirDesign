@@ -336,6 +336,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "test-result",
   "swot",
   "trade-off-scale",
+  "use-of-funds",
   "value-map",
   "video",
 ])

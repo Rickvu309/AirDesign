@@ -80,6 +80,8 @@
     "layout.region.useOfFunds.centreShare": 0.65,
     "layout.region.useOfFunds.h": 505,
     "layout.region.useOfFunds.holeShare": 0.7,
+    "layout.region.useOfFunds.labelEdgeShare": 0.18,
+    "layout.region.useOfFunds.labelSpacingShare": 0.36,
     "layout.region.useOfFunds.smallestSliceShare": 0.06,
     "layout.region.useOfFunds.w": 1200,
     "layout.region.workstreams.markReachDivisor": 4,
@@ -128,8 +130,8 @@
     "sizing.rolloutMap.leaderGap": 14,
     "sizing.rolloutMap.minimum.h": 671,
     "sizing.rolloutMap.minimum.w": 1245,
-    "sizing.rolloutMap.rail": 330,
-    "sizing.rolloutMap.w": 1200,
+    "sizing.rolloutMap.rail": 216,
+    "sizing.rolloutMap.w": 940,
     "sizing.thirtySixtyNinety.minimum.w": 1144,
     "sizing.timeline.minimum.w": 1240,
     "sizing.useOfFunds.allocation": 1080,
@@ -158,8 +160,6 @@
     "layout.region.roadmapNames.w": 280,
     "layout.region.steps.w": 1248,
     "layout.region.useOfFunds.w": 1248,
-    "sizing.useOfFunds.allocation": 1248,
-    "sizing.rolloutMap.rail": 320,
-    "sizing.rolloutMap.w": 900
+    "sizing.useOfFunds.allocation": 1248
   }
 }

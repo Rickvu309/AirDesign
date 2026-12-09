@@ -62,8 +62,8 @@ describe("rollout map", () => {
       "Phase 4, Dec 2027",
     ])
     expect(layers.find(({ name }) => name === "Phase key coverage")?.chars).toBe("Date to confirm")
-    expect(layers.find(({ name }) => name === "Region label: TLN")?.chars).toBe("Northern Ireland, to confirm")
-    expect(layers.find(({ name }) => name === "Region label: TLM")?.chars).toBe("Scotland, phase 4")
+    expect(layers.find(({ name }) => name === "Region label: TLN")?.chars).toBe("Northern Ireland")
+    expect(layers.find(({ name }) => name === "Region label: TLM")?.chars).toBe("Scotland (4)")
   })
 
   it("refuses two rollout regions, more than twelve regions or more than five phases with advice", () => {
