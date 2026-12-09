@@ -215,6 +215,15 @@ try {
   write("tooling/demo/zero.test.mjs", assertion("sum(2, 0)", 2))
   commit("Add a and b")
   const fix = await check()
+  const annotated = []
+  await guardsOnBase({ git, base: "base", folder: scratch, say: (line) => annotated.push(line), annotate: true })
+  same(
+    "on CI each test that passes on the base is an error the job log and the diff show",
+    annotated.filter((line) => line.startsWith("::error")),
+    [
+      "::error file=tooling/demo/zero.test.mjs,title=passes on base::PASSES ON BASE tooling/demo/zero.test.mjs: it passes there",
+    ],
+  )
   same("a test that passes on the base fails the check", fix.code, 1)
   same(
     "only the test that passes on the base is named",
