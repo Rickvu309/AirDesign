@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { titleSlideWrites } from "@airdesign/taste"
+import { newDeckTheme, style, titleSlideWrites } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 import { drawIntent, iconIntent, iconSwapIntents, type Drawing } from "./canvas-gestures/index"
 import { intentWrites } from "./deck-session/index"
@@ -85,8 +85,25 @@ describe("drawing a shape", () => {
     const rectangle = made({ kind: "rectangle" })
     expect(rectangle.fills).toEqual([{ kind: "solid", color: quiet }])
     expect(rectangle.strokes).toBeUndefined()
-    expect(rectangle.radius ?? 0).toBe(0)
     expect(made({ kind: "frame" }).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
+  })
+
+  it("rounds a new rectangle by the theme's card corner, so House draws it square", () => {
+    const cornerIn = (theme: doom.Theme) => {
+      const grown = doom.doomFromTree({ theme, slides: [{ children: [] }] })
+      const drawing: Drawing = {
+        kind: "rectangle",
+        parent: grown.slides[0]!,
+        from: { x: 100, y: 100 },
+        to: null,
+        square: false,
+        center: false,
+      }
+      const after = landed(grown.doom, compiled(grown.doom, [drawIntent(drawing)]))
+      return doom.propOf(after.nodes.get(id), "radius") ?? 0
+    }
+    expect(cornerIn(newDeckTheme)).toBe(0)
+    expect(cornerIn(style("neutral")!.theme)).toBe(16)
   })
 
   it("keeps the theme's text readable on a new shape, in a light and in a dark theme", () => {

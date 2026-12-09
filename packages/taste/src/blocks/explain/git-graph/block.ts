@@ -182,12 +182,13 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
   return { ...placed, branchNames: history.names }
 }
 
-const keyWords = [
-  "Rounded box: commit, short ID",
-  "Row: one branch, named where it starts",
-  "Line: parent link, parent on the left",
-  "^1, ^2: a merge's first and second parent",
-].join("  ·  ")
+const keyWords = (kit: Kit) =>
+  [
+    `${kit.number("{part.git-commit.radius}") > 0 ? "Rounded box" : "Box"}: commit, short ID`,
+    "Row: one branch, named where it starts",
+    "Line: parent link, parent on the left",
+    "^1, ^2: a merge's first and second parent",
+  ].join("  ·  ")
 
 function keyOf(kit: Kit, width: number, tags: boolean): LayoutFrame {
   const entry = (name: string, sample: Child, words: string): LayoutFrame => ({
@@ -253,7 +254,7 @@ function keyOf(kit: Kit, width: number, tags: boolean): LayoutFrame {
           ...(tags ? [entry("Key tag", tagSample(), "Release tag: fixed on one commit")] : []),
         ],
       },
-      kit.part("label", { name: "Line key", text: keyWords, size: "caption", emphasis: "muted" }),
+      kit.part("label", { name: "Line key", text: keyWords(kit), size: "caption", emphasis: "muted" }),
     ],
   }
 }
