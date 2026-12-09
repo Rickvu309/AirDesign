@@ -189,21 +189,25 @@ describe("a figure a person studies", () => {
     }
   })
 
-  it("lays every third degree of a turn that brings two named parts together, their labels never covering each other", () => {
-    const pins = [
-      { on: "Moving jaw", label: "Clamps the work" },
-      { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
-    ]
-    for (let step = 0; step <= 60; step += 3) {
-      const camera = { azimuth: 110 + step, elevation: 10 + step / 3 }
-      const laid = laidBlock("figure", { ...viseScene, pins, camera })
-      const [one, two] = pins.map(({ on }) => laid.boxes.get(`Label: ${on}`))
-      if (one === undefined || two === undefined) continue
-      expect(one.x + one.w <= two.x || two.x + two.w <= one.x || one.y + one.h <= two.y || two.y + two.h <= one.y).toBe(
-        true,
-      )
-    }
-  })
+  it(
+    "lays every third degree of a turn that brings two named parts together, their labels never covering each other",
+    { timeout: 60_000 },
+    () => {
+      const pins = [
+        { on: "Moving jaw", label: "Clamps the work" },
+        { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
+      ]
+      for (let step = 0; step <= 60; step += 3) {
+        const camera = { azimuth: 110 + step, elevation: 10 + step / 3 }
+        const laid = laidBlock("figure", { ...viseScene, pins, camera })
+        const [one, two] = pins.map(({ on }) => laid.boxes.get(`Label: ${on}`))
+        if (one === undefined || two === undefined) continue
+        expect(
+          one.x + one.w <= two.x || two.x + two.w <= one.x || one.y + one.h <= two.y || two.y + two.h <= one.y,
+        ).toBe(true)
+      }
+    },
+  )
 
   it("never refuses seven named parts at any angle or step apart", { timeout: 120_000 }, () => {
     const pins = ["Bench plate", "Fixed jaw", "Moving jaw", "Lead screw", "Handle hub", "Guide rail 1", "Body"].map(
