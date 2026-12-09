@@ -68,15 +68,9 @@ export function withHandMark(hand: Hand | undefined, field: string, value: true 
   return Object.keys(next).length === 0 ? undefined : next
 }
 
-export function marksAfter(
-  layer: Node,
-  key: HandWriteKey,
-  value: unknown,
-  door: boolean,
-  id: NodeId,
-): Hand | null | Refusal {
+export function marksAfter(layer: Node, key: HandWriteKey, value: unknown, id: NodeId): Hand | null | Refusal {
   const field = handFieldOf(key)
-  if (!door || !marksHeldBy(layer.type) || !handFields().has(field) || (value !== true && value !== null))
+  if (!marksHeldBy(layer.type) || !handFields().has(field) || (value !== true && value !== null))
     return refuse("shape", id, key)
   const hand = withHandMark(propOf(layer, "hand"), field, value)
   return Object.keys(hand ?? {}).length <= handLimits.count ? (hand ?? null) : refuse("limit", id, key)

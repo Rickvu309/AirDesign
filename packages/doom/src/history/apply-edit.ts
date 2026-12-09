@@ -250,7 +250,7 @@ function write(
     return undefined
   }
   if (isHandWriteKey(key)) {
-    const hand = marksAfter(node, key, value, known.marks === true, id)
+    const hand = marksAfter(node, key, value, id)
     if (isRefusal(hand)) return hand
     setProp(work, node, "hand", hand, landed.rev)
     stampOne(work, id, key, landed.rev)
@@ -322,7 +322,6 @@ export type Known = {
   readonly deck: () => boolean
   readonly partial?: true
   readonly freeing?: true
-  readonly marks?: true
   readonly scratch?: true
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }

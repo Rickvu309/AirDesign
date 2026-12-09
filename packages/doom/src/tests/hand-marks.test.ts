@@ -24,7 +24,7 @@ import { noPlaceholders, redactDeck } from "../redact/index.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
 import { rules } from "../testing/problem-rules.js"
 import { changingWrites, foldToJson } from "../model/index.js"
-import { applyMarking, invert } from "../testing/index.js"
+import { invert } from "../testing/index.js"
 import { box, ids, land, once, person, sampleDeck } from "../testing/sample-deck.js"
 
 type FoldJson = { rev: number; nodes: Record<string, Record<string, unknown>>; revs: Record<string, object> }
@@ -38,16 +38,13 @@ const mark = (node: NodeId, field: string, value: unknown = true): Write => ({
 })
 
 const marking = (doom: Doom, writes: readonly Write[]) =>
-  applyMarking(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
+  applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
 
 function marked(doom: Doom, writes: readonly Write[]): Doom {
   const landed = marking(doom, writes)
   if (isRefusal(landed)) throw new Error(`refused ${JSON.stringify(landed)}`)
   return landed
 }
-
-const asked = (doom: Doom, writes: readonly Write[]) =>
-  applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
 
 function carrying(hand: unknown, node: NodeId = ids.title): FoldJson {
   const fold = wire(foldToJson(sampleDeck())) as FoldJson
@@ -156,10 +153,9 @@ describe("marks of fields set by hand", () => {
     }
   })
 
-  it("refuses every mark write but the test door's, and a whole map even through the door", () => {
+  it("lands a mark write from any edit, and refuses a whole map, a field no hand edit keeps, false and a slide's mark", () => {
     const doom = sampleDeck()
-    expect(asked(doom, [mark(ids.title, "fills")])).toMatchObject({ refused: "shape", prop: "hand.fills" })
-    expect(asked(doom, [{ node: ids.title, prop: "hand", value: { fills: true } }])).toMatchObject({ refused: "shape" })
+    expect(handOf(marked(doom, [mark(ids.title, "fills")]), ids.title)).toEqual({ fills: true })
     expect(marking(doom, [{ node: ids.title, prop: "hand", value: { fills: true } }])).toMatchObject({
       refused: "shape",
     })
