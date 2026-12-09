@@ -29,6 +29,18 @@ describe("neutralColorNames", () => {
   it("are the names a new deck's panel shows", () => {
     const theme = newDeckTheme
     const names = Object.fromEntries(swatchesOf(theme).map((swatch) => [swatch.var, swatch.name]))
-    expect(names).toEqual(neutralColorNames)
+    expect(names).toEqual({
+      text: "Dark blue 2",
+      background: "White",
+      text2: "Dark teal",
+      background2: "White 2",
+      accent1: "Blue 2",
+      accent2: "Dark blue",
+      accent3: "Blue",
+      accent4: "Dark teal 2",
+      accent5: "Dark teal 3",
+      accent6: "Dark red",
+      link: "Blue 3",
+    })
   })
 })

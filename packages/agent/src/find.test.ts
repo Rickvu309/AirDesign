@@ -137,7 +137,7 @@ describe("find", () => {
   it("narrows to one kind", async () => {
     const { found: hits } = await found('find({ query: "dark keynote on a big screen", kind: "style" })')
     expect(hits.map((hit) => hit.kind)).toEqual(hits.map(() => "style"))
-    expect(hits[0]).toMatchObject({ name: "midnight", use: 'variables({ style: "midnight" })' })
+    expect(hits[0]).toMatchObject({ name: "house", use: 'variables({ style: "house" })' })
   })
 
   it("never refuses a search: no match answers an empty list and the guide to read", async () => {

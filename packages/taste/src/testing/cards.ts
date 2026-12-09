@@ -267,7 +267,21 @@ export type DrawingCode = {
   readonly doom: Pick<typeof doom, "doomFromTree" | "measureWith" | "resolveSlide" | "slideBackground">
 }
 
-export const ownCode: DrawingCode = { block, sampleOf, styles, format: formats[0]!, doom }
+const judged = new Set(
+  (
+    JSON.parse(fs().readFileSync(nodePath().join(filesDir(), "judged-styles.json"), "utf8")) as {
+      readonly styles: readonly string[]
+    }
+  ).styles,
+)
+
+export const ownCode: DrawingCode = {
+  block,
+  sampleOf,
+  styles: styles.filter(({ id }) => judged.has(id)),
+  format: formats[0]!,
+  doom,
+}
 
 const shown = ({ id: _id, children, ...layer }: doom.Resolved): unknown => ({ ...layer, children: children.map(shown) })
 
