@@ -1,6 +1,7 @@
 {
   "part.logo.size": "{sizing.logo}",
   "part.logo.width": "{space.2000}",
+  "part.logo.lean": 0.15,
   "part.logo.large.h": "{sizing.logoLarge}",
   "part.logo.large.w": "{sizing.logoWide}",
   "part.logo.plate.ink": "{color.text.default}",
