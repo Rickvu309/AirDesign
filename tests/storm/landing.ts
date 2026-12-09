@@ -54,6 +54,8 @@ export function checkLanding(
     hand: handCells,
     ...(redraw === undefined ? {} : { root: redraw.root }),
     detached: detachedBy(before, after),
+    ...(edit.author.kind === "agent" && edit.author.run !== undefined ? { run: edit.author.run } : {}),
+    ...(edit.runUndo === undefined ? {} : { runUndo: edit.runUndo }),
   })
   if (kind === "undo") return
   if (hand.length > 0) count("check-write-kept")
