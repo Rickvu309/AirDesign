@@ -1,0 +1,140 @@
+export const scenarios = [
+  {
+    name: "type",
+    steps: [
+      ["a", "type"],
+      ["b", "type"],
+    ],
+  },
+  {
+    name: "move then undo and redo",
+    steps: [
+      ["a", "move"],
+      ["a", "undo"],
+      ["b", "move"],
+      ["a", "redo"],
+    ],
+  },
+  {
+    name: "delete then undo",
+    steps: [
+      ["a", "delete"],
+      ["b", "move"],
+      ["a", "undo"],
+    ],
+  },
+  {
+    name: "offline undo while another tab moves",
+    steps: [
+      ["a", "offline"],
+      ["a", "move"],
+      ["a", "undo"],
+      ["b", "move"],
+      ["a", "online"],
+    ],
+  },
+  {
+    name: "agent run and its undo",
+    steps: [
+      ["agent", "rename"],
+      ["a", "type"],
+      ["agent", "undo"],
+    ],
+  },
+  {
+    name: "agent run undone from the tab",
+    steps: [
+      ["agent", "rename"],
+      ["a", "undoRun"],
+    ],
+  },
+  {
+    name: "style switch then undo",
+    steps: [
+      ["a", "style"],
+      ["b", "move"],
+      ["a", "undo"],
+    ],
+  },
+  {
+    name: "undo of a delete after a style switch",
+    steps: [
+      ["a", "deleteFrame"],
+      ["b", "style", 1],
+      ["a", "undo"],
+    ],
+    expect: [{ node: "frame", bound: "radius" }],
+  },
+  {
+    name: "block redraw then undo",
+    steps: [
+      ["a", "paste"],
+      ["a", "redraw"],
+      ["agent", "opacity"],
+      ["a", "undo"],
+    ],
+  },
+  {
+    name: "offline then back",
+    steps: [
+      ["a", "offline"],
+      ["a", "type"],
+      ["a", "move"],
+      ["b", "delete"],
+      ["a", "online"],
+    ],
+  },
+  {
+    name: "reload with edits waiting",
+    steps: [
+      ["a", "offline"],
+      ["a", "type"],
+      ["a", "move"],
+      ["a", "reload"],
+    ],
+  },
+  {
+    name: "reload with an undo waiting",
+    steps: [
+      ["a", "offline"],
+      ["a", "move"],
+      ["a", "undo"],
+      ["b", "move"],
+      ["a", "reload"],
+    ],
+  },
+  {
+    name: "reload while an edit is in flight",
+    steps: [
+      ["a", "move"],
+      ["a", "undo"],
+      ["a", "reloadMidSend"],
+    ],
+  },
+  {
+    name: "reload after a waiting undo's own edit landed",
+    steps: [
+      ["a", "paste"],
+      ["a", "sendsOff"],
+      ["a", "detachChild"],
+      ["a", "undo"],
+      ["agent", "redraw"],
+      ["a", "catchUp"],
+      ["a", "sendOne"],
+      ["a", "reload"],
+    ],
+  },
+  {
+    name: "reworked undo of a bound delete keeps the style link",
+    steps: [
+      ["a", "deleteFrame"],
+      ["b", "style", 1],
+      ["a", "catchUp"],
+      ["a", "offline"],
+      ["a", "undo"],
+      ["b", "move"],
+      ["a", "online"],
+    ],
+    expect: [{ node: "frame", bound: "radius" }],
+  },
+]

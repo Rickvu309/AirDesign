@@ -66,6 +66,15 @@ Proof standards:
 
 Attack the moment your change could break: a lost or late answer, a reload at the wrong step, a second tab. For a rule about order (saves, undo, runs, tabs, the save status), check its TLA+ model and replay with [rules/README.md](rules/README.md).
 
+A change to edit order, undo, saving, heal, two tabs or offline replay runs `pnpm prove --set EDITS` before hand-in and pastes its table. It runs the attacks reviewers used to build by hand, each against the merge base's code:
+
+- Pairings: every scenario in `bin/edit-scenarios.mjs` with two tabs and the server in every pairing of main and head, a reload into the other code, a rollback and a deploy. Add your change's own case as one entry there, with `expect` when its end state has a rule.
+- Size: the same scenarios at 1,000 and 4,950 layers, each request beside main's.
+- Seeds: storm's fixed seeds and a hunt on both; `pnpm prove --seeds --minutes 10` hunts longer, `--from <seed>` hunts from a seed.
+- Guards: each test, storm rule and model replay you add must fail on the base.
+
+A failure prints its scenario, pairing and steps, and `next:` reruns it alone with `--only <box> --scenario '<name>'`. `--head <commit>` proves a commit without checking it out. A model's own actions are not judged: plant a fault in the model to show it bites.
+
 ## Looks
 
 For every change a person sees, run `look` on each touched state before and after, and `compare` where a design screen exists. Read `annotated.png`, `compare.png` and the crops, and write two or three sentences as a designer: what draws the eye, what looks off, how it differs from the design. Put them in the PR body with images as [show-airdesign's annotate.md](../show-airdesign/annotate.md) says.
@@ -80,7 +89,7 @@ A PR that touches the editor's gestures pastes the `$V bench` table in its proof
 
 `pnpm gate` and `ci` run the test suites, so never run `pnpm prove` just for unit tests. When a change touches UI, a state machine or a browser spec, run `pnpm prove` before `pnpm land` (narrow it with `--only look,model-check,browser-tests`) and quote its `proof.md`. A failure that passes alone has found a race: force the gap and fix it.
 
-When a unit names a verification set, run it: `pnpm prove --set MOVE --packs <packs>` or `pnpm prove --set STORE --red-test <file>::<test name>`, with `--live` for the journey box. `pnpm prove --list` says which set a kind of change needs and shows every box and its command. The MOVE Shape box passes a file outside `--packs` only when it is on `packwerk.yml`'s `cited` list and its every change is a path the diff renamed (`prove-touches.mjs`), so never widen `--packs` to pass it. When the reached tests would not finish here in 240 s, the Tests box reads the required CI checks of this exact HEAD instead, so push first and wait with `pnpm where --wait`; `--local` runs them here under the cap. Only PASS means every box ran and passed; quote the table.
+When a unit names a verification set, run it: `pnpm prove --set MOVE --packs <packs>`, `pnpm prove --set STORE --red-test <file>::<test name>` or `pnpm prove --set EDITS`, with `--live` for the journey box. `pnpm prove --list` says which set a kind of change needs and shows every box and its command. The MOVE Shape box passes a file outside `--packs` only when it is on `packwerk.yml`'s `cited` list and its every change is a path the diff renamed (`prove-touches.mjs`), so never widen `--packs` to pass it. When the reached tests would not finish here in 240 s, the Tests box reads the required CI checks of this exact HEAD instead, so push first and wait with `pnpm where --wait`; `--local` runs them here under the cap. Only PASS means every box ran and passed; quote the table.
 
 ## Stop
 

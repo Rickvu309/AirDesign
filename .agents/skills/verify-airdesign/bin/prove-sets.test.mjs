@@ -8,6 +8,7 @@ import { exitCode, notStarted, readBundle, readJourney, readSame, readVitest, sa
 import {
   boxes,
   commandSets,
+  limitOf,
   listSets,
   nextCommand,
   replayBatches,
@@ -52,8 +53,9 @@ describe("the verdict", () => {
 })
 
 describe("the table", () => {
-  it("gives every box of MOVE and STORE a check, and TOOL and POWER only reviews and trials", () => {
-    expect(commandSets).toEqual(["MOVE", "STORE"])
+  it("gives every box of MOVE, STORE and EDITS a check, and TOOL and POWER only reviews and trials", () => {
+    expect(commandSets).toEqual(["MOVE", "STORE", "EDITS"])
+    expect(rowsOf("EDITS").map(({ box }) => box)).toEqual(["Pairings", "Size", "Seeds", "Guards"])
     expect(rowsOf("MOVE").map(({ box }) => box)).toEqual([
       "Judge",
       "Shape",
@@ -65,7 +67,8 @@ describe("the table", () => {
       "Live",
     ])
     for (const set of ["TOOL", "POWER"]) expect(rowsOf(set).every((row) => row.waitsFor !== undefined)).toBe(true)
-    for (const set of ["MOVE", "STORE"]) expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
+    for (const set of ["MOVE", "STORE", "EDITS"])
+      expect(rowsOf(set).every((row) => row.waitsFor === undefined)).toBe(true)
   })
 
   it("runs regen --check once, before the box that reuses its verdict for generated files", async () => {
@@ -93,7 +96,8 @@ describe("the table", () => {
     ).toBe("pnpm skiair:all")
     expect(listSets().join("\n")).toContain("[misses paint in packages/render and font metrics in packages/fonts]")
     expect(listSets().join("\n")).toContain("deck-view-size.mjs")
-    for (const set of commandSets) for (const row of rowsOf(set)) expect(row.limit).toBeGreaterThan(0)
+    for (const set of commandSets) for (const row of rowsOf(set)) expect(limitOf(row, {})).toBeGreaterThan(0)
+    expect(limitOf(rowsOf("EDITS", "seeds")[0], { minutes: 10 })).toBe(1500)
   })
 })
 
@@ -115,6 +119,26 @@ describe("reading the flags", () => {
       json: true,
       failFast: true,
     })
+  })
+
+  it("reads --seeds as the EDITS set's seeds box, and the edits flags as numbers", () => {
+    expect(readSetArgs(["--seeds", "--minutes", "2.5", "--from", "497805000"])).toMatchObject({
+      set: "EDITS",
+      only: "seeds",
+      minutes: 2.5,
+      from: 497805000,
+    })
+    expect(readSetArgs(["--set", "edits", "--only", "pairings", "--scenario", "type", "--head", "abc"])).toMatchObject({
+      set: "EDITS",
+      only: "pairings",
+      scenario: "type",
+      head: "abc",
+    })
+    expect(() => readSetArgs(["--set", "EDITS", "--only", "corpus"])).toThrow(
+      "its boxes are pairings, size, seeds, guards",
+    )
+    expect(() => readSetArgs(["--seeds", "--count", "1.5"])).toThrow("--count takes a number")
+    expect(rowsOf("EDITS", "size").map((row) => row.box)).toEqual(["Size"])
   })
 
   it("refuses an unknown flag as usage", () => {

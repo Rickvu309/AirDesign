@@ -27,6 +27,8 @@ export const usage = [
   "                                            the test suites this branch's changes need; --run runs them under the machine lock",
   "verify-airdesign prove [--plan] [--bench] [--only unit-tests,script-tests,model-check,browser-tests,look,bench] [--base ref]",
   "                                            run the proof this branch's diff needs; writes proof.md",
+  "verify-airdesign prove --set MOVE|STORE|EDITS [--only box] [--scenario name] [--base ref] [--head ref] | --list | --seeds [--minutes n] [--from seed]",
+  "                                            run a verification set's boxes; --list shows each box and its command",
   "verify-airdesign stop [run]                 stop this worktree's run, or all of its runs; refuses another worktree's run; keeps evidence",
   "",
 ].join("\n")
