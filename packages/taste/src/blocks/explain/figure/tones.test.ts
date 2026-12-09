@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { block } from "../../../catalog/index.js"
 import { formats, styles } from "../../../variables/index.js"
 import { viseParts, viseScene } from "./sample.js"
+import { pumpScene } from "./testing/pump.js"
 
 const leastStep = 2.5
 
@@ -37,9 +38,15 @@ const looks = styles.flatMap(({ id, theme, variants }) =>
   ].flatMap((look) => formats.map((format) => ({ ...look, name: `${look.name}, ${format.name}`, size: format.size }))),
 )
 
-const solids = viseParts.filter((part) => !("on" in part))
+type Solid = { readonly name: string; readonly kind: string; readonly tone: string; readonly on?: string }
+const round = new Set(["turned", "ball", "pipe"])
+const machines = [
+  { name: "vise", scene: viseScene, parts: viseParts as readonly Solid[] },
+  { name: "hand pump", scene: pumpScene, parts: pumpScene.parts as unknown as readonly Solid[] },
+]
 
-function facesOf({ theme, size }: (typeof looks)[number]) {
+function facesOf({ theme, size }: (typeof looks)[number], scene: object, parts: readonly Solid[]) {
+  const solids = parts.filter((part) => part.on === undefined)
   const ground = theme.colors.background as doom.Hex
   const layers: { readonly name: string; readonly fills: readonly Fill[] }[] = []
   const walk = (node: doom.TreeNode) => {
@@ -48,14 +55,20 @@ function facesOf({ theme, size }: (typeof looks)[number]) {
       layers.push({ name: node.name, fills: props.fills })
     node.children?.forEach(walk)
   }
-  walk(block("figure", viseScene, { theme, size }))
+  walk(block("figure", scene, { theme, size }))
   const named = (name: string, layer: string) => layer === name || layer.startsWith(`${name} (`)
   return solids.map((part) => {
     const body = layers.find((layer) => named(part.name, layer.name))
     const top = over(ground, body?.fills ?? [], theme)
-    const sides = layers
-      .filter((layer) => named(`${part.name} shade`, layer.name))
-      .map((layer) => over(top, layer.fills, theme))
+    const shades = layers.filter((layer) => named(`${part.name} shade`, layer.name))
+    const stacked = shades.map((_, at) =>
+      over(
+        top,
+        shades.slice(0, at + 1).flatMap(({ fills }) => fills),
+        theme,
+      ),
+    )
+    const sides = round.has(part.kind) ? stacked.reverse() : shades.map((layer) => over(top, layer.fills, theme))
     return { name: part.name, lit: part.tone === "lit", ground, top, sides }
   })
 }
@@ -65,22 +78,23 @@ describe("a figure's face tones", () => {
     expect(looks).toHaveLength(32)
   })
 
-  for (const look of looks)
-    it(`lights every part from above, each face a step from the next and from the ground, in ${look.name}`, () => {
-      const parts = facesOf(look)
-      expect(parts.filter(({ sides }) => sides.length >= 3).length).toBeGreaterThan(3)
-      for (const { name: part, lit, ground, top, sides } of parts) {
-        const ladder = [...sides, top].map(lightness)
-        const steps = ladder.slice(1).map((tone, at) => tone - ladder[at]!)
-        expect(Math.min(...steps), `${part}: darkest side up to top`).toBeGreaterThan(lit ? 0 : leastStep)
-        for (const side of sides)
-          expect(Math.abs(lightness(side) - lightness(ground)), `${part}: side ${side} on ${ground}`).toBeGreaterThan(
-            leastStep,
-          )
-        if (top !== ground)
-          expect(Math.abs(lightness(top) - lightness(ground)), `${part}: top ${top} on ${ground}`).toBeGreaterThan(
-            leastStep,
-          )
-      }
-    })
+  for (const machine of machines)
+    for (const look of looks)
+      it(`lights every part of the ${machine.name} from above, each face a step from the next and from the ground, in ${look.name}`, () => {
+        const parts = facesOf(look, machine.scene, machine.parts)
+        expect(parts.filter(({ sides }) => sides.length >= 3).length).toBeGreaterThan(3)
+        for (const { name: part, lit, ground, top, sides } of parts) {
+          const ladder = [...sides, top].map(lightness)
+          const steps = ladder.slice(1).map((tone, at) => tone - ladder[at]!)
+          expect(Math.min(...steps), `${part}: darkest side up to top`).toBeGreaterThan(lit ? 0 : leastStep)
+          for (const side of sides)
+            expect(Math.abs(lightness(side) - lightness(ground)), `${part}: side ${side} on ${ground}`).toBeGreaterThan(
+              leastStep,
+            )
+          if (top !== ground)
+            expect(Math.abs(lightness(top) - lightness(ground)), `${part}: top ${top} on ${ground}`).toBeGreaterThan(
+              leastStep,
+            )
+        }
+      })
 })
