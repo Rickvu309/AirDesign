@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
-import { runAttempt, type Clock, type RunRecord, type Slot } from "./attempt.ts"
+import { probeModel, runAttempt, type Clock, type RunRecord, type Slot } from "./attempt.ts"
 import { alive, onExit } from "./exec.ts"
 import { runners, type Runner } from "./runner.ts"
 import { SetupError, type Primary, type Task } from "./task.ts"
@@ -37,7 +37,7 @@ export type TrialResult = {
   readonly voids: number
 }
 
-const accountWide: ReadonlySet<VoidReason> = new Set(["rate-limit", "login"])
+const accountWide: ReadonlySet<VoidReason> = new Set(["usage-limit", "rate-limit", "login"])
 
 export const order = (groups: readonly Group[], runs: number): Slot[] =>
   Array.from({ length: runs }, (_, round) =>
@@ -186,6 +186,11 @@ export const runTrial = async (task: Task, plan: Plan, folder: string, options: 
       .filter((record) => record.outcome.kind === "done")
       .map((record) => record.id),
   )
+  const waiting = plan.slots.filter((slot) => !done.has(slot.id))
+  for (const name of new Set(waiting.map((slot) => slot.arm))) {
+    const arm = task.arms[name]
+    if (arm !== undefined) await probeModel(task, arm, runner)
+  }
   let ran = 0
   let voids = 0
   for (const slot of plan.slots) {
@@ -225,7 +230,7 @@ export const runTrial = async (task: Task, plan: Plan, folder: string, options: 
       }
       voids++
       options.progress(`${slot.id} void (${record.outcome.reason}): ${record.outcome.detail.split("\n")[0]}`)
-      if (tries > options.retries) {
+      if (tries > options.retries || record.outcome.reason === "usage-limit") {
         if (accountWide.has(record.outcome.reason))
           return { stopped: { slot: slot.id, reason: record.outcome.reason }, ran, voids }
         break

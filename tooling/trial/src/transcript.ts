@@ -1,4 +1,5 @@
 export const voidReasons = [
+  "usage-limit",
   "rate-limit",
   "overloaded",
   "login",
@@ -67,6 +68,9 @@ const providerSaid =
 const limitSaid =
   /limit reached|limit will reset|usage limit|\brate[ -]?limit(s|ed)?\b|hit your .*limit|cooling down|would exceed your .*limit|credit balance/i
 
+const usageSaid =
+  /usage_limit_reached|usage limit|limit reached|limit will reset|hit your .*limit|credit balance|resets [A-Z0-9]/i
+
 const overloadSaid = /overload/i
 
 const loginSaid =
@@ -75,23 +79,21 @@ const loginSaid =
 const statusLine = (said: string) => said.trim() !== "" && !said.trim().includes("\n") && said.length <= 200
 
 const reasonOf = (status: number, kind: string, failure: string | undefined, detail: string): VoidReason | undefined =>
-  status === 429 ||
-  kind === "rate_limit_error" ||
-  failure === "rate_limit" ||
-  failure === "billing_error" ||
-  limitSaid.test(detail)
-    ? "rate-limit"
-    : status === 529 || kind === "overloaded_error" || overloadSaid.test(detail)
-      ? "overloaded"
-      : status === 401 ||
-          status === 403 ||
-          kind === "authentication_error" ||
-          failure === "authentication_failed" ||
-          loginSaid.test(detail)
-        ? "login"
-        : status !== 0 || /^API Error/.test(detail)
-          ? "api-error"
-          : undefined
+  failure === "billing_error" || usageSaid.test(detail)
+    ? "usage-limit"
+    : status === 429 || kind === "rate_limit_error" || failure === "rate_limit" || limitSaid.test(detail)
+      ? "rate-limit"
+      : status === 529 || kind === "overloaded_error" || overloadSaid.test(detail)
+        ? "overloaded"
+        : status === 401 ||
+            status === 403 ||
+            kind === "authentication_error" ||
+            failure === "authentication_failed" ||
+            loginSaid.test(detail)
+          ? "login"
+          : status !== 0 || /^API Error/.test(detail)
+            ? "api-error"
+            : undefined
 
 const classify = (result: Line, failure: string | undefined): Void | undefined => {
   const subtype = words(result["subtype"])
@@ -120,7 +122,7 @@ const classify = (result: Line, failure: string | undefined): Void | undefined =
   }
   if (providerSaid.test(said)) return { reason: reasonOf(0, kind, undefined, detail) ?? "agent-error", detail }
   if (statusLine(said) && (limitSaid.test(said) || overloadSaid.test(said)))
-    return { reason: limitSaid.test(said) ? "rate-limit" : "overloaded", detail }
+    return { reason: reasonOf(0, "", undefined, said) ?? "overloaded", detail }
   return undefined
 }
 

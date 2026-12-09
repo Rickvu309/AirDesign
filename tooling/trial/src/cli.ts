@@ -168,7 +168,7 @@ const start = async (
     outcome.stopped === undefined
       ? []
       : [
-          `stopped: ${outcome.stopped.reason} on ${outcome.stopped.slot} after every retry; finished runs are kept. Once the limit resets, run: ${plan.command}`,
+          `stopped: ${outcome.stopped.reason} on ${outcome.stopped.slot}${outcome.stopped.reason === "usage-limit" ? "" : " after every retry"}; finished runs are kept. Once the limit resets, run: ${plan.command}`,
           `To give this trial up instead, run: touch ${path.join(folder, "abandoned")}; then pnpm sweep lists its checkouts.`,
         ]
   report(

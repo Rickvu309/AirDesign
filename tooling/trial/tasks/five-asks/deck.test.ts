@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 
 import { type BlocksRead, facts } from "./deck.ts"
@@ -39,5 +41,13 @@ describe("the five-asks deck checks", () => {
       "five slides",
       "slide 5 handoffs",
     ])
+  })
+
+  it("give slide 3 enough markets for a scatter, which takes eight or more", () => {
+    const { prompt } = JSON.parse(readFileSync(path.join(import.meta.dirname, "task.json"), "utf8")) as {
+      prompt: string
+    }
+    const slide3 = /Slide 3: ([^]*?) Slide 4:/.exec(prompt)?.[1] ?? ""
+    expect(slide3.match(/\$\d+k and [\d,]+/g)?.length).toBeGreaterThanOrEqual(8)
   })
 })

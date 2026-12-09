@@ -21,8 +21,14 @@ const login = env.CLAUDE_CONFIG_DIR + "/.credentials.json"
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((each) => each.isDirectory() ? walk(dir + "/" + each.name) : [(dir + "/" + each.name).slice(env.HOME.length + 1)])
 writeFileSync("seen.json", JSON.stringify({ pid: process.pid, args: process.argv.slice(2), env: Object.keys(env).sort(), home: env.HOME, vars: { connectors: env.ENABLE_CLAUDEAI_MCP_SERVERS, addedRules: env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD, commit: env.TRIAL_COMMIT }, homeMode: (statSync(env.HOME + "/..").mode & 0o777).toString(8), inHome: walk(env.HOME).sort(), config: env.CLAUDE_CONFIG_DIR, login: existsSync(login) ? { link: lstatSync(login).isSymbolicLink(), mode: (lstatSync(login).mode & 0o777).toString(8), text: readFileSync(login, "utf8") } : null }))
 if (env.FAKE_REFRESH !== undefined) writeFileSync(login, env.FAKE_REFRESH)
-if (env.FAKE_CRASH === "1") rmSync("../transcript.jsonl")
+if (env.FAKE_CRASH === "1" && env.TRIAL_PROBE !== "1") rmSync("../transcript.jsonl")
 print({ type: "system", subtype: "init", model: "fake-model", tools: ["Bash"] })
+if (env.TRIAL_PROBE === "1") {
+  if (env.FAKE_PROBE === "usage-limit") { print({ type: "result", subtype: "success", is_error: true, num_turns: 1, api_error_status: 429, api_error_type: "rate_limit_error", api_error: "usage_limit_reached", terminal_reason: "api_error", result: "You've hit your weekly limit · resets Dec 10, 9pm (UTC)" }); process.exit(1) }
+  if (env.FAKE_PROBE === "login") { print({ type: "result", subtype: "success", is_error: true, num_turns: 1, result: "Not logged in · Please run /login" }); process.exit(1) }
+  print({ type: "result", subtype: "success", is_error: false, num_turns: 1, result: "ok", usage: { input_tokens: 1, output_tokens: 1 } })
+  process.exit(0)
+}
 const counter = env.FAKE_COUNTER
 const before = counter !== undefined && existsSync(counter) ? Number(readFileSync(counter, "utf8")) : 0
 if (counter !== undefined) writeFileSync(counter, String(before + 1))
@@ -30,6 +36,7 @@ if (env.FAKE_SLEEP_MS !== undefined) await new Promise((done) => setTimeout(done
 const ok = (turns, extra = {}) => print({ type: "result", subtype: "success", is_error: false, num_turns: turns, total_cost_usd: turns / 100, usage: { input_tokens: 100 * turns, cache_read_input_tokens: 1000, cache_creation_input_tokens: 0, output_tokens: 10 * turns }, ...extra })
 if (env.FAKE_VOID !== undefined && before < Number(env.FAKE_VOID_TIMES ?? "1000")) {
   if (env.FAKE_VOID === "crash") process.exit(1)
+  if (env.FAKE_VOID === "usage-limit") { print({ type: "result", subtype: "success", is_error: true, num_turns: 1, api_error_status: 429, api_error_type: "rate_limit_error", api_error: "usage_limit_reached", terminal_reason: "api_error", result: "You've hit your weekly limit · resets Dec 10, 9pm (UTC)" }); process.exit(1) }
   if (env.FAKE_VOID === "old-limit") { ok(1, { result: "Claude AI usage limit reached|1765000000", total_cost_usd: 0 }); process.exit(0) }
   const status = { "rate-limit": 429, overloaded: 529, login: 401 }[env.FAKE_VOID]
   print({ type: "result", subtype: "success", is_error: true, num_turns: 1, api_error_status: status, terminal_reason: "api_error", result: "API Error: Request rejected (" + status + ")", usage: { input_tokens: 0, output_tokens: 0 } })

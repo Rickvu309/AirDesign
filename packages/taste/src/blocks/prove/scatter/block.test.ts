@@ -110,4 +110,11 @@ describe("the scatter block", () => {
     expect(() => drawn({ items: few, named: [] })).toThrow(/eight|8/)
     expect(() => drawn({ named: ["Paris"] })).toThrow(/not an item/)
   })
+
+  it("sends six named items to the block that plots a few", () => {
+    const six = Array.from({ length: 6 }, (_, i) => [`Market ${String(i + 1)}`, i * 20, i * 700])
+    expect(() => drawn({ items: six, named: [] })).toThrow(
+      "For fewer than 8 items, use the positioning-map block: it plots a handful of named items on two measures",
+    )
+  })
 })

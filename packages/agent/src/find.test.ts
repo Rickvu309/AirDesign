@@ -166,3 +166,38 @@ describe("find", () => {
     expect(answer.result).toEqual(["pie", "venn"])
   })
 })
+
+describe("find with no deck", () => {
+  it("answers before any deck exists, as it does on a deck", async () => {
+    const { execute } = agent()
+    const deckless = await execute('find({ query: "funnel with stages" })')
+    expect(deckless).toMatchObject({ ok: true, note: "Nothing changed: the script read no deck." })
+    expect(deckless.result).toEqual(await found('find({ query: "funnel with stages" })'))
+  })
+
+  it("refuses its own fields as it does on a deck", async () => {
+    const { execute } = agent()
+    const deck = (await execute("createDeck()")).deck as string
+    for (const script of ["find({ words: 1 })", "find({})", 'find("funnel")', 'icons({ query: "cloud", pack: "x" })'])
+      expect(await execute(script)).toEqual(await execute(script, deck))
+    expect(await execute("find({ words: 1 })")).toMatchObject({
+      ok: false,
+      op: 1,
+      verb: "find",
+      field: "words",
+      note: "Nothing landed. Operation 1 (find) at line 1: find takes no words. Its fields: query, kind.",
+    })
+  })
+
+  it("still refuses a call that reads a deck, and names it", async () => {
+    const { execute } = agent()
+    expect(await execute('find({ query: "funnel" })\nget()')).toMatchObject({
+      ok: false,
+      note: "Nothing landed. Operation 2 (get) reads a deck: send a deck id to read or edit a deck.",
+    })
+    expect(await execute('get()\nfind({ query: "funnel" })')).toMatchObject({
+      ok: false,
+      note: "Nothing landed. Send a deck id to read or edit a deck.",
+    })
+  })
+})
