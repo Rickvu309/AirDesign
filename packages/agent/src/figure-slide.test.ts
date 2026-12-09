@@ -39,24 +39,30 @@ const s = insert({ kind: "slide" })
 ${before}
 const f = insert({ kind: "block", block: "figure", parent: s, ...${tower}, ${figure} })
 ;const read = get({ target: f })
-const bottom = Math.max(...read.nodes.filter((n) => n.box !== undefined).map((n) => n.box.y + n.box.h))
-;({ box: { ...read.box, h: bottom }, body: [v["layout.margin.side"], v["layout.region.body.y"], v["layout.region.body.w"], v["layout.region.body.h"]] })
+const drawn = Math.max(...read.nodes.filter((n) => n.id !== f && n.box !== undefined).map((n) => n.box.y + n.box.h))
+;({ box: read.box, drawn, body: [v["layout.margin.side"], v["layout.region.body.y"], v["layout.region.body.w"], v["layout.region.body.h"]] })
 `
 const title = `insert({ parent: s, kind: "text", textStyle: "title", text: "A tall mast holds the cab up", box: { x: v["layout.margin.side"], y: v["layout.region.title.y"], w: v["layout.region.body.w"], h: 120 } })`
 
-type Read = { readonly box: doom.Props["box"]; readonly body: readonly [number, number, number, number] }
+type Read = {
+  readonly box: doom.Props["box"]
+  readonly drawn: number
+  readonly body: readonly [number, number, number, number]
+}
 
 describe("a figure placed with no box takes the slide's content area", () => {
   it("fills the body under the slide's title", async () => {
     const answer = await run(slideWith(title, ""))
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-    const { box, body } = answer.fields.result as Read
+    const { box, drawn, body } = answer.fields.result as Read
     const [x, y, w, h] = body
     expect(box.x).toBe(x)
     expect(box.y).toBe(y)
     expect(box.w).toBe(w)
     expect(box.h).toBeGreaterThanOrEqual(h - 1)
     expect(box.h).toBeLessThanOrEqual(h + 1)
+    expect(drawn).toBeGreaterThanOrEqual(h - 1)
+    expect(drawn).toBeLessThanOrEqual(box.h + 1)
   })
 
   it("scales the drawing into a free area that a header and words above it leave short, and never refuses on height", async () => {
@@ -68,9 +74,10 @@ describe("a figure placed with no box takes the slide's content area", () => {
       ),
     )
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-    const { box, body } = answer.fields.result as Read
+    const { box, drawn, body } = answer.fields.result as Read
     expect(box.y + box.h).toBeLessThanOrEqual(body[1] + body[3] + 1)
     expect(box.y).toBeGreaterThan(body[1])
     expect(box.h).toBeLessThan(body[3])
+    expect(drawn).toBeLessThanOrEqual(box.h + 1)
   })
 })
