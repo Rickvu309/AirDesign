@@ -13,18 +13,7 @@ const lookOf = (fold: doom.Doom) => {
 
 export const restyled = (before: doom.Doom, after: doom.Doom): boolean => !doom.sameValue(lookOf(before), lookOf(after))
 
-export function healWrites(fold: doom.Doom): readonly doom.Write[] {
-  const deck = doom.deckNode(fold)
-  if (deck?.theme === undefined || deck.size === undefined) return []
-  const { theme, size, values } = doom.deckOf(fold)
-  const rebound = doom.reboundWrites(fold, variablesOf(theme, size, values))
-  const kept = [...new Set(rebound.map((write) => write.node))].flatMap((node): doom.Write[] => {
-    const bound = doom.propOf(fold.nodes.get(node), "bound")
-    const base = fold.revs.get(node)?.get("bound")
-    return bound === undefined || base === undefined ? [] : [{ node, prop: "bound", value: bound, base }]
-  })
-  return rebound.length === 0 ? [] : [...rebound, ...kept]
-}
+export const healWrites = (fold: doom.Doom): readonly doom.Write[] => doom.healWrites(fold, variablesOf)
 
 type Sent = { readonly ok: true; readonly rev: number } | { readonly ok: false }
 

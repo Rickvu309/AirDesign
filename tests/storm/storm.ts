@@ -20,6 +20,7 @@ import {
   type Miss,
 } from "./rules.js"
 import { checkLanding, foldSide, followsLook, rebound, staleIn, staleOn } from "./landing.js"
+import { agentUndoProbe } from "./agent-undo.js"
 import { scheduleOf } from "./schedule.js"
 
 export { operations, type Operation } from "./operations.js"
@@ -396,6 +397,13 @@ export async function storm(options: Options): Promise<Outcome> {
       fold = await converged("after a reload")
     }
     if (first !== undefined && agent !== undefined) await runProbe(first, fold, agent.runs)
+    if (agent !== undefined) {
+      const missed = await agentUndoProbe(server, ledger, schedule.note)
+      schedule.count("check-run-undo-look")
+      if (missed !== undefined) stop(missed)
+      await rest()
+      await converged("after the agent's undo")
+    }
   } catch (error) {
     if (!(error instanceof Stop)) thrown(error)
   } finally {

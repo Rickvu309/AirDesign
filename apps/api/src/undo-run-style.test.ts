@@ -1,0 +1,107 @@
+import { randomBytes } from "node:crypto"
+import { doomRoutes, mcpRoutes } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { style, variablesOf } from "@airdesign/taste"
+import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
+import { afterAll, beforeAll, expect, it } from "vitest"
+
+import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { DeckListen, openPool, type Mail } from "./index.js"
+
+const mails: Mail[] = []
+let base = ""
+let cookie = ""
+let close = async () => {}
+
+beforeAll(async () => {
+  const info = await postgresInfo()
+  const session = openPool(info.session, "undo-style-session")
+  const deck = openPool(info.deck, "undo-style-deck")
+  const listen = new DeckListen(info.listen)
+  const served = await serve({
+    session,
+    deck,
+    listen,
+    publicOrigin: "https://app.example",
+    siteOrigin: "https://site.example",
+    send: async (mail) => void mails.push(mail),
+  })
+  base = served.base
+  cookie = await signInByCode(base, mails, `style${randomBytes(4).toString("hex")}@example.com`)
+  close = async () => {
+    await served.close()
+    await listen.close()
+    await Promise.all([session.end(), deck.end()])
+  }
+})
+
+afterAll(async () => {
+  await close()
+})
+
+const wide = { w: 1920, h: 1080 }
+const radiusOf = (name: string) => variablesOf(style(name)!.theme, wide)["radius.card"]
+
+async function connectAgent() {
+  const client = new McpClient({ name: "airdesign-test", version: "0.0.0" })
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(mcpRoutes.mcp.path, base), { requestInit: { headers: { cookie } } }),
+  )
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const { structuredContent: answer } = await client.callTool({ name: `airdesign_${name}`, arguments: args })
+    if (typeof answer !== "object" || answer === null || !("ok" in answer) || answer.ok !== true)
+      throw new Error(JSON.stringify(answer))
+    return answer as Record<string, unknown>
+  }
+  return { client, call }
+}
+
+async function opened(deck: unknown) {
+  const answer = (await ask(base, "POST", doomRoutes.open.path, { deck }, cookie)).json as { fold?: unknown }
+  const fold = doom.readFold(answer.fold)
+  if (fold === undefined) throw new Error("Unable to open the deck")
+  const { theme, size, values } = doom.deckOf(fold)
+  return { fold, stale: doom.staleBindings(fold, variablesOf(theme, size, values)) }
+}
+
+it("brings a deleted card back in the new style and bound when the server undoes the agent's run", async () => {
+  const { client, call } = await connectAgent()
+  try {
+    const { deck } = await call("execute", { script: 'createDeck({ style: "consulting" })' })
+    const made = await call("execute", {
+      deck,
+      script: `insert({ parent: get().slides[0], kind: "frame", radius: "{radius.card}", box: { x: 0, y: 0, w: 400, h: 300 } })`,
+    })
+    const id = doom.readNodeId(made.result)!
+    const deleted = await call("execute", { deck, script: `remove({ targets: ["${id}"] })` })
+    await call("execute", { deck, script: 'variables({ style: "midnight" })' })
+    await call("undo_run", { deck, runId: deleted.runId })
+    const { fold, stale } = await opened(deck)
+    expect(doom.propOf(fold.nodes.get(id), "radius")).toBe(radiusOf("midnight"))
+    expect(doom.propOf(fold.nodes.get(id), "bound")).toEqual({ radius: "radius.card" })
+    expect(stale).toEqual([])
+  } finally {
+    await client.close()
+  }
+})
+
+it("redoes a block an undo took away in the style the deck has now", async () => {
+  const { client, call } = await connectAgent()
+  try {
+    const { deck } = await call("execute", { script: 'createDeck({ style: "consulting" })' })
+    const slide = doom.readNodeId((await call("execute", { deck, script: 'insert({ kind: "slide" })' })).result)
+    const inserted = await call("execute", {
+      deck,
+      script: `insert({ parent: ${JSON.stringify(slide)}, kind: "block", block: "recommendation" })`,
+    })
+    await call("undo_run", { deck, runId: inserted.runId })
+    await call("execute", { deck, script: 'variables({ style: "midnight" })' })
+    await call("undo_run", { deck, runId: inserted.runId, redo: true })
+    const { fold, stale } = await opened(deck)
+    const block = doom.descendantsOf(fold, slide!).filter((node) => doom.propOf(node, "bound") !== undefined)
+    expect(block.length).toBeGreaterThan(0)
+    expect(stale).toEqual([])
+  } finally {
+    await client.close()
+  }
+})

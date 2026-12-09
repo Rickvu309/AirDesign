@@ -4,14 +4,14 @@
     {
       "file": "packages/live/src/doom-heal.ts",
       "names": ["healWrites", "restyled", "restyling"],
-      "digest": "013b12ccf3a7",
-      "blob": "951b7d177d45b9a13a0112250552a97f4b2413cf"
+      "digest": "b95be22391c4",
+      "blob": "4e9bc1e0dc1ef55cb464089b3ef0ab25be15c4f4"
     },
     {
       "file": "packages/doom/src/model/bound.ts",
-      "names": ["reboundAfter", "reboundWrites", "restyles"],
-      "digest": "ef900c9a0cb1",
-      "blob": "8024ef8f10f45f347df28cdbc6b7f4d1435f88d0"
+      "names": ["healWrites", "reboundAfter", "reboundWrites", "restyles"],
+      "digest": "2c0aad78a048",
+      "blob": "8bb25f0a23537942b73b1fccd65e70c77075d85b"
     },
     {
       "file": "packages/doom/src/model/deck-values.ts",

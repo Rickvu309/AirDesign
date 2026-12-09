@@ -1,12 +1,12 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 304
-max_lines: 5431
+max_public_names: 305
+max_lines: 5438
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
-    bound.ts: [VariablesOf, fieldValue, reboundAfter, reboundWrites, restyles, staleBindings, unboundWrites]
+    bound.ts: [VariablesOf, fieldValue, healWrites, reboundAfter, reboundWrites, restyles, staleBindings, unboundWrites]
     changing-writes.ts: [changingWrites, sameValue]
     color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
     deck-definitions.ts:
