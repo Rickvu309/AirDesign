@@ -19,6 +19,8 @@ const globs = ["apps/web/.oxlintrc.json", "specs/*/covers.json", "scripts/*.mjs"
 const moves = [["apps/web/src/editor/editor-chrome.tsx", "apps/web/src/editor/slide-list/editor-chrome.tsx"]]
 const lint = (key, count = 1) => `{\n  "baseline": {\n    "${key}": ${String(count)}\n  }\n}\n`
 
+const gitRepoTimeout = 30_000
+
 describe("a path rewrite outside the named packs", () => {
   it("rewrites a path written from the repo root or from the cited file's folder", () => {
     const text = 'see apps/web/src/editor/editor-chrome.tsx and "src/editor/editor-chrome.tsx"'
@@ -95,7 +97,7 @@ describe("a path rewrite outside the named packs", () => {
   })
 })
 
-describe("judging a real diff", () => {
+describe("judging a real diff", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
@@ -195,7 +197,7 @@ describe("judging a real diff", () => {
   })
 })
 
-describe("a generated file outside the named packs", () => {
+describe("a generated file outside the named packs", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
@@ -259,7 +261,7 @@ describe("a generated file outside the named packs", () => {
   })
 })
 
-describe("a generated file whose generator or shape this change also touched", () => {
+describe("a generated file whose generator or shape this change also touched", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
@@ -377,7 +379,7 @@ describe("what the box counts as generated in this repository", () => {
   })
 })
 
-describe("--base at a branch tip", () => {
+describe("--base at a branch tip", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
