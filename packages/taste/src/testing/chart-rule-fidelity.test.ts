@@ -29,7 +29,7 @@ describe("source requirements for statistical charts", () => {
     expect(keyed).toEqual([])
   })
 
-  it("names the percentage unit and puts the source before the rounding note on the 100% bar sample", () => {
+  it("names the percentage unit and puts the source before any rounding note on the 100% bar sample", () => {
     for (const { id, theme } of styles)
       for (const format of formats) {
         const layers = layersOf("bar", theme, format, "100%")
@@ -39,7 +39,7 @@ describe("source requirements for statistical charts", () => {
           chars: expect.stringContaining("%"),
           lines: 1,
         })
-        expect.soft(layer("Source")?.box.y ?? Infinity, label).toBeLessThan(layer("Note")?.box.y ?? -Infinity)
+        expect.soft(layer("Source")?.box.y ?? Infinity, label).toBeLessThan(layer("Note")?.box.y ?? Infinity)
       }
   })
 

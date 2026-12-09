@@ -6,24 +6,36 @@ import { accent, bottom, centre, drawn, middle, right } from "../../../testing/d
 const pointsOf = (d: string) =>
   [...d.matchAll(/([ML])(-?[\d.e-]+) (-?[\d.e-]+)/g)].map(([, move, x, y]) => ({ move, x: Number(x), y: Number(y) }))
 
+const pilotSample = { marker: "W4", markerLabel: "Pilot starts" }
+const low = 2.5
+const span = 2
+const level = (value: number) => 1 - (value - low) / span
+
 describe("the line block", () => {
-  it("draws each series through its points on round ticks from zero, the focus in the accent and drawn last", () => {
-    const chart = drawn("line", {})
-    expect([1, 2, 3, 4].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual(["0", "2", "4", "6"])
+  it("zooms to round ticks around values far from zero, the focus in the accent and drawn last", () => {
+    const chart = drawn("line", pilotSample)
+    expect([1, 2, 3, 4, 5].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual([
+      "2.5",
+      "3.0",
+      "3.5",
+      "4.0",
+      "4.5",
+    ])
     expect(chart.has("Gridline 1")).toBe(false)
+    expect(chart.has("Zero line")).toBe(false)
     const area = chart.at("Series: Pilot stores")
     expect(chart.at("Series: Control stores")).toEqual(area)
-    for (const at of [2, 3, 4]) {
-      const tick = (at - 1) / 3
+    for (const at of [2, 3, 4, 5]) {
+      const tick = (at - 1) / 4
       expect(middle(chart.at(`Gridline ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
       expect(middle(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
       expect(right(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.x)
     }
-    expect(chart.at("Zero line").y).toBeCloseTo(bottom(area) - chart.at("Zero line").h / 2)
+    expect(chart.at("Axis line").y).toBeCloseTo(bottom(area) - chart.at("Axis line").h / 2)
     const pilot = [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]
     const points = pointsOf((doom.propOf(chart.node("Series: Pilot stores")!, "geometry") as { d: string }).d)
     expect(points.map(({ x }) => x)).toEqual(pilot.map((_, i) => i / 7))
-    points.forEach(({ y }, i) => expect(y).toBeCloseTo(1 - pilot[i]! / 6))
+    points.forEach(({ y }, i) => expect(y).toBeCloseTo(level(pilot[i]!)))
     expect(doom.propOf(chart.node("Series: Pilot stores")!, "strokes")).toEqual([accent])
     expect(chart.opacity("Series: Pilot stores")).toBeUndefined()
     expect(chart.opacity("Series: Control stores")).toBe(0.4)
@@ -31,8 +43,28 @@ describe("the line block", () => {
     expect(chart.problems()).toEqual([])
   })
 
+  it("keeps the zero line and ticks from zero when the values span much of their height", () => {
+    const chart = drawn("line", { series: [["Orders", [1, 2, 3, 4, 5, 6, 7, 8]]] })
+    expect(chart.text("Tick 1").chars).toBe("0")
+    expect(chart.has("Zero line")).toBe(true)
+    const flat = drawn("line", { series: [["Orders", [7, 7, 7, 7, 7, 7, 7, 7]]] })
+    expect(flat.text("Tick 1").chars).toBe("0")
+    expect(flat.has("Zero line")).toBe(true)
+  })
+
+  it("lights the first series when the agent names no focus", () => {
+    const chart = drawn("line", {
+      series: [
+        ["Control stores", [3.0, 3.1, 3.1, 3.2, 3.3, 3.2, 3.3, 3.3]],
+        ["Pilot stores", [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]],
+      ],
+    })
+    expect(doom.propOf(chart.node("Series: Control stores")!, "strokes")).toEqual([accent])
+    expect(chart.text("Gap label").chars).toBe("−1.2\u00a0pts")
+  })
+
   it("names each line at its end with its last value in bold, and labels the gap between two lines", () => {
-    const chart = drawn("line", {})
+    const chart = drawn("line", pilotSample)
     const area = chart.at("Series: Pilot stores")
     expect(chart.text("Label: Pilot stores")).toMatchObject({
       chars: "4.5 Pilot stores",
@@ -44,7 +76,7 @@ describe("the line block", () => {
       ["Label: Control stores", 3.3],
     ] as const) {
       expect(chart.at(label).x).toBeCloseTo(right(area))
-      expect(middle(chart.at(label))).toBeCloseTo(area.y + area.h * (1 - value / 6))
+      expect(middle(chart.at(label))).toBeCloseTo(area.y + area.h * level(value))
     }
     expect(chart.text("Gap label")).toMatchObject({
       chars: "+1.2\u00a0pts",
@@ -52,13 +84,13 @@ describe("the line block", () => {
     })
     const gap = chart.at("Gap")
     expect(centre(gap)).toBeCloseTo(right(area))
-    expect(gap.y).toBeCloseTo(area.y + area.h * (1 - 4.5 / 6))
-    expect(bottom(gap)).toBeCloseTo(area.y + area.h * (1 - 3.3 / 6))
+    expect(gap.y).toBeCloseTo(area.y + area.h * level(4.5))
+    expect(bottom(gap)).toBeCloseTo(area.y + area.h * level(3.3))
     expect(chart.has("End 1")).toBe(false)
   })
 
   it("marks the period a change began with a solid line over the plot and its name above", () => {
-    const chart = drawn("line", {})
+    const chart = drawn("line", pilotSample)
     const area = chart.at("Series: Pilot stores")
     const at = area.x + (area.w * 3) / 7
     expect(centre(chart.at("Marker"))).toBeCloseTo(at)
@@ -67,7 +99,7 @@ describe("the line block", () => {
     expect(chart.text("Marker label")).toMatchObject({ chars: "Pilot starts", spans: [{ color: { var: "text2" } }] })
     expect(centre(chart.at("Marker label"))).toBeCloseTo(at)
     expect(bottom(chart.at("Marker label"))).toBeLessThanOrEqual(area.y)
-    expect(drawn("line", { marker: "" }).has("Marker")).toBe(false)
+    expect(drawn("line", {}).has("Marker")).toBe(false)
   })
 
   it("breaks a line at a missing value and ends it at the last value it has", () => {
@@ -105,6 +137,9 @@ describe("the line block", () => {
       /line: give each series one value per period, 8 values/,
     )
     expect(() => drawn("line", { marker: "W9" })).toThrow(/line: marker must be "" or one of "W1"/)
+    expect(() => drawn("line", { markerLabel: "Pilot starts" })).toThrow(
+      /line: markerLabel names what began at the marker/,
+    )
     expect(() => drawn("line", { focus: "Test" })).toThrow(/line: focus must be "" or one of "Pilot stores"/)
   })
 })

@@ -39,12 +39,13 @@ describe("the pie block", () => {
   })
 
   it("leaves room for the whole inside the donut's hole", () => {
-    const chart = drawn("pie", {})
+    const chart = drawn("pie", { whole: "**$240M**\nrevenue" })
     const radii = [...chart.path("Slice: Licences").matchAll(/A([0-9.]+) /g)].map(([, rx]) => Number(rx))
     expect(radii[1]! / radii[0]!).toBeCloseTo(0.45)
     expect(chart.text("Whole").chars).toBe("$240M\nrevenue")
     expect(centre(chart.at("Whole"))).toBeCloseTo(chart.at("Pie").w / 2)
     expect(drawn("pie", { variant: "pie" }).has("Whole")).toBe(false)
+    expect(drawn("pie", {}).has("Whole")).toBe(false)
     expect([...drawn("pie", { variant: "pie" }).path("Slice: Licences").matchAll(/A/g)]).toHaveLength(1)
   })
 
@@ -111,6 +112,18 @@ describe("the pie block", () => {
     })
     expect(chart.text("Note").chars).toBe("Shares add up to 99% because of\u00a0rounding.")
     expect(drawn("pie", {}).has("Note")).toBe(false)
+  })
+
+  it("lights the largest part when the agent names no focus", () => {
+    const chart = drawn("pie", {
+      parts: [
+        ["Retail", 30],
+        ["Online", 45],
+        ["Wholesale", 25],
+      ],
+    })
+    expect(chart.text("Name: Online").spans.every((span) => span.bold === true)).toBe(true)
+    expect(chart.text("Name: Retail").spans.at(-1)!.bold).toBeUndefined()
   })
 
   it("refuses one part, six parts, shares that are not one whole, a missing share and similar parts", () => {

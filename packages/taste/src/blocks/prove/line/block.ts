@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, type Row, series, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, names, pick, type Row, series, text, keysOf } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
 import {
   chartFrame,
@@ -36,9 +36,11 @@ export const line = defineBlock({
       ],
       { min: 1, max: 4 },
     ),
-    focus: text("Pilot stores", 'the series the title is about, or "" to paint every line in the accent'),
-    marker: text("W4", 'the period a change began, or "" for no marker'),
-    markerLabel: text("Pilot starts", "what began at the marker"),
+    focus: pick(
+      'the series the title is about, lit in the accent; leave it out to light the first series, or give "" to paint every line in the accent',
+    ),
+    marker: text("", 'the period a change began, or "" for no marker'),
+    markerLabel: text("", "what began at the marker"),
     suffix: text("", suffixMeaning),
     gapSuffix: text(" pts", "text after the gap between two series' last values, such as pts"),
     source: sourceProperty,
@@ -57,18 +59,29 @@ export const line = defineBlock({
         "marker",
         `line: marker must be "" or one of ${periods.map((each) => JSON.stringify(each)).join(", ")}`,
       )
+    if (marker === "" && markerLabel.trim() !== "")
+      throw new BlockPropertyError(
+        "markerLabel",
+        "line: markerLabel names what began at the marker; give the marker period too",
+      )
     const ends: readonly Row[] = given.map(([name, values]) => [name, values[lastOf(values)]!])
-    const emphasis = lit("line", ends, focus)
+    const emphasis = lit("line", ends, focus, "first")
+    const lead = emphasis.focus
     const keys = keysOf(given.map(([name]) => name))
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
     const digits = digitsOf(values)
-    const ticks = niceTicks(values)
+    const least = Math.min(...values)
+    const most = Math.max(...values)
+    const zoomed = least > 0 && most > least && (most - least) / most < kit.number("{layout.region.line.zoomShare}")
+    const ticks = zoomed
+      ? niceTicks([least - (most - least) * kit.number("{layout.region.line.zoomRoom}"), most], false)
+      : niceTicks(values)
     const last = periods.length - 1
     const across = (i: number) => i / last
     const down = (value: number) => (ticks.high - value) / (ticks.high - ticks.low)
     const paired = given.length === 2 && given.every(([, each]) => each[last] !== null)
-    const [lead, other] = given.toSorted(([a], [b]) => Number(b === focus) - Number(a === focus))
-    const gap = paired ? { a: lead![1][last]!, b: other![1][last]! } : undefined
+    const [first, other] = given.toSorted(([a], [b]) => Number(b === lead) - Number(a === lead))
+    const gap = paired ? { a: first![1][last]!, b: other![1][last]! } : undefined
     return chartFrame(
       "Line chart",
       "{layout.region.body.w}",
@@ -81,13 +94,13 @@ export const line = defineBlock({
           y: { kind: "linear", min: ticks.low, max: ticks.high },
         },
         [
-          chartValueAxis(ticks, kit),
+          chartValueAxis(ticks, kit, zoomed ? ticks.low : undefined),
           kit.part("value-axis", {
             side: "bottom",
             ticks: [],
             baseline: "default",
-            baselineAt: 0,
-            baselineName: "Zero line",
+            baselineAt: zoomed ? ticks.low : 0,
+            baselineName: zoomed ? "Axis line" : "Zero line",
           }),
           chartTimeAxis(periods, ticks.low, kit),
           ...(marker === ""
@@ -105,7 +118,7 @@ export const line = defineBlock({
                 ),
               ]),
           ...given
-            .toSorted(([a], [b]) => Number(a === focus) - Number(b === focus))
+            .toSorted(([a], [b]) => Number(a === lead) - Number(b === lead))
             .map((each) => {
               const [name, values] = each
               return kit.part("line", {

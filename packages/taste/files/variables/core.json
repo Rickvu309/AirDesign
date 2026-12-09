@@ -256,7 +256,7 @@
   "layout.region.timeRooms.leastColumnShare": 0.01,
   "chart.barShare": 0.6,
   "chart.barMax": 64,
-  "chart.columnMax": 120,
+  "chart.columnMax": 200,
   "chart.stackShare": 0.65,
   "chart.stackMax": 200,
   "chart.rankBar": 32,

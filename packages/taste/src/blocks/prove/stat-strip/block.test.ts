@@ -236,3 +236,19 @@ describe("the stat strip", () => {
       )
   })
 })
+
+describe("the stat strip's focus", () => {
+  it("draws the figure the title names in the accent and quiets the others, and refuses a focus that is no label", async () => {
+    const { drawn } = await import("../../../testing/drawn-chart.js")
+    const chart = drawn("stat-strip", { focus: "Loyalty members in the Nordics" })
+    expect(chart.text("Number: Loyalty members in the Nordics").spans[0]!.color).toEqual({ var: "accent1" })
+    expect(chart.text("Number: Online sales in FY26").spans[0]!.color).toEqual({ var: "text2" })
+    const equal = drawn("stat-strip", {})
+    expect(equal.text("Number: Online sales in FY26").spans[0]!.color).toEqual(
+      equal.text("Number: Loyalty members in the Nordics").spans[0]!.color,
+    )
+    expect(() => drawn("stat-strip", { focus: "Margin" })).toThrow(
+      /stat-strip: focus must be "" or one of "Online sales in FY26"/,
+    )
+  })
+})

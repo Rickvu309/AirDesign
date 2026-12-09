@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts as itemCounts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts as itemCounts } from "../../../tree/index.js"
 import { type Child, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceLine } from "../../../families/charts/index.js"
@@ -41,10 +41,14 @@ export const statStrip = defineBlock({
       ["source", "icon"],
       ". Give three to five figures.",
     ),
+    focus: text(
+      "",
+      'the label of the figure the title is about, drawn in the accent with the others quiet; "" keeps every figure equal',
+    ),
   },
   variants: [],
   forms,
-  build: ({ figures }, kit, form) => {
+  build: ({ figures, focus }, kit, form) => {
     if (figures.length < counts.fewest)
       throw new BlockPropertyError(
         "figures",
@@ -55,6 +59,12 @@ export const statStrip = defineBlock({
         "figures",
         "stat-strip: show at most five figures. Keep the five that carry the message, or split them into two named strips; a longer list belongs in a table.",
       )
+    if (focus !== "" && !figures.some(({ label }) => label === focus))
+      throw new BlockPropertyError(
+        "focus",
+        `stat-strip: focus must be "" or one of ${figures.map(({ label }) => JSON.stringify(label)).join(", ")}`,
+      )
+    const emphasisOf = (label: string) => (focus === "" ? "default" : label === focus ? "emphasised" : "muted")
     const icons = figures.every(({ icon = "" }) => icon.trim() !== "")
     const size = sizes[form]
     const keys = keysOf(figures.map(({ label }) => label))
@@ -74,7 +84,12 @@ export const statStrip = defineBlock({
           },
           children: [
             ...(icons ? [kit.part("icon-badge", { name: `Icon: ${key}`, icon, size: size.icon })] : []),
-            kit.part("big-number", { name: `Number: ${key}`, text: figure, size: size.figure }),
+            kit.part("big-number", {
+              name: `Number: ${key}`,
+              text: figure,
+              size: size.figure,
+              emphasis: emphasisOf(label),
+            }),
             kit.part("label", { name: `Label: ${key}`, text: label, size: size.label }),
             ...sourceLine(kit, source),
           ],

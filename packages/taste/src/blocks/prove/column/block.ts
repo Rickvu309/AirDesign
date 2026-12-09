@@ -1,8 +1,9 @@
-import { choice, rows, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, choice, pick, rows, text, keysOf } from "../../../tree/index.js"
 import {
+  changeBracket,
+  changeMeaning,
   chartFrame,
   zeroAxis,
-  focusMeaning,
   lit,
   order,
   ordered,
@@ -41,7 +42,10 @@ export const column = defineBlock({
       ["Q3 26", 55],
       ["Q4 26", 59],
     ]),
-    focus: text("Q4 26", focusMeaning),
+    focus: pick(
+      'the column the title is about, lit in the accent; leave it out to light the last column, or give "" to paint every column in the accent',
+    ),
+    change: text("", changeMeaning),
     order: order("given"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
@@ -50,8 +54,10 @@ export const column = defineBlock({
     series: barSeries,
   },
   variants: ["single", "grouped"],
-  build: ({ source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series }, kit) => {
+  build: ({ source, title, subtitle, rows: given, focus, change, order, suffix, variant, categories, series }, kit) => {
     if (variant !== "single") {
+      if (change.trim() !== "")
+        throw new BlockPropertyError("change", 'column: the change bracket draws on the single variant; give "" here')
       const { plot, key } = seriesBars(
         {
           categories,
@@ -70,7 +76,7 @@ export const column = defineBlock({
       )
       return chartFrame("Column chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, "", key)
     }
-    const emphasis = lit("column", given, focus)
+    const emphasis = lit("column", given, focus, "last")
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const keys = keysOf(given.map(([name]) => name))
@@ -128,6 +134,7 @@ export const column = defineBlock({
             ]
           }),
           zeroAxis(kit, "horizontal"),
+          ...changeBracket(kit, change, shown.length - 1, valueScale(shown).max),
         ],
       ),
       kit,

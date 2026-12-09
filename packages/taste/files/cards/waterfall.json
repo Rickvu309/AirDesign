@@ -33,7 +33,7 @@
   "rules": [
     {
       "id": "wf-ends",
-      "rule": "Does the chart start with a base bar and end with a total bar, both drawn from zero?",
+      "rule": "Does the chart start with a base bar and end with a total bar, both drawn from zero, or from a marked axis break when the steps are small next to the totals?",
       "source": {
         "id": "IBCS",
         "section": "EX 1.1 Use appropriate chart types / Horizontal waterfall charts"

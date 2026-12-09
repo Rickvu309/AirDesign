@@ -36,6 +36,7 @@ export {
   list,
   magnitude,
   names,
+  pick,
   picture,
   plotLimit,
   plottable,
