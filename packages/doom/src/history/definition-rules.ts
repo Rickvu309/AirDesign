@@ -7,7 +7,10 @@ import {
   fitsDefinitions,
   isDeckBlock,
   isDefinitionWriteKey,
+  deckNode,
   namedDefinition,
+  onDeck,
+  withDefinition,
   propOf,
   refuse,
   sameValue,
@@ -16,22 +19,35 @@ import {
 export const definitionsOf = (node: Node | undefined): DeckDefinitions | undefined =>
   node?.type === "deck" ? propOf(node, "definitions") : undefined
 
-export function definitionWriteRefusal(
-  deck: Node,
-  key: string,
-  value: unknown,
-  defines: boolean,
-  id: NodeId,
-): Refusal | undefined {
-  if (!defines || deck.type !== "deck") return refuse("shape", id, key as never)
+export function definitionWriteRefusal(deck: Node, key: string, value: unknown, id: NodeId): Refusal | undefined {
+  if (deck.type !== "deck") return refuse("shape", id, key as never)
   const held = definitionsOf(deck)?.[entryOf(key as never)]
   if (value !== null && held !== undefined && !sameValue(held, value)) return refuse("stale", id, key as never)
   return undefined
 }
 
-export function namesDefinition(nodes: Iterable<Node>, entry: string): boolean {
-  for (const node of nodes) if (namedDefinition(propOf(node, "origin")) === entry) return true
+export function namesDefinition(nodes: ReadonlyMap<NodeId, Node>, entry: string): boolean {
+  for (const node of nodes.values())
+    if (namedDefinition(propOf(node, "origin")) === entry && onDeck(nodes, node.id)) return true
   return false
+}
+
+export function namingMissing(
+  after: Doom,
+  before: Doom,
+  held: DeckDefinitions | undefined,
+  writes: readonly Write[],
+): readonly NodeId[] {
+  const back = writes.flatMap(({ node, prop, value }) =>
+    prop === "parent" && value !== null && !onDeck(before.nodes, node) && onDeck(after.nodes, node)
+      ? [node, ...descendantsOf(after, node).map(({ id }) => id)]
+      : [],
+  )
+  const named = new Set([...writes.flatMap(({ node, prop }) => (prop === "origin" ? [node] : [])), ...back])
+  return [...named].filter((id) => {
+    const entry = namedDefinition(propOf(after.nodes.get(id), "origin"))
+    return entry !== undefined && held?.[entry] === undefined
+  })
 }
 
 export function definitionsRefusal(
@@ -69,4 +85,17 @@ export function pinnedSince(
       for (const each of [write.node, ...descendantsOf(now, write.node).map(({ id }) => id)]) held.add(each)
     }
   return held
+}
+
+export function settledDefinitions(before: Doom, after: Doom, writes: readonly Write[]) {
+  const was = propOf(deckNode(before), "definitions")
+  let held = propOf(deckNode(after), "definitions")
+  for (const { prop, value } of writes) {
+    if (!isDefinitionWriteKey(prop) || value !== null) continue
+    const entry = entryOf(prop as never)
+    const kept = was?.[entry]
+    if (kept === undefined || held?.[entry] !== undefined || !namesDefinition(after.nodes, entry)) continue
+    held = withDefinition(held, entry, kept)
+  }
+  return { held, unlinked: namingMissing(after, before, held, writes) }
 }

@@ -1,0 +1,5 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Note"}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":120,"y":300,"w":600,"h":200,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"n:1","prop":"definitions.deck/note@1","value":{"definition":"deck/note","kind":"block","v":1,"props":{},"root":{"type":"frame","name":"Note","props":{"box":{"x":0,"y":0,"w":600,"h":200,"rotation":0,"flipH":false,"flipV":false}}}}}

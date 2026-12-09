@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import { applyDefining } from "@airdesign/doom/testing"
 import { newDeckTheme } from "@airdesign/taste"
 import type { DeckId } from "@airdesign/catalog"
 import { expect, it } from "vitest"
@@ -30,7 +29,7 @@ function deckWith(block: string, v: number) {
   const grown = doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ name: "Title", children: [] }] })
   const deck = doom.deckNode(grown.doom)!.id
   const slide = grown.slides[0]!
-  const held = applyDefining(grown.doom, {
+  const held = doom.applyEdit(grown.doom, {
     once: "define",
     author: { kind: "person", id: "test" },
     rev: doom.rev(grown.doom.rev + 1),

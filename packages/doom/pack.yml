@@ -4,7 +4,7 @@ public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
 max_public_names: 317
-max_lines: 329
+max_lines: 332
 door:
   src/index.ts:
     src/model/index.ts:
@@ -80,7 +80,9 @@ door:
         deckName,
         deckNode,
         deckOf,
+        definitionKey,
         definitionLimits,
+        definitionWriteKey,
         deckTexts,
         descendantsOf,
         detachingWrites,
@@ -99,6 +101,7 @@ door:
         identity as identityMatrix,
         inKindTable,
         invert as invertMatrix,
+        isDefinitionWriteKey,
         isLaidOut,
         isLive,
         isRefusal,
@@ -128,6 +131,7 @@ door:
         propOf,
         props,
         readColor,
+        readDefinitionKey,
         readEdit,
         readFold,
         readLanded,
@@ -332,7 +336,7 @@ door:
         redactable,
       ]
     src/instances/index.ts:
-      [Definition, InstanceFault, Layer, Parts, deckParts, expand, isInstanceFault, readDefinition]
+      [Definition, InstanceFault, Layer, Parts, Slot, deckParts, expand, isInstanceFault, readDefinition]
 dependencies:
   [
     packages/doom/src/model,

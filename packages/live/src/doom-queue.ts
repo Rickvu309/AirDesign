@@ -133,7 +133,7 @@ export function queueProjection(reworks: Reworks = reworksNone) {
 }
 
 const compareAndSet = (key: doom.WriteKey): boolean =>
-  !key.startsWith("theme.") && doom.props[key as doom.PropName].conflict === "base"
+  !key.startsWith("theme.") && !doom.isDefinitionWriteKey(key) && doom.props[key as doom.PropName].conflict === "base"
 
 const ownValue = (view: doom.Doom, write: doom.Write): doom.Write => {
   if (write.base === undefined || !compareAndSet(write.prop)) return write

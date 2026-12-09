@@ -1,6 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
 import { placedOf, plain } from "./placed-of.js"
+import { boundsBack } from "./bounds-back.js"
+import { goneLink, strayEntries } from "./stray-entries.js"
 
 export const rules = {
   "never-throws": "Nothing throws.",
@@ -15,6 +17,7 @@ export const rules = {
   "undo-redo": "Undo then redo returns the same deck, except a redo that skips a move into a layer someone deleted.",
   "reload-keeps": "A reload never changes the deck.",
   "run-undo-own": "A run's undo changes only what that run wrote.",
+  "links-held": "No layer on the deck names a saved block's version that the deck does not hold.",
   "undo-restores":
     "An accepted undo puts every layer the edit touched back as it was before the edit, except what someone else changed since.",
   "run-undo-restores":
@@ -130,6 +133,10 @@ export function* strayChanges(before: doom.Doom, after: doom.Doom, written: Read
     const moved = written.has(`${node}/parent`)
     for (const prop of new Set([...Object.keys(was), ...Object.keys(now)])) {
       if (prop === "rev" || prop === "id" || written.has(`${node}/${prop}`)) continue
+      if (prop === "definitions") {
+        yield* strayEntries(node, was[prop], now[prop], written)
+        continue
+      }
       if (cellDiff(node, prop, was[prop], now[prop], moved) !== undefined)
         yield {
           node,
@@ -224,31 +231,11 @@ export function* unrestoredAll(made: Made, pressed: doom.Doom, after: doom.Doom)
         })
         continue
       }
-      const differs = cellDiff(node, prop, back(prop) ? was[prop] : then[prop], now[prop], frames.size > 1)
+      const wanted = back(prop) ? was[prop] : then[prop]
+      if (prop === "origin" && now[prop] === undefined && goneLink(after, wanted)) continue
+      const differs = cellDiff(node, prop, wanted, now[prop], frames.size > 1)
       if (differs !== undefined) yield differs
     }
-  }
-}
-
-type Fields = Record<string, unknown>
-
-function* boundsBack(
-  node: doom.NodeId,
-  was: Fields,
-  then: Fields,
-  now: Fields,
-  restores: (field: string) => boolean,
-): Generator<Miss> {
-  const bound = (value: unknown) => (value ?? {}) as Fields
-  const [before, pressed, after] = [bound(was.bound), bound(then.bound), bound(now.bound)]
-  for (const field of new Set([...Object.keys(before), ...Object.keys(pressed), ...Object.keys(after)])) {
-    const wanted = (restores(field) ? before : pressed)[field]
-    if (!doom.sameValue(wanted ?? null, after[field] ?? null))
-      yield {
-        node,
-        field: `bound.${field}`,
-        detail: `${node}/bound.${field}: ${JSON.stringify(after[field] ?? null)}, was ${JSON.stringify(wanted ?? null)}`,
-      }
   }
 }
 
@@ -321,6 +308,7 @@ export function* runUnrestoredAll(
         yield { ...differs, detail: `${name} not put back: ${differs.detail}` }
       continue
     }
+    if (cell.key === "origin" && now?.origin === undefined && goneLink(after, cell.value)) continue
     const elsewhere = left.has(node) || parentId(pressed, node) !== parentId(after, node) || theirs(node, "parent")
     const differs = cellDiff(node, cell.key, cell.value, now?.[cell.key], elsewhere)
     if (differs !== undefined) yield { ...differs, detail: `${name} not put back: ${differs.detail}` }

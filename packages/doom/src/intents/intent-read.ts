@@ -42,7 +42,7 @@ import {
   words,
   wrongForm,
 } from "../model/index.js"
-import type { Refusal } from "../model/index.js"
+import type { DeckDefinitions, Refusal } from "../model/index.js"
 import { textStyleNames } from "../model/index.js"
 import { type Theme, readTheme } from "../model/index.js"
 import { pathLimit, readPathData } from "../model/index.js"
@@ -89,6 +89,11 @@ export type Intent =
       readonly box?: { readonly x: Px; readonly y: Px; readonly w?: Px; readonly h?: Px }
     }
   | { readonly op: "rebuild"; readonly target: NodeId; readonly base: TreeNode; readonly next: TreeNode }
+  | {
+      readonly op: "define"
+      readonly entries: Readonly<Record<string, DeckDefinitions[string] | null>>
+      readonly follow?: readonly { readonly target: NodeId; readonly base: TreeNode; readonly next: TreeNode }[]
+    }
   | ({
       readonly op: "move"
       readonly parent?: NodeId

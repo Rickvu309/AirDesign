@@ -3,7 +3,7 @@ import type { DoomDeck } from "@airdesign/live"
 import { toast } from "@/components/ui/toast"
 import { refusalCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { blockName, detachedBlocks } from "./block-link"
+import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
 import { tellDetach, type DetachTell } from "./detach-told"
 
 export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
@@ -38,6 +38,16 @@ export function toldDeck(
     shown = null
     detach.hide()
   }
+  const turnedOver = (turn: () => ReturnType<DoomDeck["undo"]>, changed: string) => {
+    hide()
+    const before = deck.view()
+    const turned = turn()
+    if (!turned.ok && turned.reason === "refused") told(turned.refused)
+    if (!turned.ok && turned.reason === "changed") tell(changed)
+    const [name] = turned.ok ? unlinkedBlocks(before, deck.view()) : []
+    if (name !== undefined) detach.unlinked?.(name)
+    return turned
+  }
   const wrapped: DoomDeck = {
     ...deck,
     push(writes, options) {
@@ -61,18 +71,10 @@ export function toldDeck(
       return pushed
     },
     undo() {
-      hide()
-      const turned = deck.undo()
-      if (!turned.ok && turned.reason === "refused") told(turned.refused)
-      if (!turned.ok && turned.reason === "changed") tell(refusalCopy.undoChanged)
-      return turned
+      return turnedOver(() => deck.undo(), refusalCopy.undoChanged)
     },
     redo() {
-      hide()
-      const turned = deck.redo()
-      if (!turned.ok && turned.reason === "refused") told(turned.refused)
-      if (!turned.ok && turned.reason === "changed") tell(refusalCopy.redoChanged)
-      return turned
+      return turnedOver(() => deck.redo(), refusalCopy.redoChanged)
     },
   }
   return wrapped

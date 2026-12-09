@@ -78,6 +78,12 @@ it("names the block a selection is inside, and none for a plain layer or a mixed
   expect(selectionBlock(view, [bar, other])).toBe("Stacked column")
   expect(selectionBlock(view, [plain])).toBeUndefined()
   expect(selectionBlock(view, [bar, plain])).toBeUndefined()
+  const node = view.nodes.get(chart)!
+  const saved = new Map(view.nodes).set(chart, {
+    ...node,
+    origin: { block: "deck/feature-card", v: 2, props: {} },
+  } as doom.Node)
+  expect(selectionBlock({ ...view, nodes: saved }, [bar])).toBe("Feature card")
 })
 
 it("tells a detach once, by the block's name, and its Undo relinks the block", async () => {
@@ -112,4 +118,40 @@ it("tells nothing when the whole block moves, is deleted, or a layer outside it 
   client.push([{ node: plain, prop: "opacity", value: 0.5 }])
   client.push([{ node: chart, prop: "parent", value: null }])
   expect(shown).toEqual([])
+})
+
+it("tells once, by the block's name, when an undo brings a block back after its saved version went", async () => {
+  const card = { definition: "deck/card", kind: "block", v: 1, props: {}, root: { type: "frame", name: "Card" } }
+  const saved = id("k:1")
+  const remote = memoryDoomRemote({
+    ...start,
+    writes: [
+      ...start.writes,
+      { node: deckNode, prop: "definitions.deck/card@1" as never, value: card },
+      ...layer(saved, "frame", slide, 500),
+      { node: saved, prop: "origin", value: { block: "deck/card", v: 1, props: {} } },
+    ],
+  })
+  const made = await createDoomDeck(remote, crypto.randomUUID(), {
+    storage: memoryStorage(),
+    pause: () => Promise.resolve(),
+  })
+  if (!made.ok) throw new Error(JSON.stringify(made))
+  const unlinked: string[] = []
+  const tell = { show: () => undefined, hide: () => undefined, unlinked: (name: string) => void unlinked.push(name) }
+  const client = toldDeck(made.deck, () => undefined, tell)
+  client.push([{ node: saved, prop: "parent", value: null }])
+  expect(await client.sync()).toEqual({ ok: true })
+  const author = { kind: "agent", id: "agent", run: "r" } as const
+  const writes = [{ node: deckNode, prop: "definitions.deck/card@1" as never, value: null }]
+  expect(
+    await remote.edit({ deck: client.deck, edit: { once: "remove", author, phase: "start", writes } }),
+  ).toMatchObject({
+    ok: true,
+  })
+  await client.catchUp()
+  client.undo()
+  expect(doom.onDeck(client.view().nodes, saved)).toBe(true)
+  expect(doom.propOf(client.view().nodes.get(saved), "origin")).toBeUndefined()
+  expect(unlinked).toEqual(["Card"])
 })

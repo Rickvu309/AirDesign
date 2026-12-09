@@ -6,6 +6,8 @@ import {
   deckParts,
   definitionLimits,
   duplicateWrites,
+  emptyDoom,
+  liveClone,
   pasteWrites,
   isRefusal,
   nodeId,
@@ -20,7 +22,7 @@ import { noPlaceholders, redactDeck } from "../redact/index.js"
 import { seededDraw, testVocabulary } from "../testing/placeholder-vocabulary.js"
 import { rules } from "../testing/problem-rules.js"
 import { changingWrites, foldToJson } from "../model/index.js"
-import { applyDefining, invert } from "../testing/index.js"
+import { invert } from "../testing/index.js"
 import { box, create, ids, land, once, person, sampleDeck } from "../testing/sample-deck.js"
 
 const wire = (value: unknown): unknown => JSON.parse(JSON.stringify(value))
@@ -46,13 +48,13 @@ const define = (entry: string, value: unknown): Write => ({
 const origin = (block: string, v?: number) => ({ block, ...(v === undefined ? {} : { v }), props: { title: "Q3" } })
 
 function defining(doom: Doom, writes: readonly Write[]): Doom {
-  const landed = applyDefining(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
+  const landed = applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
   if (isRefusal(landed)) throw new Error(`refused ${JSON.stringify(landed)}`)
   return landed
 }
 
 const tryDefining = (doom: Doom, writes: readonly Write[]) =>
-  applyDefining(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
+  applyEdit(doom, { once: once(), author: person, writes, rev: rev(doom.rev + 1) })
 
 const block = nodeId("t:20")
 const placed = (v?: number): Write[] =>
@@ -65,17 +67,17 @@ const placed = (v?: number): Write[] =>
   )
 
 describe("a deck that carries its own definitions", () => {
-  it("refuses a definition write from every product path, and takes it only through the test door", () => {
+  it("takes a definition write on the deck layer, through the same edit every path lands, and refuses one on any other layer", () => {
     const doom = sampleDeck()
-    const refused = applyEdit(doom, {
-      once: once(),
-      author: person,
-      writes: [define("deck/card@1", card())],
-      rev: rev(doom.rev + 1),
-    })
-    expect(refused).toMatchObject({ refused: "shape", node: ids.deck, prop: "definitions.deck/card@1" })
     const held = defining(doom, [define("deck/card@1", card())])
     expect(held.nodes.get(ids.deck)).toMatchObject({ definitions: { "deck/card@1": card() } })
+    const elsewhere = applyEdit(doom, {
+      once: once(),
+      author: person,
+      writes: [{ node: ids.slide, prop: "definitions.deck/card@1" as never, value: card() }],
+      rev: rev(doom.rev + 1),
+    })
+    expect(elsewhere).toMatchObject({ refused: "shape", node: ids.slide, prop: "definitions.deck/card@1" })
   })
 
   it("reads a stored map and a block's pinned version back through JSON exactly", () => {
@@ -125,16 +127,14 @@ describe("a deck that carries its own definitions", () => {
     expect(tryDefining(doom, [define("deck/card@1", card(1, "Other"))])).toMatchObject({ refused: "stale" })
   })
 
-  it("refuses a block that names a definition the deck does not hold", () => {
+  it("lands a block naming a definition the deck does not hold as plain layers, new or already placed", () => {
     const doom = defining(sampleDeck(), [define("deck/card@1", card())])
-    expect(applyEdit(doom, { once: once(), author: person, writes: placed(2), rev: rev(doom.rev + 1) })).toMatchObject({
-      refused: "missing",
-      node: block,
-      prop: "origin",
-    })
-    expect(
-      isRefusal(applyEdit(doom, { once: once(), author: person, writes: placed(1), rev: rev(doom.rev + 1) })),
-    ).toBe(false)
+    const plain = applyEdit(doom, { once: once(), author: person, writes: placed(2), rev: rev(doom.rev + 1) })
+    if (isRefusal(plain)) throw new Error(JSON.stringify(plain))
+    expect(plain.nodes.get(block)).not.toHaveProperty("origin")
+    const linked = defining(doom, placed(1))
+    const renamed = defining(linked, [{ node: block, prop: "origin", value: origin("deck/card", 2) }])
+    expect(renamed.nodes.get(block)).not.toHaveProperty("origin")
   })
 
   it("refuses a version on any block but a deck's own, so no product write stores one, and still opens a deck holding one", () => {
@@ -158,12 +158,14 @@ describe("a deck that carries its own definitions", () => {
     expect(readFold(stored)).toBeUndefined()
   })
 
-  it("never removes a definition a block names, even a deleted block, and removes one nobody names", () => {
+  it("never removes a definition a block on the deck names, lets go of one only a deleted block names, and removes one nobody names", () => {
     const start = sampleDeck()
     const held = land(defining(start, [define("deck/card@1", card()), define("deck/card@2", card(2))]), placed(1))
-    const gone = land(held, [{ node: block, prop: "parent", value: null }])
-    const kept = defining(gone, [define("deck/card@1", null), define("deck/card@2", null)])
+    const kept = defining(held, [define("deck/card@1", null), define("deck/card@2", null)])
     expect(Object.keys(propOf(kept.nodes.get(ids.deck), "definitions") ?? {})).toEqual(["deck/card@1"])
+    const gone = land(held, [{ node: block, prop: "parent", value: null }])
+    const freed = defining(gone, [define("deck/card@1", null), define("deck/card@2", null)])
+    expect(propOf(freed.nodes.get(ids.deck), "definitions")).toBeUndefined()
     const bare = defining(defining(start, [define("deck/card@2", card(2))]), [define("deck/card@2", null)])
     expect(bare.nodes.get(ids.deck)).not.toHaveProperty("definitions")
     const { rev: _was, ...before } = start.nodes.get(ids.deck)!
@@ -174,7 +176,7 @@ describe("a deck that carries its own definitions", () => {
   it("undoes an added definition exactly, and keeps it when a block placed since names it", () => {
     const start = sampleDeck()
     const added = { once: once(), author: person, writes: [define("deck/card@1", card())], rev: rev(start.rev + 1) }
-    const after = applyDefining(start, added) as Doom
+    const after = applyEdit(start, added) as Doom
     const back = defining(after, invert(start, after, added))
     const { rev: _was, ...before } = start.nodes.get(ids.deck)!
     const { rev: _now, ...restored } = back.nodes.get(ids.deck)!
@@ -279,6 +281,14 @@ describe("what a deck's definitions change in its views and templates", () => {
     const { definitions: _held, ...rest } = deck as typeof deck & { definitions?: unknown }
     return { ...fold, nodes: new Map(fold.nodes).set(ids.deck, rest as never) }
   }
+
+  it("duplicates a deck with its definitions and its blocks still linked to them", () => {
+    const deck = defining(defining(sampleDeck(), [define("deck/card@1", card())]), placed(1))
+    const copy = applyEdit(emptyDoom, { ...liveClone(deck), rev: rev(1) })
+    if (isRefusal(copy)) throw new Error(JSON.stringify(copy))
+    expect(propOf(copy.nodes.get(ids.deck), "definitions")).toEqual({ "deck/card@1": card() })
+    expect(propOf(copy.nodes.get(block), "origin")).toEqual(origin("deck/card", 1))
+  })
 
   it("paints every slide exactly as the same deck without them, so canvas, present, exports and the chat view agree", () => {
     const fold = holding()

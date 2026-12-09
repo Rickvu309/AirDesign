@@ -25,6 +25,10 @@ For an exhibit that accepts `source`, set it to the dataset, publication or anal
 
 {{needs}}
 
+## Your own blocks
+
+When one design repeats, such as a card on five slides, save it once with `define({ name, target, slots })` in `airdesign_execute`: `target` is the frame you designed, its layers named once in each frame, and the deck keeps it as `deck/<name>`, its name in lower-case letters, digits and dashes. `slots` names what changes each time it is placed, each a layer inside `target`: `{ title, body, icon }` takes a text layer's words, an icon layer's icon or a picture layer's picture; `{ tone: { color: frame } }` takes a layer's fill colour; `{ cards: { rows: [card1, card2], key: "title" } }` repeats rows, with each field marked inside the first row. A slot holds plain words in one paragraph. The answer lists the `props` to place it with: `insert({ kind: "block", block: "deck/<name>", parent, box?, ...props })`. To change the design, edit the layers and save again under the same name: placed blocks follow in that call, as many as one save redraws, keep the edits made inside them, and undo with it; `kept` names any that stay, and `define({ name })` moves them. `get()` lists the deck's own blocks in `definitions`. A deck holds 64; a save drops older versions no block uses, and `define({ name, remove: true })` removes a block no layer uses.
+
 ## Kit pieces
 
 Pieces are editable layers, not deck templates: `const [piece] = copy({ from: "kit/<piece>", parent: slide })`, with `box: { x, y }` to place it. For a published deck template, read `execute`. The size is in pixels for the House theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.

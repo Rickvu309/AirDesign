@@ -8,6 +8,7 @@ const shownFor = 6000
 export type DetachTell = {
   readonly show: (name: string, onUndo: () => void) => void
   readonly hide: () => void
+  readonly unlinked?: (name: string) => void
 }
 
 export const tellDetach: DetachTell = {
@@ -30,5 +31,17 @@ export const tellDetach: DetachTell = {
   },
   hide() {
     toast.dismiss(detachNotice)
+  },
+  unlinked(name) {
+    toast.custom(
+      () => (
+        <div className="flex justify-center">
+          <div className="pointer-events-auto w-max max-w-full shrink-0">
+            <ActionPill text={blockCopy.unlinked(name)} />
+          </div>
+        </div>
+      ),
+      { id: detachNotice, duration: shownFor, unstyled: true, style: { left: 0, right: 0, pointerEvents: "none" } },
+    )
   },
 }

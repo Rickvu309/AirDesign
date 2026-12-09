@@ -1,13 +1,14 @@
 import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
-import { applyDefining, invert, placement, starts } from "@airdesign/doom/testing"
+import { invert, invertRun, placement, starts } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../tooling/specs/check-specs.mjs"
 import { dumpTopics } from "./spec-dump.js"
 import { edgesBySource, parseListDot } from "./spec-graph.js"
 
-const tabA: doom.Author = { kind: "person", id: "tab-a" }
+const tabA: doom.Author = { kind: "agent", id: "tab-a", run: "a" }
 const tabB: doom.Author = { kind: "person", id: "tab-b" }
+const person: doom.Author = { kind: "person", id: "person" }
 const [deck, row, slide] = [doom.nodeId("deck:1"), doom.nodeId("row:1"), doom.nodeId("slide:1")] as const
 const at = (id: doom.NodeId) => ({ id, at: doom.orderKeyBetween(null, null) })
 const paint = (v: number) => [
@@ -47,7 +48,7 @@ let minted = 0
 const by = { mint: () => doom.nodeId(`n:${String((minted += 1))}`), placement, starts }
 
 function landed(fold: doom.Doom, author: doom.Author, once: string, writes: readonly doom.Write[]) {
-  return applyDefining(fold, { author, once, writes, rev: doom.rev(fold.rev + 1) })
+  return doom.applyEdit(fold, { author, once, writes, rev: doom.rev(fold.rev + 1) })
 }
 
 function must(fold: doom.Doom | doom.Refusal): doom.Doom {
@@ -77,7 +78,7 @@ it("replays every order of a definition replace, another tab's prop change, offl
   if (start === undefined) throw new Error("no start state")
 
   const opened = must(
-    landed(doom.emptyDoom, tabA, "start", [
+    landed(doom.emptyDoom, person, "start", [
       { node: deck, prop: "type", value: "deck" },
       { node: deck, prop: "theme", value: (await import("@airdesign/doom/testing")).testTheme },
       { node: deck, prop: "size", value: { w: 1920, h: 1080 } },
@@ -89,7 +90,7 @@ it("replays every order of a definition replace, another tab's prop change, offl
     ]),
   )
   const placed = must(
-    landed(opened, tabA, "place", compiled(opened, { op: "paste", piece: drawn(1, "Q3"), parent: slide })),
+    landed(opened, person, "place", compiled(opened, { op: "paste", piece: drawn(1, "Q3"), parent: slide })),
   )
   const block = doom.childrenOf(placed, slide).at(-1)!.id
   const titleLayer = doom.childrenOf(placed, block)[0]!.id
@@ -99,6 +100,7 @@ it("replays every order of a definition replace, another tab's prop change, offl
     readonly a?: Pending | undefined
     readonly b?: Pending | undefined
     readonly replaced?: { readonly before: doom.Doom; readonly step: doom.Landed }
+    readonly undo?: "edit" | "run" | undefined
   }
 
   const seen = new Set<string>()
@@ -107,17 +109,23 @@ it("replays every order of a definition replace, another tab's prop change, offl
       seen.add(`${edge.from}:${edge.action}:${edge.to}`)
       const next = graph.states.get(edge.to)
       if (next === undefined) throw new Error("missing target state")
+      for (const way of edge.action === "UndoReplace" ? (["edit", "run"] as const) : [world.undo])
+        follow(edge, next, { ...world, undo: way })
+    }
+  }
+  function follow(edge: { action: string; to: string }, next: Record<string, unknown>, world: World) {
+    {
       const { server } = world
       let after: World = world
       const origin = doom.propOf(server.nodes.get(block), "origin")!
       const title = String(origin.props.title)
       if (edge.action === "ReplaceDefinition") {
-        const holding = must(landed(server, tabA, "hold", [defining(2)]))
+        const holding = must(landed(server, person, "hold", [defining(2)]))
         const redraw = compiled(holding, { op: "rebuild", target: block, base: drawn(1, title), next: drawn(2, title) })
         after = { ...world, a: { once: `replace-${edge.to}`, writes: [defining(2), ...redraw] } }
       } else if (edge.action === "SendReplace") {
-        const step = { ...world.a!, author: tabA, rev: doom.rev(server.rev + 1) }
-        const sent = applyDefining(server, step)
+        const step = { ...world.a!, author: tabA, phase: "start" as const, rev: doom.rev(server.rev + 1) }
+        const sent = doom.applyEdit(server, step)
         if (next.a === "idle") {
           expect(sent, edge.action).toMatchObject({ refused: "stale" })
           after = { server, b: world.b }
@@ -134,9 +142,19 @@ it("replays every order of a definition replace, another tab's prop change, offl
         } else after = { ...world, server: must(sent), b: undefined }
       } else if (edge.action === "UndoReplace") {
         const { before, step } = world.replaced!
-        after = { ...world, a: { once: `undo-${edge.to}`, writes: invert(before, server, step) } }
+        const writes =
+          world.undo === "run"
+            ? invertRun(server, [{ ...step, replaced: doom.replacedBy(before, step) }]).writes
+            : invert(before, server, step)
+        after = { ...world, a: { once: `undo-${edge.to}`, writes } }
       } else if (edge.action === "SendUndo") {
-        const sent = landed(server, tabA, world.a!.once, world.a!.writes)
+        const sent = doom.applyEdit(server, {
+          author: person,
+          once: world.a!.once,
+          writes: world.a!.writes,
+          ...(world.undo === "run" ? { runUndo: { run: "a", undone: true } } : {}),
+          rev: doom.rev(server.rev + 1),
+        })
         if (next.a === "replaced") {
           expect(sent, edge.action).toMatchObject({ refused: "stale" })
           after = { ...world, a: undefined }

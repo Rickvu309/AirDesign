@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
 import { placementRules, startRules, variablesOf } from "@airdesign/taste"
 import { blockRoots, intentWrites, placedPiece, rebuilt, recolour, restyle, skippedBlock } from "./blocks.js"
+import { holdsSaved, savedStep } from "./saved-blocks.js"
 import { card, deckName, deckNode, frame, layers, placed, slide, title, under, words } from "./deck.js"
 import { marked, type Ledger, type Marks } from "./ledger.js"
 import { handsOf, isShown, type Finding, type Hand, type Made, type Tracked } from "./rules.js"
@@ -381,6 +382,13 @@ export function agentOf(schedule: Schedule, server: DoomRemote, ledger: Ledger) 
 
   function blockCall(fold: doom.Doom, kind: number, choice: number, by: CallBy): Called {
     const roots = blockRoots(fold).filter((root) => isShown(fold, root))
+    if (choice % 5 >= 3 && (kind === 2 || holdsSaved(fold) || roots.length === 0)) {
+      const step = savedStep(fold, kind, choice, doom.childrenOf(fold, slide).length >= slideLimit)
+      const call = typeof step.intents === "string" ? step.intents : called(fold, step.intents, by, -1)
+      schedule.note(`  agent ${step.operation}${typeof call === "string" ? ` (${call})` : ""}`)
+      if (typeof call !== "string") schedule.count(step.counted)
+      return call
+    }
     const root = pick(roots, choice)
     if (kind === 2 || root === undefined) {
       if (doom.childrenOf(fold, slide).length >= slideLimit) return "slide full"

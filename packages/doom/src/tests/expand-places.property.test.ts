@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { type Definition, deckParts, expand, isInstanceFault, type Layer } from "../index.js"
 import type { TreeNode } from "../history/index.js"
 import { type Doom, type NodeId, type Write, applyEdit, isRefusal, rev } from "../index.js"
-import { agentDeck, applyDefining, compiled, minter } from "../testing/index.js"
+import { agentDeck, compiled, minter } from "../testing/index.js"
 import { ids } from "../testing/sample-deck.js"
 
 type Raw = Readonly<Record<string, unknown>>
@@ -149,18 +149,18 @@ function tree(layer: Layer, origin?: unknown): TreeNode {
 }
 
 let edits = 0
-const land = (doom: Doom, writes: readonly Write[], defines = false) => {
+const land = (doom: Doom, writes: readonly Write[]) => {
   const landed = {
     once: `e${String((edits += 1))}`,
     author: { kind: "person" as const, id: "p" },
     rev: rev(doom.rev + 1),
     writes,
   }
-  return defines ? applyDefining(doom, landed) : applyEdit(doom, landed)
+  return applyEdit(doom, landed)
 }
 
 function placed(raw: Raw, layer: Layer, props: Raw): { readonly doom: Doom; readonly root: NodeId } {
-  const held = land(agentDeck(), [{ node: ids.deck, prop: `definitions.${entry}` as never, value: raw }], true)
+  const held = land(agentDeck(), [{ node: ids.deck, prop: `definitions.${entry}` as never, value: raw }])
   if (isRefusal(held)) throw new Error(`the deck did not take the definition: ${JSON.stringify(held)}`)
   const writes: Write[] = []
   const mint = minter("placed")

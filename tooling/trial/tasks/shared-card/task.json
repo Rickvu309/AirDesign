@@ -1,0 +1,30 @@
+{
+  "name": "shared-card",
+  "prompt": "In AirDesign, make a new deck of exactly five slides, one for each of our offices in this order: London, Paris, Berlin, Madrid, Rome. On each slide put one card: a frame whose title is the city and whose body is its headcount: London 120 people, Paris 85 people, Berlin 60 people, Madrid 40 people, Rome 25 people. All five cards share one design that you choose. When the five slides are done, change the card design once more: every card gets a dark blue background, the theme's accent1, with its words in the theme's background colour so they stay readable. Finish the run when the deck is done.",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    { "name": "deck read over MCP", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" read" },
+    { "name": "one deck", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one deck\"" },
+    { "name": "five slides", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"five slides\"" },
+    { "name": "a card on each slide", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"a card on each slide\"" },
+    {
+      "name": "the change reached all five",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"the change reached all five\""
+    },
+    { "name": "one saved design", "run": "node \"$TRIAL_TASK_DIR/deck.ts\" \"one saved design\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "toolCalls",
+  "stepMinutes": 25,
+  "agent": {
+    "runner": "claude",
+    "model": "haiku",
+    "minutes": 15,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1.5", "--max-turns", "60"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}

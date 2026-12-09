@@ -101,14 +101,14 @@ describe("the operations a script holds", () => {
     expect(scriptFunctions.filter((name, at) => scriptFunctions.indexOf(name) !== at)).toEqual([])
   })
 
-  it("step only paste and rebuild, and send every other intent through edit's checks", async () => {
+  it("step only paste, rebuild and define, and send every other intent through edit's checks", async () => {
     const { deck, host } = agent()
     const opened = await host.open(await deck())
     if (!opened.ok) throw new Error("the deck opens")
     const slide = doom.slidesOf(opened.fold)[0]!.id
     const at = contextOf(newPlan(opened, host, "once", { id: "contract" }, undefined, new Set()), 1, "move")
     await expect(at.step({ op: "remove", targets: [slide] } as never)).rejects.toThrow(
-      "move sent a remove intent to step, which takes only paste and rebuild: send it through edit",
+      "move sent a remove intent to step, which takes only paste, rebuild and define: send it through edit",
     )
   })
 })
@@ -136,6 +136,7 @@ function stoppingDeck(): OperationContext {
     step: stop,
     refuse: stop,
     detached: stop,
+    guarded: stop,
     screenshot: stop,
     laid: stop,
     fetches: true,

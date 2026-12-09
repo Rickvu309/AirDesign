@@ -20,11 +20,11 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
   let minted = 0
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
-  const execute = async (script: string, deck?: string) => {
+  const execute = async (script: string, deck?: string, runId?: string) => {
     session.once = `call${String((calls += 1))}`
     const { ok, fields } = await callTool(
       "airdesign_execute",
-      { script, ...(deck === undefined ? {} : { deck }) },
+      { script, ...(deck === undefined ? {} : { deck }), ...(runId === undefined ? {} : { runId }) },
       session,
       host,
     )
@@ -33,6 +33,10 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
   return {
     decks: decks.decks,
     readGuide: (name: string) => callTool("airdesign_read_skill", { name }, session, host),
+    undoRun: async (deck: string, runId: string) => {
+      session.once = `call${String((calls += 1))}`
+      return callTool("airdesign_undo_run", { deck, runId }, session, host)
+    },
     execute,
     made: async () => {
       const { ok, fields } = await execute("createDeck()")

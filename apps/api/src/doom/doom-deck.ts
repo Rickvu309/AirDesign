@@ -2,6 +2,7 @@ import { isSlideFormat, readDeckId, type DeckId, type DoomRefusal, type SlideFor
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
+import { definitionRefused } from "@airdesign/agent"
 import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from "../platform/pool.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
@@ -208,6 +209,9 @@ export async function editDoom(
     if (!still(part)) return refusal("stale")
     const read = doom.readEdit(parsed.edit, part)
     if (doom.isRefusal(read)) return editRefusal(read)
+    const unsafe = definitionRefused(part, read.writes)
+    if (unsafe !== undefined)
+      return editRefusal({ refused: "shape", prop: unsafe.field as doom.WriteKey, field: unsafe.note })
     const landed = { ...read, rev: doom.rev(part.rev + 1) }
     const landing = doom.landEdit(part, landed, {
       accepting: true,
