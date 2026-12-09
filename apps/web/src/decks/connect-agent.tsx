@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import {
   addStepOf,
+  allowStepOf,
   promptStepOf,
   connectAgentCopy,
   connectChoices,
@@ -173,7 +174,7 @@ function Steps({ way, address }: { way: ConnectWay; address: string }) {
         <Step index={1} title={run.title}>
           <Copied key={way.id} text={run.text} label={run.label} look={way.kind} />
         </Step>
-        <Step index={2} title={connectAgentCopy.allowStep}>
+        <Step index={2} title={allowStepOf(way.name)}>
           <p className={hint}>{way.allow}</p>
         </Step>
       </ol>

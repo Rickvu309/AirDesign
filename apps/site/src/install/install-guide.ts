@@ -22,12 +22,12 @@ export function installStepsOf(appOrigin: string): {
     steps: [
       {
         name: "Claude Code",
-        note: "Run both lines in your terminal. The second opens your browser to sign in. If Claude Code is already open, restart it to use AirDesign.",
+        note: "Run both lines in your terminal. The second opens your browser, where you allow Claude Code. Restart Claude Code if it is already open.",
         lines: installLinesOf("claude-code", address),
       },
       {
         name: "Codex",
-        note: "Run this line in your terminal. Your browser opens to sign in.",
+        note: "Run this line in your terminal. Your browser opens, where you allow Codex.",
         lines: installLinesOf("codex", address),
       },
       {
@@ -37,7 +37,7 @@ export function installStepsOf(appOrigin: string): {
       },
       {
         name: "Any other agent",
-        note: "Add the address as a remote MCP server, then sign in when your browser opens.",
+        note: "Add the address as a remote MCP server, then allow your agent when your browser opens.",
         lines: [],
       },
     ],
