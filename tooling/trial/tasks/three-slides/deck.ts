@@ -57,7 +57,17 @@ export const facts: Readonly<Record<string, Fact>> = {
 
 export type Session = { readonly origin: string; readonly cookie: string }
 
-export const call = async ({ origin, cookie }: Session, name: string, args: Record<string, unknown>, id: number) => {
+export type ToolAnswer = {
+  readonly structuredContent?: Record<string, unknown>
+  readonly content?: readonly { readonly type: string; readonly data?: string; readonly mimeType?: string }[]
+}
+
+export const callTool = async (
+  { origin, cookie }: Session,
+  name: string,
+  args: Record<string, unknown>,
+  id: number,
+): Promise<ToolAnswer> => {
   const response = await fetch(`${origin}/mcp`, {
     method: "POST",
     headers: {
@@ -75,11 +85,14 @@ export const call = async ({ origin, cookie }: Session, name: string, args: Reco
         .split("\n")
         .find((line) => line.startsWith("data: "))
         ?.slice(6) ?? "{}")
-  const answer = (JSON.parse(body) as { result?: { structuredContent?: Record<string, unknown> } }).result
-    ?.structuredContent
-  if (answer?.["ok"] !== true) throw new Error(`${name} answered ${response.status}: ${text.slice(0, 300)}`)
-  return answer
+  const result = (JSON.parse(body) as { result?: ToolAnswer }).result
+  if (result?.structuredContent?.["ok"] !== true)
+    throw new Error(`${name} answered ${response.status}: ${text.slice(0, 300)}`)
+  return result
 }
+
+export const call = async (session: Session, name: string, args: Record<string, unknown>, id: number) =>
+  (await callTool(session, name, args, id)).structuredContent!
 
 export const readDeck = async (session: Session): Promise<DeckRead> => {
   const state = await call(session, "airdesign_get_app_state", {}, 1)

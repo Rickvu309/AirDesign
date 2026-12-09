@@ -4,10 +4,12 @@ import { parseArgs } from "node:util"
 import type { Clock } from "./attempt.ts"
 import { stopLeftScopes } from "./exec.ts"
 import { formatTally } from "./format.ts"
-import { physical } from "./runner.ts"
+import { judgedRound, judgeModels, keepRound, roundOf, runJudge, scoreFolder, scoreLine, type Ask } from "./judge.ts"
+import { askWith } from "./judge-ask.ts"
+import { physical, runners } from "./runner.ts"
 import { removeLeftFolders } from "./scratch.ts"
 import { tally, type Tally } from "./tally.ts"
-import { loadTask, pickArms, SetupError } from "./task.ts"
+import { loadTask, pickArms, SetupError, type Task } from "./task.ts"
 import {
   checkFolder,
   lockFolder,
@@ -23,7 +25,12 @@ import {
 
 export type Io = { readonly out: (text: string) => void; readonly err: (text: string) => void }
 
-export type CliOptions = { readonly cwd?: string; readonly now?: Clock; readonly wiped?: readonly string[] }
+export type CliOptions = {
+  readonly cwd?: string
+  readonly now?: Clock
+  readonly wiped?: readonly string[]
+  readonly ask?: (task: Task) => Ask
+}
 
 const wipedOnReboot = ["/tmp", "/var/tmp", "/dev/shm"]
 
@@ -33,6 +40,8 @@ commands:
   run <task.json> --arms a,b [--runs n]    run each arm n times (default 5), alternating a b b a, and test the difference
   noise <task.json> --arm a [--runs n]     run one arm 2n times as two halves and test it against itself
   show <folder>                            tally a finished or stopped trial folder again, without running agents
+  judge <folder> --cap <usd>               ask two judge models in both orders which exhibit lands its claim better:
+                                           one arm against --refs <dir>/<brief>.png, or the second arm against the first
 
 A task file is code: trial runs its setup, checks, judge and agent command as you.
 
@@ -41,6 +50,10 @@ options:
   --retries <n>        reruns of a void run before giving up on it (default 2)
   --retry-wait <s>     seconds before a rerun, times the try number (default 30)
   --dry-run            print the plan and write nothing
+  --briefs a,b         run only these briefs of a task that has briefs
+  --cap <usd>          judge: the most it may spend on judges, its ledger included; it stops before a call would pass it
+  --refs <dir>         judge: a folder of reference pictures named <brief>.png, kept outside the repository
+  --dry                judge: write the pairs and print the planned calls and cost, asking no model
   --json               machine-readable output
 
 exit: 0 done, 1 something to act on (runs missing, a stopped trial, an arm that differs from itself), 2 usage or setup error`
@@ -57,6 +70,10 @@ const parse = (args: readonly string[]) =>
       retries: { type: "string", default: "2" },
       "retry-wait": { type: "string", default: "30" },
       "dry-run": { type: "boolean", default: false },
+      cap: { type: "string" },
+      refs: { type: "string" },
+      dry: { type: "boolean", default: false },
+      briefs: { type: "string" },
       json: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -72,6 +89,16 @@ const count = (value: string, flag: string, least: number): number => {
 const stamp = () => new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15)
 
 type Values = ReturnType<typeof parse>["values"]
+
+const pickBriefs = (task: Task, wanted: string | undefined): string[] => {
+  const all = Object.keys(task.briefs ?? {})
+  if (wanted === undefined) return all
+  const names = wanted.split(",").filter((name) => name !== "")
+  const unknown = names.filter((name) => !all.includes(name))
+  if (unknown.length > 0)
+    throw new SetupError(`no brief ${unknown.join(", ")} in ${task.file}; it has ${all.join(", ")}`)
+  return names
+}
 
 const tallied = (folder: string, plan: Plan): Tally => {
   const records = readRecords(folder)
@@ -126,12 +153,18 @@ const start = async (
   if (new Set(names).size !== names.length)
     throw new SetupError(`--arms names an arm twice; to measure an arm against itself use \`trial noise\``)
   const arms = pickArms(task, names)
-  const groups: Group[] =
+  const plain: Group[] =
     command === "run"
       ? arms.map((arm) => ({ label: arm.name, arm: arm.name }))
       : [1, 2].map((half) => ({ label: `${arms[0]!.name}-${half}`, arm: arms[0]!.name }))
+  const groups: Group[] =
+    task.briefs === undefined
+      ? plain
+      : pickBriefs(task, values.briefs).flatMap((brief) =>
+          plain.map((group) => ({ ...group, label: `${brief}-${group.label}`, brief })),
+        )
   const folder = path.resolve(cwd, values.out ?? path.join(".trial", `${task.name}-${stamp()}`))
-  const flag = command === "run" ? `--arms ${names.join(",")}` : `--arm ${names[0]}`
+  const flag = `${command === "run" ? `--arms ${names.join(",")}` : `--arm ${names[0]}`}${values.briefs === undefined ? "" : ` --briefs ${values.briefs}`}`
   const plan = makePlan(
     command,
     task,
@@ -183,12 +216,68 @@ const start = async (
   return exitFor(result, outcome.stopped !== undefined)
 }
 
+const judgedLines = (folder: string, plan: Plan): { lines: string[]; score?: unknown } => {
+  const round = judgedRound(folder)
+  if (round === undefined) return { lines: [] }
+  const score = scoreFolder(folder, plan, round, judgeModels)
+  return { lines: ["", scoreLine(score, round)], score }
+}
+
 const show = (target: string, values: Values, io: Io, cwd: string): number => {
   const folder = path.resolve(cwd, target)
   const plan = readPlan(folder)
   const result = tallied(folder, plan)
-  report(io, values.json, folder, plan, result, {}, [])
+  const judged = judgedLines(folder, plan)
+  report(
+    io,
+    values.json,
+    folder,
+    plan,
+    result,
+    judged.score === undefined ? {} : { judged: judged.score },
+    judged.lines,
+  )
   return exitFor(result, false)
+}
+
+const money = (usd: number) => `$${usd.toFixed(2)}`
+
+const judge = async (
+  target: string,
+  values: Values,
+  io: Io,
+  cwd: string,
+  ask: ((task: Task) => Ask) | undefined,
+): Promise<number> => {
+  const folder = path.resolve(cwd, target)
+  const plan = readPlan(folder)
+  const cap = Number(values.cap)
+  if (values.cap === undefined || !(cap > 0))
+    throw new SetupError("judge needs --cap <dollars>, the most it may spend on judges, such as --cap 25")
+  const round = roundOf(plan, values.refs === undefined ? undefined : path.resolve(cwd, values.refs))
+  const task = loadTask(plan.task)
+  const runner = runners[task.agent.runner]
+  if (runner === undefined) throw new SetupError(`no runner "${task.agent.runner}"`)
+  keepRound(folder, round)
+  const result = await runJudge(folder, round, {
+    cap,
+    dry: values.dry,
+    models: judgeModels,
+    ask: (ask ?? ((each: Task) => askWith(each, runner)))(task),
+    say: (line) => io.err(line),
+  })
+  const score = scoreFolder(folder, plan, round, judgeModels)
+  const lines = [
+    `${result.planned} judge calls planned, ${result.waiting} still to ask, about ${money(result.plannedUsd)}; ${money(result.spentUsd)} spent so far, cap ${money(cap)}`,
+    ...(values.dry
+      ? [`dry: wrote ${result.waiting} pairs under ${path.join(folder, "judge", "pairs")} and asked no model`]
+      : []),
+    ...(result.stopped === undefined ? [] : [result.stopped]),
+    scoreLine(score, round),
+  ]
+  if (values.json) io.out(JSON.stringify({ folder, judge: result, score }, null, 2))
+  else io.out(lines.join("\n"))
+  return result.stopped === undefined ? 0 : 1
 }
 
 const fail = (io: Io, json: boolean, message: string, withUsage: boolean): number => {
@@ -212,7 +301,12 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
     io.out(usage)
     return 0
   }
-  if (command === undefined || target === undefined || extra.length > 0 || !["run", "noise", "show"].includes(command))
+  if (
+    command === undefined ||
+    target === undefined ||
+    extra.length > 0 ||
+    !["run", "noise", "show", "judge"].includes(command)
+  )
     return fail(
       io,
       json,
@@ -227,6 +321,7 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
   if (left.length > 0) io.err(`trial: removed ${left.length} run folder(s) a killed trial left: ${left.join(", ")}`)
   try {
     if (command === "show") return show(target, values, io, cwd)
+    if (command === "judge") return await judge(target, values, io, cwd, options.ask)
     return await start(
       command as "run" | "noise",
       target,

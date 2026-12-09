@@ -1,0 +1,3 @@
+# A judge round asks both judge models in both orders, never passes its cap, and scores each brief by majority over its builds
+
+`trial judge` refuses to run without `--cap`, and before each call it adds that call's estimate to the ledger's total and stops if the sum would pass the cap. Each pair is written to a fresh folder as `A.png` and `B.png`, both framed on one ground, and asked once per model in each order. A pair's verdict sums its answers by the side each names. A reference brief counts when ours is picked or tied on most of its builds; an arms brief counts only when the second arm wins most of its builds, so a tie is no win. `--dry` writes the pairs and asks no model. `tooling/trial/src/judge.test.ts` holds it with a stand-in judge.

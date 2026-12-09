@@ -8,7 +8,7 @@ import { runners, type Runner } from "./runner.ts"
 import { SetupError, type Primary, type Task } from "./task.ts"
 import type { VoidReason } from "./transcript.ts"
 
-export type Group = { readonly label: string; readonly arm: string }
+export type Group = { readonly label: string; readonly arm: string; readonly brief?: string }
 
 export type Plan = {
   readonly kind: "run" | "noise"
@@ -49,6 +49,7 @@ export const order = (groups: readonly Group[], runs: number): Slot[] =>
       order: at + 1,
       group: group.label,
       arm: group.arm,
+      ...(group.brief === undefined ? {} : { brief: group.brief }),
       index: round + 1,
     }))
 

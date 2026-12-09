@@ -41,4 +41,21 @@ Each run gets a fresh private home under the system temp folder. It holds a copy
 
 ## Writing a task
 
-Copy the three-slide task. `pnpm trial run <task> --arms <a>,<b> --dry-run` names any field that is wrong and what it takes. Every command gets `TRIAL_TASK_DIR`, `TRIAL_WORKSPACE`, `TRIAL_ARM`, `TRIAL_SLOT`, `TRIAL_INDEX`, `TRIAL_ATTEMPT` and `TRIAL_HEAD_FILE`. A setup that builds from a commit writes that commit to `TRIAL_HEAD_FILE`. Once an arm is pinned, its setup also gets `TRIAL_COMMIT` and must build that commit. A run passes when the agent exits 0 and every check exits 0.
+Copy the three-slide task. `pnpm trial run <task> --arms <a>,<b> --dry-run` names any field that is wrong and what it takes. Every command gets `TRIAL_TASK_DIR`, `TRIAL_WORKSPACE`, `TRIAL_ARM`, `TRIAL_SLOT`, `TRIAL_INDEX`, `TRIAL_ATTEMPT` and `TRIAL_HEAD_FILE`, and a run of a brief gets `TRIAL_BRIEF`. A setup that builds from a commit writes that commit to `TRIAL_HEAD_FILE`. Once an arm is pinned, its setup also gets `TRIAL_COMMIT` and must build that commit. A run passes when the agent exits 0 and every check exits 0.
+
+## Exhibits and judges
+
+[tasks/exhibit](tasks/exhibit/task.json) asks the agent for one slide that lands a claim, as a top strategy firm's graphics team would build it. Each file in `tasks/exhibit/briefs` holds one brief: the claim and the data, as plain text. A task with `"briefs"` runs every arm on every brief, and `--briefs a,b` runs only those. The check reads only the slide list, takes a screenshot and keeps it as `slide.jpg` in the run's folder. Build each brief three times.
+
+```sh
+pnpm trial run tooling/trial/tasks/exhibit/task.json --arms main --runs 3 --out ~/trials/exhibit-main
+pnpm trial judge ~/trials/exhibit-main --refs <folder> --cap 25 --dry
+pnpm trial judge ~/trials/exhibit-main --refs <folder> --cap 25
+pnpm trial show ~/trials/exhibit-main
+```
+
+`judge` takes either one arm and a folder of reference pictures named `<brief>.png`, or two arms. For each brief and build it writes the pair to a fresh folder, then asks Opus and Sonnet in both orders with which slide the claim lands harder and faster. A brief counts when it wins most of its builds: for references, ours picked or tied; for two arms, the second arm beats the first, and a tie is no win. A change is better when it beats main on at least 20 of 30 briefs.
+
+`--cap` is required. `judge` stops before the next call would pass it, counting every cost in the ledger it keeps in the trial folder. `--dry` writes the pairs and prints the planned calls and cost, asking no model. The same command again asks only the calls still unanswered.
+
+Keep reference pictures, their sources and any masking outside the repository. The repository is public, so a brief holds no firm, report or typeface name.
