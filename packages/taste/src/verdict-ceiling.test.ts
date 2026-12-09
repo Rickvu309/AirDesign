@@ -1,9 +1,9 @@
 import { expect, it } from "vitest"
 
 import { blocksByNeed } from "./catalog/block-list.js"
-import { formats } from "./index.js"
+import { formats, offeredStyles } from "./index.js"
 import { filesDir, fs, nodePath } from "./variables/index.js"
-import { cards, sheetsOf } from "./testing/cards.js"
+import { cards, ownCode, sheetsOf } from "./testing/cards.js"
 import { verdictStandingFault } from "./testing/verdict-standing.js"
 import { auditSheet, verdictsOf } from "./testing/verdicts.js"
 
@@ -19,6 +19,7 @@ it(
   "keeps the failing verdict pairs at or below the recorded ceiling and counts the provisional ones",
   { timeout: 120_000 },
   () => {
+    expect(ownCode.styles.map(({ id }) => id)).toEqual(expect.arrayContaining(offeredStyles.map(({ id }) => id)))
     const all = cards()
     let failing = 0
     const provisional: string[] = []
