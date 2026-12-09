@@ -256,49 +256,64 @@ type Change = {
   readonly suffix: string
 }
 
-const sign = (value: number) => (value < 0 ? minus : "+")
-const percentOf = (value: number) => `${sign(value)}${Math.abs(Math.round(value))}%`
-const rateOf = (value: number) => `${value < 0 ? minus : ""}${Math.abs(Math.round(value))}%`
-const claimedFigure = /([+−-]?)(\d[\d,]*(?:\.\d+)?)\s*(%|pts?|points?|pp)?/iu
+const percentOf = (value: number, sign: string) => {
+  const whole = Math.round(Math.abs(value))
+  return `${whole === 0 ? "" : value < 0 ? minus : sign}${String(whole)}%`
+}
+const claimedFigures = /(?<![\p{L}\p{N}.,])([+−-]?)([$€£¥]?)(\d[\d,]*(?:\.\d+)?)\s*(%|pts?|points?|pp)?/giu
+const yearlyBefore = /cagr|annual|yearly|per year/iu
+const yearlyAfter = /^\s*(?:a year|per year|\/\s?yr|p\.\s?a\.|annually|yearly|cagr)/iu
 
 function changeText({ block, words, from, to, intervals, suffix }: Change): string {
+  const said = words.trim()
   const points = suffix.trim() === "%"
-  const relative = from > 0 ? (to / from - 1) * fixedFacts.percentPerWhole : undefined
+  const relative = from > 0 && to >= 0 ? ((to - from) * fixedFacts.percentPerWhole) / from : undefined
   const yearly =
-    intervals !== undefined && intervals >= 2 && from > 0 && to > 0
+    intervals !== undefined && intervals >= 1 && from > 0 && to > 0
       ? ((to / from) ** (1 / intervals) - 1) * fixedFacts.percentPerWhole
       : undefined
   const digits = digitsOf([from, to])
-  const difference = points ? `${signed(to - from, digits, "")} pts` : signed(to - from, digits, suffix)
-  const total = points || relative === undefined ? difference : percentOf(relative)
-  const figures = [total, ...(yearly === undefined ? [] : [`CAGR ${rateOf(yearly)}`])].join(", ")
-  const found = claimedFigure.exec(words)
-  if (found === null) return `${words.trim()} ${/cagr/iu.test(words) && yearly !== undefined ? rateOf(yearly) : total}`
-  const [, given = "", number = "", unit = ""] = found
-  const value = Number(number.replace(/,/gu, "")) * (given === "-" || given === minus ? -1 : 1)
-  const places = number.split(".")[1]?.length ?? 0
-  const near = (target: number | undefined, signedClaim: boolean) =>
-    target !== undefined &&
-    Math.abs((signedClaim ? value : Math.abs(value)) - (signedClaim ? target : Math.abs(target))) <=
-      fixedFacts.decimalBase ** -places / 2 + Number.EPSILON
-  const signedClaim = given !== ""
-  const matches =
-    unit === "%"
-      ? near(relative, signedClaim) || near(yearly, signedClaim)
-      : unit === ""
-        ? near(to - from, signedClaim)
-        : points && near(to - from, signedClaim)
-  if (!matches)
-    throw new BlockPropertyError(
+  const figure = (value: number, unit: string) =>
+    `${value < 0 ? minus : ""}${grouped(digits).format(Math.abs(value))}${unit}`
+  const step = to - from
+  const difference = `${step < 0 ? "" : "+"}${figure(step, points ? " pts" : suffix)}`
+  const total = points || relative === undefined ? difference : percentOf(relative, "+")
+  const rate = yearly === undefined ? undefined : `CAGR ${percentOf(yearly, "")}`
+  const noRate =
+    intervals === undefined ? `no CAGR on a ${block}` : "no CAGR, which needs values above zero at both ends"
+  const refused = () =>
+    new BlockPropertyError(
       "change",
-      `${block}: change says "${words.trim()}" but the data run from ${shown(from, digits, suffix)} to ${shown(to, digits, suffix)}: ${figures}; give one of those, words alone, or ""`,
+      `${block}: change says "${said}" but the data run from ${figure(from, suffix)} to ${figure(to, suffix)}: ${[total, ...(rate !== undefined ? [rate] : yearlyBefore.test(said) ? [noRate] : [])].join(", ")}; give one of those, words alone, or ""`,
     )
-  return words.trim()
+  const claims = [...said.matchAll(claimedFigures)].filter(
+    ([, given, currency, , unit]) => given !== "" || currency !== "" || unit !== undefined,
+  )
+  if (claims.length === 0) {
+    if (!yearlyBefore.test(said)) return `${said} ${total}`
+    if (yearly === undefined) throw refused()
+    return `${said} ${percentOf(yearly, "")}`
+  }
+  claims.forEach((claim, at) => {
+    const [whole, given = "", , number = "", unit = ""] = claim
+    const value = Number(number.replace(/,/gu, "")) * (given === "-" || given === minus ? -1 : 1)
+    const places = number.split(".")[1]?.length ?? 0
+    const near = (target: number | undefined) =>
+      target !== undefined &&
+      Math.abs((given === "" ? Math.abs(value) : value) - (given === "" ? Math.abs(target) : target)) <=
+        fixedFacts.decimalBase ** -places / 2 + Number.EPSILON
+    const start = claim.index
+    const before = said.slice(at === 0 ? 0 : claims[at - 1]!.index + claims[at - 1]![0].length, start)
+    const perYear = yearlyBefore.test(before) || yearlyAfter.test(said.slice(start + whole.length))
+    const matches = unit === "%" ? near(perYear ? yearly : relative) : unit === "" ? near(step) : points && near(step)
+    if (!matches) throw refused()
+  })
+  return said
 }
 
 export function changeBracket(kit: Kit, change: Change, last: number, top: number): readonly Child[] {
   if (change.words.trim() === "") return []
-  if (last < 1)
+  if (last < 1 || change.intervals === 0)
     throw new BlockPropertyError(
       "change",
       `${change.block}: the change bracket needs two columns or more; give "" here`,

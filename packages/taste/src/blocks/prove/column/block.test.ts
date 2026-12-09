@@ -83,6 +83,43 @@ describe("the column block", () => {
     )
   })
 
+  it("binds a CAGR figure to the CAGR, counts only the periods with values, and reads years in words as words", () => {
+    const change = (rows: readonly (readonly unknown[])[], words: string) =>
+      drawn("column", { rows, change: words }).text("Change").chars
+    expect(() => drawn("column", { rows: revenue, change: "CAGR 68%" })).toThrow(/column: change says "CAGR 68%"/)
+    expect(() => drawn("column", { rows: revenue, change: "+19%" })).toThrow(/column: change says "\+19%"/)
+    expect(change(revenue, "+19% a year")).toBe("+19% a year")
+    expect(change(revenue, "+68%, CAGR 19%")).toBe("+68%, CAGR 19%")
+    expect(change(revenue, "Growth since 2021")).toBe("Growth since 2021 +68%")
+    expect(change(revenue, "FY24 +68%")).toBe("FY24 +68%")
+    const gap = [
+      ["2020", null],
+      ["2021", 100],
+      ["2022", 110],
+      ["2023", 121],
+    ] as const
+    expect(change(gap, "CAGR")).toBe("CAGR 10%")
+    expect(change(gap.toReversed(), "CAGR")).toBe("CAGR −9%")
+    expect(() =>
+      drawn("column", {
+        rows: [
+          ["2021", 0],
+          ["2022", 20],
+        ],
+        change: "CAGR",
+      }),
+    ).toThrow(/no CAGR, which needs values above zero at both ends/)
+    expect(
+      change(
+        [
+          ["2021", 200],
+          ["2022", 195],
+        ],
+        "Growth",
+      ),
+    ).toBe("Growth −3%")
+  })
+
   it("reads a change in shares as points, and a relative change only when it says %", () => {
     const shares = [
       ["2021", 12.5],
