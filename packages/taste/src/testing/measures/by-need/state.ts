@@ -4,6 +4,7 @@ import { definition } from "../../../blocks/state/definition/testing/measure.js"
 import { disclaimer } from "../../../blocks/state/disclaimer/testing/measure.js"
 import { findingsAndImplications } from "../../../blocks/state/findings-and-implications/testing/measure.js"
 import { glossary } from "../../../blocks/state/glossary/testing/measure.js"
+import { headlineNumber } from "../../../blocks/state/headline-number/testing/measure.js"
 import { hypothesis } from "../../../blocks/state/hypothesis/testing/measure.js"
 import { learningObjectives } from "../../../blocks/state/learning-objectives/testing/measure.js"
 import { list } from "../../../blocks/state/list/testing/measure.js"
@@ -30,6 +31,7 @@ export const state = {
   disclaimer,
   "findings-and-implications": findingsAndImplications,
   glossary,
+  "headline-number": headlineNumber,
   hypothesis,
   "learning-objectives": learningObjectives,
   list,

@@ -5,6 +5,7 @@ import { definition } from "../../blocks/state/definition/block.js"
 import { disclaimer } from "../../blocks/state/disclaimer/block.js"
 import { findingsAndImplications } from "../../blocks/state/findings-and-implications/block.js"
 import { glossary } from "../../blocks/state/glossary/block.js"
+import { headlineNumber } from "../../blocks/state/headline-number/block.js"
 import { hypothesis } from "../../blocks/state/hypothesis/block.js"
 import { learningObjectives } from "../../blocks/state/learning-objectives/block.js"
 import { list } from "../../blocks/state/list/block.js"
@@ -31,6 +32,7 @@ export const state = inNeed("state", [
   disclaimer,
   findingsAndImplications,
   glossary,
+  headlineNumber,
   hypothesis,
   learningObjectives,
   list,
