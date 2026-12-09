@@ -91,6 +91,7 @@ export {
   stampedFormat,
   type Newer,
 } from "./deck-format.js"
+export { newerBuild, reloadHeader, reloadStamp } from "./reload-stamp.js"
 export {
   askedOncesLimit,
   heldNodesLimit,

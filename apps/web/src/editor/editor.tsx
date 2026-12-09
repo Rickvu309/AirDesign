@@ -210,7 +210,11 @@ function Editing({
     client,
     saveNotice,
     exporting,
-    airaWorking || textingOn !== undefined || cropping !== null || present.show !== null,
+    airaWorking ||
+      textingOn !== undefined ||
+      cropping !== null ||
+      present.show !== null ||
+      exporting.control.printing !== null,
   )
   const panelHidden = !open || viewOnly
   const pickPanel = (next: ShownPanel) => {

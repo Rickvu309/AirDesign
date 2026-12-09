@@ -113,7 +113,7 @@ export const productCopy = {
   deckNotFoundBody: "It may have been deleted, or it may belong to another account.",
   addressNotFoundTitle: "Page not found",
   addressNotFoundBody: "Check the address and try again.",
-  newerVersion: "AirDesign has a new version. Reload to keep saving.",
+  newerVersion: "AirDesign has a new version. Reload so your edits save.",
   newerVersionPage: "AirDesign has a new version. Reload this page in a minute.",
   reload: "Reload",
   decksFailedTitle: "Unable to load your decks",

@@ -34,8 +34,14 @@
     {
       "file": "apps/web/src/lib/newer-build.ts",
       "names": ["reloadOnce", "useNewerReload"],
-      "digest": "d8e7ad91e1e0",
-      "blob": "e0a7ede9240da2cb16ea63d6028992303a6b6cd1"
+      "digest": "08bb93790947",
+      "blob": "b32cbb8031c2f704dff3b1557df00b36eed3b460"
+    },
+    {
+      "file": "packages/live/src/stale-build.ts",
+      "names": ["staleBuild"],
+      "digest": "6e1f5d99d9ae",
+      "blob": "bc86f3ba4ee95f3ac36b4f02cbe0c5901f460d3d"
     }
   ]
 }

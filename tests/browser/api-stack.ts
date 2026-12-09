@@ -284,9 +284,10 @@ export async function signInBrowser(context: BrowserContext, cookie: string): Pr
 const forwarded = ["/decks/", "/sign-in/", "/doom/", "/templates/", "/creators/", "/logos/"]
 const streamed = "/aira/"
 
-export async function forward(page: Page, stack: Stack, country = "US"): Promise<string[]> {
+export async function forward(page: Page, stack: Stack, country = "US", stamp?: () => number): Promise<string[]> {
   const asked: string[] = []
-  const { countryHeader } = await import("../../packages/catalog/src/index.ts")
+  const { countryHeader, reloadHeader, reloadStamp } = await import("../../packages/catalog/src/index.ts")
+  const served = stamp ?? (() => reloadStamp)
   await page.route(
     (url) =>
       url.pathname === stack.mcp ||
@@ -306,7 +307,7 @@ export async function forward(page: Page, stack: Stack, country = "US"): Promise
           url: `${stack.origin}${pathname}${search}`,
           headers,
         })
-        await route.fulfill({ response: answer })
+        await route.fulfill({ response: answer, headers: { ...answer.headers(), [reloadHeader]: String(served()) } })
       } catch {
         await route.abort().catch(() => undefined)
       }
