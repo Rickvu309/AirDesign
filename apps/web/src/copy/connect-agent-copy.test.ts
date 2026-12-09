@@ -58,9 +58,9 @@ it("says the browser asks to let the agent use AirDesign, and tells a person wit
   const allows = Object.fromEntries(ways.flatMap((way) => (way.kind === "address" ? [] : [[way.tab, way.allow]])))
   expect(allows).toEqual({
     "Claude Code":
-      "Your browser opens and asks if Claude Code can use AirDesign. Restart Claude Code if it is already open.",
+      "Your browser opens and asks if Claude Code can use AirDesign. Then restart Claude Code if it is already open.",
     Codex: "Your browser opens and asks if Codex can use AirDesign.",
-    Antigravity: "Antigravity adds AirDesign and tells you how to sign in.",
+    Antigravity: "Antigravity adds AirDesign and tells you how to allow it in your browser.",
   })
 })
 
