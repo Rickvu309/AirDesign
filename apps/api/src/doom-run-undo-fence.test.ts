@@ -105,3 +105,29 @@ it("lands a run's Undo over a write elsewhere in the deck, and refuses it over a
   await send(inside.deck, other, [{ node: value, prop: "box", value: box(9) }], { phase: "start" })
   expect(await undoOf(inside.deck, inside.read)).toMatchObject({ ok: false, refused: "stale" })
 })
+
+it("refuses a run's Undo that deletes a frame another writer moved a layer into", async () => {
+  const id = readDeckId(`fence${randomBytes(6).toString("hex")}`)
+  if (!id.ok) throw new Error("invalid deck id")
+  expect((await post("create", { deck: id.deck })).json).toMatchObject({ ok: true })
+  await send(id.deck, { kind: "person", id: "setup" }, shapes(startIds.slide, [far]))
+  const { rev: read } = await send(
+    id.deck,
+    { kind: "agent", id: "aira", run: "run-1" },
+    [
+      { node: block, prop: "type", value: "frame" },
+      { node: block, prop: "parent", value: at(startIds.slide) },
+      { node: block, prop: "box", value: box(0) },
+    ],
+    { phase: "start" },
+  )
+  await send(id.deck, { kind: "agent", id: "other", run: "run-2" }, [{ node: far, prop: "parent", value: at(block) }], {
+    phase: "start",
+  })
+  expect(
+    await send(id.deck, { kind: "person", id: "tab" }, [{ node: block, prop: "parent", value: null }], {
+      readBase: read,
+      runUndo: { run: "run-1", undone: true },
+    }),
+  ).toMatchObject({ ok: false, refused: "stale" })
+})
