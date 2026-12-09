@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import type { TransformGrip } from "./transform-math"
 import {
   useEffect,
   useLayoutEffect,
@@ -10,9 +9,9 @@ import {
 } from "react"
 import type { Preview } from "./canvas-overlay"
 import { hitChain } from "@/editing/hit-test"
-import { cropDrag, isCropGrip, type CropGrip } from "./crop-drag"
+import { cropDrag, isCropGrip } from "./crop-drag"
 import type { CropTarget } from "./crop-handles"
-import { isEndGrip, lineEndDrag, type EndGrip } from "./line-end-drag"
+import { isEndGrip, lineEndDrag } from "./line-end-drag"
 import { movedBy } from "./move-writes"
 import type { Flight, GridCarry } from "./canvas-carry"
 import { useCanvasHover } from "./use-canvas-hover"
@@ -32,6 +31,8 @@ import {
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
 import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
 import { transformedBy } from "./transform-drag"
+import { endTurn, startTurn, turnTo } from "./turn-drag"
+import { gripOf, holdsPicture, inEditor } from "./pressed-target"
 import type { EditorClient } from "../deck-session/index"
 
 import type { Drawn } from "./create-intents"
@@ -91,23 +92,6 @@ export function freesAspect(
   fnHeld: boolean,
 ): boolean {
   return event.ctrlKey || fnHeld || event.getModifierState("Fn")
-}
-
-function inEditor(target: EventTarget | null): boolean {
-  return target instanceof Element && target.closest("[data-text-editor]") !== null
-}
-
-function holdsPicture(view: doom.Doom, id: doom.NodeId): boolean {
-  const node = view.nodes.get(id)
-  return (
-    doom.propOf(node, "geometry")?.kind !== "icon" &&
-    (doom.propOf(node, "fills") ?? []).some((paint) => paint.kind === "image" && paint.visible !== false)
-  )
-}
-
-function gripOf(target: EventTarget | null): TransformGrip | EndGrip | CropGrip | null {
-  const found = target instanceof Element ? target.closest("[data-grip]")?.getAttribute("data-grip") : null
-  return found === null || found === undefined ? null : (found as TransformGrip | EndGrip | CropGrip)
 }
 
 export function useCanvasPointer(args: PointerArgs) {
@@ -246,6 +230,10 @@ export function useCanvasPointer(args: PointerArgs) {
       })
       return
     }
+    if (gesture.kind === "turn") {
+      if (gesture.moved || farFromPress(event)) turnTo(gesture, { x: event.clientX, y: event.clientY })
+      return
+    }
     const at = toSlide(event)
     if (!gesture.moved && !farFromPress(event)) return
     gesture.moved = true
@@ -356,6 +344,7 @@ export function useCanvasPointer(args: PointerArgs) {
     a.setPreview(null)
     a.setFlight(null)
     carry.stop()
+    if (gesture?.kind === "turn") return endTurn(gesture, a.client, commit && last !== null)
     if (gesture?.kind === "move" && gesture.over !== undefined) a.carry?.onCarry(undefined)
     if (gesture?.kind === "marquee") {
       if (!commit || last === null) a.onSelection(gesture.before)
@@ -468,6 +457,10 @@ export function useCanvasPointer(args: PointerArgs) {
         return
       }
       const [only] = a.selection.ids
+      if ((grip as string | null) === "turn" && only !== undefined && a.selection.ids.length === 1) {
+        active.current = startTurn(stage, a.view, only, { x: event.clientX, y: event.clientY })
+        return
+      }
       if (grip !== null && isEndGrip(grip) && only !== undefined && a.selection.ids.length === 1) {
         active.current = { kind: "end", grip, origin, line: only, view: a.view, geometry: a.geometry, moved: false }
         return

@@ -7,6 +7,8 @@ import { intentWrites, removeIntents } from "../deck-session/index"
 import { moveWrites } from "../canvas-gestures/index"
 import { arranged, markCopy, pastedLayers } from "../canvas-gestures/index"
 import { rebased } from "../canvas-gestures/index"
+import { endTurn, startTurn, turnBy, type Turning } from "../canvas-gestures/index"
+import { figureAbove } from "@/editing/figure-turn"
 import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "../deck-session/index"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "../canvas-gestures/index"
@@ -64,6 +66,12 @@ export function useCanvasKeys(args: KeyArgs) {
     latest.current = args
   })
   useEffect(() => {
+    let turning: Turning | null = null
+    function settle() {
+      if (turning === null) return
+      endTurn(turning, latest.current.client, true)
+      turning = null
+    }
     function down(event: KeyboardEvent) {
       if (composing(event) || typing(event.target) || !editorOwnsKey(event)) return
       const a = live(latest.current)
@@ -146,6 +154,14 @@ export function useCanvasKeys(args: KeyArgs) {
         const made = intents.length === 0 ? null : intentWrites(a.view, intents, { measure: a.measure })
         if (made !== null) a.client.push(made.writes)
         a.onSelection(noSelection)
+      } else if (gesture === "turn-step") {
+        const block = a.selection.ids.length === 1 ? figureAbove(a.view, only) : undefined
+        if (block === undefined) return
+        handled()
+        const root = document.querySelector("[data-editor-canvas]")
+        if (turning?.block !== block) settle()
+        if (root !== null) turning ??= startTurn(root, a.client.view(), block, { x: 0, y: 0 })
+        if (turning !== null) turnBy(turning, event.key)
       } else if (gesture === "nudge" || gesture === "nudge-far") {
         const step = arrowOf(event.key)
         if (step === null) return
@@ -157,6 +173,7 @@ export function useCanvasKeys(args: KeyArgs) {
     }
     function up(event: KeyboardEvent) {
       if (releases(event, "pan")) latest.current.onSpace(false)
+      if (releases(event, "turn-step")) settle()
     }
     function copied(event: ClipboardEvent) {
       if (event.clipboardData !== null && markCopy(event.clipboardData)) event.preventDefault()
@@ -173,6 +190,7 @@ export function useCanvasKeys(args: KeyArgs) {
     return () => {
       window.removeEventListener("keydown", down)
       window.removeEventListener("keyup", up)
+      settle()
       document.removeEventListener("copy", copied)
       document.removeEventListener("cut", copied)
       document.removeEventListener("paste", pasted)

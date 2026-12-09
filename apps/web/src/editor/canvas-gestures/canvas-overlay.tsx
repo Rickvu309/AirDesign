@@ -4,6 +4,7 @@ import type { Guide } from "./snapping"
 import type { Rect } from "../deck-session/index"
 import type { Flight } from "./canvas-carry"
 import { CanvasHandles } from "./canvas-handles"
+import { TurnGrip, turnSpot } from "./turn-grip"
 import { CropHandles, type CropTarget } from "./crop-handles"
 import { LineHandles } from "./line-handles"
 import { attachedEnds, lineEnds, type Aim } from "./line-end-drag"
@@ -137,6 +138,7 @@ export function CanvasOverlay(props: {
   const ends =
     chosen.length === 1 && lone !== undefined && preview?.kind !== "move" && !props.editing ? lineEnds(lone) : null
   const cropped = props.crop === null ? undefined : geometry.byId.get(props.crop.node)
+  const turn = frame === null ? null : turnSpot(view, geometry, selected)
   const all = aroundPlaced(chosen)
   const hover = hovered === null || selected.includes(hovered) ? undefined : geometry.byId.get(hovered)
   return (
@@ -179,6 +181,7 @@ export function CanvasOverlay(props: {
           label={preview?.label ?? `${String(Math.round(frame.w))} × ${String(Math.round(frame.h))}`}
         />
       )}
+      {turn === null ? null : <TurnGrip at={turn} scale={scale} large={props.finger} />}
       {props.crop === null || cropped === undefined ? null : (
         <CropHandles placed={cropped} view={view} target={props.crop} url={props.cropUrl} scale={scale} />
       )}

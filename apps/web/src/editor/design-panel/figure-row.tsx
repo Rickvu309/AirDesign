@@ -5,11 +5,10 @@ import { NumberField } from "@/design/controls/number"
 import type { Palette } from "@/design/color-choices"
 import type { PanelControl } from "@/design/panel"
 import { type FigurePose, type LiveFigure, liveFigure, poseOf, wrapped } from "@/editing/figure-turn"
-import { figureWrites, type EditorClient } from "../deck-session/index"
+import { writeTurn, type EditorClient } from "../deck-session/index"
 import { DesignSection } from "./design-sections"
 
 const editorCanvas = "[data-editor-canvas]"
-const settle = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
 
 const field = (name: string, label: string, value: number, low: number, high: number): PanelControl => ({
   trait: "box",
@@ -50,16 +49,14 @@ export function FigureRow({
   const drafted = (pose: FigurePose) => {
     const root = document.querySelector(editorCanvas)
     if (live.current === null && root !== null) live.current = liveFigure(root, client.view(), block) ?? null
-    live.current?.draw(pose)
+    live.current?.draw(pose, true)
     setDraft(pose)
   }
   const written = (pose: FigurePose) => {
     setDraft(null)
-    const made = figureWrites(client.view(), client.mint, block, pose)
-    if (made !== null) client.push(made.writes)
     const held = live.current
     live.current = null
-    if (held !== null) settle(held.end)
+    writeTurn(client, block, pose, held)
   }
   const angle = (degrees: number) => ({ ...shown, azimuth: wrapped(degrees) })
   const apart = (percent: number) => ({ ...shown, apart: percent / 100 })

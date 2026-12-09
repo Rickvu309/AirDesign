@@ -27,7 +27,7 @@ export type Sketch = {
   readonly camera: { readonly azimuth: number; readonly elevation: number }
   readonly apart: number
 }
-type Frame = { readonly w: number; readonly h: number }
+type Frame = { readonly w: number; readonly h: number; readonly rough?: boolean }
 
 type VariantPreset = {
   readonly variant: string

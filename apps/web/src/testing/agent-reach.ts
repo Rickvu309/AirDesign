@@ -190,6 +190,8 @@ export const reach: Readonly<Record<string, Entry>> = {
   "gesture:nudge-far": { agent: "update.box", props: ["box"] },
   "gesture:resize": { agent: "update.box", props: ["box", "sizing", "text", "geometry"] },
   "gesture:rotate": { agent: "update.rotation", writes: "box", on: "card", props: ["box"] },
+  "gesture:turn": { agent: "block.props", props: ["origin"] },
+  "gesture:turn-step": { agent: "block.props", props: ["origin"] },
   "gesture:flip-horizontal": { agent: "update.flip", writes: "box", on: "card", props: ["box"] },
   "gesture:flip-vertical": { agent: "update.flip", writes: "box", on: "card", props: ["box"] },
   "gesture:forward": { agent: "op.reorder", props: ["parent"] },

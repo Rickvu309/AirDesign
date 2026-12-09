@@ -6,8 +6,10 @@ import type { EndGrip } from "./line-end-drag"
 import type { Selection } from "../deck-session/index"
 import { geometryOf, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import type { TransformGrip } from "./transform-math"
+import type { Turning } from "./turn-drag"
 
 export type CanvasGesture =
+  | Turning
   | { readonly kind: "pan"; readonly x: number; readonly y: number; readonly offset: Point }
   | {
       readonly kind: "move"

@@ -1,12 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { type Sketch, propsAt, sketchAt } from "@airdesign/taste"
-import { unloadedBlocks } from "@airdesign/taste/browser"
+import { loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
+import { arrowOf } from "@/lib/gestures"
 
 export type FigurePose = { readonly azimuth: number; readonly elevation: number; readonly apart: number }
 
 export type LiveFigure = {
   readonly start: FigurePose
-  draw(pose: FigurePose): void
+  draw(pose: FigurePose, rough?: boolean): void
   end(): void
 }
 
@@ -25,6 +26,8 @@ export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefi
   const { camera, pose } = propsAt(origin) as { camera: Omit<FigurePose, "apart">; pose: { apart: number } }
   return { azimuth: camera.azimuth, elevation: camera.elevation, apart: pose.apart }
 }
+
+export const loadFigures = (): Promise<void> => loadBlocks([figureBlock]).catch(() => undefined)
 
 export const poseProps = ({ azimuth, elevation, apart }: FigurePose) => ({
   camera: { azimuth, elevation },
@@ -47,7 +50,24 @@ export function dragged(start: FigurePose, dx: number, dy: number): FigurePose {
   }
 }
 
-export function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, size: { w: number; h: number }) {
+export function stepped(pose: FigurePose, key: string): FigurePose {
+  const { x, y } = arrowOf(key) ?? { x: 0, y: 0 }
+  const [turn, tilt] = [-x, y]
+  return {
+    ...pose,
+    azimuth: wrapped(pose.azimuth + turn * turnStops.step),
+    elevation: tilted(pose.elevation + tilt * turnStops.tilt),
+  }
+}
+
+export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
+
+export function paintSketch(
+  context: CanvasRenderingContext2D,
+  sketch: Sketch,
+  size: { w: number; h: number },
+  rough = false,
+) {
   const { width, height } = context.canvas
   context.setTransform(width / size.w, 0, 0, height / size.h, 0, 0)
   context.clearRect(0, 0, size.w, size.h)
@@ -63,9 +83,9 @@ export function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, s
       if (closed) ring.closePath()
       return ring
     })
+    const whole = new Path2D()
+    for (const ring of rings) whole.addPath(ring)
     if (fill !== undefined) {
-      const whole = new Path2D()
-      for (const ring of rings) whole.addPath(ring)
       context.globalAlpha = fill.opacity ?? 1
       context.fillStyle = fill.color
       context.fill(whole)
@@ -74,11 +94,14 @@ export function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, s
       context.globalAlpha = stroke.opacity ?? 1
       context.strokeStyle = stroke.color
       context.lineWidth = stroke.weight
-      for (const ring of rings) context.stroke(ring)
+      if (rough) context.stroke(whole)
+      else for (const ring of rings) context.stroke(ring)
     }
   }
   context.globalAlpha = 1
 }
+
+const turning = new WeakMap<HTMLElement, number>()
 
 const layerIn = (root: ParentNode, id: doom.NodeId) =>
   root.querySelector<HTMLElement>(`[data-node="${CSS.escape(id)}"]`)
@@ -96,8 +119,11 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   const exact = (side: "left" | "top" | "width" | "height") => Number.parseFloat(frame.style[side]) || 0
   const size = { w: exact("width"), h: exact("height") }
   const deck = doom.deckOf(view)
-  const sketchOf = (pose?: FigurePose) =>
-    sketchAt(pose === undefined ? origin : { ...origin, props: { ...origin.props, ...poseProps(pose) } }, deck, size)
+  const sketchOf = (pose?: FigurePose, rough = false) =>
+    sketchAt(pose === undefined ? origin : { ...origin, props: { ...origin.props, ...poseProps(pose) } }, deck, {
+      ...size,
+      rough,
+    })
   const first = sketchOf()
   const context = document.createElement("canvas").getContext("2d")
   if (first === undefined || context === null || size.w === 0) return undefined
@@ -118,11 +144,12 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   })
   frame.after(canvas)
   frame.style.visibility = "hidden"
-  const draw = (sketch: Sketch) => {
-    const scale = (frame.getBoundingClientRect().width / size.w) * window.devicePixelRatio
+  turning.set(frame, (turning.get(frame) ?? 0) + 1)
+  const scale = (frame.getBoundingClientRect().width / size.w) * window.devicePixelRatio
+  const draw = (sketch: Sketch, rough = false) => {
     const [w, h] = [Math.round(size.w * scale), Math.round(size.h * scale)]
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h]
-    paintSketch(context, sketch, size)
+    paintSketch(context, sketch, size, rough)
     pins.forEach((pin, at) => {
       const [from, to] = [first.pins[at], sketch.pins[at]]
       pin.style.translate =
@@ -132,13 +159,15 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   draw(first)
   return {
     start: { ...first.camera, apart: first.apart },
-    draw: (pose) => {
-      const sketch = sketchOf(pose)
-      if (sketch !== undefined) draw(sketch)
+    draw: (pose, rough = false) => {
+      const sketch = sketchOf(pose, rough)
+      if (sketch !== undefined) draw(sketch, rough)
     },
     end: () => {
       canvas.remove()
-      frame.style.visibility = ""
+      const left = (turning.get(frame) ?? 1) - 1
+      turning.set(frame, left)
+      if (left === 0) frame.style.visibility = ""
       for (const pin of pins) pin.style.translate = ""
     },
   }

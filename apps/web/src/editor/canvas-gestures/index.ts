@@ -27,6 +27,7 @@ export { type CropGrip, cropDrag, cropModeWrites, cropShown, croppedPaint, fitWr
 export { lineEndDrag } from "./line-end-drag"
 export { movable, moveWrites, movedBy } from "./move-writes"
 export { type TransformInput, transformedBy } from "./transform-drag"
+export { type Turning, endTurn, startTurn, turnBy } from "./turn-drag"
 export { type Corner, type TransformGrip, resizeBox } from "./transform-math"
 export { type CanvasPan, unpanned, useCanvasPan } from "./use-canvas-pan"
 export { type DrawRequest, type Tool, useCanvasPointer } from "./use-canvas-pointer"

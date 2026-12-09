@@ -81,6 +81,7 @@ function wordExists(word: string): boolean {
   if (where === "op") return agentOps.has(name)
   if (where === "insert") return agentKinds.has(name)
   if (where === "variables") return name === "theme" && agentFields.has(name)
+  if (where === "block") return name === "props"
   return false
 }
 

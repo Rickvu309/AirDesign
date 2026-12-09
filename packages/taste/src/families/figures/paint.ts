@@ -144,11 +144,12 @@ function commandsOf({ points, closed, curved }: Stroke): readonly Command[] {
 export type FigurePath = { readonly start: Flat; readonly closed: boolean; readonly commands: readonly Command[] }
 export type FigurePiece = { readonly name: string; readonly look: Look; readonly paths: readonly FigurePath[] }
 
-function placedOf(piece: Drawn, place: (point: Flat) => Flat, tally: Tally): FigurePiece {
+function placedOf(piece: Drawn, place: (point: Flat) => Flat, tally: Tally, rough: boolean): FigurePiece {
   const paths = piece.rings.map((ring) => {
     const placed = { ...ring, points: ring.points.map(place) }
     tally.work += placed.points.length * f.pointWork
-    return { start: placed.points[0]!, closed: ring.closed, commands: commandsOf(placed) }
+    const commands = rough ? placed.points.slice(1).map((to) => ({ to })) : commandsOf(placed)
+    return { start: placed.points[0]!, closed: ring.closed, commands }
   })
   return { name: piece.name, look: piece.look, paths }
 }
@@ -280,7 +281,7 @@ export function sketchFigure(
   scene: Scene,
   room: FigureRoom,
   tally: Tally = { work: 0, limit: figureCaps.steps },
-  checked = true,
+  { checked = true, rough = false }: { readonly checked?: boolean; readonly rough?: boolean } = {},
 ): FigureSketch {
   const { pad } = room
   const prisms = prismsOf(scene)
@@ -364,7 +365,7 @@ export function sketchFigure(
   const place = ([x, y]: Flat): Flat => [(x - minX) * scale + left, (y - minY) * scale + top]
   const placed = pieceList.map((piece) => {
     if (tally.work > tally.limit) throw slow()
-    return placedOf(piece, place, tally)
+    return placedOf(piece, place, tally, rough)
   })
   if (tally.work > tally.limit) throw slow()
   const pins = scene.pins.map(({ on }) => {
@@ -417,8 +418,9 @@ export function liveFigure(
   room: FigureRoom,
   number: (alias: Alias) => number,
   color: (value: Color) => string,
+  rough = false,
 ) {
-  const sketch = sketchFigure(scene, room, { work: 0, limit: Infinity }, false)
+  const sketch = sketchFigure(scene, room, { work: 0, limit: Infinity }, { checked: false, rough })
   const paint = (fill: Fill | undefined, weight: number): Paint | undefined =>
     fill === undefined || !("color" in fill)
       ? undefined

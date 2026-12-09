@@ -55,6 +55,10 @@ export function DeckPresentLayer({
         const link = linkAt(view, point)
         return link !== undefined && followLink(link, slides, present.go)
       }}
+      shownOf={(index) => {
+        const shown = slides[index]
+        return shown === undefined ? undefined : { view, slide: shown }
+      }}
       notesOf={(index) => {
         const shown = slides[index]
         return shown === undefined ? "" : notesOf(view, shown)
