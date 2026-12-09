@@ -31,25 +31,35 @@ function hiddenLabels(doom: Doom, figure: NodeId, pins: unknown): readonly Figur
   )
 }
 
-const sceneKeys = ["camera", "pose", "groups", "parts"] as const
+const sceneKeys = ["camera", "pose", "groups", "parts", "pins"] as const
+
+function titleOf(doom: Doom, slide: NodeId): string {
+  return descendantsOf(doom, slide)
+    .flatMap((node) => {
+      const text = propOf(node, "text")
+      return text?.style === "title" ? [text.chars] : []
+    })
+    .join(" ")
+}
 
 export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
   const figures = slides.flatMap((slide) =>
-    descendantsOf(doom, slide).filter(
-      (node) => propOf(node, "origin")?.block === "figure" && propOf(node, "hidden") !== true,
-    ),
+    descendantsOf(doom, slide)
+      .filter((node) => propOf(node, "origin")?.block === "figure" && propOf(node, "hidden") !== true)
+      .map((node) => ({ node, slide })),
   )
   const props = definitionNamed("figure")?.props as Readonly<Record<string, { readonly default: unknown }>> | undefined
   if (figures.length === 0 || props === undefined) return []
   const { theme, size, values } = deckOf(doom)
   const sizes = variablesOf(theme, size, values)
   const sized = { tail: Number(sizes[markSizes.tail]), dot: Number(sizes[markSizes.dot]) }
-  return figures.flatMap((node) => {
+  return figures.flatMap(({ node, slide }) => {
     const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
     const raw = Object.fromEntries(sceneKeys.map((key) => [key, given[key] ?? props[key]!.default]))
+    const title = [titleOf(doom, slide), given.title].filter((each) => typeof each === "string").join(" ")
     try {
       return [
-        ...checked(readScene(raw), sized).map(({ code, says }) => ({ node: node.id, code, says })),
+        ...checked(readScene(raw), sized, { work: 0 }, title).map(({ code, says }) => ({ node: node.id, code, says })),
         ...hiddenLabels(doom, node.id, given.pins),
       ]
     } catch (error) {

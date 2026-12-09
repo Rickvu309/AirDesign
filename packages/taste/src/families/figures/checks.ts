@@ -1,8 +1,9 @@
 import { type Sized, detailProblems } from "./ends.js"
 import { figureFacts as f } from "./facts.js"
 import type { Work } from "./contact.js"
-import { type Found, atRest, restProblems, sizesOf } from "./rest.js"
+import { type Found, atRest, linksOf, restProblems, sizesOf } from "./rest.js"
 import type { RoundPart, Scene, SolidPart } from "./scene.js"
+import { titleProblems, truthProblems } from "./truth.js"
 
 export type FigureProblem = Found & {
   readonly code:
@@ -12,6 +13,9 @@ export type FigureProblem = Found & {
     | "figure-detail-off"
     | "figure-slabs"
     | "figure-label-hidden"
+    | "figure-hanging"
+    | "figure-near-miss"
+    | "figure-title-part"
 }
 
 type Body = SolidPart | RoundPart
@@ -82,12 +86,21 @@ function slabProblems(scene: Scene): readonly Found[] {
   ]
 }
 
-export function figureProblems(scene: Scene, sized: Sized, tally: Work = { work: 0 }): readonly FigureProblem[] {
+export function figureProblems(
+  scene: Scene,
+  sized: Sized,
+  tally: Work = { work: 0 },
+  title = "",
+): readonly FigureProblem[] {
   const cores = atRest(scene)
   const sizes = sizesOf(cores)
+  const links = linksOf(cores, sizes, tally)
+  const rest = restProblems(scene, cores, sizes, tally, links)
   return [
-    ...restProblems(scene, cores, sizes, tally),
+    ...rest,
+    ...(rest.length === 0 ? truthProblems(scene, cores, links, sizes, title, tally) : []),
     ...detailProblems(scene, cores, sizes, sized, tally),
     ...slabProblems(scene),
+    ...titleProblems(scene, title),
   ] as readonly FigureProblem[]
 }

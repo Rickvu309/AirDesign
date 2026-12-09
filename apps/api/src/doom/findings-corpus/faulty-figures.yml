@@ -54,3 +54,27 @@
     title(s, "The moving jaw clamps the work")
     block(s, "figure", { title: "", subtitle: "", pins: [{ on: "Washer 1", label: "Washer under the bolt" }, { on: "Moving jaw", label: "Clamps the work" }] })
     source(s)
+- name: a figure car hung from a rope that stops 1 short of its sheave
+  finds:
+    - figure-hanging
+  script: |
+    const s = slide()
+    title(s, "The counterweight balances the car, so the motor lifts less")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":40,"elevation":25},"parts":[{"name":"Base plate","kind":"box","tone":"base","at":[-100,-50,-8],"size":[200,100,8]},{"name":"Post -90 -40","kind":"cylinder","tone":"structure","at":[-90,-40,0],"radius":4,"height":300},{"name":"Post -90 40","kind":"cylinder","tone":"structure","at":[-90,40,0],"radius":4,"height":300},{"name":"Post 90 -40","kind":"cylinder","tone":"structure","at":[90,-40,0],"radius":4,"height":300},{"name":"Post 90 40","kind":"cylinder","tone":"structure","at":[90,40,0],"radius":4,"height":300},{"name":"Top beam","kind":"box","tone":"structure","at":[-100,-50,300],"size":[200,100,6]},{"name":"Motor","kind":"box","tone":"subject","at":[-20,-15,306],"size":[40,30,30]},{"name":"Cheek front","kind":"box","tone":"structure","at":[-6,-12,230],"size":[12,4,70]},{"name":"Cheek back","kind":"box","tone":"structure","at":[-6,8,230],"size":[12,4,70]},{"name":"Sheave","kind":"rod","tone":"subject","axis":"y","at":[0,-8,260],"length":16,"radius":30},{"name":"Car rail","kind":"cylinder","tone":"structure","at":[-45,-30,0],"radius":3,"height":300},{"name":"Car","kind":"box","tone":"subject","at":[-60,-25,60],"size":[30,50,80]},{"name":"Car shoe","kind":"box","tone":"structure","at":[-48,-27,100],"size":[6,2,10]},{"name":"Car rope","kind":"box","tone":"subject","at":[-33,-1,140],"size":[2,2,120]},{"name":"Weight rail","kind":"cylinder","tone":"structure","at":[45,-23,0],"radius":3,"height":300},{"name":"Counterweight","kind":"box","tone":"lit","at":[30,-20,100],"size":[30,40,60]},{"name":"Weight rope","kind":"box","tone":"subject","at":[30,-1,160],"size":[2,2,100]}]})
+    source(s)
+- name: a figure pinion 2 short of the wheel it turns
+  finds:
+    - figure-near-miss
+  script: |
+    const s = slide()
+    title(s, "The pinion turns the wheel three times slower")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":125,"elevation":32},"parts":[{"name":"Base plate","kind":"box","tone":"base","at":[-90,-50,-8],"size":[180,100,8]},{"name":"Input pad","kind":"cylinder","tone":"structure","at":[-36,0,0],"radius":8,"height":4},{"name":"Output pad","kind":"cylinder","tone":"structure","at":[12,0,0],"radius":10,"height":4},{"name":"Input shaft","kind":"cylinder","tone":"structure","at":[-36,0,4],"radius":3,"height":10},{"name":"Output shaft","kind":"cylinder","tone":"structure","at":[12,0,4],"radius":3,"height":10},{"name":"Pinion","kind":"cylinder","tone":"subject","at":[-38,0,14],"radius":12,"height":8},{"name":"Pinion teeth","kind":"knurl","tone":"structure","on":"Pinion","count":12},{"name":"Wheel","kind":"cylinder","tone":"lit","at":[12,0,14],"radius":36,"height":6},{"name":"Wheel teeth","kind":"knurl","tone":"structure","on":"Wheel","count":36},{"name":"Pinion cap","kind":"cylinder","tone":"structure","at":[-38,0,22],"radius":5,"height":3},{"name":"Wheel cap","kind":"cylinder","tone":"structure","at":[12,0,20],"radius":8,"height":3}]})
+    source(s)
+- name: a figure whose title names a motor no part is named for
+  finds:
+    - figure-title-part
+  script: |
+    const s = slide()
+    title(s, "The motor turns the pinion, and the pinion turns the wheel")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":125,"elevation":32},"parts":[{"name":"Base plate","kind":"box","tone":"base","at":[-90,-50,-8],"size":[180,100,8]},{"name":"Input pad","kind":"cylinder","tone":"structure","at":[-36,0,0],"radius":8,"height":4},{"name":"Output pad","kind":"cylinder","tone":"structure","at":[12,0,0],"radius":10,"height":4},{"name":"Input shaft","kind":"cylinder","tone":"structure","at":[-36,0,4],"radius":3,"height":10},{"name":"Output shaft","kind":"cylinder","tone":"structure","at":[12,0,4],"radius":3,"height":10},{"name":"Pinion","kind":"cylinder","tone":"subject","at":[-36,0,14],"radius":12,"height":8},{"name":"Pinion teeth","kind":"knurl","tone":"structure","on":"Pinion","count":12},{"name":"Wheel","kind":"cylinder","tone":"lit","at":[12,0,14],"radius":36,"height":6},{"name":"Wheel teeth","kind":"knurl","tone":"structure","on":"Wheel","count":36},{"name":"Pinion cap","kind":"cylinder","tone":"structure","at":[-36,0,22],"radius":5,"height":3},{"name":"Wheel cap","kind":"cylinder","tone":"structure","at":[12,0,20],"radius":8,"height":3}]})
+    source(s)

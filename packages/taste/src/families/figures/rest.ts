@@ -5,7 +5,7 @@ import { offsetsOf, prismsOf } from "./prisms.js"
 import { roundsOf } from "./round.js"
 import type { Scene } from "./scene.js"
 
-export type Sizes = { readonly touch: number; readonly hair: number; readonly unit: number }
+export type Sizes = { readonly touch: number; readonly hair: number; readonly near: number; readonly unit: number }
 export type Found = { readonly code: string; readonly says: string }
 
 const axes = [0, 1, 2] as const
@@ -19,7 +19,7 @@ export function sizesOf(cores: readonly Core[]): Sizes {
     ),
   )
   const touch = span * f.touchLimit
-  return { touch, hair: span * f.hairLimit, unit: f.decimal ** Math.floor(Math.log10(touch)) }
+  return { touch, hair: span * f.hairLimit, near: span * f.nearLimit, unit: f.decimal ** Math.floor(Math.log10(touch)) }
 }
 
 export function amount(value: number, { unit }: Sizes, round: "up" | "down"): string {
@@ -121,7 +121,13 @@ export function atRest(scene: Scene): readonly Core[] {
   return [...prismsOf(together).map(coreOf), ...rounds]
 }
 
-export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes, tally: Work): readonly Found[] {
+export function restProblems(
+  scene: Scene,
+  cores: readonly Core[],
+  sizes: Sizes,
+  tally: Work,
+  links: readonly (readonly number[])[],
+): readonly Found[] {
   const found: Found[] = []
   if (scene.pose.apart > 0)
     for (let i = 0; i < cores.length && found.length < f.listed; i += 1)
@@ -134,7 +140,6 @@ export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes,
           `"${cores[i]!.name}" and "${cores[j]!.name}" pass through each other. Move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face.`
         found.push({ code: "figure-sunk", says: `Put together (apart 0), ${said}` })
       }
-  const links = linksOf(cores, sizes, tally)
   const floor = Math.min(...cores.map(({ bounds }) => bounds[2][0]))
   const held = new Set<number>()
   const queue = cores.flatMap((core, at) => (core.bounds[2][0] <= floor + sizes.touch ? [at] : []))

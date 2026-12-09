@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError } from "../../../tree/index.js"
 import { figureProblems, paintFigure, readScene } from "../../../families/figures/index.js"
-import { viseScene } from "./sample.js"
+import { viseScene, viseSubtitle, viseTitle } from "./sample.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
 import { lattice, logPile, pairs, scales, woven } from "./testing/loose.js"
 import { column } from "./testing/worst.js"
 import { machines } from "./testing/machines.js"
 import { faulty, refused, restingFrames, stand } from "./testing/faulty.js"
-import { pumpScene } from "./testing/pump.js"
+import { elevator, hungRows, meshed } from "./testing/hanging.js"
+import { pumpScene, pumpSubtitle, pumpTitle } from "./testing/pump.js"
 import { machineScene } from "./testing/rounds.js"
 
 type Raw = Readonly<Record<string, unknown>>
@@ -42,6 +43,8 @@ const { title: _title, subtitle: _subtitle, ...pump } = pumpScene
 
 const honest: Readonly<Record<string, Scene>> = {
   ...machines,
+  elevator,
+  meshed,
   pump,
   machine: machineScene,
   stand,
@@ -64,7 +67,14 @@ const honest: Readonly<Record<string, Scene>> = {
   },
 }
 
-const found = (raw: unknown) => figureProblems(readScene(raw), sized)
+const titles: Readonly<Record<string, string>> = {
+  elevator: "A counterweight on the rope over the sheave balances the car, so the motor lifts less",
+  meshed: "A small pinion handles the input, and its teeth turn the wheel three times slower",
+  pump: `${pumpTitle} ${pumpSubtitle}`,
+  vise: `${viseTitle} ${viseSubtitle}`,
+}
+
+const found = (raw: unknown, title = "") => figureProblems(readScene(raw), sized, { work: 0 }, title)
 
 function refusal(raw: unknown) {
   try {
@@ -121,7 +131,7 @@ describe("figure checks", () => {
     it(`finds nothing on the honest ${name}, assembled, half apart and apart`, { timeout: 60_000 }, () => {
       for (const apart of [0, 0.5, 1]) {
         const posed = { ...scene, pose: { apart } }
-        expect(found(posed), `apart ${String(apart)}`).toEqual([])
+        expect(found(posed, titles[name]), `apart ${String(apart)}`).toEqual([])
         for (const azimuth of [-150, -30, 90])
           for (const elevation of [15, 60])
             expect(
@@ -131,19 +141,21 @@ describe("figure checks", () => {
       }
     })
 
-  for (const { name, finds, scene } of faulty)
+  for (const { name, finds, scene, title } of faulty)
     it(`finds exactly ${finds.join(", ")} on ${name}, and draws it`, () => {
       expect(refusal(scene)).toBe(undefined)
-      const said = found(scene)
+      const said = found(scene, title)
       expect(said.map(({ code }) => code).toSorted(), JSON.stringify(said, null, 1)).toEqual([...finds].toSorted())
       expect(said.every(({ says }) => !/[—·]/.test(says))).toBe(true)
     })
 
-  for (const { name, finds, scene } of faulty.filter(({ finds }) => !finds.includes("figure-slabs")))
+  for (const { name, finds, scene, title } of faulty.filter(
+    ({ finds }) => !finds.includes("figure-slabs") && !finds.includes("figure-title-part"),
+  ))
     it(`is clean after following the fix line once on ${name}`, () => {
-      const [first] = found(scene)
+      const [first] = found(scene, title)
       const fixed = name === "scale on a rod" ? machines.dialGauge : followed(scene as Scene, first!.says)
-      expect(found(fixed), `${finds.join(", ")}: ${first!.says}`).toEqual([])
+      expect(found(fixed, title), `${finds.join(", ")}: ${first!.says}`).toEqual([])
       expect(refusal(fixed)).toBe(undefined)
     })
 
@@ -178,10 +190,11 @@ describe("figure checks, every pair of solids and the bound", () => {
     "2,400 ticks": scales(200),
     "the 157-part tray": trayScene,
     "the 49-part vise": viseScene,
+    "49 cars, each hung from a rope that holds on to nothing": hungRows(49),
   }))
     it(`checks ${name} in fewer than 100,000 counted steps`, () => {
       const tally = { work: 0 }
-      figureProblems(readScene(scene), sized, tally)
+      figureProblems(readScene(scene), sized, tally, "The rope lifts the car, the pin turns the wheel")
       expect(tally.work).toBeLessThan(100_000)
     })
 })

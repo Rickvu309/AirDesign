@@ -21,6 +21,13 @@ A figure is one mechanism in 40 to 80 parts, details included; up to about 120 w
 
 Before any geometry, write the real numbers: sizes, counts, ratios, limits, readings. Every number shown is true: tooth counts as knurl counts, a scale as tick counts, a reading as a needle's `turn`, parts in proportion.
 
+Then check how it works, and change the object until each holds:
+
+- Each part the title names is drawn and named for it: "the wheel" needs a part named Wheel.
+- Each moving part touches what drives it and what holds it: a car hangs from a rope over its sheave, a rod ends on its crank pin, pads face the rotor they squeeze.
+- The lit part is the one the title is about.
+- The working part shows. Inside a body, leave out the wall in front; under a lid, put the lid in a group and set `pose.apart`; behind another part, turn the camera.
+
 ## Parts list before geometry
 
 Grouped, each part resting on another:
@@ -32,8 +39,6 @@ Grouped, each part resting on another:
 - **The subject:** the one part the slide is about. It alone is `lit`.
 
 Size the base to the machine: an empty plate shrinks it.
-
-Say in a sentence what moves and what it means, or pick another object.
 
 ## The world
 
@@ -49,7 +54,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 
 ## The camera
 
-`azimuth` puts the reader at (cos azimuth, sin azimuth) on the floor: 40 from plus x and plus y, 125 from minus x and plus y. `elevation` is 10 to 80; 30 suits most machines, 40 to 50 looks into something open or onto a dial. Face the mechanism toward the reader; if walls hide the lit part, raise the elevation or try another azimuth.
+`azimuth` puts the reader at (cos azimuth, sin azimuth) on the floor: 40 from plus x and plus y, 125 from minus x and plus y. `elevation` is 10 to 80; 30 suits most machines, 40 to 50 looks into something open or onto a dial.
 
 ## Craft rules
 
@@ -61,7 +66,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 
 ## What the block cannot do yet
 
-Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides of one figure with a new `pose`, `camera` or `highlight` (one part or group lit). No cutaways: leave out the wall in front of the mechanism.
+Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides of one figure with a new `pose`, `camera` or `highlight` (one part or group lit).
 
 ## Place it and check it
 
@@ -69,7 +74,6 @@ Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and 
 2. A new deck's first slide is its cover: put the figure on a new slide whose title, a text with `textStyle: 'title'`, holds the claim. Give the figure no `title` or `box`: it takes as much of the body as is free.
 3. Name three to seven parts the reader must find with `pins: [{ on: a part's name, label }]`; a hidden part gets no label.
 4. Read `findings({ target: slide })` and look at `screenshot({ target: slide })`: is it a real, solid object with one lit part?
-5. Look closer: draw the lit assembly alone on a scratch slide, remove it, and fill bare regions with real parts.
 
 ## When it refuses
 
