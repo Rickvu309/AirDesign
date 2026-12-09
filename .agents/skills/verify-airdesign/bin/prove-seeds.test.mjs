@@ -41,6 +41,11 @@ describe("the seeds box", () => {
     expect(passed.evidence).toContain("fixed: fail only on main: blocks 6 (undo-restores)")
   })
 
+  it("says a clean hunt is weak evidence, with the chance it finds a fault 1 seed in 10,000 shows", () => {
+    expect(run().evidence).toContain("finds a fault 1 seed in 10,000 shows 10% of the time")
+    expect(run().evidence).toContain("--minutes 10")
+  })
+
   it("fails a seed only the head fails, with the command that replays it", () => {
     const failed = run({ head: answer([fail(9, "edits-kept", "plain")]) })
     expect(failed.status).toBe("FAIL")

@@ -69,8 +69,8 @@ Attack the moment your change could break: a lost or late answer, a reload at th
 A change to edit order, undo, saving, heal, two tabs or offline replay runs `pnpm prove --set EDITS` before hand-in and pastes its table. It runs the attacks reviewers used to build by hand, each against the merge base's code:
 
 - Pairings: every scenario in `bin/edit-scenarios.mjs` with two tabs and the server in every pairing of main and head, a reload into the other code, a rollback and a deploy. Add your change's own case as one entry there, with `expect` when its end state has a rule.
-- Size: the same scenarios at 1,000 and 4,950 layers, each request beside main's.
-- Seeds: storm's fixed seeds and a hunt on both; `pnpm prove --seeds --minutes 10` hunts longer, `--from <seed>` hunts from a seed.
+- Size: the same scenarios at 1,000 and 4,950 layers, each request beside main's. When the growth is the change itself, say so in a commit message: `Grows on purpose: <scenario>: <why>`.
+- Seeds: storm's fixed seeds and a hunt on both. A clean default hunt is weak evidence; `pnpm prove --seeds --minutes 10` hunts longer, `--from <seed>` hunts from a seed.
 - Guards: each test, storm rule and model replay you add must fail on the base.
 
 A failure prints its scenario, pairing and steps, and `next:` reruns it alone with `--only <box> --scenario '<name>'`. `--head <commit>` proves a commit without checking it out. A model's own actions are not judged: plant a fault in the model to show it bites.

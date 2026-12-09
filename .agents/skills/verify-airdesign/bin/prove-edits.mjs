@@ -76,23 +76,46 @@ export async function pairingsBox(ctx) {
 
 const kb = (bytes) => `${(bytes / 1000).toFixed(0)} KB`
 
-export function readSize(answer, again) {
+const grows = /^Grows on purpose: (.+?): (.+)$/
+
+export const growthExcuses = (messages) =>
+  messages
+    .split("\n")
+    .map((line) => grows.exec(line.trim()))
+    .filter((found) => found !== null)
+    .map(([, scenario, why]) => ({ scenario, why }))
+
+const onlyGrew = (row) => row.faults.every((fault) => fault.includes(" grew "))
+
+const atLayers = (row) => `${row.scenario} at ${row.layers.toLocaleString("en-US")} layers`
+
+export function readSize(answer, again, excuses = []) {
   if (answer?.error !== undefined) return { status: "NOT RUN", evidence: answer.error }
   if (answer?.rows === undefined || answer.rows.length === 0)
     return { status: "NOT RUN", evidence: "the size run printed no rows" }
-  const failed = answer.rows.filter((row) => row.faults.length > 0)
+  const excuseOf = (row) => (onlyGrew(row) ? excuses.find((each) => each.scenario === row.scenario) : undefined)
+  const faulty = answer.rows.filter((row) => row.faults.length > 0)
+  const failed = faulty.filter((row) => excuseOf(row) === undefined)
+  const excused = faulty
+    .filter((row) => excuseOf(row) !== undefined)
+    .map((row) => `  grows on purpose: ${atLayers(row)}: ${row.faults.join("; ")}\n    why: ${excuseOf(row).why}`)
   const largest = answer.rows.reduce((top, row) => (row.head.largest > top.head.largest ? row : top), answer.rows[0])
-  const summary = `${String(answer.rows.length)} scenario sizes; largest request ${kb(largest.head.largest)} on head (${kb(largest.main.largest)} on main), ${largest.scenario} at ${largest.layers.toLocaleString("en-US")} layers`
-  if (failed.length === 0) return { status: "PASS", evidence: summary }
+  const summary = `${String(answer.rows.length)} scenario sizes; largest request ${kb(largest.head.largest)} on head (${kb(largest.main.largest)} on main), ${atLayers(largest)}`
+  if (failed.length === 0) return { status: "PASS", evidence: [summary, ...excused].join("\n") }
   const lines = failed
     .slice(0, shownLimit)
     .map(
       (row) =>
-        `  ${row.scenario} at ${row.layers.toLocaleString("en-US")} layers: ${row.faults.join("; ")}\n    main ${String(row.main.writes)} writes ${kb(row.main.bytes)} ${String(row.main.ms)} ms, head ${String(row.head.writes)} writes ${kb(row.head.bytes)} ${String(row.head.ms)} ms\n    steps: ${row.log.join("; ")}`,
+        `  ${atLayers(row)}: ${row.faults.join("; ")}\n    main ${String(row.main.writes)} writes ${kb(row.main.bytes)} ${String(row.main.ms)} ms, head ${String(row.head.writes)} writes ${kb(row.head.bytes)} ${String(row.head.ms)} ms\n    steps: ${row.log.join("; ")}`,
     )
+  const way = onlyGrew(failed[0])
+    ? [
+        `  growth that is the change itself passes with the line "Grows on purpose: ${failed[0].scenario}: <why>" in a commit message`,
+      ]
+    : []
   return {
     status: "FAIL",
-    evidence: [`${String(failed.length)} of ${summary}`, ...lines].join("\n"),
+    evidence: [`${String(failed.length)} of ${summary}`, ...lines, ...way, ...excused].join("\n"),
     rerun: again(failed[0].scenario),
   }
 }
@@ -104,5 +127,6 @@ export async function sizeBox(ctx) {
     [`${here}/edit-size.mjs`, "--main", trees.main, "--head", trees.head, ...scenarioFlag(ctx)],
   ])
   const answer = answerOf(ran)
-  return answer === undefined ? notRun(ran, "the size run") : readSize(answer, rerunOf(ctx, "size"))
+  const excuses = growthExcuses(ctx.git(["log", "--format=%B", `${ctx.base}..${ctx.head}`]))
+  return answer === undefined ? notRun(ran, "the size run") : readSize(answer, rerunOf(ctx, "size"), excuses)
 }

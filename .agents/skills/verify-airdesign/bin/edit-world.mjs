@@ -47,11 +47,11 @@ function bridge(world, gate) {
   }
 }
 
-function measured(world, remote) {
+export function measured(world, remote) {
   return {
     ...remote,
     async edit(body) {
-      const bytes = JSON.stringify(body).length
+      const bytes = Buffer.byteLength(JSON.stringify(body))
       const started = performance.now()
       const landed = await remote.edit(body)
       world.landings.push({
@@ -224,6 +224,19 @@ export async function settle(world) {
     }
 }
 
+const onPage = (nodes) => {
+  const seen = new Map()
+  const reached = (id) => {
+    if (seen.has(id)) return seen.get(id)
+    seen.set(id, false)
+    const parent = nodes[id]?.parent
+    const kept = nodes[id] !== undefined && parent !== null && (parent === undefined || reached(parent.id))
+    seen.set(id, kept)
+    return kept
+  }
+  return reached
+}
+
 export const visible = (raw) => {
   const shown = {}
   for (const [key, value] of Object.entries(raw)) {
@@ -233,8 +246,9 @@ export const visible = (raw) => {
       continue
     }
     shown.nodes = {}
+    const reached = onPage(value)
     for (const [id, node] of Object.entries(value).toSorted(([one], [two]) => one.localeCompare(two))) {
-      if (node?.parent === null) continue
+      if (!reached(id)) continue
       const { rev: _rev, ...rest } = node
       shown.nodes[id] = rest
     }

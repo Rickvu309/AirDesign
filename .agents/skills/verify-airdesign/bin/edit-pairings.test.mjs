@@ -107,6 +107,17 @@ describe("the pairings box", () => {
     expect(differences({ nodes: { b: { x: 1 } } }, { nodes: { b: { x: 2 } } })).toEqual(["nodes.b.x: tab 1, server 2"])
   })
 
+  it("leaves out a layer inside a deleted frame, which a person cannot see either", () => {
+    const nodes = {
+      deck: { type: "deck" },
+      frame: { parent: null },
+      title: { parent: { id: "frame", at: "a0" } },
+      text: { parent: { id: "title", at: "a0" } },
+      card: { parent: { id: "deck", at: "a1" } },
+    }
+    expect(Object.keys(visible({ nodes }).nodes)).toEqual(["card", "deck"])
+  })
+
   it("passes this checkout against itself, with the real tabs, server and device", () => {
     const answer = JSON.parse(
       execFileSync(
