@@ -1,6 +1,6 @@
 import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
-import { asPart, keepNumberUnits, partNamesOf, type PartNode } from "../tree/index.js"
+import { asPart, keepNumberUnits, partNamesOf, type PartNode, spendBuild } from "../tree/index.js"
 import { deckStyle, newDeckTheme } from "../variables/index.js"
 import { formats, variablesOf } from "../variables/index.js"
 import type { Group, Kit } from "./define-part.js"
@@ -79,6 +79,7 @@ export function partKits({
         const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
         checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
         used(name, owner.name, props)
+        spendBuild(1)
         const node = part.build(props, kitFor(part, { theme, variables, used }), children, owner.name)
         if (holds && part.holds === true && node.type !== "frame")
           throw new Error(`${owner.name}: ${name} holds no content in this treatment`)

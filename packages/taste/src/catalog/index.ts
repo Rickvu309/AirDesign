@@ -11,14 +11,18 @@ import {
   numberVariable,
   resolveSlide,
   resolveVariables,
-  slideLayoutProblems,
 } from "@airdesign/doom"
-import { BlockPropertyError } from "../tree/index.js"
+import {
+  BlockPropertyError,
+  BuildBudgetError,
+  givenProps,
+  spendBuild,
+  unlessSpent,
+  withinBudget,
+} from "../tree/index.js"
 import { childrenOf, type TemplateNode } from "../tree/index.js"
-import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
-import { problemRules } from "../problem-rules.js"
 import { limitOf } from "./block-room.js"
 import { newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
@@ -32,7 +36,8 @@ import { laidOut } from "./laid-out.js"
 import type { Laid, Room } from "../families/kit/index.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { nearFit, squeezed } from "../families/kit/index.js"
-import { causedByContent, problemWords, px } from "./problem-words.js"
+import { px } from "./problem-words.js"
+import { faultIn } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
@@ -291,26 +296,11 @@ function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
 }
 
-function faultIn(
-  { doom: fold, drawn, variables }: Laid,
-  slide: NodeId,
-  fills: Definition["fills"],
-  checkLines: Definition["checkLines"],
-  free = Infinity,
-) {
-  const whole = limitOf(fills, variables)
-  const limit = free < whole.h ? { h: free, name: "the free area" } : whole
-  if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
-  const first =
-    slideLayoutProblems(fold, slide, [drawn], estimate, problemRules).find(causedByContent) ??
-    (checkLines === true ? lineProblems(fold, [drawn])[0] : undefined)
-  return first === undefined ? undefined : problemWords(fold, first)
-}
-
 function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Deck, definition: Definition): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
+  spendBuild(fold.nodes.size)
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
@@ -398,10 +388,14 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
     const tight = advise ? tightened(definition, raw, room, deck, laid.fault) : undefined
     if (tight !== undefined) return tight
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
-    const wider = widthThatFits(choose, room, at, limit.w, {
-      step: Number(variables["sizing.blockFit.widthStep"]),
-      halvings: Number(variables["sizing.blockFit.halvings"]),
-    })
+    const wider = unlessSpent(
+      () =>
+        widthThatFits(choose, room, at, limit.w, {
+          step: Number(variables["sizing.blockFit.widthStep"]),
+          halvings: Number(variables["sizing.blockFit.halvings"]),
+        }),
+      undefined,
+    )
     const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
       ? "Use shorter text or fewer items"
       : "Use shorter text"
@@ -409,7 +403,7 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
     const own = definition.advice === undefined ? "" : ` ${definition.advice}`
     const cheapest =
       advise && definition.family === "architecture-diagrams"
-        ? heightNote(laid.fault, raw, (props) => fitsAs(definition, props, room, deck))
+        ? unlessSpent(() => heightNote(laid.fault!, raw, (props) => fitsAs(definition, props, room, deck)), "")
         : ""
     throw new BlockPropertyError(
       "box",
@@ -427,7 +421,7 @@ function fittedAdvised(definition: Definition, raw: unknown, room: Room, deck: D
   try {
     return fitted(definition, raw, room, deck, true)
   } catch (error) {
-    throw advised(error, definition, raw, room, deck)
+    throw unlessSpent(() => advised(error, definition, raw, room, deck), error)
   }
 }
 
@@ -436,6 +430,7 @@ function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck):
     fitted(definition, props, room, deck, false)
     return "fits"
   } catch (error) {
+    if (error instanceof BuildBudgetError) throw error
     return error instanceof BlockPropertyError && error.field === "box" ? "tall" : "invalid"
   }
 }
@@ -457,13 +452,18 @@ export function filledKit(
 }
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
-  return fittedAdvised(definitionOf(name), raw, room, deck)
+  const definition = definitionOf(name)
+  givenProps(definition.name, raw)
+  return withinBudget(definition.name, () => fittedAdvised(definition, raw, room, deck))
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
-  const base = drawnAt(origin, deck, room)
-  const next = fittedAdvised(definition, given, room, deck)
-  return keepTableSlots({ ...origin, block: definition.name }, base, next)
+  givenProps(definition.name, given)
+  return withinBudget(definition.name, () => {
+    const base = drawnAt(origin, deck, room)
+    const next = fittedAdvised(definition, given, room, deck)
+    return keepTableSlots({ ...origin, block: definition.name }, base, next)
+  })
 }
