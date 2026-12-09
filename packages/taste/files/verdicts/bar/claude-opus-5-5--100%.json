@@ -1,7 +1,7 @@
 {
   "block": "bar",
   "variant": "100%",
-  "definition": "sha256:e39c15a5a10f1c4a1cfecbbceead384dbed4960cb5fe281004e98a12b87b865e",
+  "definition": "sha256:dbb58f17c46049f708761fa01eea5ad168f76f857c26b1ea47209c8216132a41",
   "checklist": "sha256:c6592675e6c3c09c579b3372e4e729cf08ac38fc77beecf0dd208cf4b09014df",
   "judge": {
     "vendor": "anthropic",
@@ -9,93 +9,98 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:87c8ea92d02015ccca9c707fdbabe4c57f2bae874cc25709be5775cfc76b8655"
+    "clinical": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a",
+    "consulting": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a",
+    "editorial": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a",
+    "midnight": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a",
+    "neutral": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a",
+    "technical": "sha256:ed0e4199a6f92727434e007df42ce5feb654a8de9360f2cfc4072152afb8e75a"
   },
   "answers": {
-    "house": {
+    "clinical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "Rows keep the natural order First, Second, Third class, then Crew."
+        "evidence": "Rows follow the natural class order First, Second, Third, then Crew."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Flat navy Survived and light-blue Died segments ending cleanly at the 100% edge, no 3D effects."
+        "evidence": "Flat 2D horizontal bars with crisp ends, no shadow or perspective."
       },
       "bar-focus": {
         "answer": "n/a",
-        "evidence": "No bar singled out: all four rows use the same navy Survived / light-blue Died pairing."
+        "evidence": "No bars singled out by colour: every row uses the same navy Survived and periwinkle Died pair."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
-        "evidence": "No grouped bars: one 100% stacked bar per row."
+        "evidence": "No grouped bars: each group is one stacked bar split into Survived and Died."
       },
       "bar-grouped-spacing": {
         "answer": "n/a",
-        "evidence": "No grouped clusters: four single stacked bars separated by white rows."
+        "evidence": "No grouped bars: four single stacked rows are separated by white space."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Survived and Died are distinct shares of each group, e.g. First class 62% + 38% = 100%."
+        "evidence": "Survived and Died are distinct parts summing to 100% of each group, e.g. 62% + 38%."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "Survived, the component the title is about, starts at the common left baseline in every row."
+        "evidence": "Survived, the share the title compares, starts at the common left baseline in every row."
       },
       "bar-stack-normalised-extent": {
         "answer": "yes",
-        "evidence": "All four bars end at the same right edge, each labelled 100%."
+        "evidence": "All four bars end at the same right edge, each marked 100%."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names beside each bar; 'Survived' and 'Died' headers sit above the first row's matching segments."
+        "evidence": "'Survived' and 'Died' headers sit above their segments in the first row; row names sit left of each bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'First class' and 'Survived' match the title 'Most first-class passengers survived'."
+        "evidence": "'Survived' matches the headline's 'survived' and the subtitle's 'survival'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Row names, segment percentages and the column headers are horizontal."
+        "evidence": "Row names, segment headers and percentages are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four grey row names (First class to Crew) are short and sit fully beside the 100% survival bars."
+        "evidence": "No very long category name: the longest row label is 'Second class'."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "First class, Second class, Third class and Crew share a right edge by the axis."
+        "evidence": "Row labels are right-aligned, ending at a shared edge just left of the axis line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey row names and black Survived/Died headers on white, above 4.5:1."
+        "evidence": "White 62% on navy and dark 38% on periwinkle are both high contrast."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Positive '100%' totals are placed just right of each bar end."
+        "evidence": "The positive 100% totals are placed outside to the right of each bar end."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the chart is four horizontal 100% bars split navy Survived / light-blue Died, with '100%' outside each right end."
+        "evidence": "No vertical columns: the stacks are horizontal bars."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the bars hold only survival and death shares per group (e.g. Third class 25% / 75%), with no delta bars or arrows."
+        "evidence": "No variance marks: segments show survival shares only."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "Not a line chart: 100% stacked bars by class."
+        "evidence": "Not a line chart: four horizontal 100% stacked bars."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: shares from 24% to 76%."
+        "evidence": "No negative values: shares run from 24% to 76%."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No labels longer than three digits: the segments show whole-number shares such as Crew 24% and 76%, and totals read 100%."
+        "evidence": "No value labels longer than three digits: the four totals in the right-hand column each say 100%."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White percentages on navy and dark percentages on light blue are both clearly legible."
+        "evidence": "Inside labels use white on dark navy and black on light periwinkle."
       },
       "header-present": {
         "answer": "yes",
@@ -103,43 +108,693 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title says most first-class passengers survived, shown by First class Survived 62%."
+        "evidence": "First class shows 62% survived, the only row above half, matching the headline."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Headline has 8 words."
+        "evidence": "Headline has 7 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Begins 'Most first-class passengers survived', key fact first."
+        "evidence": "Opens with 'Most first-class passengers survived', the key fact first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (survival, % of each group), coverage (Titanic, class or crew) and period (April 1912)."
+        "evidence": "Subtitle gives measure (% of each group), coverage (ticket class or crew on the Titanic) and April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Header names unit (Titanic ticket classes and crew), measure with unit (% of each group) and period April 1912."
+        "evidence": "Header identifies Titanic groups, survival in %, and April 1912."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Most first-class passengers survived the Titanic sinking' is set bold near-black on white, and its '% of each group' subtitle is dark grey with ample contrast."
+        "evidence": "Near-black bold title on white is high contrast."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+        "evidence": "Cites the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source line follows directly under the Crew bar, before the rounding note."
+        "evidence": "Source sits directly below the Crew bar."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Source and rounding note both start at the title's left margin."
+        "evidence": "Source text starts at the left margin under the title."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Both the source line and the 'Shares are rounded' note beneath the Crew bar are dark grey on white, above 4.5:1."
+        "evidence": "Grey source text on white is readable."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Classes run in their natural rank, first to third, with crew last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Bars are plain flat rectangles; both ends are clearly visible."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: colour separates the two segments, applied identically across all four rows."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: each row is a single 100% stack."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: Second class is one bar holding 41% navy and 59% light blue end to end."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each row splits a group into survivors and deaths, distinct parts of one total."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The dark Survived segment sits on the left baseline, so 62%, 41%, 25%, 24% compare directly."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Every stack reaches the same endpoint, labelled 100% on the right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Percentages sit inside the segments they measure, and row labels sit beside their bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row labels like 'Third class' match the subtitle's 'ticket class or crew'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text anywhere in the chart."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the left column lists First class down to Crew, each fitting in about 140 pixels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "'First class', 'Second class', 'Third class' and 'Crew' share a common right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey category text and segment headers are readable on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Outside totals are positive and sit to the right of the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is a horizontal stacked bar."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: only part-to-whole segments appear."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: the exhibit is horizontal stacked bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every percentage label is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: two-digit shares like 59% plus the 100% totals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 41% on the navy segment has strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline about first-class survival tops the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The longest navy segment, 62% for First class, is the finding the title states."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words, well within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key subject and outcome lead the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names survival as % of each group, Titanic coverage and April 1912."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reader can tell the groups, the measure in % and the date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is dark bold text on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the 1912 Board of Trade inquiry as the source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Attribution is immediately under the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source is flush left with the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text in mid-grey passes on white."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Categories keep their natural order (First, Second, Third, Crew), which also runs from most to fewest survivors."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "No 3D or drop shadow; bar lengths read directly."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: all rows share the same two-tone navy and light blue scheme."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: segments are stacked end to end within each row."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: the gaps fall between single stacked bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Survived plus Died make up each class's whole, e.g. 25% and 75% for Third class."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Survival share is anchored at the left axis line in all four rows."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Stacks end flush at 100%, as the right-hand labels confirm."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Survived' heads the navy segments and 'Died' the light ones, so each part is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words Survived and Died echo the headline's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Crew is a single word and the class rows use two."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-justified to one edge beside the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels in grey and headers in black are readable on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The 100% total labels are to the right of the bar ends, as positive values should be."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the Third class bar stretches left to right with 25% then 75%."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the Crew row shows plain 24% and 76% shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: a 100% stacked bar layout."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: percentages like 75% are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: all values are whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 75% text on the light blue segment remains clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Clear headline above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline's 'most first-class passengers survived' matches 62% for First class."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is short at seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key finding comes first; context 'the Titanic sinking' ends the line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names measure, groups and the April 1912 time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Units (ticket classes and crew), measure (%) and date are identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Headline contrast on white is very high."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the Titanic table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Placed directly beneath the bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned source line."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey attribution meets AA on white."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Ticket classes appear in their inherent order, then crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All bars are flat fills with visible ends at the 100% line."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: one dark segment colour is repeated for Survived in every row."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: a single stacked bar per category is shown."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: the gap between First and Second class separates two single stacks."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Segments are the distinct outcomes, survived or died, for each row's group."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Survived starts at the shared baseline; Died runs to the common 100% end."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The Crew bar ends at the same point as the First class bar, both 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Crew' labels the bottom row, and 24% sits inside its navy segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Crew' and the class names reuse the subtitle's plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is laid out horizontally, including the 100% totals."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'Second class' is the widest label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges of the row labels line up against the vertical axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels have adequate contrast against their backgrounds."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "'100%' sits just right of the Crew bar end, outside the bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: this chart has horizontal rows."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: Second class carries 41% survived and 59% died as plain shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: stacked horizontal bars split by outcome."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: 24% is the smallest number shown."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: Crew row labels are 24%, 76% and 100%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy segments read with strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title is present and bold."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 62% survival of first class is what the headline claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Under fifteen words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Most first-class passengers' opens the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle supplies % of each group, the ship's groups and April 1912."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, measure and date are given in the header lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heading text is dark on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Identifies the inquiry and the R dataset behind the chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line is below the chart area."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source aligns to the left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text contrast is adequate."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Rows are in class order, a natural sequence ending with Crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Simple flat bars; every right end aligns at 100%."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: navy marks Survived and light blue marks Died throughout."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: the layout is a 100% stacked bar per row."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: single stacks with even spacing."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each segment is a separate outcome; Crew splits into 24% survived and 76% died."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The compared Survived share starts at the left axis line in each stack."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Stacks are equal length, each reaching 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Inside labels are centred in their segments, e.g. 59% in Second class's Died part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels Survived and Died are plain language consistent with the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels are at most two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels share a right edge beside the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category and header labels have good contrast against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Totals outside the bars are on the right, the correct side for positive values."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: First class lies sideways with 62% on the left and 38% on the right."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the bars hold part-to-whole percentages."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: four horizontal bars labelled First class to Crew."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all shares fall between 0 and 100%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: inside the light blue Died segments the numbers are two-digit, 38 to 76."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Inside labels contrast well with their segment fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit has an identifiable title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible majority survival in First class."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Main finding opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure, coverage and time period are all in the subtitle."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies who, what measure in %, and when."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and subtitle are legible on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Specific inquiry and dataset are named."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits right under the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source begins at the left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white source passes contrast."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "First class at top through Third class, then Crew: the natural ordering."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Bars are flat with no effects that distort their length."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: the two segment hues repeat unchanged in each of the four rows."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: one stacked bar per group."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: the stacked rows have uniform gaps."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Segments represent survived and died, distinct components of each row's 100%."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The Survived segment, the focus, is aligned on the common left edge."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "All stacks terminate at the same x position with a 100% label."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The column headers Survived and Died sit over the matching segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Category terms match the subtitle and headline wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are horizontal, none angled."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Third class sits in two short words beside its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels beside the bars align on their right edges."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All labels meet contrast against white or segment fills."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive outside labels (100%) are right of the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: rows of horizontal bars instead."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: segments are composition parts with headers Survived and Died above the top row."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: navy and periwinkle segments fill each horizontal row."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive shares."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: white figures in the navy Survived segments range 24 to 62."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels contrast strongly with their segments."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold Titanic headline at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "First class is the only row where Survived exceeds Died, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information is at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives % of each group, by ticket class or crew, April 1912."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, measure with % unit, and date are identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Header text has strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Board of Trade inquiry (1912)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Flush-left source."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Board of Trade source line is set in a medium grey that still reads well against the white slide."
       }
     }
   }
