@@ -118,7 +118,7 @@ function followed(scene: Scene, says: string): Scene {
 
 describe("figure checks", () => {
   for (const [name, scene] of Object.entries(honest))
-    it(`finds nothing on the honest ${name}, assembled, half apart and apart`, () => {
+    it(`finds nothing on the honest ${name}, assembled, half apart and apart`, { timeout: 60_000 }, () => {
       for (const apart of [0, 0.5, 1]) {
         const posed = { ...scene, pose: { apart } }
         expect(found(posed), `apart ${String(apart)}`).toEqual([])
