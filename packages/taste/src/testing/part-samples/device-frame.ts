@@ -45,8 +45,10 @@ function screenCases(kit: Kit): readonly (Case & { readonly children: readonly T
 }
 
 export function deviceFrameSpecimens(kit: Kit): readonly PartSample[] {
+  const corner = "{part.device-frame.corner}" as const
+  const glass = "{part.device-frame.glass}" as const
   return screenCases(kit).flatMap(({ hard, children }) => {
-    const drawPaper = (screenPadding: ReturnType<typeof padding>, radius: number | readonly number[]) => {
+    const drawPaper = (screenPadding: ReturnType<typeof padding>, radius: 0 | readonly (`{${string}}` | 0)[]) => {
       const screen = columnFrame("Screen", { sizing: fill, gap: 6, padding: screenPadding }, children)
       return drawBlock({
         ...screen,
@@ -59,7 +61,7 @@ export function deviceFrameSpecimens(kit: Kit): readonly PartSample[] {
       const outline = kit.part("device-frame", props, {
         box: originBox(width, height),
         sizing: fixed,
-        children: [drawPaper(screen, phone ? [0, 0, 48, 48] : 0)],
+        children: [drawPaper(screen, phone ? [0, 0, glass, glass] : 0)],
       })
       const node = phone
         ? drawBlock({
@@ -68,7 +70,7 @@ export function deviceFrameSpecimens(kit: Kit): readonly PartSample[] {
             props: {
               box: originBox(width, height + 16),
               sizing: fixed,
-              radius: 64,
+              radius: corner,
               clip: true,
               fills: [{ kind: "solid", color: { var: "text" } }],
               layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 16, l: 0 }, align: "top-left" },

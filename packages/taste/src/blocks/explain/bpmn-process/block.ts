@@ -59,7 +59,7 @@ function notationKey(kit: Kit, process: Process, width: number): Child {
   const phrases = [
     "**Key**",
     "Pool: outer box, shaded name band",
-    "Task: rounded box",
+    kit.number("{part.bpmn-symbol.radius}") > 0 ? "Task: rounded box" : "Task: box",
     "Sequence flow: solid, filled tip",
     "Message flow: dashed, hollow circle, open tip",
     kinds.some((kind) => eventOf(kind)?.stage === "intermediate")

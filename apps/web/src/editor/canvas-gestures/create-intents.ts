@@ -91,7 +91,7 @@ export function drawIntent(drawing: Drawing): doom.Intent {
   const box = boxOf(drawing)
   if (kind === "frame") return { op: "insert", kind: "frame", parent, name, box, fill: "background2", clip: true }
   const shape = kind === "rectangle" ? "rect" : kind.startsWith("preset:") ? kind.slice("preset:".length) : kind
-  return { op: "insert", kind: "shape", parent, name, box, shape, fill: quiet, radius: 0 }
+  return { op: "insert", kind: "shape", parent, name, box, shape, fill: quiet }
 }
 
 export function centeredIn(inside: Size, size: Size): { readonly x: number; readonly y: number } {
