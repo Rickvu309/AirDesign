@@ -1,7 +1,7 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
+  "definition": "sha256:2b80cc195dcebf1021f9e96a7322988e3e2565a8e508cea39ff65469abe6909e",
   "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
   "judge": {
     "vendor": "anthropic",
@@ -9,41 +9,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
+    "house": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f"
   },
   "answers": {
     "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "One recognisable hand pump in isometric view: base plate with bolts, cylinder with square head, piston rod, pressure gauge, inlet pipe, spout block and outlet pipe, and a long lever with a ball handle."
+        "evidence": "One recognisable hand pump on a base plate: cylinder with cap, piston rod, gauge, pipes, inlet, spout, upright frame and lever with ball handle."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the long lever across the top is filled blue with a bright blue outline; every other part (plate, cylinder, pipes, posts, gauge) is near-white or pale grey."
+        "evidence": "Only the long lever arm at the top is tinted blue with a blue outline; the cylinder, pipes and frame are all pale grey and white."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The cylinder hides the base plate behind it, the spout block overlaps the plate, and the pipes and posts occlude what lies behind them; no back edges show through the solid parts."
+        "evidence": "The cylinder hides the plate and rear upright behind it, the cap sits over the cylinder top, and the lever lies in front of the bracket tops with no hidden edges showing through."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Top faces of the base plate, cylinder head and spout block are the lightest white, and their left or right side faces are a consistent slightly darker grey; the cylinder shades from light to darker across its curve the same way."
+        "evidence": "Cap and plate tops are the lightest, cylinder shading goes from light to darker grey across its curve, and box faces share a darker right side tone throughout."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric projection with no perspective taper: the plate's long edges, the lever's edges and the head block edges stay parallel, and the posts are all vertical at one scale."
+        "evidence": "Isometric view: plate edges and cap box edges run in the same two diagonal directions, the uprights, rod and pipe risers are all vertical, and the lever is parallel to the plate length."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "All strokes are part outlines meeting at faces and joints, such as pipes into the head and spout block and posts into the plate. There are no leader lines or labels inside the drawing; the title and subtitle sit outside it."
+        "evidence": "Pipes join the cap box and outlet block, the rod enters the cap, and the uprights stand on the plate; no leader lines or text inside the drawing."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not taken apart: the pump is drawn fully assembled, with the lever on its posts, the cylinder on the base plate and the pipes attached, and no group offset along an axis."
+        "evidence": "The pump is drawn assembled, with the rod in the cap, pipes on their blocks and the frame on the plate; no groups are separated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title is near-black navy on white, and the subtitle is mid slate grey on white at roughly 5:1 or better, above the 4.5:1 AA threshold."
+        "evidence": "Black bold title and mid-dark grey subtitle on a white background; both read clearly with contrast above 4.5:1."
       }
     }
   },
@@ -263,6 +263,50 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The thick black-navy title on a white page has very high contrast and the grey subtitle beneath it is dark enough against white to meet 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
+      "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
+      "images": {
+        "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "One recognisable hand pump in isometric view: base plate with bolts, cylinder with square head, piston rod, pressure gauge, inlet pipe, spout block and outlet pipe, and a long lever with a ball handle."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the long lever across the top is filled blue with a bright blue outline; every other part (plate, cylinder, pipes, posts, gauge) is near-white or pale grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The cylinder hides the base plate behind it, the spout block overlaps the plate, and the pipes and posts occlude what lies behind them; no back edges show through the solid parts."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Top faces of the base plate, cylinder head and spout block are the lightest white, and their left or right side faces are a consistent slightly darker grey; the cylinder shades from light to darker across its curve the same way."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Isometric projection with no perspective taper: the plate's long edges, the lever's edges and the head block edges stay parallel, and the posts are all vertical at one scale."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "All strokes are part outlines meeting at faces and joints, such as pipes into the head and spout block and posts into the plate. There are no leader lines or labels inside the drawing; the title and subtitle sit outside it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is not taken apart: the pump is drawn fully assembled, with the lever on its posts, the cylinder on the base plate and the pipes attached, and no group offset along an axis."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title is near-black navy on white, and the subtitle is mid slate grey on white at roughly 5:1 or better, above the 4.5:1 AA threshold."
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "block": "figure",
-  "definition": "sha256:a44a7b6a208c4fd52326ba7b8611b3bdadd2083b28137b9c0f38525791873994",
+  "definition": "sha256:5233eda1da5c1bbb9713c98fdb442bcb23a73d3331a6f8b927fc5748d5ab6674",
   "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
   "judge": {
     "vendor": "anthropic",
@@ -8,42 +8,88 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:586486ff9b07121ccf3b97daeb234b5791c0082651f486ed53a58a4abd17e80c"
+    "house": "sha256:a172207897b6aba9ed17a4386fd8497b04079030df1cddbf48c391754a694b70"
   },
   "answers": {
     "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "An isometric bench vise on a swivel base plate with a moving jaw, fixed jaw, handle bar, lead screw, guide rails and bolts: one recognisable object made of distinct parts."
+        "evidence": "One recognisable bench vise on a flat base plate, built from distinct parts: swivel disc, body, fixed and moving jaws, guide rail, lead screw, cross handle and bolts."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the lead screw is drawn in saturated blue; every other part (jaws, base, handle, plate) is pale grey or white."
+        "evidence": "Only the lead screw between handle and moving jaw is filled blue; the rest of the vise is pale grey and white."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The moving jaw block hides the guide rail and part of the fixed jaw behind it, and the handle bar passes in front of the base; no hidden edges show through."
+        "evidence": "The moving jaw block hides the fixed jaw and rail behind it, the handle bar passes in front of the body, and the base plate hides nothing through the parts; no back edges show through."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Top faces of the base plate and jaw blocks are the lightest tone, while the left and right side faces are consistently darker grey on every part."
+        "evidence": "Top faces of the jaws, body and base plate are the lightest, left-facing sides are mid grey and right faces slightly darker, consistent across all parts."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "The isometric projection keeps the base plate edges, jaw edges and rails parallel, with near and far parts at the same scale."
+        "evidence": "Isometric projection: edges of the base plate, jaws and rail run in two parallel directions, with the handle bar parallel to the lead screw axis; near and far parts share one scale."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "All edges end on faces or other parts; the only text is the title and subtitle above the drawing, with no leader lines or labels inside it."
+        "evidence": "Every line is a part edge or ends on a part, such as handle bar ends on knobs and the screw into the jaw; the only text is the title and subtitle outside the drawing, with no leader lines."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not exploded: the vise is drawn fully assembled with the jaw, screw, handle and base in place on the plate."
+        "evidence": "The vise is drawn assembled, with the jaw seated on the rail and the screw in the jaw; no groups are pulled apart along separate directions."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title and a mid-grey subtitle on white; the subtitle is still comfortably above 4.5:1."
+        "evidence": "Near-black bold title and dark slate-grey subtitle on a plain white background; both clearly exceed 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a44a7b6a208c4fd52326ba7b8611b3bdadd2083b28137b9c0f38525791873994",
+      "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
+      "images": {
+        "house": "sha256:586486ff9b07121ccf3b97daeb234b5791c0082651f486ed53a58a4abd17e80c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "An isometric bench vise on a swivel base plate with a moving jaw, fixed jaw, handle bar, lead screw, guide rails and bolts: one recognisable object made of distinct parts."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the lead screw is drawn in saturated blue; every other part (jaws, base, handle, plate) is pale grey or white."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The moving jaw block hides the guide rail and part of the fixed jaw behind it, and the handle bar passes in front of the base; no hidden edges show through."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Top faces of the base plate and jaw blocks are the lightest tone, while the left and right side faces are consistently darker grey on every part."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The isometric projection keeps the base plate edges, jaw edges and rails parallel, with near and far parts at the same scale."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "All edges end on faces or other parts; the only text is the title and subtitle above the drawing, with no leader lines or labels inside it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is not exploded: the vise is drawn fully assembled with the jaw, screw, handle and base in place on the plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title and a mid-grey subtitle on white; the subtitle is still comfortably above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

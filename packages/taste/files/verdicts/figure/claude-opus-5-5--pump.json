@@ -1,7 +1,7 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
+  "definition": "sha256:2b80cc195dcebf1021f9e96a7322988e3e2565a8e508cea39ff65469abe6909e",
   "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
   "judge": {
     "vendor": "anthropic",
@@ -9,41 +9,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
+    "house": "sha256:6aa408abcd23c2db41153fa08f525673bf4f58078e6f820e3dc9ac8161b86d7f"
   },
   "answers": {
     "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A recognisable hand water pump made of distinct parts: bolted base plate, cylindrical barrel with square head block, piston rod with clevis, long lever with ball handle, two uprights, a dial gauge, a curved inlet pipe and a bent spout pipe."
+        "evidence": "A recognisable hand pump: long lever with ball grip, piston rod and link, cylinder with square head, gauge on a stalk, inlet pipe, spout and bolted base plate."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the long lever bar is filled pale blue with a bright blue outline; the barrel, base plate, uprights, pipes and gauge are all drawn in white and light grey."
+        "evidence": "Only the lever beam is filled and outlined in blue; the uprights, cylinder, gauge, pipes and base stay white and light grey."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The barrel hides the base plate behind it, the outlet box covers the barrel's bottom flange, and the lever crosses in front of the uprights with no hidden back edges showing through any part."
+        "evidence": "The inlet pipe bend covers the rear upright, the cylinder head overlaps the cylinder top and the outlet box sits in front of the cylinder foot; no back edges show through the solid parts."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Tops of the head block, outlet box and base plate are near-white while their front and side faces are a consistent light grey, and the barrel is shaded the same way from one side."
+        "evidence": "The cylinder head top and base plate top are white while their side faces and the cylinder's right flank are shaded grey, matching the same light from upper left."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Drawn in isometric: the base plate edges, the lever's long edges and the outlet box edges stay parallel, and the front bolts and far bolts on the plate are the same size."
+        "evidence": "Isometric throughout: the vertical uprights and piston rod stay parallel, the lever and plate edges run on the same receding axis with no perspective shrink toward the back."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "Every line closes on a part: the spout pipe ends in a nozzle, the inlet pipe ends in a flared foot on the plate, uprights meet the plate and the lever; there are no labels or leader lines inside the drawing, the text sits above it."
+        "evidence": "The lever ends in a ball grip, the spout ends in a nozzle fitting below the plate and the inlet in a flared foot; there is no text or leader line inside the pump drawing."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not drawn taken apart: the pump is shown fully assembled, with the piston rod clevis pinned to the lever and the barrel seated on the bolted base plate."
+        "evidence": "Not drawn taken apart: the pump is fully assembled, with the lever pinned to its uprights and the piston rod seated in the cylinder head on the base plate."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title is near-black navy on white and the subtitle is a mid-dark slate grey on white, both clearly readable well above AA contrast."
+        "evidence": "Title 'Each stroke of the lever lifts the piston 90 mm' is bold near-black on white; the hand-pump subtitle is slate grey on white, comfortably over 4.5:1."
       }
     }
   },
@@ -263,6 +263,50 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The headline in dark heavy sans on white is high contrast, and the subtitle in a mid-to-dark slate grey on white is still easy to read at body size."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cf69596c999b39288d40696e72055b91f5ca4c3c798bcfbe55efdfa76ea119a2",
+      "checklist": "sha256:25ee2799243ade905d910c3a07344cd94e4ce43a5b1744c586eec9e9a054dab0",
+      "images": {
+        "house": "sha256:d4643e2a1019ceb4a35f670410fc5ab0cd449273bb5e7564f380a51387971c46"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A recognisable hand water pump made of distinct parts: bolted base plate, cylindrical barrel with square head block, piston rod with clevis, long lever with ball handle, two uprights, a dial gauge, a curved inlet pipe and a bent spout pipe."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the long lever bar is filled pale blue with a bright blue outline; the barrel, base plate, uprights, pipes and gauge are all drawn in white and light grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The barrel hides the base plate behind it, the outlet box covers the barrel's bottom flange, and the lever crosses in front of the uprights with no hidden back edges showing through any part."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Tops of the head block, outlet box and base plate are near-white while their front and side faces are a consistent light grey, and the barrel is shaded the same way from one side."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Drawn in isometric: the base plate edges, the lever's long edges and the outlet box edges stay parallel, and the front bolts and far bolts on the plate are the same size."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Every line closes on a part: the spout pipe ends in a nozzle, the inlet pipe ends in a flared foot on the plate, uprights meet the plate and the lever; there are no labels or leader lines inside the drawing, the text sits above it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is not drawn taken apart: the pump is shown fully assembled, with the piston rod clevis pinned to the lever and the barrel seated on the bolted base plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title is near-black navy on white and the subtitle is a mid-dark slate grey on white, both clearly readable well above AA contrast."
           }
         }
       }
