@@ -76,6 +76,7 @@ it("shows its server card to anyone before sign-in, with the MCP address and the
   expect(info).toMatchObject({
     name: "app.airdesign/studio",
     title: "AirDesign",
+    version: "0.0.1",
     description: "Make and edit slide decks without doing the design work.",
     websiteUrl: siteOrigin,
     icons: [{ src: "https://app.example/favicon-art.svg" }, { src: "https://app.example/apple-touch-icon.png" }],
