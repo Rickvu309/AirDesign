@@ -130,7 +130,13 @@ function names(
   )
 }
 
-function donut(arcs: readonly Arc[], keys: readonly string[], centre: string, kit: Kit): LayoutFrame {
+function donut(
+  arcs: readonly Arc[],
+  keys: readonly string[],
+  centre: string,
+  kit: Kit,
+  numbered: boolean,
+): LayoutFrame {
   const centreShare = kit.number("{layout.region.useOfFunds.centreShare}")
   const hole = kit.number("{layout.region.useOfFunds.holeShare}")
   return plotFrame(
@@ -166,17 +172,34 @@ function donut(arcs: readonly Arc[], keys: readonly string[], centre: string, ki
         { name: "Raise", text: centre, size: "donut-centre", align: "center" },
         { plot: { x: [-centreShare, centreShare], y: 0 } },
       ),
+      ...(numbered
+        ? arcs.map(({ middle, index }) => {
+            const distance = (1 + hole) / 2
+            return kit.part(
+              "value-label",
+              { name: `Number: ${keys[index]!}`, text: String(index + 1), side: "inside", on: "accent" },
+              { plot: { x: distance * Math.sin(middle * turn), y: distance * Math.cos(middle * turn) } },
+            )
+          })
+        : []),
     ],
   )
 }
 
-function namedDonut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit) {
+function namedDonut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit, room: number) {
   const arcs = arcsOf(parts)
+  const named =
+    room >=
+    kit.number("{sizing.useOfFunds.donut}") +
+      2 * kit.number("{sizing.useOfFunds.names}") +
+      kit.number("{part.legend.allocationWidth}") +
+      3 * kit.number("{gap.group}")
+  if (!named) return { named, frames: [donut(arcs, keys, centre, kit, true)] }
   const right = arcs.filter(({ middle }) => middle <= 1 / 2)
   const left = arcs.filter(({ middle }) => middle > 1 / 2)
-  return [
+  const frames = [
     names(left, "left", parts, keys, kit),
-    donut(arcs, keys, centre, kit),
+    donut(arcs, keys, centre, kit, false),
     names(right, "right", parts, keys, kit),
     ...arcs.map(({ middle, index }) =>
       kit.part("leader-line", {
@@ -188,6 +211,7 @@ function namedDonut(parts: readonly Allocation[], keys: readonly string[], centr
       }),
     ),
   ]
+  return { named, frames }
 }
 
 export const useOfFunds = defineBlock({
@@ -217,7 +241,8 @@ export const useOfFunds = defineBlock({
     ),
   },
   variants: [],
-  build: ({ heading, raiseLabel, raiseAmount, currency, allocations }, kit) => {
+  fitWidth: true,
+  build: ({ heading, raiseLabel, raiseAmount, currency, allocations }, kit, _form, width) => {
     if (terms.test([heading, raiseLabel, ...allocations.map(([name]) => name)].join(" ")))
       refuse("allocations", "Keep valuation and deal terms on their own slide.")
     const { money, parts } = allocationOf(allocations, raiseAmount, currency.trim().toUpperCase())
@@ -239,6 +264,8 @@ export const useOfFunds = defineBlock({
             currencyDisplay: "code",
             notation: "compact",
           }).format(raiseAmount)
+    const room = width ?? kit.number("{layout.region.useOfFunds.w}")
+    const drawn = chart ? namedDonut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit, room) : undefined
     return columnFrame(
       "Use of funds",
       {
@@ -259,7 +286,7 @@ export const useOfFunds = defineBlock({
             align: "center-left",
           },
           [
-            ...(chart ? namedDonut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit) : []),
+            ...(drawn?.frames ?? []),
             kit.part("legend", {
               name: "Uses",
               treatment: "allocations",
@@ -267,7 +294,7 @@ export const useOfFunds = defineBlock({
                 label: name,
                 amount: `${money.format(amount)}, ${percent.format(share)}`,
               })),
-              marker: "none",
+              marker: drawn !== undefined && !drawn.named ? "numbered" : "none",
               total: `${fullAmount}, ${percent.format(1)}`,
             }),
           ],

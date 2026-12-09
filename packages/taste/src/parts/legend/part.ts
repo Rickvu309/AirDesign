@@ -165,7 +165,13 @@ function allocationKey(
       props: rowLayout,
       children: [
         ...(numbered ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
-        kit.part("list-item", { name: "Purpose", text: label, presentation: "plain", size: "caption" }, purposePlace),
+        numbered
+          ? kit.part(
+              "list-item",
+              { name: "Purpose", text: label, presentation: "plain", size: "caption" },
+              purposePlace,
+            )
+          : kit.part("label", { name: "Purpose", text: label, size: "caption" }, purposePlace),
         figures(amount),
       ],
     })),
