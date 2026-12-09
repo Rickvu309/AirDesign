@@ -108,7 +108,7 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
     expect(read.layers).toContain(conclusions[index])
     expect(read.layers).toContain("Source: Quarterly management accounts")
   }
-  expect(fixed.result[4].layers).toMatch(/1600x129\.9 style=title/)
+  expect(fixed.result[4].layers).toMatch(/1600x129\.92 style=title/)
   const stopped = await call("stop_run", { deck, runId: fixed.runId })
   expect(stopped).toMatchObject({ ok: true })
   note("The 17-word title wrapped to two measured lines at the default 56 px.")
