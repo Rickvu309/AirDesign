@@ -53,6 +53,14 @@ const t = insert({ kind: "slide" })
 ${title("t", "Costs fell")}
 ${body}`
 
+const shapeCodes = new Set(["placeholder", "empty-band", "squeezed-chart", "body-gap", "source-moves"])
+const shapeFound = async (script: string) => (await found(script)).findings.filter(({ code }) => shapeCodes.has(code))
+const deck = (...bodies: readonly string[]) =>
+  bodies.map((body, at) => (at === 0 ? body : `{ const s = insert({ kind: "slide" })\n${body} }`)).join("\n")
+const words = (on: string, said: string, y: number, h = 40, x = 120, w = 1680) =>
+  `insert({ parent: ${on}, kind: "text", text: ${JSON.stringify(said)}, box: { x: ${String(x)}, y: ${String(y)}, w: ${String(w)}, h: ${String(h)} } })`
+const gapped = (gap: number) => `${title("s", "Costs fell")}\n${fill("s", 150 + gap, 760 - gap)}\n${source("s", 990)}`
+
 const cases: readonly (readonly [string, string, string])[] = [
   [
     "placeholder",
@@ -69,7 +77,7 @@ const cases: readonly (readonly [string, string, string])[] = [
     `${title("s", "Jobs by definition")}\n${columns(50)}`,
     `${title("s", "Jobs by definition")}\n${columns(400)}`,
   ],
-  ["body-gap", second(fill("t", 360, 560)), second(fill("t", 260, 640))],
+  ["body-gap", deck(gapped(110), gapped(110), gapped(210), gapped(110)), deck(gapped(110), gapped(110), gapped(110))],
   [
     "source-moves",
     second(`${fill("t", 260, 600)}\n${source("t", 930)}`),
@@ -84,5 +92,80 @@ describe("findings names what a designer sees on a slide or across slides, with 
     expect(named, JSON.stringify(faulty)).toHaveLength(1)
     expect(named[0]!.note).toMatch(/; .+\.$/)
     expect(await found(good)).toMatchObject({ clean: true, findings: [] })
+  })
+})
+
+const honest: readonly (readonly [string, string])[] = [
+  [
+    "content centred in the body",
+    `${title("s", "What customers told us")}\n${fill("s", 480, 200)}\n${source("s", 990)}`,
+  ],
+  [
+    "a divider: a title and one line under it",
+    `${title("s", "Where the margin went")}\n${words("s", "Discounting, freight and mix", 220)}`,
+  ],
+  [
+    "text beside a picture that runs the height",
+    `insert({ parent: s, kind: "shape", fill: "accent2", box: { x: 1000, y: 0, w: 920, h: 1080 } })\ninsert({ parent: s, kind: "text", textStyle: "title", text: "Our stores", box: { x: 120, y: 80, w: 800, h: 70 } })\n${words("s", "Forty stores opened in 2026.\\nHalf are in the north.\\nAll of them are open late.", 280, 160, 120, 800)}`,
+  ],
+  [
+    "an agenda",
+    `${title("s", "Agenda")}\ninsert({ kind: "block", block: "agenda", parent: s, box: { x: 120, y: 280 } })`,
+  ],
+  [
+    "a subtitle on one slide of three",
+    deck(
+      `${title("s", "Revenue grew")}\n${words("s", "Group revenue by quarter, $M", 160)}\n${fill("s", 280, 640)}\n${source("s", 990)}`,
+      `${title("s", "Costs fell")}\n${fill("s", 280, 640)}\n${source("s", 990)}`,
+      `${title("s", "Margin held")}\n${fill("s", 280, 640)}\n${source("s", 990)}`,
+    ),
+  ],
+  ["three slides with no gap most share", deck(gapped(70), gapped(110), gapped(150))],
+  [
+    "a note and source in two lines ending on the usual line",
+    deck(
+      `${title("s", "Revenue grew")}\n${fill("s", 240, 680)}\n${source("s", 990)}`,
+      `${title("s", "Costs fell")}\n${fill("s", 240, 640)}\ninsert({ parent: s, kind: "text", textStyle: "caption", text: "Note: excludes one-off items\\nSource: company filings", box: { x: 120, y: ${String(990 - 31.2)}, w: 1680, h: 70 } })`,
+    ),
+  ],
+  ["an honest source in brackets", `${words("s", "Source: [Company 10-K filing, 2026]", 900)}`],
+  [
+    "code that indexes by a string",
+    `${words("s", 'rows = data["to be sent"]\\nqueue["placeholder"] = rows', 400, 100)}`,
+  ],
+  [
+    "TBD in a sentence and in a table cell",
+    `${words("s", "The launch date is TBD until the board meets.", 400)}\ninsert({ kind: "block", block: "table", parent: s, rows: [["Market", "Date"], ["Spain", "TBD"]], box: { x: 120, y: 500 } })`,
+  ],
+]
+
+const placeholders = [
+  "TODO: add the Q3 numbers",
+  "Margin fell to xx.x%",
+  "Revenue reached $X.XM",
+  "Lorem",
+  "Source: ...",
+  "Source: [Data source to be confirmed]",
+  "Cost [insert cost]",
+  "[Your logo here]",
+]
+
+describe("findings stays quiet on a slide that is sparse or honest on purpose", () => {
+  it.each(honest)("%s", async (_, script) => {
+    expect(await shapeFound(script)).toEqual([])
+  })
+})
+
+describe("findings names the slide that is off, which way and how far", () => {
+  it("names only the cramped slide when most slides share one gap, and tells it to move down", async () => {
+    const named = await shapeFound(deck(gapped(10), gapped(90), gapped(90), gapped(90)))
+    expect(named.map(({ code }) => code)).toEqual(["body-gap"])
+    expect(named[0]!.note).toMatch(/^slide 1 \(.+\): .*move the body down 80 px/)
+  })
+
+  it.each(placeholders)("names %s as placeholder text with the fix in its place", async (said) => {
+    const named = await shapeFound(words("s", said, 900))
+    expect(named.map(({ code }) => code)).toEqual(["placeholder"])
+    expect(named[0]!.note).not.toMatch(/remove|delete/)
   })
 })
