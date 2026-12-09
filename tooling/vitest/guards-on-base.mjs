@@ -25,7 +25,7 @@ const stormFiles = /^(?:tests\/storm\/.+|tooling\/storm\/pr-seeds\.json)$/
 const importLine = /^\s*(?:import\b.*|export\s*\{.*|\}\s*from\s*["'].*|[A-Za-z_$][\w$]*(?:\s+as\s+[\w$]+)?,?|)$/
 const stormKey = "tests/storm"
 const excuse = /^Not a guard: (\S+): (.+)$/
-export const defaultLimits = { vitest: 360, storm: 240, script: 120 }
+export const defaultLimits = { vitest: 360, storm: 240, script: 120, total: 600 }
 
 export const sideOf = (file) => {
   if (guardSide.some((pattern) => pattern.test(file))) return "guard"
@@ -136,7 +136,24 @@ export const judgeVitest = (test, report) => {
   const failed = judged.filter((each) => each.status === "failed")
   const what = test.added ? "tests" : "new or changed tests"
   if (failed.length > 0) return { verdict: "fails", why: `${failed.length} of ${judged.length} ${what} fail there` }
+  if (!test.added && !judged.some((each) => inRanges(each.location?.line, test.ranges)))
+    return {
+      verdict: "unjudged",
+      why: `its ${judged.length} changed tests pass there and none is new, so it is an edit of tests that already held`,
+    }
   return { verdict: "passes", why: `all ${judged.length} ${what} pass there` }
+}
+
+const inRanges = (line, ranges) => line !== undefined && ranges.some(([from, to]) => from <= line && line <= to)
+
+const stem = (file) => file.replace(/(?:\/index)?\.[cm]?[jt]sx?$/, "")
+
+export const helpersOf = (file, text, changes) => {
+  const stems = new Map(changes.map((change) => [stem(change.file), change.file]))
+  const imported = [...text.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)].flatMap(
+    ([, specifier]) => stems.get(stem(path.posix.join(path.posix.dirname(file), specifier))) ?? [],
+  )
+  return imported.some((each) => sideOf(each) === "product") ? [] : imported
 }
 
 export const judgeScript = (outcome, seconds) => {
@@ -245,10 +262,16 @@ const vitestRun = async (folder, files, seconds) => {
   return files.map((file) => ({ name: `/${file}`, unjudged: why }))
 }
 
-const vitestReport = async (folder, files, seconds) => {
+const vitestReport = async (folder, files, seconds, late) => {
   const testResults = []
-  for (let at = 0; at < files.length; at += filesPerRun)
-    testResults.push(...(await vitestRun(folder, files.slice(at, at + filesPerRun), seconds)))
+  for (let at = 0; at < files.length; at += filesPerRun) {
+    const batch = files.slice(at, at + filesPerRun)
+    testResults.push(
+      ...(late() === undefined
+        ? await vitestRun(folder, batch, seconds)
+        : batch.map((file) => ({ name: `/${file}`, unjudged: late() }))),
+    )
+  }
   return { testResults }
 }
 
@@ -261,6 +284,9 @@ export const guardsOnBase = async ({
   now = () => Date.now(),
 }) => {
   const started = now()
+  const total = limits.total ?? defaultLimits.total
+  const late = () =>
+    now() - started >= total * 1000 ? `the check ran past its ${total} s in all, so it is not blamed` : undefined
   const base = succeeds(git(["merge-base", given, "HEAD"]), `could not find the merge base of ${given}`).trim()
   const changes = nameStatus(succeeds(git(["diff", "--name-status", "-M", base, "HEAD"]), "could not list the change"))
   let listedReplays
@@ -305,13 +331,16 @@ export const guardsOnBase = async ({
       folder,
       plan.tests.filter((test) => test.runner === "vitest").map((test) => test.file),
       limits.vitest,
+      late,
     )
     for (const test of plan.tests) {
       if (test.runner === "vitest") verdicts.set(test.file, judgeVitest(test, report))
       else if (test.runner === "script")
         verdicts.set(
           test.file,
-          judgeScript(await runFor(folder, process.execPath, [test.file], limits.script), limits.script),
+          late() === undefined
+            ? judgeScript(await runFor(folder, process.execPath, [test.file], limits.script), limits.script)
+            : { verdict: "unjudged", why: late() },
         )
       else
         verdicts.set(test.file, {
@@ -322,14 +351,29 @@ export const guardsOnBase = async ({
     if (plan.storm)
       verdicts.set(
         stormKey,
-        judgeStorm(await runFor(folder, process.execPath, ["tooling/storm/storm.mjs"], limits.storm), limits.storm),
+        late() === undefined
+          ? judgeStorm(await runFor(folder, process.execPath, ["tooling/storm/storm.mjs"], limits.storm), limits.storm)
+          : { verdict: "unjudged", why: late() },
       )
   } finally {
     restore()
     process.off("SIGINT", onSignal)
     process.off("SIGTERM", onSignal)
   }
+  const kept = changes.filter((change) => change.status !== "D" && !testName.test(change.file))
   for (const [file, judged] of verdicts) {
+    const helpers =
+      judged.verdict === "passes" && file !== stormKey
+        ? helpersOf(file, fs.readFileSync(path.join(folder, file), "utf8"), kept)
+        : []
+    if (helpers.length > 0) {
+      rows.push({
+        file,
+        verdict: "unjudged",
+        why: `it tests ${helpers.join(", ")}, which this change adds or edits and which is not product code, so it stays as the change has it`,
+      })
+      continue
+    }
     const excused = judged.verdict === "passes" ? excuseFor(excuses, file) : undefined
     rows.push(
       excused === undefined ? { file, ...judged } : { file, verdict: "excused", why: excused.why, excuse: excused },
