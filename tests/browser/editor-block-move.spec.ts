@@ -43,11 +43,17 @@ async function titleOf(stack: Stack, opened: Opened): Promise<string> {
   return title.id
 }
 
-async function pick(page: Page, id: string, adding = false): Promise<void> {
+const onDrawing = (box: { x: number; y: number; width: number; height: number }) => ({
+  x: box.x + box.width / 2,
+  y: box.y + box.height * 0.8,
+})
+
+async function pick(page: Page, id: string, { adding = false, drawing = false } = {}): Promise<void> {
   const box = await page.locator(`[data-slide-box] [data-node="${id}"]`).boundingBox()
   if (box === null) throw new Error(`${id} is not painted`)
   if (adding) await page.keyboard.down(shortcutCopy.chord.other.shift)
-  await page.mouse.click(box.x + box.width / 2, box.y + 8)
+  const at = drawing ? onDrawing(box) : { x: box.x + box.width / 2, y: box.y + 8 }
+  await page.mouse.click(at.x, at.y)
   if (adding) await page.keyboard.up(shortcutCopy.chord.other.shift)
   else await expect.poll(() => selectedIds(page)).toEqual([id])
 }
@@ -79,16 +85,16 @@ test("a person moves and resizes a figure an agent drew after the deck opened, a
   const placed = await savedBox(stack, opened, figure)
   const title = await titleOf(stack, opened)
   await pick(page, title)
-  await pick(page, figure, true)
+  await pick(page, figure, { adding: true, drawing: true })
   await expect.poll(() => selectedIds(page).then((ids) => [...ids].sort())).toEqual([figure, title].sort())
 
   await page.keyboard.press("ArrowRight")
   await expect.poll(() => savedBox(stack, opened, figure).then((box) => box.x)).toBe(placed.x + 1)
-  await pick(page, figure)
+  await pick(page, figure, { drawing: true })
 
   const painted = await page.locator(`[data-slide-box] [data-node="${figure}"]`).boundingBox()
   if (painted === null) throw new Error("the figure is not painted")
-  await dragFrom(page, { x: painted.x + painted.width / 2, y: painted.y + 8 }, { x: 40, y: 30 })
+  await dragFrom(page, onDrawing(painted), { x: 40, y: 30 })
   await expect
     .poll(() => savedBox(stack, opened, figure).then((box) => box.y > placed.y && box.x > placed.x + 1))
     .toBe(true)
@@ -135,11 +141,11 @@ test("a deck opened while a figure's code is still on its way moves the figure a
   await tab.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   const title = await titleOf(stack, opened)
   await pick(tab, title)
-  await pick(tab, figure, true)
+  await pick(tab, figure, { adding: true, drawing: true })
   await tab.keyboard.press("ArrowRight")
   await expect.poll(() => savedBox(stack, opened, figure).then((box) => box.x)).toBe(placed.x + 1)
 
-  await pick(tab, figure)
+  await pick(tab, figure, { drawing: true })
   await dragFrom(tab, await gripCentre(tab, "bottom-right"), { x: -160, y: -120 })
   await expect(tab.getByText(designCopy.themeBlocksPending)).toBeVisible()
   expect((await savedBox(stack, opened, figure)).w).toBe(placed.w)
