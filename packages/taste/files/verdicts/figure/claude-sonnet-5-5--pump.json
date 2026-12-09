@@ -1,7 +1,7 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:09dd31ed95790682defbb0aa589b17dfb31ac2ec7fa760b40abf2e1d83e41922",
+  "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
   "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
   "judge": {
     "vendor": "anthropic",
@@ -9,360 +9,65 @@
   },
   "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
-    "consulting": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
-    "editorial": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
-    "midnight": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
-    "neutral": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
-    "technical": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+    "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
   },
   "answers": {
-    "clinical": {
+    "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A recognisable hand pump: long lever with ball grip, upright frame, piston rod, cylindrical barrel on a bolted base plate, a gauge, and outlet and inlet pipes."
+        "evidence": "One recognisable hand pump on a base plate: cylinder barrel with a head block, piston rod, lever with a ball grip, gauge, frame posts, spout and inlet pipe."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "The lever beam is the only blue-filled part; the barrel, gauge, frame and pipes are in pale greys."
+        "evidence": "The lever is the only part tinted blue with a blue outline; the barrel, frame, pipes and base are all pale grey."
       },
       "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The barrel hides the frame post behind it and the junction box covers the plate edge; no parts show through one another."
+        "answer": "no",
+        "evidence": "The lever is a translucent blue tint, and the bracket plates and rod behind it show through the lever, so the nearer part does not hide the farther one."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "The barrel's left side is brighter than its right, the head block's top is lightest, and the base plate top is lighter than its edge, all consistent."
+        "evidence": "The barrel shades from a light left to a darker right side, the head block and base plate tops are the lightest, and all parts follow the same direction."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Frame posts are vertical and parallel, and the plate's edges run parallel in isometric view; bolt heads are the same size near and far."
+        "evidence": "The isometric view keeps the base plate edges, lever and frame posts parallel to their counterparts, and the bolts are one size near and far."
       },
       "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Leader lines end in dots on the lever, gauge dial, barrel and spout pipe; no lettering sits on the pump."
+        "answer": "no",
+        "evidence": "The tall thin posts at the left and the bracket rails above the lever have tops that end in empty space with no joined part, and the lever's inner edge lines run on past the bracket plates."
       },
       "figure-labels": {
         "answer": "yes",
-        "evidence": "Gauge, Barrel and Spout labels stand in a column left of the pump and Lever at right, each with one thin line ending in a dot; the Barrel diagonal does not cross the Spout or Gauge line."
+        "evidence": "Four labels sit left and right of the pump, each with one thin line ending in a dot on the lever, gauge, barrel or spout pipe, and no leader line crosses another label's line."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "No exploded view: the pump is drawn whole, with the blue lever linked to the rod, the rod entering the head block and the barrel standing on the bolted base plate."
+        "evidence": "The pump is drawn assembled, with the lever, rod, barrel and pipes in their working positions on one base plate, not taken apart."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title 'Each stroke of the lever lifts the piston 90 mm' on white is far above 4.5:1; the mid-grey subtitle is also roughly 5:1 on white."
+        "evidence": "The bold near-black title and the mid-grey subtitle sit on a plain white background, and both read clearly above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label's dot lands on its named part: Barrel on the cylinder body, Spout on the left pipe, Gauge on the round dial, Lever on the blue beam."
+        "evidence": "Each label's leader ends in a dot on its own part: Lever on the blue bar, Gauge on the round dial, Barrel on the cylinder, Spout on the left pipe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words that match the subtitle, such as 'Lever' and 'piston' (lever drives the piston rod) and 'Spout'."
+        "evidence": "Labels say lever, piston, barrel, gauge and spout, the same plain words the subtitle uses (lever, piston rod, spout), with no alternate names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is an isometric pump drawing with leader-line labels."
+        "evidence": "No horizontal bars: the exhibit is an isometric drawing of a hand pump with callout labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The labels are whole words (Gauge, Barrel, Spout, Lever); the only short form is the standard unit 'mm' in the title, and no invented abbreviation appears."
+        "evidence": "All labels are full words (Lever drives the piston, Gauge reads the pressure, Barrel, Spout) and none is an invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey label text such as 'Barrel' on white is high contrast, and the bold blue 'Lever drives the piston' on white is well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Clearly a manual water pump: handle-lever with round knob, vertical piston rod through a head block, flanged cylinder, bent outlet pipe and a pipe at lower right with a coupling."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Blue tint and outline mark the lever alone; the gauge, junction box and posts remain quiet white and grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The lever passes in front of the rear frame plates and hides their upper edges; the cylinder flange covers the base plate beneath it."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The cuboid junction box at the lower right has a light top and darker right face, matching the head block above the barrel, so one light source applies."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The two vertical frame uprights and the rod are parallel, and the lever's long edges stay parallel along its length."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Each of the four leader lines stops in a dot on a face (lever top, dial, cylinder, elbow pipe); no text appears on the pump parts."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Left-hand labels are stacked with clear gaps from each other and from the drawing, 'Lever drives the piston' stands right, and every hairline ends in one dot without crossing another."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No exploded view: the pump is drawn as one assembled unit, with the piston rod hanging from the lever link and the flanged barrel sitting directly on the base plate."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heading is heavy black on white (about 17:1) and the lighter grey subline 'Hand pump: the lever drives the piston rod...' still clears 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "A reader can match 'Spout' to the pipe ending in a nozzle at left and 'Gauge reads the pressure' to the small dial, since each leader ends there."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label 'Spout' repeats the subtitle's 'out of the spout' wording, and 'Lever drives the piston' echoes 'the lever drives the piston rod'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars; the picture shows a pump with four callouts."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No coined shorthand: labels read 'Gauge reads the pressure', 'Barrel', 'Spout', and the title's 'mm' is a standard unit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "'Gauge reads the pressure' in near-black on white and the saturated blue 'Lever drives the piston' on white both read clearly above 4.5:1."
-      }
-    },
-    "editorial": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A single, real hand pump: pivoting lever, twin vertical uprights, rod and clevis block, gauge on a small pipe, round barrel with flange and a plate with corner bolts."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "Only the long lever is blue; the base plate, barrel and the small cube block at lower right stay pale."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The head block in front of the uprights hides their lower sections, and the cylinder overlaps the baseplate; no hidden edges are drawn over a nearer face."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Light falls the same way on the cylinder (left highlight, right shadow band) and on the cube-shaped boxes (light top, darker right side)."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The base plate is a clean isometric parallelogram with opposite sides parallel, and pipes keep matching vertical runs."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Leaders finish in dots on lever, gauge, barrel and spout elbow; nothing is written on the pump body."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "All names stand at the side in open space with single thin lines and end dots; the diagonal Barrel line passes below the Gauge line and above the Spout line without touching either."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "Not a taken-apart view; the lever, barrel, base and pipes are drawn joined in place."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Title in bold dark ink on a plain white page, subtitle in medium grey; both pass 4.5:1, the title easily."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Barrel' leader ends on the cylinder body, not the head block, so the named part is unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms like 'Lever', 'Spout' and 'pressure' are everyday words that line up with the subtitle's lever, piston and spout wording."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar chart is present; this is a pump figure with leader lines."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels use full words only; no new abbreviation was coined to fit, apart from 'mm' in the headline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Label text is dark on white, and the blue lever callout (about 5.5:1 or better) is bold enough to read."
-      }
-    },
-    "midnight": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "Shows a plausible hand pump built from separate parts: a lever with end ball, uprights, rod with collar, barrel, gauge, inlet block with a long pipe down to a small fitting."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever is picked out in blue with a deeper blue outline; all other parts, including the long inlet pipe, are light grey."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The inlet pipe is drawn in front of the plate edge and hides it, and the barrel hides the rear upright where they overlap."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "Tops of the head block and junction box are the lightest tones, while their right faces are darker, matching the shading on the plate."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The lever's two long edges run parallel, the frame uprights are parallel verticals, and plate edges match in pairs."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Leaders end on small dots on the beam, gauge face, barrel wall and spout pipe; no text is placed on the pump."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Left labels (Gauge, Barrel, Spout) and the right label (Lever) all sit in empty margin, each with a single hairline and a dot, with no leader crossings."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No taken-apart drawing: the pump is shown whole, with the lever, rod and cylinder lined up and joined, and the long inlet pipe still attached to the box at the lower right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The page is white with a black bold title and a grey subtitle that still passes 4.5:1, so the header text is readable."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The Gauge leader dot sits on the small dial partway up the left, so the reader sees exactly what it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Spout' and 'Lever' match the exact words used in the subtitle for the same parts."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars at all; the exhibit is an illustrated pump with callouts."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every label is spelled out ('Gauge reads the pressure', 'Barrel'); nothing is abbreviated to fit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black 'Spout' and 'Barrel' text on white background is high contrast; blue label text is bold and passes AA."
-      }
-    },
-    "neutral": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "One identifiable pump: a lever arm, hinge plates, piston rod, cylinder on a flanged seat, a pressure gauge, plus the base plate with four small bolts."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The blue lever is the only emphasised element; everything else, from the barrel to the plate, is shaded in light neutrals."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The gauge pipe passes behind the lever hinge plate and is hidden where covered; the flange ring sits in front of the plate with no transparency."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The barrel's shading goes light left to dark right, and the plate top is lighter than its front edge, so one light direction governs all parts."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The plate's front and back edges run parallel, as do both frame plates, without any converging perspective toward the back."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Each leader ends on a dot on its part, and the pump surface itself carries no words."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Labels are in the white space to the left and right of the pump; one thin line and dot each, and the Gauge line at the top does not cut the Barrel line below."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No separated parts: the whole pump is drawn assembled, and the outlet pipe still joins the cube-shaped junction box standing on the plate."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold black headline on white and a mid-grey descriptive line; the grey is dark enough to exceed 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Lever drives the piston' has its line landing on the blue beam, so the reader knows the lever is the beam."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use plain words the subtitle also uses (lever, piston, spout), with no jargon alternate."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside bars; the exhibit shows a single isometric pump with four callouts."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations: all four labels are full words and only the unit 'mm' is shortened in the title."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark label text on the white background is legible, including two-line 'Gauge reads the pressure'; the blue callout is well above 4.5:1."
-      }
-    },
-    "technical": {
-      "figure-real-object": {
-        "answer": "yes",
-        "evidence": "A real hand pump with a long lever and grip ball, vertical piston rod, round barrel with flange, side gauge, outlet elbow at left and a drop pipe with fitting at lower right."
-      },
-      "figure-one-subject": {
-        "answer": "yes",
-        "evidence": "The lever beam alone is blue-filled; the remaining parts such as barrel, gauge and box are pale and recede."
-      },
-      "figure-solid-depth": {
-        "answer": "yes",
-        "evidence": "The elbow pipe at the left sits in front of the upright and hides it, and the cube box hides part of the plate; no back edges are visible through parts."
-      },
-      "figure-one-light": {
-        "answer": "yes",
-        "evidence": "The cube box at lower right has a bright top and darker right face, the same as the head block, so all parts are lit from one direction."
-      },
-      "figure-parallel": {
-        "answer": "yes",
-        "evidence": "The lever's top and bottom edges stay parallel, and the plate's long sides are parallel to each other at the same scale front to back."
-      },
-      "figure-lines-land": {
-        "answer": "yes",
-        "evidence": "Four leader lines each end in a dot on a part (lever, gauge, barrel, spout) and no words are drawn on the pump."
-      },
-      "figure-labels": {
-        "answer": "yes",
-        "evidence": "Names sit beside the pump with clear gaps from the drawing and one another; each has a single thin leader with an end dot, and the sloping Barrel leader crosses no other leader."
-      },
-      "figure-apart": {
-        "answer": "n/a",
-        "evidence": "No exploded view: the lever, rod, barrel and plate are all drawn in assembled positions, with nothing offset along its own axis."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heading text is near-black on white at large bold size, and the subtitle is grey on white that still clears the 4.5:1 mark."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Spout' leader dot sits on the bent pipe at left, clearly separating it from the barrel it runs beside."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Spout' and 'Lever' repeat the same words as the subtitle, and 'Barrel' and 'Gauge' are plain terms with no technical synonyms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is an isometric pump, with Gauge, Barrel, Spout and Lever callouts on thin leader lines."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations were made up; labels are complete words and 'mm' in the headline is a standard unit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on white for Gauge, Barrel and Spout, and a strong blue on white for the Lever callout, both meet AA."
+        "evidence": "Dark grey label text and bold blue 'Lever drives the piston' on white are both clearly above AA contrast."
       }
     }
   },
@@ -1164,6 +869,369 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Dark text and the bright blue bold text on the white page both meet the AA contrast ratio."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:09dd31ed95790682defbb0aa589b17dfb31ac2ec7fa760b40abf2e1d83e41922",
+      "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+      "images": {
+        "clinical": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
+        "consulting": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
+        "editorial": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
+        "midnight": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
+        "neutral": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67",
+        "technical": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "clinical": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A recognisable hand pump: long lever with ball grip, upright frame, piston rod, cylindrical barrel on a bolted base plate, a gauge, and outlet and inlet pipes."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The lever beam is the only blue-filled part; the barrel, gauge, frame and pipes are in pale greys."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The barrel hides the frame post behind it and the junction box covers the plate edge; no parts show through one another."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The barrel's left side is brighter than its right, the head block's top is lightest, and the base plate top is lighter than its edge, all consistent."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Frame posts are vertical and parallel, and the plate's edges run parallel in isometric view; bolt heads are the same size near and far."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Leader lines end in dots on the lever, gauge dial, barrel and spout pipe; no lettering sits on the pump."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Gauge, Barrel and Spout labels stand in a column left of the pump and Lever at right, each with one thin line ending in a dot; the Barrel diagonal does not cross the Spout or Gauge line."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No exploded view: the pump is drawn whole, with the blue lever linked to the rod, the rod entering the head block and the barrel standing on the bolted base plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title 'Each stroke of the lever lifts the piston 90 mm' on white is far above 4.5:1; the mid-grey subtitle is also roughly 5:1 on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label's dot lands on its named part: Barrel on the cylinder body, Spout on the left pipe, Gauge on the round dial, Lever on the blue beam."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words that match the subtitle, such as 'Lever' and 'piston' (lever drives the piston rod) and 'Spout'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is an isometric pump drawing with leader-line labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels are whole words (Gauge, Barrel, Spout, Lever); the only short form is the standard unit 'mm' in the title, and no invented abbreviation appears."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey label text such as 'Barrel' on white is high contrast, and the bold blue 'Lever drives the piston' on white is well above 4.5:1."
+          }
+        },
+        "consulting": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "Clearly a manual water pump: handle-lever with round knob, vertical piston rod through a head block, flanged cylinder, bent outlet pipe and a pipe at lower right with a coupling."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Blue tint and outline mark the lever alone; the gauge, junction box and posts remain quiet white and grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The lever passes in front of the rear frame plates and hides their upper edges; the cylinder flange covers the base plate beneath it."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The cuboid junction box at the lower right has a light top and darker right face, matching the head block above the barrel, so one light source applies."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The two vertical frame uprights and the rod are parallel, and the lever's long edges stay parallel along its length."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Each of the four leader lines stops in a dot on a face (lever top, dial, cylinder, elbow pipe); no text appears on the pump parts."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Left-hand labels are stacked with clear gaps from each other and from the drawing, 'Lever drives the piston' stands right, and every hairline ends in one dot without crossing another."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No exploded view: the pump is drawn as one assembled unit, with the piston rod hanging from the lever link and the flanged barrel sitting directly on the base plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Heading is heavy black on white (about 17:1) and the lighter grey subline 'Hand pump: the lever drives the piston rod...' still clears 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "A reader can match 'Spout' to the pipe ending in a nozzle at left and 'Gauge reads the pressure' to the small dial, since each leader ends there."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label 'Spout' repeats the subtitle's 'out of the spout' wording, and 'Lever drives the piston' echoes 'the lever drives the piston rod'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars; the picture shows a pump with four callouts."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined shorthand: labels read 'Gauge reads the pressure', 'Barrel', 'Spout', and the title's 'mm' is a standard unit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "'Gauge reads the pressure' in near-black on white and the saturated blue 'Lever drives the piston' on white both read clearly above 4.5:1."
+          }
+        },
+        "editorial": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A single, real hand pump: pivoting lever, twin vertical uprights, rod and clevis block, gauge on a small pipe, round barrel with flange and a plate with corner bolts."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the long lever is blue; the base plate, barrel and the small cube block at lower right stay pale."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The head block in front of the uprights hides their lower sections, and the cylinder overlaps the baseplate; no hidden edges are drawn over a nearer face."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Light falls the same way on the cylinder (left highlight, right shadow band) and on the cube-shaped boxes (light top, darker right side)."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The base plate is a clean isometric parallelogram with opposite sides parallel, and pipes keep matching vertical runs."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Leaders finish in dots on lever, gauge, barrel and spout elbow; nothing is written on the pump body."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "All names stand at the side in open space with single thin lines and end dots; the diagonal Barrel line passes below the Gauge line and above the Spout line without touching either."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "Not a taken-apart view; the lever, barrel, base and pipes are drawn joined in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title in bold dark ink on a plain white page, subtitle in medium grey; both pass 4.5:1, the title easily."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Barrel' leader ends on the cylinder body, not the head block, so the named part is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms like 'Lever', 'Spout' and 'pressure' are everyday words that line up with the subtitle's lever, piston and spout wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar chart is present; this is a pump figure with leader lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full words only; no new abbreviation was coined to fit, apart from 'mm' in the headline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label text is dark on white, and the blue lever callout (about 5.5:1 or better) is bold enough to read."
+          }
+        },
+        "midnight": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "Shows a plausible hand pump built from separate parts: a lever with end ball, uprights, rod with collar, barrel, gauge, inlet block with a long pipe down to a small fitting."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The lever is picked out in blue with a deeper blue outline; all other parts, including the long inlet pipe, are light grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The inlet pipe is drawn in front of the plate edge and hides it, and the barrel hides the rear upright where they overlap."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Tops of the head block and junction box are the lightest tones, while their right faces are darker, matching the shading on the plate."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The lever's two long edges run parallel, the frame uprights are parallel verticals, and plate edges match in pairs."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Leaders end on small dots on the beam, gauge face, barrel wall and spout pipe; no text is placed on the pump."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Left labels (Gauge, Barrel, Spout) and the right label (Lever) all sit in empty margin, each with a single hairline and a dot, with no leader crossings."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No taken-apart drawing: the pump is shown whole, with the lever, rod and cylinder lined up and joined, and the long inlet pipe still attached to the box at the lower right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The page is white with a black bold title and a grey subtitle that still passes 4.5:1, so the header text is readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Gauge leader dot sits on the small dial partway up the left, so the reader sees exactly what it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Spout' and 'Lever' match the exact words used in the subtitle for the same parts."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars at all; the exhibit is an illustrated pump with callouts."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every label is spelled out ('Gauge reads the pressure', 'Barrel'); nothing is abbreviated to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black 'Spout' and 'Barrel' text on white background is high contrast; blue label text is bold and passes AA."
+          }
+        },
+        "neutral": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "One identifiable pump: a lever arm, hinge plates, piston rod, cylinder on a flanged seat, a pressure gauge, plus the base plate with four small bolts."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The blue lever is the only emphasised element; everything else, from the barrel to the plate, is shaded in light neutrals."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The gauge pipe passes behind the lever hinge plate and is hidden where covered; the flange ring sits in front of the plate with no transparency."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The barrel's shading goes light left to dark right, and the plate top is lighter than its front edge, so one light direction governs all parts."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The plate's front and back edges run parallel, as do both frame plates, without any converging perspective toward the back."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Each leader ends on a dot on its part, and the pump surface itself carries no words."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Labels are in the white space to the left and right of the pump; one thin line and dot each, and the Gauge line at the top does not cut the Barrel line below."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No separated parts: the whole pump is drawn assembled, and the outlet pipe still joins the cube-shaped junction box standing on the plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black headline on white and a mid-grey descriptive line; the grey is dark enough to exceed 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Lever drives the piston' has its line landing on the blue beam, so the reader knows the lever is the beam."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use plain words the subtitle also uses (lever, piston, spout), with no jargon alternate."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars; the exhibit shows a single isometric pump with four callouts."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations: all four labels are full words and only the unit 'mm' is shortened in the title."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark label text on the white background is legible, including two-line 'Gauge reads the pressure'; the blue callout is well above 4.5:1."
+          }
+        },
+        "technical": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A real hand pump with a long lever and grip ball, vertical piston rod, round barrel with flange, side gauge, outlet elbow at left and a drop pipe with fitting at lower right."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The lever beam alone is blue-filled; the remaining parts such as barrel, gauge and box are pale and recede."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The elbow pipe at the left sits in front of the upright and hides it, and the cube box hides part of the plate; no back edges are visible through parts."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The cube box at lower right has a bright top and darker right face, the same as the head block, so all parts are lit from one direction."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The lever's top and bottom edges stay parallel, and the plate's long sides are parallel to each other at the same scale front to back."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Four leader lines each end in a dot on a part (lever, gauge, barrel, spout) and no words are drawn on the pump."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Names sit beside the pump with clear gaps from the drawing and one another; each has a single thin leader with an end dot, and the sloping Barrel leader crosses no other leader."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No exploded view: the lever, rod, barrel and plate are all drawn in assembled positions, with nothing offset along its own axis."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Heading text is near-black on white at large bold size, and the subtitle is grey on white that still clears the 4.5:1 mark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Spout' leader dot sits on the bent pipe at left, clearly separating it from the barrel it runs beside."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Spout' and 'Lever' repeat the same words as the subtitle, and 'Barrel' and 'Gauge' are plain terms with no technical synonyms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is an isometric pump, with Gauge, Barrel, Spout and Lever callouts on thin leader lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations were made up; labels are complete words and 'mm' in the headline is a standard unit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white for Gauge, Barrel and Spout, and a strong blue on white for the Lever callout, both meet AA."
           }
         }
       }
