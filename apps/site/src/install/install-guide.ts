@@ -22,12 +22,12 @@ export function installStepsOf(appOrigin: string): {
     steps: [
       {
         name: "Claude Code",
-        note: "Run both lines in your terminal. The second opens your browser, where you allow Claude Code. Restart Claude Code if it is already open.",
+        note: "Run both lines in your terminal. The second opens your browser so you can allow Claude Code. Then restart Claude Code if it is already open.",
         lines: installLinesOf("claude-code", address),
       },
       {
         name: "Codex",
-        note: "Run this line in your terminal. Your browser opens, where you allow Codex.",
+        note: "Run this line in your terminal. Your browser opens so you can allow Codex.",
         lines: installLinesOf("codex", address),
       },
       {

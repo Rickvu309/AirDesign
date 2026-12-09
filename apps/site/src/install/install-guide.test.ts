@@ -23,9 +23,9 @@ it("shows the lines the connect box copies, for Claude Code, Codex and Antigravi
 it("says the browser opens to allow the agent, and tells a person with Claude Code open to restart it", () => {
   const notes = Object.fromEntries(installStepsOf(appOrigin ?? "").steps.map((step) => [step.name, step.note]))
   expect(notes["Claude Code"]).toBe(
-    "Run both lines in your terminal. The second opens your browser, where you allow Claude Code. Restart Claude Code if it is already open.",
+    "Run both lines in your terminal. The second opens your browser so you can allow Claude Code. Then restart Claude Code if it is already open.",
   )
-  expect(notes.Codex).toBe("Run this line in your terminal. Your browser opens, where you allow Codex.")
+  expect(notes.Codex).toBe("Run this line in your terminal. Your browser opens so you can allow Codex.")
   expect(notes["Any other agent"]).toBe(
     "Add the address as a remote MCP server, then allow your agent when your browser opens.",
   )

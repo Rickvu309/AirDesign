@@ -86,7 +86,7 @@ export const connectChoices = [
         name: "Claude Code",
         kind: "command",
         allow:
-          "Your browser opens and asks if Claude Code can use AirDesign. Restart Claude Code if it is already open.",
+          "Your browser opens and asks if Claude Code can use AirDesign. Then restart Claude Code if it is already open.",
       },
     ],
   },
@@ -130,7 +130,7 @@ export const connectChoices = [
         tab: "Antigravity",
         name: "Antigravity",
         kind: "prompt",
-        allow: "Antigravity adds AirDesign and tells you how to sign in.",
+        allow: "Antigravity adds AirDesign and tells you how to allow it in your browser.",
       },
     ],
   },
