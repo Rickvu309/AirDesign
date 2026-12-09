@@ -23,13 +23,13 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
       "digest": "6ee50bb257e0",
-      "blob": "771490b848a9c8864902c74fccc50e579c6e80f3"
+      "blob": "37d9729723d492c3c382ccaaf7e012239e5953e8"
     },
     {
       "file": "packages/doom/src/history/run-undo-fence.ts",
       "names": ["movedUnderRunUndo"],
       "digest": "7846160d76fd",
-      "blob": "44a4ee98e8770711913571b59ddb446e384c9253"
+      "blob": "1ce5cc4363baf0eb897cbd156917eaacee763fdc"
     }
   ]
 }
