@@ -44,3 +44,19 @@ export function blockFreeBox(
     ...(sizing?.h === "hug" ? { free: area.h } : {}),
   }
 }
+
+export function freeBelow(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): number | undefined {
+  if (view.nodes.get(parent)?.type !== "slide") return undefined
+  const { theme, size, values } = doom.deckOf(view)
+  const variables = variablesOf(theme, size, values)
+  const tall = doom.numberVariable(variables, "layout.region.body.h")
+  const end = doom.numberVariable(variables, "layout.region.body.y") + tall
+  const gap = doom.numberVariable(variables, "gap.group")
+  const below = doom.childrenOf(view, parent).flatMap((node) => {
+    const box = doom.propOf(node, "box")
+    if (box === undefined || box.y <= spot.y) return []
+    return box.x < spot.x + spot.w && spot.x < box.x + box.w ? [box.y - gap] : []
+  })
+  const reach = Math.min(Math.min(end, ...below) - spot.y, tall)
+  return reach > 0 ? reach : undefined
+}

@@ -79,7 +79,6 @@
     source(s, "Source: XX")
 - name: a table with TBD and [insert cost] cells
   finds:
-    - empty-band
     - placeholder
   script: |
     const s = slide()

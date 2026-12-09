@@ -91,7 +91,6 @@
     source(s)
 - name: a hidden table cell that a data change drops
   finds:
-    - empty-band
     - block-edits-dropped
   script: |
     const s = slide()

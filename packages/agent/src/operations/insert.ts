@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
-import { block, spareHeld } from "@airdesign/taste"
+import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
-import { blockFreeBox } from "../block-free-box.js"
+import { blockFreeBox, freeBelow } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
@@ -25,6 +25,12 @@ async function insertDeckBlock(at: OperationContext, fields: Readonly<Record<str
   return roots(at, await at.step({ op: "paste", parent: into.id, piece: drawn.next, box: placed.box }))
 }
 
+function spotOf(box: Partial<doom.Props["box"]>, natural: () => doom.TreeNode | undefined) {
+  if (box.x === undefined || box.y === undefined || box.h !== undefined) return undefined
+  const w = box.w ?? (natural()?.props as doom.Props | undefined)?.box.w
+  return w === undefined ? undefined : { x: box.x, y: box.y, w }
+}
+
 async function insertBlock(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
   const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
@@ -36,14 +42,41 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       block(name, props, { theme, size, values, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
     )
   const into = at.node(parent, "parent")
-  const free = () => blockFreeBox(at.view, into.id, String(name), drawn())
+  const tried = (room?: Partial<doom.Props["box"]>) => {
+    try {
+      const { theme, size, values } = doom.deckOf(at.view)
+      return block(name, props, { theme, size, values, room: roomOf(room) })
+    } catch (error) {
+      if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return undefined
+      throw error
+    }
+  }
+  let natural: doom.TreeNode | undefined
+  const own = () => (natural ??= drawn())
+  const free = () => blockFreeBox(at.view, into.id, String(name), own())
+  const spot = given.box === undefined ? undefined : spotOf(given.box, () => tried())
   const first = given.box === undefined ? free() : { box: given.box }
-  const spare = "fields" in first ? spareHeld(at.view, into.id) : undefined
+  const spare =
+    spot !== undefined ? spareHeld(at.view, into.id, spot) : "fields" in first ? spareHeld(at.view, into.id) : undefined
   if (spare !== undefined) await at.edit({ op: "update", target: spare.target, box: { h: spare.h } })
-  const placed = spare === undefined ? first : free()
+  const reach = spot === undefined ? undefined : freeBelow(at.view, into.id, spot)
+  const placed =
+    reach !== undefined && spot !== undefined
+      ? { box: { ...spot, h: reach } }
+      : spare === undefined || spot !== undefined
+        ? first
+        : free()
   if ("fields" in placed) at.refuse(placed)
-  const { box } = placed
-  const piece = drawn(box, "free" in placed ? placed.free : undefined)
+  const reached =
+    reach === undefined ? drawn(placed.box, "free" in placed ? placed.free : undefined) : tried(placed.box)
+  const reachedSizing = (reached?.props as Partial<doom.Props> | undefined)?.sizing
+  const back =
+    reach !== undefined &&
+    (reached === undefined ||
+      reachedSizing?.h === "hug" ||
+      belowMinimum(String(name), reachedSizing, placed.box) !== undefined)
+  const box = back && given.box !== undefined ? given.box : placed.box
+  const piece = back || reached === undefined ? drawn(box) : reached
   const unknownIcon = blockIconRefusal(piece, asked, [])
   if (unknownIcon !== undefined) at.refuse(unknownIcon)
   const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
