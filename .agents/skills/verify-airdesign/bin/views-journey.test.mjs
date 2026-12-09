@@ -26,3 +26,20 @@ it("fails an export whose click fails, and the journey lives on after its downlo
   expect(ran.status).toBe(0)
   expect(ran.stdout).toBe("the page closed before Export")
 })
+
+it("draws a retired style as its colours and fonts, and an offered style as it is", async () => {
+  const { retiredLook } = await import(journey)
+  const read = (file) => {
+    expect(file).toMatch(/choose-style\/styles\/midnight\.json$/)
+    return {
+      id: "midnight",
+      colors: { background: "#0e1626", text: "#f4f6fa" },
+      fonts: { heading: "Inter SemiBold", body: "Inter" },
+      textStyles: {},
+    }
+  }
+  expect(retiredLook({ ok: true, deck: "d", retired: "The midnight theme was retired" }, "midnight", read)).toBe(
+    'variables({"colors":{"background":"#0e1626","text":"#f4f6fa"},"fonts":{"heading":"Inter SemiBold","body":"Inter"}})',
+  )
+  expect(retiredLook({ ok: true, deck: "d" }, "house", read)).toBeUndefined()
+})

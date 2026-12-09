@@ -15,6 +15,19 @@ const within = (ms, what, work) => {
   return Promise.race([work, late]).finally(() => clearTimeout(timer))
 }
 
+const styleFile = (style) =>
+  path.join(
+    process.env.VERIFY_AIRDESIGN_REPO ?? ".",
+    "packages/taste/files/procedures/choose-style/styles",
+    `${style}.json`,
+  )
+
+export function retiredLook(made, style, read = (file) => JSON.parse(readFileSync(file, "utf8"))) {
+  if (made?.retired === undefined) return undefined
+  const { colors, fonts } = read(styleFile(style))
+  return `variables(${JSON.stringify({ colors, fonts })})`
+}
+
 const editorReady = (page, deck) => page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
 
 async function shot(locator, file) {
@@ -56,6 +69,14 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
   if (made?.ok !== true)
     return { refused: `createDeck ${style}: ${JSON.stringify(made?.refusal ?? made).slice(0, 300)}` }
   const deck = made.deck ?? made.result?.deck
+  const look = retiredLook(made, style)
+  if (look !== undefined) {
+    const restyled = await call("execute", { deck, script: look })
+    if (restyled?.ok !== true)
+      return {
+        error: `${style} is retired and its colours and fonts were refused: ${JSON.stringify(restyled?.refusal ?? restyled).slice(0, 300)}`,
+      }
+  }
   const drawn = await call("execute", { deck, script })
   if (drawn?.ok !== true)
     return { deck, refused: JSON.stringify(drawn?.refusal ?? drawn?.error ?? drawn).slice(0, 400) }
@@ -163,7 +184,7 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
     writeFileSync(named, Buffer.from(image.data, "base64"))
     return named
   })
-  return { deck, slide, index, views }
+  return { deck, slide, index, views, ...(look === undefined ? {} : { retired: true }) }
 }
 
 async function account(kit) {

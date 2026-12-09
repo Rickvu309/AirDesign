@@ -296,7 +296,9 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
   say(
     `views: compared ${String(views.length * chosen.length)} pairs in ${String(Math.round((Date.now() - compareClock) / 1000))} s`,
   )
-  const caption = (style, cell) => `${style}${cell.fresh ? ", new" : cell.valid === false ? ", INVALID" : ""}`
+  const retired = chosen.filter((style) => drawn.some((side) => side.manifest?.styles?.[style]?.retired))
+  const caption = (style, cell) =>
+    `${style}${retired.includes(style) ? " colours" : ""}${cell.fresh ? ", new" : cell.valid === false ? ", INVALID" : ""}`
   const sheetRows = rows.map((row) => ({
     title: row.title,
     verdict: row.verdict,
@@ -321,7 +323,12 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
     },
     out,
   })
-  const table = viewsTable(rows, chosen)
+  const table = [
+    ...viewsTable(rows, chosen),
+    ...(retired.length > 0
+      ? ["", `Retired styles, drawn as the offered style with their colours and fonts: ${retired.join(", ")}`]
+      : []),
+  ]
   writeFileSync(
     path.join(out, "views.md"),
     `${[`# ${label}: ${before.name} against ${after.name}`, "", ...table, "", `Sheet: ${sheet}`].join("\n")}\n`,
