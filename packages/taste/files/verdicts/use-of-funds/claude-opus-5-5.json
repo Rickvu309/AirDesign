@@ -1,6 +1,6 @@
 {
   "block": "use-of-funds",
-  "definition": "sha256:3a09b805e708448632c95ebd044aba2203c98820c2558466338a7e1437f07ebe",
+  "definition": "sha256:41f0f5d831659abf8e75c1076348631a8bdae0cb6f85a7d55f74cb72c9629006",
   "checklist": "sha256:17f6816a3b0845a25ddf8e54305d116e79a8629f1c6e82daa1f6266a4cab649e",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:b31a7f224cebf220a1e6fa3c3640d2bbc73b8d88a63206c8ce6a16745957ede9"
+    "house": "sha256:e92cae4e6728e2e6f35e13eff297637775a85a1be8493defd6d4a468936f5abe"
   },
   "answers": {
     "house": {
       "use-of-funds-amount": {
         "answer": "yes",
-        "evidence": "The donut centre reads \"USD 1,200,000 Seed raise\" in bold, giving the amount with its currency."
+        "evidence": "The donut centre reads 'USD 1,200,000' in bold above 'Seed raise', so the amount and its currency are both shown."
       },
       "use-of-funds-purpose": {
         "answer": "yes",
-        "evidence": "Four distinct uses are named: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+        "evidence": "Each label is a distinct action: 'Install two pilot plants', 'Run independent water tests', 'Train field operators', 'Buy spare pumps and filters'."
       },
       "use-of-funds-ask-only": {
         "answer": "yes",
-        "evidence": "Only the USD 1,200,000 seed raise and its split appear; no valuation, cap, discount or other terms are shown."
+        "evidence": "The only fundraising detail is 'USD 1,200,000 Seed raise' in the centre. No valuation, cap, discount or other terms appear anywhere on the slide."
       },
       "use-of-funds-scope": {
         "answer": "n/a",
-        "evidence": "No minimum and maximum ask: a single USD 1,200,000 seed raise is split into four donut segments."
+        "evidence": "No minimum and maximum ask: the slide names one seed raise of USD 1,200,000, split into four donut segments."
       },
       "use-of-funds-whole": {
         "answer": "yes",
-        "evidence": "USD 600,000 + 300,000 + 180,000 + 120,000 = 1,200,000 and 50% + 25% + 15% + 10% = 100%, so nothing is unallocated."
+        "evidence": "The four segments are USD 600,000 (50%), 300,000 (25%), 180,000 (15%) and 120,000 (10%). They add up to the full USD 1,200,000 and 100%, with nothing left unallocated."
       },
       "use-of-funds-readable": {
         "answer": "yes",
-        "evidence": "Each segment has a leader line to a text label carrying its use, USD amount and percent, so no matching by hue is needed."
+        "evidence": "A thin grey leader line links each outside label to its segment, and the label states its own USD amount and share, for example 'Train field operators USD 180,000, 15%' tied to the grey arc. No legend relies on colour alone."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title above the donut: \"Pilot plants and water testing take 75% of the raise\"."
+        "evidence": "A bold dark title sits top-left above the donut: 'Pilot plants and water testing take 75% of the raise'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the finding shown: pilot plants (50%) plus water tests (25%) make 75% of the raise."
+        "evidence": "The headline states the finding, and the chart supports it: the pilot plants (50%, bright blue) and water tests (25%, dark blue) arcs together take three quarters of the ring."
       },
       "header-statistical-context": {
         "answer": "n/a",
-        "evidence": "No subtitle: the bold headline sits directly above the donut, with the 'Seed raise' context placed in the donut centre instead."
+        "evidence": "No subtitle: the bold headline is followed straight away by the donut and its outside labels. The only extra context is 'Seed raise' inside the centre hole."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is large bold near-black text on a plain white background, well above 3:1."
+        "evidence": "The headline is large, bold, near-black navy text on a plain white background, which is far above 3:1."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels such as \"USD 600,000, 50%\" are dark navy text on white beside the ring, comfortably above 4.5:1."
+        "evidence": "The value labels, such as 'USD 600,000, 50%', and the centre total are dark charcoal or black text on white, set outside the coloured arcs. That gives well over 4.5:1."
       }
     }
   },
@@ -479,6 +479,62 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Label text such as 'Run independent water tests' and 'Buy spare pumps and filters' is dark grey-black on white, comfortably above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3a09b805e708448632c95ebd044aba2203c98820c2558466338a7e1437f07ebe",
+      "checklist": "sha256:17f6816a3b0845a25ddf8e54305d116e79a8629f1c6e82daa1f6266a4cab649e",
+      "images": {
+        "house": "sha256:b31a7f224cebf220a1e6fa3c3640d2bbc73b8d88a63206c8ce6a16745957ede9"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "The donut centre reads \"USD 1,200,000 Seed raise\" in bold, giving the amount with its currency."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four distinct uses are named: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Only the USD 1,200,000 seed raise and its split appear; no valuation, cap, discount or other terms are shown."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "No minimum and maximum ask: a single USD 1,200,000 seed raise is split into four donut segments."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "USD 600,000 + 300,000 + 180,000 + 120,000 = 1,200,000 and 50% + 25% + 15% + 10% = 100%, so nothing is unallocated."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Each segment has a leader line to a text label carrying its use, USD amount and percent, so no matching by hue is needed."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the donut: \"Pilot plants and water testing take 75% of the raise\"."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding shown: pilot plants (50%) plus water tests (25%) make 75% of the raise."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle: the bold headline sits directly above the donut, with the 'Seed raise' context placed in the donut centre instead."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is large bold near-black text on a plain white background, well above 3:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value labels such as \"USD 600,000, 50%\" are dark navy text on white beside the ring, comfortably above 4.5:1."
           }
         }
       }

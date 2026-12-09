@@ -80,7 +80,7 @@
     "layout.region.useOfFunds.centreShare": 0.65,
     "layout.region.useOfFunds.h": 505,
     "layout.region.useOfFunds.holeShare": 0.7,
-    "layout.region.useOfFunds.labelEdgeShare": 0.18,
+    "layout.region.useOfFunds.labelEdgeShare": 0,
     "layout.region.useOfFunds.labelSpacingShare": 0.36,
     "layout.region.useOfFunds.smallestSliceShare": 0.06,
     "layout.region.useOfFunds.w": 1200,
