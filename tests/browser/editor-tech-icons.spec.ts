@@ -11,6 +11,7 @@ import { test, type Stack } from "./api-stack"
 import {
   clearSubtitle,
   clickSlide,
+  deckNode,
   landNodes,
   landProps,
   openEditor,
@@ -46,14 +47,6 @@ async function themeOf(name: Style): Promise<doom.Theme> {
   const found = style(name)
   if (found === undefined) throw new Error(`no style ${name}`)
   return found.theme
-}
-
-async function deckNode(stack: Stack, opened: Opened): Promise<string> {
-  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
-  const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
-  const deck = [...(fold?.nodes.values() ?? [])].find((node) => doom.propOf(node, "theme") !== undefined)
-  if (deck === undefined) throw new Error("no deck")
-  return deck.id
 }
 
 async function references(page: Page): Promise<ReadonlyMap<string, readonly Rgb[]>> {

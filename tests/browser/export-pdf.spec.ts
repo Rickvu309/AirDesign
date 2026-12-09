@@ -1,6 +1,7 @@
 import { fontRoutes } from "../../packages/fonts/src/index.ts"
 import { writeFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
+import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { editorRoutes } from "../../apps/web/src/editor/shell/editor-routes"
@@ -10,7 +11,16 @@ import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test, type Stack } from "./api-stack"
 import { covers } from "./gesture"
-import { landNodes, landOffScreen, landProps, openEditor, savedSlides, spot, type Opened } from "./editor-deck"
+import {
+  deckNode,
+  landNodes,
+  landOffScreen,
+  landProps,
+  openEditor,
+  savedSlides,
+  spot,
+  type Opened,
+} from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints, shareButton } from "./export-pdf-controls"
 import { openScreen } from "./open-screen"
 import { pdfPages } from "./pdf-file"
@@ -155,13 +165,10 @@ test("Use House repaints every page of a PDF made on a retired theme", async ({ 
     process.cwd(),
     "@airdesign/taste",
   )
-  const { designCopy } = await import("../../apps/web/src/copy/design-copy")
-  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)
   await deckOfSlides(page, stack, opened, 2)
-  const saved = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
-  await landProps(stack, opened, doom.deckOf(saved!).id, { theme: style("midnight")!.theme })
+  await landProps(stack, opened, await deckNode(stack, opened), { theme: style("midnight")!.theme })
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
   await page.getByRole("button", { name: designCopy.useTheme("House") }).click()
   await expect(page.locator("[data-theme-row]").getByRole("button")).toHaveCount(0)

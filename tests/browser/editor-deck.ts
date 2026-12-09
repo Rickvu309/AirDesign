@@ -87,6 +87,14 @@ export async function landNodes(stack: Stack, opened: Opened, nodes: readonly Ma
     await expect(slideBoxNode(opened.page, node.id)).toBeAttached()
 }
 
+export async function deckNode(stack: Stack, opened: Deck): Promise<string> {
+  const { doomRoutes } = await catalog()
+  const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
+  const deck = [...(fold?.nodes.values() ?? [])].find((node) => doom.propOf(node, "theme") !== undefined)
+  if (deck === undefined) throw new Error("no deck")
+  return deck.id
+}
+
 export async function landProps(stack: Stack, opened: Opened, node: string, props: Readonly<Record<string, unknown>>) {
   counter += 1
   const { doomRoutes } = await catalog()

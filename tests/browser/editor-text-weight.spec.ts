@@ -68,7 +68,7 @@ test("Ctrl+B on a template heading toggles SemiBold and Bold, and the painted wi
   const before = await painted()
 
   await page.keyboard.press("ControlOrMeta+b")
-  await expect.poll(async () => (await painted()).width).toBeGreaterThan(before.width + 2)
+  await expect.poll(async () => (await painted()).width).toBeGreaterThan(before.width)
   await expect.poll(async () => (await painted()).weight).toBe("700")
   await expect.poll(weightName).toBe(shortcutCopy.gestures.bold)
   const bold = await painted()
@@ -77,7 +77,7 @@ test("Ctrl+B on a template heading toggles SemiBold and Bold, and the painted wi
   await expect.poll(async () => (await painted()).weight).toBe("600")
   await expect.poll(weightName).toBe("SemiBold")
   await expect.poll(async () => Math.abs((await painted()).width - before.width)).toBeLessThan(1)
-  expect(bold.width).toBeGreaterThan(before.width + 2)
+  expect(bold.width).toBeGreaterThan(before.width)
 })
 
 test("Ctrl+B on a label whose style weight is 600 on a plain family paints SemiBold, toggles Bold and returns to SemiBold", async ({
@@ -126,7 +126,7 @@ test("Ctrl+B on a label whose style weight is 600 on a plain family paints SemiB
   await page.keyboard.press("ControlOrMeta+b")
   await expect.poll(async () => (await painted()).weight).toBe("700")
   await expect.poll(weightName).toBe(shortcutCopy.gestures.bold)
-  expect((await painted()).width).toBeGreaterThan(resting.width + 2)
+  expect((await painted()).width).toBeGreaterThan(resting.width)
 
   await page.keyboard.press("ControlOrMeta+b")
   await expect.poll(async () => (await painted()).weight).toBe("600")

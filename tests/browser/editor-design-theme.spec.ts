@@ -4,7 +4,7 @@ import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
 import { hexes } from "./editor-design-art"
-import { accent, landNodes, landProps, openEditor, otherTab, spot, type Opened } from "./editor-deck"
+import { accent, deckNode, landNodes, landProps, openEditor, otherTab, spot, type Opened } from "./editor-deck"
 
 const node = (page: Page, id: string) => page.locator(`[data-slide-box] [data-node="${id}"]`)
 const themeRow = (page: Page) => page.locator("[data-theme-row]")
@@ -51,8 +51,7 @@ test("a deck on a retired theme moves to House in one undo step and repaints bot
   await expect(themeRow(page).getByText(house!.name, { exact: true })).toBeVisible()
   await expect(themeRow(page).getByRole("button")).toHaveCount(0)
 
-  const deck = await savedDeck(stack, opened)
-  await landProps(stack, opened, deck.id, { theme: neutral.theme })
+  await landProps(stack, opened, await deckNode(stack, opened), { theme: neutral.theme })
   await landNodes(stack, opened, [
     {
       id: "t:2",
@@ -96,7 +95,6 @@ test("brand colours on House keep the House row and survive a reload", async ({ 
   )
   const [house] = offeredStyles
   const opened = await designing(page, context, stack)
-  const deck = await savedDeck(stack, opened)
   await landNodes(stack, opened, [
     {
       id: "t:2",
@@ -105,7 +103,7 @@ test("brand colours on House keep the House row and survive a reload", async ({ 
       props: { box: spot(1100, 220, 520, 320), geometry: { kind: "rect" }, fills: accent },
     },
   ])
-  await landProps(stack, opened, deck.id, { "theme.colors.accent1": hexes.navy })
+  await landProps(stack, opened, await deckNode(stack, opened), { "theme.colors.accent1": hexes.navy })
   await expect(node(page, "t:2").locator('[data-paint="solid"]')).toHaveCSS("background-color", "rgb(31, 78, 121)")
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()
