@@ -3,9 +3,9 @@
   "covers": [
     {
       "file": "packages/live/src/doom-heal.ts",
-      "names": ["healWrites", "restyled", "restyling"],
-      "digest": "b95be22391c4",
-      "blob": "4e9bc1e0dc1ef55cb464089b3ef0ab25be15c4f4"
+      "names": ["healEdit", "healWrites", "restyled", "restyling"],
+      "digest": "f7d5c935da1e",
+      "blob": "04faf6228873db076a7f6e52a139f071a44960fd"
     },
     {
       "file": "packages/doom/src/model/bound.ts",

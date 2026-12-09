@@ -7,6 +7,7 @@ import {
   followedEdit,
   detachedAgain,
   dropped,
+  healedUnder,
   landed,
   ownedAt,
   queueEditOn,
@@ -31,7 +32,7 @@ import type {
 import { catchDoom, foldCaught, followDoom, waitFor } from "./doom-follow.js"
 import { healerOf } from "./doom-heal.js"
 import { pressFromLog } from "./press-before.js"
-import { offline, reachOf } from "./doom-reach.js"
+import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { dropNotices, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
@@ -220,20 +221,18 @@ export function connected(
 
   const catchUp = () => catchDoom({ deck, since: (body) => since(body), revision: () => server.rev, apply, resync })
 
-  async function reach(rev: number): Promise<boolean> {
-    while (server.rev < rev) {
-      const before = server.rev
-      if (!(await catchUp()).ok || server.rev === before) return server.rev >= rev
-    }
-    return true
-  }
+  const reach = (rev: number) => caughtUpTo(rev, () => server.rev, catchUp)
 
   const ownedRevs = (onces: Iterable<string>) => ownedAt(view(), onces)
 
   const healer = healerOf({
     server: () => server,
     edits,
-    send: (edit) => remote.edit({ deck, edit }),
+    send: async (edit) => {
+      const answer = await remote.edit({ deck, edit })
+      if (answer.ok) queue = healedUnder(queue, edit, answer.rev)
+      return answer
+    },
     once: nextOnce,
     author,
     reach,
