@@ -2,6 +2,7 @@ import { fieldValue, restyles, withValueAt } from "./bound.js"
 import { sameValue } from "./changing-writes.js"
 import type { Doom, Write } from "./doom.js"
 import { isLive, parentOf, propOf } from "./doom-walk.js"
+import { isHandWriteKey } from "./hand-marks.js"
 import type { NodeId } from "./ids.js"
 import type { Props, WriteKey } from "./props.js"
 
@@ -37,7 +38,7 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
   const after: Up = (id) => (placed.has(id) ? placed.get(id)?.id : before(id))
   const detached = new Set<NodeId>()
   for (const write of writes) {
-    if (write.prop === "type") continue
+    if (write.prop === "type" || isHandWriteKey(write.prop)) continue
     if (write.prop === "parent") {
       for (const root of rootsHolding(fold, before(write.node), before)) detached.add(root)
       for (const root of rootsHolding(fold, after(write.node), after)) detached.add(root)
