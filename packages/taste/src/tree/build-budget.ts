@@ -60,7 +60,7 @@ export function unlessSpent<T>(work: () => T, spent: T): T {
   }
 }
 
-export function stepsOf(block: string, build: () => unknown, limit = buildSteps) {
+export function stepsOf(block: string, build: () => unknown, limit: number = buildSteps) {
   const own: Running = { block, work: 0, limit }
   try {
     counted(own, build)

@@ -82,7 +82,7 @@ const fewer = (note: string) =>
 
 export function clipped(note: string, sent: unknown): string {
   const long = textLeaves(sent)
-    .map(({ text }) => text)
+    .flatMap(({ text }) => [text, text.trim(), text.trim().replace(/\s+/gu, " ")])
     .filter((text) => [...text].length > most)
     .toSorted((left, right) => right.length - left.length)
   return fewer(long.reduce((said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said), note))

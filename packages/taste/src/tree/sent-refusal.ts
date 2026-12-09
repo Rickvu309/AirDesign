@@ -27,13 +27,14 @@ function overflowOf(error: PartPropertyError, sent: readonly TextLeaf[]): Overfl
   const whole = long?.text ?? JSON.stringify(error.value) ?? ""
   const over = bytesOf(whole) - limits.valueBytes
   if (over <= 0) return undefined
+  const inside = (text: string) =>
+    (long === undefined ? JSON.stringify(text.trim()).slice(1, -1) : text.trim()).toLowerCase()
+  const folded = whole.toLowerCase()
   const leaf = sent
-    .filter(
-      ({ text }) => text.length > 1 && whole.includes(long === undefined ? JSON.stringify(text).slice(1, -1) : text),
-    )
+    .filter(({ text }) => text.trim().length > 1 && folded.includes(inside(text)))
     .toSorted((left, right) => bytesOf(right.text) - bytesOf(left.text))[0]
   if (leaf === undefined) return undefined
-  const times = Math.max(1, timesIn(whole, long === undefined ? JSON.stringify(leaf.text).slice(1, -1) : leaf.text))
+  const times = Math.max(1, timesIn(folded, inside(leaf.text)))
   return { leaf, most: Math.max(0, bytesOf(leaf.text) - Math.ceil(over / times)) }
 }
 
