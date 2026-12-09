@@ -9,7 +9,6 @@ export const connectAgentCopy = {
   copyManually: "Text selected. Copy it with your keyboard or selection menu.",
   addressStep: "Copy the address",
   commandStep: "Run this in your terminal",
-  allowStep: "Choose Allow",
   loadFailed: "Unable to load your address. Check your connection and try again.",
   connectedBody: "It can read and edit all your decks.",
 } as const
@@ -20,6 +19,10 @@ export function promptStepOf(agent: string): string {
 
 export function addStepOf(agent: string): string {
   return `Add it in ${agent}`
+}
+
+export function allowStepOf(agent: string): string {
+  return `Allow ${agent} in your browser`
 }
 
 export function waitingOf(agent: string): string {
@@ -74,7 +77,7 @@ export const connectChoices = [
         tab: "Claude app",
         name: "Claude",
         kind: "address",
-        add: "Add it as a custom connector, then choose Allow.",
+        add: "Add it as a custom connector, then select Allow.",
         open: { label: "Open Claude connectors", href: "https://claude.ai/customize/connectors" },
       },
       {
@@ -82,7 +85,8 @@ export const connectChoices = [
         tab: "Claude Code",
         name: "Claude Code",
         kind: "command",
-        allow: "Your browser opens to sign in. If Claude Code is already open, restart it to use AirDesign.",
+        allow:
+          "Your browser opens and asks if Claude Code can use AirDesign. Restart Claude Code if it is already open.",
       },
     ],
   },
@@ -96,7 +100,7 @@ export const connectChoices = [
         tab: "ChatGPT app",
         name: "ChatGPT",
         kind: "address",
-        add: "Add it as a custom MCP server, then choose Allow.",
+        add: "Add it as a custom MCP server, then select Allow.",
         open: { label: "Open ChatGPT plugins", href: "https://chatgpt.com/plugins" },
       },
       {
@@ -104,7 +108,7 @@ export const connectChoices = [
         tab: "Codex",
         name: "Codex",
         kind: "command",
-        allow: "Your browser opens to sign in.",
+        allow: "Your browser opens and asks if Codex can use AirDesign.",
       },
     ],
   },
@@ -118,7 +122,7 @@ export const connectChoices = [
         tab: "Gemini app",
         name: "Gemini",
         kind: "address",
-        add: "Add it as a custom app, then choose Allow.",
+        add: "Add it as a custom app, then select Allow.",
         open: { label: "Open Gemini apps", href: "https://gemini.google.com/apps" },
       },
       {
@@ -140,7 +144,7 @@ export const connectChoices = [
         tab: "Other",
         name: "your agent",
         kind: "address",
-        add: "Add it as an MCP server, then choose Allow.",
+        add: "Add it as an MCP server, then select Allow.",
       },
     ],
   },

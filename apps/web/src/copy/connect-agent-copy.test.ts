@@ -1,6 +1,6 @@
 import { installLinesOf } from "@airdesign/catalog"
 import { expect, it } from "vitest"
-import { connectChoices, type ConnectChoice } from "@/copy/connect-agent-copy"
+import { allowStepOf, connectChoices, type ConnectChoice } from "@/copy/connect-agent-copy"
 import { commandOf, setupPromptOf } from "@/copy/connect-agent-lines"
 
 const choices: readonly ConnectChoice[] = connectChoices
@@ -48,9 +48,30 @@ it("gives Codex one terminal line, which signs in on its own", () => {
   expect(commandOf("codex", address)).toBe(`codex mcp add airdesign --url ${address}`)
 })
 
-it("tells a person with Claude Code already open to restart it to use AirDesign", () => {
-  const claudeCode = ways.find((way) => way.id === "claude-code")
-  expect(claudeCode?.kind === "command" ? claudeCode.allow : "").toContain("restart it to use AirDesign")
+it("names the agent and the browser in the allow step", () => {
+  expect(allowStepOf("Claude Code")).toBe("Allow Claude Code in your browser")
+  expect(allowStepOf("Codex")).toBe("Allow Codex in your browser")
+  expect(allowStepOf("Antigravity")).toBe("Allow Antigravity in your browser")
+})
+
+it("says the browser asks to let the agent use AirDesign, and tells a person with Claude Code open to restart it", () => {
+  const allows = Object.fromEntries(ways.flatMap((way) => (way.kind === "address" ? [] : [[way.tab, way.allow]])))
+  expect(allows).toEqual({
+    "Claude Code":
+      "Your browser opens and asks if Claude Code can use AirDesign. Restart Claude Code if it is already open.",
+    Codex: "Your browser opens and asks if Codex can use AirDesign.",
+    Antigravity: "Antigravity adds AirDesign and tells you how to sign in.",
+  })
+})
+
+it("ends each app's add step with select Allow", () => {
+  const adds = ways.flatMap((way) => (way.kind === "address" ? [way.add] : []))
+  expect(adds).toEqual([
+    "Add it as a custom connector, then select Allow.",
+    "Add it as a custom MCP server, then select Allow.",
+    "Add it as a custom app, then select Allow.",
+    "Add it as an MCP server, then select Allow.",
+  ])
 })
 
 it("copies the same lines the install page and llms.txt show", () => {
