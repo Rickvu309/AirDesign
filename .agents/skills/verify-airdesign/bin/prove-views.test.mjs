@@ -30,7 +30,9 @@ describe("what --views draws", () => {
   })
 
   it("refuses what is neither a name nor a file", () => {
-    expect(() => viewsScript("not a name", { exists: () => false })).toThrow(/block or part name, or a script file/)
+    expect(() => viewsScript("not a name", { exists: () => false })).toThrow(
+      /block or kit piece name, or a script file/,
+    )
   })
 
   it("draws every style the head keeps a file for", () => {
@@ -167,6 +169,13 @@ describe("the views box", () => {
       "/s.png",
     )
     expect(verdict).toEqual({ status: "FAIL", evidence: "server FAILED: head neutral: no picture; sheet /s.png" })
+  })
+
+  it("says the views that differ when a style is also new on head", () => {
+    const verdict = viewsVerdict([row("editor", { differs: 1, fresh: 1 }), row("pdf", { fresh: 1 })], "/s.png")
+    expect(verdict.evidence).toBe(
+      "2 views captured, exports valid, differ from main: editor 1; new on head; sheet /s.png",
+    )
   })
 
   it("passes and lists the views that differ", () => {

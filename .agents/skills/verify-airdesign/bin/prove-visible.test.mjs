@@ -19,7 +19,7 @@ describe("asking for the views and agents boxes", () => {
 
   it("refuses VISIBLE without a thing to draw", () => {
     expect(() => readSetArgs(["--set", "VISIBLE"])).toThrow(UsageError)
-    expect(() => readSetArgs(["--set", "VISIBLE"])).toThrow("VISIBLE needs --views <block, part or script file>")
+    expect(() => readSetArgs(["--set", "VISIBLE"])).toThrow("VISIBLE needs --views <block, kit piece or script file>")
   })
 
   it("names the same boxes again when one fails", () => {

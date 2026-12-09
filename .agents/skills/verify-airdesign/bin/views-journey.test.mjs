@@ -43,3 +43,10 @@ it("draws a retired style as its colours and fonts, and an offered style as it i
   )
   expect(retiredLook({ ok: true, deck: "d" }, "house", read)).toBeUndefined()
 })
+
+it("says the whole refusal, so the author reads why the slide was refused", async () => {
+  const { answered } = await import(journey)
+  expect(answered({ ok: false, refusal: "field", field: "block", note: "card is a part; copy kit/card" })).toBe(
+    '{"refusal":"field","field":"block","note":"card is a part; copy kit/card"}',
+  )
+})

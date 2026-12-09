@@ -41,7 +41,7 @@ export const readStates = (ran) => {
 export const visibleChecks = {
   views: {
     shows: (ctx) =>
-      `pnpm prove --views ${ctx.views ?? "<block, part or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
+      `pnpm prove --views ${ctx.views ?? "<block, kit piece or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
     limit: 1800,
     lane: "full",
     needs: "views",

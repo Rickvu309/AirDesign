@@ -32,7 +32,9 @@ export const exportViews = ["pdf", "png", "pptx"]
 export function viewsScript(what, { exists = existsSync, read = (file) => readFileSync(file, "utf8") } = {}) {
   if (exists(what) && statSync(what).isFile()) return { label: path.basename(what), script: read(what) }
   if (!/^[a-z0-9][a-z0-9-]*$/.test(what))
-    throw new Error(`--views takes a block or part name, or a script file an agent would send; ${what} is neither`)
+    throw new Error(
+      `--views takes a block or kit piece name, or a script file an agent would send (a part has no page an agent can place: draw a block that uses it); ${what} is neither`,
+    )
   const name = JSON.stringify(what)
   return {
     label: what,
@@ -157,11 +159,10 @@ export function viewsVerdict(rows, sheet) {
   }
   const differ = rows.filter((row) => row.differs > 0).map((row) => `${row.view} ${String(row.differs)}`)
   const fresh = rows.every((row) => row.fresh > 0)
-  const said = fresh
-    ? "new on head"
-    : differ.length === 0
-      ? "every view the same as main"
-      : `differ from main: ${differ.join(", ")}`
+  const said =
+    [differ.length > 0 && `differ from main: ${differ.join(", ")}`, fresh && "new on head"]
+      .filter(Boolean)
+      .join("; ") || "every view the same as main"
   return { status: "PASS", evidence: `${String(rows.length)} views captured, exports valid, ${said}; sheet ${sheet}` }
 }
 

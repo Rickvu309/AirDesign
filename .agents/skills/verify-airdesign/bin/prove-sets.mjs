@@ -291,7 +291,7 @@ export function readSetArgs(args) {
     if (needs === "redTest" && !/^[^:]+::.+$/.test(flags.redTest ?? ""))
       throw new UsageError(`${flags.set} needs --red-test <file>::<test name>`)
     if (needs === "views" && flags.views === undefined)
-      throw new UsageError(`${flags.set} needs --views <block, part or script file>`)
+      throw new UsageError(`${flags.set} needs --views <block, kit piece or script file>`)
   }
   return flags
 }
