@@ -14,22 +14,22 @@ const level = (value: number) => 1 - (value - low) / span
 describe("the line block", () => {
   it("zooms to round ticks around values far from zero, the focus in the accent and drawn last", () => {
     const chart = drawn("line", pilotSample)
-    expect([1, 2, 3, 4, 5].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual([
+    expect([1, 2, 3, 4, 5].map((at) => chart.text(`Zoomed tick ${String(at)}`).chars)).toEqual([
       "2.5",
       "3.0",
       "3.5",
       "4.0",
       "4.5",
     ])
-    expect(chart.has("Gridline 1")).toBe(false)
+    expect(chart.has("Zoomed gridline 1")).toBe(false)
     expect(chart.has("Zero line")).toBe(false)
     const area = chart.at("Series: Pilot stores")
     expect(chart.at("Series: Control stores")).toEqual(area)
     for (const at of [2, 3, 4, 5]) {
       const tick = (at - 1) / 4
-      expect(middle(chart.at(`Gridline ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
-      expect(middle(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
-      expect(right(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.x)
+      expect(middle(chart.at(`Zoomed gridline ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
+      expect(middle(chart.at(`Zoomed tick ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
+      expect(right(chart.at(`Zoomed tick ${String(at)}`))).toBeCloseTo(area.x)
     }
     expect(chart.at("Axis line").y).toBeCloseTo(bottom(area) - chart.at("Axis line").h / 2)
     const pilot = [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]
