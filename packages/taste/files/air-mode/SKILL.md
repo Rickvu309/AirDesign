@@ -18,6 +18,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - A title → `action-title`, `title-length`. A slide's points → `body-length`.
 - A figure → `compare-to-something`, `source-line`, `one-figure-one-value`. A total, percentage or difference → `recompute-totals`. Material that carries its own model or plan → `test-the-numbers`.
 - A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
+- How something works, a mechanism, or an idea to make physical → `figure`: a real machine in 3D.
 - A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
 - A deck the person already made → `keep-the-persons-work`.
 

@@ -1,0 +1,156 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { guide } from "@airdesign/taste"
+import { describe, expect, it } from "vitest"
+
+import { callTool, type DeckHost } from "./index.js"
+import { memoryDecks } from "./testing/memory-decks.js"
+
+const markdown = guide("figure")?.markdown ?? ""
+const host: DeckHost = {
+  ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
+  screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
+}
+let calls = 0
+const next = () => `figure${String((calls += 1))}`
+
+async function run(script: string) {
+  const session = { agent: "figure-guide", mint: next }
+  const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
+  expect(created.ok, JSON.stringify(created.fields)).toBe(true)
+  return callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
+}
+
+type Part = Readonly<Record<string, unknown>>
+const lit: Part = { name: "Plate", kind: "box", tone: "lit", at: [0, 0, 0], size: [40, 40, 4] }
+const post = (name: string, x: number): Part => ({
+  name,
+  kind: "cylinder",
+  tone: "structure",
+  at: [x, 0, 4],
+  radius: 2,
+  height: 10,
+})
+const posts = (count: number, name = (at: number) => `Post ${String(at + 1)}`) =>
+  Array.from({ length: count }, (_, at) => post(name(at), at * 5))
+const knurls = (count: number) =>
+  Array.from({ length: count }, (_, at) => ({
+    name: `Grip ${String(at + 1)}`,
+    kind: "knurl",
+    tone: "base",
+    on: "Post 1",
+    count: 120,
+  }))
+
+const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[] = [
+  ["no parts", { parts: [] }],
+  ["parts not a list", { parts: "box" }],
+  ["a part not an object", { parts: [lit, 5] }],
+  ["too many parts", { parts: [lit, ...posts(200)] }],
+  [
+    "too many bytes",
+    {
+      parts: [
+        lit,
+        ...Array.from({ length: 190 }, (_, at) => ({
+          ...post(`Post ${String(at).padStart(30, "0")}`, 0),
+          at: [at * 5 + 0.123456789, 0.123456789, 4.123456789],
+          radius: 2.123456789,
+          height: 10.123456789,
+        })),
+      ],
+    },
+  ],
+  ["an unknown kind", { parts: [lit, { ...post("Cone", 0), kind: "cone" }] }],
+  ["a key the kind does not read", { parts: [lit, { ...post("Post", 0), size: [1, 1, 1] }] }],
+  ["a number out of bounds", { parts: [lit, { ...post("Post", 0), radius: 0 }] }],
+  [
+    "a count that is not whole",
+    { parts: [lit, post("Post 1", 0), { name: "Grip", kind: "knurl", tone: "base", on: "Post 1", count: 4.5 }] },
+  ],
+  ["a place of two numbers", { parts: [lit, { ...post("Post", 0), at: [0, 0] }] }],
+  ["an unknown tone", { parts: [lit, { ...post("Post", 0), tone: "accent" }] }],
+  [
+    "an unknown axis",
+    { parts: [lit, { name: "Rod", kind: "rod", tone: "base", at: [0, 0, 8], axis: "z", length: 4, radius: 1 }] },
+  ],
+  ["a bad name", { parts: [lit, post("<b>", 0)] }],
+  ["a camera too low", { parts: [lit], camera: { azimuth: 40, elevation: 5 } }],
+  ["a camera key it does not read", { parts: [lit], camera: { azimuth: 40, elevation: 30, zoom: 2 } }],
+  ["a pose past 1", { parts: [lit], pose: { apart: 2 } }],
+  [
+    "too many groups",
+    { parts: [lit], groups: Array.from({ length: 33 }, (_, at) => ({ name: `G${String(at)}`, apart: [0, 0, 1] })) },
+  ],
+  ["a group not an object", { parts: [lit], groups: [5] }],
+  ["a group key it does not read", { parts: [lit], groups: [{ name: "Top", apart: [0, 0, 1], spin: 1 }] }],
+  [
+    "two groups of one name",
+    {
+      parts: [lit],
+      groups: [
+        { name: "Top", apart: [0, 0, 1] },
+        { name: "Top", apart: [0, 0, 2] },
+      ],
+    },
+  ],
+  ["a group not listed", { parts: [lit, { ...post("Post", 0), group: "Top" }] }],
+  ["two parts of one name", { parts: [lit, post("Post", 0), post("Post", 10)] }],
+  ["no part lit", { parts: [{ ...lit, tone: "base" }] }],
+  ["two parts lit", { parts: [lit, { ...post("Post", 0), tone: "lit" }] }],
+  [
+    "a detail on no solid",
+    { parts: [lit, { name: "Ring", kind: "ring", tone: "base", on: "Nothing", at: [0, 0, 4], radius: 3 }] },
+  ],
+  ["a knurl on a box", { parts: [lit, { name: "Grip", kind: "knurl", tone: "base", on: "Plate", count: 12 }] }],
+  [
+    "a detail in another group",
+    {
+      parts: [
+        lit,
+        post("Post 1", 0),
+        { name: "Ring", kind: "ring", tone: "base", on: "Post 1", at: [0, 0, 14], radius: 1, group: "Top" },
+      ],
+      groups: [{ name: "Top", apart: [0, 0, 1] }],
+    },
+  ],
+  [
+    "too many dots",
+    {
+      parts: [
+        lit,
+        { name: "Vents", kind: "dots", tone: "base", on: "Plate", at: [1, 1, 4], columns: 30, rows: 30, gap: 1 },
+      ],
+    },
+  ],
+  ["too many lines", { parts: [lit, post("Post 1", 0), ...knurls(21)] }],
+  ["two solids that share volume", { parts: [lit, { ...post("Post", 10), at: [10, 10, 2] }] }],
+]
+
+describe("the figure guide", () => {
+  it("draws its worked example as sent, a machine of 40 or more parts with one lit", async () => {
+    const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown)?.[1]
+    expect(example, "the figure guide holds one plain code block").toBeDefined()
+    const answer = await run(
+      `${example!}\n;[figure.parts.length, figure.parts.filter((each) => each.tone === "lit").length]`,
+    )
+    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+    expect(answer.fields.problems).toEqual([])
+    const [parts, litParts] = answer.fields.result as readonly number[]
+    expect(parts).toBeGreaterThanOrEqual(40)
+    expect(litParts).toBe(1)
+  })
+
+  const section = markdown.split("## When it refuses")[1]?.split("\n## ")[0] ?? ""
+  const phrases = [...section.matchAll(/\*\*([^*]+?):?\*\*/g)].map(([, phrase]) => phrase!.replace(/:$/, ""))
+
+  it.each(refused)("names what to do when the block refuses %s", async (_case, props) => {
+    const answer = await run(`findings(${JSON.stringify({ kind: "block", block: "figure", ...props })})`)
+    const note = String((answer.fields.result as { refuses?: { note?: unknown } } | undefined)?.refuses?.note ?? "")
+    expect(note, JSON.stringify(answer.fields).slice(0, 400)).toMatch(/^figure: |must be a list/)
+    expect(
+      phrases.filter((phrase) => note.includes(phrase)),
+      note,
+    ).not.toEqual([])
+  })
+})
