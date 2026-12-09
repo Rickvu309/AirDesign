@@ -37,7 +37,7 @@ describe("figure scene", () => {
   it("refuses a part kind it does not draw and names the kinds it does", () => {
     const scene = sample()
     parts(scene)[3] = { ...parts(scene)[3], kind: "sphere" }
-    expect(refusal(scene)).toMatch(/sphere.*box, cylinder, rod, ticks, knurl, ring, dots or needle/)
+    expect(refusal(scene)).toMatch(/sphere.*box, cylinder, rod, turned, ball, pipe, ticks, knurl, ring, dots or needle/)
   })
 
   it("refuses a field a part kind does not take", () => {

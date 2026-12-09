@@ -5,7 +5,7 @@ import { viseScene } from "./sample.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
 
 type Flat = readonly [number, number]
-type Solid = ReturnType<typeof paintFigure>["solids"][number]
+type Solid = { readonly name: string; readonly footprint: readonly Flat[]; readonly z0: number; readonly z1: number }
 
 const radians = Math.PI / 180
 const room = {
@@ -85,7 +85,7 @@ function boundsOf(solid: Solid, ray: ReturnType<typeof rayOf>) {
 
 function misordered(scene: Scene, azimuth: number, elevation: number): readonly string[] {
   const posed = { ...scene, camera: { azimuth, elevation } }
-  const { solids } = paintFigure(posed, room)
+  const solids = paintFigure(posed, room).solids as unknown as readonly Solid[]
   const order = new Map(solids.map(({ name }, at) => [name, at]))
   const ray = rayOf(azimuth, elevation)
   const bounds = solids.map((solid) => boundsOf(solid, ray))

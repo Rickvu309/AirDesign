@@ -231,3 +231,51 @@ describe("an agent's figure is checked for parts that pass through each other be
       ).rejects.toThrow(/\\"S\d+\\" (and \\"S\d+\\" pass through each other|sinks [\d.]+ into \\"S\d+\\")/)
     })
 })
+
+const pulleys = (count: number) =>
+  JSON.stringify(
+    Array.from({ length: count }, (_, at) => ({
+      name: `P${String(at)}`,
+      kind: "turned",
+      tone: at === 0 ? "lit" : "base",
+      at: [0, 0, at * 3],
+      axis: "z",
+      profile: [
+        [0, 40],
+        [1, 40],
+        [1, 30],
+        [2, 30],
+        [2, 40],
+        [3, 40],
+      ],
+    })),
+  )
+
+const heap = (count: number) =>
+  JSON.stringify(
+    Array.from({ length: count }, (_, at) => ({
+      name: `B${String(at)}`,
+      kind: "ball",
+      tone: at === 0 ? "lit" : "base",
+      at: [(at % 10) * 3, Math.floor(at / 10) * 3, 0],
+      radius: 4,
+    })),
+  )
+
+describe("an agent's figure of round parts stops at the painter's counted steps", () => {
+  it("refuses 200 stacked turned pulleys as taking too long to draw", async () => {
+    const { fold, run } = await agentOn(() => deck([]))
+    const slide = doom.slidesOf(fold)[0]!.id
+    await expect(
+      run(`insert({ kind: "block", block: "figure", parent: ${JSON.stringify(slide)}, parts: ${pulleys(200)} })`),
+    ).rejects.toThrow(/takes too long to draw/)
+  })
+
+  it("refuses 200 balls that pass through each other, naming two of them", async () => {
+    const { fold, run } = await agentOn(() => deck([]))
+    const slide = doom.slidesOf(fold)[0]!.id
+    await expect(
+      run(`insert({ kind: "block", block: "figure", parent: ${JSON.stringify(slide)}, parts: ${heap(200)} })`),
+    ).rejects.toThrow(/\\"B\d+\\" and \\"B\d+\\" pass through each other/)
+  })
+})

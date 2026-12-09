@@ -33,7 +33,7 @@ const cross = (a: Point, b: Point): Point => [
 const unit = (a: Point): Point => scaled(a, 1 / (Math.hypot(...a) || 1))
 const centreOf = (ring: readonly Point[]) => scaled(ring.reduce(add, [0, 0, 0]), 1 / ring.length)
 
-function shadeOf(normal: Point, view: View): number | undefined {
+export function shadeOf(normal: Point, view: View): number | undefined {
   if (normal[2] > f.upward) return undefined
   if (normal[2] < -f.upward) return 0
   const flat = Math.hypot(normal[0], normal[1]) || 1
@@ -41,7 +41,7 @@ function shadeOf(normal: Point, view: View): number | undefined {
   return Math.min(shadeCount - 1, Math.max(0, Math.floor(lit * shadeCount)))
 }
 
-function kept(
+export function kept(
   points: readonly Flat[],
   cut: readonly boolean[],
   closed: boolean,

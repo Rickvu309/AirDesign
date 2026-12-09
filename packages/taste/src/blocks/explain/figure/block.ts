@@ -35,7 +35,8 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
 
 const guidance = [
   "Draw a real machine whose working is the point of the slide: 40 or more small, precise parts in world units, z up.",
-  "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a solid named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }.",
+  "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a box, cylinder or rod named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }.",
+  `Round parts are turned { at, axis x, y or z, profile: [[position, radius], ...] } for a pulley, flange, bell, knob or gear blank, its profile 2 to ${String(figureCaps.profile)} pairs from end to end, two pairs at one position making a step, and ball { at: centre, radius }. A pipe or cable is pipe { points: [[x, y, z], ...], radius, bend, collars: [{ at: 0 to 1 along it, radius, length }] }: 2 to ${String(figureCaps.route)} points, bend the radius its centre line turns on, at least 1.5 times the pipe radius and 2.5 times when left out, collars on straight legs. End a pipe on a flat face.`,
   "Give every part a name and a tone: base, structure, subject, or lit for the one part the slide is about. A name is 1 to 40 letters, digits, spaces and . , ' ( ) / # & + : -. Put parts that move together in a group, list each group once in groups with an apart offset that pose apart (0 to 1) takes it to, and leave group out for a part that stays put.",
   `Parts meet flush, tangent or rim on surface, never sunk in: a figure refuses two solids that share volume. Write a shaft through a housing as the pieces that show, each ending on the housing's face, as the vise's lead screw ends on the jaw boss. A figure holds ${String(figureCaps.parts)} parts and a scene of ${figureCaps.bytes.toLocaleString("en-US")} bytes.`,
 ].join("\n\n")
@@ -53,7 +54,13 @@ export const figure = defineBlock({
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
     pose: field<{ readonly apart: number }>("{ apart: 0 to 1 }", { apart: 0 }),
     groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
-    parts: listed(list(item("a box, cylinder, rod, ticks, knurl, ring, dots or needle"), viseParts, figureCaps.parts)),
+    parts: listed(
+      list(
+        item("a box, cylinder, rod, turned, ball, pipe, ticks, knurl, ring, dots or needle"),
+        viseParts,
+        figureCaps.parts,
+      ),
+    ),
   },
   variants: [],
   advice: "Split a larger machine into two figures, one per assembly.",

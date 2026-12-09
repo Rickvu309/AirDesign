@@ -4,7 +4,7 @@ import { BlockPropertyError } from "../../../tree/index.js"
 import { figureCaps, paintFigure, readScene, type Tally } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
-import { column, links, pile, rings, studs } from "./testing/worst.js"
+import { balls, column, lattice, links, pile, pulleys, rings, studs, zigzag } from "./testing/worst.js"
 
 const room = {
   w: 1680,
@@ -88,6 +88,10 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
     "199 rings on one plate": rings(figureCaps.parts),
     [`${String(figureCaps.lines)} tick marks`]: lines(figureCaps.lines),
     [`${String(figureCaps.dots)} dots`]: dots(figureCaps.dots),
+    [`${String(figureCaps.parts)} turned pulleys of three pieces each, stacked`]: pulleys(figureCaps.parts),
+    [`${String(figureCaps.parts)} balls in a touching grid`]: balls(figureCaps.parts),
+    [`pipes of ${String(figureCaps.route)} points bent at every point`]: zigzag(6),
+    "pipes woven over and under a lattice of rods": lattice(20, 5),
   }
   for (const [name, raw] of Object.entries(atCaps))
     it(`draws ${name} within the steps, or refuses it`, () => {
@@ -96,6 +100,35 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
       if (refusal === undefined) expect(work).toBeLessThanOrEqual(figureCaps.steps)
       else expect(refusal).toMatch(/wrap around each other|takes too long/)
     })
+
+  for (const [name, raw] of Object.entries({
+    [`${String(figureCaps.parts)} turned pulleys`]: pulleys(figureCaps.parts),
+    [`${String(figureCaps.parts)} balls`]: balls(figureCaps.parts),
+    "six pipes bent at every point": zigzag(6),
+  }))
+    it(`stops drawing ${name} at the step cap and says it takes too long`, () => {
+      const { work, refusal } = painted(raw)
+      expect(refusal).toMatch(/takes too long to draw/)
+      expect(work).toBeLessThanOrEqual(figureCaps.steps * 1.05)
+    })
+
+  it("refuses round parts that pass through each other, and more pieces than a figure draws, in few steps", () => {
+    const heap = {
+      parts: Array.from({ length: figureCaps.parts }, (_, at) => ({
+        name: `B${String(at)}`,
+        kind: "ball",
+        tone: at === 0 ? "lit" : "base",
+        at: [(at % 10) * 3, Math.floor(at / 10) * 3, 0],
+        radius: 4,
+      })),
+    }
+    const crowded = painted(heap)
+    expect(crowded.refusal).toMatch(/"B\d+" and "B\d+" pass through each other/)
+    expect(crowded.work).toBeLessThan(figureCaps.steps / 1000)
+    const woven = painted(lattice(20, 12))
+    expect(woven.refusal).toMatch(/more than 600 solid pieces/)
+    expect(woven.work).toBe(0)
+  })
 
   it("refuses a figure one past the line and dot caps before it paints", () => {
     expect(painted(lines(figureCaps.lines + 10)).refusal).toMatch(/at most 2,400 ticks/)
