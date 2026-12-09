@@ -82,7 +82,7 @@ Each note holds one of these:
 - **are named**, **a name of 1 to 40 letters:** names are unique (Screw 1, Screw 2) and use letters, digits, spaces and `. , ' ( ) / # & + : -`.
 - **a list**, **is an object**, **has kind**, **drop**, **is a number from**, **a whole number**, **is three numbers**, **tone is**, **axis is**, **camera**, **pose**: use the shape and values the note names.
 - **at most**, **holds**, **takes too long to draw:** fewer parts or details, shorter names, or two figures.
-- **of height:** too tall for its room: give the block a narrower `box` beside the text, or its own slide with one-line title and subtitle.
+- **of height:** it needs too much height for its room: give the block a narrower `box` beside the text, or its own slide with one-line title and subtitle.
 
 ## A worked example
 
