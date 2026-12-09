@@ -16,5 +16,5 @@ export {
   units,
 } from "./units.js"
 export { unitUses, type Uses, variablesOfFile } from "./unit-reach.js"
-export { capsOf } from "./caps.js"
+export { blockProving } from "./block-proving.js"
 export { numberUnitPairs } from "../tree/testing.js"

@@ -26,6 +26,7 @@ export const usage = [
   "verify-airdesign suites [--run] [check|browser-tests|journeys] [-- args]",
   "                                            the test suites this branch's changes need; --run runs them under the machine lock",
   "verify-airdesign prove [--plan] [--bench] [--only unit-tests,script-tests,model-check,browser-tests,look,bench] [--base ref]",
+  "verify-airdesign prove --block <name|a,b|all> [--only box] [--jobs N] [--json], or prove --set BLOCK [--base ref]: a block's boxes (Input, Sizes, Styles, Hard data, Old decks, Bound, Views)",
   "                                            run the proof this branch's diff needs; writes proof.md",
   "verify-airdesign prove --set MOVE|STORE|EDITS|VISIBLE [--only box] [--scenario name] [--base ref] [--head ref] | --list | --seeds [--minutes n] [--from seed]",
   "                                            run a verification set's boxes; --list shows each box and its command",

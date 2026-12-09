@@ -16,6 +16,8 @@ dependencies:
   - apps/api/src/platform#testing
   - apps/api/src/usage
   - packages/agent#testing
+  - packages/taste#runtime
+  - packages/taste#testing
 enforce_privacy: false
 max_public_names: 0
 max_lines: 1200

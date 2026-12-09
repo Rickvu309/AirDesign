@@ -436,6 +436,14 @@ try {
     process.stdout.write(usage)
   } else if (
     command === "prove" &&
+    !rest.includes("--views") &&
+    !rest.includes("--agents") &&
+    (rest.includes("--block") || rest.some((word, at) => word === "--set" && /^block$/i.test(rest[at + 1] ?? "")))
+  ) {
+    const { proveBlockCommand } = await import("./prove-block.mjs")
+    process.exitCode = await proveBlockCommand(rest, { repo })
+  } else if (
+    command === "prove" &&
     ["--set", "--list", "--seeds", "--views", "--agents"].some((word) => rest.includes(word))
   ) {
     const { proveSetCommand } = await import("./prove-sets.mjs")

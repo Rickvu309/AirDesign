@@ -1,6 +1,8 @@
 import { limits } from "@airdesign/doom"
 
-import type { Property, Schema } from "../tree/index.js"
+import type { Schema } from "../tree/index.js"
+
+type Field = Schema[string]
 
 type Value = unknown
 type Props = Readonly<Record<string, Value>>
@@ -61,15 +63,11 @@ function longest<T>(
   return make(low)
 }
 
-const accepted = (property: Property<never>) => (value: Value) => property.accepts(value)
+const accepted = (property: Field) => (value: Value) => property.accepts(value)
 
 export type Refusal = (field: string, value: Value) => string | undefined
 
-export function mostItems(
-  property: Property<never>,
-  refusal: Refusal = () => undefined,
-  field = "",
-): Value | undefined {
+export function mostItems(property: Field, refusal: Refusal = () => undefined, field = ""): Value | undefined {
   const fallback = property.default as Value
   if (!Array.isArray(fallback) || fallback.length === 0) return undefined
   const drawn = (value: Value) => property.accepts(value) && refusal(field, value) === undefined
@@ -85,18 +83,18 @@ export function mostItems(
   return longest(drawn, items, found.length, fallback.length)
 }
 
-const isText = (property: Property<never>) =>
+const isText = (property: Field) =>
   typeof property.default === "string" && property.options === undefined && property.pictures === undefined
 
-export const longestText = (property: Property<never>): Value | undefined =>
+export const longestText = (property: Field): Value | undefined =>
   isText(property)
     ? longest(accepted(property), (count) => Array.from({ length: count }, () => word).join(" "), limits.valueBytes)
     : undefined
 
-export const longestWord = (property: Property<never>): Value | undefined =>
+export const longestWord = (property: Field): Value | undefined =>
   isText(property) ? longest(accepted(property), (count) => "W".repeat(count), limits.valueBytes) : undefined
 
-export function largestNumber(property: Property<never>): Value | undefined {
+export function largestNumber(property: Field): Value | undefined {
   const fallback = property.default as Value
   if (typeof fallback !== "number") return undefined
   const whole = Number.isInteger(fallback)
@@ -117,7 +115,7 @@ const finders = [
 ] as const
 
 export function capsOf(schema: Schema, refusal?: Refusal): readonly CapsCase[] {
-  const entries = Object.entries(schema) as [string, Property<never>][]
+  const entries = Object.entries(schema) as [string, Field][]
   const alone = entries.flatMap(([key, property]) =>
     finders.flatMap(([words, find]) => {
       const value = find(property, refusal, key)

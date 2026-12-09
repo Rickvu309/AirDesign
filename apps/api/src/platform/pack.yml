@@ -33,6 +33,6 @@ public:
       start-origins.ts,
       start-settings.ts,
     ]
-  testing: [testing/migrations.ts]
+  testing: [testing/migrations.ts, testing/painted-sweep.ts]
 max_public_names: 88
 max_lines: 4000
