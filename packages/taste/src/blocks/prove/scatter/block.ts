@@ -14,7 +14,7 @@ type Known = Placed
 
 const fewer = (items: Property<readonly Plotted[]>): Property<readonly Plotted[]> => ({
   ...items,
-  type: `${items.type}. For fewer than ${String(rules.least)} items, use the positioning-map block: it plots a handful of named items on two measures`,
+  type: `${items.type}. For fewer than ${String(rules.least)} items, use bubble when a third measure sizes each item, or positioning-map when one item is your offering among competitors`,
 })
 
 const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length

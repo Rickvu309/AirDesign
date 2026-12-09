@@ -114,7 +114,7 @@ describe("the scatter block", () => {
   it("sends six named items to the block that plots a few", () => {
     const six = Array.from({ length: 6 }, (_, i) => [`Market ${String(i + 1)}`, i * 20, i * 700])
     expect(() => drawn({ items: six, named: [] })).toThrow(
-      "For fewer than 8 items, use the positioning-map block: it plots a handful of named items on two measures",
+      "For fewer than 8 items, use bubble when a third measure sizes each item, or positioning-map when one item is your offering among competitors",
     )
   })
 })
