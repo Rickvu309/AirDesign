@@ -58,4 +58,7 @@ export const fixedFacts = facts({
   shareInputMax: 1_000,
   areaPointFields: 3,
   blockKeyLength: 60,
+  linkLabelChars: 500,
+  measureCharSteps: 10,
+  measureCallChars: 20,
 })

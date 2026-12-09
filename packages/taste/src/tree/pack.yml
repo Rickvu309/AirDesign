@@ -4,7 +4,7 @@ public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 117
-max_lines: 1497
+max_lines: 1501
 layout: ["*.ts"]
 door:
   index.ts:
@@ -107,3 +107,4 @@ door:
     build-budget.ts: [stepsOf]
     number-units.ts: [numberUnitPairs]
     ramps.ts: [strongSteps]
+    sent-paths.ts: [pathWords, setAt, textLeaves]

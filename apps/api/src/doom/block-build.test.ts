@@ -40,6 +40,31 @@ describe("an agent's block is built on the server inside one budget", () => {
     )
   })
 
+  it(
+    "answers a long link label in a component view inside the main thread's two seconds",
+    { timeout: 120_000 },
+    async () => {
+      const { run, fold } = await agentOn(() => deck([]))
+      const slide = JSON.stringify(doom.slidesOf(fold)[0]!.id)
+      const says = Array.from({ length: 100 }, () => "Quarterly").join(" ")
+      const links = [
+        { from: "Web shop", to: "Order intake", says, over: "HTTPS" },
+        { from: "Order intake", to: "Stock check", says: "Checks stock", over: "Method call" },
+        { from: "Stock check", to: "Price rules", says: "Prices orders", over: "Method call" },
+        { from: "Price rules", to: "Order store", says: "Saves orders", over: "Method call" },
+        { from: "Order store", to: "Order database", says: "Saves orders", over: "SQL" },
+      ]
+      const before = process.threadCpuUsage()
+      await expect(
+        run(`insert({ kind: "block", block: "component-view", parent: ${slide}, links: ${JSON.stringify(links)} })`),
+      ).rejects.toThrow(
+        /field links\. component-view: shorten \\?"Quarterly Quarterly Quarterly Quarter\.\.\.\\?" on Web shop to Order intake to \d+ characters or fewer/,
+      )
+      const { user, system } = process.threadCpuUsage(before)
+      expect((user + system) / 1000).toBeLessThan(2_000)
+    },
+  )
+
   it("refuses props larger than a block holds before building them", { timeout: 120_000 }, async () => {
     const { run, bar } = await oneSlide()
     await expect(run(bar(4_000))).rejects.toThrow(/bar: these props are [\d,]+ bytes, and a block holds at most 65,535/)
