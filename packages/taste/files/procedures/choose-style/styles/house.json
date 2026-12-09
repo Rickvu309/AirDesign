@@ -148,6 +148,7 @@
     "color.series.8": "#8a6100",
     "color.series.9": "#6d4bc4",
     "color.series.10": "#3c7a3e",
+    "part.axis-break.span": "{space.300}",
     "part.bar.faded": 0.46,
     "part.header-row.weight": "{stroke.regular}",
     "part.node.soft": 0.08,

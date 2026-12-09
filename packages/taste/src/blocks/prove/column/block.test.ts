@@ -63,4 +63,10 @@ describe("the column block", () => {
     expect(chart.problems()).toEqual([])
     expect(drawn("column", { rows: revenue }).has("Axis break: 2024")).toBe(false)
   })
+
+  it("draws a grouped chart's first series in the same blue as a single chart's lit column", () => {
+    const grouped = drawn("column", { variant: "grouped" })
+    expect(grouped.fill("Segment: Actual in North")).toEqual(drawn("column", {}).fill("Column: Q4 26"))
+    expect(grouped.opacity("Segment: Actual in North")).toBeUndefined()
+  })
 })

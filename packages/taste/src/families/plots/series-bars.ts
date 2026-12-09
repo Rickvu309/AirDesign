@@ -21,7 +21,7 @@ export const barSeries = series(
 )
 const half = 1 / 2
 const [lightest, light, , dark, darkest] = rampSteps
-const ramps = [darkest, light, dark, lightest].map((step) => rampFill("sequential", step))
+const ramps = [dark, light, darkest, lightest].map((step) => rampFill("sequential", step))
 
 type Input = {
   readonly categories: readonly string[]
