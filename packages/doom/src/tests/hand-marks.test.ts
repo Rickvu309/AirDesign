@@ -119,6 +119,27 @@ describe("marks of fields set by hand", () => {
     expect(read.server()).toBeUndefined()
   })
 
+  it("opens a deck holding any mark format 4 reads, in its map, its revision and a logged edit, whatever later code keeps by hand", () => {
+    const fourth = [
+      ...["absolute", "block", "cell", "fills", "graph", "hidden", "locked", "name", "plot", "sizing", "strokes"],
+      ...["box.flipH", "box.flipV", "box.h", "box.rotation", "box.w", "box.x", "box.y"],
+      ...["text.alignV", "text.chars", "text.fontRole", "text.language", "text.overflow", "text.padding"],
+      ...["text.paras", "text.resize", "text.spans", "text.style", "text.wrap"],
+    ]
+    const doom = sampleDeck()
+    for (const field of fourth) {
+      expect(stored({ [field]: true }).tab(), field).toBeDefined()
+      expect(stored({ [field]: true }).server(), field).toBeDefined()
+      expect(
+        readEdit(wire({ once: "x", author: person, writes: [mark(ids.title, field)] }), doom),
+        field,
+      ).not.toMatchObject({
+        refused: expect.anything(),
+      })
+    }
+    expect(stored(Object.fromEntries(fourth.map((field) => [field, true]))).tab()).toBeDefined()
+  })
+
   it("refuses an empty map, a list, and more than 64 marks", () => {
     expect(stored({}).tab()).toBeUndefined()
     expect(stored(["fills"]).tab()).toBeUndefined()
