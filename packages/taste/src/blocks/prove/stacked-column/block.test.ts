@@ -163,4 +163,38 @@ describe("a stack's thin segments", () => {
     expect(chart.text("Value: Cloud in 2025").chars).toBe("30")
     expect(chart.problems()).toEqual([])
   })
+
+  it("joins the parts whose sum the title claims in one hue on the zero line and prints the sum beside the first column", () => {
+    const chart = drawn("stacked-column", {
+      variant: "100%",
+      periods: ["All", "Europe", "Asia"],
+      parts: [
+        ["Opportunistic", [2, 0, 2]],
+        ["Risk", [8, 9, 9]],
+        ["Differentiator", [19, 22, 17]],
+        ["Strategic", [61, 63, 61]],
+        ["Existential", [10, 5, 11]],
+      ],
+      focus: ["Existential", "Strategic"],
+    })
+    const zero = chart.at("Zero line").y
+    expect(bottom(chart.at("Segment: Existential in All"))).toBeCloseTo(zero)
+    expect(bottom(chart.at("Segment: Strategic in All"))).toBeCloseTo(chart.at("Segment: Existential in All").y)
+    expect(chart.fill("Segment: Existential in All")).toEqual({ kind: "solid", color: { var: "accent1" } })
+    expect(chart.fill("Segment: Strategic in All")).toEqual({ kind: "solid", color: { var: "accent1" } })
+    expect(chart.opacity("Segment: Existential in All")).toBeUndefined()
+    expect(chart.opacity("Segment: Strategic in All")).toBe(0.65)
+    expect(chart.fill("Segment: Risk in All")).toEqual({ kind: "solid", color: { var: "text" } })
+    expect(chart.text("Claim").chars).toBe("71%")
+    expect(chart.text("Claim").spans[0]!.color).toEqual({ var: "accent1" })
+    const claim = chart.at("Claim")
+    expect(right(claim)).toBeLessThanOrEqual(chart.at("Segment: Existential in All").x)
+    expect(middle(claim)).toBeGreaterThan(chart.at("Segment: Strategic in All").y)
+    expect(middle(claim)).toBeLessThan(zero)
+    expect(chart.problems()).toEqual([])
+    expect(drawn("stacked-column", {}).has("Claim")).toBe(false)
+    expect(() => drawn("stacked-column", { focus: ["Cloud", "Nowhere"] })).toThrow(
+      /stacked-column: focus must be one of "Cloud"/,
+    )
+  })
 })
