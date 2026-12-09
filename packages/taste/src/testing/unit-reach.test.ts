@@ -18,7 +18,7 @@ function drawnUnits(code: Pick<Testing, "drawUnit" | "looks" | "samplesOf" | "un
 }
 
 const changes = [
-  { file: "by-part/legend.json", key: "part.legend.chartGap", value: 61, named: "block/column" },
+  { file: "by-part/legend.json", key: "part.legend.gap", value: 61, named: "block/column" },
   { file: "by-part/axis.json", key: "part.axis.weight", value: 9, named: "part/axis" },
   { file: "by-need/compare.json", key: "layout.region.beforeAndAfter.aspectShare", value: 0.5, named: undefined },
 ] as const
