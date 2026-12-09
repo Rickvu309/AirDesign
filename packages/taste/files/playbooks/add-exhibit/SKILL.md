@@ -7,10 +7,11 @@ description: "Read when the person gives data, a process or a system to show on 
 
 **You own fitting the evidence to the claim.**
 
-1. Write the claim the data proves as an `action-title`.
+1. Write the claim as an `action-title`.
 2. Apply `block-first` and read `kit/<block>`.
 3. Apply `recompute-totals`, `one-figure-one-value`, and `test-the-numbers` when the data carries its own model.
-4. Place it on the slide named or a new one after it. Apply `compare-to-something`, `one-accent`, `zero-baseline` and `source-line`. Set a number the title claims large in the body's last third: `insert({ kind: "block", block: "headline-number", parent, value: "90%", words: "what it counts" })`.
-5. Run `check-slide`, then `final-check`.
+4. Place it on the slide named or a new one after it. Apply `compare-to-something`, `one-accent`, `zero-baseline` and `source-line`.
+5. A title with a figure, such as 90%, $654B or 2x, is not done until that figure is large beside the exhibit: give the exhibit the body's left two thirds and the figure the last third, `insert({ kind: "block", block: "headline-number", parent, box, value: "90%", words: "what it counts" })`.
+6. Run `check-slide`, then `final-check`.
 
 **Reply:** the claim, block, slide and any figure you recomputed.
