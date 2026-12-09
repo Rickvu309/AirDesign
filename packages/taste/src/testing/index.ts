@@ -18,3 +18,4 @@ export {
 export { unitUses, type Uses, variablesOfFile } from "./unit-reach.js"
 export { blockProving } from "./block-proving.js"
 export { numberUnitPairs } from "../tree/testing.js"
+export { machineScene } from "../blocks/explain/figure/testing/rounds.js"

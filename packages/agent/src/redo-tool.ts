@@ -30,7 +30,6 @@ export async function redoDiscardedRun(
     runUndo: { run: runId, undone: false },
   }
   const edit = { ...asked, writes: inLook(opened.fold, asked) }
-  if (doom.bytesOf(JSON.stringify(edit)) > doom.limits.body) return refused("payload")
   const landed = await locked.edit(deck, edit)
   return landed.ok ? answered("Redone", { ok: true, deck, runId, rev: landed.rev }) : hostRefused(landed)
 }
