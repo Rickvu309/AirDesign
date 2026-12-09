@@ -8,7 +8,7 @@ import { worded } from "./problem-words.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const estimate = doom.measureWith({})
-const example = /```js\n([\s\S]*?)```/.exec(guide("execute")!.markdown)![1]!
+const example = /```\n([\s\S]*?)```/.exec(guide("execute")!.markdown)![1]!
 
 it.each(["consulting", "editorial", "midnight", "neutral", "technical"])(
   "runs the execute guide's example cleanly in %s",
@@ -21,7 +21,7 @@ it.each(["consulting", "editorial", "midnight", "neutral", "technical"])(
       .fields as { deck: string }
     const drawn = await callTool(
       "airdesign_execute",
-      { script: example.replace("screenshot({ target: s })\n", ""), deck: made.deck },
+      { script: example.replace("screenshot({ target: s });\n", ""), deck: made.deck },
       session,
       host,
     )

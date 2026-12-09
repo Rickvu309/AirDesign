@@ -90,18 +90,18 @@ Each note holds one of these:
 A bench gear train, 44 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
 
 ```
-const slide = insert({ kind: 'slide' })
-const part = (name, kind, tone, more) => ({ name, kind, tone, ...more })
-const cyl = (name, tone, at, radius, height, more) => part(name, 'cylinder', tone, { at, radius, height, ...more })
-const box = (name, tone, at, size, more) => part(name, 'box', tone, { at, size, ...more })
-const gears = { group: 'gears' }
-const top = { group: 'bridge' }
+const slide = insert({ kind: 'slide' });
+const part = (name, kind, tone, more) => ({ name, kind, tone, ...more });
+const cyl = (name, tone, at, radius, height, more) => part(name, 'cylinder', tone, { at, radius, height, ...more });
+const box = (name, tone, at, size, more) => part(name, 'box', tone, { at, size, ...more });
+const gears = { group: 'gears' };
+const top = { group: 'bridge' };
 const corners = (dx, dy) => [
   [-dx, -dy],
   [dx, -dy],
   [-dx, dy],
   [dx, dy],
-]
+];
 const figure = {
   title: 'Three turns of the crank make one turn of the wheel',
   subtitle: 'A 12-tooth pinion drives a 36-tooth wheel: a third of the speed, three times the force',
@@ -172,8 +172,8 @@ const figure = {
     }),
     part('Output needle', 'needle', 'structure', { on: 'Output dial', at: [12, 0, 53], length: 14, turn: 0.25 }),
   ],
-}
-findings({ kind: 'block', block: 'figure', ...figure })
+};
+findings({ kind: 'block', block: 'figure', ...figure });
 insert({ kind: 'block', block: 'figure', parent: slide, ...figure })
 ```
 
