@@ -1,0 +1,57 @@
+import { BlockPropertyError, counts, filled } from "../../../tree/index.js"
+import { originBox } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+
+const most = counts({ words: 20 })
+const digit = /\p{N}/u
+const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
+
+export const headlineNumber = defineBlock({
+  name: "headline-number",
+  evidence: ["The figure a title claims, beside its exhibit"],
+  purpose: "Show the title's number large beside the exhibit that proves it.",
+  guidance:
+    "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give the exhibit two thirds of the body and this block the last third, the body's full height. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
+  layout: "sequence",
+  minimum: ({ value }, _form, kit) => ({
+    w: Math.ceil(kit.labelSize(value, "bigNumber").w + 2 * kit.number("{inset.card}")),
+  }),
+  props: {
+    value: filled("90%", "the number the title claims, with its unit, as the title writes it, such as $654B or 90%"),
+    words: filled(
+      "of middle-market buyout loans came from direct lenders in 2024",
+      "what the number counts, in one line of twenty words at most",
+    ),
+  },
+  variants: [],
+  build: ({ value, words }, kit) => {
+    if (!digit.test(value))
+      throw new BlockPropertyError(
+        "value",
+        "headline-number: value is the figure the title claims, with a digit, such as $654B or 90%. A title that claims no number needs no headline number.",
+      )
+    if (wordsIn(words) > most.words)
+      throw new BlockPropertyError(
+        "words",
+        "headline-number: words say what the figure counts in twenty words at most. Move the rest to the exhibit's subtitle or a footnote.",
+      )
+    return kit.part(
+      "tile",
+      { name: "Headline number" },
+      {
+        box: originBox("{layout.region.headlineNumber.w}", "{layout.region.body.h}"),
+        sizing: { w: "fixed", h: "fixed" },
+        layout: {
+          mode: "column",
+          gap: "{space.200}",
+          padding: { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" },
+          align: "center-left",
+        },
+        children: [
+          kit.part("big-number", { name: "Number", text: value.trim(), on: "accent" }),
+          kit.part("label", { name: "Words", text: words.trim(), on: "accent" }),
+        ],
+      },
+    )
+  },
+})

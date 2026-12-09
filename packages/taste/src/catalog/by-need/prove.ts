@@ -21,6 +21,7 @@ import { fanChart } from "../../blocks/prove/fan-chart/block.js"
 import { financialTable } from "../../blocks/prove/financial-table/block.js"
 import { forestPlot } from "../../blocks/prove/forest-plot/block.js"
 import { gauge } from "../../blocks/prove/gauge/block.js"
+import { headlineNumber } from "../../blocks/prove/headline-number/block.js"
 import { heatMap } from "../../blocks/prove/heat-map/block.js"
 import { histogram } from "../../blocks/prove/histogram/block.js"
 import { kpi } from "../../blocks/prove/kpi/block.js"
@@ -78,6 +79,7 @@ export const prove = inNeed("prove", [
   financialTable,
   forestPlot,
   gauge,
+  headlineNumber,
   heatMap,
   histogram,
   kpi,

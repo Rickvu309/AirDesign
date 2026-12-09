@@ -484,6 +484,11 @@
     "Us against our main rival on delivery speed, price and renewals",
     "Two candidate suppliers compared metric by metric, one versus the other"
   ],
+  "headline-number": [
+    "Show the 90% from the title large beside the stacked column chart",
+    "Put the headline figure $654B in a panel next to the bar chart",
+    "The number the title claims, big, in the third of the slide beside the exhibit"
+  ],
   "heat-map": [
     "Vaccine uptake by age group and region, cells shaded by percentage",
     "Conversion rates by weekday and hour of day, coloured grid",
