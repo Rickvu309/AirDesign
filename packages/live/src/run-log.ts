@@ -1,7 +1,9 @@
 import * as doom from "@airdesign/doom"
 import type { DeckId } from "@airdesign/catalog"
 import type { DoomRemote } from "./doom-remote.js"
+import { offline } from "./doom-reach.js"
 import { writtenNodes } from "./open-ask.js"
+import type { WatchedRun } from "./watched-runs.js"
 
 export async function runInLog(
   remote: DoomRemote,
@@ -34,4 +36,33 @@ export async function runInLog(
     edits.push(read)
   }
   return edits
+}
+
+export function runReader(
+  remote: DoomRemote,
+  deck: DeckId,
+  hold: (nodes: readonly string[]) => Promise<boolean>,
+  caughtUp: () => Promise<{ readonly ok: boolean }>,
+  watched: { readonly get: (run: string) => WatchedRun | undefined },
+  reach: () => number,
+) {
+  return async (run: string, viewOf: () => doom.Doom) => {
+    if (!(await caughtUp()).ok) return undefined
+    const seen = watched.get(run)
+    const recent = seen !== undefined && seen.seen >= reach() ? seen : undefined
+    return { started: recent?.started, edits: recent?.edits ?? (await runInLog(remote, deck, viewOf, run, hold)) }
+  }
+}
+
+export function runToUndo(
+  read: Awaited<ReturnType<ReturnType<typeof runReader>>> | undefined,
+  now: doom.Doom,
+  run: string,
+) {
+  if (read === undefined) return offline
+  const { edits, started } = read
+  if (edits === "size" || edits === "expired") return { ok: false, reason: edits } as const
+  if (edits === undefined || edits.length === 0 || now.runs.get(run)?.undone === true)
+    return { ok: false, reason: "nothing" } as const
+  return { ok: true, edits, started } as const
 }

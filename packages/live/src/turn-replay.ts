@@ -177,13 +177,19 @@ export async function onStanding(
   const at = block !== undefined && "step" in block ? server.onces.get(block.step.once) : undefined
   const turn =
     at !== undefined && block !== undefined && "step" in block ? { ...block, step: { ...block.step, rev: at } } : block
+  const fenced = head.edit.readBase === undefined ? {} : { readBase: server.rev }
   const rebuilt = doom.undo(server, turn ?? { pressed: { ...pressed, writes: head.edit.writes } }, {
     ...head.edit,
+    ...fenced,
     measure,
     owned: headOwned,
     variables: variablesOf,
   })
-  if (!doom.isRefusal(rebuilt) && JSON.stringify(rebuilt.edit.writes) === JSON.stringify(head.edit.writes))
+  if (
+    !doom.isRefusal(rebuilt) &&
+    JSON.stringify(rebuilt.edit.writes) === JSON.stringify(head.edit.writes) &&
+    head.edit.readBase === rebuilt.edit.readBase
+  )
     return undefined
 
   const refused = new Map<string, doom.Refusal>()
@@ -216,7 +222,14 @@ export async function onStanding(
     let made: Queued | undefined = each
     if (each === head) {
       made =
-        kept.length === 0 ? undefined : { ...head, edit: { ...head.edit, writes: kept }, after: kept.map(() => null) }
+        kept.length === 0
+          ? undefined
+          : {
+              ...head,
+              edit: { ...head.edit, writes: kept, ...fenced },
+              after: kept.map(() => null),
+              ...(head.edit.readBase === undefined ? {} : { afterRead: [] }),
+            }
     } else if (
       each.edit.readBase === undefined &&
       over !== undefined &&

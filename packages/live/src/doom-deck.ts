@@ -41,7 +41,8 @@ import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
 import { reopenGap } from "./reopen-gap.js"
-import { runInLog } from "./run-log.js"
+import { runReader, runToUndo } from "./run-log.js"
+import { runUndoReworker } from "./run-undo-rework.js"
 import { watchedRunsOf } from "./watched-runs.js"
 import {
   catchingUpResolves,
@@ -139,12 +140,7 @@ export function connected(
     const before = queue
     const result = dropped(queue, once)
     if (result.gone.length === 0) return
-    const gone = new Set(result.gone)
-    queue = detachedAgain(
-      server,
-      result.queue,
-      before.filter((each) => gone.has(each.edit.once)),
-    )
+    queue = detachedAgain(server, result.queue, before, result.gone)
     forget(result.gone)
     notices = [...notices, ...dropNotices(before, result.gone, once, refusal)]
   }
@@ -247,6 +243,14 @@ export function connected(
   })
 
   let reworked = 0
+  const readRun = runReader(remote, deck, resync, catchUp, watched, undoReach)
+  const reworksRunUndo = runUndoReworker(
+    turned,
+    readRun,
+    () => server,
+    () => queue[0],
+    standOnly,
+  )
 
   async function standOnly(once: string): Promise<boolean | "again"> {
     const fold = server
@@ -292,7 +296,7 @@ export function connected(
         if (!(await catchUp().catch(() => ({ ok: false }))).ok) return offline
         reached()
         if (queue[0] === head) {
-          drop(once, { refused: "stale", because: built })
+          if (!(await reworksRunUndo(head))) drop(once, { refused: "stale", because: built })
           await save({ queue })
           tell()
         }
@@ -338,6 +342,11 @@ export function connected(
           tell()
           continue
         }
+      }
+      if (refusal === "edit" && answer.refused === "stale" && (await reworksRunUndo(head))) {
+        await save({ queue })
+        tell()
+        continue
       }
       const aside = setAsideBy(answer)
       if (aside !== undefined) drop(once, aside)
@@ -454,20 +463,9 @@ export function connected(
   }
 
   async function undoRun(run: string): Promise<TurnedRun> {
-    let edits
-    let started
-    try {
-      if (!(await catchUp()).ok) return offline
-      const seen = watched.get(run)
-      const recent = seen !== undefined && seen.seen >= undoReach() ? seen : undefined
-      started = recent?.started
-      edits = recent?.edits ?? (await runInLog(remote, deck, view, run, resync))
-    } catch {
-      return offline
-    }
-    if (edits === "size" || edits === "expired") return { ok: false, reason: edits }
-    if (edits === undefined || edits.length === 0 || view().runs.get(run)?.undone === true)
-      return { ok: false, reason: "nothing" }
+    const read = runToUndo(await readRun(run, view).catch(() => undefined), view(), run)
+    if (!read.ok) return read
+    const { edits, started } = read
     const now = view()
     const undoable = { run: edits, started }
     const undone = doom.undo(now, undoable, {
@@ -477,6 +475,7 @@ export function connected(
       owned: ownedRevs(turned.keys()),
       runUndo: { run, undone: true },
       variables: variablesOf,
+      readBase: now.rev,
     })
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
     const stays = runUndoStays(edits, undone)

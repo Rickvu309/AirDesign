@@ -79,3 +79,15 @@ Run `pnpm check:specs bound-tabs`, then `tests/bound-tabs-replay.test.ts`, which
 A binding write is never refused. Where it lands (`boundInFold`), a field whose prop the same edit writes takes the binding the edit names, or loses its binding when the edit names none and changed its value; every other field keeps the server's binding. A binding write that names the base it read, and read the current one, or that comes with no value write and no base, is taken whole. An undo, worked out at once or again after a refusal, restores a field's binding only if nobody wrote that field since (`boundBack`).
 
 Leaves out: style switches, which rebind every bound field in one edit, and redraws, which write the bindings of the fields they draw (`packages/doom/src/tests/bound-redraw.test.ts`, `packages/agent/src/execute-redraw-bindings.test.ts`, `packages/live/src/doom-deck-bound-redraw.test.ts`).
+
+## run-undo-rework
+
+Run `pnpm check:specs run-undo-rework`, then `tests/run-undo-rework-replay.test.ts`, which walks every edge through a tab while an agent's run keeps writing.
+
+- `WholeRun`: a run marked undone holds none of its writes, the edits that landed after the press too.
+- `ToldWhenSetAside`: an undo that did not land was set aside with a notice and changed nothing.
+- `SetAsideAfterThreeReworks`: it is set aside only after 3 reworks, each refused because the run wrote again.
+
+An Undo of a run carries the revision of the whole deck it read (`readBase`). When the server refuses it stale, or an edit it read was set aside, the tab catches up, reads the run again (`runUndoReworker` in `packages/live/src/run-undo-rework.ts`) and works the undo out in place at the head of its queue on what the server holds (`onStanding`), with the new revision as its base. The model fails when the undo lands without its base, when a rework reuses the run it first read, and with a 4th rework.
+
+Leaves out: other tabs' writes inside the run's layers and the person's edits queued behind the undo (`packages/live/src/doom-run-undo-rework.test.ts`), a reload, which loses the press, so the undo is set aside with the same notice, and redo. The server's own run undo over MCP reads and lands under one lock on the deck row (`withDoomWrite`), so no edit lands between its read and its write.

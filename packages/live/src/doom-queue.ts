@@ -305,7 +305,13 @@ export function dropped(
   }
 }
 
-export function detachedAgain(server: doom.Doom, queue: readonly Queued[], gone: readonly Queued[]): readonly Queued[] {
+export function detachedAgain(
+  server: doom.Doom,
+  queue: readonly Queued[],
+  before: readonly Queued[],
+  onces: readonly string[],
+): readonly Queued[] {
+  const gone = before.filter((each) => onces.includes(each.edit.once))
   const roots = new Set(
     gone.flatMap(({ edit }) => edit.writes.flatMap((write) => (write.prop === "origin" ? [write.node] : []))),
   )
