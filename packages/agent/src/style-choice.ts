@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { offeredStyle, offeredStyles } from "@airdesign/taste"
+import { offeredStyles, style as knownStyle, type Style } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -7,6 +7,15 @@ export type StyleChoice = { readonly theme?: doom.Theme; readonly note?: string 
 
 export const retiredNote = (old: string, now: string) =>
   `The ${old} theme was retired, so this deck uses ${now}. Set the sender's own colours and fonts with variables({ colors, fonts }).`
+
+export function offeredStyle(id: unknown): { readonly style: Style; readonly retired?: string } | undefined {
+  const offered = offeredStyles.find((each) => each.id === id)
+  if (offered !== undefined) return { style: offered }
+  const [house] = offeredStyles
+  return typeof id === "string" && knownStyle(id) !== undefined && house !== undefined
+    ? { style: house, retired: id }
+    : undefined
+}
 
 const formOf = () => `One of ${offeredStyles.map(({ id }) => id).join(", ")}.`
 

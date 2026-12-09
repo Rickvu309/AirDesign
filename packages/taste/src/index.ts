@@ -16,9 +16,7 @@ export { startContent } from "./start-content.js"
 export { startRules } from "./start-rules.js"
 export {
   newDeckTheme,
-  offeredStyle,
   offeredStyles,
-  retiredStyleIds,
   style,
   baseStyleOf,
   type Style,

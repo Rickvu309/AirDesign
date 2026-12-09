@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { newDeckTheme, retiredStyleIds, style } from "@airdesign/taste"
+import { newDeckTheme, offeredStyles, style, styles } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { callTool } from "./index.js"
@@ -29,6 +29,8 @@ it("starts a deck with no style named in House", async () => {
   expect(made.fields).toMatchObject({ ok: true, style: "house" })
   expect(doom.deckOf([...by.decks.values()][0]!).theme).toEqual(house.theme)
 })
+
+const retiredStyleIds = styles.map(({ id }) => id).filter((id) => !offeredStyles.some((each) => each.id === id))
 
 it.each(retiredStyleIds)("gives House and says why when an agent asks for %s", async (old) => {
   const by = agent()
