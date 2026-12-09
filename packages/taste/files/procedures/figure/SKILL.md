@@ -10,10 +10,8 @@ description: "Run when a slide explains how something works: draw a real machine
 **The object is the explanation.** Invent a real machine whose working is the idea, built from many small parts, and light the one part to watch.
 
 - A queue that hands each job to the next free worker: a ticket roll on a dispenser in front of three service counters.
-- A database index: a card catalogue drawer with lettered divider tabs.
 - A circuit breaker that stops calls after failures: a breaker box whose lever trips and stays down until reset.
 - Backpressure: a water tower whose float valve shuts the inlet when the tank is full.
-- A hash that sends each key to one bucket: a mail sorting rack with numbered pigeonholes.
 
 ## Size it
 
@@ -58,12 +56,12 @@ Parts that come off together share a `group`. List each group once in `groups` w
 - **Solids, never wireframes.** Give parts real thickness; only strips and plates on a face are under 1 unit.
 - **The tone ladder.** `base` for the plate, feet and floor, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
 - **Small, precise detail that belongs to a part.** Screws at corners, collars under posts, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
-- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. No arrows, leader lines or labels in the drawing: words go in the title, subtitle or text beside the block.
+- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. No arrows, leader lines or labels in the drawing: words go in the title, subtitle or text beside the block. Name parts with `pins: [{ on, label }]`: a numbered dot on each and a key beside it.
 - **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
 ## What the block cannot do yet
 
-Nothing tilts but a pipe's legs: turned parts run along x, y or z, cylinders stand upright, rods lie along x or y. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
+Nothing tilts but a pipe's legs: turned parts run along x, y or z, cylinders stand upright, rods lie along x or y. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides of one figure with a new `pose`, `camera` or `highlight` (one part or group lit). No cutaways: leave out the wall in front of the mechanism.
 
 ## Place it and check it
 
