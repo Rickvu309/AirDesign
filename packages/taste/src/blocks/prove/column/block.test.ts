@@ -69,4 +69,33 @@ describe("the column block", () => {
     expect(grouped.fill("Segment: Actual in North")).toEqual(drawn("column", {}).fill("Column: Q4 26"))
     expect(grouped.opacity("Segment: Actual in North")).toBeUndefined()
   })
+
+  it("checks a claimed change against the data, prints words with the computed figure, and refuses a wrong one", () => {
+    expect(drawn("column", { rows: revenue, change: "CAGR" }).text("Change").chars).toBe("CAGR 19%")
+    expect(drawn("column", { rows: revenue, change: "Growth" }).text("Change").chars).toBe("Growth +68%")
+    expect(drawn("column", { rows: revenue, change: "+68%" }).text("Change").chars).toBe("+68%")
+    expect(() => drawn("column", { rows: revenue, change: "+50%" })).toThrow(
+      /column: change says "\+50%" but the data run from 31 to 52: \+68%, CAGR 19%/,
+    )
+    expect(() => drawn("column", { rows: revenue, change: "−68%" })).toThrow(/column: change says "−68%"/)
+    expect(() => drawn("column", { rows: [["2024", 52]], change: "Growth" })).toThrow(
+      /column: the change bracket needs two columns or more/,
+    )
+  })
+
+  it("reads a change in shares as points, and a relative change only when it says %", () => {
+    const shares = [
+      ["2021", 12.5],
+      ["2024", 15.7],
+    ]
+    const words = (props: object) =>
+      drawn("column", props)
+        .text("Change")
+        .chars.replace(/\u00a0/gu, " ")
+    expect(words({ rows: shares, suffix: "%", change: "Up" })).toBe("Up +3.2 pts")
+    expect(words({ rows: shares, suffix: "%", change: "+3.2 pts" })).toBe("+3.2 pts")
+    expect(() => drawn("column", { rows: shares, suffix: "%", change: "+3.2%" })).toThrow(
+      /column: change says "\+3.2%"/,
+    )
+  })
 })

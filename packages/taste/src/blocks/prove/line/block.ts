@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, pick, type Row, series, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, choice, names, pick, type Row, series, text, keysOf } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
 import {
   chartFrame,
@@ -22,7 +22,7 @@ export const line = defineBlock({
   evidence: ["One or more measures across many periods"],
   purpose: "Show a trend over many periods.",
   guidance:
-    "Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit.",
+    'Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit. Values far from zero zoom to a marked axis; give axis "zero" when the claim is about the level.',
   layout: "plot",
   minimum: { w: "{sizing.line.minimum.w}", h: "{sizing.line.minimum.h}" },
   props: {
@@ -43,10 +43,14 @@ export const line = defineBlock({
     markerLabel: text("", "what began at the marker"),
     suffix: text("", suffixMeaning),
     gapSuffix: text(" pts", "text after the gap between two series' last values, such as pts"),
+    axis: choice(["fit", "zero"], "fit"),
     source: sourceProperty,
   },
   variants: [],
-  build: ({ source, title, subtitle, periods, series: given, focus, marker, markerLabel, suffix, gapSuffix }, kit) => {
+  build: (
+    { source, title, subtitle, periods, series: given, focus, marker, markerLabel, suffix, gapSuffix, axis },
+    kit,
+  ) => {
     if (given.some(([, values]) => values.length !== periods.length))
       throw new BlockPropertyError(
         "series",
@@ -72,7 +76,11 @@ export const line = defineBlock({
     const digits = digitsOf(values)
     const least = Math.min(...values)
     const most = Math.max(...values)
-    const zoomed = least > 0 && most > least && (most - least) / most < kit.number("{layout.region.line.zoomShare}")
+    const zoomed =
+      axis === "fit" &&
+      least > 0 &&
+      most > least &&
+      (most - least) / most < kit.number("{layout.region.line.zoomShare}")
     const ticks = zoomed
       ? niceTicks([least - (most - least) * kit.number("{layout.region.line.zoomRoom}"), most], false)
       : niceTicks(values)
@@ -103,6 +111,15 @@ export const line = defineBlock({
             baselineName: zoomed ? "Axis line" : "Zero line",
           }),
           chartTimeAxis(periods, ticks.low, kit),
+          ...(zoomed
+            ? [
+                kit.part(
+                  "axis-break",
+                  { name: "Axis break", orientation: "horizontal" },
+                  { plot: { x: 0, y: ticks.low, align: "center-left" } },
+                ),
+              ]
+            : []),
           ...(marker === ""
             ? []
             : [

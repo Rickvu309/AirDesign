@@ -21,6 +21,7 @@ export const line = {
     "tick",
     "leader-line",
     "legend",
+    "axis-break",
   ],
   deviations: {
     "leader-line": "Series names attach directly to the line ends and the gap label sits at its midpoint.",

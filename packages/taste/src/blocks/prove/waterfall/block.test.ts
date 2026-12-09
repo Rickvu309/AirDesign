@@ -165,4 +165,9 @@ describe("the waterfall block", () => {
       }).has("Axis break: FY25"),
     ).toBe(false)
   })
+
+  it("checks a claimed change against the start and end totals", () => {
+    expect(drawn("waterfall", { ...margin, change: "Margin" }).text("Change").chars).toBe("Margin −15%")
+    expect(() => drawn("waterfall", { ...margin, change: "+15%" })).toThrow(/waterfall: change says "\+15%"/)
+  })
 })

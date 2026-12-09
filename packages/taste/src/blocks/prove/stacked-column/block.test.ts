@@ -175,7 +175,7 @@ describe("a stack's thin segments", () => {
         ["Strategic", [61, 63, 61]],
         ["Existential", [10, 5, 11]],
       ],
-      focus: ["Existential", "Strategic"],
+      focus: ["Existential", "Strategic", "All"],
     })
     const zero = chart.at("Zero line").y
     expect(bottom(chart.at("Segment: Existential in All"))).toBeCloseTo(zero)
@@ -200,5 +200,49 @@ describe("a stack's thin segments", () => {
     expect(() => drawn("stacked-column", { focus: ["Cloud", "Nowhere"] })).toThrow(
       /stacked-column: focus must be one of "Cloud"/,
     )
+  })
+
+  it("prints the claimed sum for the last period by default, beside the last column, and refuses a middle one", () => {
+    const survey = {
+      variant: "100%",
+      periods: ["All", "Europe", "Asia"],
+      parts: [
+        ["Opportunistic", [2, 0, 2]],
+        ["Risk", [8, 9, 9]],
+        ["Differentiator", [19, 22, 17]],
+        ["Strategic", [61, 63, 61]],
+        ["Existential", [10, 5, 11]],
+      ],
+    }
+    const chart = drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic"] })
+    expect(chart.text("Claim").chars).toBe("72%")
+    const bracket = chart.at("Claim bracket")
+    const column = chart.at("Segment: Existential in Asia")
+    expect(chart.path("Claim bracket")).toBe("M0 0 L1 0 L1 1 L0 1")
+    expect(bracket.x).toBeGreaterThanOrEqual(right(column))
+    expect(bracket.y).toBeCloseTo(chart.at("Segment: Strategic in Asia").y)
+    expect(chart.at("Claim").x).toBeGreaterThan(right(bracket))
+    expect(chart.problems()).toEqual([])
+    expect(() => drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic", "Europe"] })).toThrow(
+      /stacked-column: the claimed sum prints beside the first or the last column/,
+    )
+  })
+
+  it("draws a crowded chart with fewer labels instead of refusing it: totals at the ends, no values inside", () => {
+    const periods = Array.from({ length: 15 }, (_, i) => String(2010 + i))
+    const chart = drawn("stacked-column", {
+      periods,
+      parts: [
+        ["Cloud", periods.map((_, i) => 3000 + i * 7)],
+        ["Licences", periods.map((_, i) => 2000 + i)],
+        ["Services", periods.map(() => 1000)],
+      ],
+    })
+    expect(chart.problems()).toEqual([])
+    expect(chart.has("Total: 2010")).toBe(true)
+    expect(chart.has("Total: 2024")).toBe(true)
+    expect(chart.has("Total: 2017")).toBe(false)
+    expect(chart.has("Value: Cloud in 2010")).toBe(false)
+    expect(drawn("stacked-column", {}).has("Value: Cloud in 2024")).toBe(true)
   })
 })

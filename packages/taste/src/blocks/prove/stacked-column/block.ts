@@ -32,7 +32,7 @@ const half = 1 / 2
 const { mostClaimed } = counts({ mostClaimed: 4 })
 
 const focusParts: Property<string | readonly string[] | null> = {
-  type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the first column; leave it out for the first part",
+  type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the last column, or the first when you add its period name; leave it out for the first part",
   default: null,
   accepts: (value): value is string | readonly string[] | null =>
     value === null ||
@@ -49,7 +49,7 @@ export const stackedColumn = defineBlock({
   evidence: ["Volumes, their parts or a related rate over time", "Several totals split into the same parts"],
   purpose: "Split totals into parts.",
   guidance:
-    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus. The chart leaves room beside it for a takeaway.",
+    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus, with the first or last period it names; the last by default. The chart leaves room beside it for a takeaway.",
   layout: "plot",
   minimum: ({ variant }) => ({
     w: variant === "100%" ? "{sizing.stackedColumn.minimum.percent.w}" : "{sizing.stackedColumn.minimum.w}",
@@ -75,7 +75,10 @@ export const stackedColumn = defineBlock({
   },
   variants: ["absolute", "100%"],
   build: ({ source, title, subtitle, periods, parts: given, focus: named, suffix, variant }, kit) => {
-    const claimed = named === null ? [given[0]![0]] : typeof named === "string" ? [named] : named
+    const listed = named === null ? [] : typeof named === "string" ? [named] : named
+    const claimedPeriods = listed.filter((each) => periods.includes(each))
+    const claimedParts = listed.filter((each) => !periods.includes(each))
+    const claimed = claimedParts.length === 0 ? [given[0]![0]] : claimedParts
     const focus = claimed[0]!
     const lit = (name: string) => claimed.includes(name)
     if (
@@ -91,6 +94,14 @@ export const stackedColumn = defineBlock({
       throw new BlockPropertyError(
         "focus",
         `stacked-column: focus must be one of ${given.map(([name]) => JSON.stringify(name)).join(", ")}`,
+      )
+    if (claimedPeriods.length > 1)
+      throw new BlockPropertyError("focus", "stacked-column: focus names one period for the claimed sum")
+    const claimAt = claimedPeriods.length === 0 ? periods.length - 1 : periods.indexOf(claimedPeriods[0]!)
+    if (claimAt !== 0 && claimAt !== periods.length - 1)
+      throw new BlockPropertyError(
+        "focus",
+        "stacked-column: the claimed sum prints beside the first or the last column; name one of those periods, or put the period the title names first or last",
       )
     const labelledShare = kit.number("{layout.region.stackedColumn.labelledShare}")
     const rank = (name: string) => (lit(name) ? claimed.indexOf(name) : claimed.length + Number(name === "Other"))
@@ -117,6 +128,25 @@ export const stackedColumn = defineBlock({
     const height = (value: number, i: number) => (normalised ? value / totals[i]! : value)
     const top = normalised ? 1 : Math.max(...totals)
     const last = periods.length - 1
+    const segmentText = (value: number, i: number) =>
+      normalised ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, i === 0 ? "%" : "") : segmentValue(value)
+    const slot = (kit.number("{layout.region.stack.w}") - kit.number("{layout.region.barNames.w}")) / periods.length
+    const column = Math.min(slot * kit.number("{chart.stackShare}"), kit.number("{chart.stackMax}"))
+    const crowded = amounts.some((values) =>
+      values.some((value, i) => kit.labelSize(segmentText(value, i)).w + kit.number("{gap.related}") > column),
+    )
+    const totalsCrowded = totals.some(
+      (total) => kit.labelSize(conciseValue(total, suffix)).w + kit.number("{gap.related}") > slot,
+    )
+    const ended = (i: number) => !totalsCrowded || i === 0 || i === last || i === claimAt
+    const claimTop = height(below(claimed.length, claimAt), claimAt)
+    const claimText = normalised
+      ? shown(claimTop * fixedFacts.percentPerWhole, 0, "%")
+      : conciseValue(below(claimed.length, claimAt), suffix)
+    const gap = kit.number("{gap.related}")
+    const bracketW = kit.number("{part.bracket.width}")
+    const onRight = claimed.length > 1 && claimAt > 0
+    const room = onRight ? gap + bracketW + gap + kit.labelSize(claimText, "heading").w + gap : 0
     const joined = rampFill("sequential", rampSteps[1]!)
     const color = (name: string, k: number) =>
       name !== focus && lit(name)
@@ -139,7 +169,7 @@ export const stackedColumn = defineBlock({
           [last].map((i) =>
             stack
               .map(([name], k): LegendAnchor => ({
-                place: { plot: { x: "end", y: labelCentre(k) } },
+                place: { plot: { x: "end", y: labelCentre(k), offset: { x: room } } },
                 text: lit(name) ? `**${name}**` : name,
                 w: nameW,
                 h:
@@ -156,6 +186,32 @@ export const stackedColumn = defineBlock({
           ),
         )
       : { key: undefined, labels: [] }
+    const claimMarks =
+      claimed.length < 2
+        ? []
+        : [
+            kit.part(
+              "bracket",
+              { name: "Claim bracket", emphasis: "emphasised", opens: onRight ? "left" : "right" },
+              {
+                plot: { x: onRight ? "end" : "start", y: [0, claimTop], offset: { x: onRight ? gap : 0 } },
+                sizing: { w: "fixed", h: "fill" },
+              },
+            ),
+            kit.part(
+              "value-label",
+              { name: "Claim", text: claimText, size: "headline", ink: "accent", emphasis: "emphasised", side: "none" },
+              {
+                plot: {
+                  x: onRight ? "end" : "start",
+                  y: claimTop * half,
+                  align: onRight ? "center-left" : "center-right",
+                  offset: { x: onRight ? gap * 2 + bracketW : -gap - bracketW },
+                },
+                sizing: { w: "hug", h: "hug" },
+              },
+            ),
+          ]
     return chartFrame(
       "Stacked column chart",
       "{layout.region.stack.w}",
@@ -188,16 +244,14 @@ export const stackedColumn = defineBlock({
                     },
                     { plot: { x: i, y: [from, to] } },
                   ),
-                  ...(to - from < top * labelledShare
+                  ...(to - from < top * labelledShare || crowded
                     ? []
                     : [
                         kit.part(
                           "value-label",
                           {
                             name: `Value: ${place}`,
-                            text: normalised
-                              ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, i === 0 ? "%" : "")
-                              : segmentValue(value),
+                            text: segmentText(value, i),
                             side: "inside",
                             on: accent ? "accent" : "page",
                             figures: "tabular",
@@ -207,7 +261,7 @@ export const stackedColumn = defineBlock({
                       ]),
                 ]
               }),
-              ...(normalised
+              ...(normalised || !ended(i)
                 ? []
                 : [
                     kit.part(
@@ -234,45 +288,15 @@ export const stackedColumn = defineBlock({
                     size: "caption",
                     side: "right",
                   },
-                  { plot: { x: "end", y: below(k, last) + amounts[k]![last]! * half }, sizing: { w: "hug", h: "hug" } },
+                  {
+                    plot: { x: "end", y: below(k, last) + amounts[k]![last]! * half, offset: { x: room } },
+                    sizing: { w: "hug", h: "hug" },
+                  },
                 ),
               )),
           zeroAxis(kit, "horizontal"),
           ...labels,
-          ...(claimed.length < 2
-            ? []
-            : [
-                kit.part(
-                  "bracket",
-                  { name: "Claim bracket", emphasis: "emphasised", opens: "right" },
-                  {
-                    plot: { x: "start", y: [0, height(below(claimed.length, 0), 0)] },
-                    sizing: { w: "fixed", h: "fill" },
-                  },
-                ),
-                kit.part(
-                  "value-label",
-                  {
-                    name: "Claim",
-                    text: normalised
-                      ? shown(height(below(claimed.length, 0), 0) * fixedFacts.percentPerWhole, 0, "%")
-                      : conciseValue(below(claimed.length, 0), suffix),
-                    size: "headline",
-                    ink: "accent",
-                    emphasis: "emphasised",
-                    side: "none",
-                  },
-                  {
-                    plot: {
-                      x: "start",
-                      y: height(below(claimed.length, 0), 0) * half,
-                      align: "center-right",
-                      offset: { x: -kit.number("{gap.related}") - kit.number("{part.bracket.width}") },
-                    },
-                    sizing: { w: "hug", h: "hug" },
-                  },
-                ),
-              ]),
+          ...claimMarks,
         ],
       ),
       kit,
