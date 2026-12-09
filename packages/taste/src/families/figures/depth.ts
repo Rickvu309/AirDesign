@@ -211,13 +211,14 @@ export type Painted = {
   readonly order: readonly number[]
   readonly cycles: number
   readonly stuck?: readonly string[]
+  readonly tangled?: readonly string[]
 }
 
 export function paintOrder(prisms: readonly Prism[], view: View, tally: Tally): Painted {
   const graph = new Order(view, tally)
   for (const prism of prisms) graph.add(prism)
   const counts = new Map<string, number>()
-  const result = (breakCycles: boolean, stuck?: readonly string[]): Painted => {
+  const result = (breakCycles: boolean, stuck?: readonly string[], tangled?: readonly string[]): Painted => {
     const live = graph.seen.flatMap((seen, at) => (seen === undefined ? [] : [at]))
     const index = new Map(live.map((at, place) => [at, place]))
     const { order, cycles } = graph.sorted(breakCycles)
@@ -226,6 +227,7 @@ export function paintOrder(prisms: readonly Prism[], view: View, tally: Tally): 
       order: order.map((at) => index.get(at)!),
       cycles,
       ...(stuck === undefined ? {} : { stuck }),
+      ...(tangled === undefined ? {} : { tangled }),
     }
   }
   for (let splits = 0; ; splits += 1) {
@@ -234,7 +236,8 @@ export function paintOrder(prisms: readonly Prism[], view: View, tally: Tally): 
     const ring = cycle.map((at) => graph.seen[at]!.piece)
     if (tally.work > tally.limit) return result(true, [...new Set(ring.map(({ part }) => part.name))])
     const cut = cutFor(ring)
-    if (cut === undefined || splits === mostSplits) return result(true)
+    if (cut === undefined || splits === mostSplits)
+      return result(true, undefined, [...new Set(ring.map(({ part }) => part.name))])
     const part = cut.piece.part.name
     const count = (counts.get(part) ?? 1) + 1
     counts.set(part, count)

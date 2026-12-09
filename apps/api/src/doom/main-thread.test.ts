@@ -228,6 +228,6 @@ describe("an agent's figure is checked for parts that pass through each other be
         run(
           `insert({ kind: "block", block: "figure", parent: ${JSON.stringify(slide)}, groups: [{ name: "pile", apart: [0, 0, 0] }], parts: ${cylinders(count)} })`,
         ),
-      ).rejects.toThrow(/\\"S\d+\\" and \\"S\d+\\" pass through each other/)
+      ).rejects.toThrow(/\\"S\d+\\" (and \\"S\d+\\" pass through each other|sinks [\d.]+ into \\"S\d+\\")/)
     })
 })

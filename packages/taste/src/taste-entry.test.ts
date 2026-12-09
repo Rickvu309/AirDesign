@@ -17,6 +17,7 @@ describe("the taste entry", () => {
       "blocks",
       "brandColor",
       "brandProblems",
+      "figureProblems",
       "findKinds",
       "formats",
       "guide",

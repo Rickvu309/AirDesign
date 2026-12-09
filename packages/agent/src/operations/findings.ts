@@ -17,6 +17,10 @@ const worstFirst = [
   "off-slide",
   "overflow",
   "overlap",
+  "figure-sunk",
+  "figure-unsupported",
+  "figure-hairline-gap",
+  "figure-detail-off",
   "squeezed-chart",
   "low-contrast",
   "missing-image",
@@ -33,6 +37,7 @@ const worstFirst = [
   "line-corner",
   "line-bends",
   "icon-off-style",
+  "figure-slabs",
 ]
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
@@ -44,7 +49,7 @@ const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
-const ownChecks = "placeholder text, icons, and colours, type sizes and fonts off the deck's own"
+const ownChecks = "placeholder text, icons, figures, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 

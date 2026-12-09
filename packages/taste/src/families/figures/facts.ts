@@ -43,4 +43,13 @@ export const figureFacts = counts({
   pointWork: 500,
   tangentLine: 0.97,
   rounding: 10_000,
+  searchSteps: 48,
+  touchLimit: 0.001,
+  hairLimit: 0.02,
+  noise: 1e-4,
+  fewestParts: 8,
+  plainLimit: 0.9,
+  decimal: 10,
+  percent: 100,
+  listed: 12,
 })

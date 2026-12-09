@@ -2,6 +2,8 @@ import { BlockPropertyError, type TemplateNode, type TemplateProps, drawBlock } 
 import { type Flat, project, viewOf } from "./camera.js"
 import { type Tally, paintOrder } from "./depth.js"
 import { interlocked } from "./overlap.js"
+import { coreOf } from "./contact.js"
+import { quoted, sinkSays, sizesOf } from "./rest.js"
 import { type Faces, type Mark, type Stroke, facesOf, knurlOf, marksOf } from "./faces.js"
 import { type Prism, holds, offsetsOf, prismsOf } from "./prisms.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
@@ -187,26 +189,32 @@ function detailPieces(
   ]
 }
 
-const quoted = (names: readonly string[]) => {
-  const all = names.map((name) => `"${name}"`)
-  return all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} and ${all.at(-1)!}`
-}
-
 export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { work: 0, limit: figureCaps.steps }) {
   const { pad } = room
   const prisms = prismsOf(scene)
   const crossing = interlocked(prisms, tally)
-  if (crossing !== undefined)
+  if (crossing !== undefined) {
+    const cores = prisms.map(coreOf)
+    const sunk = sinkSays(scene, cores, crossing, sizesOf(cores), tally)
     throw new BlockPropertyError(
       "parts",
-      `figure: ${quoted(crossing)} pass through each other. Parts meet flush, tangent or rim on surface: move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face`,
+      `figure: ${
+        sunk ??
+        `${quoted(crossing.map((at) => prisms[at]!.name))} pass through each other. Parts meet flush, tangent or rim on surface: move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face`
+      }`,
     )
+  }
   const view = viewOf(scene.camera)
-  const { pieces, order, cycles, stuck } = paintOrder(prisms, view, tally)
+  const { pieces, order, cycles, stuck, tangled } = paintOrder(prisms, view, tally)
   if (stuck !== undefined)
     throw new BlockPropertyError(
       "parts",
       `figure: ${quoted(stuck)} wrap around each other too often to put in depth order in time: split one of them into two parts where it crosses the others, or move them apart`,
+    )
+  if (tangled !== undefined)
+    throw new BlockPropertyError(
+      "parts",
+      `figure: at this camera ${quoted(tangled)} each cover the next in a ring, so no order draws them right: split one of them into two parts where it crosses another, or move them apart`,
     )
   const offset = offsetsOf(scene)
   const details = scene.parts.filter((part): part is Detail => "on" in part)
