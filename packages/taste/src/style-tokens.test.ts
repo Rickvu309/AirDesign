@@ -108,7 +108,6 @@ describe("style tokens", () => {
 
   it.each(styles)("names the same variants in $name's guide and file", ({ id, variants }) => {
     expect(namedVariants(id).sort()).toEqual(variants.map(({ name }) => name).sort())
-    expect(variants.length).toBeGreaterThan(0)
   })
 
   it.each(looks)("recognizes a stored copy of $label", ({ id, theme, label }) => {

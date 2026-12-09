@@ -4,6 +4,7 @@ const capInkEm = new Map([
   ["Geist", 742 / 1000],
   ["Inter", 1534 / 2048],
   ["Source Sans 3", 684 / 1000],
+  ["IBM Plex Sans", 722 / 1000],
 ])
 
 const nodesOf = (layers: readonly Layer[]) => layers.filter(({ name }) => name.startsWith("DFD node: "))

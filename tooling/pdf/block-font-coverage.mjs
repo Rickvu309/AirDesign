@@ -32,6 +32,7 @@ for (const file of styleFiles) {
     if (typeof mono === "string") families.add(familyOf(mono))
   }
 }
+families.add("Noto Sans Symbols 2")
 const codePoints = []
 const indexByFile = new Map()
 const indexByRanges = new Map()

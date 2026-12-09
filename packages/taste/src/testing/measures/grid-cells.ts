@@ -6,6 +6,7 @@ const capital = new Map([
   ["Geist", 742 / 1000],
   ["Inter", 1534 / 2048],
   ["Source Sans 3", 684 / 1000],
+  ["IBM Plex Sans", 722 / 1000],
 ])
 
 export const scale = (slide: Slide) => Math.min(1920 / slide.w, 1080 / slide.h)

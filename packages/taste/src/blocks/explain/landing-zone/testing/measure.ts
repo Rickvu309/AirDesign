@@ -4,6 +4,7 @@ const nameInkEm = new Map([
   ["Geist", 742 / 1000],
   ["Inter", 1534 / 2048],
   ["Source Sans 3", 684 / 1000],
+  ["IBM Plex Sans", 722 / 1000],
 ])
 const scale = (slide: { readonly w: number; readonly h: number }) => Math.min(1920 / slide.w, 1080 / slide.h)
 const boxOf = (layers: readonly Layer[], name: string) => layers.find((layer) => layer.name === name)?.box

@@ -1,6 +1,6 @@
 # House
 
-For every business deck: calm, report-grade slides, read on a laptop or shown in a room.
+For every business deck, from board packs and client readouts to pitches and keynotes: calm, report-grade slides, read on a laptop or shown in a room.
 
 ## Identity
 
@@ -22,7 +22,7 @@ Each content slide argues one claim. The title states it in one sentence, in reg
 ## Decoration
 
 - Allowed: hairline rules between rows and under a table's header, square corners.
-- Not allowed: shadows or `effect`, gradients, cards, accent bars on a card, title or slide, a label above the title, more than one highlight colour on a slide.
+- Not allowed: icons, shadows or `effect`, gradients, cards, accent bars on a card, title or slide, a label above the title, more than one highlight colour on a slide.
 
 ## Hierarchy
 

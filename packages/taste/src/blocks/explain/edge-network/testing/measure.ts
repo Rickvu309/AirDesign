@@ -2,6 +2,7 @@ import { isText, type Layer } from "../../../../testing/layers.js"
 
 const madridInk = new Map([
   ["Source Sans 3 SemiBold", 720 / 1000],
+  ["IBM Plex Sans SemiBold", 758 / 1000],
   ["Inter SemiBold", 1521 / 2048],
   ["Geist SemiBold", 731 / 1000],
 ])

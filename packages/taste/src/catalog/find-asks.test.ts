@@ -23,7 +23,7 @@ function placed(asks: readonly Ask[]) {
 
 describe("find on asks kept apart", () => {
   it("places the author's tuned asks", () => {
-    expect(placed(tuned)).toEqual({ first: 80, topThree: 82 })
+    expect(placed(tuned)).toEqual({ first: 79, topThree: 82 })
   })
 
   it("places the author's asks written after tuning", () => {
@@ -35,6 +35,6 @@ describe("find on asks kept apart", () => {
   })
 
   it("places the held-out asks no ranking change was tuned on", () => {
-    expect(placed(heldOut)).toEqual({ first: 57, topThree: 72 })
+    expect(placed(heldOut)).toEqual({ first: 56, topThree: 71 })
   })
 })

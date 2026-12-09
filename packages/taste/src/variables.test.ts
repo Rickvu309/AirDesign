@@ -93,6 +93,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("layout.quality", [
       "minContrast",
       "largeTextMinContrast",
+      "meaningHueGap",
       "thinRule",
       "imageScale",
       "titleZone",

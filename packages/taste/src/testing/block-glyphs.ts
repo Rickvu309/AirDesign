@@ -51,6 +51,11 @@ function* paintedRuns(fold: doom.Doom, theme: doom.Theme): Generator<{ role: str
   }
 }
 
+const symbolsAt = faces["Noto Sans Symbols 2"]?.[400]?.normal
+const symbols = symbolsAt === undefined ? undefined : codePoints[symbolsAt]
+const drawsAsSymbol = (char: string, point: number) =>
+  /\p{Extended_Pictographic}|\p{So}/u.test(char) && symbols?.has(point) === true
+
 function* missingGlyphs({ font, bold, italic, text }: doom.ResolvedRun) {
   const { family, weight } = doom.paintedFace(font, bold ? 700 : 400, undefined)
   const slant = italic ? "italic" : "normal"
@@ -59,7 +64,7 @@ function* missingGlyphs({ font, bold, italic, text }: doom.ResolvedRun) {
   for (const char of new Set(text.normalize("NFC"))) {
     if (/\p{Default_Ignorable_Code_Point}/u.test(char)) continue
     const point = char.codePointAt(0) ?? 0
-    if (points?.has(point)) continue
+    if (points?.has(point) || (points !== undefined && drawsAsSymbol(char, point))) continue
     const code = point.toString(16).toUpperCase().padStart(4, "0")
     const reason = points === undefined ? "has no coverage data for" : "cannot draw"
     yield `${family} ${weight} ${slant} ${reason} ${JSON.stringify(char)} (U+${code})`
