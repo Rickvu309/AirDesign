@@ -382,12 +382,15 @@ export function filledKit(
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
   givenProps(definition.name, raw)
+  const { free } = deck
+  const placed =
+    definition.fitHeight === true && room.h === undefined && free !== undefined ? { ...room, h: free } : room
   return sentWords(
     definition.name,
     raw,
     definition.props,
-    () => withinBudget(definition.name, () => fittedAdvised(definition, raw, room, deck)),
-    (props) => fitted(definition, props, room, deck, false),
+    () => withinBudget(definition.name, () => fittedAdvised(definition, raw, placed, deck)),
+    (props) => fitted(definition, props, placed, deck, false),
   )
 }
 

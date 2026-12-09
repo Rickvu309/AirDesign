@@ -74,12 +74,22 @@
     },
     {
       "id": "figure-lines-land",
-      "rule": "Does every line end on a face, an edge or another part, with no line stopping in mid-air and no text or leader lines inside the drawing?",
+      "rule": "Does every line of the machine end on a face, an edge or another part, with no line stopping in mid-air and no words drawn on the machine itself?",
       "source": {
         "id": "ANATOMY-CRAFT",
         "section": "2. Anti-patterns: 'Lines that stop in mid-air', 'Blueprint furniture', 'Text in the drawing'."
       },
       "basis": "references"
+    },
+    {
+      "id": "figure-labels",
+      "rule": "Does each named part's label stand beside the machine, clear of the drawing and of the other labels, with one thin line that ends in a dot on that part and crosses no other label's line?",
+      "source": {
+        "id": "ANATOMY-PRINT",
+        "section": "The spec, Parts: 'Pins that crowd each other spread apart and draw a hairline back to their point'; The three formats: 'the figure with numbered pins, then every part with one line on what it does'."
+      },
+      "basis": "references",
+      "when": "The figure names its parts."
     },
     {
       "id": "figure-apart",

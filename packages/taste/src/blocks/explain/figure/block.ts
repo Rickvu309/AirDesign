@@ -9,14 +9,14 @@ import {
   list,
   originBox,
   plotFrame,
-  rowFrame,
+  type TemplateNode,
   text,
 } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
-import { figureCaps, liveFigure, paintFigure, readScene } from "../../../families/figures/index.js"
-import { viseCamera, viseGroups, viseParts, viseSubtitle, viseTitle } from "./sample.js"
+import { type Scene, figureCaps, liveFigure, paintFigure, readScene } from "../../../families/figures/index.js"
+import { viseCamera, viseGroups, viseParts } from "./sample.js"
 
 type Fields = Readonly<Record<string, string | number | readonly number[]>>
 type Angles = { readonly azimuth: number; readonly elevation: number }
@@ -36,7 +36,29 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
   accepts: (value): value is readonly T[] => Array.isArray(value) && value.every(isObject),
 })
 
-const looks = (kit: Kit) => ({
+const litOf =
+  ({ parts, highlight }: Scene) =>
+  (on: string) => {
+    const part = parts.find(({ name }) => name === on)
+    if (part === undefined) return false
+    return highlight === undefined ? part.tone === "lit" : part.name === highlight || part.group === highlight
+  }
+
+const labelsOf = (kit: Kit, scene: Scene) => {
+  const w = kit.number("{sizing.figure.label.w}")
+  const lit = litOf(scene)
+  return {
+    w,
+    gap: kit.number("{space.300}"),
+    space: kit.number("{gap.group}"),
+    line: kit.labelSize("M", "body2", w).h,
+    inset: kit.number("{space.100}"),
+    heights: scene.pins.map(({ on, label }) => kit.labelSize(lit(on) ? `**${label}**` : label, "body2", w).h),
+  }
+}
+
+const looks = (kit: Kit, scene: Scene) => ({
+  labels: labelsOf(kit, scene),
   pad: kit.number("{sizing.figure.pad}"),
   shade: [
     "{opacity.figure.shade.0}",
@@ -68,7 +90,6 @@ const looks = (kit: Kit) => ({
     (name) => kit.number(name as `{${string}}`),
   ),
   marks: { tail: kit.number("{sizing.figure.needle.tail}"), dot: kit.number("{sizing.figure.dot}") },
-  pin: kit.number("{part.marker-number.size}") + kit.number("{space.100}"),
 })
 
 const guidance = [
@@ -76,7 +97,7 @@ const guidance = [
   "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a box, cylinder or rod named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }.",
   `Round parts are turned { at, axis x, y or z, profile: [[position, radius], ...] } for a pulley, flange, bell, knob or gear blank, its profile 2 to ${String(figureCaps.profile)} pairs from end to end, two pairs at one position making a step, and ball { at: centre, radius }. A pipe or cable is pipe { points: [[x, y, z], ...], radius, bend, collars: [{ at: 0 to 1 along it, radius, length }] }: 2 to ${String(figureCaps.route)} points, bend the radius its centre line turns on, at least 1.5 times the pipe radius and 2.5 times when left out, collars on straight legs. End a pipe on a flat face.`,
   "Give every part a name and a tone: base, structure, subject, or lit for the one part the slide is about. A name is 1 to 40 letters, digits, spaces and . , ' ( ) / # & + : -. Put parts that move together in a group, list each group once in groups with an apart offset that pose apart (0 to 1) takes it to, and leave group out for a part that stays put.",
-  "To teach, turn it with camera, take it apart with pose apart, light one part or group by its name with highlight while the rest go quiet, and number parts with pins { on: a part's name, label }, listed in a key beside the figure. Show steps as one slide each with the same figure in a new pose: present mode moves the parts between them.",
+  `To teach, turn it with camera, take it apart with pose apart, light one part or group by its name with highlight while the rest go quiet, and name up to ${String(figureCaps.pins)} parts with pins { on: a part's name, label }, set beside it with a line to each. Put the claim in the slide's title. Show steps as one slide each in a new pose: present mode moves the parts between them.`,
   `Parts meet flush, tangent or rim on surface, never sunk in: a figure refuses two solids that share volume. Write a shaft through a housing as the pieces that show, each ending on the housing's face, as the vise's lead screw ends on the jaw boss. A figure holds ${String(figureCaps.parts)} parts and a scene of ${figureCaps.bytes.toLocaleString("en-US")} bytes.`,
 ].join("\n\n")
 
@@ -88,8 +109,8 @@ export const figure = defineBlock({
   guidance,
   minimum: { w: "{sizing.figure.minimum.w}" },
   props: {
-    title: text(viseTitle, titleMeaning),
-    subtitle: text(viseSubtitle, subtitleMeaning),
+    title: text("", titleMeaning),
+    subtitle: text("", subtitleMeaning),
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
     pose: field<{ readonly apart: number }>("{ apart: 0 to 1 }", { apart: 0 }),
     groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
@@ -113,23 +134,15 @@ export const figure = defineBlock({
     const w = width ?? kit.number("{layout.region.body.w}")
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     const used =
-      (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h) +
-      (subtitle.trim() === "" ? 0 : kit.labelSize(subtitle.trim(), "body2", w).h) +
-      (title.trim() === "" && subtitle.trim() === "" ? 0 : 2 * gap)
-    const key = read.pins.length === 0 ? 0 : kit.number("{sizing.figure.key.w}") + gap
-    const room = {
-      w: w - key,
-      h:
-        height === undefined
-          ? Math.max(kit.number("{sizing.figure.minimum.h}"), kit.number("{layout.region.body.h}") - used)
-          : Math.max(gap, height - used),
-      fill: true,
-    }
-    const painted = paintFigure(read, { ...room, ...looks(kit) })
+      (title.trim() === "" ? 0 : Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", w).h)) +
+      (subtitle.trim() === "" ? 0 : Math.ceil(kit.labelSize(subtitle.trim(), "body2", w).h)) +
+      (title.trim() === "" && subtitle.trim() === "" ? 0 : gap)
+    const room = { w, h: Math.max(gap, (height ?? kit.number("{layout.region.body.h}")) - used) }
+    const painted = paintFigure(read, { ...room, ...looks(kit, read) })
     if (!painted.fits)
       throw new BlockPropertyError(
         "parts",
-        `figure: this figure draws ${String(painted.layers.length)} layers and a figure holds ${figureCaps.layers.toLocaleString("en-US")} layers: use fewer parts, details or round parts`,
+        `figure: this figure draws ${String(painted.count)} layers and a figure holds ${figureCaps.layers.toLocaleString("en-US")} layers: use fewer parts, details or round parts`,
       )
     const plot = {
       box: originBox(painted.w, painted.h),
@@ -137,67 +150,59 @@ export const figure = defineBlock({
       x: { kind: "linear", min: 0, max: painted.w },
       y: { kind: "linear", min: 0, max: painted.h },
     } as const
-    const figure = plotFrame("Figure", plot, painted.layers)
-    const drawing = drawBlock(
-      painted.pins.length === 0
-        ? figure
-        : {
-            type: "frame",
-            name: "Figure view",
-            props: { box: plot.box, sizing: plot.sizing },
-            children: [
-              figure,
-              plotFrame(
-                "Pins",
-                plot,
-                painted.pins.map(([x, y], at) =>
-                  kit.part(
-                    "marker-number",
-                    { name: `Pin ${String(at + 1)}`, number: at + 1 },
-                    { plot: { x, y: painted.h - y } },
-                  ),
-                ),
-              ),
-            ],
+    const lit = litOf(read)
+    const named = painted.callouts.flatMap(({ on, side, point, end, label }): readonly TemplateNode[] => {
+      const pin = read.pins.find((each) => each.on === on)!
+      const [from, to, words] = [`Point: ${on}`, `End: ${on}`, `Label: ${on}`]
+      const spot = (name: string, [x, y]: readonly [number, number]): TemplateNode => ({
+        type: "frame",
+        name,
+        props: { box: { ...originBox(0, 0), x, y }, absolute: true, sizing: { w: "fixed", h: "fixed" } },
+        children: [],
+      })
+      return [
+        spot(from, point),
+        spot(to, end),
+        kit.part(
+          "label",
+          {
+            name: words,
+            text: pin.label,
+            size: "body2",
+            align: side === "left" ? "right" : "left",
+            emphasis: lit(on) ? "emphasised" : "default",
           },
-    )
-    const shown =
-      key === 0
-        ? drawing
-        : rowFrame("Figure and key", { sizing: { w: "fill", h: "hug" }, gap, align: "center-left" }, [
-            drawing,
-            columnFrame(
-              "Key",
-              {
-                box: originBox(key - gap, 0),
-                sizing: { w: "fixed", h: "hug" },
-                gap: "{gap.related}",
-                align: "top-left",
-              },
-              read.pins.map(({ label }, at) =>
-                rowFrame(
-                  `Key ${String(at + 1)}`,
-                  { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" },
-                  [
-                    kit.part("marker-number", { name: `Key ${String(at + 1)} number`, number: at + 1 }),
-                    kit.part("note", { name: `Key ${String(at + 1)} label`, text: label }),
-                  ],
-                ),
-              ),
-            ),
-          ])
+          {
+            box: { ...originBox(label.w, label.h), x: label.x, y: label.y },
+            absolute: true,
+            sizing: { w: "fixed", h: "hug" },
+          },
+        ),
+        kit.part("leader-line", {
+          name: `Leader: ${on}`,
+          from,
+          to,
+          fromSite: "c",
+          toSite: "c",
+          start: "dot",
+        }),
+      ]
+    })
+    const drawing = drawBlock(plotFrame("Figure", plot, [...painted.layers, ...named]))
     return columnFrame(
       "Figure block",
       { box: originBox(w, 0), sizing: { w: "fixed", h: "hug" }, gap, align: "top-center" },
-      title.trim() === "" && subtitle.trim() === "" ? [shown] : [header, shown],
+      title.trim() === "" && subtitle.trim() === "" ? [drawing] : [header, drawing],
     )
   },
-  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) =>
-    liveFigure(
-      readScene(scene),
-      { w, h, fill: true, ...looks(kit) },
+  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) => {
+    const read = readScene(scene)
+    return liveFigure(
+      read,
+      { w, h, ...looks(kit, read) },
       (alias) => kit.number(alias),
       (color) => resolveColor(color, theme),
       rough === true,
-    ),
+    )
+  },
 })

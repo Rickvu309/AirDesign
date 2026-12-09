@@ -127,11 +127,6 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   const first = sketchOf()
   const context = document.createElement("canvas").getContext("2d")
   if (first === undefined || context === null || size.w === 0) return undefined
-  const pinsFrame = named(view, block, "Pins")
-  const pins = (pinsFrame === undefined ? [] : doom.childrenOf(view, pinsFrame)).flatMap(({ id }) => {
-    const pin = layerIn(root, id)
-    return pin === null ? [] : [pin]
-  })
   const { canvas } = context
   canvas.setAttribute("data-figure-live", block)
   Object.assign(canvas.style, {
@@ -150,11 +145,6 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
     const [w, h] = [Math.round(size.w * scale), Math.round(size.h * scale)]
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h]
     paintSketch(context, sketch, size, rough)
-    pins.forEach((pin, at) => {
-      const [from, to] = [first.pins[at], sketch.pins[at]]
-      pin.style.translate =
-        from === undefined || to === undefined ? "" : `${String(to[0] - from[0])}px ${String(to[1] - from[1])}px`
-    })
   }
   draw(first)
   return {
@@ -168,7 +158,6 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
       const left = (turning.get(frame) ?? 1) - 1
       turning.set(frame, left)
       if (left === 0) frame.style.visibility = ""
-      for (const pin of pins) pin.style.translate = ""
     },
   }
 }

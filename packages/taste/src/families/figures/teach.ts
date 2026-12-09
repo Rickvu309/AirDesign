@@ -27,7 +27,10 @@ export function readHighlight(raw: unknown, names: readonly string[]): string | 
 export function readPins(raw: unknown, names: readonly string[]): readonly Pin[] {
   if (raw === undefined) return []
   if (!Array.isArray(raw) || raw.length > figureCaps.pins)
-    return fail("pins", `pins is a list of up to ${String(figureCaps.pins)} { on: a part's name, label }`)
+    return fail(
+      "pins",
+      `pins is a list of up to ${String(figureCaps.pins)} { on: a part's name, label }: name the parts the slide is about`,
+    )
   return raw.map((pin: unknown, at) => {
     const label = `pin ${String(at + 1)}`
     if (!isRecord(pin)) return fail("pins", `${label} is { on: a part's name, label }`)
@@ -42,6 +45,8 @@ export function readPins(raw: unknown, names: readonly string[]): readonly Pin[]
         "pins",
         `${label} label is 1 to ${String(f.labelLength)} letters, digits, spaces and . , ' ( ) / # & + : ; % ? ! -`,
       )
+    if (raw.slice(0, at).some((other: unknown) => isRecord(other) && other.on === pin.on))
+      return fail("pins", `${label} names "${pin.on}" again: give each part one label`)
     return { on: pin.on, label: pin.label }
   })
 }

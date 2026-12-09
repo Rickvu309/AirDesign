@@ -10,17 +10,17 @@ import { type Prism, holds, offsetsOf, prismsOf } from "./prisms.js"
 import { type Round, roundsOf } from "./round.js"
 import { roundFaces } from "./shade.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
+import { type Callout, type Labels, arrange, shownPoint } from "./callouts.js"
 import type { Detail, Part, Scene, Tone } from "./scene.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
 export type Alias = `{${string}}`
 export type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
-type Drawn = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[] }
+type Drawn = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[]; readonly hull?: string }
 export type FigureRoom = {
   readonly w: number
   readonly h: number
-  readonly fill?: boolean
   readonly pad: number
   readonly shade: readonly Alias[]
   readonly shares?: readonly number[]
@@ -28,7 +28,7 @@ export type FigureRoom = {
   readonly litBody: number
   readonly litShade: readonly number[]
   readonly marks: { readonly tail: number; readonly dot: number }
-  readonly pin?: number
+  readonly labels?: Labels
 }
 
 const edge = 1
@@ -60,13 +60,18 @@ function seenAs(scene: Scene): (part: Part) => Seen {
 
 const lineOf = ({ tone, quiet }: Seen) => (quiet ? quietLine : toneLine[tone])
 
-function solidPieces(prism: { readonly name: string }, faces: Faces, room: FigureRoom, seen: Seen): readonly Drawn[] {
+function solidPieces(
+  prism: { readonly name: string; readonly part: { readonly name: string } },
+  faces: Faces,
+  room: FigureRoom,
+  seen: Seen,
+): readonly Drawn[] {
   const lit = seen.tone === "lit"
   const { lift } = room
   const ground = (tint: number | undefined) =>
     solid(tint === undefined ? { var: "background" } : { var: "background", tint })
   const body = lit ? solid({ var: "accent1", tint: room.litBody }) : ground(lift?.top)
-  const pieces: Drawn[] = [{ name: prism.name, look: filled(body), rings: [faces.hull] }]
+  const pieces: Drawn[] = [{ name: prism.name, look: filled(body), rings: [faces.hull], hull: prism.part.name }]
   const stacked = (shade: number): Fill => {
     const shares = room.shares
     if (faces.nested !== true || shares === undefined) return solid({ var: "text" }, room.shade[shade]!)
@@ -264,7 +269,7 @@ export type FigureSketch = {
   readonly w: number
   readonly h: number
   readonly pieces: readonly FigurePiece[]
-  readonly pins: readonly Flat[]
+  readonly callouts: readonly Callout[]
   readonly cycles: number
   readonly solids: readonly {
     readonly name: string
@@ -333,7 +338,7 @@ export function sketchFigure(
   const seenOf = seenAs(scene)
   const details = scene.parts.filter((part): part is Detail => "on" in part)
   const ordered = order.map((at) => pieces[at]!)
-  const pieceList = runsOf(ordered, view).flatMap((run) => {
+  const pieceList = runsOf(ordered, view).flatMap((run): readonly Drawn[] => {
     const prism = run[0]!
     if (tally.work > tally.limit) throw slow()
     if (isRound(prism))
@@ -350,30 +355,34 @@ export function sketchFigure(
       ...on.flatMap((detail) => detailPieces(detail, prism, hosts, offset(detail.group), view, room, seenOf(detail))),
     ].filter(({ rings }) => rings.length > 0)
   })
-  let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity]
-  for (const { rings } of pieceList)
-    for (const { points } of rings)
-      for (const [x, y] of points)
-        [minX, minY, maxX, maxY] = [Math.min(minX, x), Math.min(minY, y), Math.max(maxX, x), Math.max(maxY, y)]
-  const scale = Math.min(
-    (room.w - 2 * pad) / Math.max(maxX - minX, f.slack),
-    (room.h - 2 * pad) / Math.max(maxY - minY, f.slack),
+  const hulls = pieceList.flatMap(({ hull, rings }) =>
+    hull === undefined ? [] : [{ part: hull, points: rings[0]!.points }],
   )
-  const [drawnW, drawnH] = [(maxX - minX) * scale + 2 * pad, (maxY - minY) * scale + 2 * pad]
-  const [w, h] = room.fill === true ? [room.w, room.h] : [drawnW, drawnH]
-  const [left, top] = [(w - drawnW) / 2 + pad, (h - drawnH) / 2 + pad]
-  const place = ([x, y]: Flat): Flat => [(x - minX) * scale + left, (y - minY) * scale + top]
+  const drawn = pieceList.flatMap(({ rings }) => rings.flatMap(({ points }) => points))
+  const spans = [0, 1].map(
+    (axis) => Math.max(...drawn.map((point) => point[axis]!)) - Math.min(...drawn.map((point) => point[axis]!)),
+  )
+  const least = f.leastShown * Math.max(...spans)
+  const shown = scene.pins.flatMap(({ on }, at) => {
+    const point = shownPoint(hulls, on, least, tally)
+    return point === undefined ? [] : [{ on, point, at }]
+  })
+  const anchors = shown.map(({ point }) => point)
+  const { place, callouts } = arrange(
+    drawn,
+    anchors,
+    shown.map(({ on }) => on),
+    { w: room.w, h: room.h, pad },
+    room.labels === undefined
+      ? undefined
+      : { ...room.labels, heights: shown.map(({ at }) => room.labels!.heights[at]!) },
+  )
+  const [w, h] = [room.w, room.h]
   const placed = pieceList.map((piece) => {
     if (tally.work > tally.limit) throw slow()
     return placedOf(piece, place, tally, rough)
   })
   if (tally.work > tally.limit) throw slow()
-  const pins = scene.pins.map(({ on }) => {
-    const held = pieces.filter((piece) => piece.part.name === on)
-    const low = (axis: 0 | 1 | 2) => Math.min(...held.map(({ bounds }) => bounds[axis][0]))
-    const high = (axis: 0 | 1 | 2) => Math.max(...held.map(({ bounds }) => bounds[axis][1]))
-    return place(project([(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, high(2)], view))
-  })
   const solids = ordered.map((piece) => ({
     name: piece.name,
     part: piece.part.name,
@@ -381,26 +390,12 @@ export function sketchFigure(
     points: pointsOf(piece),
     ...(isRound(piece) ? {} : { footprint: piece.footprint, z0: piece.z0, z1: piece.z1 }),
   }))
-  return { w, h, pieces: placed, pins: room.pin === undefined ? pins : apart(pins, room.pin), cycles, solids }
-}
-
-function apart(pins: readonly Flat[], clear: number): readonly Flat[] {
-  const placed: Flat[] = []
-  for (const [x, at] of pins) {
-    const column = placed.filter(([px]) => Math.abs(px - x) < clear).map(([, py]) => py)
-    const past = (side: 1 | -1) =>
-      [...column]
-        .sort((a, b) => side * (a - b))
-        .reduce((y, py) => (Math.abs(py - y) < clear ? py + side * clear : y), at)
-    const up = past(-1)
-    placed.push([x, up >= clear / 2 ? up : past(1)])
-  }
-  return placed
+  return { w, h, pieces: placed, callouts, cycles, solids }
 }
 
 export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { work: 0, limit: figureCaps.steps }) {
   const sketch = sketchFigure(scene, room, tally)
-  const { w, h, cycles, solids, pins } = sketch
+  const { w, h, cycles, solids, callouts } = sketch
   const layers = sketch.pieces.flatMap((piece) => layersOf(piece, h))
   const seen = new Map<string, number>()
   const named = layers.map((layer) => {
@@ -408,7 +403,17 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
     seen.set(layer.name, count)
     return count === 1 ? layer : { ...layer, name: `${layer.name} (${String(count)})` }
   })
-  return { w, h, layers: named, cycles, solids, pins, work: tally.work, fits: layers.length <= figureCaps.layers }
+  return {
+    w,
+    h,
+    layers: named,
+    cycles,
+    solids,
+    callouts,
+    work: tally.work,
+    count: layers.length + callouts.length * f.calloutLayers,
+    fits: layers.length + callouts.length * f.calloutLayers <= figureCaps.layers,
+  }
 }
 
 type Paint = { readonly color: string; readonly opacity?: number; readonly weight: number }
@@ -436,5 +441,5 @@ export function liveFigure(
     const stroke = paint(look.strokes[0], number(look.weight))
     return { ...(fill === undefined ? {} : { fill }), ...(stroke === undefined ? {} : { stroke }), paths }
   })
-  return { pieces, pins: sketch.pins, camera: scene.camera, apart: scene.pose.apart }
+  return { pieces, camera: scene.camera, apart: scene.pose.apart }
 }
