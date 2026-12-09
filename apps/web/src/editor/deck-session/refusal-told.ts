@@ -1,6 +1,8 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
+import { blocksOnDeck, loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
 import { toast } from "@/components/ui/toast"
+import { designCopy } from "@/copy/design-copy"
 import { refusalCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
@@ -38,10 +40,20 @@ export function toldDeck(
     shown = null
     detach.hide()
   }
+  const failed = <T>(run: () => T): T => {
+    try {
+      return run()
+    } catch (error) {
+      const waiting = unloadedBlocks(blocksOnDeck(deck.view()))
+      tell(waiting.length === 0 ? refusalCopy.refused : designCopy.themeBlocksPending)
+      if (waiting.length > 0) void loadBlocks(waiting).catch(() => undefined)
+      throw error
+    }
+  }
   const turnedOver = (turn: () => ReturnType<DoomDeck["undo"]>, changed: string) => {
     hide()
     const before = deck.view()
-    const turned = turn()
+    const turned = failed(turn)
     if (!turned.ok && turned.reason === "refused") told(turned.refused)
     if (!turned.ok && turned.reason === "changed") tell(changed)
     const [name] = turned.ok ? unlinkedBlocks(before, deck.view()) : []
@@ -52,7 +64,7 @@ export function toldDeck(
     ...deck,
     push(writes, options) {
       const before = deck.view()
-      const pushed = deck.push(writes, options)
+      const pushed = failed(() => deck.push(writes, options))
       if (!pushed.ok) {
         told(pushed.refused)
         return pushed

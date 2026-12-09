@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { BlockPropertyError } from "./tree/index.js"
-import { definitionNamed, drawnAt, roomOfLayer, unloadedBlocks } from "./catalog/index.js"
+import { definitionNamed, drawnAt, roomOfLayer } from "./catalog/index.js"
 import { placementRules } from "./placement-rules.js"
 import { startRules } from "./start-rules.js"
 
@@ -25,12 +25,12 @@ export const refitBlocks: doom.Refit = (before, writes, after) => {
     const origin = doom.propOf(node, "origin")
     const [was, now] = [doom.propOf(before.nodes.get(id), "box"), doom.propOf(node, "box")]
     if (origin === undefined || was === undefined || now === undefined || !doom.onDeck(after.nodes, id)) return []
-    if (unloadedBlocks([origin.block]).length > 0) return []
-    const sized = definitionNamed(origin.block)?.fitHeight === true
-    const tall = was.h !== now.h
-    if (!tall && (was.w === now.w || (!sized && doom.propOf(node, "sizing")?.h === "hug"))) return []
+    if (was.w === now.w && was.h === now.h) return []
     if (writes.some((write) => write.node === id && write.prop === "origin")) return []
     if (doom.descendantsOf(after, id).some((each) => touched.has(each.id))) return []
+    const sized = definitionNamed(origin.block)?.fitHeight === true
+    const tall = was.h !== now.h
+    if (!tall && !sized && doom.propOf(node, "sizing")?.h === "hug") return []
     try {
       const base = drawnAt(origin, doom.deckOf(before), sized ? was : roomOfLayer(before.nodes.get(id)))
       const next = drawnAt(origin, doom.deckOf(after), sized || tall ? now : roomOfLayer(node))
