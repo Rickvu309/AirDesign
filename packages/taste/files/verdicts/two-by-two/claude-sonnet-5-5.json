@@ -1,12 +1,12 @@
 {
   "block": "two-by-two",
   "definition": "sha256:a11243b1713e6e1ad383487afe3ddb8eb75aa47af6c16d1332b1ccd9a7d0c857",
-  "checklist": "sha256:b6df94dc823361a091e818ce07d49c9869afadf53828d166524a469d0338d973",
+  "checklist": "sha256:82040dec3ac6e0ba5d56ee5f4331ed3f3fdfcfe8bcc90f3ee36e18c719f6df0b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-06",
+  "date": "2026-12-09",
   "images": {
     "clinical": "sha256:29a7ec99946758c4a0eb6abb84a5452ce81a15b7500aaa9fce1033ba03bad299",
     "consulting": "sha256:9ca7736900bba6b16cbe657677e41a2a89ef597103f701ea84bf5123024f4ef2",
@@ -19,469 +19,469 @@
     "clinical": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Exactly two axes: vertical 'Market growth' and horizontal 'Our share today' sort Poland, Nordics, Benelux, Baltics, Germany into four pale blue-grey quadrants."
+        "evidence": "Clinical slide sorts four regions on just Market growth (vertical) and Our share today (horizontal); nothing else is encoded."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "No third criterion exists: only Market growth and Our share today are used, with no size or colour coding of items beyond one blue outline."
+        "evidence": "No third criterion to split off: the four pale grey-blue cells are identical in size and fill, and only the blue outline on Invest stands out."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The top-right quadrant, outlined in blue, is 'Invest' holding Nordics and Benelux, the headline action 'Invest in the Nordics and Benelux'."
+        "evidence": "Top-right cell is Invest (Nordics, Benelux), outlined in a blue border as the first-action quadrant."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "Only one matrix is on this slide, so there is no second matrix to compare orientation with."
+        "evidence": "Only one matrix on this slide, titled 'Invest in the Nordics and Benelux', so no second matrix to compare orientation with."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Each axis has its criterion title and a slate arrowhead (up for Market growth, right for Our share today) showing higher is toward the top and right."
+        "evidence": "Vertical axis titled Market growth with an arrowhead pointing up; horizontal axis titled Our share today with an arrowhead pointing right."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four tiles are the same size, about 356 by 247 px, separated by equal gutters."
+        "evidence": "All four pale blue-grey cells are the same size, roughly 356 by 247 px, separated by equal gutters."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: Partner/Poland, Invest/Nordics and Benelux, Exit/Baltics and Harvest/Germany each hold an item."
+        "evidence": "No empty quadrant: the pale blue-grey Partner cell shows Poland, Invest shows Nordics and Benelux, Exit shows Baltics, Harvest shows Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold quadrant names Partner, Invest, Exit and Harvest with country names below clearly say what each tile and item is."
+        "evidence": "Each bold cell heading (Partner, Invest, Exit, Harvest) sits directly above its country names, so it is clear which quadrant each label names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Quadrant and axis words are plain: 'Market growth', 'Our share today', Invest, Partner, Exit, Harvest match the headline's 'Invest'."
+        "evidence": "Plain words such as Invest, Exit, Harvest, Market growth and Our share today, and the title echoes Invest and Nordics and Benelux consistently."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels; the exhibit is four tiled quadrants."
+        "evidence": "No horizontal bars; the slide is a four-cell grid with dark text headings in light grey-blue cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black tile titles and slate country names on pale blue-grey tiles are above 4.5:1."
+        "evidence": "Near-black bold headings and slate-grey country names on very light grey-blue cells read clearly, well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headline on white background has very high contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels: a single matrix with qualitative axes is shown."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale: the axes are plain arrows with titles only, no tick values."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis: the axes are Market growth and Our share today, drawn as arrows."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no tick labels; only the horizontal 'Our share today' title and the 'Market growth' title above the arrow."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Slate bold axis titles 'Market growth' and 'Our share today' on white are above 4.5:1."
+        "evidence": "Near-black title and slate-blue axis titles sit on a white background with strong contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The four tiles are separated by a plain gutter of about 16 px, with no empty spacer rows or columns between them."
+        "evidence": "Cells are separated by a plain gutter of about 16 px; no empty spacer rows or columns are inserted."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the pale #f0f3f4-like tiles, including the slate sub-lines 'Nordics' and 'Benelux', clears 4.5:1."
+        "evidence": "Dark navy headings and mid-slate sub-labels on the pale #f0f3f4-like fill meet AA comfortably."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Single matrix, not comparable panels: one blue-grey grid with two arrow axes."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale or ticks; axes are plain arrow lines with only text titles."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the axes are Market growth and Our share today."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels at all; only the axis titles Market growth (set horizontally above the axis) and Our share today."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue bold axis titles and arrow lines on the white background are clearly legible, above 4.5:1."
       }
     },
     "consulting": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "One criterion per axis, 'Market growth' (vertical) and 'Our share today' (horizontal), place five regions in four neutral-grey tiles."
+        "evidence": "Consulting-style serif slide uses exactly Market growth (y) and Our share today (x) to place the four regions."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "Only two criteria are in play; no extra dimension is encoded by size, colour or a third axis, just a bright blue outline on one tile."
+        "evidence": "No extra criteria: neutral grey cells have uniform size and colour, apart from the one bright blue outline marking Invest."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The blue-outlined top-right tile is 'Invest' with Nordics and Benelux, the action item the serif headline calls for."
+        "evidence": "The top-right cell, Invest with Nordics and Benelux, is highlighted by the blue frame and matches the action headline."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "The slide holds a single matrix, so there is no other matrix whose axis ends to compare."
+        "evidence": "Just one matrix in this image, with serif headings Partner, Invest, Exit, Harvest; nothing else to compare against."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Grey arrows end in arrowheads at the top of the vertical axis and the right of the horizontal axis, each titled with its criterion."
+        "evidence": "Grey arrows: the vertical one points up beside the Market growth title, the horizontal one points right above Our share today."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "The four grey tiles are equal width and height with identical gutters, so quadrant position carries the meaning."
+        "evidence": "Four light-grey rectangles of identical width and height with identical gaps between them."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: each of the four neutral-grey tiles carries a serif title and a market, Partner with Poland top left, Invest with Nordics and Benelux top right, Exit with Baltics and Harvest with Germany below."
+        "evidence": "No empty quadrant: each light grey serif-headed tile lists a place, namely Poland, Nordics and Benelux, Baltics, Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Serif tile titles Partner, Invest, Exit, Harvest with country names under them show which strategy and which market each tile names."
+        "evidence": "Serif bold quadrant names sit at the top-left of each grey cell with the regions listed underneath, so each label clearly names its cell."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The words 'Invest', 'Market growth', 'Our share today' are plain and the headline repeats 'Invest' for the same tile."
+        "evidence": "Wording is everyday: Partner, Invest, Exit, Harvest, plus axis titles in plain English that match the slide title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars exist; the exhibit is a grid of four grey tiles with serif titles."
+        "evidence": "No bar chart is shown; the exhibit is a 2x2 of grey tiles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black serif titles and mid-grey country names on light grey #f0f0f0-like tiles pass 4.5:1."
+        "evidence": "Black serif headings and dark grey region names on light grey #efefef cells give high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif headline on white has very high contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels exist; one 2x2 with word-only axes."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No numeric scale at all; the grey axes carry titles and arrowheads but no tick marks."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis is drawn; the axes are Market growth and Our share today."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels exist; only the horizontal 'Our share today' title and 'Market growth' above the arrow."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey bold axis titles on white background are above 4.5:1."
+        "evidence": "Near-black serif title and medium-dark grey axis captions on white pass AA."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Tiles are separated by a narrow white gap, not by empty spacer cells; the grid is exactly four content tiles."
+        "evidence": "White gutters between the grey tiles are plain spacing, with no blank filler rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black serif tile headings and dark-grey sub-lines on light grey fill exceed 4.5:1."
+        "evidence": "Dark headings and grey #555-style region names on light grey tiles exceed 4.5:1."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Single grey 2x2 matrix, not multiple comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric tick scale; the grey axes are bare arrows."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; horizontal axis is Our share today."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels exist; only the two axis titles, both set in horizontal text."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Grey bold axis titles and arrows on a white background are readable, roughly 5:1 or better."
       }
     },
     "editorial": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Two criteria only, 'Market growth' up the left and 'Our share today' along the bottom, sorting markets into four beige tiles on cream."
+        "evidence": "Cream editorial slide sorts regions only by Market growth up the side and Our share today along the bottom."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "No more than two criteria are shown; there is no size or colour channel, only a rust outline marking the Invest tile."
+        "evidence": "No third criterion: all beige tiles are uniform and only the terracotta outline on Invest sets one apart."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "Top-right beige tile with rust outline is 'Invest' (Nordics, Benelux), matching the serif headline's action."
+        "evidence": "Invest (Nordics, Benelux) is in the top-right, ringed in rust-orange."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "There is one matrix on this cream slide, so no second matrix exists to compare."
+        "evidence": "Only a single matrix on the cream page, so there is no second matrix to match."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Brown arrows run up beside the beige tiles and right beneath them, with 'Market growth' and 'Our share today' naming the criteria."
+        "evidence": "Brown-grey arrowheads point up on the Market growth axis and right on the Our share today axis, each with a named title."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "The four beige tiles share the same dimensions and gap, each about 356 by 247 px."
+        "evidence": "Four beige tiles have the same dimensions and the same gutters between them."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: each beige tile carries a name and a market (Poland, Nordics/Benelux, Baltics, Germany)."
+        "evidence": "No empty quadrant: every beige tile on the cream page holds items, Poland, Nordics/Benelux, Baltics, Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Serif tile names Partner, Invest, Exit and Harvest and the sub-labels Poland, Nordics, Benelux, Baltics, Germany identify each item."
+        "evidence": "Serif quadrant titles are placed at the top of each beige tile above the country names they cover."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The plain verbs Invest, Partner, Exit, Harvest and the axis words are consistent with the headline 'Invest in the Nordics and Benelux'."
+        "evidence": "Simple vocabulary: Partner, Invest, Exit, Harvest, Market growth, Our share today, consistent with the serif title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars appear; it is a four-tile grid on cream."
+        "evidence": "No bars; the exhibit is made of four beige tiles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black serif titles and warm grey-brown sub-lines on beige tiles are above 4.5:1."
+        "evidence": "Near-black serif titles and warm brown-grey country names on beige tiles read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif headline against cream (#faf7f2-like) has strong contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels; a single matrix with word-only axes."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale; brown arrow axes have titles only."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis: the brown arrows are labelled by the categories 'Market growth' going up and 'Our share today' going right, not by dates."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels are present; the only axis text is the horizontal 'Our share today' and the 'Market growth' title."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey bold axis titles on cream are above 4.5:1."
+        "evidence": "Dark brown-black title and brown-grey axis titles on an off-white cream ground have good contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Beige tiles are separated by a cream gutter, with no blank spacer rows or columns inserted."
+        "evidence": "Gaps between beige tiles are just padding, with no inserted empty rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark serif headings and brown-grey country names on beige tiles exceed 4.5:1."
+        "evidence": "Brown-grey sub-labels (Poland, Baltics) on beige tile still exceed 4.5:1 and the headings are darker."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: one beige four-tile matrix on a cream page, with no second chart beside it."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: the brown arrow axes carry only text titles, with no numbered ticks."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis; the x axis measures Our share today."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the brown-grey axes on the cream slide have only the titles Market growth and Our share today, both set horizontally."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey-brown bold axis titles on the cream background are legible, above 4.5:1."
       }
     },
     "midnight": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Two axes only, 'Market growth' and 'Our share today', place the markets in four dark navy tiles on a darker navy slide."
+        "evidence": "Dark midnight slide uses exactly two axes: Market growth and Our share today."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "Only two criteria are used; the dark tiles have no size or colour dimension apart from the periwinkle outline on Invest."
+        "evidence": "No more than two criteria; the navy tiles are identical in size and fill, with only a periwinkle outline on Invest."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The periwinkle-outlined top-right tile reads 'Invest' with Nordics and Benelux, the action in the headline."
+        "evidence": "Top-right navy tile is Invest (Nordics, Benelux), framed by a bright blue border."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "A single matrix is on the slide, so there is no other matrix to compare."
+        "evidence": "One matrix on a dark navy background; no other matrix exists in this image."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Light blue-grey arrows point up and right with titles 'Market growth' and 'Our share today', showing higher at the top and right."
+        "evidence": "Pale lavender-grey arrows point up and right; the axes are named Market growth and Our share today."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "Four navy tiles are identical in width and height with equal gutters."
+        "evidence": "The four dark navy tiles share the same width and height with matching gaps."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: all four navy tiles hold a label and a market (Poland, Nordics/Benelux, Baltics, Germany)."
+        "evidence": "Nothing is empty: Poland, Nordics and Benelux, Baltics, Germany each fill a tile."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White bold tile names Partner, Invest, Exit, Harvest and grey-blue market names under them say which thing each label names."
+        "evidence": "White bold headings top-left in each navy tile sit over the relevant country names, making each label's target clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words Invest, Partner, Exit, Harvest and the axis titles agree with the headline wording 'Invest'."
+        "evidence": "Plain terms Partner, Invest, Exit, Harvest and the same Nordics and Benelux wording as the title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is four navy tiles in a 2x2 grid with white titles and grey-blue market names, and no bar has a category label beside it."
+        "evidence": "No bar chart; four dark navy tiles in a grid."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White tile titles and light grey-blue country names on dark navy tiles are well above 4.5:1."
+        "evidence": "White headings and light grey-blue country names on dark navy #1b263b-like tiles give high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline on near-black navy gives very high contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels; one 2x2 with unmarked qualitative axes."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No numeric scale; the light axes carry arrowheads and titles but no ticks."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis; the axes show Market growth and Our share today."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels; the only axis text is 'Our share today' and 'Market growth' titles."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Light blue-grey axis titles on the dark navy slide clear 4.5:1."
+        "evidence": "White title and light grey-blue axis titles over a near-black navy background are highly legible."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Dark tiles are separated by a narrow gap showing the slide navy, with no empty spacer rows or columns."
+        "evidence": "Gaps between navy tiles are spacing only, with no blank spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White headings and light grey sub-lines on the slightly lighter navy tile fill are above 4.5:1."
+        "evidence": "Light grey sub-labels on dark navy tiles stay well over 4.5:1, with white headings even stronger."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "Only one matrix is drawn, not multiple panels."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale; the light axes are bare arrows with titles only."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the dark navy slide's axes measure Market growth and Our share today, not dates."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels; the only axis text is two horizontal titles."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Lavender-grey axis titles and arrows on the dark navy background read at roughly 6:1 or better."
       }
     },
     "neutral": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "'Market growth' on the vertical axis and 'Our share today' on the horizontal are the only two criteria sorting five markets into four lavender-grey tiles."
+        "evidence": "Neutral slide sorts only on Market growth (y) versus Our share today (x)."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "No third criterion: all four tiles share the same pale lavender-grey fill and size, and the only extra mark is one royal blue outline round the top-right Invest tile."
+        "evidence": "Only two criteria used; light lavender-grey tiles are all identical apart from the blue outline on Invest."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The blue-outlined top-right tile is 'Invest' (Nordics, Benelux), the action in the headline."
+        "evidence": "Invest with Nordics and Benelux occupies the top-right tile and carries the blue border."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "One matrix is on the slide, so no other matrix needs the same axis orientation."
+        "evidence": "A single matrix with sans-serif headings, so no second matrix exists to compare."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Grey arrows with heads at the top and right and titles 'Market growth' and 'Our share today' show the high end of each axis."
+        "evidence": "Grey arrowheads up and right, with Market growth and Our share today titling each axis."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four light grey tiles are the same width and height with matching gaps."
+        "evidence": "Four pale tiles with identical sizes and uniform gutters."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: each light lavender-grey tile holds a bold black title over a market name, with Nordics and Benelux stacked in the outlined top-right Invest tile."
+        "evidence": "No empty quadrant: all four pale lavender-grey tiles carry text, Poland, Nordics/Benelux, Baltics, Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold black tile names Partner, Invest, Exit, Harvest with market names beneath identify each cell and item."
+        "evidence": "Bold black headings (Partner, Invest, Exit, Harvest) lead each tile and sit right above the countries they refer to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The words Invest, Exit, Harvest, Partner and the axis titles use plain language that matches the headline's 'Invest'."
+        "evidence": "Everyday words only, and the Invest tile repeats the Nordics and Benelux wording from the slide title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is four light tiles on white."
+        "evidence": "No horizontal bars; the exhibit is a plain four-tile grid."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black Inter-style tile titles and mid-grey market names on near-white lavender tiles exceed 4.5:1."
+        "evidence": "Black headings and dark grey country names on pale #f2f3f7 tiles have strong contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline on white has maximal contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels are drawn; a single matrix is on the slide."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No numeric scale; the grey axis lines have arrowheads and titles but no tick values."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis: the grey arrows are titled 'Market growth' (vertical) and 'Our share today' (horizontal), and no dates or periods appear on them."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels; just axis titles, with 'Our share today' horizontal at bottom right."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey bold axis titles on white are above 4.5:1."
+        "evidence": "Black title and dark grey axis titles on white have high contrast."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "A white gutter separates the tiles; there are no empty filler tiles or blank rows."
+        "evidence": "White gutters separate the tiles; no empty rows or columns are used as spacers."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black headings and grey market names on the light grey tile fill pass 4.5:1."
+        "evidence": "Medium-dark grey Poland and Germany text on the pale tile passes AA, and black headings are stronger."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: one matrix with two arrow axes."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric ticks; the grey arrows carry text titles only."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the neutral grey-arrow matrix has Our share today along the bottom, which is a share measure, not dates."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels are drawn; both axis titles are set horizontally."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey bold axis titles and arrows on white are readable, near 6:1."
       }
     },
     "technical": {
       "two-by-two-two-criteria": {
         "answer": "yes",
-        "evidence": "Two axes only, 'Market growth' and 'Our share today', classify five markets into four pale blue tiles; the grid is slightly taller, starting at y about 385."
+        "evidence": "Technical slide uses precisely two criteria: Market growth up the left and Our share today along the bottom."
       },
       "two-by-two-split-extra-criteria": {
         "answer": "n/a",
-        "evidence": "Only two criteria are used; there is no size, colour or third axis, just a navy outline on Invest."
+        "evidence": "No further criteria: the pale blue-grey tiles are uniform, and the only variation is the dark blue outline on Invest."
       },
       "two-by-two-action-corner": {
         "answer": "yes",
-        "evidence": "The navy-outlined top-right tile reads 'Invest', holding Nordics and Benelux, as the headline says."
+        "evidence": "Top-right tile is Invest (Nordics, Benelux), emphasised with a blue outline."
       },
       "two-by-two-same-orientation": {
         "answer": "n/a",
-        "evidence": "There is a single matrix on this slide, so no second matrix to align with."
+        "evidence": "Just one matrix on the faint blue-white page; there is no other matrix to compare."
       },
       "two-by-two-axis-direction": {
         "answer": "yes",
-        "evidence": "Navy-slate arrows point up and right, with titles 'Market growth' above and 'Our share today' below right, marking the high ends."
+        "evidence": "Navy-slate arrows point up beside Market growth and right under Our share today, showing the higher end of each."
       },
       "two-by-two-equal-cells": {
         "answer": "yes",
-        "evidence": "All four pale blue tiles share one width and height, with equal gutters."
+        "evidence": "The four tiles are drawn at one size, about 356 px wide and 250 px tall, with equal gutters."
       },
       "two-by-two-empty-quadrant": {
         "answer": "n/a",
-        "evidence": "No empty quadrant: each pale blue tile contains a title and market names (Poland; Nordics, Benelux; Baltics; Germany)."
+        "evidence": "No empty quadrant: the four pale blue tiles each list countries, Poland, Nordics and Benelux, Baltics and Germany."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Tile titles Partner, Invest, Exit, Harvest in bold navy-black, with market names under them, name each tile and item."
+        "evidence": "Bold sans headings at the top of each tile sit above the regions they classify, so the labels point at clear targets."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words Invest, Partner, Exit, Harvest and 'Market growth' / 'Our share today' agree with the headline wording."
+        "evidence": "Plain, consistent wording: Partner, Invest, Exit, Harvest, with the title phrase Nordics and Benelux reused in the Invest tile."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is a 2x2 of pale blue tiles."
+        "evidence": "No bars here; the slide is built from four pale blue tiles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black titles and slate-blue market names on the pale blue tiles exceed 4.5:1."
+        "evidence": "Near-black headings and dark slate-blue country names on very pale blue tiles are clear and high contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black headline on a near-white bluish slide has very high contrast."
-      },
-      "axis-same-scale": {
-        "answer": "n/a",
-        "evidence": "No comparable panels: one matrix with word-only axes."
-      },
-      "axis-round-ticks": {
-        "answer": "n/a",
-        "evidence": "No linear numeric scale: both slate-navy axes are plain arrow lines with one title each, and no tick marks or numbers run along them."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis: the navy-slate arrows carry the category titles 'Market growth' and 'Our share today', and no years or dates sit along either one."
-      },
-      "axis-horizontal": {
-        "answer": "n/a",
-        "evidence": "No tick labels; only the 'Our share today' title is set along the bottom axis and 'Market growth' above."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-navy bold axis titles on the near-white slide are above 4.5:1."
+        "evidence": "Near-black navy title and slate axis titles on an almost white background pass AA easily."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Tiles are separated by an ordinary gutter in the slide colour, no empty spacer rows or columns."
+        "evidence": "Tiles are split by simple gutters, with no empty spacer rows or columns inserted."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black headings and slate-blue sub-lines on pale blue tiles exceed 4.5:1."
+        "evidence": "Slate-blue Baltics and Germany text on pale blue-grey tile is above 4.5:1; headings are darker still."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: a single pale blue tile grid with two navy arrow axes and nothing beside it."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No numeric scale or tick marks; the navy axes are bare arrows."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the technical slide's navy bottom arrow is titled Our share today, a share measure rather than a date scale."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels, only two horizontal axis titles."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-navy bold axis titles and arrows on the near-white background are easily readable, above 7:1."
       }
     }
   },
@@ -1708,6 +1708,489 @@
           "axis-horizontal": {
             "answer": "n/a",
             "evidence": "No tick labels: the axes have only two bold axis titles, with the Market growth title set horizontally above the y arrow and no marks along either axis."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a11243b1713e6e1ad383487afe3ddb8eb75aa47af6c16d1332b1ccd9a7d0c857",
+      "checklist": "sha256:b6df94dc823361a091e818ce07d49c9869afadf53828d166524a469d0338d973",
+      "images": {
+        "clinical": "sha256:29a7ec99946758c4a0eb6abb84a5452ce81a15b7500aaa9fce1033ba03bad299",
+        "consulting": "sha256:9ca7736900bba6b16cbe657677e41a2a89ef597103f701ea84bf5123024f4ef2",
+        "editorial": "sha256:2ce090692fc03312efd88888c31f683c3ec9530edba9896b6af0234b23270b9f",
+        "midnight": "sha256:27e9b38b5f1774bf2c66ee7cd96ac561d0c69f36392a32dd55eb94d35babcdf4",
+        "neutral": "sha256:ad029d0d475ab7409c5b4171170f816fd4abfd0e1ce53ace6843e0352d9b63de",
+        "technical": "sha256:c02055b08632ac5d532a99028b2e63358f7d0dcf5d9b79e9afaf67ef69d1755a"
+      },
+      "date": "2026-12-06",
+      "answers": {
+        "clinical": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "Exactly two axes: vertical 'Market growth' and horizontal 'Our share today' sort Poland, Nordics, Benelux, Baltics, Germany into four pale blue-grey quadrants."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "No third criterion exists: only Market growth and Our share today are used, with no size or colour coding of items beyond one blue outline."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "The top-right quadrant, outlined in blue, is 'Invest' holding Nordics and Benelux, the headline action 'Invest in the Nordics and Benelux'."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "Only one matrix is on this slide, so there is no second matrix to compare orientation with."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Each axis has its criterion title and a slate arrowhead (up for Market growth, right for Our share today) showing higher is toward the top and right."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "All four tiles are the same size, about 356 by 247 px, separated by equal gutters."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: Partner/Poland, Invest/Nordics and Benelux, Exit/Baltics and Harvest/Germany each hold an item."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold quadrant names Partner, Invest, Exit and Harvest with country names below clearly say what each tile and item is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Quadrant and axis words are plain: 'Market growth', 'Our share today', Invest, Partner, Exit, Harvest match the headline's 'Invest'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels; the exhibit is four tiled quadrants."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black tile titles and slate country names on pale blue-grey tiles are above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold headline on white background has very high contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: a single matrix with qualitative axes is shown."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale: the axes are plain arrows with titles only, no tick values."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the axes are Market growth and Our share today, drawn as arrows."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no tick labels; only the horizontal 'Our share today' title and the 'Market growth' title above the arrow."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Slate bold axis titles 'Market growth' and 'Our share today' on white are above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The four tiles are separated by a plain gutter of about 16 px, with no empty spacer rows or columns between them."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the pale #f0f3f4-like tiles, including the slate sub-lines 'Nordics' and 'Benelux', clears 4.5:1."
+          }
+        },
+        "consulting": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "One criterion per axis, 'Market growth' (vertical) and 'Our share today' (horizontal), place five regions in four neutral-grey tiles."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Only two criteria are in play; no extra dimension is encoded by size, colour or a third axis, just a bright blue outline on one tile."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "The blue-outlined top-right tile is 'Invest' with Nordics and Benelux, the action item the serif headline calls for."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "The slide holds a single matrix, so there is no other matrix whose axis ends to compare."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Grey arrows end in arrowheads at the top of the vertical axis and the right of the horizontal axis, each titled with its criterion."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "The four grey tiles are equal width and height with identical gutters, so quadrant position carries the meaning."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: each of the four neutral-grey tiles carries a serif title and a market, Partner with Poland top left, Invest with Nordics and Benelux top right, Exit with Baltics and Harvest with Germany below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Serif tile titles Partner, Invest, Exit, Harvest with country names under them show which strategy and which market each tile names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The words 'Invest', 'Market growth', 'Our share today' are plain and the headline repeats 'Invest' for the same tile."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars exist; the exhibit is a grid of four grey tiles with serif titles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black serif titles and mid-grey country names on light grey #f0f0f0-like tiles pass 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black serif headline on white has very high contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels exist; one 2x2 with word-only axes."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No numeric scale at all; the grey axes carry titles and arrowheads but no tick marks."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis is drawn; the axes are Market growth and Our share today."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels exist; only the horizontal 'Our share today' title and 'Market growth' above the arrow."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey bold axis titles on white background are above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Tiles are separated by a narrow white gap, not by empty spacer cells; the grid is exactly four content tiles."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black serif tile headings and dark-grey sub-lines on light grey fill exceed 4.5:1."
+          }
+        },
+        "editorial": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "Two criteria only, 'Market growth' up the left and 'Our share today' along the bottom, sorting markets into four beige tiles on cream."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "No more than two criteria are shown; there is no size or colour channel, only a rust outline marking the Invest tile."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "Top-right beige tile with rust outline is 'Invest' (Nordics, Benelux), matching the serif headline's action."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "There is one matrix on this cream slide, so no second matrix exists to compare."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Brown arrows run up beside the beige tiles and right beneath them, with 'Market growth' and 'Our share today' naming the criteria."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "The four beige tiles share the same dimensions and gap, each about 356 by 247 px."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: each beige tile carries a name and a market (Poland, Nordics/Benelux, Baltics, Germany)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Serif tile names Partner, Invest, Exit and Harvest and the sub-labels Poland, Nordics, Benelux, Baltics, Germany identify each item."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The plain verbs Invest, Partner, Exit, Harvest and the axis words are consistent with the headline 'Invest in the Nordics and Benelux'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; it is a four-tile grid on cream."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black serif titles and warm grey-brown sub-lines on beige tiles are above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black serif headline against cream (#faf7f2-like) has strong contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels; a single matrix with word-only axes."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale; brown arrow axes have titles only."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the brown arrows are labelled by the categories 'Market growth' going up and 'Our share today' going right, not by dates."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels are present; the only axis text is the horizontal 'Our share today' and the 'Market growth' title."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-grey bold axis titles on cream are above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Beige tiles are separated by a cream gutter, with no blank spacer rows or columns inserted."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark serif headings and brown-grey country names on beige tiles exceed 4.5:1."
+          }
+        },
+        "midnight": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "Two axes only, 'Market growth' and 'Our share today', place the markets in four dark navy tiles on a darker navy slide."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Only two criteria are used; the dark tiles have no size or colour dimension apart from the periwinkle outline on Invest."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "The periwinkle-outlined top-right tile reads 'Invest' with Nordics and Benelux, the action in the headline."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "A single matrix is on the slide, so there is no other matrix to compare."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Light blue-grey arrows point up and right with titles 'Market growth' and 'Our share today', showing higher at the top and right."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "Four navy tiles are identical in width and height with equal gutters."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: all four navy tiles hold a label and a market (Poland, Nordics/Benelux, Baltics, Germany)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bold tile names Partner, Invest, Exit, Harvest and grey-blue market names under them say which thing each label names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words Invest, Partner, Exit, Harvest and the axis titles agree with the headline wording 'Invest'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is four navy tiles in a 2x2 grid with white titles and grey-blue market names, and no bar has a category label beside it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White tile titles and light grey-blue country names on dark navy tiles are well above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline on near-black navy gives very high contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels; one 2x2 with unmarked qualitative axes."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No numeric scale; the light axes carry arrowheads and titles but no ticks."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis; the axes show Market growth and Our share today."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels; the only axis text is 'Our share today' and 'Market growth' titles."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Light blue-grey axis titles on the dark navy slide clear 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Dark tiles are separated by a narrow gap showing the slide navy, with no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and light grey sub-lines on the slightly lighter navy tile fill are above 4.5:1."
+          }
+        },
+        "neutral": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "'Market growth' on the vertical axis and 'Our share today' on the horizontal are the only two criteria sorting five markets into four lavender-grey tiles."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "No third criterion: all four tiles share the same pale lavender-grey fill and size, and the only extra mark is one royal blue outline round the top-right Invest tile."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "The blue-outlined top-right tile is 'Invest' (Nordics, Benelux), the action in the headline."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "One matrix is on the slide, so no other matrix needs the same axis orientation."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Grey arrows with heads at the top and right and titles 'Market growth' and 'Our share today' show the high end of each axis."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "All four light grey tiles are the same width and height with matching gaps."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: each light lavender-grey tile holds a bold black title over a market name, with Nordics and Benelux stacked in the outlined top-right Invest tile."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black tile names Partner, Invest, Exit, Harvest with market names beneath identify each cell and item."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The words Invest, Exit, Harvest, Partner and the axis titles use plain language that matches the headline's 'Invest'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is four light tiles on white."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black Inter-style tile titles and mid-grey market names on near-white lavender tiles exceed 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black headline on white has maximal contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels are drawn; a single matrix is on the slide."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No numeric scale; the grey axis lines have arrowheads and titles but no tick values."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the grey arrows are titled 'Market growth' (vertical) and 'Our share today' (horizontal), and no dates or periods appear on them."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels; just axis titles, with 'Our share today' horizontal at bottom right."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey bold axis titles on white are above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "A white gutter separates the tiles; there are no empty filler tiles or blank rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black headings and grey market names on the light grey tile fill pass 4.5:1."
+          }
+        },
+        "technical": {
+          "two-by-two-two-criteria": {
+            "answer": "yes",
+            "evidence": "Two axes only, 'Market growth' and 'Our share today', classify five markets into four pale blue tiles; the grid is slightly taller, starting at y about 385."
+          },
+          "two-by-two-split-extra-criteria": {
+            "answer": "n/a",
+            "evidence": "Only two criteria are used; there is no size, colour or third axis, just a navy outline on Invest."
+          },
+          "two-by-two-action-corner": {
+            "answer": "yes",
+            "evidence": "The navy-outlined top-right tile reads 'Invest', holding Nordics and Benelux, as the headline says."
+          },
+          "two-by-two-same-orientation": {
+            "answer": "n/a",
+            "evidence": "There is a single matrix on this slide, so no second matrix to align with."
+          },
+          "two-by-two-axis-direction": {
+            "answer": "yes",
+            "evidence": "Navy-slate arrows point up and right, with titles 'Market growth' above and 'Our share today' below right, marking the high ends."
+          },
+          "two-by-two-equal-cells": {
+            "answer": "yes",
+            "evidence": "All four pale blue tiles share one width and height, with equal gutters."
+          },
+          "two-by-two-empty-quadrant": {
+            "answer": "n/a",
+            "evidence": "No empty quadrant: each pale blue tile contains a title and market names (Poland; Nordics, Benelux; Baltics; Germany)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Tile titles Partner, Invest, Exit, Harvest in bold navy-black, with market names under them, name each tile and item."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words Invest, Partner, Exit, Harvest and 'Market growth' / 'Our share today' agree with the headline wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is a 2x2 of pale blue tiles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy-black titles and slate-blue market names on the pale blue tiles exceed 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy-black headline on a near-white bluish slide has very high contrast."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: one matrix with word-only axes."
+          },
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale: both slate-navy axes are plain arrow lines with one title each, and no tick marks or numbers run along them."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the navy-slate arrows carry the category titles 'Market growth' and 'Our share today', and no years or dates sit along either one."
+          },
+          "axis-horizontal": {
+            "answer": "n/a",
+            "evidence": "No tick labels; only the 'Our share today' title is set along the bottom axis and 'Market growth' above."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-navy bold axis titles on the near-white slide are above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Tiles are separated by an ordinary gutter in the slide colour, no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Navy-black headings and slate-blue sub-lines on pale blue tiles exceed 4.5:1."
           }
         }
       }

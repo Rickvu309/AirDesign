@@ -472,7 +472,7 @@
   "goal-tree": [
     "Break the cost-cutting target into sub-targets with measures",
     "How our revenue target splits into what each team must deliver",
-    "Objective decomposed into the supporting objectives that deliver it"
+    "Driver tree from net growth to its levers and the actions under each"
   ],
   "goals-and-measures": [
     "What success means: two-day delivery from a 38% baseline to 80%",
@@ -822,7 +822,7 @@
   "process-flow": [
     "Steps of order fulfilment from order to delivery as chevrons",
     "Our five-step onboarding process in order, with how each is done",
-    "Connected arrows for the recruitment process stages"
+    "Process in phases where three steps run in parallel and join again"
   ],
   "profile": [
     "Introduce our new CEO with photo and key facts",
@@ -1192,7 +1192,7 @@
   "two-by-two": [
     "Markets sorted by growth and our share into invest, partner, exit",
     "Effort versus impact quadrant for project ideas",
-    "Customers grouped into four boxes by value and loyalty"
+    "Matrix of four quadrants, each drawn as an area sized by its share"
   ],
   "use-case": [
     "Actors and their goals in the returns portal, with include and extend",

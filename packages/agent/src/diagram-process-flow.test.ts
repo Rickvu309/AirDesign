@@ -63,11 +63,11 @@ describe("the process flow block", () => {
     flowDrawn(await clean("neutral", blockScript("process-flow", { steps, focus: "Ship" })), steps, "Ship")
   })
 
-  it("stops with a sentence the agent can act on for 2 or 7 steps, a twice-named step, or a focus on no step", async () => {
-    for (const count of [2, 7]) {
+  it("stops with a sentence the agent can act on for 2 or 11 steps, a twice-named step, or a focus on no step", async () => {
+    for (const count of [2, 11]) {
       const steps = longSteps(count)
       expect(await refused(blockScript("process-flow", { steps, focus: steps[0]!.name }))).toContain(
-        "steps must be a list of 3 to 6 items",
+        "steps must be a list of 3 to 10 items",
       )
     }
     const twice = [...longSteps(2), longSteps(1)[0]!]

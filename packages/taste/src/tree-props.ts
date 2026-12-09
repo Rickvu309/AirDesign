@@ -70,28 +70,30 @@ export type SubGoal = {
   readonly goal: string
   readonly measure?: string
   readonly join?: (typeof goalJoins)[number]
+  readonly focus?: boolean
   readonly subgoals?: readonly SubGoal[]
 }
 
 export function subgoals(fallback: readonly SubGoal[], deepest: number): Property<readonly SubGoal[]> {
   const words = text("")
-  const keys: ReadonlySet<string> = new Set(["goal", "measure", "join", "subgoals"])
+  const keys: ReadonlySet<string> = new Set(["goal", "measure", "join", "focus", "subgoals"])
   const isGoal = (value: unknown, depth: number): value is SubGoal => {
     if (typeof value !== "object" || value === null || Array.isArray(value)) return false
-    const { goal, measure, join, subgoals: next } = value as Record<string, unknown>
+    const { goal, measure, join, focus, subgoals: next } = value as Record<string, unknown>
     return (
       Object.keys(value).every((key) => keys.has(key)) &&
       words.accepts(goal) &&
       (goal as string).trim() !== "" &&
       (measure === undefined || words.accepts(measure)) &&
       (join === undefined || goalJoin.accepts(join)) &&
+      (focus === undefined || typeof focus === "boolean") &&
       (next === undefined || isList(next, depth + 1))
     )
   }
   const isList = (value: unknown, depth: number): value is readonly SubGoal[] =>
     Array.isArray(value) && depth <= deepest && value.every((each) => isGoal(each, depth))
   return {
-    type: `a list of { goal, measure?, join?, subgoals? }: goal names a change in a measure, measure gives its target, current value or status, join (${goalJoins.join(", ")}) sets how its sub-goals combine; at most ${String(deepest)} levels below the goal`,
+    type: `a list of { goal, measure?, join?, focus?, subgoals? }: goal names a change in a measure or an action, measure gives its target, current value or status, join (${goalJoins.join(", ")}) sets how its sub-goals combine, focus true marks it; at most ${String(deepest)} levels below the goal`,
     default: fallback,
     accepts: (value): value is readonly SubGoal[] =>
       isList(value, 1) && bytesOf(JSON.stringify(value)) <= limits.valueBytes,

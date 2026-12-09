@@ -120,16 +120,146 @@ describe("goal-tree", () => {
     ["five sub-goals", { subgoals: ["A", "B", "C", "D", "E"].map(leaf) }, /2 to 4 sub-goals/],
     ["a goal named twice", { subgoals: [leaf("Increase orders"), leaf("Increase orders")] }, /appears twice/],
     [
-      "more than twelve leaves",
+      "more than sixteen leaves",
       {
-        subgoals: ["A", "B", "C", "D"].map((name) => ({
+        subgoals: ["A", "B", "C"].map((name) => ({
           goal: name,
-          subgoals: ["1", "2", "3", "4"].map((each) => leaf(`${name}${each}`)),
+          subgoals: ["1", "2", "3", "4", "5", "6"].map((each) => ({ goal: `${name}${each}` })),
         })),
       },
-      /twelve|12 at most/,
+      /16 at most/,
+    ],
+    [
+      "nine actions under one goal",
+      { subgoals: [leaf("Keep"), { goal: "Act", subgoals: [..."123456789"].map((each) => ({ goal: `Do ${each}` })) }] },
+      /up to 8 when they are actions/,
+    ],
+    [
+      "five levels below the goal",
+      {
+        subgoals: [
+          leaf("Keep"),
+          {
+            goal: "L1",
+            subgoals: [
+              leaf("L1b"),
+              {
+                goal: "L2",
+                subgoals: [
+                  leaf("L2b"),
+                  { goal: "L3", subgoals: [leaf("L3b"), { goal: "L4", subgoals: [leaf("L5a"), leaf("L5b")] }] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      /4 levels|a list of/,
     ],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...revenue, ...props })).toThrow(note)
+  })
+})
+
+const action = (goal: string, focus = false) => ({ goal, ...(focus ? { focus: true } : {}) })
+const growth = {
+  goal: "Net new assets",
+  measure: "4%",
+  joins: "none",
+  balancing: "",
+  subgoals: [
+    {
+      goal: "Existing advisors",
+      measure: "2%",
+      subgoals: [
+        {
+          goal: "Generate inflows",
+          measure: "10%",
+          subgoals: [
+            {
+              goal: "1 Client acquisition",
+              subgoals: [
+                action("1.1 Invest in brand building", true),
+                action("1.2 Use GenAI for lead generation", true),
+                action("1.3 Build feeder funnels"),
+                action("1.4 Strengthen referrals"),
+                action("1.5 Establish a hook offering"),
+                action("1.6 Strengthen the regional footprint"),
+                action("1.7 Reward net new assets"),
+              ],
+            },
+            {
+              goal: "2 Share of wallet",
+              subgoals: [
+                action("2.1 Data-driven product distribution", true),
+                action("2.2 Engage the next generation", true),
+                action("2.3 Move toward holistic advice"),
+                action("2.4 Omnichannel engagement"),
+              ],
+            },
+          ],
+        },
+        {
+          goal: "Prevent outflows",
+          measure: "-8%",
+          subgoals: [
+            {
+              goal: "3 Asset retention",
+              subgoals: [action("3.1 Lead management against churn", true), action("3.2 Proactive communication")],
+            },
+            {
+              goal: "4 Advisor retention",
+              subgoals: [action("4.1 State-of-the-art advisor tooling", true), action("4.2 Sharper value proposition")],
+            },
+          ],
+        },
+      ],
+    },
+    { goal: "New advisors", measure: "2%" },
+  ],
+}
+
+describe("goal-tree as a driver tree that ends in actions", () => {
+  const looks = formats
+    .filter(({ name }) => name === "wide")
+    .flatMap(({ size: wide }) => styles.map(({ id, theme: each }) => [id, each, wide] as const))
+
+  it.each(looks)("draws four levels and fifteen actions without a problem on %s", (_, each, wide) => {
+    const tree = doom.doomFromTree({
+      theme: each,
+      size: wide,
+      slides: [{ children: [block("goal-tree", growth, { theme: each, size: wide })] }],
+    })
+    expect(doom.layoutProblems(tree.doom, [tree.slides[0]!], estimate, problemRules)).toEqual([])
+  })
+
+  it("draws actions as rows after their lever, with no measure to be set, and marks the focused ones", () => {
+    const tree = drawn(growth)
+    const lever = tree.box("1 Client acquisition")!
+    const first = tree.box("1.1 Invest in brand building")!
+    const last = tree.box("1.7 Reward net new assets")!
+    expect(first.x).toBeGreaterThan(lever.x + lever.w)
+    expect(first.x).toBe(last.x)
+    expect(tree.words("1.3 Build feeder funnels")?.replace(/\s/gu, " ")).toBe("1.3 Build feeder funnels")
+    expect(tree.words("Generate inflows")).toBe("Generate inflows\n10%")
+    expect(tree.box("1 Client acquisition to 1.1 Invest in brand building")).toBeDefined()
+    expect(tree.problems()).toEqual([])
+  })
+
+  it("asks for one-line actions when the full words do not fit the body", () => {
+    const wordy = (goal: string) => ({
+      goal: `${goal} by building systematic programmes with partners, advisors and the digital channel`,
+    })
+    const lever = (goal: string) => ({ goal, subgoals: [..."1234567"].map((each) => wordy(`${goal}.${each}`)) })
+    const props = {
+      ...growth,
+      subgoals: [{ goal: "Existing advisors", measure: "2%", subgoals: [lever("1"), lever("2")] }, growth.subgoals[1]],
+    }
+    expect(() => block("goal-tree", props, { theme, size })).toThrow(/one line of about 60 characters/)
+  })
+
+  it("still says a measure is to be set when a sibling has one", () => {
+    const tree = drawn({ ...growth, subgoals: [growth.subgoals[0], { goal: "New advisors" }] })
+    expect(tree.words("New advisors")).toBe("New advisors\nMeasure to be set")
   })
 })
