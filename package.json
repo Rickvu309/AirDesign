@@ -30,6 +30,7 @@
     "check:pdf": "node tooling/pdf/pdf-check.mjs",
     "check:pdf-parity": "node tooling/pdf/pdf-parity.mjs",
     "check:mutation": "node tooling/vitest/check-mutation.mjs",
+    "check:guards": "node tooling/vitest/guards-on-base.mjs",
     "test": "pnpm test:unit && pnpm test:tooling",
     "test:unit": "vitest run",
     "test:tooling": "node tooling/vitest/tooling-tests.mjs",
