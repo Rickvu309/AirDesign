@@ -8,6 +8,7 @@ dependencies:
 public:
   - agent-arrivals.ts
   - canvas-zoom.ts
+  - figure-turn.ts
   - grid-camera.ts
   - grid-layout.ts
   - hit-test.ts

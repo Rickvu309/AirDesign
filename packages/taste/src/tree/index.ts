@@ -85,6 +85,7 @@ export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
 export { decimalPlaces } from "./decimal-places.js"
 export { fixedFacts } from "./fixed-facts.js"
 export { joinLastWords } from "./last-words.js"
+export { spellingDistance } from "./spelling.js"
 export {
   type MapBounds,
   type MapRegion,

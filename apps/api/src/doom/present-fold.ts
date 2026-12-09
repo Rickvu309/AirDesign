@@ -5,15 +5,12 @@ const shown = (node: doom.Node): boolean =>
 
 type Unpainted = { notes?: unknown; skipped?: unknown; origin?: unknown; definitions?: unknown }
 
+const turned = new Set(["figure"])
+
 function painted(node: doom.Node): doom.Node {
-  const {
-    notes: _notes,
-    skipped: _skipped,
-    origin: _origin,
-    definitions: _definitions,
-    ...kept
-  } = node as doom.Node & Unpainted
-  return kept as doom.Node
+  const { notes: _notes, skipped: _skipped, origin, definitions: _definitions, ...kept } = node as doom.Node & Unpainted
+  const block = (origin as { readonly block?: unknown } | undefined)?.block
+  return (typeof block === "string" && turned.has(block) ? { ...kept, origin } : kept) as doom.Node
 }
 
 export function presentFold(source: doom.Doom): doom.Doom | undefined {

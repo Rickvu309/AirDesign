@@ -668,6 +668,7 @@
     "sizing.subnetPlan.zone.narrowest": 232,
     "sizing.subnetPlan.minimum.w": 1248,
     "sizing.figure.dot": 0.18,
+    "sizing.figure.key.w": 400,
     "sizing.figure.lit.0": 0.55,
     "sizing.figure.lit.1": 0.64,
     "sizing.figure.lit.2": 0.72,
