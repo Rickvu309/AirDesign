@@ -39,11 +39,11 @@ const fill = (on: string, y: number, h: number) =>
   `insert({ parent: ${on}, kind: "shape", fill: "accent1", box: { x: 120, y: ${String(y)}, w: 1680, h: ${String(h)} } })`
 const source = (on: string, y: number) =>
   `insert({ parent: ${on}, kind: "text", textStyle: "caption", text: "Source: company filings", box: { x: 120, y: ${String(y)}, w: 1680, h: 32 } })`
-const columns = (tall: number) =>
+const columns = (tall: number, step = 10) =>
   [0, 1, 2, 3, 4]
     .map(
       (at) =>
-        `insert({ parent: s, kind: "shape", fill: "accent1", box: { x: ${String(200 + at * 320)}, y: ${String(700 - tall)}, w: 120, h: ${String(tall)} } }); insert({ parent: s, kind: "text", text: "Excluding retail and wholesale jobs", box: { x: ${String(160 + at * 320)}, y: 712, w: 200, h: 150 } })`,
+        `insert({ parent: s, kind: "shape", fill: "accent1", box: { x: ${String(200 + at * 320)}, y: ${String(700 - tall - at * step)}, w: 120, h: ${String(tall + at * step)} } }); insert({ parent: s, kind: "text", text: "Excluding retail and wholesale jobs", box: { x: ${String(160 + at * 320)}, y: 712, w: 200, h: 150 } })`,
     )
     .join("\n")
 const second = (body: string) => `${title("s", "Revenue grew twelve percent")}
@@ -53,7 +53,7 @@ const t = insert({ kind: "slide" })
 ${title("t", "Costs fell")}
 ${body}`
 
-const shapeCodes = new Set(["placeholder", "empty-band", "squeezed-chart", "body-gap", "source-moves"])
+const shapeCodes = new Set(["placeholder", "squeezed-chart", "body-gap", "source-moves"])
 const shapeFound = async (script: string) => (await found(script)).findings.filter(({ code }) => shapeCodes.has(code))
 const deck = (...bodies: readonly string[]) =>
   bodies.map((body, at) => (at === 0 ? body : `{ const s = insert({ kind: "slide" })\n${body} }`)).join("\n")
@@ -66,11 +66,6 @@ const cases: readonly (readonly [string, string, string])[] = [
     "placeholder",
     `insert({ parent: s, kind: "text", text: "Source: [Data source to be confirmed]", box: { x: 160, y: 900, w: 1400, h: 40 } })`,
     `insert({ parent: s, kind: "text", text: "Payments [Software System] calls Ledger [can retry]", box: { x: 160, y: 900, w: 1400, h: 40 } })`,
-  ],
-  [
-    "empty-band",
-    `${title("s", "Revenue grew")}\n${fill("s", 280, 200)}`,
-    `${title("s", "Revenue grew")}\n${fill("s", 280, 640)}`,
   ],
   [
     "squeezed-chart",
@@ -97,22 +92,6 @@ describe("findings names what a designer sees on a slide or across slides, with 
 
 const honest: readonly (readonly [string, string])[] = [
   [
-    "content centred in the body",
-    `${title("s", "What customers told us")}\n${fill("s", 480, 200)}\n${source("s", 990)}`,
-  ],
-  [
-    "a divider: a title and one line under it",
-    `${title("s", "Where the margin went")}\n${words("s", "Discounting, freight and mix", 220)}`,
-  ],
-  [
-    "text beside a picture that runs the height",
-    `insert({ parent: s, kind: "shape", fill: "accent2", box: { x: 1000, y: 0, w: 920, h: 1080 } })\ninsert({ parent: s, kind: "text", textStyle: "title", text: "Our stores", box: { x: 120, y: 80, w: 800, h: 70 } })\n${words("s", "Forty stores opened in 2026.\\nHalf are in the north.\\nAll of them are open late.", 280, 160, 120, 800)}`,
-  ],
-  [
-    "an agenda",
-    `${title("s", "Agenda")}\ninsert({ kind: "block", block: "agenda", parent: s, box: { x: 120, y: 280 } })`,
-  ],
-  [
     "a subtitle on one slide of three",
     deck(
       `${title("s", "Revenue grew")}\n${words("s", "Group revenue by quarter, $M", 160)}\n${fill("s", 280, 640)}\n${source("s", 990)}`,
@@ -121,6 +100,15 @@ const honest: readonly (readonly [string, string])[] = [
     ),
   ],
   ["three slides with no gap most share", deck(gapped(70), gapped(110), gapped(150))],
+  [
+    "a block placed where the others are, whose own ink starts lower in its box",
+    deck(
+      gapped(110),
+      gapped(110),
+      gapped(110),
+      `${title("s", "Costs fell")}\nconst g = insert({ parent: s, kind: "frame", box: { x: 120, y: 260, w: 1680, h: 640 } })\ninsert({ parent: g, kind: "shape", fill: "accent1", box: { x: 0, y: 120, w: 1680, h: 400 } })\n${source("s", 990)}`,
+    ),
+  ],
   [
     "a note and source in two lines ending on the usual line",
     deck(
@@ -132,6 +120,14 @@ const honest: readonly (readonly [string, string])[] = [
   [
     "code that indexes by a string",
     `${words("s", 'rows = data["to be sent"]\\nqueue["placeholder"] = rows', 400, 100)}`,
+  ],
+  [
+    "a to-do word used as a name, and your ... here in a sentence",
+    `${words("s", "We ship the TODO app in Q2.\\nYour team is here.", 400, 100)}`,
+  ],
+  [
+    "a strip of equal steps over long words, such as a legend or a track",
+    `${title("s", "Jobs by definition")}\n${columns(20, 0)}`,
   ],
   [
     "TBD in a sentence and in a table cell",
@@ -148,6 +144,8 @@ const placeholders = [
   "Source: [Data source to be confirmed]",
   "Cost [insert cost]",
   "[Your logo here]",
+  "Your logo here",
+  "Revenue grew TODO",
 ]
 
 describe("findings stays quiet on a slide that is sparse or honest on purpose", () => {

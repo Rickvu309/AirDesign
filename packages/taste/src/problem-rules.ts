@@ -15,14 +15,11 @@ export const problemRules: ProblemRules = {
   shape: {
     titleZone: core["layout.quality.titleZone"],
     sourceZone: core["layout.quality.sourceZone"],
-    bodyTop: wide["layout.region.body.y"] / wide["layout.slide.h"],
     lineWidth: core["layout.quality.lineWidth"],
     markWidth: core["layout.quality.markWidth"],
     underReach: core["layout.quality.underReach"],
-    emptyBand: core["layout.quality.emptyBand"],
     squeezed: core["layout.quality.squeezedChart"],
     gapSlack: core["layout.quality.titleGapSlack"],
     sourceSlack: core["layout.quality.sourceSlack"],
-    sparseBlocks: ["agenda", "customer-quote", "statement"],
   },
 }

@@ -4,7 +4,6 @@ import { readNodeId } from "../model/index.js"
 import { bottom, right, union } from "./layout-rects.js"
 
 export type ShapeProblem = { readonly node: NodeId } & (
-  | { readonly code: "empty-band"; readonly from: number; readonly to: number }
   | { readonly code: "squeezed-chart"; readonly band: number; readonly under: number }
   | {
       readonly code: "body-gap"
@@ -23,24 +22,20 @@ export type SlideShape = {
   readonly slide: NodeId
   readonly height: number
   readonly title: { readonly node: NodeId; readonly bottom: number; readonly lines: number } | null
-  readonly body: { readonly top: number; readonly bottom: number; readonly fills: boolean } | null
+  readonly body: { readonly top: number; readonly fills: boolean } | null
   readonly source: { readonly node: NodeId; readonly top: number; readonly last: number } | null
-  readonly floor: number
   readonly squeeze: Squeeze | null
 }
 
 export type ShapeRules = {
   readonly titleZone: number
   readonly sourceZone: number
-  readonly bodyTop: number
   readonly lineWidth: number
   readonly markWidth: number
   readonly underReach: number
-  readonly emptyBand: number
   readonly squeezed: number
   readonly gapSlack: number
   readonly sourceSlack: number
-  readonly sparseBlocks: readonly string[]
 }
 
 const fewLines = 2
@@ -54,6 +49,7 @@ type Placed = {
   readonly node: Resolved
   readonly parent: NodeId | undefined
   readonly rect: Rect
+  readonly root: Rect
   readonly lines: readonly Rect[]
   readonly painted: boolean
 }
@@ -64,16 +60,17 @@ const stroked = (node: Resolved) => node.strokes.some((paint) => paint.opacity >
 
 function placeAll(layers: readonly Resolved[]): readonly Placed[] {
   const all: Placed[] = []
-  const walk = (node: Resolved, x: number, y: number, parent: NodeId | undefined) => {
+  const walk = (node: Resolved, x: number, y: number, parent: NodeId | undefined, root?: Rect) => {
     if (!shown(node)) return
     const rect = { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h }
     const lines = (node.text?.lines ?? [])
       .filter((line) => line.runs.some((run) => run.text.trim() !== ""))
       .map((line) => ({ x: rect.x + line.x, y: rect.y + line.y, w: line.w, h: line.h }))
     const id = readNodeId(node.id)
-    all.push({ id, node, parent, rect, lines, painted: !node.mask && (filled(node) || stroked(node)) })
+    const top = root ?? rect
+    all.push({ id, node, parent, rect, root: top, lines, painted: !node.mask && (filled(node) || stroked(node)) })
     const origin = node.box.fit?.origin
-    for (const kid of node.children) walk(kid, rect.x - (origin?.x ?? 0), rect.y - (origin?.y ?? 0), id ?? parent)
+    for (const kid of node.children) walk(kid, rect.x - (origin?.x ?? 0), rect.y - (origin?.y ?? 0), id ?? parent, top)
   }
   for (const layer of layers) walk(layer, 0, 0, undefined)
   return all
@@ -110,7 +107,11 @@ function squeezeOf(
       .push(mark)
   }
   const row = [...rows.values()]
-    .filter((each) => new Set(each.map(({ rect }) => Math.round(rect.x))).size >= marksInRow)
+    .filter(
+      (each) =>
+        new Set(each.map(({ rect }) => Math.round(rect.x))).size >= marksInRow &&
+        new Set(each.map(({ rect }) => Math.round(rect.h))).size > 1,
+    )
     .toSorted((a, b) => b.length - a.length)[0]
   const span = row === undefined ? null : union(row.map(({ rect }) => rect))
   if (row === undefined || span === null) return null
@@ -187,11 +188,7 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
     const ink = inkOf(each)
     return ink !== null && (title === null || ink.y >= title.bottom - 1)
   })
-  const held = union(content.map((each) => inkOf(each)!))
-  const sparse = placed.some(({ id }) => {
-    const made = id === undefined ? undefined : propOf(doom.nodes.get(id), "origin")?.block
-    return made !== undefined && rules.sparseBlocks.includes(made)
-  })
+  const placedAt = (each: Placed) => (title !== null && each.root.y >= title.bottom - 1 ? each.root.y : inkOf(each)!.y)
   const few =
     content.reduce((sum, each) => sum + each.lines.length, 0) <= fewLines &&
     !content.some((each) => each.lines.length === 0 && each.rect.h > hairline * h)
@@ -200,10 +197,10 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
     placed.some(
       ({ painted, rect }) => painted && rect.w > hairline * w && rect.y < title.bottom - 1 && bottom(rect) >= floor - 1,
     )
-  const body = held === null ? null : { top: held.y, bottom: bottom(held), fills: !sparse && !few && !beside }
+  const body = content.length === 0 ? null : { top: Math.min(...content.map(placedAt)), fills: !few && !beside }
   const squeeze =
     body === null || title === null ? null : squeezeOf(rules, placed, sourced?.id, w, h, floor - title.bottom)
-  return { slide, height: h, title, body, source, floor, squeeze }
+  return { slide, height: h, title, body, source, squeeze }
 }
 
 function usualOf(values: readonly number[]): number {
@@ -240,12 +237,9 @@ function oddGaps(gaps: readonly Gap[], slack: number): readonly ShapeProblem[] {
 export function shapeProblems(shapes: readonly SlideShape[], rules: ShapeRules): readonly ShapeProblem[] {
   const found: ShapeProblem[] = []
   const kinds = new Map<number, Gap[]>()
-  for (const { slide, height, title, body, floor, squeeze } of shapes) {
+  for (const { slide, title, body, squeeze } of shapes) {
     if (squeeze !== null) found.push({ code: "squeezed-chart", ...squeeze })
     if (title === null || body === null || !body.fills) continue
-    const anchored = body.top <= Math.max(rules.bodyTop * height, title.bottom) + rules.gapSlack * height
-    if (anchored && floor - body.bottom >= rules.emptyBand * height)
-      found.push({ code: "empty-band", node: slide, from: Math.round(body.bottom), to: Math.round(floor) })
     const kind = kinds.get(title.lines) ?? []
     kinds.set(title.lines, [...kind, { slide, gap: Math.round(body.top - title.bottom), lines: title.lines }])
   }

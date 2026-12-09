@@ -7,8 +7,9 @@ const unit = String.raw`[KMB]n?|bn`
 
 const placeholders = [
   new RegExp(String.raw`\[(?!\s*["'\x60])[^\]\n]*\b(?:${unfinished})\b[^\]\n]*\]`, "iu"),
-  /(?<!(?:\/\/|#|--|\/\*)[^\n]*)\bTODO\b/u,
+  /(?<!(?:\/\/|#|--|\/\*)[^\n]*)(?:^[^\S\n]*TODO\b|\bTODO(?=[^\S\n]*(?:[:)\]]|$)))/mu,
   /^\s*to-?do\s*:/imu,
+  /^\s*(?:insert\s+|add\s+)?your\s+(?!(?:[\p{L}-]+\s+)*?(?:is|are|was|were|will)\s)(?:[\p{L}-]+\s+){1,3}here\s*\.?\s*$/imu,
   /\blorem\b/iu,
   /^\s*(?:sources?|notes?)\s*:\s*(?:\.{2,}|…|TBD|TBC|X+)\s*\.?\s*$/imu,
   new RegExp(
