@@ -1,7 +1,7 @@
-import { guide, guides, offeredStyle, offeredStyles, styleText } from "@airdesign/taste"
+import { guide, guides, offeredStyles, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
-import { retiredNote } from "./style-choice.js"
+import { offeredStyle, retiredNote } from "./style-choice.js"
 
 function readOptionalName(
   raw: unknown,

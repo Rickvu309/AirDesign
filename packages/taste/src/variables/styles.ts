@@ -103,21 +103,6 @@ export function style(id: unknown): Style | undefined {
 
 export const offeredStyles: readonly Style[] = [houseStyle]
 
-export const retiredStyleIds: readonly string[] = [
-  "clinical",
-  "consulting",
-  "editorial",
-  "midnight",
-  "neutral",
-  "technical",
-]
-
-export function offeredStyle(id: unknown): { readonly style: Style; readonly retired?: string } | undefined {
-  const offered = offeredStyles.find((each) => each.id === id)
-  if (offered !== undefined) return { style: offered }
-  return typeof id === "string" && retiredStyleIds.includes(id) ? { style: houseStyle, retired: id } : undefined
-}
-
 export function styleOf(theme: Theme): { readonly style: Style; readonly variant?: string } | undefined {
   for (const each of styles) {
     if (sameValue(each.theme, theme)) return { style: each }
