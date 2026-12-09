@@ -1,3 +1,5 @@
+import type { Write } from "./doom.js"
+
 export const limits = {
   decks: null,
   slides: 50,
@@ -39,4 +41,20 @@ export function bytesOf(value: string): number {
     } else size += 3
   }
   return size
+}
+
+const pieceBytes = limits.body / 4
+
+export function firstPiece(writes: readonly Write[]): readonly Write[] {
+  const byNode = new Map<string, Write[]>()
+  for (const write of writes) byNode.set(write.node, [...(byNode.get(write.node) ?? []), write])
+  const piece: Write[] = []
+  let bytes = 0
+  for (const own of byNode.values()) {
+    const size = bytesOf(JSON.stringify(own))
+    if (piece.length > 0 && bytes + size > pieceBytes) break
+    piece.push(...own)
+    bytes += size
+  }
+  return piece
 }

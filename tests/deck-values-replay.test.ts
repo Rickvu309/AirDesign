@@ -64,6 +64,15 @@ const start: doom.Edit = {
   ],
 }
 
+const opensOutOfStep: doom.Edit = {
+  ...start,
+  writes: start.writes.map((write) =>
+    write.node === frame && write.prop === "radius"
+      ? { ...write, value: resolved(styles[1], sizes[0])["radius.card"] }
+      : write,
+  ),
+}
+
 function must<T>(made: T | doom.Refusal): T {
   if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
   return made
@@ -236,14 +245,18 @@ const shown = (state: State) => ({
   f4: state.f4,
 })
 
-it("replays every edge of the deck values model through Doom and the tab's heal", async () => {
-  const spec = topics(process.cwd()).find((topic: { name: string }) => topic.name === "deck-values")
-  if (spec === undefined) throw new Error("no deck-values spec")
+async function replayed(named: (topic: { name: string }) => boolean, opened: doom.Edit, other: string) {
+  const spec = topics(process.cwd()).find(named)
+  if (spec === undefined) throw new Error("no spec")
   const [dump] = await dumpTopics([spec])
   if (dump === undefined) throw new Error("no graph")
   const graph = parseListDot(dump.graph)
   const first = [...graph.states].find(
-    ([, state]) => state.a === "idle" && state.b === "idle" && state.other === "none",
+    ([, state]) =>
+      state.a === "idle" &&
+      state.b === "idle" &&
+      state.other === other &&
+      state.f1 === seen(landedOn(doom.emptyDoom, opened)).f1,
   )
   if (first === undefined) throw new Error("no start state")
   const paths = new Map<string, Edge[]>([[first[0], []]])
@@ -251,7 +264,7 @@ it("replays every edge of the deck values model through Doom and the tab's heal"
   for (const [from, path] of paths) {
     for (const edge of graph.edges.filter((each) => each.from === from)) {
       const route = [...path, edge]
-      let world: World = { server: must(doom.applyEdit(doom.emptyDoom, { ...start, rev: doom.rev(1) })), turn: 0 }
+      let world: World = { server: must(doom.applyEdit(doom.emptyDoom, { ...opened, rev: doom.rev(1) })), turn: 0 }
       for (const each of route) world = act(world, each.action)
       const target = graph.states.get(edge.to)!
       const { bound, wanted: _wanted, ...got } = seen(world.server)
@@ -270,4 +283,12 @@ it("replays every edge of the deck values model through Doom and the tab's heal"
   }
   expect(checked).toBe(graph.edges.length)
   expect(paths.size).toBe(graph.states.size)
+}
+
+it("replays every edge of the deck values model through Doom and the tab's heal", async () => {
+  await replayed((topic) => topic.name === "deck-values", start, "none")
+}, 120_000)
+
+it("replays every edge of a deck that opens with a bound field out of step through Doom and the tab's heal", async () => {
+  await replayed((topic) => topic.name === "deck-values-open", opensOutOfStep, "opened")
 }, 120_000)

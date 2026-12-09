@@ -31,7 +31,7 @@ it("hands other packs only the Doom names they import", () => {
     artMatrix bakeLayout bakeTextLayers bindable boundValue bytesOf categoryOf channels charsByFace childrenOf
     cleanedMedia colorVariable compileIntents contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf detachingWrites doomFaces doomFromTree
-    duplicateWrites ellipsePath emptyDoom expand familyOf fitShift flows foldToJson fontFace fontSamples freedEnds
+    duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift flows foldToJson fontFace fontSamples freedEnds
     graphemes hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
     intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn

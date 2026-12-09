@@ -3,15 +3,21 @@
   "covers": [
     {
       "file": "packages/agent/src/heal-back.ts",
-      "names": ["cameBack", "healBack", "pieceOf"],
-      "digest": "9e7f55e006e7",
-      "blob": "2f23f13442a439a7bf3e1c6499fd2f986867a738"
+      "names": ["cameBack", "healBack"],
+      "digest": "f033fa86e23d",
+      "blob": "39497319a04636e3e590c76b1ab90b906f1c6f84"
     },
     {
       "file": "packages/agent/src/undo-tool.ts",
       "names": ["turnRun"],
       "digest": "ff2323be5ec7",
       "blob": "f5b074b41f6f65c892bbd04a77145a088f6b2c2c"
+    },
+    {
+      "file": "packages/doom/src/model/limits.ts",
+      "names": ["firstPiece"],
+      "digest": "9e041e9d6e49",
+      "blob": "56545b6e8b5911390531173d0d75f30828d2c738"
     },
     {
       "file": "packages/doom/src/model/bound.ts",

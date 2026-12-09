@@ -133,7 +133,7 @@ export {
   type Sizing,
   type Track,
 } from "./layout.js"
-export { bytesOf, limits } from "./limits.js"
+export { bytesOf, firstPiece, limits } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
 export { detachingWrites, keptByHand } from "./linked-block.js"

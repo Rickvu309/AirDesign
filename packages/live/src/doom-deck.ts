@@ -35,7 +35,7 @@ import { landRules } from "./land-rules.js"
 import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
-import { dropNotices, setAsideBy } from "./doom-set-aside.js"
+import { dropNotices, lostBlockEdits, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
@@ -86,7 +86,6 @@ export function connected(
   const turned = turnedFrom(first, firstQueue)
   const relaid = new Set<string>()
   let notices: readonly Notice[] = []
-  const lostBlockEdits = (edit: doom.Edit) => edit.writes.some((write) => (write.rebuildDrop?.length ?? 0) > 0)
   let rebuildNotice = firstQueue.findLast(({ edit }) => lostBlockEdits(edit))?.edit.once ?? null
   const link = reachOf()
   let kept = true
@@ -167,7 +166,7 @@ export function connected(
     const relay = await reopenGap(asked, answer.fold, [undoSteps, redoSteps], turned, (rev) => since({ deck, rev }))
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
-    healer.reopened(server, answer.fold)
+    healer.owe()
     adopt(answer.fold)
     relay(turned, [undoSteps, redoSteps], (once) => drop(once, { refused: "stale" }))
     if (healer.wanted()) void sync()
@@ -232,6 +231,7 @@ export function connected(
   const healer = healerOf({
     server: () => server,
     edits,
+    waiting: () => queue.length > 0,
     send: async (edit) => {
       const answer = await remote.edit({ deck, edit })
       if (answer.ok) queue = healedUnder(queue, edit, answer.rev)
@@ -449,6 +449,7 @@ export function connected(
       made: clock(),
     })
     remember(turned, pushed.once, pressed)
+    healer.owe()
     return { ok: true, once: pushed.once, saved: pushed.saved }
   }
 
@@ -494,6 +495,7 @@ export function connected(
       made: clock(),
     })
     remember(turned, pushed.once, pressed)
+    healer.owe()
     return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
   }
 
