@@ -3,12 +3,15 @@ import { originBox, plotFrame, rowFrame, type TemplateNode } from "../../tree/in
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
 
-const markLean = 0.15
-
-export function markShare(ratio: number, squareShare = 1, roomRatio = 2): { readonly w: number; readonly h: number } {
-  const lean = Math.min(1, (ratio / roomRatio ** 2) ** markLean)
-  const w = (lean * squareShare * Math.sqrt(ratio)) / roomRatio
-  const h = (lean * squareShare) / Math.sqrt(ratio)
+export function markShare(
+  ratio: number,
+  lean: number,
+  squareShare = 1,
+  roomRatio = 2,
+): { readonly w: number; readonly h: number } {
+  const weight = Math.min(1, (ratio / roomRatio ** 2) ** lean)
+  const w = (weight * squareShare * Math.sqrt(ratio)) / roomRatio
+  const h = (weight * squareShare) / Math.sqrt(ratio)
   const shrink = Math.min(1, 1 / w, 1 / h)
   return { w: w * shrink, h: h * shrink }
 }
@@ -36,6 +39,7 @@ export const logo = definePart({
       regular: { w: "{part.logo.width}", h: "{part.logo.size}" },
       large: { w: "{part.logo.large.w}", h: "{part.logo.large.h}" },
     },
+    lean: "{part.logo.lean}",
     plate: "{part.logo.plate.fill}",
     plateRadius: "{part.logo.plate.radius}",
     plateInset: "{part.logo.plate.inset}",
@@ -54,7 +58,7 @@ export const logo = definePart({
   },
   build: (
     { name, company, picture, ratio, align, on, size, padding, emphasis },
-    { boxes, plate, plateRadius, plateInset, plateInks, outline, outlineWeight, outerPadding },
+    { boxes, lean, plate, plateRadius, plateInset, plateInks, outline, outlineWeight, outerPadding },
     _content,
     kit,
   ) => {
@@ -63,7 +67,9 @@ export const logo = definePart({
     const box = boxes[size]
     const inset = plated ? kit.number(plateInset) : 0
     const room = { w: kit.number(box.w) - inset * 2, h: kit.number(box.h) - inset * 2 }
-    const share = size === "large" ? markShare(ratio, (room.h - inset) / room.h, room.w / room.h) : markShare(ratio)
+    const leanBy = kit.number(lean)
+    const share =
+      size === "large" ? markShare(ratio, leanBy, (room.h - inset) / room.h, room.w / room.h) : markShare(ratio, leanBy)
     const left = align === "left" ? 0 : (1 - share.w) / 2
     const top = (1 - share.h) / 2
     const mark: TemplateNode =

@@ -188,12 +188,13 @@ function donut(
 
 function namedDonut(parts: readonly Allocation[], keys: readonly string[], centre: string, kit: Kit, room: number) {
   const arcs = arcsOf(parts)
-  const named =
-    room >=
-    kit.number("{sizing.useOfFunds.donut}") +
-      2 * kit.number("{sizing.useOfFunds.names}") +
-      kit.number("{part.legend.allocationWidth}") +
-      3 * kit.number("{gap.group}")
+  const row = [
+    kit.number("{sizing.useOfFunds.names}"),
+    kit.number("{sizing.useOfFunds.donut}"),
+    kit.number("{sizing.useOfFunds.names}"),
+    kit.number("{part.legend.allocationWidth}"),
+  ]
+  const named = room >= row.reduce((sum, each) => sum + each, 0) + (row.length - 1) * kit.number("{gap.group}")
   if (!named) return { named, frames: [donut(arcs, keys, centre, kit, true)] }
   const right = arcs.filter(({ middle }) => middle <= 1 / 2)
   const left = arcs.filter(({ middle }) => middle > 1 / 2)

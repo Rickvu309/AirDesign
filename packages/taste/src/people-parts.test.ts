@@ -68,18 +68,19 @@ describe("the avatar", () => {
 
 describe("the logo", () => {
   const ratios = [0.25, 0.5, 1, 2, 3, 4, 8]
+  const lean = 0.15
 
   it("keeps each mark's shape inside its box and gives a wider mark more area, so a solid square badge does not outweigh a thin wordmark", () => {
     const areas = ratios.map((ratio) => {
-      const { w, h } = markShare(ratio)
+      const { w, h } = markShare(ratio, lean)
       expect(w <= 1 && h <= 1, String(ratio)).toBe(true)
       expect((w * 2) / h).toBeCloseTo(ratio)
       return w * 2 * h
     })
     for (const [at, area] of areas.entries())
       if (at > 0 && ratios[at]! <= 4) expect(area).toBeGreaterThan(areas[at - 1]!)
-    expect(markShare(4)).toEqual({ w: 1, h: 0.5 })
-    expect(markShare(1).h).toBeLessThan(0.85)
+    expect(markShare(4, lean)).toEqual({ w: 1, h: 0.5 })
+    expect(markShare(1, lean).h).toBeLessThan(0.85)
   })
 
   for (const look of looks)
