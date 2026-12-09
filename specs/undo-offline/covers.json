@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "534be4b5e40f",
-      "blob": "ff1c6104816dbf733c5742fe2df64bd1d37ef552"
+      "digest": "264745e402a4",
+      "blob": "a1eaf176081ff738241ed32871cd283557be42dd"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -17,7 +17,7 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["landed", "queueEditOn", "releasedBases", "releaseBases"],
       "digest": "c98db5807a37",
-      "blob": "017c16cf0802c964701085c974354ed85529ed2b"
+      "blob": "d0e4678ab19d7baf9eb5923cc4e3d9c625896263"
     },
     {
       "file": "packages/live/src/turn-replay.ts",

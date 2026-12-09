@@ -230,6 +230,25 @@ export function settled(server: doom.Doom, queue: readonly Queued[]): readonly Q
 
 const writeKey = ({ node, prop }: doom.Write) => `${node}/${prop}`
 
+export function healedUnder(queue: readonly Queued[], heal: doom.Edit, rev: number): readonly Queued[] {
+  const read = new Map(heal.writes.map((write) => [writeKey(write), write.base]))
+  const onHeal = (write: doom.Write, after: string | null) =>
+    after === null && write.base !== undefined && read.get(writeKey(write)) === write.base
+  return queue.map((each) =>
+    each.edit.writes.some((write, index) => onHeal(write, each.after[index]!))
+      ? {
+          ...each,
+          edit: {
+            ...each.edit,
+            writes: each.edit.writes.map((write, index) =>
+              onHeal(write, each.after[index]!) ? { ...write, base: doom.rev(rev) } : write,
+            ),
+          },
+        }
+      : each,
+  )
+}
+
 type WriteBase = { readonly base?: doom.Rev; readonly after: string | null }
 type Released = ReadonlyMap<string, WriteBase | null>
 

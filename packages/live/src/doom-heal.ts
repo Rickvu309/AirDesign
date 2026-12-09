@@ -15,6 +15,11 @@ export const restyled = (before: doom.Doom, after: doom.Doom): boolean => !doom.
 
 export const healWrites = (fold: doom.Doom): readonly doom.Write[] => doom.healWrites(fold, variablesOf)
 
+export function healEdit(fold: doom.Doom, once: () => string, author: doom.Author): doom.Edit | undefined {
+  const writes = healWrites(fold)
+  return writes.length === 0 ? undefined : doom.onTop(fold, { once: once(), author, writes, readBase: fold.rev })
+}
+
 type Sent = { readonly ok: true; readonly rev: number } | { readonly ok: false }
 
 export type HealBy = {
@@ -62,9 +67,8 @@ export function healerOf(by: HealBy) {
     async heal(): Promise<Synced | undefined> {
       due = false
       const fold = by.server()
-      const writes = by.edits() ? healWrites(fold) : []
-      if (writes.length === 0) return undefined
-      const edit: doom.Edit = { once: by.once(), author: by.author, writes, readBase: fold.rev }
+      const edit = by.edits() ? healEdit(fold, by.once, by.author) : undefined
+      if (edit === undefined) return undefined
       let answer
       try {
         answer = await by.send(edit)

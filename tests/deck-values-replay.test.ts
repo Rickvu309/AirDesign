@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { applyValuing, invert } from "@airdesign/doom/testing"
-import { healWrites } from "@airdesign/live"
+import { healEdit } from "@airdesign/live"
 import { placementRules, startRules, style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { topics } from "../tooling/specs/check-specs.mjs"
@@ -12,7 +12,7 @@ type Edge = ListGraph["edges"][number]
 type State = Readonly<Record<string, unknown>>
 
 const id = doom.nodeId
-const [deckNode, row, slide, frame] = [id("dv:1"), id("dv:2"), id("dv:3"), id("dv:4")] as const
+const [deckNode, row, slide, frame, card] = [id("dv:1"), id("dv:2"), id("dv:3"), id("dv:4"), id("dv:5")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const styles = [style("clinical")!.theme, style("editorial")!.theme] as const
 const sizes = [
@@ -43,6 +43,8 @@ const start: doom.Edit = {
     { node: slide, prop: "parent", value: at(row) },
     { node: frame, prop: "type", value: "frame" },
     { node: frame, prop: "parent", value: at(slide) },
+    { node: card, prop: "type", value: "shape" },
+    { node: card, prop: "parent", value: at(slide) },
     { node: frame, prop: "radius", value: plain["radius.card"] },
     {
       node: frame,
@@ -70,11 +72,18 @@ function must<T>(made: T | doom.Refusal): T {
 const landedOn = (fold: doom.Doom, edit: doom.Edit) =>
   must(applyValuing(fold, { ...edit, rev: doom.rev(fold.rev + 1) }))
 
-function withRebound(fold: doom.Doom, writes: readonly doom.Write[]): readonly doom.Write[] {
+function withRebound(fold: doom.Doom, writes: readonly doom.Write[], only?: ReadonlySet<doom.NodeId>) {
   const held = must(applyValuing(fold, { once: "probe", author: agent, writes, rev: doom.rev(fold.rev + 1) }))
   const { theme, size, values } = doom.deckOf(held)
-  return [...writes, ...doom.reboundWrites(held, resolved(theme, size, values))]
+  const rebound = doom.reboundWrites(held, resolved(theme, size, values), only)
+  const stamped = doom.onTop(held, { once: "probe", author: agent, writes: rebound }).writes
+  return [
+    ...writes,
+    ...rebound.map((write, at) => (doom.props[write.prop as doom.PropName].conflict === "base" ? stamped[at]! : write)),
+  ]
 }
+
+const stroke = "part.slice.series.7"
 
 const cell = (name: string, value: number | null): doom.Write => ({
   node: deckNode,
@@ -129,7 +138,9 @@ function act(world: World, action: string): World {
   if (action === "SetOwn")
     return {
       ...world,
-      b: { edit: { once, author: writer, writes: withRebound(server, [cell("radius.card", ownOne[1])]) } },
+      b: {
+        edit: { once, author: writer, writes: withRebound(server, [cell("radius.card", ownOne[1])], new Set([frame])) },
+      },
     }
   if (action === "SendOwn") {
     const next = landedOn(server, world.b!.edit)
@@ -155,12 +166,24 @@ function act(world: World, action: string): World {
       ...world,
       server: landedOn(server, { once, author: agent, writes: withRebound(server, [cell("gap.group", ownTwo)]) }),
     }
+  if (action === "AgentBindsStroke") {
+    const color = resolved(doom.deckOf(server).theme, doom.deckOf(server).size)[stroke]
+    const writes: doom.Write[] = [
+      { node: card, prop: "strokes", value: [{ kind: "solid", color }] },
+      { node: card, prop: "bound", value: { "strokes.0.color": stroke } },
+    ]
+    return { ...world, server: landedOn(server, { once, author: agent, writes }) }
+  }
   if (action === "Heal") {
-    const writes = healWrites(server)
-    if (writes.length === 0) return world
-    return { ...world, server: landedOn(server, { once, author: tabA, writes, readBase: server.rev }) }
+    const edit = healEdit(server, () => once, tabA)
+    return edit === undefined ? world : { ...world, server: landedOn(server, edit) }
   }
   throw new Error(`no step for ${action}`)
+}
+
+function strokeOf(fold: doom.Doom) {
+  const paint = doom.propOf(fold.nodes.get(card), "strokes")?.[0]
+  return paint?.kind === "solid" ? paint.color : undefined
 }
 
 function seen(fold: doom.Doom) {
@@ -193,6 +216,10 @@ function seen(fold: doom.Doom) {
       20: resolved(styles[0], sizes[0])["layout.region.body.w"],
       21: resolved(styles[0], sizes[1])["layout.region.body.w"],
     }),
+    f4: field(strokeOf(fold), {
+      0: undefined,
+      ...Object.fromEntries(styles.map((theme, at) => [40 + at, resolved(theme, size)[stroke]])),
+    }),
     bound: doom.propOf(node, "bound"),
     wanted: one(v1),
   }
@@ -206,6 +233,7 @@ const shown = (state: State) => ({
   f1: state.f1,
   f2: state.f2,
   f3: state.f3,
+  f4: state.f4,
 })
 
 it("replays every edge of the deck values model through Doom and the tab's heal", async () => {

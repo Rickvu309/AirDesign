@@ -5,6 +5,18 @@ import type { Reach } from "./doom-status.js"
 const lastingFailures = 5
 
 export const offline = { ok: false, reason: "offline" } as const
+
+export async function caughtUpTo(
+  rev: number,
+  revision: () => number,
+  catchUp: () => Promise<{ readonly ok: boolean }>,
+): Promise<boolean> {
+  while (revision() < rev) {
+    const before = revision()
+    if (!(await catchUp()).ok || revision() === before) return revision() >= rev
+  }
+  return true
+}
 const failing = { ok: false, reason: "failing" } as const
 
 export function reachOf() {
