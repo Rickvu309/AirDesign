@@ -243,6 +243,14 @@ export const stackedColumn = defineBlock({
             ? []
             : [
                 kit.part(
+                  "bracket",
+                  { name: "Claim bracket", emphasis: "emphasised", opens: "right" },
+                  {
+                    plot: { x: "start", y: [0, height(below(claimed.length, 0), 0)] },
+                    sizing: { w: "fixed", h: "fill" },
+                  },
+                ),
+                kit.part(
                   "value-label",
                   {
                     name: "Claim",
@@ -259,7 +267,7 @@ export const stackedColumn = defineBlock({
                       x: "start",
                       y: height(below(claimed.length, 0), 0) * half,
                       align: "center-right",
-                      offset: { x: -kit.number("{gap.related}") },
+                      offset: { x: -kit.number("{gap.related}") - kit.number("{part.bracket.width}") },
                     },
                     sizing: { w: "hug", h: "hug" },
                   },
