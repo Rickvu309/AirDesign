@@ -5,7 +5,7 @@ import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Ans
 import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
 import { readAnswer } from "./deck-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
-import { slipNote } from "./script-slip.js"
+import { otherJoin, slipNote } from "./script-slip.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
 import { operationOf, verbs, type Verb } from "./verb-fields.js"
@@ -110,7 +110,7 @@ function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { 
     const verb = typeof refusal.answer.verb === "string" ? refusal.answer.verb : undefined
     const note =
       verb === undefined ? refusal.said : `Operation ${String(refusal.op)} (${verb})${at(end.line)}: ${refusal.said}`
-    return told(false, { ...refusal.answer, ...line, note: `Nothing landed. ${note}`, ...logs })
+    return told(false, { ...refusal.answer, ...line, note: `Nothing landed. ${note}${otherJoin(script)}`, ...logs })
   }
   return told(false, {
     ok: false,

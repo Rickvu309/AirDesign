@@ -29,29 +29,29 @@ Owner only; `deck` defaults to the open deck: `people({ deck? })`, `share({ deck
 
 ## The script
 
-- Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.
+- Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
 - Compute sizes and positions with arithmetic, such as a bar's width from its value, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
 
-```js
-const v = variables({})
-const left = v["layout.margin.side"]
-const width = v["layout.region.body.w"]
-const lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight)
-const s = insert({ kind: "slide" })
-const text = (textStyle, text, box, alignV = "top") => insert({ parent: s, kind: "text", textStyle, text, alignV, box })
-const across = (y, h) => ({ x: left, y, w: width, h })
-text("title", "Enterprise drove most of the growth", across(v["layout.region.title.y"], lineH("title") * 2))
-const labels = ["Enterprise", "Mid-market", "SMB"]
-const values = [18.6, 14.9, 7.9]
-const most = Math.max(...values)
-const gap = v["gap.group"]
-const inset = v["space.600"]
-const labelW = Math.round(width / 5)
-const rowH = Math.round(v["layout.region.body.h"] / 4)
-const track = width - 2 * (labelW + gap)
+```
+const v = variables({});
+const left = v["layout.margin.side"];
+const width = v["layout.region.body.w"];
+const lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight);
+const s = insert({ kind: "slide" });
+const text = (textStyle, text, box, alignV = "top") => insert({ parent: s, kind: "text", textStyle, text, alignV, box });
+const across = (y, h) => ({ x: left, y, w: width, h });
+text("title", "Enterprise drove most of the growth", across(v["layout.region.title.y"], lineH("title") * 2));
+const labels = ["Enterprise", "Mid-market", "SMB"];
+const values = [18.6, 14.9, 7.9];
+const most = Math.max(...values);
+const gap = v["gap.group"];
+const inset = v["space.600"];
+const labelW = Math.round(width / 5);
+const rowH = Math.round(v["layout.region.body.h"] / 4);
+const track = width - 2 * (labelW + gap);
 values.forEach((value, i) => {
   const y = v["layout.region.body.y"] + i * rowH
   const w = Math.round((track * value) / most)
@@ -59,9 +59,9 @@ values.forEach((value, i) => {
   const bar = { x: left + labelW + gap, y: y + inset, w, h: rowH - 2 * inset }
   insert({ parent: s, kind: "shape", shape: "rect", fill: i === 0 ? "accent1" : "background2", box: bar })
   text("body", `$${value}M`, { x: left + labelW + 2 * gap + w, y, w: labelW, h: rowH }, "center")
-})
-text("caption", "Source: FY26 segment report", across(v["layout.region.source.y"], lineH("caption")))
-screenshot({ target: s })
+});
+text("caption", "Source: FY26 segment report", across(v["layout.region.source.y"], lineH("caption")));
+screenshot({ target: s });
 get({ target: s }).problems
 ```
 

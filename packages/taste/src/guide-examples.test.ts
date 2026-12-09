@@ -1,0 +1,48 @@
+import { Script } from "node:vm"
+import { describe, expect, it } from "vitest"
+
+import { guides } from "./index.js"
+
+const fence = /```[a-z]*\n([\s\S]*?)```/g
+
+const scripts = guides().flatMap((each) =>
+  [...each.markdown.matchAll(fence)]
+    .map((found) => ({ guide: each.name, code: found[1]!.trimEnd() }))
+    .filter(({ code }) => /\b(insert|get|update|findings)\(/.test(code)),
+)
+
+function complete(code: string): boolean {
+  try {
+    new Script(code)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function openLines(code: string): readonly string[] {
+  const lines = code.split("\n")
+  const open: string[] = []
+  lines.slice(0, -1).forEach((line, at) => {
+    const text = line.trim()
+    if (text !== "" && !text.endsWith(";") && complete(lines.slice(0, at + 1).join("\n")))
+      open.push(`line ${String(at + 1)}: ${text.slice(0, 60)}`)
+  })
+  return open
+}
+
+describe("the scripts the guides show", () => {
+  it("are found", () => {
+    expect(scripts.map(({ guide }) => guide).sort()).toEqual(["execute", "figure"])
+  })
+
+  it.each(scripts)("end every statement of the $guide guide's example with a semicolon", ({ code }) => {
+    expect(openLines(code)).toEqual([])
+  })
+
+  it("read a line that begins with a parenthesis or bracket as a new statement", () => {
+    expect(openLines("const d = get()\n({ slides: d.slides })")).toEqual(["line 1: const d = get()"])
+    expect(openLines("const d = get();\n({ slides: d.slides })")).toEqual([])
+    expect(openLines("const a = [\n  1,\n  2,\n];\na")).toEqual([])
+  })
+})
