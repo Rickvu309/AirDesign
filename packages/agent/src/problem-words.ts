@@ -154,8 +154,6 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`
     case "placeholder":
       return `${onSlide(fold, node)}: "${problem.words}" is placeholder text that no one can send; write the real words in its place.`
-    case "empty-band":
-      return `${slideNamed(fold, node)}: its content stops at y ${String(problem.from)} and leaves ${String(problem.to - problem.from)} px empty down to y ${String(problem.to)}; grow the exhibit down to y ${String(problem.to)}, or add the support the title needs.`
     case "squeezed-chart":
       return `${onSlide(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
     case "body-gap":

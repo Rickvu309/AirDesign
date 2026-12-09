@@ -100,7 +100,6 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "lineWidth",
       "markWidth",
       "underReach",
-      "emptyBand",
       "squeezedChart",
       "titleGapSlack",
       "sourceSlack",

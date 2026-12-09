@@ -156,7 +156,6 @@
   "layout.quality.lineWidth": 0.4,
   "layout.quality.markWidth": 0.02,
   "layout.quality.underReach": 0.05,
-  "layout.quality.emptyBand": 0.125,
   "layout.quality.squeezedChart": 0.4,
   "layout.quality.titleGapSlack": 0.03,
   "layout.quality.sourceSlack": 0.015,
