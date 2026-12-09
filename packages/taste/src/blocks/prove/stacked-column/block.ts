@@ -38,7 +38,7 @@ export const stackedColumn = defineBlock({
   evidence: ["Volumes, their parts or a related rate over time", "Several totals split into the same parts"],
   purpose: "Split totals into parts.",
   guidance:
-    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus. The chart spans the body; give it a narrower box to set a takeaway beside it.",
+    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus. The chart leaves room beside it for a takeaway.",
   layout: "plot",
   minimum: ({ variant }) => ({
     w: variant === "100%" ? "{sizing.stackedColumn.minimum.percent.w}" : "{sizing.stackedColumn.minimum.w}",
@@ -147,7 +147,7 @@ export const stackedColumn = defineBlock({
       : { key: undefined, labels: [] }
     return chartFrame(
       "Stacked column chart",
-      "{layout.region.body.w}",
+      "{layout.region.stack.w}",
       { title, subtitle, source, sourceBeforeNote: true },
       plotFrame(
         "Plot",

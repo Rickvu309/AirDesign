@@ -29,7 +29,7 @@ describe("source requirements for statistical charts", () => {
     expect(keyed).toEqual([])
   })
 
-  it("names the percentage unit and puts the source before any rounding note on the 100% bar sample", () => {
+  it("names the percentage unit and notes rounding only when the 100% bar's shares do not add up, after the source", () => {
     for (const { id, theme } of styles)
       for (const format of formats) {
         const layers = layersOf("bar", theme, format, "100%")
@@ -39,8 +39,21 @@ describe("source requirements for statistical charts", () => {
           chars: expect.stringContaining("%"),
           lines: 1,
         })
-        expect.soft(layer("Source")?.box.y ?? Infinity, label).toBeLessThan(layer("Note")?.box.y ?? Infinity)
+        expect.soft(layer("Note"), label).toBeUndefined()
       }
+    const { theme } = styles[0]!
+    const rounded = layersOf("bar", theme, formats[0]!, undefined, {
+      variant: "100%",
+      categories: ["North", "South"],
+      series: [
+        ["A", [1, 1]],
+        ["B", [1, 1]],
+        ["C", [1, 2]],
+      ],
+      source: "AirDesign worked example",
+    })
+    const at = (name: string) => rounded.find((entry) => entry.name === name)
+    expect(at("Source")?.box.y ?? Infinity).toBeLessThan(at("Note")?.box.y ?? -Infinity)
   })
 
   it("requires a box plot caption to disclose the whisker method under the journal standard", () => {

@@ -64,11 +64,17 @@ function textGeometry(box: Layer["box"], lines: readonly doom.ResolvedLine[]) {
   }
 }
 
-export function layersOf(name: string, theme: doom.Theme, format: Format, variant?: string): readonly Layer[] {
+export function layersOf(
+  name: string,
+  theme: doom.Theme,
+  format: Format,
+  variant?: string,
+  given?: object,
+): readonly Layer[] {
   const grown = doom.doomFromTree({
     theme,
     size: format.size,
-    slides: [{ children: [block(name, sampleOf(name, variant), { theme, size: format.size })] }],
+    slides: [{ children: [block(name, given ?? sampleOf(name, variant), { theme, size: format.size })] }],
   })
   const flat = (nodes: readonly doom.Resolved[], at: { x: number; y: number }, parent?: string): Layer[] =>
     nodes.flatMap((node) => {
