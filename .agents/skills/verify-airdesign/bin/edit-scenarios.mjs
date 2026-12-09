@@ -180,4 +180,22 @@ export const scenarios = [
     ],
     expect: [{ node: "frame", bound: "radius", follows: "radius" }],
   },
+  {
+    name: "an agent run undone from the tab while another run writes elsewhere before every send",
+    steps: [
+      ["agent", "rename"],
+      ["a", "sendsOff"],
+      ["a", "undoRun"],
+      ["agent", "nudge"],
+      ["a", "sendOne"],
+      ["agent", "nudge"],
+      ["a", "sendOne"],
+      ["agent", "nudge"],
+      ["a", "sendOne"],
+      ["agent", "nudge"],
+      ["a", "sendOne"],
+      ["a", "online"],
+    ],
+    expect: [{ undone: "run-0" }],
+  },
 ]

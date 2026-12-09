@@ -89,19 +89,23 @@ type Seeds = {
   readonly seeds: string[]
   readonly regrouped: string[]
   readonly removed: string[]
+  readonly relinked: string[]
 }
 
 export function seedsOf(edit: Readonly<Record<string, unknown>>): Seeds {
   const seeds = new Set<string>()
   const regrouped = new Set<string>()
   const removed = new Set<string>()
-  if (!Array.isArray(edit.writes)) return { seeds: [], regrouped: [], removed: [] }
+  const relinked = new Set<string>()
+  const fenced = edit.runUndo !== undefined && edit.readBase !== undefined
+  if (!Array.isArray(edit.writes)) return { seeds: [], regrouped: [], removed: [], relinked: [] }
   for (const each of edit.writes as unknown[]) {
     if (typeof each !== "object" || each === null) continue
     const { node, prop, value } = each as { node?: unknown; prop?: unknown; value?: unknown }
     if (typeof node === "string") seeds.add(node)
     if (typeof node === "string" && (prop === "parent" || prop === "hidden")) regrouped.add(node)
     if (typeof node === "string" && prop === "parent" && value === null) removed.add(node)
+    if (fenced && typeof node === "string" && prop === "origin" && value !== null) relinked.add(node)
     const parent = typeof value === "object" && value !== null ? (value as { id?: unknown }).id : undefined
     if (prop === "parent" && typeof parent === "string") seeds.add(parent)
     if (prop === "geometry") for (const end of endNodes(value)) seeds.add(end)
@@ -110,6 +114,7 @@ export function seedsOf(edit: Readonly<Record<string, unknown>>): Seeds {
     seeds: [...seeds],
     regrouped: [...regrouped],
     removed: [...removed],
+    relinked: [...relinked],
   }
 }
 

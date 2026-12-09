@@ -4,8 +4,8 @@
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
-      "digest": "619405c6be47",
-      "blob": "faed79fe2f7902619d7c6278cb45eb7886f36e76"
+      "digest": "5d66ec350d0b",
+      "blob": "ffb53a992e15d32d2e933fb0ecf12dde4b370723"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit", "protect"],
-      "digest": "07acdef622e2",
-      "blob": "4b22fc62790954b9d7bb6fd32ba7de1440315091"
+      "digest": "2ceba72fecbf",
+      "blob": "37d9729723d492c3c382ccaaf7e012239e5953e8"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
@@ -40,8 +40,8 @@
     {
       "file": "packages/doom/src/intents/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "9d02bd6bfb57",
-      "blob": "88d61d7d7d66c62da7e7c45ec28452b041d0c1ae"
+      "digest": "edaddd4dba01",
+      "blob": "c2a3ad9ffc3abe31bfa96371b22a7a244e162c93"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",

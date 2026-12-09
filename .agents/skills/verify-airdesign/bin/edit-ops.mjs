@@ -141,6 +141,10 @@ const person = {
 }
 
 const agent = {
+  nudge: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (_fold, S) => [
+      { node: S.deck.title, prop: "name", value: `Nudged at ${String(world.step)}` },
+    ]),
   rename: (world) =>
     agentLand(world, `run-${String(world.step)}`, (_fold, S) =>
       each(world, S.deck.card).map((node) => ({ node, prop: "name", value: "Named by the agent" })),

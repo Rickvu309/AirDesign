@@ -51,7 +51,7 @@ export function faultsOf(scenario, result, S) {
   }
   if (result.end.twice.length > 0) faults.push(`stored twice: ${result.end.twice.join(", ")}`)
   for (const each of scenario.expect ?? []) {
-    const node = result.end.fold.nodes.get(S.deck[each.node])
+    const node = each.node === undefined ? undefined : result.end.fold.nodes.get(S.deck[each.node])
     const bound = S.doom.propOf(node, "bound") ?? {}
     if (each.bound !== undefined && !(each.bound in bound))
       faults.push(`${each.node} lost its ${each.bound} style link (bound ${JSON.stringify(bound)})`)
@@ -63,6 +63,8 @@ export function faultsOf(scenario, result, S) {
       if (held !== wanted)
         faults.push(`${each.node} ${each.follows} is ${String(held)}, not the deck's ${String(name)} ${String(wanted)}`)
     }
+    if (each.undone !== undefined && result.end.fold.runs.get(each.undone)?.undone !== true)
+      faults.push(`${each.undone} is not undone`)
   }
   return faults
 }
