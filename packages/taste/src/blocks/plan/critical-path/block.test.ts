@@ -45,7 +45,7 @@ it("names each driving task critical in place and draws no key for it", () => {
     slides: [{ children: [block("critical-path", {}, deck)] }],
   })
   const named = (name: string) => [...fold.nodes.values()].find((each) => doom.propOf(each, "name") === name)
-  expect(doom.propOf(named("Task: A1"), "text")?.chars).toContain("A1, critical")
+  expect(doom.propOf(named("Task: A1"), "text")?.chars).toContain("A1, critical path")
   expect(doom.propOf(named("Task: C1"), "text")?.chars).not.toContain("critical")
   expect(named("Key: Critical path swatch")).toBeUndefined()
 })

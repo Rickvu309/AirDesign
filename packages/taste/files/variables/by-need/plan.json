@@ -138,7 +138,6 @@
     "sizing.useOfFunds.donut": 340,
     "sizing.useOfFunds.minimum.h": 505,
     "sizing.useOfFunds.minimum.w": 1040,
-    "sizing.useOfFunds.names": 220,
     "sizing.workstreams.minimum.compactW": 912,
     "sizing.workstreams.minimum.w": 1136
   },
@@ -151,7 +150,6 @@
     "sizing.useOfFunds.allocation": 1680,
     "sizing.useOfFunds.donut": 416,
     "sizing.useOfFunds.minimum.w": 1120,
-    "sizing.useOfFunds.names": 260,
     "layout.region.useOfFunds.w": 1680
   },
   "standard": {

@@ -63,7 +63,7 @@
     },
     {
       "id": "critical-path-visible-focus",
-      "rule": "Are the tasks on the critical path drawn apart from the other tasks, in a distinct colour or weight named in a key, so the path can be traced through the other branches?",
+      "rule": "Are the tasks on the critical path drawn apart from the other tasks, in a distinct colour or weight named in a key or labelled in place, so the path can be traced through the other branches?",
       "source": {
         "id": "W3-EP-GAO-CRITICAL-PATH",
         "section": "Best Practice 6 / The Critical Path and the Longest Path, Figure 29 (\"critical activities (in red) and noncritical activities (in blue)\"); FAI Figure 57 marks the 26-day path the same way"

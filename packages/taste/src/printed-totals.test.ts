@@ -124,25 +124,15 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
     }
   },
   "use-of-funds"(tree) {
-    const rows = groups(tree, "Use: ")
-    const figures = (row: TreeNode) =>
-      words(child(child(row, "Amount column"), "Amount and share"))
-        .split(", ")
-        .map(figure)
-    const rule = named(descendants(tree), "Total rule")
-    const [amount, share] = figures(rule)
-    const parts = rows.map(figures)
-    expectSum(
-      amount!,
-      parts.map(([each]) => each!),
-    )
-    expectSum(
-      share!,
-      parts.map(([, each]) => each!),
-    )
+    const parts = groups(tree, "Name: ").map((label) => words(label).split("\n").at(-1)!.split(", ").map(figure))
+    expect(parts.length).toBeGreaterThan(1)
     expectSum(
       value(named(descendants(tree), "Raise")),
       parts.map(([each]) => each!),
+    )
+    expectSum(
+      figure("100%"),
+      parts.map(([, each]) => each!),
     )
   },
   "bar/stacked": stacked,

@@ -2,6 +2,7 @@ import { doomFromTree, propOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, formats, styles } from "./index.js"
 import { layersOf } from "./testing/layers.js"
+import { placed, rebuilt, textsOf } from "./testing/hand-edits.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 const draw = (name: string, props: unknown = {}) => block(name, props, deck)
@@ -44,19 +45,29 @@ describe("learning and funding blocks", () => {
     )
   })
 
-  it("shows the raise in the donut and reconciles it in the Total row", () => {
+  it("shows the raise in the donut and names each use once with its amount and share", () => {
     const drawn = JSON.stringify(draw("use-of-funds", { raiseLabel: "Series A raise" }))
     expect(drawn).toContain("Series A raise")
-    expect(drawn).toContain('"name":"Total rule"')
-    expect(drawn).toContain("1,200,000, 100%")
+    expect(drawn).not.toContain('"name":"Total rule"')
+    const layers = layersOf("use-of-funds", styles[0]!.theme, formats[0]!)
+    const texts = layers.map(({ chars }) => chars ?? "")
+    expect(texts.filter((chars) => chars.includes("Install two pilot plants"))).toEqual([
+      "Install two pilot plants\nUSD\u00a0600,000, 50%",
+    ])
+    expect(texts.some((chars) => chars.includes("1,200,000"))).toBe(true)
   })
 
-  it("keeps the amounts and their shares on one line in Midnight", () => {
+  it("updates the centre total when a person or agent changes the raise on a block made today", () => {
+    const after = textsOf(rebuilt(placed("use-of-funds", {}), { raiseAmount: 1_500_000 })).join("\n")
+    expect(after).toContain("1,500,000")
+    expect(after).not.toContain("1,200,000")
+    expect(after).toContain("Unallocated")
+  })
+
+  it("keeps each use on one line and its amount and share on the next in Midnight", () => {
     const midnight = styles.find(({ id }) => id === "midnight")!
-    const amounts = layersOf("use-of-funds", midnight.theme, formats[0]!).filter(
-      ({ name }) => name === "Amount and share",
-    )
-    expect(amounts.map(({ lines }) => lines)).toEqual([1, 1, 1, 1, 1])
+    const named = layersOf("use-of-funds", midnight.theme, formats[0]!).filter(({ name }) => name.startsWith("Name: "))
+    expect(named.map(({ lines }) => lines)).toEqual([2, 2, 2, 2])
   })
 
   it("reconciles currency in minor units and names the remainder", () => {

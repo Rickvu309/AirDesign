@@ -1,80 +1,60 @@
 {
   "block": "use-of-funds",
-  "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
-  "checklist": "sha256:42b085c24679c9474f625aeae362141ab3b0820d9d6109f7dc421642eab35540",
+  "definition": "sha256:3a09b805e708448632c95ebd044aba2203c98820c2558466338a7e1437f07ebe",
+  "checklist": "sha256:17f6816a3b0845a25ddf8e54305d116e79a8629f1c6e82daa1f6266a4cab649e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
+    "house": "sha256:b31a7f224cebf220a1e6fa3c3640d2bbc73b8d88a63206c8ce6a16745957ede9"
   },
   "answers": {
     "house": {
       "use-of-funds-amount": {
         "answer": "yes",
-        "evidence": "Donut centre reads 'USD 1,200,000 Seed raise' and the table total repeats 'USD 1,200,000, 100%', so amount and currency are both stated."
+        "evidence": "Donut centre reads 'USD 1,200,000 Seed raise', giving the amount with its currency."
       },
       "use-of-funds-purpose": {
         "answer": "yes",
-        "evidence": "Four distinct use labels: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters; each says what the money buys."
+        "evidence": "Four distinct labels: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters."
       },
       "use-of-funds-ask-only": {
         "answer": "yes",
-        "evidence": "Only the raise amount, uses and shares appear; no valuation, cap, discount or other terms anywhere on the slide."
+        "evidence": "Only the raise amount and four uses appear; no valuation, cap, or other terms are shown."
       },
       "use-of-funds-scope": {
         "answer": "n/a",
-        "evidence": "No minimum and maximum ask: a single 'Seed raise' of USD 1,200,000 is shown in the donut centre, with one set of four allocations."
+        "evidence": "No minimum and maximum ask: the donut shows a single USD 1,200,000 seed raise with four slices."
       },
       "use-of-funds-whole": {
         "answer": "yes",
-        "evidence": "600,000 + 300,000 + 180,000 + 120,000 = 1,200,000 and shares 50+25+15+10 = 100%; the Total row confirms nothing is unallocated and no fees are excluded."
+        "evidence": "600,000 + 300,000 + 180,000 + 120,000 = 1,200,000 (50+25+15+10 = 100%), so the slices account for the whole raise with nothing unallocated."
       },
       "use-of-funds-readable": {
         "answer": "yes",
-        "evidence": "Each donut segment has a leader-line text label, and the table to the right pairs every use name with its USD amount and percentage, so matching does not depend on hue."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy/near-black text on white for the table amounts, the donut-centre figure and the segment labels, comfortably above 4.5:1."
+        "evidence": "Each slice has a leader line to a text label with its USD amount and percent, so matching does not depend on blue, navy, grey or teal hue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at the top left of the chart: 'Pilot plants and water testing take 75% of the raise'."
+        "evidence": "Bold title at top left: 'Pilot plants and water testing take 75% of the raise'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states the finding visible in the exhibit: the pilot plants (50%) and water tests (25%) segments together make 75% of the USD 1,200,000."
+        "evidence": "Headline states the finding; pilot plants (50%) plus water tests (25%) = 75%, which matches the two largest slices."
       },
       "header-statistical-context": {
         "answer": "n/a",
-        "evidence": "No subtitle: only the bold headline sits above the donut and table, with nothing beneath it before the chart."
+        "evidence": "No subtitle: only the bold headline sits above the donut, with the 'Seed raise' caption inside the ring."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Large bold dark navy headline on a plain white background, well above the 3:1 needed for large text."
+        "evidence": "Dark navy headline on a white background, high contrast well above 4.5:1."
       },
-      "legend-only-if-needed": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "No separate key exists; each donut segment is named directly by a leader-line label, e.g. 'Install two pilot plants' beside the large blue arc."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the chart is a donut with direct leader-line labels, and the table to the right is not a colour key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "There is no key box; the direct labels and the table float on white with only a thin rule above the Total row, no enclosing border or fill."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Direct text labels with leader lines sit next to each segment, and the table repeats the names with amounts, so the marks are identified by text and position, not colour alone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Label and table text is dark navy on white, such as 'Train field operators' and 'Buy spare pumps and filters', well above 4.5:1."
+        "evidence": "Dark navy label text with amounts and percents on white, and the centre USD 1,200,000 in bold dark on white; all clearly above 4.5:1."
       }
     }
   },
@@ -423,6 +403,82 @@
           "list-item-contrast": {
             "answer": "yes",
             "evidence": "Table text and bold Total row are dark navy on white, comfortably above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
+      "checklist": "sha256:42b085c24679c9474f625aeae362141ab3b0820d9d6109f7dc421642eab35540",
+      "images": {
+        "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "use-of-funds-amount": {
+            "answer": "yes",
+            "evidence": "Donut centre reads 'USD 1,200,000 Seed raise' and the table total repeats 'USD 1,200,000, 100%', so amount and currency are both stated."
+          },
+          "use-of-funds-purpose": {
+            "answer": "yes",
+            "evidence": "Four distinct use labels: Install two pilot plants, Run independent water tests, Train field operators, Buy spare pumps and filters; each says what the money buys."
+          },
+          "use-of-funds-ask-only": {
+            "answer": "yes",
+            "evidence": "Only the raise amount, uses and shares appear; no valuation, cap, discount or other terms anywhere on the slide."
+          },
+          "use-of-funds-scope": {
+            "answer": "n/a",
+            "evidence": "No minimum and maximum ask: a single 'Seed raise' of USD 1,200,000 is shown in the donut centre, with one set of four allocations."
+          },
+          "use-of-funds-whole": {
+            "answer": "yes",
+            "evidence": "600,000 + 300,000 + 180,000 + 120,000 = 1,200,000 and shares 50+25+15+10 = 100%; the Total row confirms nothing is unallocated and no fees are excluded."
+          },
+          "use-of-funds-readable": {
+            "answer": "yes",
+            "evidence": "Each donut segment has a leader-line text label, and the table to the right pairs every use name with its USD amount and percentage, so matching does not depend on hue."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy/near-black text on white for the table amounts, the donut-centre figure and the segment labels, comfortably above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at the top left of the chart: 'Pilot plants and water testing take 75% of the raise'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding visible in the exhibit: the pilot plants (50%) and water tests (25%) segments together make 75% of the USD 1,200,000."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle: only the bold headline sits above the donut and table, with nothing beneath it before the chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large bold dark navy headline on a plain white background, well above the 3:1 needed for large text."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No separate key exists; each donut segment is named directly by a leader-line label, e.g. 'Install two pilot plants' beside the large blue arc."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the chart is a donut with direct leader-line labels, and the table to the right is not a colour key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "There is no key box; the direct labels and the table float on white with only a thin rule above the Total row, no enclosing border or fill."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Direct text labels with leader lines sit next to each segment, and the table repeats the names with amounts, so the marks are identified by text and position, not colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Label and table text is dark navy on white, such as 'Train field operators' and 'Buy spare pumps and filters', well above 4.5:1."
           }
         }
       }

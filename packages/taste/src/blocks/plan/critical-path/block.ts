@@ -190,7 +190,7 @@ export const criticalPath = defineBlock({
               return status(task) === "critical"
                 ? kit.part(
                     "highlight",
-                    { name, look: "critical-task", task: task.name, taskId: `${task.id}, critical`, duration },
+                    { name, look: "critical-task", task: task.name, taskId: `${task.id}, **critical path**`, duration },
                     at,
                   )
                 : kit.part(

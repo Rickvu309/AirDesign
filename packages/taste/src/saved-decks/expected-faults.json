@@ -1732,6 +1732,78 @@
   "data change: test-result, saved 2026-12-04-a47bd72236, wide, at title": [
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at allocations.0.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · 25%\",\"3\",\"Train field opera..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at allocations.1.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"USD 300,000 · 25%\",\"3\",\"Train field operator..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at allocations.2.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot pla..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at allocations.3.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Train field operators USD 180,000, 15%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at heading": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, standard, at raiseLabel": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at allocations.0.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · 25%\",\"3\",\"Train field opera..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at allocations.1.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"USD 300,000 · 25%\",\"3\",\"Train field operator..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at allocations.2.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot pla..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at allocations.3.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Train field operators USD 180,000, 15%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at heading": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-04-a47bd72236, wide, at raiseLabel": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at allocations.0.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · 25%\",\"3\",\"Train field opera..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at allocations.1.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"USD 300,000 · 25%\",\"3\",\"Train field operator..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at allocations.2.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot pla..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at allocations.3.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Train field operators USD 180,000, 15%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, standard, at raiseLabel": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at allocations.0.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · 25%\",\"3\",\"Train field opera..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at allocations.1.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"USD 300,000 · 25%\",\"3\",\"Train field operator..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at allocations.2.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot pla..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at allocations.3.0": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Train field operators USD 180,000, 15%\",\"Run independent water tests USD 300,000, 25%\",\"Install two pilot plants US..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
+  "data change: use-of-funds, saved 2026-12-07-ce84cfeece, wide, at raiseLabel": [
+    "other words changed: lost [\"1\",\"2\",\"3\",\"4\",\"1\",\"Install two pilot plants\",\"USD 600,000 · 50%\",\"2\",\"Run independent water tests\",\"USD 300,000 · ..., gained [\"Buy spare pumps and filters USD 120,000, 10%\",\"Train field operators USD 180,000, 15%\",\"Run independent water tests..."
+  ],
   "data change: value-chain, saved 2026-11-30-427ca49077, standard, at stages.0.detail": [
     "other words changed: lost [], gained [\"\",\"1\",\"\",\"2\",\"\",\"3\",\"\",\"4\"]"
   ],
