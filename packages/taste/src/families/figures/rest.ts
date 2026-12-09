@@ -69,7 +69,7 @@ export function moveWords(scene: Scene, names: readonly string[], axis: Axis, si
     details.length === 0
       ? ""
       : `, with the detail${details.length === 1 ? "" : "s"} ${briefly(details)} on ${one ? "it" : "them"}`
-  return `Move ${what} ${way} by ${by} (${change} the ${"xyz"[axis]!} of ${one ? "its" : "each"} at)${also}`
+  return `Move ${what} ${way} by ${by} (${change} the ${"xyz"[axis]!} of ${one ? "its" : "each"} at in the figure's parts)${also}`
 }
 
 const volume = ({ bounds }: Core) => bounds.reduce((product, [low, high]) => product * (high - low), 1)
@@ -117,8 +117,8 @@ export const atRest = (scene: Scene) => prismsOf({ ...scene, pose: { apart: 0 } 
 export function restProblems(scene: Scene, cores: readonly Core[], sizes: Sizes, tally: Work): readonly Found[] {
   const found: Found[] = []
   if (scene.pose.apart > 0)
-    for (let i = 0; i < cores.length; i += 1)
-      for (let j = i + 1; j < cores.length; j += 1) {
+    for (let i = 0; i < cores.length && found.length < f.listed; i += 1)
+      for (let j = i + 1; j < cores.length && found.length < f.listed; j += 1) {
         tally.work += 1
         if (boundsGap(cores[i]!, cores[j]!) > 0 || !shareVolume(cores[i]!, cores[j]!)) continue
         const said =

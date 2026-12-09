@@ -17,13 +17,24 @@ function volumeOf(part: SolidPart) {
   return (across * deep + 2 * r * (across + deep) + Math.PI * r * r) * h
 }
 
+function flat(part: SolidPart) {
+  const sides =
+    part.kind === "box"
+      ? [...part.size]
+      : part.kind === "cylinder"
+        ? [part.radius * 2, part.radius * 2, part.height]
+        : [part.length, part.radius * 2, part.radius * 2]
+  const [thin, middle] = sides.toSorted((a, b) => a - b)
+  return thin! <= middle! * f.flatLimit
+}
+
 function slabProblems(scene: Scene): readonly Found[] {
   const count = scene.parts.length
   if (count < f.fewestParts)
     return [
       {
         code: "figure-slabs",
-        says: `The figure has ${String(count)} part${count === 1 ? "" : "s"}, so it reads as a few slabs, not a machine. Write the real machine with 40 or more small parts, each resting on another: feet, rails, screws, a scale with its ticks.`,
+        says: `The figure has ${String(count)} part${count === 1 ? "" : "s"}, so it reads as a few slabs, not a machine. Write the parts the real machine is built from, each resting on another: its base and feet, its frame, each moving part and what holds or guides it.`,
       },
     ]
   const solids = scene.parts.filter((part): part is SolidPart => !("on" in part))
@@ -31,7 +42,7 @@ function slabProblems(scene: Scene): readonly Found[] {
   const total = volumes.reduce((sum, each) => sum + each, 0)
   const most = volumes.indexOf(Math.max(...volumes))
   const share = volumes[most]! / total
-  if (share <= f.plainLimit) return []
+  if (share <= f.plainLimit || flat(solids[most]!)) return []
   return [
     {
       code: "figure-slabs",

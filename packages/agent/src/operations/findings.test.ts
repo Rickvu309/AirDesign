@@ -90,7 +90,7 @@ describe("findings on a figure", () => {
     expect(rest).toEqual([])
     expect(first!.code).toBe("figure-hairline-gap")
     expect(first!.note).toContain(
-      `"Cap" floats 0.5 above "Block", a gap too thin to mean anything, so it reads as a mistake. Move "Cap" down by 0.5 (subtract 0.5 from the z of its at), with the detail "Cap ring" on it, so it rests on "Block".`,
+      `"Cap" floats 0.5 above "Block", a gap too thin to mean anything, so it reads as a mistake. Move "Cap" down by 0.5 (subtract 0.5 from the z of its at in the figure's parts), with the detail "Cap ring" on it, so it rests on "Block".`,
     )
     const updated = await run(
       `update({ target: ${JSON.stringify(placed.result)}, props: { parts: ${JSON.stringify(parts(0))} } })`,

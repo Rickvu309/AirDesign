@@ -49,6 +49,7 @@ export const figureFacts = counts({
   noise: 1e-4,
   fewestParts: 8,
   plainLimit: 0.9,
+  flatLimit: 0.1,
   decimal: 10,
   percent: 100,
   listed: 12,
