@@ -163,7 +163,7 @@ function nearMisses(
       const [a, b] = [cores[first.at]!, cores[second.at]!]
       const gap = Math.hypot(...gaps(a, b))
       if (gap <= sizes.touch || gap > sizes.near) continue
-      const volume = (core: Core) => axes.reduce((product, axis) => product * width(core, axis), 1)
+      const volume = (core: Core) => width(core, 0) * width(core, 1) * width(core, 2)
       const [mover, other] = volume(a) <= volume(b) ? [a, b] : [b, a]
       const { by, move } = closing(scene, mover, other, sizes)
       found.push({
