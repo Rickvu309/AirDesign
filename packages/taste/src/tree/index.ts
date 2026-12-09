@@ -72,6 +72,15 @@ export {
   rowFrame,
 } from "./block-tree.js"
 export { eventOf, processKinds } from "./bpmn-kinds.js"
+export {
+  BuildBudgetError,
+  buildSteps,
+  givenProps,
+  spendBuild,
+  stepsLeft,
+  unlessSpent,
+  withinBudget,
+} from "./build-budget.js"
 export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
 export { decimalPlaces } from "./decimal-places.js"
 export { fixedFacts } from "./fixed-facts.js"

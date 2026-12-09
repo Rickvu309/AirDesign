@@ -1,5 +1,5 @@
 import type { Doom, Props, Resolved, Variables } from "@airdesign/doom"
-import { type Schema, type Values, readProps } from "../../tree/index.js"
+import { type Schema, type Values, readProps, spendBuild, withinBudget } from "../../tree/index.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { Family } from "./families.js"
@@ -116,25 +116,31 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       return variantProps()
     },
     fillsOf(raw: unknown, kit: Kit): readonly Kit[] {
-      return definition.fill === undefined ? [] : definition.fill(read(raw), kit)
+      return definition.fill === undefined ? [] : withinBudget(definition.name, () => definition.fill!(read(raw), kit))
     },
     minimumOf(form: string, kit: Kit, raw?: unknown): Minimum {
-      const props = raw === undefined ? (defaults ??= read({})) : read(raw)
-      return minimumFor(form, props, kit)
+      return withinBudget(definition.name, () => {
+        const props = raw === undefined ? (defaults ??= read({})) : read(raw)
+        return minimumFor(form, props, kit)
+      })
     },
     build(raw: unknown, kit: Kit, form = forms[0]!, width?: number, height?: number) {
-      const props = read(raw)
-      const drawn = definition.build(props, kit, form as F, width, height)
-      if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
-      checkLayout(drawn)
-      const { props: placed = {} } = drawn
-      const { sizing } = placed
-      if (typeof sizing !== "object") throw new Error(`${definition.name}: a block's root sets its sizing`)
-      const { w, h } = minimumFor(form, props, kit)
-      const least = { minW: sizing.minW ?? w, ...(h === undefined ? {} : { minH: h }) }
-      const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
-      return { frame, props, chosenForm: definition.formOf?.(props) }
+      return withinBudget(definition.name, () => built(raw, kit, form, width, height))
     },
+  }
+  const built = (raw: unknown, kit: Kit, form: string, width?: number, height?: number) => {
+    spendBuild(1)
+    const props = read(raw)
+    const drawn = definition.build(props, kit, form as F, width, height)
+    if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
+    checkLayout(drawn)
+    const { props: placed = {} } = drawn
+    const { sizing } = placed
+    if (typeof sizing !== "object") throw new Error(`${definition.name}: a block's root sets its sizing`)
+    const { w, h } = minimumFor(form, props, kit)
+    const least = { minW: sizing.minW ?? w, ...(h === undefined ? {} : { minH: h }) }
+    const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
+    return { frame, props, chosenForm: definition.formOf?.(props) }
   }
   return block as BlockDefinition<S, F>
 }

@@ -84,6 +84,7 @@ door:
         rowFrame,
       ]
     bpmn-kinds.ts: [eventOf, processKinds]
+    build-budget.ts: [BuildBudgetError, buildSteps, givenProps, spendBuild, stepsLeft, unlessSpent, withinBudget]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
     decimal-places.ts: [decimalPlaces]
     fixed-facts.ts: [fixedFacts]
@@ -98,5 +99,6 @@ door:
     ramps.ts: [Ramp, RampFill, RampStep, fillSettings, isStrong, rampFill, rampFills, rampSteps, ramps]
   testing.ts:
     block-tree.ts: [isPart]
+    build-budget.ts: [stepsOf]
     number-units.ts: [numberUnitPairs]
     ramps.ts: [strongSteps]
