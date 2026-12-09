@@ -1,64 +1,64 @@
 {
   "block": "critical-path",
-  "definition": "sha256:d6c6991eb35bd901aa9c3ddcfadac25ae373209a328c272fe096c7995bd38216",
-  "checklist": "sha256:0f91fa08eeea6b1caa0bf33c7da35f99c6bc2278f2959367890056bcabbc1b72",
+  "definition": "sha256:89879db3bd2920e71b54e2ffac6839c03d998b860d5c61d865df491d923b26bd",
+  "checklist": "sha256:dc50835a43dbdebdbbfc8f988eefce54f0ad07f33073e6ac774176227f10649e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:608553f2ff5889695046f83e30273ba20d84994d1e310bb35fbf862a0da3a03b"
+    "house": "sha256:4648cc13627b55709478b356e1350a10a87a68d978e7638aebfddc950cc58a99"
   },
   "answers": {
     "house": {
       "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "Blue arrows run unbroken A1 Survey site -> B1 Order switchgear -> D1 Fit switchgear -> F1 Commission plant -> Finish 'Plant ready for service'."
+        "evidence": "Blue arrows run A1 Survey site → B1 Order switchgear → D1 Fit switchgear → F1 Commission plant → Finish 'Plant ready for service'."
       },
       "critical-path-durations": {
         "answer": "yes",
-        "evidence": "Each task has a unique ID (A1, B1, C1, D1, E1, F1) and a duration in days, with the basis stated as 'working days (Mon–Fri)' at the bottom."
+        "evidence": "Tasks carry unique IDs A1, B1, C1, D1, E1, F1, all durations are in days, and a footnote says 'From start, working days (Mon–Fri)'."
       },
       "critical-path-drivers": {
         "answer": "yes",
-        "evidence": "The marked chain 4+8+7+5 = 24 days equals the finish's 24 days, longer than the grey A1-C1-E1-F1 branch at 4+7+4+5 = 20."
+        "evidence": "Marked path 4+8+7+5 = 24 days equals the 24-day finish; the unmarked C1/E1 branch gives only 4+7+4+5 = 20 days."
       },
       "critical-path-schedule-basis": {
         "answer": "n/a",
-        "evidence": "No lags or differing calendars: all links are plain finish-to-start arrows and one Mon–Fri working-day calendar is stated."
+        "evidence": "No lags or differing calendars: all links are plain finish-to-start arrows and the single basis is working days Mon–Fri."
       },
       "critical-path-visible-focus": {
         "answer": "yes",
-        "evidence": "Critical tasks have blue outlines, pale blue fill and blue arrows, each tagged 'critical' beside its ID, while C1 and E1 are borderless grey with grey arrows."
+        "evidence": "Critical tasks have a bright blue outline, pale blue fill, thicker blue arrows and the in-place label 'critical path'; C1 and E1 are plain grey boxes with thin grey arrows."
       },
       "critical-path-scope": {
         "answer": "yes",
-        "evidence": "Five tasks lead to one finish milestone, and both the blue route and the grey C1-E1 branch end in F1 and then the Finish box."
+        "evidence": "Six tasks for one finish milestone; both the B1/D1 and C1/E1 routes merge into F1, which leads to 'Plant ready for service'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Switchgear sets the 24-day finish' is bold dark navy on white."
+        "evidence": "Title \"Switchgear sets the 24-day finish\" is large bold near-black on white, well above 3:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Task text is dark navy on the pale blue and light grey box fills, well above 4.5:1."
+        "evidence": "Node text is dark navy on pale blue (critical) or very light grey (C1, E1, Finish) fills, comfortably above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every ID, name and duration sits inside the box it describes, e.g. 'E1 / Run safety drills / 4 days'."
+        "evidence": "Each 'critical path' tag sits inside its own task box next to that task's ID, e.g. 'B1, critical path' over Order switchgear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's 'switchgear' and '24-day finish' match the task names 'Order switchgear', 'Fit switchgear' and the 'Finish ... 24 days' box."
+        "evidence": "Labels use plain 'critical path', 'days' and '24 days', matching the title's '24-day finish' and the 'working days' footnote."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: tasks are network boxes linked by elbow arrows, not a bar chart."
+        "evidence": "No horizontal bars: the exhibit is a network of rectangular task boxes linked by arrows, with labels inside the boxes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels, including the footnote 'From start, working days (Mon–Fri)', are dark on white or pale fills."
+        "evidence": "In-box labels like 'F1, critical path' and the Finish box text are dark on pale blue or light grey, above 4.5:1."
       }
     }
   },
@@ -167,6 +167,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Black task text sits on pale blue fills for critical boxes and on light grey for C1/E1; the footnote 'From start · Working days (Mon–Fri)' is dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d6c6991eb35bd901aa9c3ddcfadac25ae373209a328c272fe096c7995bd38216",
+      "checklist": "sha256:0f91fa08eeea6b1caa0bf33c7da35f99c6bc2278f2959367890056bcabbc1b72",
+      "images": {
+        "house": "sha256:608553f2ff5889695046f83e30273ba20d84994d1e310bb35fbf862a0da3a03b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Blue arrows run unbroken A1 Survey site -> B1 Order switchgear -> D1 Fit switchgear -> F1 Commission plant -> Finish 'Plant ready for service'."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Each task has a unique ID (A1, B1, C1, D1, E1, F1) and a duration in days, with the basis stated as 'working days (Mon–Fri)' at the bottom."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "The marked chain 4+8+7+5 = 24 days equals the finish's 24 days, longer than the grey A1-C1-E1-F1 branch at 4+7+4+5 = 20."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or differing calendars: all links are plain finish-to-start arrows and one Mon–Fri working-day calendar is stated."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical tasks have blue outlines, pale blue fill and blue arrows, each tagged 'critical' beside its ID, while C1 and E1 are borderless grey with grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Five tasks lead to one finish milestone, and both the blue route and the grey C1-E1 branch end in F1 and then the Finish box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Switchgear sets the 24-day finish' is bold dark navy on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Task text is dark navy on the pale blue and light grey box fills, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every ID, name and duration sits inside the box it describes, e.g. 'E1 / Run safety drills / 4 days'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's 'switchgear' and '24-day finish' match the task names 'Order switchgear', 'Fit switchgear' and the 'Finish ... 24 days' box."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: tasks are network boxes linked by elbow arrows, not a bar chart."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels, including the footnote 'From start, working days (Mon–Fri)', are dark on white or pale fills."
           }
         }
       }
