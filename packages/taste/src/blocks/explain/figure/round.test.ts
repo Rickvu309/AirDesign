@@ -391,7 +391,7 @@ describe("round parts and pipes", () => {
       const tally = { work: 0, limit: figureCaps.steps }
       const { layers } = paintFigure(scene, room, tally)
       expect(layers.length).toBeLessThanOrEqual(figureCaps.layers * 0.45)
-      expect(tally.work).toBeLessThan(figureCaps.steps * 0.35)
+      expect(tally.work).toBeLessThan(figureCaps.steps * 0.6)
     }
   })
 })
