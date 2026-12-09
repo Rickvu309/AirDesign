@@ -126,3 +126,46 @@ it("puts back what the server held before the person's rename when the page relo
   expect(doom.propOf(again.view().nodes.get(card), "name")).toBe("Theirs")
   expect(again.notices()).toEqual([])
 })
+
+it("takes back a pasted block when the paste landed and the page reloaded with its undo still waiting", async () => {
+  const { remote, page, join } = pages()
+  const device = memoryStorage()
+  const first = { gone: false }
+  const through = page(first)
+  const gate = { allow: 0, closed: false }
+  const wire: DoomRemote = {
+    ...through,
+    async edit(body) {
+      if (gate.closed && gate.allow <= 0) throw new TypeError("offline")
+      gate.allow -= 1
+      return through.edit(body)
+    },
+  }
+  const mine = await join("a", "create", device, wire)
+  await settle(mine)
+  gate.closed = true
+  const pasted = doom.intentWrites(mine.view(), [{ op: "paste", piece: kpi, parent: slide }], {
+    mint: mine.mint,
+    placement,
+    starts,
+  })
+  if ("refused" in pasted) throw new Error(JSON.stringify(pasted))
+  expect(mine.push(pasted.writes).ok).toBe(true)
+  const root = doom.childrenOf(mine.view(), slide).at(-1)!.id
+  expect(mine.undo().ok).toBe(true)
+  gate.allow = 1
+  await mine.sync()
+  await mine.catchUp()
+  expect(mine.pending()).toHaveLength(1)
+  await mine.saved()
+
+  first.gone = true
+  const again = await join("a", "open", device, page({ gone: false }))
+  await settle(again)
+
+  const stored = await remote.open({ deck: "replay" })
+  if (!stored.ok) throw new Error(JSON.stringify(stored))
+  expect(doom.parentOf(stored.fold.nodes.get(root)) ?? null).toBeNull()
+  expect(again.pending()).toEqual([])
+  expect(again.notices()).toEqual([])
+})

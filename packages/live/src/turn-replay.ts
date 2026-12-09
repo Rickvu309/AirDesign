@@ -55,10 +55,12 @@ export function pressFrom(kept: KeptPress, opened: doom.Doom, queue: readonly Qu
   return { ...pressed, turn: { step: { ...first, writes, rev: doom.rev(0) }, before: opened } }
 }
 
+const blockTurn = (edit: doom.Edit) => edit.writes.some((write) => write.blockUndo === "discard")
+
 export const turnedFrom = (opened: doom.Doom, queue: readonly Queued[]): Map<string, Pressed> =>
   new Map(
     queue.flatMap(({ edit, pressed }) =>
-      pressed === undefined ? [] : [[edit.once, pressFrom(pressed, opened, queue)]],
+      pressed === undefined || blockTurn(edit) ? [] : [[edit.once, pressFrom(pressed, opened, queue)]],
     ),
   )
 
