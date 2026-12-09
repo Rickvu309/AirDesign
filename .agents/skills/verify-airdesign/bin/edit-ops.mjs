@@ -159,7 +159,7 @@ const agent = {
       if (made === undefined) return undefined
       let minted = 0
       return S.blocks.intentWrites(fold, made, () =>
-        S.doom.nodeId(`agent:${String(world.step)}-${String((minted += 1))}`),
+        S.doom.nodeId(`agent${String(world.step)}:${String((minted += 1))}`),
       )
     }),
   undo: (world) => {
