@@ -20,7 +20,6 @@ import { fanChart } from "../../../blocks/prove/fan-chart/testing/fixture.js"
 import { financialTable } from "../../../blocks/prove/financial-table/testing/fixture.js"
 import { forestPlot } from "../../../blocks/prove/forest-plot/testing/fixture.js"
 import { gauge } from "../../../blocks/prove/gauge/testing/fixture.js"
-import { headlineNumber } from "../../../blocks/prove/headline-number/testing/fixture.js"
 import { heatMap } from "../../../blocks/prove/heat-map/testing/fixture.js"
 import { histogram } from "../../../blocks/prove/histogram/testing/fixture.js"
 import { kpi } from "../../../blocks/prove/kpi/testing/fixture.js"
@@ -78,7 +77,6 @@ export const prove = {
   "financial-table": financialTable,
   "forest-plot": forestPlot,
   gauge,
-  "headline-number": headlineNumber,
   "heat-map": heatMap,
   histogram,
   kpi,

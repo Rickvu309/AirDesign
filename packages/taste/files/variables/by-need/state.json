@@ -74,16 +74,21 @@
     "sizing.textColumns.minimum.three.w": 912,
     "sizing.textColumns.minimum.two.w": 624,
     "sizing.theAsk.minimum.w": 960,
-    "sizing.themes.minimum.w": 1200
+    "sizing.themes.minimum.w": 1200,
+    "sizing.headlineNumber.figureReserve": 1.35,
+    "sizing.headlineNumber.minimum.h": 480,
+    "sizing.headlineNumber.minimum.w": 320
   },
   "wide": {
     "layout.region.assumptions.w": 1440,
     "layout.region.definition.w": 1320,
-    "layout.region.reading.w": 1040
+    "layout.region.reading.w": 1040,
+    "layout.region.headlineNumber.w": 544
   },
   "standard": {
     "layout.region.assumptions.w": 1120,
     "layout.region.definition.w": 1040,
-    "layout.region.reading.w": 832
+    "layout.region.reading.w": 832,
+    "layout.region.headlineNumber.w": 400
   }
 }

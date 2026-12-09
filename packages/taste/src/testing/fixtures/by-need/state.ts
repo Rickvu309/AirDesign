@@ -4,6 +4,7 @@ import { definition } from "../../../blocks/state/definition/testing/fixture.js"
 import { disclaimer } from "../../../blocks/state/disclaimer/testing/fixture.js"
 import { findingsAndImplications } from "../../../blocks/state/findings-and-implications/testing/fixture.js"
 import { glossary } from "../../../blocks/state/glossary/testing/fixture.js"
+import { headlineNumber } from "../../../blocks/state/headline-number/testing/fixture.js"
 import { hypothesis } from "../../../blocks/state/hypothesis/testing/fixture.js"
 import { learningObjectives } from "../../../blocks/state/learning-objectives/testing/fixture.js"
 import { list } from "../../../blocks/state/list/testing/fixture.js"
@@ -30,6 +31,7 @@ export const state = {
   disclaimer,
   "findings-and-implications": findingsAndImplications,
   glossary,
+  "headline-number": headlineNumber,
   hypothesis,
   "learning-objectives": learningObjectives,
   list,
