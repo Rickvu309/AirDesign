@@ -3,7 +3,6 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { pickerSwatches } from "@/design/color-choices"
 import { paletteOf } from "./design-panel/index"
-import { neutralColorNames } from "./testing/neutral-color-names"
 import { testTheme } from "@airdesign/doom/testing"
 
 const swatchesOf = (theme: doom.Theme) => pickerSwatches(paletteOf(doom.emptyDoom, theme).templateColors)
@@ -25,7 +24,7 @@ describe("the design palette", () => {
   })
 })
 
-describe("neutralColorNames", () => {
+describe("a new deck's colour names", () => {
   it("are the names a new deck's panel shows", () => {
     const theme = newDeckTheme
     const names = Object.fromEntries(swatchesOf(theme).map((swatch) => [swatch.var, swatch.name]))

@@ -1,4 +1,4 @@
-import { newDeckTheme, style, styles } from "@airdesign/taste"
+import { style, styles } from "@airdesign/taste"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { UnionControl } from "../design/controls/union"
