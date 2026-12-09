@@ -1,7 +1,7 @@
 {
   "block": "bar",
   "variant": "grouped",
-  "definition": "sha256:0055a0a4b9e8db52e2444af77b4e79521254e5b6eb75c7be2c60f23732019675",
+  "definition": "sha256:038b46d989fc53f0acc3d7b8b81b45313df677cdbb2b560df9864a837e753063",
   "checklist": "sha256:4c15f8997062a5fa21090431b4bbab41c6de6bdcdee811adf61e18db6436ce6c",
   "judge": {
     "vendor": "anthropic",
@@ -9,138 +9,994 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:125b56b3f20883a6427c7f94f0fe5723f39f626dec8e8d77331b74d9761ba1b6"
+    "clinical": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287",
+    "consulting": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287",
+    "editorial": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287",
+    "midnight": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287",
+    "neutral": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287",
+    "technical": "sha256:9bd8b80652bbfc4c15b8687dd3e67a0251ba82947ea72166b5c90da5a8ad4287"
   },
   "answers": {
-    "house": {
+    "clinical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "States run by rape rate from largest to smallest: Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1."
+        "evidence": "States are ranked by the rape rate from largest to smallest: Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Plain flat navy and light-periwinkle horizontal bars with clear right ends, no 3D or shadow."
+        "evidence": "Eight flat horizontal bars start at a grey left axis, with square visible ends and no shadow or depth."
       },
       "bar-focus": {
         "answer": "n/a",
-        "evidence": "No bar singled out: colour only separates the two series, navy Rape and light blue Murder, in every state."
+        "evidence": "No bar singled out by colour: royal blue marks Rape and pale blue marks Murder in every one of the four state clusters."
       },
       "bar-grouped-comparison": {
         "answer": "yes",
-        "evidence": "Rape and Murder bars for each state sit together in one cluster, matching the rape-vs-murder title comparison."
+        "evidence": "Each state's rape and murder bars sit together in one cluster, matching the title's within-state comparison."
       },
       "bar-grouped-spacing": {
         "answer": "yes",
-        "evidence": "White gap between clusters (e.g. Nevada to California) is slightly taller than one bar's thickness."
+        "evidence": "The white gap between the Nevada murder bar and the California rape bar is a little taller than one bar's thickness."
       },
       "bar-stack-meaning": {
         "answer": "n/a",
-        "evidence": "No stacked bars: two separate side-by-side bars per state."
+        "evidence": "No stacked bars: each state has two separate side-by-side bars, e.g. Nevada rape 46.0 above murder 12.2."
       },
       "bar-stack-shared-edge": {
         "answer": "n/a",
-        "evidence": "No stacked bars: grouped navy/light-blue pairs from a shared axis."
+        "evidence": "No stacked bars: the two crime rates are drawn as separate grouped bars that each start at the left axis."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Not a 100% stack: bars show rates from 9.0 to 46.0."
+        "evidence": "No 100% stacked chart: bar lengths are raw rates per 100,000, from 9.0 up to 46.0."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "All values are positive and printed just right of each bar end, e.g. 46.0, 12.2."
+        "evidence": "Every value label (46.0, 12.2, 40.6 …) sits just right of its bar end; all values are positive."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: four state clusters of horizontal navy (rape) and periwinkle (murder) bars, each value printed past its right end."
+        "evidence": "No vertical columns: the chart uses horizontal bars, with labels to the right of their ends."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: bars show absolute rates per 100,000."
+        "evidence": "No variance marks: the bars show absolute arrest rates, e.g. Florida rape 31.9 and murder 15.4."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "Not a line chart: grouped horizontal bars for four states."
+        "evidence": "No line chart: grouped horizontal bars for Nevada, California, Florida and North Carolina."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all eight rates are positive, the shortest being California's periwinkle murder bar at 9.0 and the longest Nevada's navy rape bar at 46.0."
+        "evidence": "No negative values: the smallest label is California murder at 9.0, and all eight rates are positive."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label longer than three digits: each bar carries a one-decimal rate like 40.6, 31.9 or 13.0, three digits at most."
+        "evidence": "No value label longer than three digits: labels have one decimal place, like 46.0 and 13.0."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value labels are black on white next to the bar ends."
+        "evidence": "Black value labels sit on the white background beside the bars, giving high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "State names centred on their cluster; series names 'Rape' and 'Murder' printed at the first cluster's bars."
+        "evidence": "'Rape' and 'Murder' are written beside Nevada's two bars, and the matching colours carry that naming to the other states."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Bar labels 'Rape' and 'Murder' match the title's 'Rape arrest rates' and 'murder arrest rates'."
+        "evidence": "The series labels 'Rape' and 'Murder' use the same words as the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "State names, series names and values are all horizontal."
+        "evidence": "State names, series names and numbers are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four grey state labels are short, the longest being 'North Carolina' beside its bottom pair of navy and periwinkle bars."
+        "evidence": "No very long category name: the longest state label is 'North Carolina', shown in full on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Nevada, California, Florida and North Carolina are right-aligned to one edge left of the axis."
+        "evidence": "The state names are right-aligned to one edge just left of the grey axis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "State names are medium-dark grey on white, and series names black on white; both readable above 4.5:1."
+        "evidence": "Grey state names and black series names on white meet AA."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Rape arrest rates exceeded murder arrest rates in all four states'."
+        "evidence": "The bold title 'Rape arrest rates exceeded murder arrest rates in all four states' heads the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states rape exceeded murder in all four states, which each navy-longer-than-light pair shows."
+        "evidence": "The title states the visible result: the dark rape bar is longer than the murder bar in all four states."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Headline has 11 words."
+        "evidence": "The headline has eleven words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Title starts with 'Rape arrest rates exceeded murder arrest rates', the key comparison first."
+        "evidence": "The title opens with the key comparison, 'Rape arrest rates exceeded murder arrest rates'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (murder and rape arrests per 100,000 residents), geography (four US states) and year 1973."
+        "evidence": "The subtitle gives the measure (per 100,000 residents), the area (four US states) and the year (1973)."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Units (four US states), measure with unit (arrests per 100,000 residents) and period (1973) are all in the header."
+        "evidence": "The unit (four US states), the measure with its unit (arrests per 100,000) and the period (1973) are all stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The rape-versus-murder title is heavy near-black type on white; the 'Murder and rape arrests in four US states' subtitle is mid-dark grey, comfortably readable."
+        "evidence": "The near-black bold title on white is high contrast; the grey subtitle is clearly legible."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source cites 'R datasets, USArrests (1973 state arrest rates)'."
+        "evidence": "The source names the specific dataset: R datasets, USArrests (1973 state arrest rates)."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source sits directly below the North Carolina cluster."
+        "evidence": "The source line sits directly under the North Carolina cluster."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Source text is left-aligned with the title and the 'North Carolina' label."
+        "evidence": "The 'Source:' text starts at the same left margin as the title."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Source line is dark grey on white, above 4.5:1."
+        "evidence": "The grey source text on white is readable."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The clusters descend by the longer dark bar: Nevada at the top, North Carolina, with 16.1, at the bottom."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The bars are plain two-colour rectangles with no perspective; the end of each bar is fully visible."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No single bar highlighted: the dark and pale blues are series colours repeated across all of the clusters."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "California's 40.6 rape bar and 9.0 murder bar are adjacent within one group, ready to compare."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The space between the California and Florida clusters exceeds the height of a single bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: California shows a 40.6 bar and a separate 9.0 bar, side by side rather than stacked."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: two separate grouped bars per state, both anchored at the same axis."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bar lengths vary with rates, Nevada rape reaching 46.0."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The positive values are labelled to the right of each bar, e.g. 40.6 after California's dark bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars run horizontally from a left axis for the four states."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: California has a dark-blue bar labelled 40.6 and a pale-blue bar labelled 9.0, both plain rate bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: a grouped bar chart of murder and rape arrest rates."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the rates run from 9.0 to 46.0, and every label is above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: every label is three digits with one decimal, such as 40.6 or 15.4."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on white next to each bar are clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The top cluster labels its bars 'Rape 46.0' and 'Murder 12.2', which tells the reader what each colour means."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bar labels 'Murder' and 'Rape' match the subtitle's 'Murder and rape arrests'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label reads left to right, from 'California' on the axis to '9.0' after its bar."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the state labels at the left are short, from the six-letter 'Nevada' to the two-word 'North Carolina'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "'Nevada' and 'North Carolina' end at the same right edge beside the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark grey state labels on white give ample contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline about rape versus murder arrest rates tops the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the result that rape rates were higher in every state, which every cluster confirms."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "'Rape arrest rates exceeded murder arrest rates in all four states' is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The subject and verb ('Rape arrest rates exceeded') come first, before the scope."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Murder and rape arrests in four US states, 1973, per 100,000 residents' covers the measure, place and time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reader can identify the states, arrests per 100,000 residents, and the year 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy dark title on white is clearly above AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source cites the USArrests dataset in R datasets, with 1973 state arrest rates."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution appears immediately beneath the bottom bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source begins at the left text margin, aligned with the subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The medium-grey source line on white is legible."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The states are sorted by rape rate in descending order, so Florida's 31.9 sits below California's 40.6."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "There is no 3D effect; each bar is a flat strip, and the short 9.0 bar's end is crisp."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No colour accent on a particular bar: Florida, Nevada and the others all use the same two blues."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Florida's rape (31.9) and murder (15.4) bars share a cluster, so the within-state gap is read directly."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap between the Florida and North Carolina clusters is wider than one bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: Florida's 31.9 and 15.4 are two separate bars, one above the other."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: every bar starts on its own at the grey baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: the bars end at different lengths, like 31.9 and 16.1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The value labels sit outside the bars, to the right of their ends, as positive values should."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal grouped bars, with numbers placed after the bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: Florida carries level labels 31.9 and 15.4, and no delta is shown."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit draws grouped dark- and light-blue bars by state."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: Florida's 15.4 murder rate and the other rates are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the Florida pair is labelled 31.9 on the dark bar and 15.4 on the pale bar."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value text is near-black on white, so 31.9 and 15.4 are easy to read."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The series names on the first cluster plus the state names on the left identify every bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Rape' and 'Murder' are the same everyday terms the headline uses."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart text, including the 'North Carolina' label, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: Florida, Nevada and California are short, and North Carolina is two words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state labels share a right edge next to the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey state names and black series labels on white both pass AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title line in bold above the subtitle identifies the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "It states the main finding, rape above murder in all four states, which is seen in every pair."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The eleven-word headline is under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The finding leads, and 'in all four states' comes at the end."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure (arrests per 100,000 residents), the coverage (four US states) and 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject, the measure with its unit (per 100,000 residents) and the period (1973) are all given."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and grey subtitle sit on plain white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names USArrests (1973 state arrest rates) from R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source sits below the last cluster, North Carolina."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source is left-aligned with the title block at the slide's left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source type contrasts adequately with the white page."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The ranking runs largest to smallest by rape rate, with North Carolina's 16.1 last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The solid flat fills have no bevel; the 46.0 Nevada bar's end is visible before its label."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: the darker blue means Rape in all four states, not one highlighted bar."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "North Carolina's two bars, 16.1 and 13.0, sit together in one cluster for the direct comparison."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The vertical space between the Nevada and California groups is wider than a single bar."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: North Carolina has two separate bars, 16.1 and 13.0."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each rate is its own bar from the axis, grouped in pairs."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: the bars are absolute rates, with ends ranging 9.0 to 46.0."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The outside labels such as 16.1 and 13.0 are right of the bar ends, and there are no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the bars are horizontal, with North Carolina in the bottom cluster."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: North Carolina shows level labels 16.1 and 13.0 beside plain bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: horizontal bar pairs from a grey axis for four states."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the North Carolina labels 16.1 and 13.0 are positive, like the rest."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the bottom North Carolina bars read 16.1 and 13.0, one decimal each."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The black numbers next to the bars on white are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Murder' is printed beside the pale Nevada bar and 'Rape' beside the dark one; each state name is centred on its pair."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The series labels repeat the title's 'rape' and 'murder' wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text throughout the plot is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'North Carolina' is the widest label and fits without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "'California' and 'Florida' end at the same right margin by the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey labels on the white field are comfortably legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart carries a clear bold title above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The finding 'Rape arrest rates exceeded murder arrest rates' matches the longer dark bars."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words, 'Rape arrest rates exceeded', carry the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle reads 'Murder and rape arrests in four US states, 1973, per 100,000 residents'."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The unit (US states), the measure (arrests per 100,000) and the year (1973) can be identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark title on a white background is high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The specific dataset is the USArrests table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is placed directly beneath the chart area."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The USArrests source line starts at the same left x as the 'Rape arrest rates' headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text against white is clear enough to read."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The states are ordered by descending rape arrests, Nevada first and California second."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The flat bars sit on a thin left axis; the ends of Nevada's pair (46.0 and 12.2) are fully visible."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No colour-singled bar: the same Rape/Murder blue scheme is applied uniformly to the Nevada through North Carolina pairs."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "The bars compared, rape versus murder, are paired inside each state's cluster."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gaps between clusters are visibly larger than the bar thickness, separating the four states."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the grouped pairs for Nevada show 46.0 and 12.2 as two separate bars."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the Nevada and California pairs are separate bars from the left axis."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: Nevada's dark bar is about four times its pale bar, so lengths differ."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The labels after the bar ends are on the right, e.g. 12.2 after Nevada's pale bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal bars run rightward from the axis."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: Nevada shows level values 46.0 and 12.2 on ordinary bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: each state gets a dark-blue rape bar over a pale-blue murder bar, e.g. Florida 31.9 and 15.4."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: Nevada's 46.0 and 12.2 and every other rate are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: Nevada's top bar is labelled 'Rape 46.0' and its lower bar 'Murder 12.2'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark value labels on the white page pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The direct labels on the first pair name the series, and the state names align with their clusters."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Rape' echoes the headline's opening word, and 'Murder' matches too."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headers, state names and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: all four state names fit at full length on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The right-aligned state labels share one edge, e.g. 'Nevada' over 'North Carolina'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The text labels are dark grey on white, passing AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An identifiable title in bold sits at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline is a finding (rape over murder everywhere), not just a topic."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words, within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It begins with the main claim about rape arrest rates."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the measure per 100,000 residents, four US states, and 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The measure with its unit 'per 100,000 residents' and the period '1973' are present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle text contrast well with the white page."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution identifies R's USArrests 1973 state arrest-rate dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is under the chart, after the North Carolina bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line shares the left margin of the title and subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text is legible on white."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The clusters are ranked by rape rate (46.0, 40.6, 31.9, 16.1), largest first."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The rectangles have no gradients or shadows, and both bars in each pair show clean ends."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No colour highlight of specific bars: the two series colours repeat in the Florida, California and other clusters."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Within-state comparison is direct: the dark rape bar sits just above the pale murder bar in each cluster."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The inter-cluster whitespace is larger than one bar's height throughout."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: grouped layout, with rape and murder as two separate bars per state."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the pairs of independent bars all begin at the axis."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: the scale is arrests per 100,000, with bar ends at varied lengths."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The exterior labels sit to the right of the bar ends, consistent with positive values."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is horizontal bars grouped by state."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the bars carry rates such as 40.6 and 9.0, with no delta bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: eight horizontal bars in four state groups."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every bar extends rightward from the axis, with Florida's labels reading 31.9 and 15.4."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the maximum label is 46.0."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value labels contrast with the background: black type on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each state name is vertically centred on its pair, and the series names sit beside Nevada's bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain terms 'Murder' and 'Rape' match the crime names in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label in the plot area is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'North Carolina' is the longest and is shown whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The category labels are right-justified against a shared edge left of the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category and series labels are dark enough on white to meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is a bold, identifiable headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's claim is supported by all four pairs, e.g. North Carolina's 16.1 versus 13.0."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is eleven words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key information ('Rape arrest rates exceeded murder') is placed first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The measure, coverage and period all appear in the subtitle line under the title."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reader can tell the subject (four states), the unit (per 100,000 residents) and the period (1973)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline uses dark navy-black bold on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line points to the USArrests series in R datasets, a specific dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution line is right below the bars."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The left-aligned 'Source:' text starts at the same x as the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text on white has adequate contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b98ec67a7b8f705ad1e8cfabfc97c39cbe16e100929e0d8657b4ab644b6e8a28",
+      "checklist": "sha256:4c15f8997062a5fa21090431b4bbab41c6de6bdcdee811adf61e18db6436ce6c",
+      "images": {
+        "editorial": "sha256:311ae5c6ee68a961bbe514a244df4384c6f4126a5f92afbabf3d3e7aa925a18d",
+        "midnight": "sha256:8a3ae5c630fa1ed42ef6504190535af54ba74811dd2e468608f3fa7e4441e5cb",
+        "technical": "sha256:58cbfc1af283eadebc09af7a1abe5fc012b9d0d0dae83f7f40bcb16d517c5731",
+        "consulting": "sha256:8217fd147f23f504704f44a7bd8229fdb1f84d8050f04fae71fc5b225b6ff5e3",
+        "neutral": "sha256:461e1f2bc05fa62ca982f756c999b6737ff4dc8494b5432e798b12eaa7c34294",
+        "clinical": "sha256:1db78f0f1b5cabe55833f6e78f007ae110329ca050ebded92331275193971fc1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: dark navy and sky-blue bars carry raw values like Nevada 46.0 and 12.2."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: grouped horizontal bars set in a narrow sans, no plotted line."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: the clinical sky-blue Murder bars carry 12.2, 9.0, 15.4, 13.0 in a condensed sans."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle reads murder and rape arrests in four US states, 1973, per 100,000 residents: unit, measure with unit, period."
+          }
+        },
+        "consulting": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks: royal blue Rape bar 46.0 and lavender Murder bar 12.2 for Nevada are separate bars."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "No 100% stacked chart: bar lengths differ with value, Nevada's royal blue bar reaches far beyond North Carolina's 16.1."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the chart shows absolute arrest rates, e.g. 31.9 and 15.4 for Florida, with no delta."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: grouped horizontal bars in a humanist sans, value labels at bar ends."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all labels positive, the lowest being 9.0 on California's lavender bar."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label over three digits: values span 9.0 to 46.0, such as North Carolina 16.1."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle gives four US states, murder and rape arrests per 100,000 residents, 1973."
+          }
+        },
+        "editorial": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: each state has a separate dark brown Rape bar above a pale tan Murder bar, both starting at the axis."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks: Nevada's 46.0 Rape bar and 12.2 Murder bar sit on separate rows, each from the left axis line."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: only absolute rates such as California 40.6 and 9.0 printed at bar ends, no delta bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: horizontal grouped bars on a cream page, labels at every bar end."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the smallest label is California murder 9.0, all bars extend right from the axis."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label exceeds three digits: labels run from 9.0 to 46.0, e.g. Florida 31.9 and 15.4."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle names four US states as the unit, arrests per 100,000 residents as measure and unit, and 1973 as the period."
+          }
+        },
+        "midnight": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: periwinkle Rape and slate-blue Murder bars sit one under the other per state on the dark navy slide."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks: Florida shows a 31.9 light bar and a separate 15.4 darker bar, each anchored at the thin left axis."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: bars run horizontally from a left axis, labels sit to the right of bar ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: white end labels give raw rates like North Carolina 16.1 and 13.0, no difference bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: eight horizontal bars in four state pairs, no points or lines."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all eight white labels are positive, lowest is 9.0 on California's murder bar."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: on the navy slide the white labels top out at Rape 46.0 and bottom at 9.0."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: longest label is North Carolina, shown in full beside the bottom pair."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "White title plus grey subtitle give four US states, murder and rape arrests per 100,000 residents, and 1973."
+          }
+        },
+        "neutral": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks: each state has a navy Rape bar and a periwinkle Murder bar on separate lines."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: horizontal bars with labels such as 13.0 placed right of the bar end."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the Florida pair shows a navy bar ending at 31.9 and a periwinkle bar ending at 15.4, each plain absolute rates."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: four pairs of horizontal bars on a white slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all bars extend right from the axis, smallest is 9.0."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the largest is 46.0 next to the Nevada navy bar."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: North Carolina is the longest and fits unabbreviated left of the axis."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title and subtitle name four US states, arrests per 100,000 residents as the measure, and 1973."
+          }
+        },
+        "technical": {
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: deep navy Rape bars and grey-blue Murder bars are drawn as separate rows on a pale blue-white page."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacks: California's 40.6 and 9.0 bars are two independent bars from the axis, not segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the bars are horizontal; values like 12.2 sit right of the light Murder bar."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: labels are plain values such as Florida 31.9 and 15.4 beside the bar ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a grouped horizontal bar chart with a single vertical axis rule at the left."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every bar grows rightward; the bottom pair reads 16.1 and 13.0."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No labels longer than three digits: top value is Rape 46.0, written with one decimal."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle in slate grey states four US states, arrests per 100,000 residents, and the year 1973."
+          }
+        }
+      }
+    }
+  ]
 }
