@@ -6,7 +6,7 @@ import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
 import type { DoomDeck } from "./doom-deck-types.js"
 import { type DoomRemote, memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
-import { at, card, deckNode, placed, slide, start, title, words } from "./testing/offline-tabs.js"
+import { at, card, deckNode, placed, row, slide, start, title, words } from "./testing/offline-tabs.js"
 
 const styled: doom.Edit = {
   ...start,
@@ -213,4 +213,79 @@ it("tells the person an edit worked out on an Undo of a run is set aside when th
   expect(madeStands(mine)).toBe(false)
   expect(doom.propOf(mine.server().nodes.get(title), "name")).toBeUndefined()
   expect(mine.notices()).toMatchObject([{ once: read.once, refused: "stale", because: undone.once }])
+})
+
+const elsewhere = { slide: doom.nodeId("q:20"), layer: doom.nodeId("q:21") }
+const otherRun = (count: number, writes: readonly doom.Write[]): doom.Edit => ({
+  once: `other-${String(count)}`,
+  author: { kind: "agent", id: "other", run: "run-other" },
+  writes,
+  ...(count === 1 ? { phase: "start" as const } : {}),
+})
+
+it.each(["in another slide", "on another layer of the same slide"])(
+  "lands an Undo of a run at its first send while another run writes %s before every send",
+  async (where) => {
+    const { mine, held, lands } = await opened(start)
+    await lands({
+      once: "slide-b",
+      author: { kind: "person", id: "setup" },
+      writes: [
+        { node: elsewhere.slide, prop: "type", value: "slide" },
+        {
+          node: elsewhere.slide,
+          prop: "parent",
+          value: { id: row, at: doom.orderKeyBetween(doom.orderKeyBetween(null, null), null) },
+        },
+        { node: elsewhere.layer, prop: "type", value: "shape" },
+        { node: elsewhere.layer, prop: "parent", value: at(elsewhere.slide) },
+      ],
+    })
+    await lands(agent("agent-1", [{ node: card, prop: "box", value: placed(80) }], "start"))
+    await mine.catchUp()
+    const target = where === "in another slide" ? elsewhere.layer : title
+    let sends = 0
+    held.beforeUndo = async () => {
+      sends += 1
+      await lands(otherRun(sends, [{ node: target, prop: "box", value: placed(sends) }]))
+    }
+    expect((await mine.undoRun("run-1")).ok).toBe(true)
+    expect(await mine.sync()).toEqual({ ok: true })
+    await mine.catchUp()
+    expect(sends).toBe(1)
+    expect(cardAt(mine)).toEqual(placed(0))
+    expect(runUndone(mine)).toBe(true)
+    expect(mine.notices()).toEqual([])
+  },
+)
+
+it("leaves a block unlinked and lands when another run writes inside it before every send of an Undo of the run that unlinked it", async () => {
+  const { mine, held, lands } = await opened(styled)
+  const { root, value, label } = await placedBlock(mine)
+  await lands(
+    agent(
+      "agent-1",
+      [
+        { node: label, prop: "parent", value: at(slide) },
+        { node: root, prop: "origin", value: null },
+      ],
+      "start",
+    ),
+  )
+  await mine.catchUp()
+  let sends = 0
+  held.beforeUndo = async () => {
+    sends += 1
+    await lands(otherRun(sends, [{ node: value, prop: "box", value: sized(sends, 200) }]))
+  }
+  expect((await mine.undoRun("run-1")).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  const server = mine.server()
+  expect(sends).toBe(2)
+  expect(doom.parentOf(server.nodes.get(label))?.id).toBe(root)
+  expect(doom.propOf(server.nodes.get(root), "origin")).toBeUndefined()
+  expect(doom.propOf(server.nodes.get(value), "box")).toEqual(sized(2, 200))
+  expect(runUndone(mine)).toBe(true)
+  expect(mine.notices()).toEqual([])
 })

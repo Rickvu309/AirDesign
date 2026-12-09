@@ -194,9 +194,9 @@ export async function editDoom(
   email: string,
   still: (part: doom.Doom) => boolean = () => true,
 ) {
-  const { seeds, regrouped, removed: nulled } = seedsOf(parsed.edit)
+  const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
   let removed = nulled
-  let back: string[] = []
+  let back: string[] = relinked
   const once = typeof parsed.edit.once === "string" ? parsed.edit.once : ""
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     const stored = (await db.query<Part>(partSql, [parsed.deck, seeds, once, regrouped, removed, back, email])).rows[0]

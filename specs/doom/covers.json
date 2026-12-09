@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
-      "digest": "007d872f6bda",
-      "blob": "a59ae98e9abc6116e644a2277c27f0e6e5dbce7d"
+      "digest": "5ed5b57efbae",
+      "blob": "771490b848a9c8864902c74fccc50e579c6e80f3"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -23,19 +23,19 @@
       "file": "packages/doom/src/model/read-write.ts",
       "names": ["readWrite", "readEdit"],
       "digest": "3326e59e7221",
-      "blob": "c6410699cd8fb9fa0cb7aa4d32923eeb6f61d644"
+      "blob": "da96680e04f6cd67e1d300317eba63fa8265249c"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "ac7e84afdc05",
-      "blob": "5e3a6426d3de81e9100e7c61ec2f494641ae93eb"
+      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["landOn"],
       "digest": "da3592b45ea9",
-      "blob": "e47632bf1e215938473844d83124b211a086a09b"
+      "blob": "dd4ccf7d0d28aaeed6ad0e3629aef2df6b921e9a"
     },
     {
       "file": "packages/doom/src/history/inserted-roots.ts",

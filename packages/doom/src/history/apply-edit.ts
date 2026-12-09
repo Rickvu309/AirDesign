@@ -21,6 +21,7 @@ import { valuesAfter } from "./value-rules.js"
 import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
+import { movedUnderRunUndo } from "./run-undo-fence.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -368,9 +369,13 @@ function discardInsertedBlocks(work: Working, before: Doom, writes: readonly Wri
   return undefined
 }
 
+const readMoved = (doom: Doom, landed: Landed): boolean =>
+  landed.readBase !== undefined &&
+  (landed.runUndo === undefined ? landed.readBase !== doom.rev : movedUnderRunUndo(doom, landed, landed.readBase))
+
 export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Refusal {
   if (doom.onces.has(landed.once)) return { doom, delta: noChange }
-  if (landed.rev <= doom.rev || (landed.readBase !== undefined && landed.readBase !== doom.rev)) return refuse("stale")
+  if (landed.rev <= doom.rev || readMoved(doom, landed)) return refuse("stale")
   const work = open(doom)
   const fenced = guardRun(work, landed)
   if (fenced !== undefined) return fenced
