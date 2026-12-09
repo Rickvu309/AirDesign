@@ -7,6 +7,7 @@ import type { Author, Edit, Doom, RunUndo, Write } from "./doom.js"
 import { readThemeKey, readThemeValue } from "./theme.js"
 import { entryOf, isDefinitionWriteKey, readDefinitionEntry, readDefinitionWriteKey } from "./deck-definitions.js"
 import { isValueWriteKey, readDeckValue, readValueWriteKey, valueOf } from "./deck-values.js"
+import { isHandWriteKey, readHandMark, readHandWriteKey } from "./hand-marks.js"
 
 export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
@@ -57,7 +58,7 @@ export function readWriteKey(raw: unknown): WriteKey | undefined {
   if (typeof raw !== "string") return undefined
   return Object.hasOwn(props, raw)
     ? (raw as PropName)
-    : (readThemeKey(raw) ?? readDefinitionWriteKey(raw) ?? readValueWriteKey(raw))
+    : (readThemeKey(raw) ?? readDefinitionWriteKey(raw) ?? readValueWriteKey(raw) ?? readHandWriteKey(raw))
 }
 
 export const baseKey = (key: WriteKey): PropName =>
@@ -67,17 +68,21 @@ export const baseKey = (key: WriteKey): PropName =>
       ? "definitions"
       : isValueWriteKey(key)
         ? "values"
-        : (key as PropName)
+        : isHandWriteKey(key)
+          ? "hand"
+          : (key as PropName)
 
 const cellReader = (key: WriteKey): ((raw: unknown) => unknown) =>
   isDefinitionWriteKey(key)
     ? (raw) => readDefinitionEntry(entryOf(key), raw)
     : isValueWriteKey(key)
       ? (raw) => readDeckValue(valueOf(key), raw)
-      : readThemeValue(key as never)
+      : isHandWriteKey(key)
+        ? readHandMark
+        : readThemeValue(key as never)
 
 function readValue(key: WriteKey, raw: unknown): unknown | Refusal {
-  if (key.startsWith("theme.") || isDefinitionWriteKey(key) || isValueWriteKey(key)) {
+  if (key.startsWith("theme.") || isDefinitionWriteKey(key) || isValueWriteKey(key) || isHandWriteKey(key)) {
     try {
       return cellReader(key)(raw)
     } catch (thrown) {
@@ -97,7 +102,13 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   const node = readNodeId(found.node)
   if (node === undefined) return refuse("shape")
   const key = readWriteKey(found.prop)
-  if (key === undefined || key === "definitions" || key === "values" || !Object.hasOwn(found, "value"))
+  if (
+    key === undefined ||
+    key === "definitions" ||
+    key === "values" ||
+    key === "hand" ||
+    !Object.hasOwn(found, "value")
+  )
     return refuse("shape", node)
   const base = Object.hasOwn(found, "base") ? readRev(found.base) : undefined
   if (Object.hasOwn(found, "base") && base === undefined) return refuse("shape", node, key)

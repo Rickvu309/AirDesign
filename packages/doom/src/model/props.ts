@@ -1,5 +1,6 @@
 import { type DeckDefinitions, type DefinitionWriteKey, definitionLimits, readDefinitions } from "./deck-definitions.js"
 import { type DeckValues, type ValueWriteKey, readDeckValues } from "./deck-values.js"
+import { type Hand, type HandWriteKey, readHand } from "./hand-marks.js"
 import { readLanguage } from "./language.js"
 import { limits } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
@@ -108,11 +109,12 @@ export type Props = {
   readonly language: string
   readonly origin: Origin
   readonly bound: Bound
+  readonly hand: Hand
   readonly definitions: DeckDefinitions
   readonly values: DeckValues
 }
 export type PropName = keyof Props
-export type WriteKey = PropName | ThemeKey | DefinitionWriteKey | ValueWriteKey
+export type WriteKey = PropName | ThemeKey | DefinitionWriteKey | ValueWriteKey | HandWriteKey
 
 export type PropSpec<K extends PropName> = {
   readonly read: (raw: unknown) => Props[K] | Refusal
@@ -148,6 +150,7 @@ export const accepts = {
     "role",
     "origin",
     "bound",
+    "hand",
   ],
   shape: [
     "type",
@@ -173,6 +176,7 @@ export const accepts = {
     "mask",
     "role",
     "bound",
+    "hand",
   ],
 } as const satisfies Readonly<Record<NodeType, readonly PropName[]>>
 
@@ -280,6 +284,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   language: spec(readLanguage),
   origin: spec(readOrigin),
   bound: spec(readBound),
+  hand: { read: shaped(refusingNamed(readHand), readHand), conflict: "last" },
   definitions: { read: shaped(refusingNamed(readDefinitions), readDefinitions), conflict: "last" },
   values: { read: shaped(refusingNamed(readDeckValues), readDeckValues), conflict: "last" },
 }

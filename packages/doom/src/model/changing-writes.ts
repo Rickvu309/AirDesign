@@ -6,6 +6,7 @@ import { type Theme, type ThemeKey, themeValueAt, withThemeValue } from "./theme
 import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "./deck-definitions.js"
 import type { JsonObject } from "./read-kit.js"
 import { type DeckValues, isValueWriteKey, valueOf, withDeckValue } from "./deck-values.js"
+import { type Hand, handFieldOf, isHandWriteKey, withHandMark } from "./hand-marks.js"
 
 type Values = Readonly<Record<string, unknown>>
 
@@ -39,10 +40,13 @@ function valueAt(values: Values, key: string): unknown {
   if (key.startsWith("theme.")) return themeValueAt(values.theme as Theme, key as ThemeKey)
   if (isDefinitionWriteKey(key)) return (values.definitions as DeckDefinitions | undefined)?.[entryOf(key)] ?? null
   if (isValueWriteKey(key)) return (values.values as DeckValues | undefined)?.[valueOf(key)] ?? null
+  if (isHandWriteKey(key)) return (values.hand as Hand | undefined)?.[handFieldOf(key)] ?? null
   return key === "parent" ? values.parent : (values[key] ?? null)
 }
 
 function withValue(values: Values, key: string, value: unknown): Values {
+  if (isHandWriteKey(key))
+    return { ...values, hand: withHandMark(values.hand as Hand | undefined, handFieldOf(key), value as true | null) }
   if (isValueWriteKey(key))
     return { ...values, values: withDeckValue(values.values as DeckValues | undefined, valueOf(key), value as never) }
   if (key.startsWith("theme.")) return { ...values, theme: withThemeValue(values.theme as Theme, key as never, value) }
@@ -64,7 +68,9 @@ const propertyOf = (prop: string) =>
       ? "definitions"
       : isValueWriteKey(prop)
         ? "values"
-        : prop
+        : isHandWriteKey(prop)
+          ? "hand"
+          : prop
 
 export function changingWrites(doom: Doom, writes: readonly Write[]): readonly Write[] {
   const now = new Map<NodeId, Values>()

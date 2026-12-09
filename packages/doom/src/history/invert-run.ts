@@ -11,6 +11,7 @@ import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
 import { entryOf, isDefinitionWriteKey, isValueWriteKey, valueOf } from "../model/index.js"
+import { handFieldOf, isHandWriteKey } from "../model/index.js"
 import { pinnedSince } from "./definition-rules.js"
 import { runBoundBack } from "./bound-in-fold.js"
 import type { Bound } from "../model/index.js"
@@ -51,7 +52,9 @@ export function valueIn(node: Node | undefined, key: WriteKey): unknown {
       ? propOf(node, "definitions")?.[entryOf(key)]
       : isValueWriteKey(key)
         ? propOf(node, "values")?.[valueOf(key)]
-        : (node as Record<string, unknown>)[key as PropName]
+        : isHandWriteKey(key)
+          ? propOf(node, "hand")?.[handFieldOf(key)]
+          : (node as Record<string, unknown>)[key as PropName]
   return value ?? null
 }
 

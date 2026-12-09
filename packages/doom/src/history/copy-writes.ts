@@ -9,7 +9,7 @@ import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 type Slot = NonNullable<Props["parent"]>
 type Mint = (source: NodeId) => NodeId
 
-const skipped = new Set(["id", "rev", "type", "parent"])
+const skipped = new Set(["id", "rev", "type", "parent", "hand"])
 
 export type Copies = {
   readonly writes: readonly Write[]

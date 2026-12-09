@@ -37,6 +37,7 @@ export {
 } from "./deck-definitions.js"
 export { type DeckLook, deckName, deckOf, deckTexts } from "./deck-of.js"
 export { type DeckValues, fitsDeckValues, isValueWriteKey, valueOf, withDeckValue } from "./deck-values.js"
+export { handFieldOf, isHandWriteKey, marksAfter } from "./hand-marks.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,

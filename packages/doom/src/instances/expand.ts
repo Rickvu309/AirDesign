@@ -58,7 +58,7 @@ const empty = (found: unknown): boolean =>
 const settable = Object.fromEntries(
   (["frame", "shape"] as const).map((type) => [
     type,
-    accepts[type].filter((prop) => !["type", "parent", "name", "origin"].includes(prop)) as readonly string[],
+    accepts[type].filter((prop) => !["type", "parent", "name", "origin", "hand"].includes(prop)) as readonly string[],
   ]),
 ) as Readonly<Record<Layer["type"], readonly string[]>>
 
