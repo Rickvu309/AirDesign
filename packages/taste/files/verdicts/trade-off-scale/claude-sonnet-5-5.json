@@ -1,6 +1,6 @@
 {
   "block": "trade-off-scale",
-  "definition": "sha256:f6ba1b1f533b8a1778afede8f0134b27836e67542d513e4c30503abbe3500d85",
+  "definition": "sha256:a5a38b10dd17f8887abed247bd445f901c10e4078d32f7c9aeb39506dec5f656",
   "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
   "judge": {
     "vendor": "anthropic",
@@ -14,44 +14,98 @@
     "house": {
       "trade-off-scale-01": {
         "answer": "yes",
-        "evidence": "The track is labelled 'Centralized' at left and 'Decentralized' at right, true opposites of one dimension."
+        "evidence": "The left end is labelled 'Centralized' and the right end 'Decentralized', true opposites on one line, so moving right gives up central control."
       },
       "trade-off-scale-02": {
         "answer": "yes",
-        "evidence": "Both ends are named in bold words and the three points between them are unlabelled grey dots."
+        "evidence": "Only the two ends carry words, in bold below the track; the three interior grey dots and the selected blue dot have no labels or numbers."
       },
       "trade-off-scale-03": {
         "answer": "yes",
-        "evidence": "One large blue dot near the centralized end is singled out, and the title 'Shared dispatch with local exceptions' names the choice."
+        "evidence": "One large blue dot at the second position stands out from small grey dots; it is named by the title 'Shared dispatch with local exceptions' and the sentence beneath, though there is no label attached to the dot itself."
       },
       "trade-off-scale-04": {
         "answer": "yes",
-        "evidence": "Positions are four equal grey dots plus one larger blue dot along the Centralized to Decentralized track, reading as a simple ordering."
+        "evidence": "Positions are five evenly spaced unnumbered dots, so the exhibit reads only as an ordering from Centralized to Decentralized, with no numeric values or units."
       },
       "trade-off-scale-05": {
         "answer": "yes",
-        "evidence": "The caption says 'One team sets the schedule. Hubs give up control of routine routes.', stating both what is favored and what is traded away."
+        "evidence": "The text 'One team sets the schedule. Hubs give up control of routine routes.' states what is favored (one team's schedule) and what is traded away (hub control of routine routes)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title on white."
+        "evidence": "The bold title 'Shared dispatch with local exceptions' is very dark navy on a plain white background, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "End labels Centralized and Decentralized name the two ends of the track."
+        "evidence": "'Centralized' sits under the left end dot and 'Decentralized' under the right end dot, flush with the track ends, so each names its end of the scale."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Caption wording about one team and hubs matches the centralized versus decentralized poles."
+        "evidence": "End labels 'Centralized' and 'Decentralized' are plain words that match the explanation ('One team sets the schedule', 'Hubs' control) and the title's 'Shared dispatch'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; a single track with dots."
+        "evidence": "No horizontal bars: the exhibit is a five-dot scale on one line, with the two end labels below the track rather than beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black end labels on white."
+        "evidence": "Bold end labels and the explanation sentence are dark navy on white, well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f6ba1b1f533b8a1778afede8f0134b27836e67542d513e4c30503abbe3500d85",
+      "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
+      "images": {
+        "house": "sha256:be49110bffb0ffdf355bdae07346bce26cad65b2178ea8bd9f6a7b6150f93bfb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "The track is labelled 'Centralized' at left and 'Decentralized' at right, true opposites of one dimension."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Both ends are named in bold words and the three points between them are unlabelled grey dots."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "One large blue dot near the centralized end is singled out, and the title 'Shared dispatch with local exceptions' names the choice."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Positions are four equal grey dots plus one larger blue dot along the Centralized to Decentralized track, reading as a simple ordering."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "The caption says 'One team sets the schedule. Hubs give up control of routine routes.', stating both what is favored and what is traded away."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "End labels Centralized and Decentralized name the two ends of the track."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Caption wording about one team and hubs matches the centralized versus decentralized poles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; a single track with dots."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black end labels on white."
+          }
+        }
+      }
+    }
+  ]
 }

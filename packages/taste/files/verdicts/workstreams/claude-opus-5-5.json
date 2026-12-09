@@ -1,6 +1,6 @@
 {
   "block": "workstreams",
-  "definition": "sha256:51933b90c62dd15ca4e06457d36ec0db6bc427872b4fb094aad12aeaca8c1bbd",
+  "definition": "sha256:f68f820da38d2b8170492b3392561a5203810362448a79510b9f82e3c4759102",
   "checklist": "sha256:b8cb3cb2799bc1a61da9f203b97947a40013f8969df2b6aa50e8cd449b8ba571",
   "judge": {
     "vendor": "anthropic",
@@ -8,58 +8,120 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:887216219f10fd2f1f693a5e078b3bc9636eec4a677c4a1a7edb795079ab7082"
+    "house": "sha256:ff04219f8d35582c2689c23ccb3dcbb9ba16c773aa598b11b814e21464140c85"
   },
   "answers": {
     "house": {
       "workstreams-lane-per-team": {
         "answer": "yes",
-        "evidence": "Lanes are named Store team, Logistics team, Tech team, Finance team."
+        "evidence": "The four lanes are named for who does the work: 'Store team', 'Logistics team', 'Tech team', 'Finance team'."
       },
       "workstreams-lane-full-width": {
         "answer": "yes",
-        "evidence": "Each lane band runs from Q1 2027 to Q4 across the chart, with its team name in a grey cell at the lane's left."
+        "evidence": "Each lane is bounded by grey rules running from the left edge to the end of Q4, with its team name in a grey cell inside the lane at the left."
       },
       "workstreams-shared-axis": {
         "answer": "yes",
-        "evidence": "One header of equal quarters Q1 2027–Q4 serves all lanes, e.g. bar breaks at the Q2/Q3 boundary line up across Store, Logistics and Tech lanes."
+        "evidence": "A single quarter header (Q1 2027 to Q4) serves all lanes, with equal-width quarters, e.g. 'Train crews' and 'Plan routes' both start at the same x for Q2."
       },
       "workstreams-bar-in-one-lane": {
         "answer": "yes",
-        "evidence": "Every bar, e.g. 'Plan routes' or 'Track pilot costs', sits wholly inside one lane band."
+        "evidence": "Every bar stays inside its lane's rules, e.g. 'Build order app' and 'Set up help desk' both sit wholly within the Tech team lane."
       },
       "workstreams-parallel-rows": {
         "answer": "yes",
-        "evidence": "Tech team's overlapping 'Build order app' and 'Set up help desk' sit on two separate rows."
+        "evidence": "Tech team's overlapping 'Build order app' (Q1-Q2) and 'Set up help desk' (Q2-Q3) are on two separate rows, so neither hides the other."
       },
       "workstreams-handoffs": {
         "answer": "yes",
-        "evidence": "A diamond 'Order app ready' at the end of Q2 in the Store team lane marks the hand-off from Tech's 'Build order app' to 'Run pilot stores'."
+        "evidence": "A black diamond labelled 'Order app ready' sits in the Store team lane at the start of Q3, the same x where Tech team's 'Build order app' ends and 'Run pilot stores' begins."
       },
       "workstreams-lane-count": {
         "answer": "yes",
-        "evidence": "Four lanes."
+        "evidence": "There are four lanes (Store, Logistics, Tech, Finance), within the 2 to 6 range."
       },
       "workstreams-not-gantt-roadmap": {
         "answer": "yes",
-        "evidence": "Each lane holds a team's sequence of work across the year, e.g. Logistics: Lease vans → Plan routes → Run van fleet."
+        "evidence": "Each lane strings one team's successive work across the year, e.g. Logistics: 'Lease vans' then 'Plan routes' then 'Run van fleet', not one task per row or a theme band."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bar names are written inside their bars and the milestone name sits right beside its diamond."
+        "evidence": "Team names sit inside their own lane cells and work names are printed inside each bar, e.g. 'Set budget' inside the first Finance bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words such as 'Run van fleet' and 'Order app ready', echoing 'Build order app'."
+        "evidence": "Labels use the same plain terms across lanes, e.g. 'order app' in both 'Build order app' and the milestone 'Order app ready', and 'crews' in 'Hire crews'/'Train crews'."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The grey lane-label cells holding Store, Logistics, Tech and Finance team all end at the same right edge before the bars."
+        "evidence": "The team names sit in grey label cells that all end at the same right edge (about x 424), though the text inside is left-aligned."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale periwinkle bars and bold near-black team names on light grey read clearly."
+        "evidence": "Team names are bold near-black on light grey and bar labels are near-black on pale blue bars, both legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:51933b90c62dd15ca4e06457d36ec0db6bc427872b4fb094aad12aeaca8c1bbd",
+      "checklist": "sha256:b8cb3cb2799bc1a61da9f203b97947a40013f8969df2b6aa50e8cd449b8ba571",
+      "images": {
+        "house": "sha256:887216219f10fd2f1f693a5e078b3bc9636eec4a677c4a1a7edb795079ab7082"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "workstreams-lane-per-team": {
+            "answer": "yes",
+            "evidence": "Lanes are named Store team, Logistics team, Tech team, Finance team."
+          },
+          "workstreams-lane-full-width": {
+            "answer": "yes",
+            "evidence": "Each lane band runs from Q1 2027 to Q4 across the chart, with its team name in a grey cell at the lane's left."
+          },
+          "workstreams-shared-axis": {
+            "answer": "yes",
+            "evidence": "One header of equal quarters Q1 2027–Q4 serves all lanes, e.g. bar breaks at the Q2/Q3 boundary line up across Store, Logistics and Tech lanes."
+          },
+          "workstreams-bar-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Every bar, e.g. 'Plan routes' or 'Track pilot costs', sits wholly inside one lane band."
+          },
+          "workstreams-parallel-rows": {
+            "answer": "yes",
+            "evidence": "Tech team's overlapping 'Build order app' and 'Set up help desk' sit on two separate rows."
+          },
+          "workstreams-handoffs": {
+            "answer": "yes",
+            "evidence": "A diamond 'Order app ready' at the end of Q2 in the Store team lane marks the hand-off from Tech's 'Build order app' to 'Run pilot stores'."
+          },
+          "workstreams-lane-count": {
+            "answer": "yes",
+            "evidence": "Four lanes."
+          },
+          "workstreams-not-gantt-roadmap": {
+            "answer": "yes",
+            "evidence": "Each lane holds a team's sequence of work across the year, e.g. Logistics: Lease vans → Plan routes → Run van fleet."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bar names are written inside their bars and the milestone name sits right beside its diamond."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words such as 'Run van fleet' and 'Order app ready', echoing 'Build order app'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The grey lane-label cells holding Store, Logistics, Tech and Finance team all end at the same right edge before the bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale periwinkle bars and bold near-black team names on light grey read clearly."
+          }
+        }
+      }
+    }
+  ]
 }

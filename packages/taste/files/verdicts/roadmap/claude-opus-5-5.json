@@ -1,6 +1,6 @@
 {
   "block": "roadmap",
-  "definition": "sha256:3fd0d2f5fcedfa9084c25750d67c63d404ae75f57549ac706738dc1390374090",
+  "definition": "sha256:664cdc27c5fe36682857589f764be83c0759b987eab634e82bf2ebe1394c1250",
   "checklist": "sha256:a95ec22b031f03ae3d118b8b9e64e81f66fa3587fa284931a05609abc756c963",
   "judge": {
     "vendor": "anthropic",
@@ -8,50 +8,104 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:437ca0400fb3dedefbe6b8ac7693e7cd1c116217ac9a269f85bc88078996dcd5"
+    "house": "sha256:8b7832107a4a56da0fad9ccfd9b5061a2b86d30e753f752837a15a4691e10dd9"
   },
   "answers": {
     "house": {
       "roadmap-common-time": {
         "answer": "yes",
-        "evidence": "One quarter header Q1 2027 to Q2 2028 runs across the top, with faint vertical gridlines continuing down through every lane."
+        "evidence": "One header row of quarters (Q1 2027, Q2, Q3, Q4, Q1 2028, Q2) runs left to right above all four bands, and faint column gridlines carry each quarter down through every band."
       },
       "roadmap-workstream-membership": {
         "answer": "yes",
-        "evidence": "Each bar sits inside a grey band named at left, e.g. 'Energy retrofit' and 'Self-checkout' inside 'Lower store costs'."
+        "evidence": "Each bar sits inside a grey band whose name is at the left, e.g. 'Energy retrofit' and 'Self-checkout' both sit within the 'Lower store costs' band, separated from the next band by white gaps."
       },
       "roadmap-parallel-work": {
         "answer": "yes",
-        "evidence": "'Click and collect' runs on a second subrow under 'Rebuild the app'/'Loyalty programme', and 'Self-checkout' on its own subrow below 'Energy retrofit'."
+        "evidence": "Overlapping work is stacked: 'Click and collect' has its own subrow under 'Rebuild the app'/'Loyalty programme', and 'Self-checkout' sits below 'Energy retrofit'."
       },
       "roadmap-milestone-timing": {
         "answer": "yes",
-        "evidence": "A separate Milestones row has dark dots on a thin line, e.g. 'Board decides on Germany' in late Q4 2027, clearly distinct from the pale blue bars."
+        "evidence": "A separate 'Milestones' row shows black dots on a thin line, late Q2 2027 for 'Pilot review', late Q4 for 'Board decides on Germany', late Q2 2028 for 'First German store', distinct from the blue bars."
       },
       "roadmap-period-grouping": {
         "answer": "n/a",
-        "evidence": "No broader periods above smaller ones: the header is a single row of quarters with the year written inside Q1 2027 and Q1 2028."
+        "evidence": "No broader periods above smaller ones: the header is a single row of quarters with the year written into 'Q1 2027' and 'Q1 2028'."
       },
       "roadmap-strategic-ux-scope": {
         "answer": "n/a",
-        "evidence": "Not a UX roadmap: lanes are business themes such as 'Open new markets' and 'Cut delivery times' with store and logistics work."
+        "evidence": "Not a UX roadmap: the bands are business themes such as 'Open new markets' and 'Cut delivery times' for a retail rollout."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bar names are written inside each bar and lane names sit at the left of their own band."
+        "evidence": "Theme names sit at the left of their own band and item names are printed inside their bars, e.g. 'Open two hubs' inside its bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels are plain phrases like 'Same-day delivery' and 'Open in Germany', matching milestone 'First German store'."
+        "evidence": "Labels are plain and consistent, e.g. the bar 'Open in Germany' and the milestones 'Board decides on Germany' and 'First German store' refer to the same market."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Lane labels Open new markets, Grow online sales, Cut delivery times, Lower store costs and Milestones are right-aligned to one edge just left of the bars."
+        "evidence": "The four bold band names ('Open new markets' to 'Lower store costs') and 'Milestones' are right-aligned to a common edge at about x 456."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bar labels on pale periwinkle fill and bold lane labels on light grey are clearly readable."
+        "evidence": "Bar labels are near-black on light periwinkle bars and the band names are bold near-black on light grey, both clearly legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:3fd0d2f5fcedfa9084c25750d67c63d404ae75f57549ac706738dc1390374090",
+      "checklist": "sha256:a95ec22b031f03ae3d118b8b9e64e81f66fa3587fa284931a05609abc756c963",
+      "images": {
+        "house": "sha256:437ca0400fb3dedefbe6b8ac7693e7cd1c116217ac9a269f85bc88078996dcd5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "roadmap-common-time": {
+            "answer": "yes",
+            "evidence": "One quarter header Q1 2027 to Q2 2028 runs across the top, with faint vertical gridlines continuing down through every lane."
+          },
+          "roadmap-workstream-membership": {
+            "answer": "yes",
+            "evidence": "Each bar sits inside a grey band named at left, e.g. 'Energy retrofit' and 'Self-checkout' inside 'Lower store costs'."
+          },
+          "roadmap-parallel-work": {
+            "answer": "yes",
+            "evidence": "'Click and collect' runs on a second subrow under 'Rebuild the app'/'Loyalty programme', and 'Self-checkout' on its own subrow below 'Energy retrofit'."
+          },
+          "roadmap-milestone-timing": {
+            "answer": "yes",
+            "evidence": "A separate Milestones row has dark dots on a thin line, e.g. 'Board decides on Germany' in late Q4 2027, clearly distinct from the pale blue bars."
+          },
+          "roadmap-period-grouping": {
+            "answer": "n/a",
+            "evidence": "No broader periods above smaller ones: the header is a single row of quarters with the year written inside Q1 2027 and Q1 2028."
+          },
+          "roadmap-strategic-ux-scope": {
+            "answer": "n/a",
+            "evidence": "Not a UX roadmap: lanes are business themes such as 'Open new markets' and 'Cut delivery times' with store and logistics work."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bar names are written inside each bar and lane names sit at the left of their own band."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are plain phrases like 'Same-day delivery' and 'Open in Germany', matching milestone 'First German store'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Lane labels Open new markets, Grow online sales, Cut delivery times, Lower store costs and Milestones are right-aligned to one edge just left of the bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bar labels on pale periwinkle fill and bold lane labels on light grey are clearly readable."
+          }
+        }
+      }
+    }
+  ]
 }

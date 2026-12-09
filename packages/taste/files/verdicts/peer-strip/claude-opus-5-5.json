@@ -1,6 +1,6 @@
 {
   "block": "peer-strip",
-  "definition": "sha256:c5a191653c1c9ed7e59b20b22b63e48253a09d18c66aeb765b94968cdd4160dc",
+  "definition": "sha256:98b335b3a0b074242949ed157d0b399fa3722ce73188c0b77a6f69c0fcbbd6a6",
   "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
   "judge": {
     "vendor": "anthropic",
@@ -8,46 +8,96 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:4b3dc1200a1475c9095b7969dbab85ab93f0c17ffd694695de9c7480f6f7e19d"
+    "house": "sha256:ad271808d93a7761fb9bfbd8b738d73ce41d9770712186c703b2b7bfe0db99c3"
   },
   "answers": {
     "house": {
       "peer-strip-01": {
         "answer": "yes",
-        "evidence": "North hub is a large blue dot with bold blue label 'North hub · 96'; peers are small grey dots with grey labels."
+        "evidence": "North hub is a large bright-blue dot with a bold blue 'North hub · 96' label and is named in the title; West, South and East hubs are small light-grey dots with grey labels."
       },
       "peer-strip-02": {
         "answer": "yes",
-        "evidence": "Every peer is labelled at its dot: West hub · 81, South hub · 87, East hub · 90."
+        "evidence": "Each grey dot carries its own direct label (West hub · 81, South hub · 87, East hub · 90), so every peer is identifiable without a key."
       },
       "peer-strip-03": {
         "answer": "yes",
-        "evidence": "All hubs are on one track of 'On-time dispatch (%) · Q3 2026' from 80 to 100."
+        "evidence": "A single subtitle 'On-time dispatch (%) · Q3 2026' governs one shared 80–100 track, so all four hubs use the same metric, unit and quarter."
       },
       "peer-strip-04": {
         "answer": "n/a",
-        "evidence": "No tied values: hubs sit at distinct values 81, 87, 90 and 96."
+        "evidence": "No tied values: the four hubs sit at distinct values 81, 87, 90 and 96, with labels alternating above and below the track."
       },
       "peer-strip-05": {
         "answer": "yes",
-        "evidence": "The target is a dark vertical tick labelled 'Service target · 92', unlike the round peer dots."
+        "evidence": "The target is a tall dark vertical tick at 92 labelled 'Service target · 92' in dark text, unlike the round dots used for hubs."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label is centred directly above or below its dot, staggered (South hub below) so none collide."
+        "evidence": "Each hub label is centred directly above or below its own dot, and the 'Service target · 92' label starts right at the dark tick it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use 'hub' and the subtitle's 'On-time dispatch', matching the title's wording."
+        "evidence": "The title says 'North hub' and 'on-time dispatch', matching the 'North hub · 96' label and the 'On-time dispatch (%)' subtitle word for word."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a single dot strip with labels above and below the track."
+        "evidence": "No horizontal bars: the exhibit is a single dot strip with point labels staggered above and below one track."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey peer labels and the black target label read on white; the focal label is bold blue."
+        "evidence": "Peer labels are mid-grey text on plain white, the target label is near-black, and the North hub label is saturated blue on white, all reading clearly at AA levels."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:c5a191653c1c9ed7e59b20b22b63e48253a09d18c66aeb765b94968cdd4160dc",
+      "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+      "images": {
+        "house": "sha256:4b3dc1200a1475c9095b7969dbab85ab93f0c17ffd694695de9c7480f6f7e19d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "peer-strip-01": {
+            "answer": "yes",
+            "evidence": "North hub is a large blue dot with bold blue label 'North hub · 96'; peers are small grey dots with grey labels."
+          },
+          "peer-strip-02": {
+            "answer": "yes",
+            "evidence": "Every peer is labelled at its dot: West hub · 81, South hub · 87, East hub · 90."
+          },
+          "peer-strip-03": {
+            "answer": "yes",
+            "evidence": "All hubs are on one track of 'On-time dispatch (%) · Q3 2026' from 80 to 100."
+          },
+          "peer-strip-04": {
+            "answer": "n/a",
+            "evidence": "No tied values: hubs sit at distinct values 81, 87, 90 and 96."
+          },
+          "peer-strip-05": {
+            "answer": "yes",
+            "evidence": "The target is a dark vertical tick labelled 'Service target · 92', unlike the round peer dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is centred directly above or below its dot, staggered (South hub below) so none collide."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use 'hub' and the subtitle's 'On-time dispatch', matching the title's wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a single dot strip with labels above and below the track."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey peer labels and the black target label read on white; the focal label is bold blue."
+          }
+        }
+      }
+    }
+  ]
 }

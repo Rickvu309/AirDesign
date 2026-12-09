@@ -1,6 +1,6 @@
 {
   "block": "keyboard-shortcuts",
-  "definition": "sha256:bdb845b9f91c1f9c2c7ecda538424352ef851fb660974bf8772fbfa482d3c8ce",
+  "definition": "sha256:232062b437900114b0e6c4f94dc83bf76f8bfd86b3f8da16b27f21f846bda2a4",
   "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
   "judge": {
     "vendor": "anthropic",
@@ -8,13 +8,13 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:313494209e2d90988b66e529283348b0fc50a649a3eb3032baf9929b160e2a5a"
+    "house": "sha256:d5f150e5598aad3bbb131e5b1f1f0b17c542f6a0902c0434279b05ebb8d69a6e"
   },
   "answers": {
     "house": {
       "shortcuts-few": {
         "answer": "yes",
-        "evidence": "Each of the four groups (Edit, Move and select, Format, Formulas) holds exactly three shortcuts."
+        "evidence": "Four groups, Edit, Move and select, Format and Formulas, each hold exactly three shortcuts."
       },
       "shortcuts-grouped": {
         "answer": "yes",
@@ -22,56 +22,130 @@
       },
       "shortcuts-action-named": {
         "answer": "yes",
-        "evidence": "Actions read as full plain phrases such as 'Go to the next sheet' and 'Recalculate all workbooks', clear without the heading."
+        "evidence": "Actions read on their own, e.g. 'Go to the next sheet', 'Apply the number format', 'Recalculate all workbooks'."
       },
       "shortcuts-modifier-order": {
         "answer": "yes",
-        "evidence": "Modifiers always lead in Ctrl, Alt, Shift order with the main key last: 'Ctrl Alt V', 'Ctrl Shift !', 'Ctrl Page down'."
+        "evidence": "Modifiers lead in Ctrl, Alt, Shift order with the main key last: Ctrl Alt V, Ctrl Shift !, Ctrl Page down, Alt =."
       },
       "shortcuts-key-names": {
         "answer": "yes",
-        "evidence": "Keys are capitalised keyboard names: Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9."
+        "evidence": "Keys are named as on the keyboard with capitals: Ctrl, Alt, Shift, End, Page down, Spacebar, F2, F4, F9."
       },
       "shortcuts-together-or-in-turn": {
         "answer": "yes",
-        "evidence": "Simultaneous keys are adjacent keycaps; the one sequence, 'Center the contents', separates presses with grey 'then' (Alt H then A then C)."
+        "evidence": "Chorded keys sit as adjacent keycaps (Ctrl D), while the sequence in 'Center the contents' is split by grey 'then' words between Alt H, A and C."
       },
       "shortcuts-one-platform": {
         "answer": "yes",
-        "evidence": "Only Windows keys appear (Ctrl, Alt, Shift); no Command or Option keys."
+        "evidence": "All keys are Windows keys (Ctrl, Alt, Shift); no Command or Option appears."
       },
       "shortcuts-keys-aligned": {
         "answer": "yes",
-        "evidence": "Each row has its action at left and keycaps right-aligned to the column's right edge on the same line."
+        "evidence": "Each row puts the action at left and keycaps on the same line, right-aligned to one column edge at the right of each group."
       },
       "keycap-contrast": {
         "answer": "yes",
-        "evidence": "Key names are bold near-black on light grey keycaps, e.g. 'Page down', far above 4.5:1."
+        "evidence": "Key names are bold dark navy on a very light grey keycap fill with dark outline, well above 4.5:1."
       },
       "keycap-square": {
         "answer": "yes",
-        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are drawn as squares at least as wide as tall."
+        "evidence": "Single-character caps D, V, 1, !, =, H, A and C are about as wide as they are tall, roughly square."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Group headings like 'Move and select' are large bold near-black on white."
+        "evidence": "Group headings Edit, Move and select, Format, Formulas are large bold dark navy on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each action label shares a ruled row with its keycaps, so 'Fill down' clearly pairs with Ctrl D."
+        "evidence": "Each action label sits on the same ruled row as its keycaps, e.g. 'Fill down' with Ctrl D."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Action labels reuse the app's own feature names, e.g. 'Open Paste Special' and 'Open Format Cells', consistent with the Edit and Format headings."
+        "evidence": "Labels use the app's plain terms consistently, e.g. Paste Special, Format Cells, sum, sheet, workbooks."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two columns of shortcut rows with keycaps."
+        "evidence": "No horizontal bars: the exhibit is a two-column shortcut list of action rows and keycaps."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Action labels are bold dark text on white; the grey 'then' separators remain readable above 4.5:1."
+        "evidence": "Action labels are bold dark navy on white; the 'then' connectors are mid grey on white and still legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bdb845b9f91c1f9c2c7ecda538424352ef851fb660974bf8772fbfa482d3c8ce",
+      "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
+      "images": {
+        "house": "sha256:313494209e2d90988b66e529283348b0fc50a649a3eb3032baf9929b160e2a5a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "shortcuts-few": {
+            "answer": "yes",
+            "evidence": "Each of the four groups (Edit, Move and select, Format, Formulas) holds exactly three shortcuts."
+          },
+          "shortcuts-grouped": {
+            "answer": "yes",
+            "evidence": "Shortcuts sit under short task headings: Edit, Move and select, Format, Formulas."
+          },
+          "shortcuts-action-named": {
+            "answer": "yes",
+            "evidence": "Actions read as full plain phrases such as 'Go to the next sheet' and 'Recalculate all workbooks', clear without the heading."
+          },
+          "shortcuts-modifier-order": {
+            "answer": "yes",
+            "evidence": "Modifiers always lead in Ctrl, Alt, Shift order with the main key last: 'Ctrl Alt V', 'Ctrl Shift !', 'Ctrl Page down'."
+          },
+          "shortcuts-key-names": {
+            "answer": "yes",
+            "evidence": "Keys are capitalised keyboard names: Ctrl, Alt, Shift, Spacebar, End, Page down, F2, F4, F9."
+          },
+          "shortcuts-together-or-in-turn": {
+            "answer": "yes",
+            "evidence": "Simultaneous keys are adjacent keycaps; the one sequence, 'Center the contents', separates presses with grey 'then' (Alt H then A then C)."
+          },
+          "shortcuts-one-platform": {
+            "answer": "yes",
+            "evidence": "Only Windows keys appear (Ctrl, Alt, Shift); no Command or Option keys."
+          },
+          "shortcuts-keys-aligned": {
+            "answer": "yes",
+            "evidence": "Each row has its action at left and keycaps right-aligned to the column's right edge on the same line."
+          },
+          "keycap-contrast": {
+            "answer": "yes",
+            "evidence": "Key names are bold near-black on light grey keycaps, e.g. 'Page down', far above 4.5:1."
+          },
+          "keycap-square": {
+            "answer": "yes",
+            "evidence": "Single-character caps D, V, 1, !, =, H, A, C are drawn as squares at least as wide as tall."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Group headings like 'Move and select' are large bold near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each action label shares a ruled row with its keycaps, so 'Fill down' clearly pairs with Ctrl D."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Action labels reuse the app's own feature names, e.g. 'Open Paste Special' and 'Open Format Cells', consistent with the Edit and Format headings."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two columns of shortcut rows with keycaps."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Action labels are bold dark text on white; the grey 'then' separators remain readable above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

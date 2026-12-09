@@ -1,6 +1,6 @@
 {
   "block": "device-showcase",
-  "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+  "definition": "sha256:b9fbf21be8be2fddb33c48d0e6348ce13d164c6e235a64a90584ebb55effc053",
   "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
   "judge": {
     "vendor": "anthropic",
@@ -8,38 +8,80 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+    "house": "sha256:4ed9a0e185ff5935d3527547685bdb005cd6db4ac9c2087f4c79186e2068b117"
   },
   "answers": {
     "house": {
       "device-showcase-real-screens": {
         "answer": "yes",
-        "evidence": "The three browser frames show real product screens: a Recents deck list, a slide editor with thumbnails and an agent panel, and a full-screen Hamburg slide."
+        "evidence": "All three browser windows show a populated app screen: a Recents list with three deck cards and sidebar, an editor with slide thumbnails, a dark slide and an Aira side panel, and a full-bleed night photo of a Hamburg container terminal with the title 'Altenwerder works through the night'. None is blank or lorem ipsum."
       },
       "device-showcase-straight-on": {
         "answer": "yes",
-        "evidence": "All three browser windows are flat rectangles, with no tilt, rotation or 3D."
+        "evidence": "Each of the three browser frames is a flat, axis-aligned rectangle with horizontal top bars and vertical edges, with no tilt, rotation, perspective or 3D shadows."
       },
       "device-showcase-relative-scale": {
         "answer": "yes",
-        "evidence": "All three frames are the same kind of device and drawn at about the same width of roughly 485 px and height of about 345 px."
+        "evidence": "All three are the same kind (browser window) and are drawn at the same size, about 485 px wide by 347 px tall (y 280 to 627), with the same top edge and baseline."
       },
       "device-showcase-legible-size": {
         "answer": "yes",
-        "evidence": "Each frame runs from about y=280 to y=627, around 347 px tall, above the 200 px minimum."
+        "evidence": "Each browser window spans roughly y=280 to y=627 on the 1080 px tall slide, about 347 px tall, which is above the 200 px minimum."
       },
       "device-showcase-one-look": {
         "answer": "yes",
-        "evidence": "All three share the same browser chrome: three dots and a rounded address bar."
+        "evidence": "All three use the same browser chrome: grey title bar with three dots and a white address bar, thin grey outline, same corner treatment, one product UI style."
       },
       "device-showcase-labelled": {
         "answer": "yes",
-        "evidence": "Each screen has a label below it at the same left-aligned position: 'Find the deck', 'Edit the slides', 'Present the deck'."
+        "evidence": "Each window has a short step name in the same large dark text directly below its left edge, at the same height (y about 674): 'Find the deck', 'Edit the slides' and 'Present the deck'."
       },
       "device-showcase-order": {
         "answer": "yes",
-        "evidence": "Left to right the screens go find, edit, present, which is the order of the flow."
+        "evidence": "Left to right the screens go Find the deck (Recents list), Edit the slides (editor), Present the deck (fullscreen slide), which is the logical order of the flow."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+      "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
+      "images": {
+        "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "device-showcase-real-screens": {
+            "answer": "yes",
+            "evidence": "The three browser frames show real product screens: a Recents deck list, a slide editor with thumbnails and an agent panel, and a full-screen Hamburg slide."
+          },
+          "device-showcase-straight-on": {
+            "answer": "yes",
+            "evidence": "All three browser windows are flat rectangles, with no tilt, rotation or 3D."
+          },
+          "device-showcase-relative-scale": {
+            "answer": "yes",
+            "evidence": "All three frames are the same kind of device and drawn at about the same width of roughly 485 px and height of about 345 px."
+          },
+          "device-showcase-legible-size": {
+            "answer": "yes",
+            "evidence": "Each frame runs from about y=280 to y=627, around 347 px tall, above the 200 px minimum."
+          },
+          "device-showcase-one-look": {
+            "answer": "yes",
+            "evidence": "All three share the same browser chrome: three dots and a rounded address bar."
+          },
+          "device-showcase-labelled": {
+            "answer": "yes",
+            "evidence": "Each screen has a label below it at the same left-aligned position: 'Find the deck', 'Edit the slides', 'Present the deck'."
+          },
+          "device-showcase-order": {
+            "answer": "yes",
+            "evidence": "Left to right the screens go find, edit, present, which is the order of the flow."
+          }
+        }
+      }
+    }
+  ]
 }
