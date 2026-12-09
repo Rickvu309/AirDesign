@@ -33,6 +33,76 @@
       "args": {
         "script": "screenshot({ target: get().slides[0] })"
       }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"bar\", rows: [[\"North\\u0007America\", 42], [\"Europe\", 31]], focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"bar\", rows: [[\"N\".repeat(9000), 42], [\"Europe\", 31]], focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"bar\", rows: Array.from({ length: 500 }, (_, at) => [\"Store \" + String(at + 1), at + 1]), focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"column\", rows: Array.from({ length: 500 }, (_, at) => [\"Week \" + String(at + 1), at + 1]), focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"table\", rows: [[\"Order\", \"Customer\"], ...Array.from({ length: 100 }, (_, at) => [\"A-\" + String(1000 + at), \"Customer \" + String(at + 1)])] })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"table\", rows: [[\"Order\", \"Customer\"], ...Array.from({ length: 64 }, (_, at) => [\"A-\" + String(1000 + at), \"Customer \" + String(at + 1)])] })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"slope\", rows: [\"App\", \"Branch\", \"Website\", \"Chat\", \"Phone\"].map((name) => [name, [0, 0]]) })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"bar\", rows: [[\"North\", 42], [\"Europe\", 31]], focus: \"\", suffix: \"Quarterly \".repeat(800).slice(0, 7999) })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"stage-gate\", current: \"Launch\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\nconst b = insert({ parent: s, kind: \"block\", block: \"bar\", rows: Array.from({ length: 8 }, (_, at) => [\"Store \" + String(at + 1), at + 1]), focus: \"\" })\nupdate({ target: b, props: { rows: Array.from({ length: 500 }, (_, at) => [\"Store \" + String(at + 1), at + 1]) } })"
+      }
     }
   ],
   "each": [
