@@ -1,0 +1,115 @@
+import {
+  BlockPropertyError,
+  type LayoutFrame,
+  type Property,
+  columnFrame,
+  counts,
+  drawBlock,
+  list,
+  originBox,
+  plotFrame,
+  text,
+} from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { figureCaps, paintFigure, readScene } from "../../../families/figures/index.js"
+import { viseCamera, viseGroups, viseParts, viseSubtitle, viseTitle } from "./sample.js"
+
+type Fields = Readonly<Record<string, string | number | readonly number[]>>
+type Angles = { readonly azimuth: number; readonly elevation: number }
+
+const isObject = (value: unknown) => typeof value === "object" && value !== null && !Array.isArray(value)
+const field = <const T extends Fields | Angles | { readonly apart: number }>(
+  type: string,
+  fallback: T,
+): Property<T> => ({
+  type,
+  default: fallback,
+  accepts: (value): value is T => isObject(value),
+})
+const item = (type: string) => field<Fields>(type, {})
+const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readonly T[]> => ({
+  ...list,
+  accepts: (value): value is readonly T[] => Array.isArray(value) && value.every(isObject),
+})
+
+const guidance = [
+  "Draw a real machine whose working is the point of the slide: 40 or more small, precise parts in world units, z up.",
+  "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a solid named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }.",
+  "Give every part a name and a tone: base, structure, subject, or lit for the one part the slide is about. Put parts that move together in a group, and give each group an apart offset that pose apart (0 to 1) takes it to.",
+  `Keep parts from passing through each other: end a rod on the face it meets. A figure holds ${String(figureCaps.parts)} parts and a scene of ${figureCaps.bytes.toLocaleString("en-US")} bytes.`,
+].join("\n\n")
+
+export const figure = defineBlock({
+  name: "figure",
+  evidence: ["A model and facts for each of its parts"],
+  layout: "plot",
+  purpose: "Show a real machine in 3D as named parts, so a reader learns how it works.",
+  guidance,
+  minimum: { w: "{sizing.figure.minimum.w}" },
+  props: {
+    title: text(viseTitle, titleMeaning),
+    subtitle: text(viseSubtitle, subtitleMeaning),
+    camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
+    pose: field<{ readonly apart: number }>("{ apart: 0 to 1 }", { apart: 0 }),
+    groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
+    parts: listed(list(item("a box, cylinder, rod, ticks, knurl, ring, dots or needle"), viseParts, figureCaps.parts)),
+  },
+  variants: [],
+  advice: "Split a larger machine into two figures, one per assembly.",
+  fitWidth: true,
+  build: ({ title, subtitle, ...scene }, kit, _form, width): LayoutFrame => {
+    const read = readScene(scene)
+    const gap = kit.number("{space.300}")
+    const w = width ?? kit.number("{layout.region.body.w}")
+    const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
+    const used =
+      (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h) +
+      (subtitle.trim() === "" ? 0 : kit.labelSize(subtitle.trim(), "body2", w).h) +
+      (title.trim() === "" && subtitle.trim() === "" ? 0 : 2 * gap)
+    const room = {
+      w,
+      h: Math.max(kit.number("{sizing.figure.minimum.h}"), kit.number("{layout.region.body.h}") - used),
+    }
+    const painted = paintFigure(read, {
+      ...room,
+      pad: kit.number("{sizing.figure.pad}"),
+      shade: [
+        "{sizing.figure.shade.0}",
+        "{sizing.figure.shade.1}",
+        "{sizing.figure.shade.2}",
+        "{sizing.figure.shade.3}",
+      ].map((name) => kit.number(name as `{${string}}`)),
+      litBody: kit.number("{sizing.figure.lit.body}"),
+      litShade: [
+        "{sizing.figure.lit.0}",
+        "{sizing.figure.lit.1}",
+        "{sizing.figure.lit.2}",
+        "{sizing.figure.lit.3}",
+      ].map((name) => kit.number(name as `{${string}}`)),
+      marks: { tail: kit.number("{sizing.figure.needle.tail}"), dot: kit.number("{sizing.figure.dot}") },
+    })
+    if (!painted.fits)
+      throw new BlockPropertyError(
+        "parts",
+        `figure: this figure draws ${String(painted.layers.length)} layers and a figure holds ${figureCaps.layers.toLocaleString("en-US")} layers: use fewer parts, details or round parts`,
+      )
+    const drawing = drawBlock(
+      plotFrame(
+        "Figure",
+        {
+          box: originBox(painted.w, painted.h),
+          sizing: { w: "fixed", h: "fixed" },
+          x: { kind: "linear", min: 0, max: painted.w },
+          y: { kind: "linear", min: 0, max: painted.h },
+        },
+        painted.layers,
+      ),
+    )
+    return columnFrame(
+      "Figure block",
+      { box: originBox(w, 0), sizing: { w: "fixed", h: "hug" }, gap, align: "top-center" },
+      title.trim() === "" && subtitle.trim() === "" ? [drawing] : [header, drawing],
+    )
+  },
+})

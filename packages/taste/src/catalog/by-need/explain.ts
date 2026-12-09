@@ -30,6 +30,7 @@ import { dynamicView } from "../../blocks/explain/dynamic-view/block.js"
 import { edgeNetwork } from "../../blocks/explain/edge-network/block.js"
 import { entityRelationship } from "../../blocks/explain/entity-relationship/block.js"
 import { eventDriven } from "../../blocks/explain/event-driven/block.js"
+import { figure } from "../../blocks/explain/figure/block.js"
 import { fishbone } from "../../blocks/explain/fishbone/block.js"
 import { fiveForces } from "../../blocks/explain/five-forces/block.js"
 import { flowchart } from "../../blocks/explain/flowchart/block.js"
@@ -121,6 +122,7 @@ export const explain = inNeed("explain", [
   edgeNetwork,
   entityRelationship,
   eventDriven,
+  figure,
   fishbone,
   fiveForces,
   flowchart,

@@ -29,6 +29,7 @@ import { dynamicView } from "../../../blocks/explain/dynamic-view/testing/measur
 import { edgeNetwork } from "../../../blocks/explain/edge-network/testing/measure.js"
 import { entityRelationship } from "../../../blocks/explain/entity-relationship/testing/measure.js"
 import { eventDriven } from "../../../blocks/explain/event-driven/testing/measure.js"
+import { figure } from "../../../blocks/explain/figure/testing/measure.js"
 import { fishbone } from "../../../blocks/explain/fishbone/testing/measure.js"
 import { fiveForces } from "../../../blocks/explain/five-forces/testing/measure.js"
 import { flowchart } from "../../../blocks/explain/flowchart/testing/measure.js"
@@ -120,6 +121,7 @@ export const explain = {
   "edge-network": edgeNetwork,
   "entity-relationship": entityRelationship,
   "event-driven": eventDriven,
+  figure,
   fishbone,
   "five-forces": fiveForces,
   flowchart,

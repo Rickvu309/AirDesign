@@ -27,6 +27,7 @@ dependencies:
     packages/taste/src/families/services,
     packages/taste/src/families/flows,
     packages/taste/src/families/rows,
+    packages/taste/src/families/figures,
   ]
 public:
   runtime: [src/index.ts]
