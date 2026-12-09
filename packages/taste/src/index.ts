@@ -6,6 +6,7 @@ export { findKinds, type FindKind, findScored as hitsOf, shownOf, weakOf } from 
 export { guide, type Guide, guides } from "./guides.js"
 export { balancedLogos } from "./logo-balance.js"
 export { iconProblems, type IconProblem } from "./icon-problems.js"
+export { placeholderProblems, type PlaceholderProblem } from "./placeholder-problems.js"
 export type { LineProblem } from "./line-problems.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"

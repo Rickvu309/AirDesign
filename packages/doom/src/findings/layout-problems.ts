@@ -12,6 +12,7 @@ import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "../layout/
 import { type LabelCover, labelCovers } from "./layout-label-covers.js"
 import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
+import type { ShapeRules } from "./slide-shape.js"
 import { judgeKids, type Placed } from "./layout-overlaps.js"
 import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
 import { spend, type Tally, wasStopped } from "../layout/index.js"
@@ -49,6 +50,7 @@ export type ProblemRules = {
   readonly contrast?: Contrast
   readonly thinRule?: number
   readonly imageScale?: number
+  readonly shape?: ShapeRules
 }
 
 const spill = 1

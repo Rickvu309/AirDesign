@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type IconProblem, type LineProblem, variablesOf } from "@airdesign/taste"
+import { type IconProblem, type LineProblem, type PlaceholderProblem, variablesOf } from "@airdesign/taste"
 
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
@@ -13,6 +13,8 @@ export type Finding =
   | doom.ThemeProblem
   | IconProblem
   | LineProblem
+  | PlaceholderProblem
+  | ReturnType<typeof doom.shapeProblems>[number]
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
 
@@ -137,6 +139,16 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `${named(fold, node)}: it is a place for a picture and holds none; give it a picture, or remove it.`
     case "low-resolution":
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`
+    case "placeholder":
+      return `${named(fold, node)}: "${problem.words}" is placeholder text, which no one can send; write the real words or remove it.`
+    case "empty-band":
+      return `${node}: its content ends at y ${String(problem.from)} and leaves ${String(problem.to - problem.from)} px empty down to y ${String(problem.to)}; grow the exhibit into that space or add what the title needs.`
+    case "squeezed-chart":
+      return `${named(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
+    case "body-gap":
+      return `${node}: the body starts ${String(problem.gap)} px under the title here and ${String(problem.usual)} px under it on ${problem.on}; move the body up so every slide keeps one gap.`
+    case "source-moves":
+      return `${named(fold, node)}: it sits at y ${String(problem.y)} here and at y ${String(problem.usual)} on ${problem.on}; move it to y ${String(problem.usual)} so it stays put from slide to slide.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
   }

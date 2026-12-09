@@ -27,6 +27,7 @@ describe("the taste entry", () => {
       "picturesOf",
       "piece",
       "pieces",
+      "placeholderProblems",
       "placeholderWords",
       "placementRules",
       "problemRules",

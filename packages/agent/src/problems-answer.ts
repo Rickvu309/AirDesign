@@ -25,7 +25,11 @@ export type Problems = {
   readonly omitted?: Readonly<Record<string, number>>
   readonly pictures?: "unchecked"
 }
-export type Laid = Problems & { readonly boxes?: ReadonlyMap<doom.NodeId, doom.Box> }
+type Shape = ReturnType<typeof doom.slideShape>
+export type Laid = Problems & {
+  readonly boxes?: ReadonlyMap<doom.NodeId, doom.Box>
+  readonly shapes?: readonly Shape[]
+}
 
 const layoutCodes: ReadonlySet<string> = new Set([
   "overflow",
@@ -134,6 +138,7 @@ type SlideCheck = {
   readonly pictured: readonly Found[]
   readonly unread: readonly doom.NodeId[]
   readonly heavy?: Heavy
+  readonly shape?: Shape
 }
 
 const layersHeld = 50_000
@@ -294,6 +299,7 @@ async function checkSlide(
     layout: [...laid.problems, ...lines],
     pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
     unread: unread(),
+    ...(problemRules.shape === undefined ? {} : { shape: doom.slideShape(fold, slide, layers, problemRules.shape) }),
   }
 }
 
@@ -336,6 +342,7 @@ export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = (
       problems: [...layout.flat(), ...pictured.flat(), ...offStyle],
       layout: "measured",
       boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
+      shapes: each.flatMap(({ shape }) => (shape === undefined ? [] : [shape])),
       unread: each.flatMap(({ unread }) => unread),
       ...(heavy === undefined ? {} : { heavy }),
       ...(Object.keys(omitted).length === 0 ? {} : { omitted }),

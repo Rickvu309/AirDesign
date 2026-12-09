@@ -1,0 +1,196 @@
+import { deckOf, propOf } from "../model/index.js"
+import type { Doom, NodeId, Rect, Resolved } from "../model/index.js"
+import { readNodeId } from "../model/index.js"
+import { bottom, right, union } from "./layout-rects.js"
+
+export type ShapeProblem = { readonly node: NodeId } & (
+  | { readonly code: "empty-band"; readonly from: number; readonly to: number }
+  | { readonly code: "squeezed-chart"; readonly band: number; readonly under: number }
+  | { readonly code: "body-gap"; readonly gap: number; readonly usual: number; readonly on: NodeId }
+  | { readonly code: "source-moves"; readonly y: number; readonly usual: number; readonly on: NodeId }
+)
+
+type Squeeze = { readonly node: NodeId; readonly band: number; readonly under: number }
+
+export type SlideShape = {
+  readonly slide: NodeId
+  readonly height: number
+  readonly title: { readonly node: NodeId; readonly bottom: number } | null
+  readonly body: { readonly top: number; readonly bottom: number } | null
+  readonly source: { readonly node: NodeId; readonly top: number } | null
+  readonly floor: number
+  readonly squeeze: Squeeze | null
+}
+
+export type ShapeRules = {
+  readonly titleZone: number
+  readonly sourceZone: number
+  readonly lineWidth: number
+  readonly markWidth: number
+  readonly underReach: number
+  readonly emptyBand: number
+  readonly squeezed: number
+  readonly gapSlack: number
+  readonly sourceSlack: number
+}
+
+const sourceLines = 2
+const marksInRow = 3
+const backdrop = 0.95
+
+type Placed = {
+  readonly id: NodeId | undefined
+  readonly node: Resolved
+  readonly parent: NodeId | undefined
+  readonly rect: Rect
+  readonly lines: readonly Rect[]
+  readonly painted: boolean
+}
+
+const shown = (node: Resolved) => node.opacity > 0
+const filled = (node: Resolved) => node.fills.some((paint) => paint.opacity > 0)
+const stroked = (node: Resolved) => node.strokes.some((paint) => paint.opacity > 0) && (node.stroke?.weight ?? 0) > 0
+
+function placeAll(layers: readonly Resolved[]): readonly Placed[] {
+  const all: Placed[] = []
+  const walk = (node: Resolved, x: number, y: number, parent: NodeId | undefined) => {
+    if (!shown(node)) return
+    const rect = { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h }
+    const lines = (node.text?.lines ?? [])
+      .filter((line) => line.runs.some((run) => run.text.trim() !== ""))
+      .map((line) => ({ x: rect.x + line.x, y: rect.y + line.y, w: line.w, h: line.h }))
+    const id = readNodeId(node.id)
+    all.push({ id, node, parent, rect, lines, painted: !node.mask && (filled(node) || stroked(node)) })
+    const origin = node.box.fit?.origin
+    for (const kid of node.children) walk(kid, rect.x - (origin?.x ?? 0), rect.y - (origin?.y ?? 0), id ?? parent)
+  }
+  for (const layer of layers) walk(layer, 0, 0, undefined)
+  return all
+}
+
+const inkOf = (each: Placed): Rect | null =>
+  each.lines.length > 0 ? union(each.lines) : each.painted ? each.rect : null
+
+function squeezeOf(
+  rules: ShapeRules,
+  placed: readonly Placed[],
+  source: NodeId | undefined,
+  wide: number,
+  high: number,
+  body: number,
+): Squeeze | null {
+  const marks = placed.filter(
+    ({ node, rect, painted, lines }) =>
+      painted &&
+      filled(node) &&
+      lines.length === 0 &&
+      node.children.length === 0 &&
+      (node.geometry === null || node.geometry.kind === "rect") &&
+      rect.w >= rules.markWidth * wide,
+  )
+  const rows = new Map<number, Placed[]>()
+  for (const mark of marks) {
+    const width = Math.round(mark.rect.w)
+    rows
+      .set(width, rows.get(width) ?? [])
+      .get(width)!
+      .push(mark)
+  }
+  const row = [...rows.values()]
+    .filter((each) => new Set(each.map(({ rect }) => Math.round(rect.x))).size >= marksInRow)
+    .toSorted((a, b) => b.length - a.length)[0]
+  const span = row === undefined ? null : union(row.map(({ rect }) => rect))
+  if (row === undefined || span === null) return null
+  const step = rules.underReach * high
+  const hanging = placed
+    .filter(
+      ({ id, lines, rect, painted }) =>
+        id !== source &&
+        !painted &&
+        lines.length > 0 &&
+        rect.y >= bottom(span) - 1 &&
+        rect.x < right(span) &&
+        right(rect) > span.x,
+    )
+    .toSorted((a, b) => a.rect.y - b.rect.y)
+  let reach = bottom(span) + step
+  let under = 0
+  for (const each of hanging) {
+    if (each.rect.y > reach) break
+    const end = bottom(union(each.lines)!)
+    under = Math.max(under, end - bottom(span))
+    reach = Math.max(reach, end + step)
+  }
+  if (span.h >= rules.squeezed * body || under <= span.h) return null
+  const holder = row[0]!.parent
+  return { node: holder ?? row[0]!.id!, band: Math.round(span.h), under: Math.round(under) }
+}
+
+export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[], rules: ShapeRules): SlideShape {
+  const { w, h } = deckOf(doom).size
+  const placed = placeAll(layers).filter(
+    ({ rect }) => !(rect.x <= 0 && rect.y <= 0 && rect.w * rect.h >= backdrop * w * h),
+  )
+  const worded = placed.filter((each) => each.lines.length > 0 && each.id !== undefined)
+  const titled = worded
+    .filter(
+      ({ id, rect }) =>
+        propOf(doom.nodes.get(id!), "text")?.style === "title" &&
+        rect.w >= rules.lineWidth * w &&
+        rect.y < rules.titleZone * h,
+    )
+    .toSorted((a, b) => a.rect.y - b.rect.y)[0]
+  const lowest = worded.toSorted((a, b) => b.rect.y - a.rect.y)[0]
+  const source =
+    titled !== undefined &&
+    lowest !== undefined &&
+    lowest !== titled &&
+    lowest.rect.y >= rules.sourceZone * h &&
+    lowest.rect.w >= rules.lineWidth * w &&
+    lowest.lines.length <= sourceLines
+      ? { node: lowest.id!, top: union(lowest.lines)!.y }
+      : null
+  const title = titled === undefined ? null : { node: titled.id!, bottom: bottom(union(titled.lines)!) }
+  const floor = source?.top ?? h - (titled?.rect.y ?? 0)
+  const content = placed.flatMap((each) => {
+    if (each === titled || (source !== null && each.id === source.node)) return []
+    const ink = inkOf(each)
+    return ink === null || (title !== null && ink.y < title.bottom - 1) ? [] : [ink]
+  })
+  const held = union(content)
+  const body = held === null ? null : { top: held.y, bottom: bottom(held) }
+  const squeeze =
+    body === null || title === null ? null : squeezeOf(rules, placed, source?.node, w, h, floor - body.top)
+  return { slide, height: h, title, body, source, floor, squeeze }
+}
+
+function usualOf(values: readonly number[]): number {
+  const counts = new Map<number, number>()
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
+  return [...counts].toSorted((a, b) => b[1] - a[1] || b[0] - a[0])[0]![0]
+}
+
+export function shapeProblems(shapes: readonly SlideShape[], rules: ShapeRules): readonly ShapeProblem[] {
+  const found: ShapeProblem[] = []
+  for (const { slide, height, title, body, floor, squeeze } of shapes) {
+    if (title !== null && body !== null && floor - body.bottom >= rules.emptyBand * height)
+      found.push({ code: "empty-band", node: slide, from: Math.round(body.bottom), to: Math.round(floor) })
+    if (squeeze !== null) found.push({ code: "squeezed-chart", ...squeeze })
+  }
+  const gaps = shapes.flatMap(({ slide, height, title, body }) =>
+    title === null || body === null ? [] : [{ slide, height, gap: Math.round(body.top - title.bottom) }],
+  )
+  const tight = gaps.toSorted((a, b) => a.gap - b.gap)[0]
+  for (const { slide, height, gap } of gaps)
+    if (tight !== undefined && gap - tight.gap > rules.gapSlack * height)
+      found.push({ code: "body-gap", node: slide, gap, usual: tight.gap, on: tight.slide })
+  const sources = shapes.flatMap(({ height, source }) =>
+    source === null ? [] : [{ ...source, height, y: Math.round(source.top) }],
+  )
+  if (sources.length < 2) return found
+  const usual = usualOf(sources.map(({ y }) => y))
+  const on = shapes.find(({ source }) => source !== null && Math.round(source.top) === usual)!.slide
+  for (const { node, height, y } of sources)
+    if (Math.abs(y - usual) > rules.sourceSlack * height) found.push({ code: "source-moves", node, y, usual, on })
+  return found
+}
