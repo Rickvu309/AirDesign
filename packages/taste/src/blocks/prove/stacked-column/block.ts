@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, names, type Property, series, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, names, type Property, series, text, keysOf } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
@@ -18,7 +18,7 @@ import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
-const mostClaimed = 4
+const { mostClaimed } = counts({ mostClaimed: 4 })
 
 const focusParts: Property<string | readonly string[] | null> = {
   type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the first column; leave it out for the first part",
