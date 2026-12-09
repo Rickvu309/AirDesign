@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:edf673766d30dfdb33b0f056c025160861b1e2e593eda13ecb03f01f278152d0",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:9e3a5db86232a8059ca08c17ba1f125f1f4ce3fd2501896153a0d72a5b5ba1f7",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:a0dce29f070effa49ca3bb3d302e0b05559186b18084c8b3c752009f7c6a0508",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:90aaf201fc056f8f4efb8ab9fea0f198d63a2a478f553ab379f9026f603064e7",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
+            "at": "box"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:4776e9bbfb5070cd2881492025e7694bba9cc697a8e8498f071ec749bc694a11",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",

@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:e9328b1ff72548aaf1c51929f864f0081cd665e8de1aae600490175b16ab4c4f",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:7ee3aa1fa95f84ed151057338193461950de546c333603b72122914181b04bfe",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:cb6028695b173177b8d170a2b15e01c01fb35fdc7c6bc348ca82403269b6b02b",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:633c0aeb513dd6000f294700949e5565038492e372739afb34ba7c0700e085b3",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
+            "at": "box"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:50deb95dab6fdd1717021b87328e5c0e9f63b656a7c1a187d48207777422541d",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",

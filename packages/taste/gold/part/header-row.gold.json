@@ -870,6 +870,130 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:aa0a21157e30a36ccb17cf8330bae80fc1fc97d27aa1eb53b12e8a2b973e9036",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Empty text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Long text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Long text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Number text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Number text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:622a504376b12c21aba689b5525db23ead871290afc6f6464b83f7b44a8485cc",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Empty text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Long text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Long text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Number text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "Number text#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":20,\"min\":24}",
+          "at": "sample#0: Sample Second entry"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:df3654433797683c8f1e333400a4adc182f38920e66c736424fdc4899c73db59",
       "by": "skiair-findings: findings join gold, data same as gold",

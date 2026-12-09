@@ -240,6 +240,40 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:4ed15b18c73ef915f3987d503e30223a385a293d100e2f0a74bf128e1eb60357",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":116,\"room\":108}",
+          "at": "Long text#0: Sample Tile"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":135,\"room\":120}",
+          "at": "Long text#1: Sample Tile"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:58582082d2a6b267fbfc774c02f1adffabd31dec500c25a6be27413a366d9acb",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":116,\"room\":108}",
+          "at": "Long text#0: Sample Tile"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":135,\"room\":120}",
+          "at": "Long text#1: Sample Tile"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:62beecbb9ffd58fe5cdf491f7441683363daee1a83594e99d332d743250dcb81",
       "by": "skiair-findings: findings join gold, data same as gold",

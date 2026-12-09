@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:387fc6308688865a98eeb9be289db2904cccf68d536fc18c17d174fdee1b4198",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:e5d90b4ec1ec4582ccbed7fa5d27a6dea8b858fa3da55be3bc48d43ff0f5476b",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:1fa132f0d976deaac85c9860b2dbefd7cfb7f4a52372d9237aca9dae0e37ca2c",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:7549183ddaf1c2adef5749712d235acd8232ba344e29f054099fb57a20dd26f2",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:c82a6209e705537c6023d9f2027b3f493a63aa72ecd5f8adc29762da546cbad8",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "high-availability: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:1730b1274cabb2dae31021334922880a261b078ea492e494acf0e1a121e631b8",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:c82a6209e705537c6023d9f2027b3f493a63aa72ecd5f8adc29762da546cbad8",

@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:8aafe4493cb4f38e9d2a8628d739dfc24ee447b64f13e3ba69cd26fa035ad503",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:8aafe4493cb4f38e9d2a8628d739dfc24ee447b64f13e3ba69cd26fa035ad503",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:11b9a6f442aac0eb2498bcf7bcbc973411c946ed01590ebbcee222b0ebb65da5",
       "by": "skiair adoption",

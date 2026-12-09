@@ -328,6 +328,80 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:bdf2a717718bdf37e171de9f5af46b2a8353de9c7b5e21976f05b8372c02b7ab",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:4170c871e68601dedd154679d217e289559152888e2a59cb916ca10908f8496b",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Book a gate slot icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Check box release icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: File customs papers icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Find the pickup bay icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: Get delay alerts icon glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Item: See the live queue icon glyph"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:46c5778be1b9c0cce8273f48281bbb2fdae9adb5bd11a19297459d9920f0973d",
       "by": "skiair adoption",

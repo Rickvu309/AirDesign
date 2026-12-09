@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:5929afc7646caabdd7e0f2e889e21f3caf3bd4578c21fbf94efd5d7d9914dcc0",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:5835da866cfd2ef1ddc91d0d6da1e7c9437ad506c639cbcd28fe4d8311a03e75",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:0858dea8f7df5a5f1439d106479e82cc9acd50a16f59f917e59e3b4250b8b17f",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:dd54b1ae0f52cb40eee7699c190768892b95ce4c76fb7dbae0a1bdbd7f9bb623",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "reference-stack: this needs 1760 px of width and the slide holds 1440 px. Shorten the chip names, or move finer capabilities to a slide for that band.",
+            "at": "box"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:ed47b280bfa4c0d82d03b584128fd737fdef504a15a3015a1b202723feca719c",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:e4bd8ed908ed695a449994f15218a410ba45b49ddf4ae4008305a8afa62d5592",

@@ -1710,6 +1710,250 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:83864b9e3bb569483701c2b7e5ac2de3cfc78a54f264a84dbcf2df2f6159a77f",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":96,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:8997a29fe924f69d7b145a340668cdca38232f2080739d292cd2e8f67035ca50",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Long text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "Number text#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#1: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "broken-word",
+          "message": "{\"word\":\"Target\"}",
+          "at": "sample#2: Sample Target"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":129,\"room\":111}",
+          "at": "Long text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":167,\"room\":156}",
+          "at": "Long text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "Number text#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "Number text#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":101,\"room\":83}",
+          "at": "sample#1: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":139,\"room\":128}",
+          "at": "sample#2: Sample Trend specimen"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":128,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#0: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#1: Sample Measure"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":120,\"y\":346,\"w\":145,\"h\":24},\"with\":\"Sample Trend\"}",
+          "at": "Long text#2: Sample Measure"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:88bd8ba06313396f28b21b00f2b89bbf68864a7126a01fe9c44ff2c5c3977a36",
       "by": "skiair-findings: findings join gold, data same as gold",

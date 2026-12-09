@@ -73,6 +73,16 @@
         "by": "skiair adoption",
         "at": "2026-12-07"
       },
+      "house.standard": {
+        "data": "sha256:e7f5cb9a31703ba98a507da071e74ea459b53158690d32ef0267f0883218e0ae",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
+      "house.wide": {
+        "data": "sha256:b692f96fa34e82b47a9bf2ace43e62105381c8432297f6a309d2ea48c706f19a",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
       "midnight.briefing.standard": {
         "data": "sha256:2e84b7ad894ab65b9db840f8bbf886315c21e92d9360bec8b0a4862608b03f4c",
         "by": "skiair adoption",
@@ -224,6 +234,16 @@
         "data": "sha256:23a6e32cd77e84c78b41655ab49240d00836cd97cfa11df89162ad55c5d59729",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:023513cbf8db7f750a0daef543d9edaf2e8ce3f39ed4d1cc115eb2143cecb34c",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
+      "house.wide": {
+        "data": "sha256:03c843b29cfe0451680466c1dc8aaa2dcba8ac8ad446f3328fd5898c5e4bf502",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:c04c17e0c50b6f28b67a0a03c41180b0b46e857aff63d9ca0ac1f2e2bc31a0f2",
@@ -377,6 +397,16 @@
         "by": "skiair adoption",
         "at": "2026-12-07"
       },
+      "house.standard": {
+        "data": "sha256:1182863c79939f64a8147ef6f43730ea0ecc67194b649fe1fcbd137c65fcab1e",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
+      "house.wide": {
+        "data": "sha256:6a0ee69de0c25f4bd65acfca1555a1c0d391cacba7ad32c6807735a39d19d95b",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
       "midnight.briefing.standard": {
         "data": "sha256:f3878cc5213d438e9ecb1988daf8b454d8eead9f59066fbf9af2ef2fcf6187b9",
         "by": "skiair adoption",
@@ -528,6 +558,16 @@
         "data": "sha256:b0da74634d8a309e8013dfb91fae4dd996d1b114991ff8cfc0a934a37865bc2f",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:b16c5a8ecdcc295b93113384f41d01288b4dae752b134ed71d589c9a3fbcebed",
+        "by": "no judge",
+        "at": "2026-12-09"
+      },
+      "house.wide": {
+        "data": "sha256:c8abe29b588073d521d1ac02225d18c0502d0ceeac85192dad77ee9fb38fe7f5",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:aeafda751585bff3cdee3b7d80d192e65366ed68abc5a842d3773969cc39c58d",

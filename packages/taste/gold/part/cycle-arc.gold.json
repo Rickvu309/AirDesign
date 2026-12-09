@@ -170,6 +170,30 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:f7ca20b214d95b45b1827ba58c040c328e614aa1c7c32687af6adf6a3ee5e9fe",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":141,\"y\":319,\"w\":71,\"h\":2},\"with\":\"Sample Sales\"}",
+          "at": "Long text#2: Sample Sales to stock"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:4d8f91b1250ec1bd05554020e91665f31c0a6a63fece259ab444bf0418338683",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":165,\"y\":319,\"w\":71,\"h\":2},\"with\":\"Sample Sales\"}",
+          "at": "Long text#2: Sample Sales to stock"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:eed0f102045eeefb9c86d7a407c8a9e669decfba407187dae003c96708d0592f",
       "by": "skiair-findings: findings join gold, data same as gold",

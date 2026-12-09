@@ -170,6 +170,30 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:28aa138125ebd749316fe14288694ea4d2135a2b02883a4e20f4b5e0bae699bd",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":314,\"room\":300,\"side\":\"w\"}",
+          "at": "Long text#0: Sample Regional payments hub"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:416fd449027bb2da5559fe02c54240353a23bce5c472f7d426532f229c979b17",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":314,\"room\":300,\"side\":\"w\"}",
+          "at": "Long text#0: Sample Regional payments hub"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:c2c655345d3202266107da30fe659007d0a9ef0fac7b3aaff0aa8892822af017",
       "by": "skiair-findings: findings join gold, data same as gold",
