@@ -1,342 +1,488 @@
 {
   "block": "bar",
   "variant": "stacked",
-  "definition": "sha256:61603885ad76fb169f63ec8ef04e03af09abcd5d8c23e4eaffaef0413a8e4e99",
+  "definition": "sha256:b10d5bed72e79e5fb3e9565018231ee0487ad7f372141ed4f27d5e19b438d0e5",
   "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:eaf105e99d05a141e4a1c16dbd7aebdf22b491756d0e6421dd98dbaf62e9ae2d",
-    "consulting": "sha256:475713cc8613f9c89c7463fe62469333d2fe499a5c651fb5ec0279c78854f9ff",
-    "editorial": "sha256:ae4baffa59a69e254b92b6242cbdca1385367cbaaf8a4a45e3156d800ac572f6",
-    "midnight": "sha256:210fd18c61e65d049ac5be2f7a72d531ccbd204218a21905cc7b320385a26569",
-    "neutral": "sha256:c6160d6ecfa7c5234a7592ba111fabe89db208e16bb40114bcd023ffe07cb897",
-    "technical": "sha256:fd2d876af0980e2a543072ea6305adf25ae0516996012733a19d81980ff14489"
+    "clinical": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a",
+    "consulting": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a",
+    "editorial": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a",
+    "midnight": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a",
+    "neutral": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a",
+    "technical": "sha256:52bef07e908ac32642d9d0894f832ad28abea48866b655b7470e8fb930f95d5a"
   },
   "answers": {
     "clinical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "Rows follow natural order First, Second, Third class, then Crew."
+        "evidence": "Rows go First class, Second class, Third class, Crew, the natural ship-class order."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Navy and light-blue segments are flat rectangles with a thin white divider, no shadow or 3D."
+        "evidence": "Flat bars with square ends and thin white segment seams; no shadows or perspective."
       },
       "bar-focus": {
-        "answer": "yes",
-        "evidence": "Dark navy marks Died in every row, the component the headline asks to notice; light blue is Survived."
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: blue Died and pale blue Survived repeat in every row."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
-        "evidence": "Chart is stacked with one bar per row, not clustered groups."
+        "evidence": "Not grouped: each class has one stacked bar of Died plus Survived."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Each row splits into Died (e.g. 122) and Survived (203) that sum to the total at the end (325)."
+        "evidence": "Died and Survived are distinct parts of each class total, printed at the end (325, 285, 706, 885)."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "The Died segment (navy) starts at the common left baseline in all four rows, so it is directly comparable."
+        "evidence": "Died is the first segment on the common baseline, which fits the claim that more crew died than any class."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Stacks end at different lengths (325 to 885), as counts rather than 100% stacks."
+        "evidence": "Not a 100% chart: bars vary from 325 to 885 in total length."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names at left and 'Died'/'Survived' captions placed under the Crew segments identify rows and shades."
+        "evidence": "Class names at left and Died/Survived tags below the Crew bar tell what each segment is."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Died' and 'Survived' match the headline and subtitle's survival outcome wording."
+        "evidence": "Died and Survived are plain words matching the headline 'died' and subtitle 'survival outcome'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Row names, segment captions and numbers are horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "First, Second, Third class and Crew all end at the same right edge near x=249."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate row names on white and white-on-navy / dark-on-light-blue segment numerals are all legible."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Totals 325, 285, 706 and 885 sit just to the right of each stack end; all positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on navy and dark text on light blue segments, plus black totals on white, are all high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'More crew members died than passengers in any single class' sits at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Crew Died segment (673) is visibly longer than any class's Died segment (122, 167, 528), as the title claims."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline has 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'More crew members died' comes first and carries the key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names people aboard the Titanic by ticket class or crew and outcome, April 1912: measure, place and time."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white are legible."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source cites the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Attribution is directly under the Died/Survived captions at the bottom."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source begins at x=120, left-aligned with the title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey source text on white is above 4.5:1."
+        "evidence": "All text, including in-bar counts and axis tags, is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: row captions such as Second class fit on a single line left of the axis."
+        "evidence": "No very long category name appears; the image shows brief row labels First class, Second class, Third class and Crew."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Row names are right-aligned at the axis (right edge about x=260)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey class names and black Died/Survived tags read on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Totals 325, 285, 706 and 885 are placed outside, right of each bar end."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the navy and light blue stacks run horizontally with totals like 706 beside the Third class bar end."
+        "evidence": "No outside labels on vertical columns: this clinical slide's totals (325, 285, 706, 885) are right of horizontal bars."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the stacks split each group into died and survived counts, with no gap-to-target bars."
+        "evidence": "No variance marks appear; the image shows Died and Survived headcounts such as 167 and 118 for Second class."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart is drawn; the white slide shows four stacked bars and Died/Survived captions below them."
+        "evidence": "No line chart appears; the image shows four stacked horizontal bars of Died and Survived counts."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: Second class shows a navy 167 segment beside a light blue 118 segment on the white slide."
+        "evidence": "No negative values: every count is between 118 and 885."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label has more than three digits; Crew total 885 is the longest number on the slide."
+        "evidence": "The biggest label is 885, three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 122 on strong blue and dark 203 on pale blue are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline: 'More crew members died than passengers in any single class'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the visible finding: the crew's Died segment (673) is longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the key claim about crew deaths."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (people aboard by outcome), scope (ticket class or crew) and April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subtitle states people aboard the Titanic by ticket class or crew status and survival outcome in April 1912, so unit, measure and period are identifiable."
+        "evidence": "Subtitle states people counts by class and outcome, April 1912; counts are the unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline and grey subtitle on white have strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source sits below the chart and its Died/Survived tags."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at the left margin like the headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white text is readable."
       }
     },
     "consulting": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "Rows run First class, Second class, Third class, Crew, a natural ordinal sequence."
+        "evidence": "Top to bottom: First, Second, Third class, Crew; a natural class order, not sorted by size."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Royal-blue and periwinkle segments are flat blocks with thin white seams, no shadow."
+        "evidence": "Plain flat rectangles with clean ends; no 3D, gradient or shadow."
       },
       "bar-focus": {
-        "answer": "yes",
-        "evidence": "Deep royal blue marks the Died component in each row, matching the headline; periwinkle is Survived."
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: colour encodes the outcome series only."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
-        "evidence": "No clusters; each row is a single stacked bar."
+        "evidence": "Bars are stacked rather than clustered side by side."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Each bar splits into Died and Survived (673 + 212 for Crew) with the row total 885 beside it."
+        "evidence": "Each row's Died and Survived add to the stated total, e.g. 528 + 178 = 706 for Third class."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "Royal-blue Died segments all begin at the left axis, the common baseline for comparing across rows."
+        "evidence": "Died begins at the shared left baseline in each bar, so deaths compare easily across classes."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Stacks end at different lengths because they show counts, not 100%."
+        "evidence": "No 100% stacked chart: totals run from 285 to 885 so bars end at different points."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names left, and 'Died'/'Survived' captions under the Crew bar tie to each colour."
+        "evidence": "Category names plus Died and Survived tags under the Crew bar identify the labelled things."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Died' matches the title's 'died'; 'Survived' matches 'survival outcome' in the subtitle."
+        "evidence": "Died and Survived mirror the plain wording of the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Four row names share a right edge near x=249."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey row names on white and segment numerals (white on royal blue, black on periwinkle) read well."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Totals 325, 285, 706, 885 are just past each stack's right end; all positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on deep royal blue and black on periwinkle are both well over 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold near-black title heads the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title claims more crew died than any single passenger class; the 673 Died segment for Crew is the longest navy segment."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten-word headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Begins with 'More crew members died', the key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (people by class and outcome), the Titanic and April 1912."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and grey subtitle on white clear contrast thresholds."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Attribution line sits below the chart's captions."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Flush left at x=120 with the title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Medium grey on white source text appears above 4.5:1."
+        "evidence": "Row names, in-bar counts and the Died and Survived tags are all horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the longest row label, Second class, is two short words on a single line."
+        "evidence": "All category names are brief."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels share a right edge against the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey names and black tags are readable against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Row totals sit just beyond the right end of each bar, as for positive values."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the royal blue and periwinkle stacks are horizontal and totals such as 325 sit to the right."
+        "evidence": "No outside labels on vertical columns: the consulting slide has horizontal bars with totals to their right."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: each bar is a died-plus-survived count, for instance 673 plus 212 for Crew."
+        "evidence": "No variance marks appear; this image instead shows each class split into Died and Survived counts, for example Crew at 673 and 212."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: only four horizontal stacks with in-segment white and dark labels appear on the slide."
+        "evidence": "No line chart: the exhibit is four horizontal stacks."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values anywhere: First class reads 122 and 203, both positive, and all others are too."
+        "evidence": "No negative values appear; the image shows positive counts only, with First class at 122 and 203."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label is longer than three digits; totals 325, 285, 706 and 885 are already plain three-digit integers."
+        "evidence": "Values are at most three digits (885)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 167 on blue and dark 118 on pale blue both read, though 118 is tight in its small segment."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title is a bold line at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "It says more crew died than passengers in any class, which the 673 Died bar shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The crew-deaths claim comes first in the sentence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure (people aboard by outcome), the groups and April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Teal-dark headline over a grey subtitle naming people aboard the Titanic by class or crew and survival outcome, April 1912."
+        "evidence": "Subject is people aboard the Titanic by class and outcome, counted, in April 1912."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and slate subtitle against white have ample contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line cites the 1912 British Board of Trade inquiry and the R datasets Titanic table."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the plot and axis tags."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source attribution is flush left, starting at the same x as the title and the first row label."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white clears 4.5:1."
       }
     },
     "editorial": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "Rows go First class, Second class, Third class, Crew in natural order."
+        "evidence": "The class hierarchy First, Second, Third, then Crew sets the natural order, top to bottom."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Chocolate-brown and tan segments are flat rectangles with thin cream seams on a cream background."
+        "evidence": "Flat segments with crisp visible ends and no depth effects."
       },
       "bar-focus": {
-        "answer": "yes",
-        "evidence": "Dark brown highlights Died in every row, the component the headline addresses; tan is Survived."
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: the blue Died and pale Survived colours are uniform across rows."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
-        "evidence": "Single stacked bar per row; there are no clusters."
+        "evidence": "No grouped clusters, just one stacked bar per class."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Brown Died and tan Survived segments add up to the stated row total (e.g. 528 + 178 = 706)."
+        "evidence": "The segments are the two outcomes Died and Survived, and the totals (e.g. 325 for First class) are printed."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "Brown Died segments all start at the same left baseline, making the cross-row comparison direct."
+        "evidence": "Died, the compared component, starts at the common baseline in all four bars."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Counts, not percentages; stacks end at differing positions."
+        "evidence": "No 100% stacked chart: the stacks are in counts and end at different points (325 to 885)."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names at left; 'Died' and 'Survived' captions sit under the Crew segments' columns."
+        "evidence": "Each row is named, and the Died and Survived captions below the last bar mark the segments."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Died' and 'Survived' repeat the headline's and subtitle's own outcome words."
+        "evidence": "Plain words Died and Survived echo the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text; all labels are horizontal."
+        "evidence": "All chart text is horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Category names such as 'Second class' are short."
+        "evidence": "No very long category name appears; the image shows four short row names, with 'Second class' the longest and printed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Row names end on a shared right edge near x=258."
+        "evidence": "Names finish at the same right edge near x=260."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Taupe row names on cream and white numerals on brown / dark numerals on tan are legible."
+        "evidence": "Text is grey or black on white and is readable."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Totals 325, 285, 706, 885 sit right of the stack ends; all positive."
+        "evidence": "Total figures lie immediately right of the bars' ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels on vertical columns: bars here are horizontal and totals follow their right ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: First class shows 122 died and 203 survived rather than a delta."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the editorial slide draws horizontal stacked bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values appear; the image shows only positive counts from 118 up to 885."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: counts top out at 885."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark brown is very strong; dark text on tan is also above 4.5:1."
+        "evidence": "In-bar counts such as 528 (white on blue) and 178 (dark on pale blue) read well."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black headline at upper left."
+        "evidence": "A headline appears above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The Crew row's brown 673 segment is clearly the longest Died segment, supporting the headline."
+        "evidence": "The headline states a finding the bars confirm: Crew Died is 673, above any class."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words, below 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The crew deaths finding is first in the sentence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle provides measure, groups and April 1912."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names what is counted (people aboard), split by class and outcome, and the date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline on white is high contrast; subtitle grey is readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the British Board of Trade inquiry (1912) and the Titanic R dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "It is just below the chart and its captions."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Flush left with the heading."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text on white passes."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew appear in natural sequence from the top."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Bars are flat with visible square ends; no shading distorts them."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: the same two blues appear in each row for Died and Survived."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "Stacked bars rather than side-by-side clusters."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Died and Survived are distinct components of each class total shown after the bar."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The Died component sits on the left common baseline for all rows."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: the stacks are counts, so they do not share an endpoint."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Class names at left and the Died/Survived tags under the bars say what is labelled."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Died and Survived match the title and subtitle language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row names, counts and tags are all drawn horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the row names are all short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category label right edges are aligned beside the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey names and black tags on white have good contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Totals appear to the right of the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels on vertical columns: the stacks are horizontal, with totals placed to the right."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks appear; the image shows Third class as plain counts of 528 died and 178 survived."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only horizontal stacked bars appear."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all numbers from 118 upward are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label runs past three digits; the image shows counts topping out at 885 as the Crew total."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 673 on blue and dark 212 on pale blue stay legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit has a bold headline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states crew deaths exceed any single passenger class, visible in the bar lengths."
       },
       "header-length": {
         "answer": "yes",
@@ -344,215 +490,73 @@
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'More crew members died' leads the title."
+        "evidence": "The key point, more crew died, leads."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states the measure (people by class and outcome), the Titanic and April 1912."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and taupe subtitle on cream stay legible."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The line sits directly beneath the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left-aligned at x=120."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream appears at least 4.5:1."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the brown and tan stacks on the cream slide are horizontal, with totals such as 285 to their right."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: dark brown segments show people who died and tan ones people who survived, as raw counts."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the cream slide contains just four stacked horizontal bars and a small Died/Survived label row."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every label, from 118 up to 673, is a positive integer."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No label exceeds three digits; the highest is the 885 total after the Crew stack."
+        "evidence": "Subtitle covers people aboard, class or crew, outcome and April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Black headline and warm grey subtitle name the people aboard the Titanic, grouped by class or crew and by survival, in April 1912."
-      }
-    },
-    "midnight": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Order is First class, Second class, Third class, Crew from top to bottom, natural ranking."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "Pale blue and dark slate-blue segments are flat boxes with thin seams on the navy background, no shadow."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Bright pale blue marks Died in each row, the headline's subject; dim slate blue is Survived."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "There are no clustered bars, only one stack per row."
-      },
-      "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each stack is Died plus Survived (e.g. 167 + 118) with a row total 285 beside it."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "Pale-blue Died segments all start at the left baseline, so the compared component is at the common edge."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Counts, so stacks end at different lengths; not 100%."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Row names at left and light 'Died'/'Survived' captions below the Crew segments name the components."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Died' and 'Survived' echo the headline's 'died' and the subtitle's 'survival outcome'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels run horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row names share the right edge at about x=260."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue names on navy, dark text on pale blue and white on slate blue all stay readable."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Totals 325, 285, 706, 885 in white sit right of the stack ends; no negatives."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark numerals on pale blue and white numerals on slate blue / navy are above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The 673 pale-blue Crew Died segment is longest, bearing out the title's claim about crew deaths."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'More crew members died' opens the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle supplies measure (people by ticket class and survival outcome), the Titanic and April 1912."
+        "evidence": "Counts of people by class and outcome in April 1912 are named in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and muted light blue-grey subtitle on dark navy have strong contrast."
+        "evidence": "Dark text on white background is highly legible."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Cites British Board of Trade inquiry (1912), Titanic table in R datasets."
+        "evidence": "Source names the British Board of Trade inquiry (1912) and Titanic table in R datasets."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Placed directly below the chart at the bottom of the block."
+        "evidence": "Sits right under the chart."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "Starts at the left margin x=120."
+        "evidence": "Begins at the left margin."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Muted light text on dark navy is well above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: labels in muted grey such as Third class and Crew are compact."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the pale blue and slate stacks lie horizontally on the dark slide, with white totals at their right ends."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: segments are raw headcounts like 528 and 178 for Third class, not deviations."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart; the dark navy slide carries only four stacked horizontal bars and a Died/Survived key."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all eight in-bar labels are positive counts, ranging from 118 to 673."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No label runs past three digits; the greatest figure shown is the white 885 beside the Crew stack."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "White headline with a lighter subtitle that gives people aboard the Titanic, split by ticket class or crew status and survival, April 1912."
+        "evidence": "Grey source text on white is adequate."
       }
     },
     "neutral": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "First class, Second class, Third class, Crew appear in their natural order."
+        "evidence": "The order First, Second, Third class and Crew is the natural class progression."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Navy and lavender segments are flat with thin white seams and no effects, on a white background."
+        "evidence": "Segments are flat rectangles with sharp ends; no effects."
       },
       "bar-focus": {
-        "answer": "yes",
-        "evidence": "Dark navy for Died in all rows points to the headline's component; lavender is Survived."
+        "answer": "n/a",
+        "evidence": "No bars singled out by colour: dark blue Died and pale blue Survived repeat identically in all four neutral rows."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: each class is a single bar with Died and Survived stacked end to end."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Navy Died and lavender Survived parts are distinct components that add to the totals (e.g. 673 + 212 = 885)."
+        "evidence": "Died and Survived are separate parts adding to each stated total, like 122 + 203 = 325."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "Died segments all begin at the same left axis line, the baseline for comparison."
+        "evidence": "Died sits at the shared baseline, aiding comparison of deaths between classes."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Raw counts with stacks of different lengths, not 100% stacks."
+        "evidence": "No 100% stacked chart: bar lengths vary with absolute totals."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names left, and 'Died' / 'Survived' captions under the Crew segments name the colours."
+        "evidence": "Row names and Died/Survived captions make the labels' targets clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Died' and 'Survived' use the same words as headline and subtitle."
+        "evidence": "Died and Survived are plain terms matching the headline."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -560,217 +564,213 @@
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Names are short; 'Second class' is not long."
+        "evidence": "No very long category name: 'Second class' is the longest and fits beside its bar."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All four row names end at a common right edge near x=258."
+        "evidence": "Labels' right edges coincide at the axis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey row names on white; white on navy and dark on lavender numerals are legible."
+        "evidence": "Text is readable against white."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Totals 325, 285, 706 and 885 are placed right of each bar end; all positive."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy and dark text on lavender are above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black headline above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Crew's long navy 673 Died segment backs the headline that crew deaths exceeded any class."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'More crew members died'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Titanic and April 1912."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and mid-grey subtitle on white pass."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below the chart block."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Text begins at x=120 flush left."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey text on white reads well above 4.5:1."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: each of the four groups is one stacked bar with navy 122 and cornflower 203 joined end to end."
+        "evidence": "Row totals are placed right of the bar ends."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the stacks are horizontal, with totals such as 325 and 885 printed to the right of each bar."
+        "evidence": "No outside labels on vertical columns: totals like 706 sit right of horizontal bars."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: segments are counts of people who died or survived, not differences from a baseline."
+        "evidence": "No variance marks: Third class shows 528 died and 178 survived as counts, not a change."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the slide only has four horizontal stacked bars from First class to Crew."
+        "evidence": "No line chart: four horizontal stacked bars only."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: First class shows a navy 122 segment next to a cornflower 203 segment ending at 325."
+        "evidence": "No negative values: counts range from 118 to 885, all positive."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label longer than three digits: the largest total is 885 for Crew, printed as a plain integer."
+        "evidence": "No value label runs past three digits; the image shows 885 as the largest count."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 528 on blue and dark 178 on pale blue are clear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's claim about crew deaths matches the longest Died bar, 673."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "It is 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Leads with the crew-deaths finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle includes measure, groups and April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Subtitle says people aboard the Titanic by ticket class or crew status and survival outcome, April 1912, giving the unit, a count measure and the period."
+        "evidence": "Counts of people by ticket class and outcome in April 1912 are identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Strong dark-on-white contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites the British Board of Trade inquiry (1912), Titanic table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly below the plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts flush with the title at the far left margin, under the Died and Survived tags."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white passes AA."
       }
     },
     "technical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "Rows follow First class, Second class, Third class, Crew from top to bottom."
+        "evidence": "First class, Second class, Third class, Crew, following natural class order."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "Deep navy and grey-blue segments are flat with thin white seams and no shadows on off-white."
+        "evidence": "Flat bars with visible ends, no perspective or shadow."
       },
       "bar-focus": {
-        "answer": "yes",
-        "evidence": "Deep navy picks out Died in every row, the headline component; grey-blue is Survived."
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: the two blues are series colours repeated in every row."
       },
       "bar-grouped-comparison": {
         "answer": "n/a",
-        "evidence": "No grouped clusters; each row is one stacked bar."
+        "evidence": "No grouped bars: the technical slide stacks Died and Survived in one bar per class."
       },
       "bar-stack-meaning": {
         "answer": "yes",
-        "evidence": "Each bar is Died plus Survived components that sum to the total printed beside it (122 + 203 = 325)."
+        "evidence": "Each stack splits a class total into Died and Survived, e.g. 673 + 212 = 885 for Crew."
       },
       "bar-stack-shared-edge": {
         "answer": "yes",
-        "evidence": "Navy Died segments start at the shared left axis in all four rows."
+        "evidence": "The compared component, Died, is at the common baseline."
       },
       "bar-stack-normalised-extent": {
         "answer": "n/a",
-        "evidence": "Stacks reach different lengths since they show counts, not a 100% chart."
+        "evidence": "No 100% stacked chart: stacks end at different positions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names at left plus 'Died'/'Survived' captions under the Crew segments."
+        "evidence": "Class labels left and Died/Survived tags below show what each label names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Died' and 'Survived' match the headline and subtitle wording."
+        "evidence": "Died and Survived reuse the plain terms of the headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is set horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The four row names end at the same right edge, about x=266."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate row names on off-white and white or dark numerals on the segments are legible."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Totals 325, 285, 706, 885 stand right of each stack end; no negatives."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White numerals on deep navy and dark numerals on grey-blue read above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title at the top of the block."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Crew's 673 Died segment is the longest navy block, matching the title's claim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Ten-word headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'More crew members died' leads the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure, the Titanic and April 1912."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on off-white have good contrast."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Source is immediately below the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Aligned left at x=120 with the title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on off-white is above 4.5:1."
+        "evidence": "All text runs horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: First class through Crew labels are right-aligned short phrases beside the axis."
+        "evidence": "No very long category name: Crew and First class are the shortest and Second class the longest, all unabbreviated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category label boxes share a right edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey and black text on white remain legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Totals sit outside each bar to the right."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the navy and grey-blue stacks are horizontal and the totals follow each bar's right tip."
+        "evidence": "No outside labels on vertical columns: totals 325, 285, 706 and 885 sit right of horizontal bars."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the near-white slide shows died and survived headcounts, with no difference bars."
+        "evidence": "No variance marks appear; the image shows Crew's 673 died and 212 survived as plain counts."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: four horizontal stacked bars with Died and Survived captions under the axis are all that appear."
+        "evidence": "No line chart: only stacked horizontal bars in two blues."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: segments such as 122, 203, 167 and 118 are all positive counts."
+        "evidence": "No negative values appear; the image shows positive counts such as 122 and 203 for First class."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No label longer than three digits; even the Crew total of 885 is printed unscaled and short."
+        "evidence": "No value label runs past three digits; the image shows a maximum of 885 for the Crew total."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "In-bar counts such as 212 and 167 are readable on their fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart has a bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding about crew deaths that the bars display."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The crew finding leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle says people aboard by class or crew and outcome, April 1912."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Navy title and blue-grey subtitle read people aboard the Titanic by ticket class or crew status and survival outcome, April 1912."
+        "evidence": "Counts of people, their groups and outcome and April 1912 are stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on white is high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The footer 'Source: British Board of Trade inquiry (1912)...' begins at the left margin like the title above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey footer text on the white page is clearly legible, a mid-dark grey well over 4.5:1."
       }
     }
   },
@@ -965,50 +965,777 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:61603885ad76fb169f63ec8ef04e03af09abcd5d8c23e4eaffaef0413a8e4e99",
+      "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
+      "images": {
+        "clinical": "sha256:eaf105e99d05a141e4a1c16dbd7aebdf22b491756d0e6421dd98dbaf62e9ae2d",
+        "consulting": "sha256:475713cc8613f9c89c7463fe62469333d2fe499a5c651fb5ec0279c78854f9ff",
+        "editorial": "sha256:ae4baffa59a69e254b92b6242cbdca1385367cbaaf8a4a45e3156d800ac572f6",
+        "midnight": "sha256:210fd18c61e65d049ac5be2f7a72d531ccbd204218a21905cc7b320385a26569",
+        "neutral": "sha256:c6160d6ecfa7c5234a7592ba111fabe89db208e16bb40114bcd023ffe07cb897",
+        "technical": "sha256:fd2d876af0980e2a543072ea6305adf25ae0516996012733a19d81980ff14489"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Rows follow natural order First, Second, Third class, then Crew."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Navy and light-blue segments are flat rectangles with a thin white divider, no shadow or 3D."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Dark navy marks Died in every row, the component the headline asks to notice; light blue is Survived."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "Chart is stacked with one bar per row, not clustered groups."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Each row splits into Died (e.g. 122) and Survived (203) that sum to the total at the end (325)."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "The Died segment (navy) starts at the common left baseline in all four rows, so it is directly comparable."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Stacks end at different lengths (325 to 885), as counts rather than 100% stacks."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names at left and 'Died'/'Survived' captions placed under the Crew segments identify rows and shades."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' and 'Survived' match the headline and subtitle's survival outcome wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Row names, segment captions and numbers are horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "First, Second, Third class and Crew all end at the same right edge near x=249."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate row names on white and white-on-navy / dark-on-light-blue segment numerals are all legible."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706 and 885 sit just to the right of each stack end; all positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on navy and dark text on light blue segments, plus black totals on white, are all high contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'More crew members died than passengers in any single class' sits at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Crew Died segment (673) is visibly longer than any class's Died segment (122, 167, 528), as the title claims."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline has 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'More crew members died' comes first and carries the key information."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names people aboard the Titanic by ticket class or crew and outcome, April 1912: measure, place and time."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white are legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source cites the British Board of Trade inquiry (1912) and Titanic table in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Attribution is directly under the Died/Survived captions at the bottom."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source begins at x=120, left-aligned with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey source text on white is above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: row captions such as Second class fit on a single line left of the axis."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the navy and light blue stacks run horizontally with totals like 706 beside the Third class bar end."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the stacks split each group into died and survived counts, with no gap-to-target bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is drawn; the white slide shows four stacked bars and Died/Survived captions below them."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: Second class shows a navy 167 segment beside a light blue 118 segment on the white slide."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label has more than three digits; Crew total 885 is the longest number on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle states people aboard the Titanic by ticket class or crew status and survival outcome in April 1912, so unit, measure and period are identifiable."
+          }
+        },
+        "consulting": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Rows run First class, Second class, Third class, Crew, a natural ordinal sequence."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Royal-blue and periwinkle segments are flat blocks with thin white seams, no shadow."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Deep royal blue marks the Died component in each row, matching the headline; periwinkle is Survived."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "No clusters; each row is a single stacked bar."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Each bar splits into Died and Survived (673 + 212 for Crew) with the row total 885 beside it."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "Royal-blue Died segments all begin at the left axis, the common baseline for comparing across rows."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Stacks end at different lengths because they show counts, not 100%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names left, and 'Died'/'Survived' captions under the Crew bar tie to each colour."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' matches the title's 'died'; 'Survived' matches 'survival outcome' in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Four row names share a right edge near x=249."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey row names on white and segment numerals (white on royal blue, black on periwinkle) read well."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706, 885 are just past each stack's right end; all positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on deep royal blue and black on periwinkle are both well over 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold near-black title heads the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title claims more crew died than any single passenger class; the 673 Died segment for Crew is the longest navy segment."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Ten-word headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Begins with 'More crew members died', the key information."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (people by class and outcome), the Titanic and April 1912."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and grey subtitle on white clear contrast thresholds."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Attribution line sits below the chart's captions."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Flush left at x=120 with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium grey on white source text appears above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest row label, Second class, is two short words on a single line."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the royal blue and periwinkle stacks are horizontal and totals such as 325 sit to the right."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: each bar is a died-plus-survived count, for instance 673 plus 212 for Crew."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: only four horizontal stacks with in-segment white and dark labels appear on the slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values anywhere: First class reads 122 and 203, both positive, and all others are too."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label is longer than three digits; totals 325, 285, 706 and 885 are already plain three-digit integers."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Teal-dark headline over a grey subtitle naming people aboard the Titanic by class or crew and survival outcome, April 1912."
+          }
+        },
+        "editorial": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Rows go First class, Second class, Third class, Crew in natural order."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Chocolate-brown and tan segments are flat rectangles with thin cream seams on a cream background."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Dark brown highlights Died in every row, the component the headline addresses; tan is Survived."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "Single stacked bar per row; there are no clusters."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Brown Died and tan Survived segments add up to the stated row total (e.g. 528 + 178 = 706)."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "Brown Died segments all start at the same left baseline, making the cross-row comparison direct."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Counts, not percentages; stacks end at differing positions."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names at left; 'Died' and 'Survived' captions sit under the Crew segments' columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' and 'Survived' repeat the headline's and subtitle's own outcome words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text; all labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category names such as 'Second class' are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row names end on a shared right edge near x=258."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Taupe row names on cream and white numerals on brown / dark numerals on tan are legible."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706, 885 sit right of the stack ends; all positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark brown is very strong; dark text on tan is also above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black headline at upper left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The Crew row's brown 673 segment is clearly the longest Died segment, supporting the headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Ten words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'More crew members died' leads the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle states the measure (people by class and outcome), the Titanic and April 1912."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and taupe subtitle on cream stay legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The line sits directly beneath the chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left-aligned at x=120."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream appears at least 4.5:1."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the brown and tan stacks on the cream slide are horizontal, with totals such as 285 to their right."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: dark brown segments show people who died and tan ones people who survived, as raw counts."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the cream slide contains just four stacked horizontal bars and a small Died/Survived label row."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label, from 118 up to 673, is a positive integer."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label exceeds three digits; the highest is the 885 total after the Crew stack."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Black headline and warm grey subtitle name the people aboard the Titanic, grouped by class or crew and by survival, in April 1912."
+          }
+        },
+        "midnight": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Order is First class, Second class, Third class, Crew from top to bottom, natural ranking."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Pale blue and dark slate-blue segments are flat boxes with thin seams on the navy background, no shadow."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Bright pale blue marks Died in each row, the headline's subject; dim slate blue is Survived."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "There are no clustered bars, only one stack per row."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Each stack is Died plus Survived (e.g. 167 + 118) with a row total 285 beside it."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "Pale-blue Died segments all start at the left baseline, so the compared component is at the common edge."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Counts, so stacks end at different lengths; not 100%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names at left and light 'Died'/'Survived' captions below the Crew segments name the components."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' and 'Survived' echo the headline's 'died' and the subtitle's 'survival outcome'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels run horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row names share the right edge at about x=260."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue names on navy, dark text on pale blue and white on slate blue all stay readable."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706, 885 in white sit right of the stack ends; no negatives."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numerals on pale blue and white numerals on slate blue / navy are above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The 673 pale-blue Crew Died segment is longest, bearing out the title's claim about crew deaths."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'More crew members died' opens the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle supplies measure (people by ticket class and survival outcome), the Titanic and April 1912."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and muted light blue-grey subtitle on dark navy have strong contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites British Board of Trade inquiry (1912), Titanic table in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Placed directly below the chart at the bottom of the block."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at the left margin x=120."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Muted light text on dark navy is well above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: labels in muted grey such as Third class and Crew are compact."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the pale blue and slate stacks lie horizontally on the dark slide, with white totals at their right ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: segments are raw headcounts like 528 and 178 for Third class, not deviations."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart; the dark navy slide carries only four stacked horizontal bars and a Died/Survived key."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all eight in-bar labels are positive counts, ranging from 118 to 673."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label runs past three digits; the greatest figure shown is the white 885 beside the Crew stack."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "White headline with a lighter subtitle that gives people aboard the Titanic, split by ticket class or crew status and survival, April 1912."
+          }
+        },
+        "neutral": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "First class, Second class, Third class, Crew appear in their natural order."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Navy and lavender segments are flat with thin white seams and no effects, on a white background."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Dark navy for Died in all rows points to the headline's component; lavender is Survived."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Navy Died and lavender Survived parts are distinct components that add to the totals (e.g. 673 + 212 = 885)."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "Died segments all begin at the same left axis line, the baseline for comparison."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Raw counts with stacks of different lengths, not 100% stacks."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names left, and 'Died' / 'Survived' captions under the Crew segments name the colours."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' and 'Survived' use the same words as headline and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names are short; 'Second class' is not long."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "All four row names end at a common right edge near x=258."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey row names on white; white on navy and dark on lavender numerals are legible."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706 and 885 are placed right of each bar end; all positive."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy and dark text on lavender are above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black headline above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Crew's long navy 673 Died segment backs the headline that crew deaths exceeded any class."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'More crew members died'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Titanic and April 1912."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and mid-grey subtitle on white pass."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below the chart block."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Text begins at x=120 flush left."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey text on white reads well above 4.5:1."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: each of the four groups is one stacked bar with navy 122 and cornflower 203 joined end to end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the stacks are horizontal, with totals such as 325 and 885 printed to the right of each bar."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: segments are counts of people who died or survived, not differences from a baseline."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the slide only has four horizontal stacked bars from First class to Crew."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: First class shows a navy 122 segment next to a cornflower 203 segment ending at 325."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the largest total is 885 for Crew, printed as a plain integer."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle says people aboard the Titanic by ticket class or crew status and survival outcome, April 1912, giving the unit, a count measure and the period."
+          }
+        },
+        "technical": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Rows follow First class, Second class, Third class, Crew from top to bottom."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Deep navy and grey-blue segments are flat with thin white seams and no shadows on off-white."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Deep navy picks out Died in every row, the headline component; grey-blue is Survived."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "No grouped clusters; each row is one stacked bar."
+          },
+          "bar-stack-meaning": {
+            "answer": "yes",
+            "evidence": "Each bar is Died plus Survived components that sum to the total printed beside it (122 + 203 = 325)."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "yes",
+            "evidence": "Navy Died segments start at the shared left axis in all four rows."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Stacks reach different lengths since they show counts, not a 100% chart."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names at left plus 'Died'/'Survived' captions under the Crew segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Died' and 'Survived' match the headline and subtitle wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is set horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The four row names end at the same right edge, about x=266."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate row names on off-white and white or dark numerals on the segments are legible."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Totals 325, 285, 706, 885 stand right of each stack end; no negatives."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on deep navy and dark numerals on grey-blue read above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title at the top of the block."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Crew's 673 Died segment is the longest navy block, matching the title's claim."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Ten-word headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'More crew members died' leads the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measure, the Titanic and April 1912."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate subtitle on off-white have good contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source is immediately below the chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Aligned left at x=120 with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on off-white is above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: First class through Crew labels are right-aligned short phrases beside the axis."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the navy and grey-blue stacks are horizontal and the totals follow each bar's right tip."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the near-white slide shows died and survived headcounts, with no difference bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: four horizontal stacked bars with Died and Survived captions under the axis are all that appear."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: segments such as 122, 203, 167 and 118 are all positive counts."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits; even the Crew total of 885 is printed unscaled and short."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Navy title and blue-grey subtitle read people aboard the Titanic by ticket class or crew status and survival outcome, April 1912."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:eaf105e99d05a141e4a1c16dbd7aebdf22b491756d0e6421dd98dbaf62e9ae2d",
-      "freshHash": "sha256:eaf105e99d05a141e4a1c16dbd7aebdf22b491756d0e6421dd98dbaf62e9ae2d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:475713cc8613f9c89c7463fe62469333d2fe499a5c651fb5ec0279c78854f9ff",
-      "freshHash": "sha256:475713cc8613f9c89c7463fe62469333d2fe499a5c651fb5ec0279c78854f9ff",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ae4baffa59a69e254b92b6242cbdca1385367cbaaf8a4a45e3156d800ac572f6",
-      "freshHash": "sha256:ae4baffa59a69e254b92b6242cbdca1385367cbaaf8a4a45e3156d800ac572f6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:210fd18c61e65d049ac5be2f7a72d531ccbd204218a21905cc7b320385a26569",
-      "freshHash": "sha256:210fd18c61e65d049ac5be2f7a72d531ccbd204218a21905cc7b320385a26569",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:c6160d6ecfa7c5234a7592ba111fabe89db208e16bb40114bcd023ffe07cb897",
-      "freshHash": "sha256:c6160d6ecfa7c5234a7592ba111fabe89db208e16bb40114bcd023ffe07cb897",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fd2d876af0980e2a543072ea6305adf25ae0516996012733a19d81980ff14489",
-      "freshHash": "sha256:fd2d876af0980e2a543072ea6305adf25ae0516996012733a19d81980ff14489",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

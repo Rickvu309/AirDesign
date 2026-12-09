@@ -1,0 +1,801 @@
+{
+  "block": "stacked-column",
+  "variant": "claim",
+  "definition": "sha256:f1d557a320d20e3b3fa251f6dbd1fccdb2a98d03e68126502de7bd21e013382d",
+  "checklist": "sha256:73b9bffc355c00ce49f14467fca9e29b431823d3fef15c9931759dc06479c10f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "clinical": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3",
+    "consulting": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3",
+    "editorial": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3",
+    "midnight": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3",
+    "neutral": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3",
+    "technical": "sha256:93b17315c09b4f3ba9411a96231b2e48a9d14b60d263815943f34b7799ed5aa3"
+  },
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The 1982 column splits into four calendar quarters (41% Jan–Mar, 20% Apr–Jun, 9% Jul–Sep, 30% Oct–Dec); each quarter is a separate slice of that year's gas, none overlapping."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five year columns, 1982 through 1986, stand side by side on one baseline for comparison."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "The 1982 column has exactly four segments, one per quarter, the smallest being the 9% Jul–Sep slice."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The saturated blue Jan–Mar block (41% in 1982) sits on the baseline with light blue Apr–Jun directly above, and the same quarter order repeats in all five columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: this is a 100% stack where all five columns rise to the same top edge, with no total figures above them."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Quarter names sit right of the 1986 column, level with their bands: Oct–Dec at the top grey band, Jan–Mar beside the bottom blue band, with no separate legend box."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: every share is positive, from 9% (1982 Jul–Sep) up to 41%, all stacked upward from the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The 1982 column's 41+20+9+30 adds to 100 and its top aligns with every other column's top; a note says shares are rounded."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 1982 column's labels carry a % sign and sit centred inside their own bands, so 9% clearly belongs to the thin dark grey Jul–Sep band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline says 'January to June' and the right-hand labels use the matching month abbreviations Jan–Mar and Apr–Jun for the same quarters."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Year labels 1982–1986 under the axis, in-bar numbers and the quarter names at right all read left to right with no rotation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: categories are four-digit years such as 1982 and quarter names like Jul–Sep, all short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart uses vertical columns with year labels centred beneath each column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black Apr–Jun and Jan–Mar names and mid-grey year labels like 1982 sit on plain white and read clearly."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values such as 41% are printed inside vertical column segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside value labels: each number, e.g. 30% in 1982's top band, is placed inside its segment rather than beyond the column end."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows only quarter shares in stacked columns, no delta bars or arrows."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: data is drawn as five stacked columns, not a line with points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive shares, e.g. 1982 shows 41%, 20%, 9%, 30%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: the largest value label is two digits (41%), so no scaling is needed."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White '41%' on the saturated blue 1982 base and black '9%' on the mid grey band both stand out clearly against their fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark headline 'January to June took about 60% of UK gas every year' sits top-left above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline claims about 60% in January–June, matching the 1982 column where 41% + 20% = 61%, echoed by the blue 60% callout."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline 'January to June took about 60% of UK gas every year' is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the period 'January to June' and the 60% figure follows within the first six words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'UK gas consumption by quarter, 1982–1986, % of the year's therms' gives the measure, the UK coverage and the years."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title plus subtitle name the unit (UK), the measure with unit (% of the year's therms of gas consumption) and the period 1982–1986."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is bold near-black on white and the subtitle is a medium grey at large size on white, both clearly legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names 'Durbin and Koopman (2001), UKgas series (R datasets)', a specific dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The 'Source: Durbin and Koopman (2001)…' line sits immediately under the 1982–1986 year labels, before the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line starts at the same left edge as the headline and subtitle, left of the 60% callout's start column."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is a dark grey on white, readable at the same size as the axis year labels."
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "In 1983 the segments are 39 Jan–Mar, 22 Apr–Jun, 10 Jul–Sep and 30 Oct–Dec, mutually exclusive quarters of one year's consumption."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The chart compares 1983 against four other years, giving five columns spread across the plot width."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "1983 shows four bands (39, 22, 10, 30), one per quarter, with no fifth band."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Jan–Mar (39 in 1983) rests on the grey baseline line and the bands go blue, light blue, dark grey, light grey bottom to top in every column."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: each column, including 1983, fills the full 100% height and nothing is printed above the column tops."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Labels Jul–Sep and Apr–Jun sit just right of the last column at the height of the 12 and 21 bands; no legend key appears."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: the 1983 column stacks 39, 22, 10 and 30 above the baseline with nothing below zero."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The 1983 column is drawn full height like the others; its labels 39+22+10+30 give 101 only through rounding, which the footnote explains."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "In 1983 the '22' sits centred in the light blue Apr–Jun band and '10' in the thin dark grey band, each inside the segment it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle speaks of quarters and the segment names Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec are plain month spans consistent with the headline's 'January to June'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 1983 axis label and its in-band numbers 39, 22, 10, 30 are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: the longest label is a seven-character quarter like Oct–Dec."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: categories are years under upright columns, e.g. 1983 beneath the second column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The regular-weight Oct–Dec and Jul–Sep names are dark on white, and the grey 1983 axis label is legible against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the 1983 values 39/22/10/30 sit inside upright column bands."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: the 1983 values 39, 22, 10 and 30 are each printed centred inside their own coloured band of the column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: 1983 is drawn as a plain four-band stacked column of quarter shares (39, 22, 10, 30) beside the other years."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: 1983 is a stacked column, and no lines connect the years."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive quarter share, e.g. the 1983 column reads 39, 22, 10 and 30 from bottom to top."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value over three digits: 1983 labels are two-digit shares such as 39 and 22."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white '39' on deep blue and dark '22' on pale periwinkle in 1983 contrast strongly with their segments."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title line about January to June's 60% share heads the chart, with a grey subtitle under it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding; 1983's 39 + 22 = 61 fits 'about 60% … every year'."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Counting 'January / to / June / took / about / 60% / of / UK / gas / every / year' gives 11 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'January to June' leads the title, putting the key period and then the share up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle states the measure (% of the year's therms), geography (UK) and span (1982–1986)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit UK, measure 'gas consumption … % of the year's therms' and period 1982–1986 are all readable in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline text against the white page and large grey subtitle text both read without strain."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It cites the UKgas series from R datasets, attributed to Durbin and Koopman (2001)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source sits directly beneath the x-axis labels, followed by 'Shares are rounded to the nearest percentage point.'"
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Both the source and the rounding note begin flush left, on the same margin as the title text."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Source:' line is mid-dark grey on a white background, clearly legible."
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "1984 shows 41, 20, 10 and 30 for the four quarters; a therm can only fall in one quarter, so parts never double-count."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The middle 1984 column is flanked by two years on each side, five totals compared in all."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Every column, e.g. 1984 with 41/20/10/30, holds four segments, within the four-segment limit."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The headline's January–June parts are the two blue bands at the bottom (41 and 20 in 1984), in identical order across columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: 1984 and its neighbours all end at the same 100% top, with only in-band share numbers shown."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Part names are a column of text to the right of 1986, each vertically centred on its band, e.g. Jan–Mar at the blue block's middle."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all bands in 1984 sit above the axis line and every value is positive."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "1984 reaches the shared top line like every column; its labels total 101 only because shares are rounded, as noted."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "1984's four numbers each sit centred in their own coloured band, and the matching quarter name at right sits at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'January to June' and labels 'Jan–Mar', 'Apr–Jun' use the same month names, just abbreviated."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the bold Jan–Mar and Apr–Jun names, runs horizontally; nothing is angled."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: years like 1984 are four characters and need no shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: 1984 is a vertical column labelled underneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The quarter names in black and the year labels in grey all sit on white page background with ample contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the middle 1984 column is upright with values inside."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: 1984's values 41, 20, 10, 30 are all inside the column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: nothing shows change from 1983 to 1984, only each year's shares."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is a stacked column chart of shares."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: 1984 lists only positive shares 41, 20, 10, 30."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than two digits: the 1984 base reads 41."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "1984's '10' in dark text on the darker grey band and white '41' on blue are both clearly readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart opens with a bold headline above a subtitle, clearly identifying the topic."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "1984's bottom two bands are 41 + 20 = 61, consistent with the headline's 'about 60% … every year'."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line headline has 11 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject 'January to June' is the first phrase, followed by 'took about 60%'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'UK gas consumption by quarter, 1982–1986, % of the year's therms', covering measure, place and time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "UK is the unit, gas consumption as % of the year's therms is the measure, and 1982–1986 is the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold title strokes and the grey subtitle are legible on the white slide background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line points to Durbin and Koopman (2001) and the named UKgas series in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Below the plot and its year axis, the source line comes first, with only a short rounding note after it."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line's 'S' sits at the left margin shared with the headline's 'J'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white is dark enough to read comfortably at its normal size."
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "1985's 40, 20, 10 and 29 are shares for the four separate quarters of 1985, not rates or overlapping values."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "1985 is the fourth of five year columns compared, not a single-total breakdown."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "1985 carries four segments (40/20/10/29) with no extra slices."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "In 1985 the 40 Jan–Mar block is lowest on the axis, with Apr–Jun, Jul–Sep, Oct–Dec stacked in the same order used for every year."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: 1985's column is the same full height as the rest, a 100% stack with no totals above."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Right of the final column, Oct–Dec, Jul–Sep, Apr–Jun and Jan–Mar line up with the bands they name; there is no boxed key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: the 1985 column stacks a blue 40 base, light blue 20, dark grey 10 and light grey 29 band upward from the grey baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "1985 reaches the same top as the others; its labels add to 99 only through rounding, which the footnote states."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "1985's '29' sits in the pale grey top band and '40' in the blue base, so each value maps to one segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 60% callout and headline refer to January–June, and the bold Jan–Mar and Apr–Jun labels name exactly those months."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 1985 year label and the large blue '60%' callout are both set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: the 1985 label and quarter tags like Apr–Jun are brief."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: columns are vertical and 1985 is labelled beneath its column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey 1985 year label and dark part names right of the plot contrast well with the white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: 1985's values are centred in vertical segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: 1985 shows its four values within the column, none at the column ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: 1985 appears as a stacked share column of 40, 20, 10 and 29, set between the 1984 and 1986 columns."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: 1985 is a stacked column like its four neighbours."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: labels are positive shares only, with 1985 reading 40, 20, 10 and 29 up its bands."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long values: 1985's largest label is 40, just two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "1985's dark '29' on the light grey top band and white '40' on the blue base are both high-contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title 'January to June took about 60% of UK gas every year' identifies the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 1985 bottom two bands (40 + 20) give 60%, exactly the headline's stated finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline runs 11 words on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words 'January to June took about 60%' carry the key information before 'of UK gas every year'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names UK coverage, quarterly gas consumption as % of the year's therms, and 1982–1986."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header lets a reader identify UK, gas consumption share in % of therms, and the 1982–1986 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-black on white; the larger grey subtitle is lighter but still clearly readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'UKgas series (R datasets)' with Durbin and Koopman (2001) identifies the exact dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source sits just under the 1985 and other year labels, directly below the chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text is ragged-right and starts at the left margin of the exhibit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line in grey on white has clear contrast for body-size text."
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The 1986 column divides into 40, 21, 12 and 27 for four distinct quarters, each a non-overlapping piece of that year."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The last column, 1986, is one of five years laid out for comparison."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "1986 has four bands (40/21/12/27), the maximum allowed without combining."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "1986's blue Jan–Mar 40 block is on the baseline with Apr–Jun 21 above, the same order as the four earlier columns."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: 1986 tops out at the same line as every column in this 100% stack, with no totals printed."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Directly right of the 1986 column, Oct–Dec aligns with its 27 band and Jul–Sep with its 12 band; no legend is used."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: 1986's 40, 21, 12 and 27 all build upward from zero."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "1986's labels 40+21+12+27 sum to 100 and the column reaches the shared top."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "1986's '12' sits in the dark grey Jul–Sep band, level with the 'Jul–Sep' name just to its right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Quarter labels are plain month ranges such as Oct–Dec, matching the subtitle's 'by quarter' and the headline's month wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 1986 year label and the Oct–Dec/Jul–Sep names next to it are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: the rightmost column is labelled with the four-digit year 1986 and its bands with short tags like Oct–Dec and Jul–Sep."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: 1986 is the rightmost vertical column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The part names beside 1986, bold dark for Jan–Jun and regular dark for later quarters, contrast strongly with white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: 1986's numbers are inside a vertical column."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside labels: 1986's values 27, 12, 21 and 40 are set centred within the grey, dark grey, light blue and blue bands."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the 12 for Jul–Sep 1986 is a share, not a change versus 1985."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: 1986 is drawn as the fifth solid stacked column, with blue, light blue and grey rectangles."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive shares, with 1986 showing 40, 21, 12 and 27 bottom to top."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long values: 1986's labels are at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black '12' on the dark grey 1986 band and white '40' on blue both remain clearly readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold single-line title runs across the top-left above the subtitle and columns."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "1986's 40 + 21 = 61 supports the headline's 'about 60% … every year', the chart's main finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title totals 11 words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with 'January to June', the subject of the finding, rather than a generic label."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives '% of the year's therms' as measure, 'UK' as coverage and '1982–1986' as period."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "UK gas consumption, expressed as % of each year's therms over 1982–1986, is identifiable from the header lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both header lines read clearly: heavy black title, larger grey subtitle, on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It credits Durbin and Koopman (2001) and names the UKgas series from R datasets as the data."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution appears right after the year axis row, under the 1982–1986 columns."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source and the following rounding note share a left-aligned start with the title block."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey 'Source:' text has sufficient darkness against the white backdrop."
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Segment colours map to quarters (deep blue Jan–Mar, pale blue Apr–Jun, dark grey Jul–Sep, light grey Oct–Dec), disjoint parts of each year's therms."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five evenly spaced columns labelled 1982, 1983, 1984, 1985, 1986 are compared across the x-axis."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Four colour bands per column, matching the four quarter labels on the right."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The emphasised blue parts sit lowest, with the 60% callout at left beside them; grey quarters stack above in fixed order."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: all columns end at one top edge as % of each year, and the space above them is empty."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The four quarter names form a direct-label column right of the plot, each placed at its band's height instead of a legend."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all five columns start at the grey baseline and build upward through blue, pale blue, dark grey and light grey bands."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All five column tops align at one height for 100% of each year; small 99–101 label sums come from rounding noted in the footnote."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Only the first column carries % signs and later ones show bare numbers in the same positions, so each number still clearly belongs to its band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The blue '60%' callout matches the headline's '60%', and quarter names use everyday month abbreviations."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text anywhere: axis years, segment values and quarter names are upright and horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: five short year labels along the axis and four short quarter labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is five vertical columns with year labels under them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue '60%' callout is large and saturated on white, and the dark quarter names beside the plot are crisp."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: all twenty value labels are inside vertical column segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No outside value labels: all twenty numbers are inside segments; only the 60% callout sits left of the plot as an annotation."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the plot holds five stacked share columns plus a large blue 60% annotation at the left edge."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the marks are five filled rectangular columns standing on a thin grey baseline rule."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the twenty in-band labels are positive shares running from 9 (1982 Jul–Sep) up to 41 (1982 and 1984 Jan–Mar)."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels above two digits: the range is 9 to 41."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Across columns, white text is used only on the deep blue base and dark text on the lighter blue and grey bands, keeping all twenty values legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit has a clear bold headline in the top-left, larger than all other text except the 60% callout."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's 60% claim is visible in all five columns' blue bases and repeated by the big blue 60% to their left."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "At 11 words the headline fits on one line, below the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information comes first: the period and 60% share open the title, with 'every year' at the end."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle line provides measure (% of therms), area (UK) and time range (1982–1986) separated by commas."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header identifies UK as unit, % of the year's therms as measure with unit, and 1982–1986 as period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold title and grey subtitle stand out clearly against the empty white area above the plot."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution gives authors, year (2001) and the dataset name UKgas in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source appears in the footer zone right below the year axis, ahead of the rounding footnote."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The footer source line is flush left with the header block, not centred under the columns."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer source line uses a darker grey than the axis rule, readable on white at normal size."
+      }
+    }
+  }
+}
