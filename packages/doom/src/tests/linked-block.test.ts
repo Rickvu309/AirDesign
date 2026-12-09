@@ -256,7 +256,7 @@ describe("an edit lands with the detaches the deck it lands on calls for", () =>
     for (const edit of kept) expect(completedEdit(doom, edit)).toBe(edit)
   })
 
-  it("lands a write that brings a bound field to the deck's look as sent, and detaches one that changes more than the bound field", () => {
+  it("lands a write that brings a bound field to the deck's look as sent, and detaches one that changes more than the bound field or unbinds it", () => {
     const { doom, root, value } = placedBlock()
     const box = propOf(doom.nodes.get(value), "box")!
     const tie: Write = { node: value, prop: "bound", value: { "box.w": "layout.region.body.w" } }
@@ -268,15 +268,34 @@ describe("an edit lands with the detaches the deck it lands on calls for", () =>
         bound: { "box.w": "layout.region.body.w" },
       } as never),
     } as Doom
-    const rebound = sent([{ node: value, prop: "box", value: { ...box, w: box.w + 40 } }])
+    const widened: Write = { node: value, prop: "box", value: { ...box, w: box.w + 40 } }
+    const restyle: Write = { node: ids.deck, prop: "values.layout.region.body.w" as never, value: box.w + 40 }
+    const rebound = sent([restyle, widened])
     expect(completedEdit(following, rebound)).toBe(rebound)
+    expect(completedEdit(following, sent([widened])).writes).toEqual([widened, detached(root)])
     const moved: Write = { node: value, prop: "box", value: { ...box, w: box.w + 40, x: box.x + 10 } }
-    expect(completedEdit(following, sent([moved])).writes).toEqual([moved, detached(root)])
+    expect(completedEdit(following, sent([restyle, moved])).writes).toEqual([restyle, moved, detached(root)])
     const fresh = nodeId("z:1")
     const placed = sent([
       { node: fresh, prop: "box", value: box },
       { node: fresh, prop: "bound", value: { "box.w": "layout.region.body.w" } },
     ])
     expect(completedEdit(following, placed)).toBe(placed)
+  })
+
+  it("detaches, without throwing, a write that gives a bound field a place the layer did not hold", () => {
+    const { doom, root, value } = placedBlock()
+    const stroke = { weight: 3, align: "inside", dash: "solid" } as const
+    const tie: Write = {
+      node: value,
+      prop: "bound",
+      value: { "stroke.weight": "line.thick", "stroke.sides.t": "line.thick" },
+    }
+    const held = {
+      ...doom,
+      nodes: new Map(doom.nodes).set(value, { ...doom.nodes.get(value)!, stroke } as never),
+    } as Doom
+    const sided: Write = { node: value, prop: "stroke", value: { ...stroke, sides: { t: 3 } } }
+    expect(completedEdit(held, sent([sided, tie])).writes).toEqual([sided, tie, detached(root)])
   })
 })
