@@ -8,7 +8,7 @@ export const figureCaps = counts({
   marks: 240,
   lines: 2400,
   dots: 600,
-  steps: 64_000_000,
+  steps: 32_000_000,
   profile: 24,
   route: 24,
   collars: 8,
