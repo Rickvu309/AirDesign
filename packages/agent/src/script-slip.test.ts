@@ -47,6 +47,22 @@ describe("a script slip the trial transcripts show", () => {
     )
   })
 
+  it("blames no semicolon when the line above cannot end a statement", async () => {
+    for (const script of [
+      "for (const s of get().slides) {\n  (s.nope.x)\n}\n1",
+      "const a = [\n  1,\n  (get().nope.x),\n]\na",
+      "const f = () =>\n  (get().nope.x)\nf()",
+      "const n = 1 +\n  (get().nope.x)\nn",
+      "const v = [1].concat(\n  (get().nope.x)\n)\nv",
+      "const t = `one\n(${get().nope.x})`\nt",
+      "const d = get(); // read\n(d.nope.x)",
+      "const d = get()\nif (d)\n  (d.nope.x)\n1",
+    ])
+      expect(await noteOf(script)).toMatch(
+        /^Nothing landed\. The script threw TypeError: cannot read property 'x' of undefined at line \d+: /,
+      )
+  })
+
   it("says a script returns its last line, not with return", async () => {
     expect(await noteOf("const d = get()\nreturn d")).toBe(
       "Nothing landed. Line 2 uses return, which works only inside a function. Make the value you want the script's last line, without return.",
