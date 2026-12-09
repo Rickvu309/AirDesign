@@ -15,6 +15,11 @@ const within = (ms, what, work) => {
   return Promise.race([work, late]).finally(() => clearTimeout(timer))
 }
 
+export const answered = (answer) => {
+  const { ok: _ok, runId: _runId, ...said } = answer ?? { answer: "none" }
+  return JSON.stringify(said).slice(0, 400)
+}
+
 const styleFile = (style) =>
   path.join(
     process.env.VERIFY_AIRDESIGN_REPO ?? ".",
@@ -66,20 +71,18 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
   const made = await call("execute", {
     script: `createDeck({ name: ${JSON.stringify(`Views ${style}`)}${style === "default" ? "" : `, style: ${JSON.stringify(style)}`} })`,
   })
-  if (made?.ok !== true)
-    return { refused: `createDeck ${style}: ${JSON.stringify(made?.refusal ?? made).slice(0, 300)}` }
+  if (made?.ok !== true) return { refused: `createDeck ${style}: ${answered(made)}` }
   const deck = made.deck ?? made.result?.deck
   const look = retiredLook(made, style)
   if (look !== undefined) {
     const restyled = await call("execute", { deck, script: look })
     if (restyled?.ok !== true)
       return {
-        error: `${style} is retired and its colours and fonts were refused: ${JSON.stringify(restyled?.refusal ?? restyled).slice(0, 300)}`,
+        error: `${style} is retired and its colours and fonts were refused: ${answered(restyled)}`,
       }
   }
   const drawn = await call("execute", { deck, script })
-  if (drawn?.ok !== true)
-    return { deck, refused: JSON.stringify(drawn?.refusal ?? drawn?.error ?? drawn).slice(0, 400) }
+  if (drawn?.ok !== true) return { deck, refused: answered(drawn) }
   if (drawn.runId) await call("stop_run", { deck, runId: drawn.runId })
   const read = await call("execute", { deck, script: "get().slides" })
   const slides = read.result

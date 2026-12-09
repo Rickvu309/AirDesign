@@ -29,7 +29,7 @@ export const usage = [
   "                                            run the proof this branch's diff needs; writes proof.md",
   "verify-airdesign prove --set MOVE|STORE|EDITS|VISIBLE [--only box] [--scenario name] [--base ref] [--head ref] | --list | --seeds [--minutes n] [--from seed]",
   "                                            run a verification set's boxes; --list shows each box and its command",
-  "verify-airdesign prove --views <block|part|script.js> [--style a,b] [--against ref] [--head ref] [--view-timeout s]",
+  "verify-airdesign prove --views <block|kit piece|script.js> [--style a,b] [--against ref] [--head ref] [--view-timeout s]",
   "                                            draw it in every view and export on <ref> and HEAD; one contact sheet and a table",
   "verify-airdesign prove --agents [--against ref] [--head ref]",
   "                                            what an outside agent gets for the probes in agents/probes.json, main against HEAD",
