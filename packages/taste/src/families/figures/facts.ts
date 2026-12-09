@@ -1,6 +1,15 @@
 import { counts } from "../../tree/index.js"
 
-export const figureCaps = counts({ parts: 200, layers: 1500, bytes: 32_768, groups: 32, marks: 240, dots: 600 })
+export const figureCaps = counts({
+  parts: 200,
+  layers: 1500,
+  bytes: 32_768,
+  groups: 32,
+  marks: 240,
+  lines: 2400,
+  dots: 600,
+  steps: 64_000_000,
+})
 
 export const figureFacts = counts({
   reach: 5000,
@@ -20,8 +29,8 @@ export const figureFacts = counts({
   halfTurn: 180,
   quarterTurn: 90,
   half: 0.5,
-  cornerSteps: 6,
-  circleSteps: 32,
+  cornerSteps: 3,
+  circleSteps: 16,
   shades: 4,
   upward: 0.55,
   knurlFacing: 0.15,
@@ -31,5 +40,7 @@ export const figureFacts = counts({
   pathLimit: 4000,
   pathMargin: 100,
   pointChars: 14,
+  pointWork: 500,
+  tangentLine: 0.97,
   rounding: 10_000,
 })

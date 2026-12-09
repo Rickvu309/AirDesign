@@ -1,5 +1,5 @@
 import { figureFacts as f } from "./facts.js"
-import { type Flat, type Point, circle, roundedPlan } from "./camera.js"
+import { type Flat, type Plan, type Point, circle, roundedPlan } from "./camera.js"
 import type { Scene, SolidPart, Tone, Triple } from "./scene.js"
 
 export type Range = readonly [number, number]
@@ -14,11 +14,12 @@ export type Prism = {
   readonly bounds: Bounds
   readonly cuts: Cuts
   readonly ring: readonly Point[]
+  readonly curved: readonly boolean[]
   readonly along: Point
   readonly footprint: readonly Flat[]
   readonly z0: number
   readonly z1: number
-  readonly inset?: readonly Point[]
+  readonly inset?: { readonly points: readonly Point[]; readonly curved: readonly boolean[] }
 }
 
 const near = f.slack
@@ -28,12 +29,12 @@ const whole: Cuts = [
   [false, false],
 ]
 
-export function offsetsOf(scene: Scene): (group: string) => Triple {
+export function offsetsOf(scene: Scene): (group: string | undefined) => Triple {
   const { apart } = scene.pose
   const moves = new Map(
     scene.groups.map(({ name, apart: [x, y, z] }) => [name, [x * apart, y * apart, z * apart] as const]),
   )
-  return (group) => moves.get(group) ?? [0, 0, 0]
+  return (group) => (group === undefined ? undefined : moves.get(group)) ?? [0, 0, 0]
 }
 
 function boundsOf(part: SolidPart, [bx, by, bz]: Triple): Bounds {
@@ -64,27 +65,35 @@ function boundsOf(part: SolidPart, [bx, by, bz]: Triple): Bounds {
       ]
 }
 
-function clipped(polygon: readonly Flat[], axis: 0 | 1, [low, high]: Range): readonly Flat[] {
+function clipped(polygon: Plan, axis: 0 | 1, [low, high]: Range): Plan {
   let out = polygon
   for (const [limit, keep] of [
     [low, (value: number) => value >= low - near],
     [high, (value: number) => value <= high + near],
   ] as const) {
-    const next: Flat[] = []
-    out.forEach((point, at) => {
-      const after = out[(at + 1) % out.length]!
+    const points: Flat[] = []
+    const curved: boolean[] = []
+    out.points.forEach((point, at) => {
+      const after = out.points[(at + 1) % out.points.length]!
+      const arc = out.curved[at]!
       const [inside, afterInside] = [keep(point[axis]), keep(after[axis])]
-      if (inside) next.push(point)
+      if (inside) {
+        points.push(point)
+        curved.push(arc)
+      }
       if (inside !== afterInside) {
         const share = (limit - point[axis]) / (after[axis] - point[axis])
         const cut: Flat = [point[0] + (after[0] - point[0]) * share, point[1] + (after[1] - point[1]) * share]
-        next.push(axis === 0 ? [limit, cut[1]] : [cut[0], limit])
+        points.push(axis === 0 ? [limit, cut[1]] : [cut[0], limit])
+        curved.push(inside ? false : arc)
       }
     })
-    out = next
+    out = { points, curved }
   }
   return out
 }
+
+const roundAll = (points: readonly Flat[]): Plan => ({ points, curved: points.map(() => true) })
 
 function build(part: SolidPart, by: Triple, name: string, bounds: Bounds, cuts: Cuts): Prism {
   const [[x0, x1], [y0, y1], [z0, z1]] = bounds
@@ -94,33 +103,33 @@ function build(part: SolidPart, by: Triple, name: string, bounds: Bounds, cuts: 
     const [w, d] = [part.size[0], part.size[1]]
     const plan = clipped(clipped(roundedPlan(ox, oy, w, d, part.round), 0, [x0, x1]), 1, [y0, y1])
     const b = Math.min(part.bevel, w, d)
-    const top = z1
     const plain = cuts.every(([low, high]) => !low && !high)
+    const bevel =
+      b > 0 && plain ? roundedPlan(ox + b, oy + b, w - 2 * b, d - 2 * b, Math.max(0, part.round - b)) : undefined
     const inset =
-      b > 0 && plain
-        ? roundedPlan(ox + b, oy + b, w - 2 * b, d - 2 * b, Math.max(0, part.round - b)).map(([px, py]): Point => [
-            px,
-            py,
-            top,
-          ])
-        : undefined
+      bevel === undefined
+        ? undefined
+        : { points: bevel.points.map(([px, py]): Point => [px, py, z1]), curved: bevel.curved }
     return {
       ...shared,
-      ring: plan.map(([px, py]): Point => [px, py, z0]),
+      ring: plan.points.map(([px, py]): Point => [px, py, z0]),
+      curved: plan.curved,
       along: [0, 0, z1 - z0],
-      footprint: plan,
+      footprint: plan.points,
       z0,
       z1,
       ...(inset === undefined ? {} : { inset }),
     }
   }
   if (part.kind === "cylinder") {
-    const plan = circle((x0 + x1) / 2, (y0 + y1) / 2, part.radius, f.circleSteps)
+    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
+    const plan = circle(cx, cy, part.radius, f.circleSteps)
     return {
       ...shared,
       ring: plan.map(([px, py]): Point => [px, py, z0]),
+      curved: roundAll(plan).curved,
       along: [0, 0, z1 - z0],
-      footprint: plan,
+      footprint: circle(cx, cy, part.radius / Math.cos(Math.PI / f.circleSteps), f.circleSteps),
       z0,
       z1,
     }
@@ -132,6 +141,7 @@ function build(part: SolidPart, by: Triple, name: string, bounds: Bounds, cuts: 
   return {
     ...shared,
     ring: round.map(([u, v]): Point => (alongX ? [x0, cy + u, cz + v] : [cx + u, y0, cz + v])),
+    curved: roundAll(round).curved,
     along: alongX ? [x1 - x0, 0, 0] : [0, y1 - y0, 0],
     footprint: [
       [x0, y0],

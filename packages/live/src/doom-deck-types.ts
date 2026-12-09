@@ -92,6 +92,7 @@ export type DoomOptions = {
   readonly measure?: () => doom.Measure | null
   readonly now?: () => number
   readonly slices?: Slices
+  readonly refit?: doom.Refit
 }
 
 export type Opened = { readonly ok: true; readonly deck: DoomDeck } | Exclude<DoomRefusal, { readonly refusal: "edit" }>

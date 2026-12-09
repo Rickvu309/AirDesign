@@ -87,7 +87,7 @@ const cells = Array.from({ length: 36 }, (_, at) => {
   return [
     {
       name: block,
-      group: "cells",
+
       kind: "box",
       tone: "structure",
       at: [x - 12, y - 12, 0],
@@ -96,7 +96,7 @@ const cells = Array.from({ length: 36 }, (_, at) => {
     },
     {
       name: drum,
-      group: "cells",
+
       kind: "cylinder",
       tone: at === 14 ? "lit" : "subject",
       at: [x, y, height],
@@ -112,7 +112,7 @@ export const trayScene = {
   camera: { azimuth: 50, elevation: 35 },
   groups: [{ name: "bars", apart: [0, 0, 40] }],
   parts: [
-    { name: "Tray", group: "cells", kind: "box", tone: "base", at: [-130, -130, -6], size: [260, 260, 6], round: 8 },
+    { name: "Tray", kind: "box", tone: "base", at: [-130, -130, -6], size: [260, 260, 6], round: 8 },
     ...cells,
     ...[-80, -40, 0, 40, 80, 120].map((y, at) => rod(`Bar x ${String(at)}`, "x", [-125, y - 20, 50], 250, 2, "bars")),
     ...[-80, -40, 0, 40, 80, 120].map((x, at) => rod(`Bar y ${String(at)}`, "y", [x - 20, -125, 55], 250, 2, "bars")),

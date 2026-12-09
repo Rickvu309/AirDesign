@@ -5,7 +5,7 @@ import type { Camera } from "./camera.js"
 export type Tone = "base" | "structure" | "subject" | "lit"
 export type Triple = readonly [number, number, number]
 
-type Named = { readonly name: string; readonly tone: Tone; readonly group: string }
+type Named = { readonly name: string; readonly tone: Tone; readonly group?: string }
 export type Box = Named & {
   readonly kind: "box"
   readonly at: Triple
@@ -99,17 +99,34 @@ const choice =
   <const T extends string>(options: readonly T[]): Read<T> =>
   (value, where) =>
     options.find((option) => option === value) ?? fail("parts", `${where} is ${listed(options)}`)
-const nameOf: Read<string> = (value, where) =>
-  typeof value === "string" && value.trim() !== "" && value.length <= f.nameLength && !/[\u0000-\u001f]/.test(value)
-    ? value.trim()
-    : fail("parts", `${where} is a name of 1 to 40 characters`)
+const nameRule = /^[\p{L}\p{N}](?:[\p{L}\p{M}\p{N} .,'()/#&+:-]*[\p{L}\p{M}\p{N}.)])?$/u
+const nameWords = `a name of 1 to ${String(f.nameLength)} letters, digits, spaces and . , ' ( ) / # & + : -, starting with a letter or digit`
+const named =
+  (field: string): Read<string> =>
+  (value, where) =>
+    typeof value === "string" && value.length <= f.nameLength && nameRule.test(value)
+      ? value
+      : fail(field, `${where} is ${nameWords}; ${JSON.stringify(value)} is not`)
+const nameOf = named("parts")
+const exact = (raw: Readonly<Record<string, unknown>>, field: string, keys: readonly string[], shape: string) => {
+  const extra = Object.keys(raw).filter((key) => !keys.includes(key))
+  if (extra.length > 0) fail(field, `${shape}; drop ${listed(extra)}`)
+}
 
 const shared = { name: nameOf, tone: choice(tones) }
 const place = triple(number(-reach, reach))
+const groupPlace: Read<Triple> = (value, where) => {
+  try {
+    return place(value, where)
+  } catch (error) {
+    if (error instanceof BlockPropertyError) throw new BlockPropertyError("groups", error.message)
+    throw error
+  }
+}
 const fields = {
-  box: { ...shared, group: nameOf, at: place, size: triple(size), round: number(0, reach), bevel: number(0, reach) },
-  cylinder: { ...shared, group: nameOf, at: place, radius: size, height: size },
-  rod: { ...shared, group: nameOf, at: place, axis: choice(["x", "y"]), length: size, radius: size },
+  box: { ...shared, at: place, size: triple(size), round: number(0, reach), bevel: number(0, reach) },
+  cylinder: { ...shared, at: place, radius: size, height: size },
+  rod: { ...shared, at: place, axis: choice(["x", "y"]), length: size, radius: size },
   ticks: {
     ...shared,
     on: nameOf,
@@ -150,7 +167,7 @@ function readPart(raw: unknown, at: number): Part {
   if (extra.length > 0)
     return fail(
       "parts",
-      `${label} is a ${kind}, which takes ${listed(["kind", ...Object.keys(table)])}; drop ${listed(extra)}`,
+      `${label} is a ${kind}, which takes ${listed(["kind", ...Object.keys(table), "group"])}; drop ${listed(extra)}`,
     )
   const axis = raw.axis === "round" ? "round" : "x"
   const skip: ReadonlySet<string> =
@@ -161,13 +178,14 @@ function readPart(raw: unknown, at: number): Part {
     if (raw[key] === undefined && Object.hasOwn(optional, key)) read[key] = optional[key]
     else read[key] = reader(raw[key], `${label} ${key}`)
   }
-  if (!solids.has(kind) && raw.group !== undefined) read.group = nameOf(raw.group, `${label} group`)
+  if (raw.group !== undefined) read.group = nameOf(raw.group, `${label} group`)
   return read as Part
 }
 
 function readCamera(raw: unknown): Camera {
   if (raw === undefined) return { azimuth: f.startAzimuth, elevation: f.startElevation }
   if (!isRecord(raw)) return fail("camera", "camera is { azimuth, elevation } in degrees")
+  exact(raw, "camera", ["azimuth", "elevation"], "camera takes azimuth and elevation in degrees")
   const angle = (value: unknown, field: string, low: number, high: number) =>
     typeof value === "number" && Number.isFinite(value) && value >= low && value <= high
       ? value
@@ -180,6 +198,7 @@ function readCamera(raw: unknown): Camera {
 
 function readPose(raw: unknown) {
   if (raw === undefined) return { apart: 0 }
+  if (isRecord(raw)) exact(raw, "pose", ["apart"], "pose takes apart, a number from 0 to 1")
   const apart = isRecord(raw) ? raw.apart : undefined
   if (typeof apart !== "number" || !(apart >= 0 && apart <= 1))
     return fail("pose", "pose apart is a number from 0 to 1: 0 assembled, 1 taken apart by each group's apart")
@@ -190,18 +209,45 @@ function readGroups(raw: unknown): readonly Group[] {
   if (raw === undefined) return []
   if (!Array.isArray(raw) || raw.length > figureCaps.groups)
     return fail("groups", `groups is a list of up to ${String(figureCaps.groups)} { name, apart: [x, y, z] }`)
-  return raw.map((group: unknown, at) =>
-    isRecord(group)
-      ? {
-          name: nameOf(group.name, `group ${String(at + 1)} name`),
-          apart: place(group.apart, `group ${String(at + 1)} apart`),
-        }
-      : fail("groups", `group ${String(at + 1)} is { name, apart: [x, y, z] }`),
-  )
+  const seen = new Set<string>()
+  return raw.map((group: unknown, at) => {
+    const label = `group ${String(at + 1)}`
+    if (!isRecord(group)) return fail("groups", `${label} is { name, apart: [x, y, z] }`)
+    exact(group, "groups", ["name", "apart"], `${label} takes name and apart`)
+    const name = named("groups")(group.name, `${label} name`)
+    if (seen.has(name)) fail("groups", `two groups are named "${name}"; give each group its own name`)
+    seen.add(name)
+    const apart = group.apart === undefined ? ([0, 0, 0] as const) : groupPlace(group.apart, `${label} apart`)
+    return { name, apart }
+  })
 }
 
-function settled(parts: readonly Part[]): readonly Part[] {
+function linesOf(part: Part): number {
+  if (part.kind === "knurl") return part.count
+  if (part.kind === "needle") return 1
+  if (part.kind !== "ticks") return 0
+  if (part.axis === "round") return part.count
+  return Math.min(Math.floor(part.length / part.every + f.level) + 1, figureCaps.marks)
+}
+
+function settled(parts: readonly Part[], groups: readonly Group[]): readonly Part[] {
   const byName = new Map<string, Part>()
+  const groupNames = new Set(groups.map(({ name }) => name))
+  for (const part of parts)
+    if (part.group !== undefined && solids.has(part.kind) && !groupNames.has(part.group))
+      fail(
+        "parts",
+        `"${part.name}" is in group "${part.group}", which groups does not name: add { name: "${part.group}" } to groups, or leave group out for a part that stays put`,
+      )
+  const dots = parts.reduce((sum, part) => sum + (part.kind === "dots" ? part.columns * part.rows : 0), 0)
+  if (dots > figureCaps.dots)
+    fail("parts", `a figure draws at most ${String(figureCaps.dots)} dots; these dot grids hold ${grouped(dots)}`)
+  const lines = parts.reduce((sum, part) => sum + linesOf(part), 0)
+  if (lines > figureCaps.lines)
+    fail(
+      "parts",
+      `a figure draws at most ${grouped(figureCaps.lines)} ticks, knurl lines and needles; these details draw ${grouped(lines)}: space the ticks wider or use fewer`,
+    )
   for (const part of parts) {
     if (byName.has(part.name)) fail("parts", `two parts are named "${part.name}"; give each part its own name`)
     byName.set(part.name, part)
@@ -219,9 +265,12 @@ function settled(parts: readonly Part[]): readonly Part[] {
       return fail("parts", `"${part.name}" sits on "${part.on}", but no box, cylinder or rod has that name`)
     if (part.kind === "knurl" && host.kind === "box")
       return fail("parts", `"${part.name}" is a knurl, which sits on a cylinder or a rod; "${host.name}" is a box`)
-    if ((part.group as string | undefined) !== undefined && part.group !== host.group)
-      return fail("parts", `"${part.name}" moves with "${host.name}": give it the group ${host.group} or none`)
-    return { ...part, group: host.group }
+    if (part.group !== undefined && part.group !== host.group)
+      return fail(
+        "parts",
+        `"${part.name}" moves with "${host.name}": give it ${host.group === undefined ? "no group" : `the group ${host.group}`} or none`,
+      )
+    return host.group === undefined ? part : { ...part, group: host.group }
   })
 }
 
@@ -241,10 +290,13 @@ export function readScene(raw: unknown): Scene {
       "parts",
       `the scene is ${grouped(bytes)} bytes and a figure holds at most ${grouped(figureCaps.bytes)}: use fewer parts, shorter names or rounder numbers`,
     )
+  const extra = Object.keys(given).filter((key) => !["camera", "pose", "groups", "parts"].includes(key))
+  if (extra.length > 0) fail("parts", `a scene takes camera, pose, groups and parts; drop ${listed(extra)}`)
+  const read = readGroups(groups)
   return {
     camera: readCamera(camera),
     pose: readPose(pose),
-    groups: readGroups(groups),
-    parts: settled(parts.map(readPart)),
+    groups: read,
+    parts: settled(parts.map(readPart), read),
   }
 }

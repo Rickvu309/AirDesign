@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest"
+
+import { BlockPropertyError } from "../../../tree/index.js"
+import { figureCaps, paintFigure, readScene, type Tally } from "../../../families/figures/index.js"
+import { viseScene } from "./sample.js"
+import { frameScene, trayScene } from "./testing/scenes.js"
+import { column, links, pile, rings, studs } from "./testing/worst.js"
+
+const room = {
+  w: 1680,
+  h: 560,
+  pad: 6,
+  shade: [
+    "{opacity.figure.shade.0}",
+    "{opacity.figure.shade.1}",
+    "{opacity.figure.shade.2}",
+    "{opacity.figure.shade.3}",
+  ],
+  litBody: 0.85,
+  litShade: [0.55, 0.64, 0.72, 0.79],
+  marks: { tail: 0.2, dot: 0.18 },
+} as const
+
+function painted(raw: unknown) {
+  const tally: Tally = { work: 0, limit: figureCaps.steps }
+  try {
+    const { layers } = paintFigure(readScene(raw), room, tally)
+    return { work: tally.work, refusal: undefined, layers: layers.length }
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    return { work: tally.work, refusal: error.message, layers: 0 }
+  }
+}
+
+const lines = (count: number) => ({
+  parts: [
+    { name: "Board", kind: "box", tone: "lit", at: [0, 0, 0], size: [4000, 4000, 4] },
+    ...Array.from({ length: Math.ceil(count / 200) }, (_, at) => ({
+      name: `Scale ${String(at)}`,
+      kind: "ticks",
+      on: "Board",
+      tone: "base",
+      at: [10, at * 20 + 10, 4],
+      axis: "x",
+      length: Math.min(200, count - at * 200) - 1,
+      every: 1,
+      mark: 5,
+    })),
+  ],
+})
+
+const dots = (count: number) => ({
+  parts: [
+    { name: "Board", kind: "box", tone: "lit", at: [0, 0, 0], size: [400, 400, 4] },
+    ...Array.from({ length: count / 60 }, (_, at) => ({
+      name: `Grid ${String(at)}`,
+      kind: "dots",
+      on: "Board",
+      tone: "base",
+      at: [10, at * 30 + 10, 4],
+      columns: 60,
+      rows: 1,
+      gap: 6,
+    })),
+  ],
+})
+
+describe("the figure painter is bounded by counted steps, not by the clock", () => {
+  it("refuses the reviewer's 100 and 200 cylinders that pass through each other, naming two of them, in few steps", () => {
+    for (const count of [100, 200]) {
+      const { work, refusal } = painted(pile(count))
+      expect(refusal).toMatch(/"S\d+" and "S\d+" pass through each other/)
+      expect(work).toBeLessThan(figureCaps.steps / 1000)
+    }
+  })
+
+  for (const [name, raw] of Object.entries({ vise: viseScene, tray: trayScene, frame: frameScene }))
+    it(`draws the ${name} well inside the steps a figure may take`, () => {
+      const { work, refusal } = painted(raw)
+      expect(refusal).toBeUndefined()
+      expect(work).toBeLessThan(figureCaps.steps * 0.2)
+    })
+
+  const atCaps = {
+    "200 discs stacked so every pair overlaps on screen": column(figureCaps.parts),
+    "200 studs and boxes on one plate": studs(figureCaps.parts),
+    "25 pairs of interlocked frames that need splitting": links(figureCaps.parts / 8),
+    "199 rings on one plate": rings(figureCaps.parts),
+    [`${String(figureCaps.lines)} tick marks`]: lines(figureCaps.lines),
+    [`${String(figureCaps.dots)} dots`]: dots(figureCaps.dots),
+  }
+  for (const [name, raw] of Object.entries(atCaps))
+    it(`draws ${name} within the steps, or refuses it`, () => {
+      const { work, refusal, layers } = painted(raw)
+      expect(layers).toBeLessThanOrEqual(figureCaps.layers)
+      if (refusal === undefined) expect(work).toBeLessThanOrEqual(figureCaps.steps)
+      else expect(refusal).toMatch(/wrap around each other|takes too long/)
+    })
+
+  it("refuses a figure one past the line and dot caps before it paints", () => {
+    expect(painted(lines(figureCaps.lines + 10)).refusal).toMatch(/at most 2,400 ticks/)
+    expect(painted(dots(figureCaps.dots + 60)).refusal).toMatch(/at most 600 dots/)
+  })
+
+  it("names the parts of a cycle it could not order within the steps", () => {
+    const turned = readScene({ ...viseScene, camera: { azimuth: -150, elevation: 25 } })
+    expect(() => paintFigure(turned, room, { work: 0, limit: 0 })).toThrow(
+      /"(Moving jaw|Guide rail 1|Workpiece)", "(Moving jaw|Guide rail 1|Workpiece)" and "(Moving jaw|Guide rail 1|Workpiece)" wrap around each other too often to put in depth order in time: split one/,
+    )
+  })
+})

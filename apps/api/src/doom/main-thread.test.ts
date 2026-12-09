@@ -205,3 +205,29 @@ describe("an agent's layout check is bounded by counted steps, not by the clock"
     expect(counted).toBe(total)
   })
 })
+
+const cylinders = (count: number) =>
+  JSON.stringify(
+    Array.from({ length: count }, (_, at) => ({
+      name: `S${String(at)}`,
+      group: "pile",
+      kind: "cylinder",
+      tone: at === 0 ? "lit" : "base",
+      at: [(at % 10) * 3, Math.floor(at / 10) * 3, (at % 3) * 2],
+      radius: 4,
+      height: 3,
+    })),
+  )
+
+describe("an agent's figure is checked for parts that pass through each other before it paints", () => {
+  for (const count of [100, 200])
+    it(`refuses ${String(count)} cylinders that pass through each other, naming two of them`, async () => {
+      const { fold, run } = await agentOn(() => deck([]))
+      const slide = doom.slidesOf(fold)[0]!.id
+      await expect(
+        run(
+          `insert({ kind: "block", block: "figure", parent: ${JSON.stringify(slide)}, groups: [{ name: "pile", apart: [0, 0, 0] }], parts: ${cylinders(count)} })`,
+        ),
+      ).rejects.toThrow(/\\"S\d+\\" and \\"S\d+\\" pass through each other/)
+    })
+})

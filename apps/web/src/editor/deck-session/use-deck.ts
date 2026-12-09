@@ -8,6 +8,7 @@ import {
 } from "@airdesign/live"
 import * as doom from "@airdesign/doom"
 import { sameSlideView, warmDoomFonts } from "@airdesign/render"
+import { refitBlocks } from "@airdesign/taste"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
@@ -81,6 +82,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       ...(storage === undefined ? {} : { storage }),
       ...(source === undefined ? {} : { source }),
       measure: () => latest.current.measure?.() ?? null,
+      refit: refitBlocks,
     }
     void (fresh ? createDoomDeck(remote, deck, kept) : openDoomDeck(remote, deck, kept)).then(async (opened) => {
       if (!current) {

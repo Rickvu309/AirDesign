@@ -12,7 +12,12 @@ const room = {
   w: 1200,
   h: 700,
   pad: 6,
-  shade: [-0.16, -0.11, -0.07, -0.035],
+  shade: [
+    "{opacity.figure.shade.0}",
+    "{opacity.figure.shade.1}",
+    "{opacity.figure.shade.2}",
+    "{opacity.figure.shade.3}",
+  ] as const,
   litBody: 0.85,
   litShade: [0.55, 0.64, 0.72, 0.79],
   marks: { tail: 0.2, dot: 0.18 },

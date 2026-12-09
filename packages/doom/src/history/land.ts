@@ -19,7 +19,10 @@ export type LandBy = {
   readonly phase?: "start" | "stop"
   readonly seen?: Doom
   readonly variables?: VariablesOf
+  readonly refit?: Refit
 }
+
+export type Refit = (before: Doom, writes: readonly Write[], after: Doom) => readonly Write[]
 
 export type Landing = { readonly after: Doom; readonly edit: Edit; readonly named: readonly Write[] }
 
@@ -59,8 +62,10 @@ export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): L
   if (isRefusal(first)) return first
   const named = nameFromTitleWrites(fold, asked, by.starts, first)
   const rebound = by.variables === undefined ? [] : reboundAfter(fold, own, first, by.variables)
-  if (named.length === 0 && rebound.length === 0) return { after: first, edit: edit(own), named }
-  const writes = [...(named.length === 0 ? own : settled([...given, ...named])), ...rebound]
+  const refitted = by.refit === undefined || own.length === 0 ? [] : by.refit(fold, own, first)
+  if (named.length === 0 && rebound.length === 0 && refitted.length === 0)
+    return { after: first, edit: edit(own), named }
+  const writes = [...(named.length === 0 ? own : settled([...given, ...named])), ...rebound, ...refitted]
   const after = landOn(fold, edit(writes))
   return isRefusal(after) ? after : { after, edit: edit(writes), named }
 }

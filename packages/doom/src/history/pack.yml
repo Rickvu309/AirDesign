@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 70
-max_lines: 2955
+max_lines: 2960
 door:
   index.ts:
     apply-edit.ts:
@@ -13,7 +13,7 @@ door:
     freed-line-ends.ts: [freeLineEnds, freedEnds, lostBy, mayLeaveDeck]
     invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
     invert.ts: [invert]
-    land.ts: [LandBy, Landing, land, landCompiled, landOn, settledStep]
+    land.ts: [LandBy, Landing, Refit, land, landCompiled, landOn, settledStep]
     line-ends-back.ts: [lineEndsBack]
     live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
     lost-ends.ts: [leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots]

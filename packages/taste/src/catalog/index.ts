@@ -13,7 +13,7 @@ import {
   resolveVariables,
   slideLayoutProblems,
 } from "@airdesign/doom"
-import { BlockPropertyError, type Schema, type Swap } from "../tree/index.js"
+import { BlockPropertyError } from "../tree/index.js"
 import { childrenOf, type TemplateNode } from "../tree/index.js"
 import { lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
@@ -37,6 +37,7 @@ import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
+export { picturesOf } from "./pictures-of.js"
 
 let defaultVariables: Variables | undefined
 const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
@@ -269,15 +270,17 @@ export function linkedTree(
   return { ...tree, props: { ...(tree.props as Settable), origin } }
 }
 
-type Draw = ((form: string, width?: number, level?: number) => TreeNode) & { readonly levels: number }
+type Draw = ((form: string, width?: number, level?: number, height?: number) => TreeNode) & {
+  readonly levels: number
+}
 
 function drawing(definition: Definition, raw: unknown, deck: Deck, by = 1): Draw {
   const variables = variablesOf(deck.theme, deck.size, deck.values)
   const squeeze = by === 1 || definition.spacing === undefined ? {} : squeezed(variables, definition.spacing, by)
   const kit = kitFor(definition, { theme: deck.theme, variables, squeeze })
   const kits = [...definition.fillsOf(raw, kit), kit]
-  const draw = (form: string, width?: number, level = kits.length - 1) =>
-    linkedTree(definition, definition.build(raw, kits[level]!, form, width), form, variables)
+  const draw = (form: string, width?: number, level = kits.length - 1, height?: number) =>
+    linkedTree(definition, definition.build(raw, kits[level]!, form, width, height), form, variables)
   return Object.assign(draw, { levels: kits.length })
 }
 
@@ -313,15 +316,26 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
 }
 
+const heightOf = (definition: Definition, room: Room) =>
+  definition.fitHeight === true && room.h !== undefined && room.h > 0 ? room.h : undefined
+
+export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
+  const definition = definitionOf(origin.block)
+  const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
+  const width = definition.fitWidth === true ? room.w : undefined
+  return drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room))
+}
+
 function chooser(definition: Definition, draw: Draw, deck: Deck) {
   const { forms } = definition
   const drawn = new Map<string, TreeNode>()
   return (room: Room): Choice => {
     const width = definition.fitWidth === true ? room.w : undefined
+    const height = heightOf(definition, room)
     const base = draw.levels - 1
     const treeOf = (form: string, level = base) => {
-      const key = `${form}/${String(width)}/${String(level)}`
-      return drawn.get(key) ?? drawn.set(key, draw(form, width, level)).get(key)!
+      const key = `${form}/${String(width)}/${String(level)}/${String(height)}`
+      return drawn.get(key) ?? drawn.set(key, draw(form, width, level, height)).get(key)!
     }
     let tried: Choice | undefined
     for (const form of forms) {
@@ -426,23 +440,6 @@ function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck):
   }
 }
 
-type NamedPicture = { readonly name: string; readonly field: string }
-
-export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<string, string> = new Map()) {
-  const schema: Schema | undefined = typeof name === "string" ? definitionNamed(name)?.props : undefined
-  const named: NamedPicture[] = []
-  const swap: Swap = (picture, field) => {
-    named.push({ name: picture, field })
-    return assets.get(picture) ?? picture
-  }
-  if (schema === undefined || typeof raw !== "object" || raw === null || Array.isArray(raw))
-    return { named, props: raw }
-  const props = Object.fromEntries(
-    Object.entries(raw).map(([key, value]) => [key, schema[key]?.pictures?.(value, key, swap) ?? value]),
-  )
-  return { named, props }
-}
-
 export function filledKit(
   definition: Definition,
   raw: unknown,
@@ -466,8 +463,7 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
-  const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
-  const base = drawing(definition, origin.props, deck)(was, definition.fitWidth === true ? room.w : undefined)
+  const base = drawnAt(origin, deck, room)
   const next = fittedAdvised(definition, given, room, deck)
   return keepTableSlots({ ...origin, block: definition.name }, base, next)
 }

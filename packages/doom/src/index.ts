@@ -20,6 +20,7 @@ export {
   type Copies,
   type Grown,
   type LandBy,
+  type Refit,
   type LayerPositions,
   type Pressed,
   type Replaced,

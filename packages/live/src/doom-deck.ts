@@ -1,6 +1,6 @@
 import { runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { startRules, variablesOf } from "@airdesign/taste"
+import { variablesOf } from "@airdesign/taste"
 import {
   acceptedWithoutRow,
   appliedOn,
@@ -31,6 +31,7 @@ import type {
 } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom, waitFor } from "./doom-follow.js"
 import { healerOf } from "./doom-heal.js"
+import { landRules } from "./land-rules.js"
 import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
@@ -510,8 +511,7 @@ export function connected(
       author: by,
       once: nextOnce(),
       measure: measure(),
-      starts: startRules,
-      variables: variablesOf,
+      ...landRules(options.refit),
       ...(read === undefined ? {} : { readBase: read.rev }),
       ...(pushing?.seen === undefined ? {} : { seen: pushing.seen }),
     })

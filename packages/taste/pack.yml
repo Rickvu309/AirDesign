@@ -33,7 +33,7 @@ public:
   runtime: [src/index.ts]
   browser: [src/browser.ts]
   testing: [src/testing/index.ts]
-max_public_names: 59
+max_public_names: 60
 max_lines: 65206
 units: ["src/blocks/*/*"]
 metadata:

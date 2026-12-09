@@ -36,8 +36,8 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
 const guidance = [
   "Draw a real machine whose working is the point of the slide: 40 or more small, precise parts in world units, z up.",
   "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a solid named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }.",
-  "Give every part a name and a tone: base, structure, subject, or lit for the one part the slide is about. Put parts that move together in a group, and give each group an apart offset that pose apart (0 to 1) takes it to.",
-  `Keep parts from passing through each other: end a rod on the face it meets. A figure holds ${String(figureCaps.parts)} parts and a scene of ${figureCaps.bytes.toLocaleString("en-US")} bytes.`,
+  "Give every part a name and a tone: base, structure, subject, or lit for the one part the slide is about. A name is 1 to 40 letters, digits, spaces and . , ' ( ) / # & + : -. Put parts that move together in a group, list each group once in groups with an apart offset that pose apart (0 to 1) takes it to, and leave group out for a part that stays put.",
+  `Parts meet flush, tangent or rim on surface, never sunk in: a figure refuses two solids that share volume. Write a shaft through a housing as the pieces that show, each ending on the housing's face, as the vise's lead screw ends on the jaw boss. A figure holds ${String(figureCaps.parts)} parts and a scene of ${figureCaps.bytes.toLocaleString("en-US")} bytes.`,
 ].join("\n\n")
 
 export const figure = defineBlock({
@@ -58,7 +58,8 @@ export const figure = defineBlock({
   variants: [],
   advice: "Split a larger machine into two figures, one per assembly.",
   fitWidth: true,
-  build: ({ title, subtitle, ...scene }, kit, _form, width): LayoutFrame => {
+  fitHeight: true,
+  build: ({ title, subtitle, ...scene }, kit, _form, width, height): LayoutFrame => {
     const read = readScene(scene)
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
@@ -67,19 +68,19 @@ export const figure = defineBlock({
       (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h) +
       (subtitle.trim() === "" ? 0 : kit.labelSize(subtitle.trim(), "body2", w).h) +
       (title.trim() === "" && subtitle.trim() === "" ? 0 : 2 * gap)
-    const room = {
-      w,
-      h: Math.max(kit.number("{sizing.figure.minimum.h}"), kit.number("{layout.region.body.h}") - used),
-    }
+    const room =
+      height === undefined
+        ? { w, h: Math.max(kit.number("{sizing.figure.minimum.h}"), kit.number("{layout.region.body.h}") - used) }
+        : { w, h: Math.max(gap, height - used), fill: true }
     const painted = paintFigure(read, {
       ...room,
       pad: kit.number("{sizing.figure.pad}"),
       shade: [
-        "{sizing.figure.shade.0}",
-        "{sizing.figure.shade.1}",
-        "{sizing.figure.shade.2}",
-        "{sizing.figure.shade.3}",
-      ].map((name) => kit.number(name as `{${string}}`)),
+        "{opacity.figure.shade.0}",
+        "{opacity.figure.shade.1}",
+        "{opacity.figure.shade.2}",
+        "{opacity.figure.shade.3}",
+      ] as const,
       litBody: kit.number("{sizing.figure.lit.body}"),
       litShade: [
         "{sizing.figure.lit.0}",

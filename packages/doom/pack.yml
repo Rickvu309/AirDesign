@@ -3,7 +3,7 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 316
+max_public_names: 317
 max_lines: 329
 door:
   src/index.ts:
@@ -236,6 +236,7 @@ door:
         LandBy,
         LayerPositions,
         Pressed,
+        Refit,
         Replaced,
         RunEdit,
         TreeNode,

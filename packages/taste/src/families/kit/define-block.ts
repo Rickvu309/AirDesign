@@ -53,8 +53,9 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly forms?: readonly [F, ...F[]]
   readonly formOf?: (props: Values<S>) => string | undefined
   readonly fitWidth?: true
+  readonly fitHeight?: true
   readonly fill?: (props: Values<S>, kit: Kit) => readonly Kit[]
-  readonly build: (props: Values<S>, kit: Kit, form: F, width?: number) => LayoutFrame | PartNode
+  readonly build: (props: Values<S>, kit: Kit, form: F, width?: number, height?: number) => LayoutFrame | PartNode
   readonly advice?: string
   readonly fitNotes?: readonly string[]
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
@@ -73,6 +74,7 @@ export interface BlockDefinition<S extends Schema, F extends string> extends Omi
     kit: Kit,
     form?: string,
     width?: number,
+    height?: number,
   ): { readonly frame: TemplateNode; readonly props: Values<S>; readonly chosenForm: string | undefined }
 }
 
@@ -120,9 +122,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       const props = raw === undefined ? (defaults ??= read({})) : read(raw)
       return minimumFor(form, props, kit)
     },
-    build(raw: unknown, kit: Kit, form = forms[0]!, width?: number) {
+    build(raw: unknown, kit: Kit, form = forms[0]!, width?: number, height?: number) {
       const props = read(raw)
-      const drawn = definition.build(props, kit, form as F, width)
+      const drawn = definition.build(props, kit, form as F, width, height)
       if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
       checkLayout(drawn)
       const { props: placed = {} } = drawn

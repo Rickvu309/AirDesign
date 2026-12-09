@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest"
 
-import { block } from "../../../catalog/index.js"
-import { deck } from "../../../testing/laid-block.js"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { figureCaps, readScene } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
@@ -23,7 +21,6 @@ const parts = (scene: Raw) => scene.parts as Raw[]
 const withParts = (list: readonly Raw[]): Raw => ({ ...sample(), parts: list })
 const plate = (name: string, tone = "structure", x = 0): Raw => ({
   name,
-  group: "base",
   kind: "box",
   tone,
   at: [x, 0, 0],
@@ -92,7 +89,7 @@ describe("figure scene", () => {
     expect(refusal(withParts(wide))).toMatch(/32,768/)
   })
 
-  it(`refuses a figure that would draw more than ${String(figureCaps.layers)} layers`, () => {
+  it(`refuses the reviewer's 199 dot grids by the ${String(figureCaps.dots)} dot cap before it draws anything`, () => {
     const host = plate("Board", "lit")
     const grids = Array.from({ length: figureCaps.parts - 1 }, (_, at) => ({
       name: `Grid ${String(at)}`,
@@ -104,7 +101,45 @@ describe("figure scene", () => {
       rows: 20,
       gap: 0.3,
     }))
-    expect(refusal(withParts([host, ...grids]))).toBe("accepted")
-    expect(() => block("figure", { parts: [host, ...grids] }, deck)).toThrow(/1,500 layers/)
+    expect(refusal(withParts([host, ...grids]))).toMatch(/at most 600 dots; these dot grids hold 119,400/)
+  })
+
+  it("refuses a camera or pose key it does not read, and names the key", () => {
+    expect(refusal({ ...sample(), camera: { azimuth: 30, elevation: 30, script: "<script>x</script>" } })).toBe(
+      "figure: camera takes azimuth and elevation in degrees; drop script",
+    )
+    expect(refusal({ ...sample(), pose: { apart: 0, html: "<b>x</b>" } })).toBe(
+      "figure: pose takes apart, a number from 0 to 1; drop html",
+    )
+  })
+
+  it("refuses a group key it does not read, two groups with one name, and a part in a group the scene does not name", () => {
+    const lit = plate("Lit", "lit")
+    expect(
+      refusal({ groups: [{ name: "g", apart: [0, 0, 0], junk: { a: { b: "<svg onload=x>" } } }], parts: [lit] }),
+    ).toBe("figure: group 1 takes name and apart; drop junk")
+    const twice = {
+      groups: [
+        { name: "g", apart: [0, 0, 10] },
+        { name: "g", apart: [0, 0, -10] },
+      ],
+      parts: [lit],
+    }
+    expect(refusal(twice)).toMatch(/two groups are named "g"/)
+    expect(refusal({ parts: [{ ...lit, group: "nowhere" }] })).toMatch(
+      /"Lit" is in group "nowhere", which groups does not name: add \{ name: "nowhere" \} to groups, or leave group out/,
+    )
+    expect(refusal({ groups: [{ name: "g" }], parts: [{ ...lit, group: "g" }] })).toBe("accepted")
+  })
+
+  it("holds part and group names to one rule, and says the rule when it refuses one", () => {
+    const named = (name: string) => refusal({ parts: [plate("Lit", "lit"), plate(name, "base", 20)] })
+    for (const name of ["<script>alert(1)</script>", "a\u007fb", "a\u202ec", "a\u0007b", "x".repeat(41), " Jaw", ""])
+      expect(named(name)).toMatch(/name is a name of 1 to 40 letters, digits, spaces and \. , ' \( \) \/ # & \+ : -/)
+    for (const name of ["Lead screw", "Jaw (moving)", "Bolt #3", "Rotor 2/3", "Ống dẫn", "軸受け"])
+      expect(named(name)).toBe("accepted")
+    expect(refusal({ groups: [{ name: "<g>" }], parts: [plate("Lit", "lit")] })).toMatch(
+      /group 1 name is a name of 1 to 40/,
+    )
   })
 })

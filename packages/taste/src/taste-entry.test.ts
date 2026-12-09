@@ -36,6 +36,7 @@ describe("the taste entry", () => {
       "problemRules",
       "readableAccent",
       "rebuildOf",
+      "refitBlocks",
       "shownOf",
       "slideStartWrites",
       "slideStarts",
