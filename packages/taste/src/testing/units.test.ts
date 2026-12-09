@@ -26,7 +26,7 @@ describe("units", () => {
     expect([...new Set(all.map(({ kind }) => kind))].sort()).toEqual(["block", "kit", "part", "start"])
     expect(all.filter(({ kind }) => kind === "part").map(({ name }) => name)).toEqual(parts.map(({ name }) => name))
     expect(parts.filter(({ name }) => partSamples[name] === undefined)).toEqual([])
-    expect(looks()).toHaveLength(30)
+    expect(looks()).toHaveLength(32)
   })
 
   it("draws the same data twice", { timeout: 120_000 }, () => {

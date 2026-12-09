@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest"
 import { block, blockDefinitions } from "./catalog/index.js"
 import { nearFit } from "./families/kit/index.js"
 import { nearMissHeight } from "./families/kit/testing.js"
-import { formats, newDeckTheme } from "./index.js"
+import { formats, style } from "./index.js"
 
 type Entry = Record<string, unknown> & { does: string }
 type Props = Record<string, unknown>
 
-const theme = newDeckTheme
+const theme = style("neutral")!.theme
 const { size } = formats[0]!
 
 const defaults = (name: string): Props =>

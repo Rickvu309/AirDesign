@@ -4,7 +4,7 @@ import { needs } from "../variables/index.js"
 import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/index.js"
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
-import { styles, styleText } from "../variables/index.js"
+import { offeredStyles, styleText } from "../variables/index.js"
 import { blockDefinitions } from "./block-names.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
@@ -183,7 +183,7 @@ function pieceUnits(): readonly Source[] {
 }
 
 function styleUnits(): readonly Source[] {
-  return styles.map(({ id }) => {
+  return offeredStyles.map(({ id }) => {
     const text = styleText(id)!
     return {
       unit: { kind: "style" as const, name: id, for: text.summary, use: `variables({ style: "${id}" })` },

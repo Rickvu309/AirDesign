@@ -80,8 +80,8 @@
   { "ask": "cover page with the client's logo", "want": ["kit/logo-cover"] },
   { "ask": "a row of partner logos along the foot of the slide", "want": ["kit/logo-strip"] },
   { "ask": "a dashed box around services in one cloud region", "want": ["kit/cloud-zone"] },
-  { "ask": "a dark style for a keynote on a big screen", "want": ["midnight"] },
-  { "ask": "style for a board update on finance and strategy", "want": ["consulting"] },
+  { "ask": "a dark style for a keynote on a big screen", "want": ["house"] },
+  { "ask": "style for a board update on finance and strategy", "want": ["house"] },
   { "ask": "how long should a slide title be", "want": ["title-length"] },
   { "ask": "make the chart's axis start at zero", "want": ["zero-baseline"] }
 ]

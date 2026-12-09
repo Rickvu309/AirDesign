@@ -14,7 +14,7 @@
     "accent5": "#5c6670",
     "accent6": "#c8202f",
     "link": "#2251ff",
-    "positive": "#13804a",
+    "positive": "#08402a",
     "negative": "#c8202f",
     "total": "#51657a"
   },
@@ -45,11 +45,11 @@
       "tracking": -0.6
     },
     "heading": {
-      "size": 30,
+      "size": 40,
       "font": "body",
       "weight": 600,
-      "lineHeight": 1.25,
-      "tracking": 0
+      "lineHeight": 1.2,
+      "tracking": -0.2
     },
     "body": {
       "size": 32,
@@ -125,7 +125,6 @@
     "radius.card": "{radius.none}",
     "part.tag.radius": "{radius.none}",
     "part.highlight.radius": "{radius.none}",
-    "color.rule": "#d5dade",
     "part.value-axis.baselineWeight": "{stroke.thin}",
     "part.status-mark.size": "{space.300}",
     "font.mono": "Source Code Pro",
@@ -138,11 +137,11 @@
     "color.series.9": "#6d4bc4",
     "color.series.10": "#3c7a3e",
     "part.bar.faded": 0.46,
-    "chart.columnMax": 96,
     "part.header-row.weight": "{stroke.regular}",
     "part.node.soft": 0.08,
     "part.node.done": 0.16,
-    "part.highlight.weight": "{stroke.thin}"
+    "part.highlight.weight": "{stroke.thin}",
+    "color.palette.followedLink": "#061f79"
   },
   "variants": {},
   "powerPoint": {

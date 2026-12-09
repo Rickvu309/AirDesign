@@ -2,6 +2,7 @@ import { isText, type Layer } from "../layers.js"
 
 const capitalC = new Map([
   ["Source Sans 3", 676 / 1000],
+  ["IBM Plex Sans", 722 / 1000],
   ["Inter", 1534 / 2048],
   ["Geist", 742 / 1000],
 ])

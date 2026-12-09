@@ -2,6 +2,7 @@ import { isText, type Layer } from "../../../../testing/layers.js"
 
 const shardNameInk = new Map([
   ["Source Sans 3 SemiBold", 718 / 1000],
+  ["IBM Plex Sans SemiBold", 752 / 1000],
   ["Inter SemiBold", 1533 / 2048],
   ["Geist SemiBold", 742 / 1000],
 ])
