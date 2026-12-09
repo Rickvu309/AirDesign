@@ -36,10 +36,11 @@ import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { dropNotices, setAsideBy } from "./doom-set-aside.js"
-import { forgetSteps, heldBySteps, keepRecentSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
+import { forgetSteps, heldBySteps, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
+import { reopenGap } from "./reopen-gap.js"
 import { runInLog } from "./run-log.js"
 import { watchedRunsOf } from "./watched-runs.js"
 import {
@@ -163,10 +164,12 @@ export function connected(
     const held = [...extra, ...heldBySteps([...undoSteps, ...redoSteps])]
     const answer = await remote.open({ deck, ...openAsk(queue, { fold: server, after: first.rev, extra: held }) })
     if (!answer.ok) return false
+    const relay = await reopenGap(asked, answer.fold, [undoSteps, redoSteps], turned, (rev) => since({ deck, rev }))
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
     healer.reopened(server, answer.fold)
     adopt(answer.fold)
+    relay(turned, [undoSteps, redoSteps], (once) => drop(once, { refused: "stale" }))
     if (healer.wanted()) void sync()
     return true
   }
@@ -413,17 +416,10 @@ export function connected(
   }
 
   function turn(from: Step[], to: Step[]): Turned {
-    keepRecentSteps(undoSteps, undoReach())
-    keepRecentSteps(redoSteps, undoReach())
-    const step = from.at(-1)
-    const last = step?.onces.at(-1)
-    if (step === undefined || last === undefined) return { ok: false, reason: "nothing" }
     const now = view()
-    const at = now.onces.get(last)
-    if (at === undefined) {
-      from.pop()
-      return { ok: false, reason: "nothing" }
-    }
+    const top = topStep(from, now, undoReach())
+    if (typeof top === "string") return { ok: false, reason: top }
+    const { step, last, at } = top
     const guarded = step.guarded === true
     const undoable = { step: { once: last, author, writes: step.writes, rev: at }, before: step.before }
     const undone = doom.undo(now, undoable, {

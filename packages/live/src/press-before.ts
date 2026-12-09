@@ -4,11 +4,11 @@ import { landedOnHeld, type Pressed } from "./turn-replay.js"
 
 const pages = 50
 
-type Read = (rev: number) => ReturnType<DoomRemote["since"]>
+export type Read = (rev: number) => ReturnType<DoomRemote["since"]>
 
-async function logUpTo(read: Read, last: doom.Rev): Promise<readonly unknown[] | undefined> {
+export async function logUpTo(read: Read, last: number, from = 0): Promise<readonly unknown[] | undefined> {
   const edits: unknown[] = []
-  for (let rev = 0, page = 0; rev < last; page += 1) {
+  for (let rev = from, page = 0; rev < last; page += 1) {
     if (page === pages) return undefined
     const answer = await read(rev)
     const end = answer.ok ? (answer.edits.at(-1) as { readonly rev?: unknown } | undefined)?.rev : undefined

@@ -101,6 +101,9 @@ export function landedOnHeld(first: doom.Doom, edits: readonly unknown[]): Laid 
   return laid
 }
 
+export const firstTurned = (pressed: Pressed): string | undefined =>
+  pressed.owned[0] ?? (pressed.turn !== undefined && "step" in pressed.turn ? pressed.turn.step.once : undefined)
+
 export function relayLanded(
   turned: Map<string, Pressed>,
   laid: Laid,
@@ -109,8 +112,7 @@ export function relayLanded(
 ): readonly [Step[], Step[]] {
   if (laid.size === 0) return [undo, redo]
   for (const [name, pressed] of turned) {
-    const first =
-      pressed.owned[0] ?? (pressed.turn !== undefined && "step" in pressed.turn ? pressed.turn.step.once : undefined)
+    const first = firstTurned(pressed)
     const step =
       pressed.turn !== undefined && "step" in pressed.turn && first !== undefined ? laid.get(first) : undefined
     if (step !== undefined) turned.set(name, { ...pressed, landedOn: step.before })
