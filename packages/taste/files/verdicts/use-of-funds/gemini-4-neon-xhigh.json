@@ -1,23 +1,14 @@
 {
   "block": "use-of-funds",
   "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
-  "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+  "checklist": "sha256:6494ee9a68a876154217fa8c8ff16a4b5f599d9f4e116525c205d894e881427d",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
-  },
-  "answers": {
-    "house": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "No unordered list: the right side is a two-column allocation table (four rows ordered descending by share from 'Install two pilot plants' at USD 600,000, 50% to 'Buy spare pumps and filters' at USD 120,000, 10%, above a thin rule and bold 'Total' row of USD 1,200,000, 100%) mirroring the four-segment donut chart."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:9ff11267c43da5fa02ff2ad4f91a1f0674a374426a7593f5b18bc70a92cf5586",
@@ -34,18 +25,44 @@
           }
         }
       }
-    }
-  ],
-  "decisions": {
-    "legend-stack-order": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
     },
-    "list-item-unordered": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    {
+      "definition": "sha256:8f10b61c155fe0d3310b5e5c1334e6632c40707d8b01a45a10044fdb16dc0a50",
+      "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+      "images": {
+        "house": "sha256:9979e7ed3f141e821016badc9242e2d225c7b6e0eb9c825736a3f9b7a1fae8fb"
+      },
+      "decisions": {
+        "legend-stack-order": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        },
+        "list-item-unordered": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "No unordered list: the right side is a two-column allocation table (four rows ordered descending by share from 'Install two pilot plants' at USD 600,000, 50% to 'Buy spare pumps and filters' at USD 120,000, 10%, above a thin rule and bold 'Total' row of USD 1,200,000, 100%) mirroring the four-segment donut chart."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "The block now falls back to a numbered key in narrow boxes, so the sheet is judged again on its new definition."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

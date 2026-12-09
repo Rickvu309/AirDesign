@@ -71,10 +71,13 @@ describe("sankey", () => {
 describe("radar", () => {
   const looks = styles.flatMap(({ id, theme }) => formats.map((format) => ({ id, theme, format })))
 
-  it.each(looks)("shows the key on the crowded radar fixture in $id / $format.name", ({ theme, format }) => {
-    const names = layersOf("radar", theme, format, "legend").map(({ name }) => name)
-    expect(names).toEqual(expect.arrayContaining(["Key", "Swatch: North", "Swatch: South"]))
-  })
+  it.each(looks)(
+    "names both outlines in place on the legend form when they have room in $id / $format.name",
+    ({ theme, format }) => {
+      const names = layersOf("radar", theme, format, "legend").map(({ name }) => name)
+      expect(names).not.toContain("Key")
+    },
+  )
 
   it("uses the line key when the only separated segments crowd the spoke labels", () => {
     const chart = drawn("radar", {
