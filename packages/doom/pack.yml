@@ -3,8 +3,8 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 317
-max_lines: 333
+max_public_names: 318
+max_lines: 334
 door:
   src/index.ts:
     src/model/index.ts:
@@ -86,6 +86,7 @@ door:
         deckTexts,
         descendantsOf,
         completedEdit,
+        detachingWrites,
         keptByHand,
         doomFaces,
         emptyDoom,
