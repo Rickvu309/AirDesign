@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, names, pick, series, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, choice, names, type Property, series, text, keysOf } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
@@ -18,13 +18,27 @@ import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
+const mostClaimed = 4
+
+const focusParts: Property<string | readonly string[] | null> = {
+  type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the first column; leave it out for the first part",
+  default: null,
+  accepts: (value): value is string | readonly string[] | null =>
+    value === null ||
+    text("").accepts(value) ||
+    (Array.isArray(value) &&
+      value.length > 0 &&
+      value.length <= mostClaimed &&
+      value.every((each) => text("").accepts(each) && each.trim() !== "") &&
+      new Set(value).size === value.length),
+}
 
 export const stackedColumn = defineBlock({
   name: "stacked-column",
   evidence: ["Volumes, their parts or a related rate over time", "Several totals split into the same parts"],
   purpose: "Split totals into parts.",
   guidance:
-    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. The chart leaves room beside it for a takeaway.",
+    "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus. The chart leaves room beside it for a takeaway.",
   layout: "plot",
   minimum: ({ variant }) => ({
     w: variant === "100%" ? "{sizing.stackedColumn.minimum.percent.w}" : "{sizing.stackedColumn.minimum.w}",
@@ -43,14 +57,16 @@ export const stackedColumn = defineBlock({
       ],
       { min: 2, max: 5 },
     ),
-    focus: pick("the part the title is about, drawn on the zero line in the accent; leave it out for the first part"),
+    focus: focusParts,
     suffix: text("", suffixMeaning),
     source: sourceProperty,
     variant: choice(["absolute", "100%"], "absolute"),
   },
   variants: ["absolute", "100%"],
   build: ({ source, title, subtitle, periods, parts: given, focus: named, suffix, variant }, kit) => {
-    const focus = named ?? given[0]![0]
+    const claimed = named === null ? [given[0]![0]] : typeof named === "string" ? [named] : named
+    const focus = claimed[0]!
+    const lit = (name: string) => claimed.includes(name)
     if (
       given.some(
         ([, values]) => values.length !== periods.length || values.some((value) => value === null || value < 0),
@@ -60,15 +76,14 @@ export const stackedColumn = defineBlock({
         "parts",
         `stacked-column: give each part one value of zero or more per period, ${String(periods.length)} values`,
       )
-    if (!given.some(([name]) => name === focus))
+    if (claimed.some((each) => !given.some(([name]) => name === each)))
       throw new BlockPropertyError(
         "focus",
         `stacked-column: focus must be one of ${given.map(([name]) => JSON.stringify(name)).join(", ")}`,
       )
     const labelledShare = kit.number("{layout.region.stackedColumn.labelledShare}")
-    const stack = given.toSorted(
-      ([a], [b]) => Number(b === focus) - Number(a === focus) || Number(a === "Other") - Number(b === "Other"),
-    )
+    const rank = (name: string) => (lit(name) ? claimed.indexOf(name) : claimed.length + Number(name === "Other"))
+    const stack = given.toSorted(([a], [b]) => rank(a) - rank(b))
     const keyed = keysOf(given.map(([name]) => name))
     const partKeys = stack.map((each) => keyed[given.indexOf(each)]!)
     const periodKeys = keysOf(periods)
@@ -92,8 +107,9 @@ export const stackedColumn = defineBlock({
     const top = normalised ? 1 : Math.max(...totals)
     const last = periods.length - 1
     const color = (name: string, k: number) => ({
-      emphasis: name === focus ? "emphasised" : "default",
-      shade: shades[k - 1] ?? "darkest",
+      emphasis: lit(name) ? "emphasised" : "default",
+      shade: shades[k - claimed.length] ?? "darkest",
+      tint: name === focus ? "full" : "light",
     })
     const entries = stack
       .map(([words], k) => ({
@@ -113,7 +129,7 @@ export const stackedColumn = defineBlock({
             stack
               .map(([name], k): LegendAnchor => ({
                 place: { plot: { x: "end", y: labelCentre(k) } },
-                text: name === focus ? `**${name}**` : name,
+                text: lit(name) ? `**${name}**` : name,
                 w: nameW,
                 h:
                   amounts[k]![i] === 0
@@ -149,7 +165,7 @@ export const stackedColumn = defineBlock({
                 if (value === 0) return []
                 const from = height(below(k, i), i)
                 const to = height(below(k + 1, i), i)
-                const lit = name === focus
+                const accent = name === focus
                 const place = `${partKeys[k]!} in ${key}`
                 return [
                   kit.part(
@@ -172,7 +188,7 @@ export const stackedColumn = defineBlock({
                               ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, i === 0 ? "%" : "")
                               : segmentValue(value),
                             side: "inside",
-                            on: lit ? "accent" : "page",
+                            on: accent ? "accent" : "page",
                             figures: "tabular",
                           },
                           { plot: { x: i, y: (from + to) * half } },
@@ -203,7 +219,7 @@ export const stackedColumn = defineBlock({
                   "label",
                   {
                     name: `Part: ${partKeys[k]!}`,
-                    text: name === focus ? `**${name}**` : name,
+                    text: lit(name) ? `**${name}**` : name,
                     size: "caption",
                     side: "right",
                   },
@@ -212,6 +228,32 @@ export const stackedColumn = defineBlock({
               )),
           zeroAxis(kit, "horizontal"),
           ...labels,
+          ...(claimed.length < 2
+            ? []
+            : [
+                kit.part(
+                  "value-label",
+                  {
+                    name: "Claim",
+                    text: normalised
+                      ? shown(height(below(claimed.length, 0), 0) * fixedFacts.percentPerWhole, 0, "%")
+                      : conciseValue(below(claimed.length, 0), suffix),
+                    size: "headline",
+                    ink: "accent",
+                    emphasis: "emphasised",
+                    side: "none",
+                  },
+                  {
+                    plot: {
+                      x: "start",
+                      y: height(below(claimed.length, 0), 0) * half,
+                      align: "center-right",
+                      offset: { x: -kit.number("{gap.related}") },
+                    },
+                    sizing: { w: "hug", h: "hug" },
+                  },
+                ),
+              ]),
         ],
       ),
       kit,
