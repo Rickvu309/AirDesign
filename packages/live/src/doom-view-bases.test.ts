@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { placement, sharedFoldJson, starts } from "@airdesign/doom/testing"
 import { style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
-import { at, deckNode, slide, start, tabs, words } from "./testing/offline-tabs.js"
+import { at, deckNode, slide, start, tabs, title, words } from "./testing/offline-tabs.js"
 
 const neutral = style("neutral")!.theme
 const consulting = style("consulting")!.theme
@@ -173,4 +173,22 @@ it("keeps a waiting undo of a delete on screen while another tab moves the line'
   await settled(mine, theirs)
   expect(waiting).toEqual({ shape: at(slide), start: { node: shape, site: "r" } })
   expect({ shape: doom.parentOf(node(theirs, shape)), start: startOf(theirs) }).toEqual(waiting)
+})
+
+it("keeps a person's waiting words on screen until the server answers, when another tab wrote the same text", async () => {
+  const made = await tabs(styled)
+  const { mine, theirs } = made
+  const open = held(made)
+  expect(mine.push([{ node: title, prop: "text", value: words("Words mine") }]).ok).toBe(true)
+  await theirs.catchUp()
+  expect(theirs.push([{ node: title, prop: "text", value: words("Theirs") }]).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  const shown = doom.propOf(node(mine, title), "text")?.chars
+  open()
+  await mine.sync()
+  await mine.catchUp()
+  expect(shown).toBe("Words mine")
+  expect(doom.propOf(node(mine, title), "text")?.chars).toBe("Theirs")
+  expect(mine.notices().map((notice) => notice.refused)).toEqual(["stale"])
 })

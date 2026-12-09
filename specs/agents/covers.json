@@ -22,8 +22,8 @@
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "a3d4a61e3296",
-      "blob": "d3dc9881f93f2302cf1bd458fb6ebf9638109de7"
+      "digest": "1d26ce543608",
+      "blob": "5e2186d84a4845d7ab767fd7a6a72c6ccc5652c4"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",

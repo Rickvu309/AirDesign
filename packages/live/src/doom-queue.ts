@@ -1,10 +1,18 @@
 import * as doom from "@airdesign/doom"
 
+export type KeptPress = {
+  readonly since: doom.Rev
+  readonly owned: readonly string[]
+  readonly measuredIn: readonly (readonly [doom.NodeId, doom.NodeId | null])[]
+  readonly lines: readonly (readonly [doom.NodeId, unknown])[]
+}
+
 export type Queued = {
   readonly edit: doom.Edit
   readonly after: readonly (string | null)[]
   readonly follows?: string
   readonly afterRead?: readonly string[]
+  readonly pressed?: KeptPress
 }
 
 export function readGap(fold: doom.Doom, { edit, afterRead }: Queued): string | undefined {
@@ -124,12 +132,21 @@ export function queueProjection(reworks: Reworks = reworksNone) {
   }
 }
 
-export function appliedOn(view: doom.Doom, edit: doom.Edit, reworked = false): doom.Doom | doom.Refusal {
-  return doom.applyEdit(view, { ...(reworked ? doom.onTop(view, edit) : edit), rev: doom.rev(view.rev + 1) })
-}
-
 const compareAndSet = (key: doom.WriteKey): boolean =>
   !key.startsWith("theme.") && doom.props[key as doom.PropName].conflict === "base"
+
+const ownValue = (view: doom.Doom, write: doom.Write): doom.Write => {
+  if (write.base === undefined || !compareAndSet(write.prop)) return write
+  const now = view.revs.get(write.node)?.get(write.prop)
+  return now === undefined ? write : { ...write, base: now }
+}
+
+export function appliedOn(view: doom.Doom, edit: doom.Edit, reworked = false): doom.Doom | doom.Refusal {
+  const shown = reworked
+    ? doom.onTop(view, edit)
+    : { ...edit, writes: edit.writes.map((write) => ownValue(view, write)) }
+  return doom.applyEdit(view, { ...shown, rev: doom.rev(view.rev + 1) })
+}
 
 function withoutBase({ base: _base, ...write }: doom.Write): doom.Write {
   return write

@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import { queueEditOn, releaseBases, releasedBases, shownAfter, type Queued } from "./doom-queue.js"
+import { type KeptPress, queueEditOn, releaseBases, releasedBases, shownAfter, type Queued } from "./doom-queue.js"
 import { relaySteps, type Step } from "./doom-steps.js"
 
 const setAside: ReadonlySet<doom.Refusal["refused"]> = new Set(["shape", "limit", "person", "run-fenced", "last-slide"])
@@ -33,6 +33,37 @@ export const pressedOn = (
   ...(turn !== undefined && writes.some((write) => write.blockUndo === "discard") ? { block: turn } : {}),
   ...(turn !== undefined && "step" in turn ? { turn } : {}),
 })
+
+export const keptPress = ({ since, owned, measuredIn, lines }: Pressed): KeptPress => ({
+  since,
+  owned,
+  measuredIn: [...measuredIn],
+  lines: [...lines],
+})
+
+export function pressFrom(kept: KeptPress, opened: doom.Doom, queue: readonly Queued[]): Pressed {
+  const pressed = {
+    since: kept.since,
+    owned: kept.owned,
+    measuredIn: new Map(kept.measuredIn),
+    lines: new Map(kept.lines),
+  }
+  const steps = kept.owned.map((once) => queue.find(({ edit }) => edit.once === once)?.edit)
+  const first = steps[0]
+  if (first === undefined || steps.some((step) => step === undefined)) return { ...pressed, landedOn: opened }
+  const writes = steps.flatMap((step) => step?.writes ?? [])
+  return { ...pressed, turn: { step: { ...first, writes, rev: doom.rev(0) }, before: opened } }
+}
+
+export const turnedFrom = (opened: doom.Doom, queue: readonly Queued[]): Map<string, Pressed> =>
+  new Map(
+    queue.flatMap(({ edit, pressed }) =>
+      pressed === undefined ? [] : [[edit.once, pressFrom(pressed, opened, queue)]],
+    ),
+  )
+
+export const pressedRow = (pressed: Pressed | undefined) =>
+  pressed === undefined ? {} : { pressed: keptPress(pressed) }
 
 export type Laid = Map<string, { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }>
 
@@ -198,8 +229,9 @@ export async function onStanding(
         for (const at of extra) mine.delete(at)
         const writes = landing(name, undone)
         const built = writes.length === 0 ? undefined : queueEditOn(server, view, provisional, { ...each.edit, writes })
-        made = built === undefined || doom.isRefusal(built) ? undefined : built
-        if (made !== undefined) again.set(name, pressedOn(server, view, writes, over.owned, step))
+        const press = pressedOn(server, view, writes, over.owned, step)
+        made = built === undefined || doom.isRefusal(built) ? undefined : { ...built, pressed: keptPress(press) }
+        if (made !== undefined) again.set(name, press)
       }
     }
 

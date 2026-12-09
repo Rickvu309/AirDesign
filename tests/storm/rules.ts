@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
+import { placedOf, plain } from "./placed-of.js"
 
 export const rules = {
   "never-throws": "Nothing throws.",
@@ -147,11 +148,6 @@ export type Made = {
   readonly writes: readonly doom.Write[]
 }
 
-const boxOf = (value: unknown) =>
-  (value ?? { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }) as Record<string, unknown>
-
-const placeless = ({ x: _x, y: _y, rotation: _rotation, ...rest }: Record<string, unknown>) => rest
-
 function placeOf(
   node: doom.NodeId,
   was: doom.NodeId | null | undefined,
@@ -172,19 +168,12 @@ const keyed = (prop: string, was: unknown, now: unknown) => {
 }
 
 function cellDiff(node: doom.NodeId, prop: string, was: unknown, now: unknown, elsewhere: boolean): Miss | undefined {
-  const same =
-    prop === "box" && elsewhere
-      ? doom.sameValue(placeless(boxOf(was)), placeless(boxOf(now)))
-      : doom.sameValue(was ?? null, now ?? null)
-  return same
+  const [then, held] = [placedOf(prop, was, elsewhere), placedOf(prop, now, elsewhere)]
+  return doom.sameValue(then ?? null, held ?? null)
     ? undefined
     : {
         node,
-        field: keyed(
-          prop,
-          prop === "box" && elsewhere ? placeless(boxOf(was)) : was,
-          prop === "box" && elsewhere ? placeless(boxOf(now)) : now,
-        ),
+        field: keyed(prop, then, held),
         detail: `${node}/${prop}: ${JSON.stringify(now)}, was ${JSON.stringify(was)}`,
       }
 }
@@ -367,9 +356,6 @@ const sameSet = (prop: string, one: unknown, two: unknown) =>
   prop === "parent"
     ? ((one as { id?: unknown } | null)?.id ?? null) === ((two as { id?: unknown } | null)?.id ?? null)
     : doom.sameValue(one ?? null, two ?? null)
-
-const plain = (value: unknown): value is Readonly<Record<string, unknown>> =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
 
 export function handOf(fold: doom.Doom, write: doom.Write): Hand | undefined {
   if (write.prop === "bound") return undefined

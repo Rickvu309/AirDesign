@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/bound-in-fold.ts",
       "names": ["boundInFold", "boundBack"],
-      "digest": "6b8f0bbe5413",
-      "blob": "0fe8f3f9afa1480730e403038e15bfdabcffa3d2"
+      "digest": "21e9738cb13f",
+      "blob": "1d9b6337cae84fbea9d4f7eb8b296043bee34680"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -16,14 +16,20 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["onStandingOnly", "boundOnStanding", "undo"],
-      "digest": "ea752271e600",
-      "blob": "5e3a6426d3de81e9100e7c61ec2f494641ae93eb"
+      "digest": "b008dd505f1e",
+      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["relayLanded", "onStanding"],
-      "digest": "dd6bb1f4bdf1",
-      "blob": "bdc1ac8a5112370c6bb9fdc4acab53136d0c7295"
+      "digest": "0ac9876f29a1",
+      "blob": "b89a8a7676e5ab3056d7203e6937c46b4a845de3"
+    },
+    {
+      "file": "packages/live/src/doom-queue.ts",
+      "names": ["followedEdit", "shownAfter", "appliedOn"],
+      "digest": "1b8985cbf0c5",
+      "blob": "017c16cf0802c964701085c974354ed85529ed2b"
     }
   ]
 }

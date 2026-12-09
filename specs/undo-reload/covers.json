@@ -1,0 +1,11 @@
+{
+  "check": "checks-undo-offline.md#undo-reload",
+  "covers": [
+    {
+      "file": "packages/live/src/turn-replay.ts",
+      "names": ["keptPress", "pressFrom", "onStanding"],
+      "digest": "ded3e756df92",
+      "blob": "b89a8a7676e5ab3056d7203e6937c46b4a845de3"
+    }
+  ]
+}

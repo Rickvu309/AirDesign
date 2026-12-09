@@ -1,17 +1,18 @@
 ---- MODULE QueuedFollow ----
-\* A person recolours a layer twice while both edits wait to send, and another tab recolours it once
+\* A person changes a block's data twice while both edits wait to send, and another tab changes it once
 \* (`queueEditOn`, `followedEdit`, `shownAfter`, `landed` and `dropped` in packages/live/src/doom-queue.ts, `drain` in
-\* packages/live/src/doom-deck.ts). A colour lands only on the base it read. An edit made while an earlier one waits
+\* packages/live/src/doom-deck.ts). A data change lands only on the link base it read. An edit made while an earlier one waits
 \* reads that edit, so its base names a waiting edit until that one lands. The tab shows each waiting edit with the
 \* base it will be sent with, following a base that names a waiting edit to that edit's place in the view, so it shows
 \* what the server will hold once they land. The server refuses an edit on a stale base and tells the person; an edit
 \* whose base named a refused edit goes with it.
-\* val is the colour on the server and by its last writer: 0 the file, 1 the person's first, 2 their second, 3 the
-\* other tab. kBy is that writer as the tab last caught up with it. queue holds the person's edits not yet sent,
-\* oldest first, each with the writer whose colour it read. vBy is the writer whose colour the tab shows. made counts
-\* the person's edits, told the refusals the tab was told of. other says the other tab has recoloured the layer, and
+\* val is the block's data on the server and by its last writer: 0 the file, 1 the person's first, 2 their second,
+\* 3 the other tab. kBy is that writer as the tab last caught up with it. queue holds the person's edits not yet sent,
+\* oldest first, each with the writer whose data it read. vBy is the writer whose data the tab shows. made counts
+\* the person's edits, told the refusals the tab was told of. other says the other tab has changed the data, and
 \* moved that it has changed another layer the tab has not caught up with, which makes the tab work its view out again.
-\* Out of scope: undo and redo, which the tab works out again before it sends them (`tests/undo-behind-replay.test.ts`).
+\* Out of scope: undo and redo, which the tab works out again before it sends them (`tests/undo-behind-replay.test.ts`),
+\* and values a person types or picks, which the tab shows as theirs until the server answers.
 EXTENDS Naturals, Sequences
 
 VARIABLES val, by, kBy, queue, vBy, made, told, other, moved, elsewhere
@@ -38,13 +39,13 @@ Without(q, gone) ==
   ELSE IF Head(q)[2] \in gone THEN Without(Tail(q), gone \union {Head(q)[1]})
   ELSE <<Head(q)>> \o Without(Tail(q), gone)
 
-Recolour(e) ==
+ChangeData(e) ==
   /\ made = e - 1 /\ made' = e
   /\ queue' = Append(queue, <<e, vBy>>)
   /\ vBy' = e
   /\ UNCHANGED <<val, by, kBy, told, other, moved, elsewhere>>
 
-OtherRecolours ==
+OtherChangesData ==
   /\ ~other /\ made >= 1 /\ other' = TRUE /\ val' = 3 /\ by' = 3
   /\ UNCHANGED <<kBy, queue, vBy, made, told, moved, elsewhere>>
 
@@ -69,16 +70,16 @@ Send ==
         /\ kBy' = by' /\ moved' = FALSE /\ vBy' = Fold(rest, by')
   /\ UNCHANGED <<made, other, elsewhere>>
 
-Next == Recolour(1) \/ Recolour(2) \/ OtherRecolours \/ OtherElsewhere \/ CatchUp \/ Send
+Next == ChangeData(1) \/ ChangeData(2) \/ OtherChangesData \/ OtherElsewhere \/ CatchUp \/ Send
 
 Spec == Init /\ [][Next]_vars
 
 Settled == queue = <<>> /\ kBy = by /\ ~moved
 
-\* Once the tab has caught up, it shows the colour the server will hold when its waiting edits have landed.
+\* Once the tab has caught up, it shows the data the server will hold when its waiting edits have landed.
 ShowsWhatLands == kBy = by /\ ~moved => vBy = Fold(queue, by)
 
-\* With no other tab in the way, the person's last colour lands and nobody is told of a refusal.
+\* With no other tab in the way, the person's last data change lands and nobody is told of a refusal.
 LastLands == Settled /\ made = 2 /\ ~other => by = 2 /\ told = 0
 
 \* The tab shows what the server holds once it has caught up with an empty queue.

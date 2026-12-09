@@ -18,6 +18,9 @@ export function rebound(after: doom.Doom, missed: Miss) {
   return Object.keys(bound).some((field) => propOfField(field) === propOfField(missed.field)) ? { kind: "rebound" } : {}
 }
 
+export const followsLook = (after: doom.Doom, missed: Miss) =>
+  rebound(after, missed).kind === "rebound" && staleOn(after, missed.node, missed.field) === undefined
+
 function staleBindings(fold: doom.Doom) {
   const { theme, size } = doom.deckOf(fold)
   return doom
