@@ -81,10 +81,11 @@ describe("the quote wall", () => {
   })
 
   it("prints each quote in quotation marks with who said it beneath, and names the interviews", () => {
-    const { layers } = drawn({})
+    const { layers } = drawn({ source: "Interviews with 24 truck drivers, dispatchers and gate staff" })
     expect(chars(layers.get("Quote: Dispatcher, haulage firm quote words"))).toMatch(/^“We plan three trips.*gate\.”$/)
     expect(chars(layers.get("Quote: Dispatcher, haulage firm quote by"))).toBe("Dispatcher, haulage firm")
     expect(chars(layers.get("Source"))).toBe("Source: Interviews with 24 truck drivers, dispatchers and gate staff")
+    expect(drawn({}).layers.has("Source")).toBe(false)
   })
 
   it("puts every speaker's photo in a circle beside their words when all are given", () => {

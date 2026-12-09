@@ -17,6 +17,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - A talk presented live → `live-or-read-alone`. Three pillars of equal rank, previewed early.
 - A title → `action-title`, `title-length`. A slide's points → `body-length`.
 - A figure → `compare-to-something`, `source-line`, `one-figure-one-value`. A total, percentage or difference → `recompute-totals`. Material that carries its own model or plan → `test-the-numbers`.
+- Print only the sources and figures the material gives. With no source given, leave the source line out; never write a stand-in such as "[to be confirmed]".
 - A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
 - How something works, a mechanism, or an idea to make physical → `figure`: a real machine in 3D.
 - A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.

@@ -11,6 +11,8 @@ const placeholders = [
   /^\s*to-?do\s*:/imu,
   /^\s*(?:insert\s+|add\s+)?your\s+(?!(?:[\p{L}-]+\s+)*?(?:is|are|was|were|will)\s)(?:[\p{L}-]+\s+){1,3}here\s*\.?\s*$/imu,
   /\blorem\b/iu,
+  /^\s*(?:click to add (?:text|title|subtitle|notes)|add an? (?:title|subtitle|heading))\s*\.?\s*$/imu,
+  /^\s*\[(?:quarter|year|month|date|period|company|client|customer|product|region|country|segment|category|metric|value|amount|number|figure|label|name|title|subtitle|heading|text)(?: name| \d)?\]\s*$/imu,
   /^\s*(?:sources?|notes?)\s*:\s*(?:\.{2,}|…|TBD|TBC|X+)\s*\.?\s*$/imu,
   new RegExp(
     String.raw`(?<![\p{L}\p{N}])(?:[$€£]\s?(?:[Xx]+[.,][Xx]+|X{2,}|X(?=\s?(?:${unit})\b))(?:\s?(?:${unit}))?|[Xx]+[.,][Xx]+\s?%|[Xx]{2,}\s?%)(?![\p{L}\p{N}])`,

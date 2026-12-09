@@ -2,6 +2,7 @@ import type { Fixture } from "../../../../testing/fixture.js"
 import { orgChartComparisonSample } from "../comparison-sample.js"
 
 export const orgChart = {
+  sample: { source: "Finance structure approved by the Halden Foods board, 12 November 2026" },
   variantSamples: {
     comparison: orgChartComparisonSample,
   },

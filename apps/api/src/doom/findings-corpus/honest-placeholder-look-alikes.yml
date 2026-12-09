@@ -103,3 +103,37 @@
     title(s, "XX.X is how the index is quoted")
     text(s, "body", "The index printed 12.4 on Friday; analysts call the band XX.X to XX.X.", across(v["layout.region.body.y"], 300))
     source(s)
+- name: a how-to slide that quotes the editor's prompts
+  script: |
+    const s = slide()
+    title(s, "Every slide needs a claim as its title")
+    text(s, "body", "Replace \"Add a title\" with the claim. Click to add text only after the title is set.", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)
+- name: a body that asks the reader to add a title to every slide
+  script: |
+    const s = slide()
+    title(s, "Our review found three habits worth keeping")
+    text(s, "body", "Add a title that states the claim.\nClick to add a filter in the dashboard before exporting.", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)
+- name: transcript notes in brackets
+  script: |
+    const s = slide()
+    title(s, "The driver described the night shift plainly")
+    text(s, "body", "We wait two hours at the gate.\n[Laughter]", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    text(s, "body", "[Inaudible]\n[Redacted]", { x: left, y: 860, w: 1600, h: 110 })
+    source(s)
+- name: a quote that keeps sic and a bracketed edit
+  script: |
+    const s = slide()
+    title(s, "The memo called the delay acceptable")
+    text(s, "body", "\"The delay is acceptible [sic] for [the] Q3 plan.\"\n[A]", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    text(s, "body", "[1]", { x: left, y: 860, w: 1600, h: 110 })
+    source(s)
+- name: C4 type tags and a state guard in brackets
+  script: |
+    const s = slide()
+    title(s, "The library system serves members and the catalogue")
+    text(s, "body", "Library member\n[Person]", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    text(s, "body", "Catalogue\n[Software System]", { x: left, y: 600, w: 1600, h: 110 })
+    text(s, "body", "Loan\n[Approved]", { x: left, y: 860, w: 1600, h: 110 })
+    source(s)

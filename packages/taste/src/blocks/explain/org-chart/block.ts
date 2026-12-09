@@ -1,7 +1,8 @@
-import { BlockPropertyError, choice, filled, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../../../tree/index.js"
 import { type Post, posts } from "../../../org-posts.js"
 import { orgChartComparisonSample } from "./comparison-sample.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import { sourceLine } from "../../../families/charts/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -171,10 +172,7 @@ export const orgChart = defineBlock({
     variant: choice(["single", "comparison"], "single"),
     organisation: filled("Halden Foods finance function", "the organisation the chart shows, on one line"),
     date: filled("from 1 January 2027", "when the structure applies, on one line, such as from 1 January 2027"),
-    source: filled(
-      "Finance structure approved by the Halden Foods board, 12 November 2026",
-      "where the structure comes from, on one line",
-    ),
+    source: text("", 'where the structure comes from, on one line, or "" when the material names none'),
     posts: posts([
       {
         role: "Finance",
@@ -236,11 +234,7 @@ export const orgChart = defineBlock({
           { sizing: { w: "fill", h: "hug" } },
         ),
         trees,
-        kit.part(
-          "source-line",
-          { text: source.trim().replace(/^source:\s*/i, "") },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
+        ...sourceLine(kit, source, { sizing: { w: "fill", h: "hug" } }),
       ],
     )
   },

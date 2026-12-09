@@ -28,7 +28,7 @@ export const conversation = defineBlock({
   minimum: { w: "{sizing.conversation.minimum.w}", h: "{sizing.conversation.minimum.h}" },
   props: {
     title: filled("Bay changes come by phone"),
-    source: filled("Illustrative dispatch call"),
+    source: text("", 'the source of the exchange, Illustrative when it is made up, or "" when the material names none'),
     turns: items(
       ["speaker", "words"],
       [
