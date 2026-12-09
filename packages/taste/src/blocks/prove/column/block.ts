@@ -80,6 +80,11 @@ export const column = defineBlock({
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const keys = keysOf(given.map(([name]) => name))
+    const { scale, cut } = valueScale(shown, {
+      ratio: kit.number("{chart.cutRatio}"),
+      headroom: kit.number("{chart.cutHeadroom}"),
+    })
+    const reach = (value: number) => (cut === undefined ? value : Math.min(value, cut.top))
     return chartFrame(
       "Column chart",
       "{layout.region.body.w}",
@@ -93,7 +98,7 @@ export const column = defineBlock({
             ...(source.trim() === "" ? {} : { maxW: "{layout.region.column.sourcedPlotWidth}" }),
           },
           x: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
-          y: valueScale(shown),
+          y: scale,
         },
         [
           ...shown.flatMap((row, i) => {
@@ -107,9 +112,18 @@ export const column = defineBlock({
                     kit.part(
                       "bar",
                       { name: `Column: ${key}`, emphasis: emphasis.mark(name), orientation: "vertical" },
-                      { plot: { x: i, y: [0, value] } },
+                      { plot: { x: i, y: [0, reach(value)] } },
                     ),
                   ]),
+              ...(cut?.name === name
+                ? [
+                    kit.part(
+                      "axis-break",
+                      { name: `Axis break: ${key}`, orientation: "horizontal" },
+                      { plot: { x: i, y: cut.at, align: "center-center" }, sizing: { w: "fill", h: "fixed" } },
+                    ),
+                  ]
+                : []),
               kit.part(
                 "value-label",
                 {
@@ -118,7 +132,7 @@ export const column = defineBlock({
                   emphasis: emphasis.value(row),
                   side: down ? "below" : "above",
                 },
-                { plot: { x: i, y: value ?? 0 } },
+                { plot: { x: i, y: reach(value ?? 0) } },
               ),
               kit.part(
                 "label",
@@ -134,7 +148,7 @@ export const column = defineBlock({
             ]
           }),
           zeroAxis(kit, "horizontal"),
-          ...changeBracket(kit, change, shown.length - 1, valueScale(shown).max),
+          ...changeBracket(kit, change, shown.length - 1, scale.max),
         ],
       ),
       kit,
