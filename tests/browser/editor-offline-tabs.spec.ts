@@ -47,6 +47,7 @@ test("two tabs typing offline keep both tabs' words, and the next open sends a c
   const second = await cutOff(other)
   await other.goto(`/s/${opened.deck}`)
   await other.locator("[data-editor-ready]").waitFor()
+  await context.setOffline(true)
 
   await typeInto(page, title, "First tab")
   await typeInto(other, subtitle, "Second tab")
@@ -54,6 +55,7 @@ test("two tabs typing offline keep both tabs' words, and the next open sends a c
   await other.close()
   first.online()
   second.online()
+  await context.setOffline(false)
   const chars = async (node: string) => ((await savedNode(stack, opened, node))?.text as { chars?: string })?.chars
 
   await expect.poll(() => chars("s:4")).toBe("First tab again")
