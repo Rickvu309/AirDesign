@@ -21,7 +21,7 @@
   padding-bottom: 24px;
 }
 
-[data-design-alignment] section {
+[data-design-alignment] section:not([data-design-section]) {
   padding: 8px;
 }
 

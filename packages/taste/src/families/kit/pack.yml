@@ -20,12 +20,12 @@ public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 21
-max_lines: 546
+max_lines: 580
 layout: ["*.ts"]
 door:
   index.ts:
     data-block.ts: [dataBlock]
-    define-block.ts: [Laid, Minimum, Room, defineBlock, inNeed]
+    define-block.ts: [Laid, Minimum, Room, Sketch, defineBlock, inNeed]
     families.ts: [Family, families]
     near-fit.ts: [nearFit, squeezed]
     slide-jobs.ts: [Evidence, JobEvidence, SlideJob, isSlideJob, jobEvidence, jobMap, jobsOf, slideJobDescriptions]

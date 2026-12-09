@@ -13,6 +13,7 @@ public:
   - control-desc.ts
   - control-views.ts
   - controls/color.tsx
+  - controls/number.tsx
   - controls/union.tsx
   - design-shown.ts
   - layer-kind.ts

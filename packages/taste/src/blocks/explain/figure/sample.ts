@@ -6,7 +6,7 @@ export const viseGroups = [
   { name: "body", apart: [0, 0, 40] },
   { name: "slide", apart: [70, 0, 80] },
   { name: "handle", apart: [150, 0, 80] },
-  { name: "work", apart: [-20, 0, 150] },
+  { name: "work", apart: [0, 0, 150] },
 ]
 export const viseParts = [
   {

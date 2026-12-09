@@ -30,6 +30,8 @@ import { ThemePicker } from "./design-theme-picker"
 import { selectionBlock, type Selection } from "../deck-session/index"
 import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
+import { figureAbove } from "@/editing/figure-turn"
+import { FigureRow } from "./figure-row"
 import type { EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { CaretWords } from "../text/index"
@@ -200,6 +202,26 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const selected = only === undefined ? undefined : view.nodes.get(only)
   const name = doom.propOf(selected, "name")
   const layerName = ids.length === 1 ? name || panelTitle(model) : undefined
+  const figure = ids.length === 1 ? figureAbove(view, only) : undefined
+  const removeLayout =
+    autoLayout && only !== undefined ? (
+      <RemoveAutoLayoutButton
+        reason={
+          fonts === "pending" ? designCopy.layoutFontPending : measure === null ? designCopy.layoutMeasuring : undefined
+        }
+        onRemove={
+          measure === null || fonts === "pending"
+            ? undefined
+            : () => {
+                const fonts = bakeFontState(document, view, only)
+                if (fonts === "failed") toast.refusal(designCopy.layoutFontFailed)
+                if (fonts === "ready") client.push(doom.bakeLayout(view, only, measure))
+              }
+        }
+      />
+    ) : null
+  const figureRow =
+    figure === undefined ? null : <FigureRow client={client} view={view} block={figure} palette={palette} />
   return (
     <ElementDesign
       model={model}
@@ -221,26 +243,12 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }
       afterTitle={
-        autoLayout && only !== undefined ? (
-          <RemoveAutoLayoutButton
-            reason={
-              fonts === "pending"
-                ? designCopy.layoutFontPending
-                : measure === null
-                  ? designCopy.layoutMeasuring
-                  : undefined
-            }
-            onRemove={
-              measure === null || fonts === "pending"
-                ? undefined
-                : () => {
-                    const fonts = bakeFontState(document, view, only)
-                    if (fonts === "failed") toast.refusal(designCopy.layoutFontFailed)
-                    if (fonts === "ready") client.push(doom.bakeLayout(view, only, measure))
-                  }
-            }
-          />
-        ) : null
+        removeLayout === null && figureRow === null ? null : (
+          <>
+            {removeLayout}
+            {figureRow}
+          </>
+        )
       }
       selectionColors={
         <SelectionColors

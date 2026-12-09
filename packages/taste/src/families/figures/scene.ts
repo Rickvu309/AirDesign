@@ -1,5 +1,5 @@
 import { figureCaps, figureFacts as f } from "./facts.js"
-import { BlockPropertyError } from "../../tree/index.js"
+import { BlockPropertyError, spellingDistance } from "../../tree/index.js"
 import type { Camera } from "./camera.js"
 
 export type Tone = "base" | "structure" | "subject" | "lit"
@@ -71,11 +71,14 @@ export type Needle = On & {
 export type Detail = Ticks | Knurl | Ring | Dots | Needle
 export type Part = SolidPart | RoundPart | Detail
 export type Group = { readonly name: string; readonly apart: Triple }
+export type Pin = { readonly on: string; readonly label: string }
 export type Scene = {
   readonly camera: Camera
   readonly pose: { readonly apart: number }
   readonly groups: readonly Group[]
   readonly parts: readonly Part[]
+  readonly highlight?: string
+  readonly pins: readonly Pin[]
 }
 
 const { reach } = f
@@ -367,9 +370,57 @@ function settled(parts: readonly Part[], groups: readonly Group[]): readonly Par
   })
 }
 
+const nearest = (wanted: string, names: readonly string[]) => {
+  const low = wanted.toLowerCase()
+  const score = (name: string) =>
+    name.toLowerCase().includes(low) || low.includes(name.toLowerCase()) ? 0 : spellingDistance(low, name.toLowerCase())
+  return [...names]
+    .sort((a, b) => score(a) - score(b) || a.localeCompare(b))
+    .slice(0, f.suggestions)
+    .map((name) => `"${name}"`)
+}
+
+const labelRule = /^[\p{L}\p{N}](?:[\p{L}\p{M}\p{N} .,'()/#&+:;%?!-]*[\p{L}\p{M}\p{N}.)%?!])?$/u
+
+function readHighlight(raw: unknown, parts: readonly Part[], groups: readonly Group[]): string | undefined {
+  if (raw === undefined || raw === "") return undefined
+  const names = [
+    ...parts.filter((part) => bodies.has(part.kind)).map(({ name }) => name),
+    ...groups.map(({ name }) => name),
+  ]
+  if (typeof raw === "string" && names.includes(raw)) return raw
+  return fail(
+    "highlight",
+    `highlight names a part or a group, or is empty; ${JSON.stringify(raw)} is neither: it could be ${listed(nearest(String(raw), names))}`,
+  )
+}
+
+function readPins(raw: unknown, parts: readonly Part[]): readonly Pin[] {
+  if (raw === undefined) return []
+  if (!Array.isArray(raw) || raw.length > figureCaps.pins)
+    return fail("pins", `pins is a list of up to ${String(figureCaps.pins)} { on: a part's name, label }`)
+  const names = parts.filter((part) => bodies.has(part.kind)).map(({ name }) => name)
+  return raw.map((pin: unknown, at) => {
+    const label = `pin ${String(at + 1)}`
+    if (!isRecord(pin)) return fail("pins", `${label} is { on: a part's name, label }`)
+    exact(pin, "pins", ["on", "label"], `${label} takes on and label`)
+    if (typeof pin.on !== "string" || !names.includes(pin.on))
+      return fail(
+        "pins",
+        `${label} sits on a part by its name; ${JSON.stringify(pin.on)} is not one: it could be ${listed(nearest(String(pin.on), names))}`,
+      )
+    if (typeof pin.label !== "string" || pin.label.length > f.labelLength || !labelRule.test(pin.label))
+      return fail(
+        "pins",
+        `${label} label is 1 to ${String(f.labelLength)} letters, digits, spaces and . , ' ( ) / # & + : ; % ? ! -`,
+      )
+    return { on: pin.on, label: pin.label }
+  })
+}
+
 export function readScene(raw: unknown): Scene {
   const given = isRecord(raw) ? raw : {}
-  const { camera, pose, groups, parts } = given
+  const { camera, pose, groups, parts, highlight, pins } = given
   if (!Array.isArray(parts) || parts.length === 0)
     return fail("parts", "parts is a list of boxes, cylinders, rods, turned parts, balls and pipes, with their details")
   if (parts.length > figureCaps.parts)
@@ -377,19 +428,24 @@ export function readScene(raw: unknown): Scene {
       "parts",
       `a figure holds at most ${String(figureCaps.parts)} parts; this one has ${String(parts.length)}`,
     )
-  const bytes = JSON.stringify({ camera, pose, groups, parts }).length
+  const bytes = JSON.stringify({ camera, pose, groups, parts, highlight, pins }).length
   if (bytes > figureCaps.bytes)
     return fail(
       "parts",
       `the scene is ${grouped(bytes)} bytes and a figure holds at most ${grouped(figureCaps.bytes)}: use fewer parts, shorter names or rounder numbers`,
     )
-  const extra = Object.keys(given).filter((key) => !["camera", "pose", "groups", "parts"].includes(key))
-  if (extra.length > 0) fail("parts", `a scene takes camera, pose, groups and parts; drop ${listed(extra)}`)
+  const keys = ["camera", "pose", "groups", "parts", "highlight", "pins"]
+  const extra = Object.keys(given).filter((key) => !keys.includes(key))
+  if (extra.length > 0) fail("parts", `a scene takes ${listed(keys).replace(/ or /, " and ")}; drop ${listed(extra)}`)
   const read = readGroups(groups)
+  const all = settled(parts.map(readPart), read)
+  const lit = readHighlight(highlight, all, read)
   return {
     camera: readCamera(camera),
     pose: readPose(pose),
     groups: read,
-    parts: settled(parts.map(readPart), read),
+    parts: all,
+    ...(lit === undefined ? {} : { highlight: lit }),
+    pins: readPins(pins, all),
   }
 }

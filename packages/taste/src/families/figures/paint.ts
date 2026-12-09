@@ -10,12 +10,12 @@ import { type Prism, holds, offsetsOf, prismsOf } from "./prisms.js"
 import { type Round, roundsOf } from "./round.js"
 import { roundFaces } from "./shade.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
-import type { Detail, Scene, Tone } from "./scene.js"
+import type { Detail, Part, Scene, Tone } from "./scene.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
 export type Alias = `{${string}}`
-type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
+export type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
 type Drawn = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[] }
 export type FigureRoom = {
   readonly w: number
@@ -28,6 +28,7 @@ export type FigureRoom = {
   readonly litBody: number
   readonly litShade: readonly number[]
   readonly marks: { readonly tail: number; readonly dot: number }
+  readonly pin?: number
 }
 
 const edge = 1
@@ -41,15 +42,26 @@ const toneLine: Readonly<Record<Tone, Fill>> = {
   lit: solid({ var: "accent1" }),
 }
 const crease = solid({ var: "text2" }, "{opacity.400}")
+const quietLine = solid({ var: "text2" }, "{opacity.400}")
 const filled = (fill: Fill): Look => ({ fills: [fill], strokes: [], weight: hairline })
 const lined = (stroke: Fill, weight: Alias = hairline): Look => ({ fills: [], strokes: [stroke], weight })
 
-function solidPieces(
-  prism: { readonly name: string; readonly tone: Tone },
-  faces: Faces,
-  room: FigureRoom,
-): readonly Drawn[] {
-  const lit = prism.tone === "lit"
+type Seen = { readonly tone: Tone; readonly quiet: boolean }
+
+function seenAs(scene: Scene): (part: Part) => Seen {
+  const { highlight } = scene
+  if (highlight === undefined) return (part) => ({ tone: part.tone, quiet: false })
+  return (part) => {
+    if (part.name === highlight || part.group === highlight || ("on" in part && part.on === highlight))
+      return { tone: "lit", quiet: false }
+    return { tone: part.tone === "lit" ? "subject" : part.tone, quiet: true }
+  }
+}
+
+const lineOf = ({ tone, quiet }: Seen) => (quiet ? quietLine : toneLine[tone])
+
+function solidPieces(prism: { readonly name: string }, faces: Faces, room: FigureRoom, seen: Seen): readonly Drawn[] {
+  const lit = seen.tone === "lit"
   const { lift } = room
   const ground = (tint: number | undefined) =>
     solid(tint === undefined ? { var: "background" } : { var: "background", tint })
@@ -75,7 +87,7 @@ function solidPieces(
   if (faces.creases.length > 0) pieces.push({ name: `${prism.name} crease`, look: lined(crease), rings: faces.creases })
   pieces.push({
     name: `${prism.name} edge`,
-    look: lined(toneLine[prism.tone], lit ? "{stroke.thin}" : hairline),
+    look: lined(lineOf(seen), lit ? "{stroke.thin}" : hairline),
     rings: faces.outline,
   })
   return pieces
@@ -129,13 +141,21 @@ function commandsOf({ points, closed, curved }: Stroke): readonly Command[] {
   })
 }
 
-function layersOf(piece: Drawn, place: (point: Flat) => Flat, height: number, tally: Tally): readonly TemplateNode[] {
-  const rings = piece.rings.map((ring) => {
+export type FigurePath = { readonly start: Flat; readonly closed: boolean; readonly commands: readonly Command[] }
+export type FigurePiece = { readonly name: string; readonly look: Look; readonly paths: readonly FigurePath[] }
+
+function placedOf(piece: Drawn, place: (point: Flat) => Flat, tally: Tally): FigurePiece {
+  const paths = piece.rings.map((ring) => {
     const placed = { ...ring, points: ring.points.map(place) }
     tally.work += placed.points.length * f.pointWork
     return { start: placed.points[0]!, closed: ring.closed, commands: commandsOf(placed) }
   })
-  const groups: (typeof rings)[] = [[]]
+  return { name: piece.name, look: piece.look, paths }
+}
+
+function layersOf(piece: FigurePiece, height: number): readonly TemplateNode[] {
+  const rings = piece.paths
+  const groups: (typeof rings)[number][][] = [[]]
   let length = 0
   for (const ring of rings) {
     const cost = ring.commands.reduce((sum, { via }) => sum + (via === undefined ? 1 : f.triple), 1) * f.pointChars + 2
@@ -185,9 +205,10 @@ function detailPieces(
   by: readonly [number, number, number],
   view: ReturnType<typeof viewOf>,
   room: FigureRoom,
+  seen: Seen,
 ) {
   const name = hosts.indexOf(host) === 0 ? detail.name : `${detail.name} on ${host.name}`
-  const stroke = lined(toneLine[detail.tone], detail.kind === "needle" ? "{stroke.thin}" : hairline)
+  const stroke = lined(lineOf(seen), detail.kind === "needle" ? "{stroke.thin}" : hairline)
   if (detail.kind === "knurl") return [{ name, look: stroke, rings: knurlOf(host, detail.count, view) }]
   const owner = (mark: Mark) => hosts.find((each) => holds(each, mark.anchor)) ?? hosts.at(-1)!
   const flat = (marks: readonly Mark[]) =>
@@ -201,7 +222,7 @@ function detailPieces(
   const { lines, spots } = marksOf(detail, by, room.marks)
   return [
     { name, look: stroke, rings: flat(lines) },
-    { name, look: filled(toneLine[detail.tone]), rings: flat(spots) },
+    { name, look: filled(lineOf(seen)), rings: flat(spots) },
   ]
 }
 
@@ -238,7 +259,29 @@ function loftOf(run: readonly Round[]) {
   }
 }
 
-export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { work: 0, limit: figureCaps.steps }) {
+export type FigureSketch = {
+  readonly w: number
+  readonly h: number
+  readonly pieces: readonly FigurePiece[]
+  readonly pins: readonly Flat[]
+  readonly cycles: number
+  readonly solids: readonly {
+    readonly name: string
+    readonly part: string
+    readonly planes: ReturnType<typeof planesOf>
+    readonly points: ReturnType<typeof pointsOf>
+    readonly footprint?: Prism["footprint"]
+    readonly z0?: number
+    readonly z1?: number
+  }[]
+}
+
+export function sketchFigure(
+  scene: Scene,
+  room: FigureRoom,
+  tally: Tally = { work: 0, limit: figureCaps.steps },
+  checked = true,
+): FigureSketch {
   const { pad } = room
   const prisms = prismsOf(scene)
   const rounds = roundsOf(scene, offsetsOf(scene), figureCaps.pieces - prisms.length)
@@ -252,7 +295,7 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
       "parts",
       "figure: this figure takes too long to draw: use fewer parts, or fewer round parts and details",
     )
-  const crossing = interlocked(prisms, tally)
+  const crossing = checked ? interlocked(prisms, tally) : undefined
   if (crossing !== undefined) {
     const cores = prisms.map(coreOf)
     const sunk = sinkSays(scene, cores, crossing, sizesOf(cores), tally)
@@ -264,7 +307,7 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
       }`,
     )
   }
-  const shared = sharedVolume([...prisms, ...rounds], tally)
+  const shared = checked ? sharedVolume([...prisms, ...rounds], tally) : undefined
   if (shared === "slow") throw slow()
   if (shared !== undefined) {
     throw new BlockPropertyError(
@@ -280,26 +323,30 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
       "parts",
       `figure: ${quoted(stuck)} wrap around each other too often to put in depth order in time: split one of them into two parts where it crosses the others, or move them apart`,
     )
-  if (tangled !== undefined)
+  if (tangled !== undefined && checked)
     throw new BlockPropertyError(
       "parts",
       `figure: at this camera ${quoted(tangled)} each cover the next in a ring, so no order draws them right: split one of them into two parts where it crosses another, or move them apart`,
     )
   const offset = offsetsOf(scene)
+  const seenOf = seenAs(scene)
   const details = scene.parts.filter((part): part is Detail => "on" in part)
   const ordered = order.map((at) => pieces[at]!)
   const pieceList = runsOf(ordered, view).flatMap((run) => {
     const prism = run[0]!
     if (tally.work > tally.limit) throw slow()
     if (isRound(prism))
-      return solidPieces(prism, roundFaces(prism.pipe ? loftOf(run as Round[]) : prism, view, tally), room).filter(
-        ({ rings }) => rings.length > 0,
-      )
+      return solidPieces(
+        prism,
+        roundFaces(prism.pipe ? loftOf(run as Round[]) : prism, view, tally),
+        room,
+        seenOf(prism.part),
+      ).filter(({ rings }) => rings.length > 0)
     const hosts = pieces.filter((each) => each.part === prism.part).filter((each): each is Prism => !isRound(each))
     const on = details.filter((detail) => detail.on === prism.part.name)
     return [
-      ...solidPieces(prism, facesOf(prism, view), room),
-      ...on.flatMap((detail) => detailPieces(detail, prism, hosts, offset(detail.group), view, room)),
+      ...solidPieces(prism, facesOf(prism, view), room, seenOf(prism.part)),
+      ...on.flatMap((detail) => detailPieces(detail, prism, hosts, offset(detail.group), view, room, seenOf(detail))),
     ].filter(({ rings }) => rings.length > 0)
   })
   let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity]
@@ -315,16 +362,16 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
   const [w, h] = room.fill === true ? [room.w, room.h] : [drawnW, drawnH]
   const [left, top] = [(w - drawnW) / 2 + pad, (h - drawnH) / 2 + pad]
   const place = ([x, y]: Flat): Flat => [(x - minX) * scale + left, (y - minY) * scale + top]
-  const layers = pieceList.flatMap((piece) => {
+  const placed = pieceList.map((piece) => {
     if (tally.work > tally.limit) throw slow()
-    return layersOf(piece, place, h, tally)
+    return placedOf(piece, place, tally)
   })
   if (tally.work > tally.limit) throw slow()
-  const seen = new Map<string, number>()
-  const named = layers.map((layer) => {
-    const count = (seen.get(layer.name) ?? 0) + 1
-    seen.set(layer.name, count)
-    return count === 1 ? layer : { ...layer, name: `${layer.name} (${String(count)})` }
+  const pins = scene.pins.map(({ on }) => {
+    const held = pieces.filter((piece) => piece.part.name === on)
+    const low = (axis: 0 | 1 | 2) => Math.min(...held.map(({ bounds }) => bounds[axis][0]))
+    const high = (axis: 0 | 1 | 2) => Math.max(...held.map(({ bounds }) => bounds[axis][1]))
+    return place(project([(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, high(2)], view))
   })
   const solids = ordered.map((piece) => ({
     name: piece.name,
@@ -333,5 +380,59 @@ export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { wor
     points: pointsOf(piece),
     ...(isRound(piece) ? {} : { footprint: piece.footprint, z0: piece.z0, z1: piece.z1 }),
   }))
-  return { w, h, layers: named, cycles, solids, work: tally.work, fits: layers.length <= figureCaps.layers }
+  return { w, h, pieces: placed, pins: room.pin === undefined ? pins : apart(pins, room.pin), cycles, solids }
+}
+
+function apart(pins: readonly Flat[], clear: number): readonly Flat[] {
+  const placed: Flat[] = []
+  for (const [x, at] of pins) {
+    const column = placed.filter(([px]) => Math.abs(px - x) < clear).map(([, py]) => py)
+    const past = (side: 1 | -1) =>
+      [...column]
+        .sort((a, b) => side * (a - b))
+        .reduce((y, py) => (Math.abs(py - y) < clear ? py + side * clear : y), at)
+    const up = past(-1)
+    placed.push([x, up >= clear / 2 ? up : past(1)])
+  }
+  return placed
+}
+
+export function paintFigure(scene: Scene, room: FigureRoom, tally: Tally = { work: 0, limit: figureCaps.steps }) {
+  const sketch = sketchFigure(scene, room, tally)
+  const { w, h, cycles, solids, pins } = sketch
+  const layers = sketch.pieces.flatMap((piece) => layersOf(piece, h))
+  const seen = new Map<string, number>()
+  const named = layers.map((layer) => {
+    const count = (seen.get(layer.name) ?? 0) + 1
+    seen.set(layer.name, count)
+    return count === 1 ? layer : { ...layer, name: `${layer.name} (${String(count)})` }
+  })
+  return { w, h, layers: named, cycles, solids, pins, work: tally.work, fits: layers.length <= figureCaps.layers }
+}
+
+type Paint = { readonly color: string; readonly opacity?: number; readonly weight: number }
+
+export function liveFigure(
+  scene: Scene,
+  room: FigureRoom,
+  number: (alias: Alias) => number,
+  color: (value: Color) => string,
+) {
+  const sketch = sketchFigure(scene, room, { work: 0, limit: Infinity }, false)
+  const paint = (fill: Fill | undefined, weight: number): Paint | undefined =>
+    fill === undefined || !("color" in fill)
+      ? undefined
+      : {
+          color: color(fill.color as Color),
+          ...(fill.opacity === undefined
+            ? {}
+            : { opacity: typeof fill.opacity === "string" ? number(fill.opacity as Alias) : fill.opacity }),
+          weight,
+        }
+  const pieces = sketch.pieces.map(({ look, paths }) => {
+    const fill = paint(look.fills[0], 0)
+    const stroke = paint(look.strokes[0], number(look.weight))
+    return { ...(fill === undefined ? {} : { fill }), ...(stroke === undefined ? {} : { stroke }), paths }
+  })
+  return { pieces, pins: sketch.pins, camera: scene.camera, apart: scene.pose.apart }
 }

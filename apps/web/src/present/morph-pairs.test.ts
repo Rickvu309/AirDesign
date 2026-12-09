@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { morphPairs } from "./morph-pairs"
 import { testTheme } from "@airdesign/doom/testing"
+import { block, formats, styles } from "@airdesign/taste"
 
 const box = { box: { x: 0, y: 0, w: 10, h: 10, rotation: 0, flipH: false, flipV: false } }
 
@@ -35,4 +36,31 @@ it("pairs layers that share a name, in order, and skips a layer with no name", (
     [left[2]!.id, right[0]!.id],
     [left[3]!.id, right[2]!.id],
   ])
+})
+
+it("pairs a figure's own layers by name, so a step to another pose moves each part", () => {
+  const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
+  const machine = {
+    title: "",
+    subtitle: "",
+    groups: [{ name: "top", apart: [0, 0, 40] }],
+    parts: [
+      { name: "Base", kind: "box", tone: "base", at: [0, 0, 0], size: [60, 40, 10] },
+      { name: "Lid", group: "top", kind: "box", tone: "lit", at: [0, 0, 10], size: [60, 40, 6] },
+      { name: "Knob", group: "top", kind: "cylinder", tone: "subject", at: [30, 20, 16], radius: 6, height: 6 },
+    ],
+  }
+  const assembled = block("figure", machine, deck)
+  const apart = block("figure", { ...machine, pose: { apart: 1 } }, deck)
+  const grown = doom.doomFromTree({
+    ...deck,
+    slides: [{ children: [{ ...assembled, name: "Vise" }] }, { children: [{ ...apart, name: "Vise" }] }],
+  })
+  const [from, to] = grown.slides
+  const pairs = morphPairs(grown.doom, from, to)
+  const nameOf = (id: string) => doom.propOf(grown.doom.nodes.get(id as doom.NodeId), "name")
+  expect(pairs.length).toBeGreaterThan(10)
+  expect(pairs.map(([id]) => nameOf(id))).toContain("Lid edge")
+  expect(pairs.every(([left, right]) => nameOf(left) === nameOf(right))).toBe(true)
+  expect(pairs.map(([id]) => nameOf(id))).not.toContain("Vise")
 })

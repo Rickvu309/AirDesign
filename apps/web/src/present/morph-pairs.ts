@@ -2,28 +2,41 @@ import * as doom from "@airdesign/doom"
 
 export type LayerPairs = readonly (readonly [string, string])[]
 
-function named(view: doom.Doom, id: doom.NodeId): readonly (readonly [string, string])[] {
-  return doom.childrenOf(view, id).flatMap((node) => {
-    const name = doom.propOf(node, "name")
-    return typeof name === "string" && name !== "" ? [[name, node.id] as const] : []
+type Named = readonly (readonly [string, doom.NodeId])[]
+
+const nameOf = (node: doom.Node) => {
+  const name = doom.propOf(node, "name")
+  return typeof name === "string" && name !== "" ? name : undefined
+}
+
+const named = (nodes: readonly doom.Node[]): Named =>
+  nodes.flatMap((node) => {
+    const name = nameOf(node)
+    return name === undefined ? [] : [[name, node.id] as const]
+  })
+
+const isFigure = (view: doom.Doom, id: doom.NodeId) => doom.propOf(view.nodes.get(id), "origin")?.block === "figure"
+
+const leavesOf = (view: doom.Doom, id: doom.NodeId) =>
+  named(doom.descendantsOf(view, id).filter((node) => doom.childrenOf(view, node.id).length === 0))
+
+function paired(from: Named, to: Named): [doom.NodeId, doom.NodeId][] {
+  const next = new Map<string, doom.NodeId[]>()
+  for (const [name, id] of to) next.set(name, [...(next.get(name) ?? []), id])
+  const used = new Map<string, number>()
+  return from.flatMap(([name, id]) => {
+    const at = used.get(name) ?? 0
+    used.set(name, at + 1)
+    const match = next.get(name)?.[at]
+    return match === undefined ? [] : [[id, match] as [doom.NodeId, doom.NodeId]]
   })
 }
 
 export function morphPairs(view: doom.Doom, from: doom.NodeId | undefined, to: doom.NodeId | undefined): LayerPairs {
   if (from === undefined || to === undefined) return []
-  const next = new Map<string, string[]>()
-  for (const [name, id] of named(view, to)) {
-    const held = next.get(name) ?? []
-    held.push(id)
-    next.set(name, held)
-  }
-  const used = new Map<string, number>()
-  const pairs: [string, string][] = []
-  for (const [name, id] of named(view, from)) {
-    const at = used.get(name) ?? 0
-    used.set(name, at + 1)
-    const match = next.get(name)?.[at]
-    if (match !== undefined) pairs.push([id, match])
-  }
-  return pairs
+  return paired(named(doom.childrenOf(view, from)), named(doom.childrenOf(view, to))).flatMap(([left, right]) =>
+    isFigure(view, left) && isFigure(view, right)
+      ? paired(leavesOf(view, left), leavesOf(view, right))
+      : [[left, right]],
+  )
 }

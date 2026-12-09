@@ -16,6 +16,7 @@ import {
   BlockPropertyError,
   BuildBudgetError,
   givenProps,
+  spellingDistance,
   spendBuild,
   unlessSpent,
   withinBudget,
@@ -191,21 +192,6 @@ type Deck = {
 type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
-
-function spellingDistance(from: string, to: string): number {
-  let previous = Array.from({ length: to.length + 1 }, (_, at) => at)
-  for (let row = 1; row <= from.length; row += 1) {
-    const current = [row]
-    for (let column = 1; column <= to.length; column += 1)
-      current[column] = Math.min(
-        previous[column]! + 1,
-        current[column - 1]! + 1,
-        previous[column - 1]! + (from[row - 1] === to[column - 1] ? 0 : 1),
-      )
-    previous = current
-  }
-  return previous[to.length]!
-}
 
 function closestBlocks(name: string): readonly string[] {
   const ranked = [...blockDefinitions.values()]
@@ -455,6 +441,15 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
   const definition = definitionOf(name)
   givenProps(definition.name, raw)
   return withinBudget(definition.name, () => fittedAdvised(definition, raw, room, deck))
+}
+
+export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> =>
+  definitionOf(origin.block).propsOf(origin.props)
+
+export function sketchAt(origin: Props["origin"], deck: Deck, frame: { readonly w: number; readonly h: number }) {
+  const definition = definitionOf(origin.block)
+  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
+  return definition.sketchOf?.(origin.props, kit, deck.theme, frame)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {

@@ -53,7 +53,14 @@ export function NumberField({
   kind,
   step = 1,
   scale,
-}: ControlProps & { unit: string; kind: string; step?: number; scale?: number }) {
+  onDraft,
+}: ControlProps & {
+  unit: string
+  kind: string
+  step?: number
+  scale?: number
+  onDraft?: (value: number) => void
+}) {
   const size = control.trait === "text" && control.field === "size"
   const look = control.look
   const Icon = look.name.show === "icon" ? look.name.icon : undefined
@@ -64,6 +71,7 @@ export function NumberField({
   const field = useRef<HTMLInputElement>(null)
   const row = useRef<HTMLLabelElement>(null)
   const scrub = useRef<Scrub | null>(null)
+  const drafted = useRef<number | null>(null)
 
   function readNumber(value: number) {
     return scale === undefined || control.desc.kind !== "number"
@@ -110,11 +118,16 @@ export function NumberField({
       return
     }
     scrub.current = scrubAfter(to, Number(numberShown({ ...control, value: read }, scale).text))
-    onChange(read)
+    if (onDraft === undefined) return onChange(read)
+    drafted.current = read
+    onDraft(read)
   }
 
   function endScrub() {
     scrub.current = null
+    const last = drafted.current
+    drafted.current = null
+    if (last !== null) onChange(last)
   }
 
   const suffix = size ? "" : unit

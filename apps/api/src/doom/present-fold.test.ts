@@ -101,6 +101,12 @@ it("keeps the shown slides and what paints them, nothing a presenter alone sees,
   expect(shown.nodes.has(doom.nodeId("b:1"))).toBe(true)
 })
 
+it("keeps a figure's scene, which its drawing already shows, so a viewer can turn it", () => {
+  const scene = { block: "figure", props: { camera: { azimuth: 30, elevation: 30 }, parts: [] } }
+  const source = landed(deck(), [{ node: doom.nodeId("b:1"), prop: "origin", value: scene }])
+  expect(doom.propOf(presentFold(source)!.nodes.get(doom.nodeId("b:1")), "origin")).toEqual(scene)
+})
+
 it("builds the shown deck a reader would read from its JSON, without reading it again", () => {
   const source = deck()
   reads.count = 0
