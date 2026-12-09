@@ -4,6 +4,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const most = counts({ words: 20 })
 const digit = /\p{N}/u
+const across = { w: "fill", h: "hug" } as const
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
 
 export const headlineNumber = defineBlock({
@@ -14,7 +15,14 @@ export const headlineNumber = defineBlock({
     "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give the exhibit two thirds of the body and this block the last third, the body's full height. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
   layout: "sequence",
   minimum: ({ value }, _form, kit) => ({
-    w: Math.ceil(kit.labelSize(value, "bigNumber").w + 2 * kit.number("{inset.card}")),
+    w: Math.ceil(
+      Math.max(
+        kit.labelSize(value, "bigNumber").w * kit.number("{sizing.headlineNumber.figureReserve}") +
+          2 * kit.number("{inset.card}"),
+        kit.number("{sizing.headlineNumber.minimum.w}"),
+      ),
+    ),
+    h: "{sizing.headlineNumber.minimum.h}",
   }),
   props: {
     value: filled("90%", "the number the title claims, with its unit, as the title writes it, such as $654B or 90%"),
@@ -40,7 +48,7 @@ export const headlineNumber = defineBlock({
       { name: "Headline number" },
       {
         box: originBox("{layout.region.headlineNumber.w}", "{layout.region.body.h}"),
-        sizing: { w: "fixed", h: "fixed" },
+        sizing: { w: "fixed", h: "fixed", minH: "{sizing.headlineNumber.minimum.h}" },
         layout: {
           mode: "column",
           gap: "{space.200}",
@@ -48,8 +56,8 @@ export const headlineNumber = defineBlock({
           align: "center-left",
         },
         children: [
-          kit.part("big-number", { name: "Number", text: value.trim(), on: "accent" }),
-          kit.part("label", { name: "Words", text: words.trim(), on: "accent" }),
+          kit.part("big-number", { name: "Number", text: value.trim(), on: "accent" }, { sizing: across }),
+          kit.part("label", { name: "Words", text: words.trim(), on: "accent" }, { sizing: across }),
         ],
       },
     )
