@@ -1,0 +1,3 @@
+# trial stop ends only the trial its folder's lock names, never a process found by name or path
+
+A trial writes its pid and that process's start time from `/proc/<pid>/stat` into `<folder>/lock` when it takes the folder. `pnpm trial stop <folder>` reads that line, signals the pid with SIGINT only while the pid still has the recorded start time, and waits for it to end; the trial's own SIGINT handler then stops every process its runs started. A lock with no start time, or a pid that now belongs to another process, is never signalled. `tooling/trial/src/stop.test.ts` holds it with real processes beside the one it stops.
