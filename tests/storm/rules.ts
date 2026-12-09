@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { detachedSince, heldByBlock, parentId, type Theirs, writtenAfter } from "./block-undo.js"
 import { placedOf, plain } from "./placed-of.js"
 import { boundsBack } from "./bounds-back.js"
+import { runUndoneAfter } from "./run-undone.js"
 import { goneLink, strayEntries } from "./stray-entries.js"
 
 export const rules = {
@@ -333,6 +334,8 @@ export type Landing = {
   readonly hand: ReadonlySet<string>
   readonly root?: doom.NodeId
   readonly detached: ReadonlySet<doom.NodeId>
+  readonly run?: string
+  readonly runUndo?: { readonly run: string; readonly undone: boolean }
 }
 
 export type Lost = { readonly kind?: string; readonly field: string; readonly detail: string }
@@ -398,9 +401,11 @@ export function handOverwritten(
   landings: readonly Landing[],
   final: doom.Doom,
 ): Lost | undefined {
+  let undone: boolean | undefined
   const lost = hand.flatMap((write) => {
     if (!missed(final, write)) return []
     const name = cell(write.node, write.prop)
+    if (!at.written.has(name) && (undone ??= runUndoneAfter(at, landings))) return []
     const later = landings.filter((landing) => landing.rev > at.rev && landing.written.has(name))
     if (later.length === 0 || later.some((landing) => landing.kind === "undo" || landing.hand.has(name))) return []
     return [{ write, name, last: later.at(-1)! }]

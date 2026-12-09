@@ -276,6 +276,29 @@ it("finds a hand value the same edit lost, and one a later redraw overwrote, but
   expect(handOverwritten([set], mine, [mine], kept)).toBeUndefined()
 })
 
+it("owes no agent value that never landed once a person undoes its run, and owes it again on redo", () => {
+  const set = { node: card, prop: "opacity", value: 0.9 }
+  const reset = landed(first, "set", [{ node: card, prop: "opacity", value: 0.2 }])
+  const ran = (written: string[]): Landing => ({
+    ...landing("agent-1", 2, "redraw", written, [`${card}/opacity`]),
+    run: "run-1",
+  })
+  const undo = { ...landing("undo-run", 3, "undo", []), runUndo: { run: "run-1", undone: true } }
+  const redo = { ...landing("redo-run", 5, "undo", []), runUndo: { run: "run-1", undone: false } }
+  const redraw = landing("data", 4, "redraw", [`${card}/opacity`])
+  const skipped = ran([])
+  expect(handOverwritten([set], skipped, [skipped, undo, redraw], reset)).toBeUndefined()
+  expect(handOverwritten([set], skipped, [skipped, undo, redraw, redo], reset)?.kind).toBe("call-then-redraw")
+  const wrote = ran([`${card}/opacity`])
+  expect(handOverwritten([set], wrote, [wrote, undo, redraw], reset)?.kind).toBe("call-then-redraw")
+  const person = landing("a1-1", 2, "edit", [], [`${card}/opacity`])
+  expect(handOverwritten([set], person, [person, undo, redraw], reset)?.kind).toBe("later-redraw")
+  const otherRun = { ...undo, runUndo: { run: "run-2", undone: true } }
+  expect(handOverwritten([set], skipped, [skipped, otherRun, redraw], reset)?.kind).toBe("call-then-redraw")
+  const before = { ...undo, rev: 1 }
+  expect(handOverwritten([set], skipped, [before, skipped, redraw], reset)?.kind).toBe("call-then-redraw")
+})
+
 it("finds a redraw that drops a binding the new drawing keeps, and excuses a hand set and a drawing that drops it", () => {
   const bound = landed(first, "bound", [
     { node: card, prop: "opacity", value: 0.2 },
