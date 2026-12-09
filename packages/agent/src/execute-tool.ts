@@ -206,7 +206,61 @@ async function create(creation: Creation, once: string, host: DeckHost) {
   return host.createFromTemplate(creation.template, creation.name, once)
 }
 
-async function createFromScript(script: string, once: string, host: DeckHost): Promise<Answer> {
+type Input = Extract<ReturnType<typeof readExecute>, { readonly ok: true }>
+
+const deckFirst = "The deck is made before this operation runs."
+
+async function makeDeck(creation: Creation, once: string, host: DeckHost): Promise<Answer | Opened> {
+  const refusal = await unadmitted(host, "deck")
+  if (refusal !== undefined) return refusal
+  const deck = await create(creation, once, host)
+  if (!deck.ok && deck.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
+  if (!deck.ok && deck.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
+  if (!deck.ok) return hostRefused(deck)
+  return deck
+}
+
+const createdFields = (creation: Creation, deck: Opened) => ({
+  ...readAnswer(deck, {}).fields,
+  ...(creation.template === undefined ? {} : { template: creation.template }),
+  ...(creation.retired === undefined ? {} : { retired: creation.retired }),
+})
+
+async function createThenRun(
+  creation: Creation,
+  input: Input,
+  agent: Agent,
+  once: string,
+  host: DeckHost,
+  pendingFonts: ReadonlySet<string>,
+): Promise<Answer> {
+  const deck = await makeDeck(creation, once, host)
+  if (!("fold" in deck)) return deck
+  let passed = false
+  const ran = await executeOn(deck, input, agent, once, host, pendingFonts, {
+    made: () => !passed && (passed = true),
+  })
+  const note = String(ran.fields.note)
+  if (!ran.ok)
+    return {
+      ...ran,
+      fields: {
+        ...ran.fields,
+        deck: deck.deck,
+        note: `Made deck ${deck.deck}: send its id, without createDeck. ${note}`,
+      },
+    }
+  return { ...ran, fields: { ...createdFields(creation, deck), ...ran.fields, note: `Made the deck. ${note}` } }
+}
+
+async function createFromScript(
+  input: Input,
+  agent: Agent,
+  once: string,
+  host: DeckHost,
+  pendingFonts: ReadonlySet<string>,
+): Promise<Answer> {
+  const { script } = input
   const made: { current?: Creation } = {}
   let failure: Answer | undefined
   let declined: { op: number; said: string; answer: Readonly<Record<string, unknown>> } | undefined
@@ -214,9 +268,15 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   let shared = false
   let deckless = false
   let account = false
+  let deckNeeded = false
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
+    if (deckNeeded) return { ok: false, message: deckFirst }
     const called = operationOf(verb)
+    if (called?.deck === undefined && called?.readsNoDeck !== true && made.current !== undefined && !account) {
+      deckNeeded = true
+      return { ok: false, message: deckFirst }
+    }
     if (called?.deck === undefined && called?.readsNoDeck === true) {
       deckless = true
       try {
@@ -236,7 +296,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
       })
       return { ok: false, message: String(failure.fields.note) }
     }
-    account = true
+    if (called.name !== "createDeck") account = true
     const refuse = (answer: Answer): never => {
       failure = called.labels === false ? answer : told(false, opSaid(ops, verb, answer).fields)
       throw new Declined()
@@ -252,6 +312,8 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
     }
   }
   const end = await scripts.run({ account: host.account, script, operation })
+  if (deckNeeded && made.current !== undefined)
+    return createThenRun(made.current, input, agent, once, host, pendingFonts)
   if (!end.ok) {
     const failed =
       failure !== undefined
@@ -282,20 +344,9 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
       ...logs,
     })
   }
-  const refusal = await unadmitted(host, "deck")
-  if (refusal !== undefined) return refusal
-  const deck = await create(creation, once, host)
-  if (!deck.ok && deck.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
-  if (!deck.ok && deck.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
-  if (!deck.ok) return hostRefused(deck)
-  const result = readAnswer(deck, {})
-  return told(result.ok, {
-    ...result.fields,
-    ...(creation.template === undefined ? {} : { template: creation.template }),
-    ...(creation.retired === undefined ? {} : { retired: creation.retired }),
-    ...kept,
-    ...logs,
-  })
+  const deck = await makeDeck(creation, once, host)
+  if (!("fold" in deck)) return deck
+  return told(true, { ...createdFields(creation, deck), ...kept, ...logs })
 }
 
 export async function executeTool(
@@ -316,10 +367,13 @@ export async function executeTool(
   }
   if (opened === undefined) {
     if (input.runId !== undefined) return refused("field", { note: "Send a deck id with runId." })
-    return createFromScript(input.script, once, host)
+    return createFromScript(input, agent, once, host, pendingFonts)
   }
+  const { runId, ...rest } = input
+  const dropped = runId !== undefined && !opened.fold.runs.has(runId) ? runId : undefined
   try {
-    return await executeOn(opened, input, agent, once, host, pendingFonts)
+    if (dropped === undefined) return await executeOn(opened, input, agent, once, host, pendingFonts)
+    return await executeOn(opened, rest, agent, once, host, pendingFonts, { dropped })
   } finally {
     await host.releaseImages?.(opened.deck).catch(() => undefined)
   }
@@ -327,11 +381,12 @@ export async function executeTool(
 
 async function executeOn(
   opened: Opened,
-  input: Extract<ReturnType<typeof readExecute>, { readonly ok: true }>,
+  input: Input,
   agent: Agent,
   once: string,
   host: DeckHost,
   pendingFonts: ReadonlySet<string>,
+  { dropped, made }: { readonly dropped?: string; readonly made?: () => boolean } = {},
 ): Promise<Answer> {
   const landedRev = await host.landedAt(opened.deck, once).catch(() => null)
   if (landedRev === null) return refused("store")
@@ -351,7 +406,11 @@ async function executeOn(
   const end = await scripts.run({
     account: host.account,
     script: input.script,
-    operation: (verb, fields) => answerOp(plan, verb, fields),
+    operation: async (verb, fields) => {
+      if (verb !== "createDeck" || made?.() !== true) return answerOp(plan, verb, fields)
+      plan.ops += 1
+      return { ok: true, value: undefined }
+    },
   })
   if (!end.ok) return stopped(plan, end, input.script)
   const compiled =
@@ -375,6 +434,7 @@ async function executeOn(
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
   const kept = resultOf(end)
   const note = [
+    ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
     leadOf(landed, plan.shared === true),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
