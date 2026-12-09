@@ -10,14 +10,14 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "264745e402a4",
-      "blob": "a1eaf176081ff738241ed32871cd283557be42dd"
+      "digest": "744cdc38b2c3",
+      "blob": "09b9a2da81d71976c29da39525692aec05ff5660"
     },
     {
       "file": "packages/live/src/doom-reach.ts",
       "names": ["reachOf"],
       "digest": "1e347a34717d",
-      "blob": "a855b9d73aaa4a6bbba398309f4b4b89bf8b81d6"
+      "blob": "e1bb485e96e14716b2ce0658e86413b85f4e5f37"
     }
   ]
 }

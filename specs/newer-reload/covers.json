@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "264745e402a4",
-      "blob": "a1eaf176081ff738241ed32871cd283557be42dd"
+      "digest": "744cdc38b2c3",
+      "blob": "09b9a2da81d71976c29da39525692aec05ff5660"
     },
     {
       "file": "packages/live/src/doom-deck-open.ts",
@@ -34,8 +34,8 @@
     {
       "file": "apps/web/src/lib/newer-build.ts",
       "names": ["reloadOnce", "useNewerReload"],
-      "digest": "08bb93790947",
-      "blob": "b32cbb8031c2f704dff3b1557df00b36eed3b460"
+      "digest": "a4618da52f6e",
+      "blob": "ffaf1c7b74bbe874d472d4a914d88431c82e332c"
     },
     {
       "file": "packages/live/src/stale-build.ts",

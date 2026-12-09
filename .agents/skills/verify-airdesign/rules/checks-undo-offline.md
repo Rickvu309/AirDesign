@@ -33,12 +33,12 @@ Leaves out: redo, the other tab's look and its other writes inside the block (`t
 
 Run `pnpm check:specs undo-behind`, then `tests/undo-behind-replay.test.ts`, which walks every edge through a tab that is behind and another writer.
 
-- `UndoPutsServerBack`: once everything has landed, the undo has put back the name the server held just before the rename landed, unless the other writer renamed after it.
+- `UndoPutsServerBack`: once everything has landed, the undo has put back the name the server held just before the rename landed, unless the other writer renamed after it. When the tab reopened and could not read what it missed, the undo writes nothing and the rename stays.
 - `RenameLands`: the rename lands unless the other writer renamed after it.
 - `ReworkEnds`: however often an edit lands while the queued undo is worked out again, it reruns at most three times.
 - `Agreed`: once the tab has caught up with an empty queue, it shows what the server holds.
 
-A tab learns what the server held before its step from the edits it catches up with (`relayLanded`), and when it cannot fold them and must reopen, from the layers it holds (`landedOnHeld`). A queued undo is worked out again as soon as its step lands; when an edit lands while that runs, it runs again (`standOnly`), and after three reruns it runs once without a break.
+A tab learns what the server held before its step from the edits it catches up with (`relayLanded`), and when it cannot fold them and must reopen, from the layers it holds (`landedOnHeld`). When it learns its step landed by reopening the deck, it reads the edits it missed from the log before it takes the new copy (`reopenGap`). When it cannot read them, it marks the step unread (`markUnread`): Ctrl+Z on it says "Unable to undo" and writes nothing, and a queued undo is set aside. A queued undo is worked out again as soon as its step lands; when an edit lands while that runs, it runs again (`standOnly`), and after three reruns it runs once without a break.
 
 Leaves out: redo, run undo (`packages/doom/src/tests/invert-run.test.ts`), refusals other than a stale base, and a queued edit that relied on a refused edit's detach (`packages/live/src/doom-undo-behind.test.ts`).
 

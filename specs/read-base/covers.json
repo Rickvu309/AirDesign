@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
-      "digest": "6a08471f467e",
-      "blob": "f38f939cd902c6738895a54f9004bccef7278253"
+      "digest": "22a896ae8b5a",
+      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
     },
     {
       "file": "packages/doom/src/model/read-write.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "264745e402a4",
-      "blob": "a1eaf176081ff738241ed32871cd283557be42dd"
+      "digest": "744cdc38b2c3",
+      "blob": "09b9a2da81d71976c29da39525692aec05ff5660"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -29,19 +29,19 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["readGap", "shown", "shownAfter", "queueEdit", "queueEditOn", "dropped"],
       "digest": "e0db92013422",
-      "blob": "d0e4678ab19d7baf9eb5923cc4e3d9c625896263"
+      "blob": "3fc636ad1fa9a5872cde0a7cd2878648028d6475"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "a8f1c7156b34",
-      "blob": "a351d3c8a2be2c718f116a2f3e36e322c52cfaf7"
+      "digest": "0c09a3d1e0d4",
+      "blob": "0379d41ceb7d76418cee1ebf57ee900216c2f463"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
-      "digest": "5d7bc30c2a2c",
-      "blob": "e47632bf1e215938473844d83124b211a086a09b"
+      "digest": "854e6056dc68",
+      "blob": "dd4ccf7d0d28aaeed6ad0e3629aef2df6b921e9a"
     },
     {
       "file": "packages/doom/src/history/undo.ts",

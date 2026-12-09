@@ -9,6 +9,7 @@ export type Step = {
   readonly guarded?: true
   readonly run?: string
   readonly made: number
+  readonly unread?: true
 }
 
 type Laid = Pick<Step, "before" | "writes">
@@ -27,6 +28,24 @@ export function relaySteps(steps: readonly Step[], laid: ReadonlyMap<string, Lai
     if (changed === undefined) return step
     return step.onces.length === 1 ? { ...step, ...changed } : { ...step, before: changed.before }
   })
+}
+
+export const markUnread = (steps: readonly Step[], unlaid: (once: string | undefined) => boolean): Step[] =>
+  steps.map((step) => (unlaid(step.onces[0]) ? { ...step, unread: true } : step))
+
+export function topStep(
+  from: Step[],
+  now: doom.Doom,
+  since: number,
+): { readonly step: Step; readonly last: string; readonly at: doom.Rev } | "nothing" | "changed" {
+  keepRecentSteps(from, since)
+  const step = from.at(-1)
+  const last = step?.onces.at(-1)
+  if (step === undefined || last === undefined) return "nothing"
+  const at = now.onces.get(last)
+  if (at !== undefined && step.unread !== true) return { step, last, at }
+  from.pop()
+  return at === undefined ? "nothing" : "changed"
 }
 
 export function keepRecentSteps(steps: Step[], since: number): void {

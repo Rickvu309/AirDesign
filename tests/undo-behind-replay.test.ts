@@ -40,7 +40,7 @@ const names = [undefined, "Theirs", "Mine"]
 
 async function replay(route: readonly Edge[], states: ListGraph["states"]) {
   const remote = memoryDoomRemote(start)
-  const gate = { quota: 0, touches: 0 }
+  const gate = { quota: 0, touches: 0, ahead: [] as ("cursor" | "offline")[] }
   const touches = new Set<string>()
   const typed: { deck?: DoomDeck } = {}
   const through: DoomRemote = {
@@ -50,6 +50,12 @@ async function replay(route: readonly Edge[], states: ListGraph["states"]) {
       const answer = await remote.edit(body)
       if (answer.ok) gate.quota -= 1
       return answer
+    },
+    async since(body, signal) {
+      const next = gate.ahead.shift()
+      if (next === "cursor") return { ok: false, refusal: "cursor" }
+      if (next === "offline") throw new TypeError("offline")
+      return remote.since(body, signal)
     },
   }
   const join = async (client: string, how: "create" | "open", wire: DoomRemote) => {
@@ -116,6 +122,11 @@ async function replay(route: readonly Edge[], states: ListGraph["states"]) {
       gate.touches = action === "SendTouched" ? (reruns === 3 ? 10 : reruns) : 0
       await person.sync()
       gate.touches = 0
+    } else if (action === "SendReopen") {
+      gate.quota = 1
+      gate.ahead = states.get(to)!.unread === true ? ["cursor", "offline"] : ["cursor"]
+      await person.sync()
+      expect(gate.ahead).toEqual([])
     } else throw new Error(`no step for ${action}`)
   }
 
@@ -157,7 +168,15 @@ it("replays every edge of the undo-behind model through a tab that is behind and
     for (const edge of graph.edges.filter((each) => each.from === from)) {
       const target = graph.states.get(edge.to)!
       const route = [...path, edge]
-      const { held: _held, vBefore: _vBefore, undoTo: _undoTo, otherAfter: _after, queue, ...wanted } = target
+      const {
+        held: _held,
+        vBefore: _vBefore,
+        undoTo: _undoTo,
+        otherAfter: _after,
+        unread: _unread,
+        queue,
+        ...wanted
+      } = target
       expect(
         await replay(route, graph.states),
         `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`,
