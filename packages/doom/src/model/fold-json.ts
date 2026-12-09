@@ -138,7 +138,7 @@ function readOnces(raw: unknown): Map<string, Rev> | undefined {
   return onces
 }
 
-export function readRuns(raw: unknown, nodes?: ReadonlyMap<NodeId, Node>): Map<string, Run> | undefined {
+export function readRuns(raw: unknown): Map<string, Run> | undefined {
   const found = plain(raw)
   if (found === undefined) return undefined
   const runs = new Map<string, Run>()
@@ -150,7 +150,7 @@ export function readRuns(raw: unknown, nodes?: ReadonlyMap<NodeId, Node>): Map<s
     for (const item of run.guarded) {
       const id = readNodeId(item)
       if (id === undefined) return undefined
-      if (nodes === undefined || nodes.has(id)) guarded.add(id)
+      guarded.add(id)
     }
     const started = readRev(run.started ?? 0)
     const wrote = readRev(run.wrote ?? 0)
@@ -207,7 +207,7 @@ export function readFold(raw: unknown): Doom | undefined {
   const children = childrenOf(nodes)
   const revs = readRevs(found.revs, nodes)
   const onces = readOnces(found.onces)
-  const runs = readRuns(found.runs, nodes)
+  const runs = readRuns(found.runs)
   if (children === undefined || revs === undefined || onces === undefined || runs === undefined) return undefined
   return { nodes, revs, children, rev: head, onces, runs }
 }

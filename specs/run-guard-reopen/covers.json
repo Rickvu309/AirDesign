@@ -1,0 +1,29 @@
+{
+  "check": "checks-doom.md#run-guard-reopen",
+  "covers": [
+    {
+      "file": "packages/doom/src/model/fold-json.ts",
+      "names": ["readRuns", "readFold"],
+      "digest": "7dc0132cf4ab",
+      "blob": "0d6a3d5ada66184096d3dd3ec043849a039ea171"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["discardInsertedBlocks", "protect"],
+      "digest": "a65d3da532a6",
+      "blob": "c1bfc849bd030a692ad88550eb7a68393aed4b3b"
+    },
+    {
+      "file": "packages/live/src/doom-remote.ts",
+      "names": ["memoryDoomRemote"],
+      "digest": "6136ac200da2",
+      "blob": "29cd8e4ecfc3cdbc9f0f54c3d4b02db845db03ee"
+    },
+    {
+      "file": "packages/live/src/open-ask.ts",
+      "names": ["openAsk"],
+      "digest": "f87965725869",
+      "blob": "d67befe2942a34e373d2029ab1a4860de7fb5bff"
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 import { expect, it } from "vitest"
-import { applyEdit, isRefusal, land, measureWith, nodeId, onDeck, propOf, readFold, rev, undo } from "../index.js"
+import {
+  applyEdit,
+  isRefusal,
+  land,
+  measureWith,
+  nodeId,
+  type NodeId,
+  onDeck,
+  propOf,
+  readFold,
+  rev,
+  undo,
+} from "../index.js"
 import { foldToJson } from "../model/index.js"
 import { invert } from "../history/index.js"
 import { agent, create, ids, once, person, sampleDeck, textOf, tryLand } from "../testing/sample-deck.js"
@@ -105,4 +117,33 @@ it("forgets a discarded block in a running agent's guarded layers, so the deck s
   expect(undone.nodes.has(frame)).toBe(false)
   expect([...undone.runs.get("r1")!.guarded].filter((id) => !undone.nodes.has(id))).toEqual([])
   expect(readFold(JSON.parse(JSON.stringify(foldToJson(undone))))).toBeDefined()
+})
+
+it("keeps a deleted layer's guard through a discard, whether or not the copy holds that layer's row", () => {
+  const frame = nodeId("t:41")
+  const title = nodeId("t:42")
+  const base = sampleDeck()
+  const running = applyEdit(base, {
+    once: once(),
+    author: agent("r1"),
+    writes: [],
+    phase: "start",
+    rev: rev(base.rev + 1),
+  })
+  if (isRefusal(running)) throw new Error(JSON.stringify(running))
+  const deleted = step(running, [{ node: ids.caption, prop: "parent", value: null }]).after
+  const inserted = step(deleted, [
+    ...create(frame, "frame", ids.slide),
+    { node: frame, prop: "origin", value: { block: "card", props: {} } },
+    ...create(title, "shape", frame),
+  ])
+  const undone = step(inserted.after, invert(inserted.before, inserted.after, inserted.edit))
+  const without = <Value>(map: ReadonlyMap<NodeId, Value>) => new Map([...map].filter(([id]) => id !== ids.caption))
+  const tab = applyEdit(
+    { ...inserted.after, nodes: without(inserted.after.nodes), revs: without(inserted.after.revs) },
+    undone.edit,
+  )
+  if (isRefusal(tab)) throw new Error(JSON.stringify(tab))
+  expect([...undone.after.runs.get("r1")!.guarded]).toEqual([ids.caption])
+  expect([...tab.runs.get("r1")!.guarded]).toEqual([ids.caption])
 })

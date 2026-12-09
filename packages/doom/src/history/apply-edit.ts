@@ -362,9 +362,9 @@ function discardInsertedBlocks(work: Working, before: Doom, writes: readonly Wri
       work.revs.delete(id)
       work.children.delete(id)
     }
+    const gone = new Set(tree.map(({ id }) => id))
     for (const [name, run] of work.runs)
-      if (tree.some(({ id }) => run.guarded.has(id)))
-        work.runs.set(name, { ...run, guarded: new Set([...run.guarded].filter((id) => work.nodes.has(id))) })
+      work.runs.set(name, { ...run, guarded: new Set([...run.guarded].filter((id) => !gone.has(id))) })
   }
   return undefined
 }

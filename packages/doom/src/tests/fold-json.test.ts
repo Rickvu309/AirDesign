@@ -51,12 +51,36 @@ describe("the fold's JSON form", () => {
     expect(read?.runs.get("old")).toMatchObject({ phase: "running", agent: "" })
   })
 
-  it("drops a stored run's guarded id that names no node, so a deck holding one still opens", () => {
+  it("keeps a stored run's guarded id that names no node, so a deck holding one opens with the runs it stores", () => {
     const read = readFold({
       ...(wire(foldToJson(sampleDeck())) as object),
       runs: { old: { phase: "running", guarded: [ids.card, "t:41"], agent: "aira" } },
     })
-    expect([...(read?.runs.get("old")?.guarded ?? [])]).toEqual([ids.card])
+    expect([...(read?.runs.get("old")?.guarded ?? [])]).toEqual([ids.card, "t:41"])
+  })
+
+  it("reads the same runs from an open that leaves deleted layers out as from the whole fold", () => {
+    const started = applyEdit(sampleDeck(), {
+      once: once(),
+      author: agent("run-1"),
+      writes: [],
+      phase: "start",
+      rev: rev(sampleDeck().rev + 1),
+    })
+    if (isRefusal(started)) throw new Error("run")
+    const whole = land(started, [{ node: ids.caption, prop: "parent", value: null }])
+    const json = wire(foldToJson(whole)) as {
+      nodes: Record<string, { parent?: unknown }>
+      revs: Record<string, unknown>
+    }
+    const shipped = Object.keys(json.nodes).filter((id) => json.nodes[id]!.parent !== null)
+    const trimmed = readFold({
+      ...json,
+      nodes: Object.fromEntries(shipped.map((id) => [id, json.nodes[id]])),
+      revs: Object.fromEntries(shipped.flatMap((id) => (id in json.revs ? [[id, json.revs[id]]] : []))),
+    })
+    expect([...(whole.runs.get("run-1")?.guarded ?? [])]).toEqual([ids.caption])
+    expect([...(trimmed?.runs.get("run-1")?.guarded ?? [])]).toEqual([ids.caption])
   })
 
   it("keeps a deleted node out of its parent's children and still holds its props", () => {

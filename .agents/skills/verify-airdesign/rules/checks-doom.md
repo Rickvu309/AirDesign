@@ -8,6 +8,10 @@ A person's step, undo and redo never land over an agent's write the person's vie
 
 A run writes only nodes no person wrote while it ran, and its undo takes back only that run's writes while they still show. Here the first run writes the text the person also writes. Leaves out a first run that writes the notes (doom-runs-notes), the undo of a second run, a run that writes twice (`packages/doom/src/tests/invert-run.test.ts`), claims and compaction.
 
+## run-guard-reopen
+
+A tab that reopens with no saved copy folds the same run as the server. The open leaves out the deleted layers the tab does not hold, and the run still protects a layer a person deleted while it ran, so the tab reads that protection even for a layer it does not hold, keeps it when a person's undo discards a block placed during the run, and the run never brings the layer back. Leaves out the agent's own undo of the run (doom-runs) and two runs at once.
+
 ## doom-runs-notes
 
 The same runs and rules as doom-runs, where the first run writes the slide's notes, which no person writes, so only the undo of that run protects them. Leaves out what doom-runs leaves out.
