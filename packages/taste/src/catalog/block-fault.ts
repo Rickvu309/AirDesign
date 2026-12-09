@@ -1,13 +1,39 @@
-import { measureWith, type NodeId, slideLayoutChecked } from "@airdesign/doom"
+import { measureWith, type NodeId, propOf, type Resolved, slideLayoutChecked } from "@airdesign/doom"
 
 import type { Laid } from "../families/kit/index.js"
 import { lineProblems } from "../line-problems.js"
 import { problemRules } from "../problem-rules.js"
-import { spendBuild, stepsLeft } from "../tree/index.js"
+import { fixedFacts, spendBuild, stepsLeft } from "../tree/index.js"
 import { limitOf } from "./block-room.js"
 import { causedByContent, problemWords, px } from "./problem-words.js"
 
 const estimate = measureWith({})
+
+type Line = { readonly id: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function linesOf(node: Resolved, x: number, y: number, found: Line[]): Line[] {
+  for (const kid of node.children) {
+    const left = x + kid.box.x
+    const top = y + kid.box.y
+    for (const line of kid.text?.lines ?? [])
+      found.push({ id: kid.id, x: left + line.x, y: top + line.y, w: line.ink, h: line.h })
+    linesOf(kid, left, top, found)
+  }
+  return found
+}
+
+function touching(drawn: Resolved) {
+  const lines = linesOf(drawn, 0, 0, []).toSorted((left, right) => left.x - right.x)
+  for (const [at, one] of lines.entries()) {
+    const reach = one.x + one.w + fixedFacts.labelTouch
+    for (let next = at + 1; next < lines.length && lines[next]!.x < reach; next += 1) {
+      const two = lines[next]!
+      const shared = Math.min(one.y + one.h, two.y + two.h) - Math.max(one.y, two.y)
+      if (shared > Math.min(one.h, two.h) * fixedFacts.half && two.id !== one.id) return [one.id, two.id] as const
+    }
+  }
+  return undefined
+}
 
 export function faultIn(
   { doom: fold, drawn, variables }: Laid,
@@ -15,6 +41,7 @@ export function faultIn(
   fills: "slide" | undefined,
   checkLines: true | undefined,
   free = Infinity,
+  labelsApart: true | undefined = undefined,
 ) {
   const whole = limitOf(fills, variables)
   const limit = free < whole.h ? { h: free, name: "the free area" } : whole
@@ -26,5 +53,9 @@ export function faultIn(
   const lines = checkLines === true ? lineProblems(fold, [drawn], undefined, { tally }) : []
   spendBuild(tally.work)
   const first = problems.find(causedByContent) ?? lines[0]
-  return first === undefined ? undefined : problemWords(fold, first)
+  if (first !== undefined) return problemWords(fold, first)
+  const touched = labelsApart === true ? touching(drawn) : undefined
+  if (touched === undefined) return undefined
+  const name = (id: string) => `"${propOf(fold.nodes.get(id as NodeId), "name") ?? "a label"}"`
+  return `${name(touched[0])} touches ${name(touched[1])}`
 }

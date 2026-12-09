@@ -227,7 +227,10 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   spendBuild(fold.nodes.size)
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
-  return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
+  return {
+    ...laid,
+    fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free, definition.labelsApart),
+  }
 }
 
 const heightOf = (definition: Definition, room: Room) =>
