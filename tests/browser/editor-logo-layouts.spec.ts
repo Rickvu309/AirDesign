@@ -3,7 +3,7 @@ import { expect } from "@playwright/test"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
-import { landProps, openEditor, serveOriginals } from "./editor-deck"
+import { deckNode, landProps, openEditor, serveOriginals } from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import { assetOf, pictures, stored } from "./logo-pictures"
 
@@ -31,11 +31,7 @@ for (const [layout, style] of Object.entries(layouts) as [keyof typeof layouts, 
       return JSON.parse(blocks.find((block) => block.type === "text")?.text ?? "{}") as Record<string, unknown>
     }
     const theme = taste.style(style)!.theme
-    const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
-    const saved = doom.readFold(
-      (await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold,
-    )
-    await landProps(stack, opened, doom.deckOf(saved!).id, { theme })
+    await landProps(stack, opened, await deckNode(stack, opened), { theme })
     expect(await execute(`remove({ targets: get({ target: "${opened.slide}" }).children })`)).toMatchObject({
       ok: true,
     })

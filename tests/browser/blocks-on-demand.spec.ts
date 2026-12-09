@@ -3,7 +3,7 @@ import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { forward, test, type Stack } from "./api-stack"
-import { landProps, openEditor, type Deck, type Opened } from "./editor-deck"
+import { deckNode, landProps, openEditor, type Deck, type Opened } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -50,8 +50,7 @@ async function taste(): Promise<typeof import("../../packages/taste/src/index.ts
 
 async function onTechnical(stack: Stack, opened: Opened): Promise<void> {
   const { style } = await taste()
-  const deck = doom.deckOf(await readFold(stack, opened))
-  await landProps(stack, opened, deck.id, { theme: style("technical")!.theme })
+  await landProps(stack, opened, await deckNode(stack, opened), { theme: style("technical")!.theme })
 }
 
 const useHouse = (page: Page) => page.getByRole("button", { name: designCopy.useTheme("House") })

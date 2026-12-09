@@ -8,6 +8,7 @@ import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { picker } from "./design-panel"
 import {
   clickSlide,
+  deckNode,
   landProps,
   openEditor,
   savedNode,
@@ -246,7 +247,7 @@ for (const name of ["consulting", "midnight"] as const)
     }
     await page.keyboard.press("Escape")
     const theme = style(name)!.theme
-    await landProps(stack, opened, doom.deckOf(await savedFold(stack, opened)).id, { theme })
+    await landProps(stack, opened, await deckNode(stack, opened), { theme })
     await expect.poll(async () => doom.deckOf(await savedFold(stack, opened)).theme).toEqual(theme)
     for (const id of ids) await expect.poll(() => recolorShown(page, id)).toBe(rgbOf(theme.colors.text))
 
