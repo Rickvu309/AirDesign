@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 
 import { colorWords, paintWords } from "./agent-read.js"
 import type { DeckHost } from "./deck-host.js"
-import { type Laid, layoutOf } from "./problems-answer.js"
+import { type Checked, type Holds, type Laid, checkedOf, scoped } from "./problems-answer.js"
 
 export type ReadNode = {
   readonly id: doom.NodeId
@@ -51,20 +51,21 @@ export function readNodes(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]
   return (node.type === "slide" ? below : [node, ...below]).map((each) => readNode(view, each, boxes))
 }
 
-const laidViews = new WeakMap<object, { readonly view: doom.Doom; readonly laid: Map<string, Promise<Laid>> }>()
+const laidViews = new WeakMap<object, { readonly view: doom.Doom; readonly laid: Map<string, Promise<Checked>> }>()
 
-export function laidOnce(
+export async function laidOnce(
   run: object,
   host: DeckHost,
   deck: DeckId,
   view: doom.Doom,
   slides: readonly doom.NodeId[],
+  holds?: Holds,
 ): Promise<Laid> {
   const held = laidViews.get(run)
-  const cache = held?.view === view ? held.laid : new Map<string, Promise<Laid>>()
+  const cache = held?.view === view ? held.laid : new Map<string, Promise<Checked>>()
   if (held?.view !== view) laidViews.set(run, { view, laid: cache })
   const key = slides.join(" ")
-  const laid = cache.get(key) ?? layoutOf(host, deck, view, () => slides)
-  cache.set(key, laid)
-  return laid
+  const checked = cache.get(key) ?? checkedOf(host, deck, view, () => slides)
+  cache.set(key, checked)
+  return scoped(view, await checked, holds)
 }

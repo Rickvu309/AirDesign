@@ -24,7 +24,7 @@ door:
       [Site, adjustDefaults, boxAroundWords, presetHolds, presetOutline, shapeGeometry, shapeNames, siteSpot, textArea]
     refit-box.ts: [refitBox]
     resolve-paint.ts: [resolvePaints]
-    resolve-slide.ts: [resolveSlide, resolveSlideChecked, slideBackground]
+    resolve-slide.ts: [resolveSlide, resolveSlideChecked, resolveSlideSteps, slideBackground]
     solve-layout.ts: [solveLayout]
     text-ellipsis.ts: [paragraphCuts]
     text-estimate.ts: [estimateAdvance, textHeight, wrappedLines]

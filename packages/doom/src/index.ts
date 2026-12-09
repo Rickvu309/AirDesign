@@ -125,6 +125,7 @@ export {
   refitBox,
   resolveSlide,
   resolveSlideChecked,
+  resolveSlideSteps,
   roundedRectPath,
   routeDistance,
   routeSpots,

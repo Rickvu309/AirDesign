@@ -43,3 +43,26 @@ it("redacts a deck one slide's layout at a time, to the same template", () => {
   expect(yielded).toBeGreaterThanOrEqual(2 * slides)
   expect(step.value).toEqual(redactDeck(deck, noPlaceholders, options(3)))
 })
+
+it("gives a heavy slide's layout, label placement and overflow check separate steps, to the same template", () => {
+  const deck = doomFromTree({
+    theme: plainTheme,
+    slides: [
+      {
+        children: Array.from({ length: 600 }, (_, at) => ({
+          type: "shape" as const,
+          props: { box: spot(100 + (at % 3), 100, 6, 40), text: textFromMarkdown("ab ".repeat(11), "body") },
+        })),
+      },
+    ],
+  }).doom
+  const steps = redactDeckSteps(deck, noPlaceholders, options(5))
+  let yielded = 0
+  let step = steps.next()
+  while (step.done !== true) {
+    yielded += 1
+    step = steps.next()
+  }
+  expect(yielded).toBeGreaterThanOrEqual(9)
+  expect(step.value).toEqual(redactDeck(deck, noPlaceholders, options(5)))
+})

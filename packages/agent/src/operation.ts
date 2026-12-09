@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import type { Answer } from "./answer.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
-import type { Laid } from "./problems-answer.js"
+import type { Holds, Laid } from "./problems-answer.js"
 
 export type OperationContext = {
   readonly view: doom.Doom
@@ -17,7 +17,7 @@ export type OperationContext = {
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly screenshot: (slide: doom.NodeId) => void
-  readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom) => Promise<Laid>
+  readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
