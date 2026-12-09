@@ -16,9 +16,7 @@ import {
   connectAgentCopy,
   connectChoices,
   connectedOf,
-  promptStepOf,
-  setupPromptOf,
-  signInStepOf,
+  runStepOf,
   waitingOf,
   type ConnectWay,
 } from "@/copy/connect-agent-copy"
@@ -39,7 +37,15 @@ const iconShown = "scale-100 opacity-100 blur-none"
 const iconHidden = "scale-50 opacity-0 blur-[2px]"
 const picked = "bg-background text-foreground shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/6%)]"
 
-function Copied({ text, label, prompt = false }: { text: string; label: string; prompt?: boolean }) {
+function Copied({
+  text,
+  label,
+  look = "address",
+}: {
+  text: string
+  label: string
+  look?: "address" | "command" | "prompt"
+}) {
   const [status, setStatus] = useState<"ready" | "copied" | "failed">("ready")
   const shown = useRef<HTMLSpanElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -74,7 +80,7 @@ function Copied({ text, label, prompt = false }: { text: string; label: string; 
       <div
         className={cn(
           "mt-2 flex gap-2 rounded-lg bg-muted py-1 pr-1 pl-3",
-          prompt ? "items-start" : "min-h-10 items-center",
+          look === "address" ? "min-h-10 items-center" : "items-start",
         )}
       >
         <span
@@ -82,17 +88,25 @@ function Copied({ text, label, prompt = false }: { text: string; label: string; 
           className={cn(
             "min-w-0 flex-1 text-foreground",
             dense,
-            prompt ? "py-1.5 [overflow-wrap:anywhere]" : "font-mono [overflow-wrap:break-word]",
+            look === "prompt" && "py-1.5 [overflow-wrap:anywhere]",
+            look === "command" && "flex flex-col gap-1.5 py-1.5 font-mono [overflow-wrap:anywhere]",
+            look === "address" && "font-mono [overflow-wrap:break-word]",
           )}
         >
-          {prompt
+          {look === "prompt"
             ? text
-            : text.split(/(?<=\/)(?!\/)/).map((part, index) => (
-                <Fragment key={index}>
-                  {index > 0 ? <wbr /> : null}
-                  {part}
-                </Fragment>
-              ))}
+            : look === "command"
+              ? text.split("\n").map((line) => (
+                  <span key={line} className="block pl-4 -indent-4">
+                    {line}
+                  </span>
+                ))
+              : text.split(/(?<=\/)(?!\/)/).map((part, index) => (
+                  <Fragment key={index}>
+                    {index > 0 ? <wbr /> : null}
+                    {part}
+                  </Fragment>
+                ))}
         </span>
         <Button
           type="button"
@@ -133,19 +147,15 @@ function Step({ index, title, children }: { index: number; title: string; childr
 
 function Steps({ way, address }: { way: ConnectWay; address: string }) {
   const hint = cn(dense, "mt-0.5 text-muted-foreground")
-  if (way.kind === "prompt") {
+  if (way.kind !== "address") {
+    const run = runStepOf(way, way.name, address)
     return (
       <ol className="mt-5 flex flex-col gap-5">
-        <Step index={1} title={promptStepOf(way.name)}>
-          <Copied
-            key={way.id}
-            text={address === "" ? "" : setupPromptOf(way.id, address)}
-            label={connectAgentCopy.copyPrompt}
-            prompt
-          />
+        <Step index={1} title={run.title}>
+          <Copied key={way.id} text={run.text} label={run.label} look={way.kind} />
         </Step>
         <Step index={2} title={connectAgentCopy.allowStep}>
-          <p className={hint}>{signInStepOf(way.name)}</p>
+          <p className={hint}>{way.allow}</p>
         </Step>
       </ol>
     )

@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
 import {
+  commandOf,
   connectAgentCopy,
   connectChoices,
   connectedOf,
@@ -138,7 +139,7 @@ test("lists a Gemini grant as Gemini with its mark, not the Google name its clie
   await expect(page.getByRole("dialog", { name: "Disconnect Gemini?" })).toBeVisible()
 })
 
-test("the connect dialog gives an app the address and a coding agent a prompt, then says which agent connected without a reload", async ({
+test("the connect dialog gives an app the address, Claude Code and Codex a terminal command and Antigravity a prompt, then says which agent connected without a reload", async ({
   context,
   page,
 }) => {
@@ -162,16 +163,17 @@ test("the connect dialog gives an app the address and a coding agent a prompt, t
 
   await dialog.getByRole("button", { name: settingsCopy.claudeCode, exact: true }).click()
   await expect(dialog.getByText(waitingOf(settingsCopy.claudeCode), { exact: true })).toBeVisible()
-  await expect(dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true })).toHaveText("")
-  await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(claude.ways[1].id, mcpAddress))
+  await expect(dialog.getByText(connectAgentCopy.commandStep, { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true })).toHaveText("")
+  await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(commandOf(claude.ways[1].id, mcpAddress))
   await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toHaveText("")
 
   await dialog.getByRole("button", { name: chatgpt.name, exact: true }).click()
   await dialog.getByRole("button", { name: chatgpt.ways[1].tab, exact: true }).click()
   await expect(dialog.getByText(waitingOf(chatgpt.ways[1].name), { exact: true })).toBeVisible()
-  await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(chatgpt.ways[1].id, mcpAddress))
+  await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(commandOf(chatgpt.ways[1].id, mcpAddress))
 
   await dialog.getByRole("button", { name: gemini.name, exact: true }).click()
   await expect(dialog.getByRole("button", { name: gemini.ways[0].tab, exact: true })).toHaveAttribute(
@@ -183,7 +185,7 @@ test("the connect dialog gives an app the address and a coding agent a prompt, t
   await dialog.getByRole("button", { name: gemini.ways[1].tab, exact: true }).click()
   await expect(dialog.getByText(waitingOf(gemini.ways[1].name), { exact: true })).toBeVisible()
   await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(gemini.ways[1].id, mcpAddress))
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(mcpAddress))
 
   await dialog.getByRole("button", { name: other.name, exact: true }).click()
   await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()

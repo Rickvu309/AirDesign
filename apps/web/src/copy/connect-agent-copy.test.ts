@@ -1,5 +1,5 @@
 import { expect, it } from "vitest"
-import { connectChoices, setupPromptOf, type ConnectChoice } from "@/copy/connect-agent-copy"
+import { commandOf, connectChoices, setupPromptOf, type ConnectChoice } from "@/copy/connect-agent-copy"
 
 const choices: readonly ConnectChoice[] = connectChoices
 const ways = choices.flatMap((choice) => choice.ways)
@@ -8,13 +8,13 @@ it("offers Claude, ChatGPT, Gemini and Other, in that order", () => {
   expect(choices.map((choice) => choice.name)).toEqual(["Claude", "ChatGPT", "Gemini", "Other"])
 })
 
-it("gives every coding agent a prompt and every app the address", () => {
+it("gives Claude Code and Codex a terminal command, Antigravity a prompt and every app the address", () => {
   const kinds = Object.fromEntries(ways.map((way) => [way.tab, way.kind]))
   expect(kinds).toEqual({
     "Claude app": "address",
-    "Claude Code": "prompt",
+    "Claude Code": "command",
     "ChatGPT app": "address",
-    Codex: "prompt",
+    Codex: "command",
     "Gemini app": "address",
     Antigravity: "prompt",
     Other: "address",
@@ -34,25 +34,26 @@ it("opens an app's own page over https", () => {
   ])
 })
 
-it("gives each coding agent a one-shot setup prompt with its command, config fallback, browser OAuth note, and sign-in step", () => {
-  const address = "https://studio.airdesign.app/mcp"
+const address = "https://studio.airdesign.app/mcp"
 
-  const claudeCode = setupPromptOf("claude-code", address)
-  expect(claudeCode).toContain(`claude mcp add --transport http --scope user airdesign ${address}`)
-  expect(claudeCode).toContain("claude mcp remove airdesign")
-  expect(claudeCode).toContain("~/.claude.json")
-  expect(claudeCode).toContain("OAuth")
-  expect(claudeCode).toContain("/mcp")
-  expect(claudeCode).toContain("claude mcp login airdesign")
+it("gives Claude Code two terminal lines, adding the server for every project and then signing in", () => {
+  expect(commandOf("claude-code", address)).toBe(
+    `claude mcp add --transport http --scope user airdesign ${address}\nclaude mcp login airdesign`,
+  )
+  expect(commandOf("claude-code", address)).not.toContain("&&")
+})
 
-  const codex = setupPromptOf("codex", address)
-  expect(codex).toContain(`codex mcp add airdesign --url ${address}`)
-  expect(codex).toContain("codex mcp remove airdesign")
-  expect(codex).toContain("~/.codex/config.toml")
-  expect(codex).toContain("OAuth")
-  expect(codex).toContain("codex mcp login airdesign")
+it("gives Codex one terminal line, which signs in on its own", () => {
+  expect(commandOf("codex", address)).toBe(`codex mcp add airdesign --url ${address}`)
+})
 
-  const antigravity = setupPromptOf("antigravity", address)
+it("tells a person with Claude Code already open to restart it", () => {
+  const claudeCode = ways.find((way) => way.id === "claude-code")
+  expect(claudeCode?.kind === "command" ? claudeCode.allow : "").toContain("restart")
+})
+
+it("gives Antigravity a one-shot setup prompt with its command, config fallback, browser OAuth note and sign-in step", () => {
+  const antigravity = setupPromptOf(address)
   expect(antigravity).toContain(`agy mcp add --type http airdesign ${address}`)
   expect(antigravity).toContain("~/.gemini/config/mcp_config.json")
   expect(antigravity).toContain("OAuth")
