@@ -18,6 +18,7 @@ export type FigureRoom = {
   readonly fill?: boolean
   readonly pad: number
   readonly shade: readonly Alias[]
+  readonly lift?: { readonly top: number; readonly shade: readonly number[] }
   readonly litBody: number
   readonly litShade: readonly number[]
   readonly marks: { readonly tail: number; readonly dot: number }
@@ -39,17 +40,19 @@ const lined = (stroke: Fill, weight: Alias = hairline): Look => ({ fills: [], st
 
 function solidPieces(prism: Prism, faces: Faces, room: FigureRoom): readonly Piece[] {
   const lit = prism.tone === "lit"
-  const body = lit ? solid({ var: "accent1", tint: room.litBody }) : solid({ var: "background" })
+  const { lift } = room
+  const ground = (tint: number | undefined) =>
+    solid(tint === undefined ? { var: "background" } : { var: "background", tint })
+  const body = lit ? solid({ var: "accent1", tint: room.litBody }) : ground(lift?.top)
   const pieces: Piece[] = [{ name: prism.name, look: filled(body), rings: [faces.hull] }]
   faces.shades.forEach((rings, shade) => {
     if (rings.length === 0) return
-    pieces.push({
-      name: `${prism.name} shade`,
-      look: filled(
-        lit ? solid({ var: "accent1", tint: room.litShade[shade]! }) : solid({ var: "text" }, room.shade[shade]!),
-      ),
-      rings,
-    })
+    const fill = lit
+      ? solid({ var: "accent1", tint: room.litShade[shade]! })
+      : lift === undefined
+        ? solid({ var: "text" }, room.shade[shade]!)
+        : ground(lift.shade[shade]!)
+    pieces.push({ name: `${prism.name} shade`, look: filled(fill), rings })
   })
   if (faces.creases.length > 0) pieces.push({ name: `${prism.name} crease`, look: lined(crease), rings: faces.creases })
   pieces.push({

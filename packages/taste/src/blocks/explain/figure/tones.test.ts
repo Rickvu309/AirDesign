@@ -2,13 +2,13 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block } from "../../../catalog/index.js"
-import { formats, styles, variablesOf } from "../../../variables/index.js"
-import { viseScene } from "./sample.js"
+import { formats, styles } from "../../../variables/index.js"
+import { viseParts, viseScene } from "./sample.js"
 
 const leastStep = 2.5
 
-const lightness = (hex: string) => {
-  const [r, g, b] = doom.channels(hex as doom.Hex).map((part) => {
+const lightness = (hex: doom.Hex) => {
+  const [r, g, b] = doom.channels(hex).map((part) => {
     const value = part / 255
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
   })
@@ -16,18 +16,19 @@ const lightness = (hex: string) => {
   return y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : (24389 / 27) * y
 }
 
-const mixed = (ground: string, ink: string, share: number) => {
-  const [a, b] = [doom.channels(ground as doom.Hex), doom.channels(ink as doom.Hex)]
-  return lightness(
-    `#${a
+type Fill = { readonly kind: string; readonly color: doom.Color; readonly opacity?: number }
+
+const over = (under: doom.Hex, fills: readonly Fill[], theme: doom.Theme) =>
+  fills.reduce<doom.Hex>((below, { color, opacity = 1 }) => {
+    const [a, b] = [doom.channels(below), doom.channels(doom.resolveColor(color, theme))]
+    return `#${a
       .map((part, at) =>
-        Math.round(part + (b[at]! - part) * share)
+        Math.round(part + (b[at]! - part) * opacity)
           .toString(16)
           .padStart(2, "0"),
       )
-      .join("")}`,
-  )
-}
+      .join("")}` as doom.Hex
+  }, under)
 
 const looks = styles.flatMap(({ id, theme, variants }) =>
   [
@@ -36,32 +37,50 @@ const looks = styles.flatMap(({ id, theme, variants }) =>
   ].flatMap((look) => formats.map((format) => ({ ...look, name: `${look.name}, ${format.name}`, size: format.size }))),
 )
 
+const solids = viseParts.filter((part) => !("on" in part))
+
+function facesOf({ theme, size }: (typeof looks)[number]) {
+  const ground = theme.colors.background as doom.Hex
+  const layers: { readonly name: string; readonly fills: readonly Fill[] }[] = []
+  const walk = (node: doom.TreeNode) => {
+    const props = node.props as { readonly fills?: readonly Fill[] } | undefined
+    if (node.name !== undefined && props?.fills !== undefined && props.fills.length > 0)
+      layers.push({ name: node.name, fills: props.fills })
+    node.children?.forEach(walk)
+  }
+  walk(block("figure", viseScene, { theme, size }))
+  const named = (name: string, layer: string) => layer === name || layer.startsWith(`${name} (`)
+  return solids.map((part) => {
+    const body = layers.find((layer) => named(part.name, layer.name))
+    const top = over(ground, body?.fills ?? [], theme)
+    const sides = layers
+      .filter((layer) => named(`${part.name} shade`, layer.name))
+      .map((layer) => over(top, layer.fills, theme))
+    return { name: part.name, lit: part.tone === "lit", ground, top, sides }
+  })
+}
+
 describe("a figure's face tones", () => {
   it("covers every style, variant and format", () => {
-    expect(looks).toHaveLength(30)
+    expect(looks).toHaveLength(32)
   })
 
-  for (const { name, theme, size } of looks)
-    it(`steps at least ${String(leastStep)} in lightness from top to each side to shade in ${name}`, () => {
-      const variables = variablesOf(theme, size)
-      const shares = [3, 2, 1, 0].map((at) => Number(variables[`opacity.figure.shade.${String(at)}`]))
-      const { background, text } = theme.colors
-      const tones = [lightness(background), ...shares.map((share) => mixed(background, text, share))]
-      const steps = tones.slice(1).map((tone, at) => Math.abs(tone - tones[at]!))
-      expect(Math.min(...steps)).toBeGreaterThanOrEqual(leastStep)
-      const fills = new Set<string>()
-      const walk = (node: doom.TreeNode) => {
-        const props = node.props as { readonly fills?: readonly unknown[] } | undefined
-        if (node.name?.endsWith(" shade") === true && !node.name.startsWith("Lead screw"))
-          fills.add(JSON.stringify(props?.fills))
-        node.children?.forEach(walk)
-      }
-      walk(block("figure", viseScene, { theme, size }))
-      const drawn = [...fills].map((each) => JSON.parse(each) as readonly { color: unknown; opacity: number }[])
-      expect(drawn.length).toBeGreaterThan(0)
-      for (const [fill] of drawn) {
-        expect(fill!.color).toEqual({ var: "text" })
-        expect(shares).toContain(fill!.opacity)
+  for (const look of looks)
+    it(`lights every part from above, each face a step from the next and from the ground, in ${look.name}`, () => {
+      const parts = facesOf(look)
+      expect(parts.filter(({ sides }) => sides.length >= 3).length).toBeGreaterThan(3)
+      for (const { name: part, lit, ground, top, sides } of parts) {
+        const ladder = [...sides, top].map(lightness)
+        const steps = ladder.slice(1).map((tone, at) => tone - ladder[at]!)
+        expect(Math.min(...steps), `${part}: darkest side up to top`).toBeGreaterThan(lit ? 0 : leastStep)
+        for (const side of sides)
+          expect(Math.abs(lightness(side) - lightness(ground)), `${part}: side ${side} on ${ground}`).toBeGreaterThan(
+            leastStep,
+          )
+        if (top !== ground)
+          expect(Math.abs(lightness(top) - lightness(ground)), `${part}: top ${top} on ${ground}`).toBeGreaterThan(
+            leastStep,
+          )
       }
     })
 })

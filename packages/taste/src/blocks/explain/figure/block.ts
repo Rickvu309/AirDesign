@@ -81,6 +81,19 @@ export const figure = defineBlock({
         "{opacity.figure.shade.2}",
         "{opacity.figure.shade.3}",
       ] as const,
+      ...(kit.number("{sizing.rows.lightMarks}") > 0
+        ? {
+            lift: {
+              top: kit.number("{sizing.figure.lift.top}"),
+              shade: [
+                "{sizing.figure.lift.0}",
+                "{sizing.figure.lift.1}",
+                "{sizing.figure.lift.2}",
+                "{sizing.figure.lift.3}",
+              ].map((name) => kit.number(name as `{${string}}`)),
+            },
+          }
+        : {}),
       litBody: kit.number("{sizing.figure.lit.body}"),
       litShade: [
         "{sizing.figure.lit.0}",
