@@ -153,7 +153,9 @@ export const helpersOf = (file, text, changes) => {
   const imported = [...text.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)].flatMap(
     ([, specifier]) => stems.get(stem(path.posix.join(path.posix.dirname(file), specifier))) ?? [],
   )
-  return imported.some((each) => sideOf(each) === "product") ? [] : imported
+  return imported.some((each) => sideOf(each) === "product")
+    ? []
+    : imported.filter((each) => !each.startsWith("specs/"))
 }
 
 export const judgeScript = (outcome, seconds) => {

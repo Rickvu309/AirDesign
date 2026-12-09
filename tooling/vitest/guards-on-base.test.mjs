@@ -98,6 +98,14 @@ same(
   [],
 )
 
+same(
+  "a replay of a model whose view the change edits is still judged",
+  helpersOf("tests/heal-replay.test.ts", 'import * as view from "../specs/heal/view.mjs"\n', [
+    { status: "M", file: "specs/heal/view.mjs" },
+  ]),
+  [],
+)
+
 const result = (fields) => ({ testResults: [{ name: "/root/x.test.ts", status: "passed", message: "", ...fields }] })
 same(
   "a test file that does not load on the base fails there",
