@@ -19,6 +19,8 @@ export const rules = {
     "An accepted undo puts every layer the edit touched back as it was before the edit, except what someone else changed since.",
   "run-undo-restores":
     "An accepted run undo puts back every value the run wrote, except what someone else changed since or a layer it names as staying.",
+  "run-undo-look":
+    "An agent's run undo on the server leaves every layer it brings back bound as before and in the deck's look, with no tab open to heal it.",
   "undo-drains": "A refused undo does not block the undos below it: a second press is not refused the same way.",
   "write-kept":
     "A value a person or agent set on a layer is still there unless someone set that field again or it was undone, also when the same edit changed the block's data.",

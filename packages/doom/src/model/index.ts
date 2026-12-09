@@ -2,6 +2,7 @@ export { readAngle, readRotation, wrapDegrees, wrapRotation } from "./angle.js"
 export {
   type VariablesOf,
   fieldValue,
+  healWrites,
   reboundAfter,
   reboundWrites,
   restyles,

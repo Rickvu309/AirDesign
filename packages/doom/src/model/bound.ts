@@ -87,6 +87,19 @@ export function reboundWrites(doom: Doom, variables: Variables, only?: ReadonlyS
   return [...next.values()].filter((write) => !isRefusal(props[write.prop as PropName].read(write.value)))
 }
 
+export function healWrites(fold: Doom, variablesOf: VariablesOf, only?: ReadonlySet<NodeId>): readonly Write[] {
+  const deck = deckNode(fold)
+  if (deck?.theme === undefined || deck.size === undefined) return []
+  const { theme, size, values } = deckOf(fold)
+  const rebound = reboundWrites(fold, variablesOf(theme, size, values), only)
+  const kept = [...new Set(rebound.map((write) => write.node))].flatMap((node): Write[] => {
+    const bound = propOf(fold.nodes.get(node), "bound")
+    const base = fold.revs.get(node)?.get("bound")
+    return bound === undefined || base === undefined ? [] : [{ node, prop: "bound", value: bound, base }]
+  })
+  return rebound.length === 0 ? [] : [...rebound, ...kept]
+}
+
 const restyling = (doom: Doom, write: Write): boolean =>
   doom.nodes.get(write.node)?.type === "deck" && restyles(write.prop)
 

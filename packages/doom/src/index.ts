@@ -237,6 +237,7 @@ export {
   foldToJson,
   fontSamples,
   graphemes,
+  healWrites,
   holdsLineEnd,
   holdsText,
   identity as identityMatrix,

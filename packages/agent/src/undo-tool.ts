@@ -5,6 +5,7 @@ import { variablesOf } from "@airdesign/taste"
 import { answered, doomRefused, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost, RunLog, UndoHost } from "./deck-host.js"
 import { deckMeasure } from "./deck-measure.js"
+import { cameBack, healBack } from "./heal-back.js"
 import { redoDiscardedRun } from "./redo-tool.js"
 
 const nothingLeft = "Unable to undo. Everything it changed was changed or deleted since."
@@ -157,6 +158,10 @@ async function turnRun(
   if (!landed.ok) {
     return answered(undoRefused, { ok: false, reason: "refused", refusal: hostRefused(landed).fields.refusal, ...body })
   }
+  const back = cameBack(turned.after, turned.edit.writes)
+  const stale = doom.healWrites(turned.after, variablesOf, back).length > 0
+  const healed = stale ? await host.open(opened.deck) : undefined
+  if (healed?.ok === true) await healBack(host, healed, back, turned.edit)
   return answered(note === "" ? undoneWord : `${undoneWord}. ${note}`, {
     ok: true,
     ...body,
