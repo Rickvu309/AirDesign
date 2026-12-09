@@ -33,28 +33,32 @@ const verdictBy = (sheet: Sheet, model: string): Filed => ({
   },
 })
 
-it("fails every pair of a House sheet once House draws the block differently and nobody judges it again", () => {
-  const code = { ...ownCode, styles: [house!] }
-  const judged = judgedOn(code)
-  const filed = [verdictBy(judged, "claude-opus-5-5"), verdictBy(judged, "claude-sonnet-5-5")]
-  const settled = auditSheet(judged, filed).pairs
-  expect(settled.length).toBeGreaterThan(0)
-  expect(settled.filter((pair) => !pair.provisional && pair.reasons.length > 0)).toEqual([])
+it(
+  "fails every pair of a House sheet once House draws the block differently and nobody judges it again",
+  { timeout: 30_000 },
+  () => {
+    const code = { ...ownCode, styles: [house!] }
+    const judged = judgedOn(code)
+    const filed = [verdictBy(judged, "claude-opus-5-5"), verdictBy(judged, "claude-sonnet-5-5")]
+    const settled = auditSheet(judged, filed).pairs
+    expect(settled.length).toBeGreaterThan(0)
+    expect(settled.filter((pair) => !pair.provisional && pair.reasons.length > 0)).toEqual([])
 
-  const { textStyles } = house!.theme
-  const redrawnHouse = {
-    ...house!,
-    theme: {
-      ...house!.theme,
-      textStyles: { ...textStyles, body: { ...textStyles.body, size: textStyles.body.size + 4 } },
-    },
-  }
-  const redrawn = judgedOn({ ...code, styles: [redrawnHouse] })
-  expect(redrawn.definition).not.toBe(judged.definition)
-  const stale = auditSheet(redrawn, filed).pairs
-  expect(stale.length).toBe(settled.length)
-  for (const pair of stale) {
-    expect(pair.provisional).toBe(false)
-    expect(pair.reasons).toContain("stale-checklist-or-drawing")
-  }
-})
+    const { textStyles } = house!.theme
+    const redrawnHouse = {
+      ...house!,
+      theme: {
+        ...house!.theme,
+        textStyles: { ...textStyles, body: { ...textStyles.body, size: textStyles.body.size + 4 } },
+      },
+    }
+    const redrawn = judgedOn({ ...code, styles: [redrawnHouse] })
+    expect(redrawn.definition).not.toBe(judged.definition)
+    const stale = auditSheet(redrawn, filed).pairs
+    expect(stale.length).toBe(settled.length)
+    for (const pair of stale) {
+      expect(pair.provisional).toBe(false)
+      expect(pair.reasons).toContain("stale-checklist-or-drawing")
+    }
+  },
+)

@@ -429,6 +429,60 @@
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at title": [
     "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.6.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.6.does": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at links.4.over": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at links.5.over": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+  ],
   "data change: gap-analysis, saved 2026-12-04-a47bd72236, standard, at rows.1.0": [
     "other words changed: lost [\"Current\",\"Target\"], gained []"
   ],
@@ -866,6 +920,69 @@
   ],
   "data change: mekko, saved 2026-12-04-a47bd72236, wide, at title": [
     "other words changed: lost [\"100%\"], gained [\"Share of the total\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.0.layer": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.3.lane": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.2.over": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.0.layer": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.3.lane": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.1.over": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.2.over": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
     "other words changed: lost [\"Global routing\",\"Web tier\",\"Data tier\",\"East US 2 · active until 3 failed probes\",\"West US 2 · passive standby\",\"Co..., gained [\"East US 2\",\"Active until 3 failed probes\",\"West US 2\",\"Passive standby\",\"Normal route or link: when protocol or del..."
