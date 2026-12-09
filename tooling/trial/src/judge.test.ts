@@ -327,6 +327,25 @@ describe("judge", () => {
     expect(existsSync(path.join(folder, "judge", "ledger.jsonl"))).toBe(false)
   })
 
+  it("takes --dry-run as --dry, so a judge run that says dry asks no model", async () => {
+    const { root, folder, refs } = trialFolder(["main"], ["column", "table"])
+    const seen: Seen[] = []
+    const dry = await judge(
+      root,
+      standIn(() => "first", seen),
+      "trial",
+      "--refs",
+      refs,
+      "--cap",
+      "25",
+      "--dry-run",
+    )
+    expect(dry.code).toBe(0)
+    expect(seen).toEqual([])
+    expect(dry.out).toContain("asked no model")
+    expect(existsSync(path.join(folder, "judge", "ledger.jsonl"))).toBe(false)
+  })
+
   it("scores a reference round: ours picked or tied on a brief by majority of its builds", async () => {
     const { root, folder, refs } = trialFolder(["main"], ["column", "table", "waterfall"])
     const choose = (call: Call) =>

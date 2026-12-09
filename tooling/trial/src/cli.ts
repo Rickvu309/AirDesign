@@ -59,7 +59,7 @@ options:
   --briefs a,b         run only these briefs of a task that has briefs
   --cap <usd>          judge: the most it may spend on judges, its ledger included; it stops before a call would pass it
   --refs <dir>         judge: a folder of reference pictures named <brief>.png, kept outside the repository
-  --dry                judge: write the pairs and print the planned calls and cost, asking no model
+  --dry, --dry-run     judge: write the pairs and print the planned calls and cost, asking no model
   --json               machine-readable output
 
 exit: 0 done, 1 something to act on (runs missing, a stopped trial, an arm that differs from itself), 2 usage or setup error`
@@ -265,9 +265,10 @@ const judge = async (
   const runner = runners[task.agent.runner]
   if (runner === undefined) throw new SetupError(`no runner "${task.agent.runner}"`)
   keepRound(folder, round)
+  const dry = values.dry || values["dry-run"]
   const result = await runJudge(folder, round, {
     cap,
-    dry: values.dry,
+    dry,
     models: judgeModels,
     ask: (ask ?? ((each: Task) => askWith(each, runner)))(task),
     say: (line) => io.err(line),
@@ -275,7 +276,7 @@ const judge = async (
   const score = scoreFolder(folder, plan, round, judgeModels)
   const lines = [
     `${result.planned} judge calls planned, ${result.waiting} still to ask, about ${money(result.plannedUsd)}; ${money(result.spentUsd)} spent so far, cap ${money(cap)}`,
-    ...(values.dry
+    ...(dry
       ? [`dry: wrote ${result.waiting} pairs under ${path.join(folder, "judge", "pairs")} and asked no model`]
       : []),
     ...(result.stopped === undefined ? [] : [result.stopped]),
