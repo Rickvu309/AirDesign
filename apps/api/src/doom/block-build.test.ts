@@ -46,7 +46,7 @@ describe("an agent's block is built on the server inside one budget", () => {
     async () => {
       const { run, fold } = await agentOn(() => deck([]))
       const slide = JSON.stringify(doom.slidesOf(fold)[0]!.id)
-      const says = Array.from({ length: 100 }, () => "Quarterly").join(" ")
+      const says = Array.from({ length: 200 }, () => "Quarterly").join(" ")
       const links = [
         { from: "Web shop", to: "Order intake", says, over: "HTTPS" },
         { from: "Order intake", to: "Stock check", says: "Checks stock", over: "Method call" },
