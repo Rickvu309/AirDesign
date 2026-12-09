@@ -1,4 +1,15 @@
-import { BlockPropertyError, choice, counts, names, type Property, series, text, keysOf } from "../../../tree/index.js"
+import {
+  BlockPropertyError,
+  choice,
+  counts,
+  names,
+  type Property,
+  rampFill,
+  rampSteps,
+  series,
+  text,
+  keysOf,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
@@ -106,11 +117,11 @@ export const stackedColumn = defineBlock({
     const height = (value: number, i: number) => (normalised ? value / totals[i]! : value)
     const top = normalised ? 1 : Math.max(...totals)
     const last = periods.length - 1
-    const color = (name: string, k: number) => ({
-      emphasis: lit(name) ? "emphasised" : "default",
-      shade: shades[k - claimed.length] ?? "darkest",
-      tint: name === focus ? "full" : "light",
-    })
+    const joined = rampFill("sequential", rampSteps[1]!)
+    const color = (name: string, k: number) =>
+      name !== focus && lit(name)
+        ? { ramp: joined }
+        : { emphasis: name === focus ? "emphasised" : "default", shade: shades[k - claimed.length] ?? "darkest" }
     const entries = stack
       .map(([words], k) => ({
         part: "segment" as const,
