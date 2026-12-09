@@ -7,7 +7,9 @@ import { frameScene, trayScene } from "./testing/scenes.js"
 import { lattice, logPile, pairs, scales, woven } from "./testing/loose.js"
 import { column } from "./testing/worst.js"
 import { machines } from "./testing/machines.js"
-import { faulty, refused, restingFrames } from "./testing/faulty.js"
+import { faulty, refused, restingFrames, stand } from "./testing/faulty.js"
+import { pumpScene } from "./testing/pump.js"
+import { machineScene } from "./testing/rounds.js"
 
 type Raw = Readonly<Record<string, unknown>>
 type Scene = { readonly parts: readonly Raw[] } & Raw
@@ -36,8 +38,13 @@ const plate = (at: number) => ({
   at: [at * 6 - 90, (at % 2) * 8 - 20, at * 0.6],
   size: [40, 40, 0.5],
 })
+const { title: _title, subtitle: _subtitle, ...pump } = pumpScene
+
 const honest: Readonly<Record<string, Scene>> = {
   ...machines,
+  pump,
+  machine: machineScene,
+  stand,
   vise: viseScene,
   frame: frameScene,
   thinPlates: { groups: [{ name: "g", apart: [0, 0, 10] }], parts: Array.from({ length: 30 }, (_, at) => plate(at)) },

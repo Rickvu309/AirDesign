@@ -49,6 +49,54 @@ export const interlockedFrames: Scene = {
   ],
 }
 
+export const stand: Scene = {
+  parts: [
+    { name: "Plate", kind: "box", tone: "base", at: [-80, -50, 0], size: [160, 100, 10] },
+    {
+      name: "Column",
+      kind: "turned",
+      tone: "structure",
+      axis: "z",
+      at: [-40, 0, 10],
+      profile: [
+        [0, 15],
+        [60, 15],
+      ],
+    },
+    { name: "Cap", kind: "box", tone: "structure", at: [-60, -20, 70], size: [40, 40, 6] },
+    { name: "Ball", kind: "ball", tone: "base", at: [60, 30, 20], radius: 10 },
+    { name: "Fitting", kind: "cylinder", tone: "structure", at: [40, -20, 10], radius: 8, height: 12 },
+    {
+      name: "Line",
+      kind: "pipe",
+      tone: "lit",
+      radius: 3,
+      points: [
+        [40, -20, 22],
+        [40, -20, 60],
+        [0, -20, 60],
+      ],
+    },
+    { name: "Bracket", kind: "box", tone: "structure", at: [0, 20, 10], size: [10, 20, 40] },
+    { name: "Shaft", kind: "rod", tone: "structure", axis: "x", at: [10, 30, 40], length: 20, radius: 3 },
+    {
+      name: "Pulley",
+      kind: "turned",
+      tone: "subject",
+      axis: "x",
+      at: [30, 30, 40],
+      profile: [
+        [0, 12],
+        [2, 12],
+        [2, 9],
+        [6, 9],
+        [6, 12],
+        [8, 12],
+      ],
+    },
+  ],
+}
+
 export const restingFrames: Scene = moved(
   interlockedFrames,
   interlockedFrames.parts.map(nameOf).filter((name) => name.startsWith("A ")),
@@ -56,6 +104,16 @@ export const restingFrames: Scene = moved(
 )
 
 export const faulty: readonly Faulty[] = [
+  {
+    name: "stand cap lifted 0.4 off its turned column",
+    finds: ["figure-hairline-gap"],
+    scene: moved(stand, ["Cap"], [0, 0, 0.4]),
+  },
+  {
+    name: "stand ball lifted 20 off its plate",
+    finds: ["figure-unsupported"],
+    scene: moved(stand, ["Ball"], [0, 0, 20]),
+  },
   { name: "stage table lifted 0.5", finds: ["figure-hairline-gap"], scene: moved(stage, ["Table"], [0, 0, 0.5]) },
   { name: "pump bucket lifted 0.6", finds: ["figure-hairline-gap"], scene: moved(leverPump, ["Bucket"], [0, 0, 0.6]) },
   { name: "cabinet top lifted 0.8", finds: ["figure-hairline-gap"], scene: moved(cabinet, ["Top"], [0, 0, 0.8]) },
