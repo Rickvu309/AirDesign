@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { applyMarking, foldToJson, sharedFoldJson } from "@airdesign/doom/testing"
+import { foldToJson, sharedFoldJson } from "@airdesign/doom/testing"
 import { afterEach, beforeEach, expect, it } from "vitest"
 import { installIndexedDb } from "./browser-fixtures.js"
 import { deleteDatabase } from "./device.js"
@@ -31,7 +31,7 @@ beforeEach(installIndexedDb)
 afterEach(deleteDatabase)
 
 it("opens a deck that carries marks in two tabs and keeps them through edits, undo, redo and an offline replay", async () => {
-  const { cut, mine, theirs } = await tabs(carrying, applyMarking)
+  const { cut, mine, theirs } = await tabs(carrying)
   expect(marksOf(mine.view())).toEqual(marks)
   expect(marksOf(theirs.view())).toEqual(marks)
   expect(mine.push(nudge(40)).ok).toBe(true)
@@ -56,20 +56,21 @@ it("opens a deck that carries marks in two tabs and keeps them through edits, un
   expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
 })
 
-it("refuses a mark write in the tab and on the server", async () => {
-  const { mine, remote } = await tabs(carrying, applyMarking)
-  const write = mark(title, "strokes")
-  expect(mine.push([write]).ok).toBe(false)
+it("lands a mark cell from the tab and on the server, and refuses a whole map", async () => {
+  const { mine, theirs, remote } = await tabs(carrying)
+  expect(mine.push([mark(title, "strokes")]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect(doom.propOf(theirs.view().nodes.get(title), "hand")).toEqual({ ...marks[title], strokes: true })
   const answer = await remote.edit({
     deck: mine.deck,
-    edit: { once: "mark", author: { kind: "person", id: "a" }, writes: [write] },
+    edit: { once: "map", author: { kind: "person", id: "a" }, writes: [{ node: title, prop: "hand", value: {} }] },
   })
-  expect(answer).toMatchObject({ ok: false, refused: "shape", prop: "hand.strokes" })
-  expect(marksOf(mine.view())).toEqual(marks)
+  expect(answer).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
 })
 
 it("keeps a deck's marks on the device and reopens them exactly", async () => {
-  const { mine } = await tabs(carrying, applyMarking)
+  const { mine } = await tabs(carrying)
   const storage = deviceStorage("marks")
   await storage.write({ fold: mine.view(), queue: [] })
   const read = await deviceStorage("marks").read()

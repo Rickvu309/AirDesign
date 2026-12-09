@@ -52,7 +52,7 @@ it("hands other packs only the Doom names they import", () => {
 
 it("hands tests and the bench the Doom names only they import, behind @airdesign/doom/testing", () => {
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
-    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply applyMarking board
+    `CorpusDeck IntentColor LogoFile Run Tree activeParts agentDeck agentReadFixture apply board
     boardDeckIntents boxMatrix build colorVars compileIntent compileIntents compiled content corpus defaults
     elementsOnDeck foldToJson freeLineEnds ids invert invertRun logoCorpus minter nameFromTitleWrites notesText placeSlide
     placement privacyCorpus seededDraw sharedFoldJson slideOf starts testTheme textHeight themeProblems variableCategories`.split(

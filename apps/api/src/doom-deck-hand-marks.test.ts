@@ -58,12 +58,10 @@ it("opens a deck whose layers carry marks, lands an edit beside them, and keeps 
   expect(doom.propOf((await opened(deck))?.nodes.get(startIds.title), "hand")).toEqual(marks)
 })
 
-it("refuses a mark cell and a whole map on the tab's edit route, and leaves the stored deck as it was", async () => {
+it("lands a mark cell from the tab's edit route, and refuses a whole map and a slide's mark", async () => {
   const deck = await deckHolding(marks)
   const before = await stored(deck)
   for (const write of [
-    { node: startIds.title, prop: "hand.strokes", value: true },
-    { node: startIds.title, prop: "hand.fills", value: null },
     { node: startIds.title, prop: "hand", value: { strokes: true } },
     { node: startIds.slide, prop: "hand.fills", value: true },
   ]) {
@@ -71,6 +69,15 @@ it("refuses a mark cell and a whole map on the tab's edit route, and leaves the 
     expect(refused, write.prop).toMatchObject({ ok: false, refused: "shape" })
   }
   expect(await stored(deck)).toEqual(before)
+  const landed = await stack.edit(owner, deck, [
+    { node: startIds.title, prop: "hand.strokes", value: true },
+    { node: startIds.title, prop: "hand.fills", value: null },
+  ] as never)
+  expect(landed).toMatchObject({ ok: true })
+  expect(doom.propOf((await opened(deck))?.nodes.get(startIds.title), "hand")).toEqual({
+    ...Object.fromEntries(Object.entries(marks).filter(([field]) => field !== "fills")),
+    strokes: true,
+  })
 })
 
 it("makes a template, publishes it and starts a deck from it, none of them carrying the marks", async () => {
