@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-heal.ts",
       "names": ["healEdit", "healWrites", "healerOf", "restyling"],
-      "digest": "5de214fb7939",
-      "blob": "71c02709f9e6e7f145e1116db461b9df01ff369c"
+      "digest": "69ef907c431a",
+      "blob": "cd4b5ed3a4e875b9ad35551127934e35c502c668"
     },
     {
       "file": "packages/doom/src/model/bound.ts",

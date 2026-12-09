@@ -6,6 +6,12 @@ import { offline } from "./doom-reach.js"
 export const restyling = (before: doom.Doom, edit: Pick<doom.Edit, "writes">): boolean =>
   edit.writes.some((write) => before.nodes.get(write.node)?.type === "deck" && doom.restyles(write.prop))
 
+const rebinding = (before: doom.Doom, edit: Pick<doom.Edit, "writes">): boolean =>
+  edit.writes.some(
+    (write) =>
+      write.prop === "bound" && !doom.sameValue(doom.propOf(before.nodes.get(write.node), "bound"), write.value),
+  )
+
 export const healWrites = (fold: doom.Doom): readonly doom.Write[] => doom.healWrites(fold, variablesOf)
 
 export function healEdit(fold: doom.Doom, once: () => string, author: doom.Author): doom.Edit | undefined {
@@ -61,9 +67,7 @@ export function healerOf(by: HealBy) {
       return due
     },
     folded: (before: doom.Doom, edit: doom.Edit) =>
-      restyling(before, edit) || (edit.author.id !== by.author.id && edit.writes.some(({ prop }) => prop === "bound"))
-        ? owe()
-        : undefined,
+      restyling(before, edit) || (edit.author.id !== by.author.id && rebinding(before, edit)) ? owe() : undefined,
     owe,
     async heal(): Promise<Synced | undefined> {
       due = false
