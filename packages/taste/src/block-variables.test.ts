@@ -11,6 +11,7 @@ const blockNeeds = new Map<string, string>([
   ["stage-layout.ts", "explain"],
   ["stage-poster.ts", "explain"],
   ["stage-wires.ts", "explain"],
+  ["figure-sizes.ts", "explain"],
 ])
 const readers = new Map<string, Set<string>>()
 

@@ -2,7 +2,12 @@ import { type Doom, type NodeId, deckOf, descendantsOf, propOf } from "@airdesig
 
 import { BlockPropertyError } from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
-import { type FigureProblem as Found, figureProblems as checked, readScene } from "./families/figures/index.js"
+import {
+  type FigureProblem as Found,
+  figureProblems as checked,
+  markSizes,
+  readScene,
+} from "./families/figures/index.js"
 import { variablesOf } from "./variables/index.js"
 
 export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"]; readonly says: string }
@@ -14,7 +19,7 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
   if (props === undefined) return []
   const { theme, size, values } = deckOf(doom)
   const sizes = variablesOf(theme, size, values)
-  const sized = { tail: Number(sizes["sizing.figure.needle.tail"]), dot: Number(sizes["sizing.figure.dot"]) }
+  const sized = { tail: Number(sizes[markSizes.tail]), dot: Number(sizes[markSizes.dot]) }
   return slides.flatMap((slide) =>
     descendantsOf(doom, slide).flatMap((node) => {
       const origin = propOf(node, "origin")

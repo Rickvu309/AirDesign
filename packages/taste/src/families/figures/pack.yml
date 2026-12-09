@@ -10,5 +10,6 @@ door:
     paint.ts: [paintFigure]
     depth.ts: [Tally]
     facts.ts: [figureCaps]
+    figure-sizes.ts: [markSizes]
     scene.ts: [Scene, readScene]
     checks.ts: [FigureProblem, figureProblems]
