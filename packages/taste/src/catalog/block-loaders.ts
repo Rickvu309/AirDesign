@@ -69,6 +69,7 @@ export const blockLoaders = {
     "edge-network": () => import("../blocks/explain/edge-network/block.js"),
     "entity-relationship": () => import("../blocks/explain/entity-relationship/block.js"),
     "event-driven": () => import("../blocks/explain/event-driven/block.js"),
+    figure: () => import("../blocks/explain/figure/block.js"),
     fishbone: () => import("../blocks/explain/fishbone/block.js"),
     "five-forces": () => import("../blocks/explain/five-forces/block.js"),
     flowchart: () => import("../blocks/explain/flowchart/block.js"),

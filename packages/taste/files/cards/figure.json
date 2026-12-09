@@ -1,0 +1,124 @@
+{
+  "name": "figure",
+  "kind": "block",
+  "exhibits": ["technical-figure"],
+  "layout": "plot",
+  "job": "Use a figure to show a real machine in three dimensions as named solid parts, so a reader learns how it works: one part lit as the subject, the rest quieter, optionally taken apart along each group's own direction. Use how-it-works or process-flow when the steps matter more than the object.",
+  "references": [
+    {
+      "title": "anatomy agent skill, dial indicator example figure",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "what was measured": "Light page at 1x, headless Chromium, 2026-12-09: 38 solids drawn as 338 paths with 6,019 points; one lit part (the plunger); four tones by facing; no text on the drawing."
+    },
+    {
+      "title": "anatomy agent skill, push button example figure",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "what was measured": "Light page at 1x, headless Chromium, 2026-12-09: 30 solids drawn as 270 paths with 5,333 points; one lit part; the object fills about 60% of its card."
+    },
+    {
+      "title": "anatomy agent skill, desk computer example figure",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "what was measured": "Light page at 1x, headless Chromium, 2026-12-09: 84 solids drawn as 833 paths with 11,988 points; one lit part; every pipe and cable ends on a face."
+    },
+    {
+      "title": "Wikipedia, Exploded-view drawing",
+      "url": "https://en.wikipedia.org/wiki/Exploded-view_drawing",
+      "what was measured": "Read in full, 2026-12-09: parts are shown slightly separated from where they sit, moved outward so the order of assembly reads; usually drawn from above and slightly to one side."
+    }
+  ],
+  "rules": [
+    {
+      "id": "figure-real-object",
+      "rule": "Does the drawing show one real, recognisable object built from distinct parts, rather than boxes, slabs or tiles standing for ideas?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "1. What crafted means: 'A real object you could build'; 2. Anti-patterns: 'Abstract stacks', 'One big plain slab'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "figure-one-subject",
+      "rule": "Does exactly one part stand out as the subject, with every other part in quieter tones?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "4. Tones: 'The part the reader should watch now: lit (one only)'; 1. 'One lit accent tells the eye where to look'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "figure-solid-depth",
+      "rule": "Do nearer parts hide farther ones everywhere, with no part showing through another and no see-through back edges?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "5. Painter's order; 2. Anti-patterns: 'Wireframes. See-through boxes where the back edges show.'"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "figure-one-light",
+      "rule": "Is every part shaded from the same light, so faces turned the same way share a tone and tops read lighter than sides?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "1. Volume: 'sides shaded in four tones, lighter tops'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "figure-parallel",
+      "rule": "Do parallel edges stay parallel, with near and far parts at one scale, so sizes along each axis can be compared?",
+      "source": {
+        "id": "WAXONOMETRIC",
+        "section": "Overview: 'an object in the foreground has the same scale as an object in the background'; Three types: isometric axes 'share a common scale'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "figure-lines-land",
+      "rule": "Does every line end on a face, an edge or another part, with no line stopping in mid-air and no text or leader lines inside the drawing?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "2. Anti-patterns: 'Lines that stop in mid-air', 'Blueprint furniture', 'Text in the drawing'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "figure-apart",
+      "rule": "When the figure is taken apart, does each group move clear of the rest along its own direction, so a reader can see where it fits?",
+      "source": {
+        "id": "WEXPLODED",
+        "section": "Lead: parts 'slightly separated by distance', showing 'the relationship or order of assembly of various parts'."
+      },
+      "basis": "standard",
+      "when": "The figure is drawn taken apart."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 480 x 240 px (estimate)",
+      "expected": "A figure of about 40 parts still reads at 480 px wide when its smallest part spans at least 4 px; ask for a larger box below that."
+    },
+    {
+      "case": "Two parts",
+      "expected": "Draw both solids with one lit; a figure this small is better as a picture or an icon."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Up to 200 parts and 1,500 drawn layers; past that, split the machine into two figures, one per assembly."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse round parts, pipes and imported models; build them from cylinders and rods or wait for round parts."
+    }
+  ],
+  "measures": [
+    {
+      "id": "figure-solids",
+      "what": "Solid parts drawn",
+      "how": "Count the distinct solid parts the figure draws, one per edge outline, counting the pieces of a part once.",
+      "min": 30,
+      "max": 200,
+      "unit": "parts",
+      "basis": "Observed in three reference figures (30, 38 and 84 solids); 200 is the block's own cap."
+    }
+  ]
+}
