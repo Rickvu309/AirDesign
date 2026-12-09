@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:88ccecd14effe39f57fe92c7dd5c774667e04aaf5d1173a9742ab639eaeefd03",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:b8862e2560996196e38be8422b39011ae6e5f30ce3d312d678b17bbb6321c662",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:1cef3d2c2cd311212aa30cf04be1b862872efc8a97294ffb0be75bae38d9f013",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:82d1691a7dc424157817f2d4aacc4292e1b6627dfd242605e9df8d3b8db6016e",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "iot-edge: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it",
+            "at": "size"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:f728ddefafab1d4e7a0f02a8142abc1088e9237e07c5ef4d0b5ebf88a85ed0a6",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:9d314f93b30862104622b223237acf479fd8cf5f9906da31b40ffe7a2a30ea69",

@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:c3b9f1d969a2305eab04b23502c29d914eee11374ad47f27ea33ed7715c8327a",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:9c00139adac4bdcb258a36e0babc39b284d9528e6eb9622bae5d19aaeeb0411a",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:827d2b531a6381ee64724e72d42cc392b645fe09e1ceec28fe618a9a29928bf4",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:ee7125ccc42da8bbe080397f82724a7b52dbabbd13005b095872a5c613bb2772",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
+            "at": "box"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:eb749c6933ab8aae94f72144234fa38b011c064581e704e9d9624898d78021e7",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",

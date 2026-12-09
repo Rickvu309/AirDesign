@@ -310,6 +310,50 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:867b7702f80be7502b8687d1a8c41e065aeaad0d79f61fc152dba8b8b5914e1e",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#0: Sample Tick scale"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#1: Sample Tick scale"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#2: Sample Tick scale"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:c45f4d22ec01570b8ef6821256c56e5a4aa132d8dfa33a8d220387b1139b7a6f",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#0: Sample Tick scale"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#1: Sample Tick scale"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":113,\"room\":84}",
+          "at": "Long text#2: Sample Tick scale"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:a642b6c114ec6fe5429992cba6e895da069121045d97c72ea5949d8a04dd2e03",
       "by": "skiair-findings: findings join gold, data same as gold",

@@ -660,6 +660,100 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:42b6e05fd5a2d569c4360ea636fe64af008946033b34dc7e85a40c912c6680b4",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":116,\"room\":100}",
+          "at": "Long text#1: Sample Entry"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":150,\"room\":106}",
+          "at": "Long text#2: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Empty text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Long text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Number text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:15542396da7c6ca974b418a58cfb549cc4edebbb292e1e9884f669238c620fb5",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":116,\"room\":100}",
+          "at": "Long text#1: Sample Entry"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":150,\"room\":106}",
+          "at": "Long text#2: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Empty text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Long text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "Number text#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        },
+        {
+          "code": "small-text",
+          "message": "{\"size\":22,\"min\":24}",
+          "at": "sample#0: Sample Entry"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:e7806092d174b9ab1283b5cb15a3972e12e8277d63fec487235d940f3a2e2963",
       "by": "skiair-findings: findings join gold, data same as gold",

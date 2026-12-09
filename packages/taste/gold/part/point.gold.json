@@ -310,6 +310,50 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:ba2e9e0cd3b73784277c73e96de423b35cef640fd7998a3d7d04e2a5ff2a34f2",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#0: Sample Point label"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#1: Sample Point label"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#2: Sample Point label"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:e06dc48edc68ca19fa6cdae72060b7a4dc0799f74c269f75af05cbce9b2a5ac2",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#0: Sample Point label"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#1: Sample Point label"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":426,\"room\":376,\"side\":\"w\"}",
+          "at": "Long text#2: Sample Point label"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:9d8d0b6aa238cf765bf77789993da1eb65d92aca7f0208302e1ec4666701a575",
       "by": "skiair-findings: findings join gold, data same as gold",

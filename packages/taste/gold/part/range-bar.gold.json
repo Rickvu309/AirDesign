@@ -240,6 +240,40 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:1223f452edef63afcc647c8f49e2ad5937025c3b5441ea54870fea98a2abf826",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":108,\"y\":364,\"w\":79,\"h\":8},\"with\":\"Sample Low endpoint\"}",
+          "at": "Long text#0: Sample Range name"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":305,\"y\":364,\"w\":41,\"h\":8},\"with\":\"Sample High endpoint\"}",
+          "at": "Long text#0: Sample Range name"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:ec6d9965975defb370a1526ddb5a263b35b7a6e76bbe78fb4a13f600a0bb1dc0",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":132,\"y\":364,\"w\":79,\"h\":8},\"with\":\"Sample Low endpoint\"}",
+          "at": "Long text#0: Sample Range name"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":329,\"y\":364,\"w\":41,\"h\":8},\"with\":\"Sample High endpoint\"}",
+          "at": "Long text#0: Sample Range name"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:5770be3f7a43a4f720bd21a5fe4762f9eaeceaef722167a0f1ccdf015b49695e",
       "by": "skiair-findings: findings join gold, data same as gold",

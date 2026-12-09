@@ -310,6 +310,50 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:df0be8fa3e0f361636c3f18f4fa35caf27119bb761c0803fbe8e51faaf2390ff",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":358,\"room\":344,\"side\":\"w\"}",
+          "at": "Number text#0: Sample Germany"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":454,\"room\":440,\"side\":\"w\"}",
+          "at": "Number text#1: Sample Germany"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":624,\"room\":610,\"side\":\"w\"}",
+          "at": "Number text#2: Sample Germany"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:c2608ddbbc2bfe9f145bf6008175740710b5fe4a6f507ed914a9a7441edf1d56",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":358,\"room\":344,\"side\":\"w\"}",
+          "at": "Number text#0: Sample Germany"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":454,\"room\":440,\"side\":\"w\"}",
+          "at": "Number text#1: Sample Germany"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":624,\"room\":610,\"side\":\"w\"}",
+          "at": "Number text#2: Sample Germany"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:76c009309bc6fcd2a10d1cbb2a71f9f9f4580df2c10feb07073c9517d5080014",
       "by": "skiair-findings: findings join gold, data same as gold",

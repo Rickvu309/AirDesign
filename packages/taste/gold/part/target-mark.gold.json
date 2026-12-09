@@ -1360,6 +1360,200 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:c8fefe17f1aab590cfb08bc1ee61e15fc69c784a284edfa5fd8b3b1459d128fa",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":343,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":343,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":343,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":351,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":351,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":351,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":361,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":361,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":361,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#2: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#2: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":267,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#2: Sample Service level"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:333136dd86802b41ff33ddec334854917f12cc018d395562b27a6a0e93b0698a",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":367,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":367,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":367,\"y\":327,\"w\":13,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#0: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#0: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":375,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":375,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":375,\"y\":330,\"w\":21,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#1: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#1: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":385,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Actual\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":385,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Target\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":385,\"y\":332,\"w\":31,\"h\":24},\"with\":\"Sample Track\"}",
+          "at": "Number text#2: Sample 67%"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Actual\"}",
+          "at": "Number text#2: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Target\"}",
+          "at": "Number text#2: Sample Service level"
+        },
+        {
+          "code": "overlap",
+          "message": "{\"area\":{\"x\":291,\"y\":324,\"w\":66,\"h\":15},\"with\":\"Sample Track\"}",
+          "at": "Number text#2: Sample Service level"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:db1d85cf5526bd92e09b19424bce2630e148ad198d36b1f8dc81afbf1df6da9b",
       "by": "skiair-findings: findings join gold, data same as gold",

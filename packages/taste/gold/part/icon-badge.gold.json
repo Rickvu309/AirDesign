@@ -1168,6 +1168,290 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:d45b3ed663b6e363fcd2150f858b28b4ee8ed268eda8b82bb0131d5a633dfacb",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:419cd09af16b1cf23e70efaae35ddd0524210d534484ae7f25b617acc0530ee9",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Empty text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Long text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "Number text#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#0: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#1: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample circle badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        },
+        {
+          "code": "icon-off-style",
+          "message": "{\"style\":\"House\"}",
+          "at": "sample#2: Sample square badge glyph"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:d50f1242d2165c8bd99e61fcc314fe6137725be44c75d7511f831b219233142f",
       "by": "skiair adoption",

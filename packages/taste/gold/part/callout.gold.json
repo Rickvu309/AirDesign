@@ -100,6 +100,16 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:aef2f77e98c28a73e1375e5cb1e302ed9f31f03e20d11ed192f9f313c5ec5f40",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:c044d281d7b44361d09ffaa23819e197b255f67a9244a57c038baba0350835c4",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:662a9a5fb2d7e16ff50320324791f5c1c564e4fed91aaee951bb58f5406ff58a",
       "by": "skiair adoption",

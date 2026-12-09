@@ -72,6 +72,16 @@
       "by": "skiair adoption",
       "at": "2026-12-07"
     },
+    "house.standard": {
+      "data": "sha256:d6a6737c16aa845c724375cbc3d8e32bf1cc6589eef9f34c20b0d47930a3cbf2",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
+    "house.wide": {
+      "data": "sha256:283ac4904e3419b2991b089cbc02bd8d0fe920b75e43cea0f4aea050278f6737",
+      "by": "no judge",
+      "at": "2026-12-09"
+    },
     "midnight.briefing.standard": {
       "data": "sha256:6067350a9987db839c707ad674d17ec448082b653eebea3c6d3fd474454c7110",
       "by": "skiair adoption",
@@ -273,6 +283,23 @@
         "data": "sha256:4f948ccb0e38a976b1c0e7759899da231ebc15c82fc5ccdd3fb0ec7d8978d743",
         "by": "skiair adoption",
         "at": "2026-12-07"
+      },
+      "house.standard": {
+        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
+        "by": "no judge",
+        "at": "2026-12-09",
+        "findings": [
+          {
+            "code": "refused",
+            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
+            "at": "box"
+          }
+        ]
+      },
+      "house.wide": {
+        "data": "sha256:552a5e0bf50e33e621ff594543a47e70b7741e94400c6d8565e854885d0dd6cf",
+        "by": "no judge",
+        "at": "2026-12-09"
       },
       "midnight.briefing.standard": {
         "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",

@@ -1086,6 +1086,170 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:f1afdbfe231ad22376b97e7aa41111284cfb6c20a8090289995a492cff05a417",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#0: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#0: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#1: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#1: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#2: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#2: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample West column"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:780d9deff635e49ad51fed0c072fad46319e3e730bb7d901b951e037db50c108",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#0: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#0: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#1: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#1: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#2: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "Empty text#2: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#0: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#1: Sample West column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample North column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample South column"
+        },
+        {
+          "code": "overflow",
+          "message": "{\"need\":98,\"room\":92}",
+          "at": "sample#2: Sample West column"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:ef6026a281c709c02553e202b642b7b0e71d598a18ec599aebcd1cab06f3cb60",
       "by": "skiair-findings: findings join gold, data same as gold",

@@ -170,6 +170,30 @@
         }
       ]
     },
+    "house.standard": {
+      "data": "sha256:e1174c2707d0958ffcc62dd4840d41944f6b0e1639ffccb492817c471ad39d69",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
+    },
+    "house.wide": {
+      "data": "sha256:2999fc7a67a3b7c534ca02c46d88c68b46e8d2e9cc3aaadaf1758cd4227373b3",
+      "by": "no judge",
+      "at": "2026-12-09",
+      "findings": [
+        {
+          "code": "overflow",
+          "message": "{\"need\":87,\"room\":80}",
+          "at": "Long text: Sample Logo name"
+        }
+      ]
+    },
     "midnight.briefing.standard": {
       "data": "sha256:ba6d25540bd1ff31f79a075b4f9e2b5482e5205683f440ece7b7b03d316f59e8",
       "by": "skiair-findings: findings join gold, data same as gold",
