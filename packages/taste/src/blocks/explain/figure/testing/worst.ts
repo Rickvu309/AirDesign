@@ -198,3 +198,18 @@ export const lattice = (rods: number, pipes: number) => ({
     })),
   ],
 })
+
+export const profiles = (count: number) => ({
+  parts: Array.from({ length: count }, (_, at) =>
+    lit(
+      {
+        name: `Fin ${String(at)}`,
+        kind: "turned",
+        at: [0, 0, at * 24],
+        axis: "z",
+        profile: Array.from({ length: 24 }, (_, step) => [step, step % 2 === 0 ? 40 : 20]),
+      },
+      at,
+    ),
+  ),
+})
