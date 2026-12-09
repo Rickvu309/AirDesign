@@ -1,6 +1,6 @@
 import "./test-home.ts"
 import { createCanvas } from "@napi-rs/canvas"
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
 import { runCli } from "./cli.ts"
@@ -71,6 +71,19 @@ const trialFolder = (arms: readonly string[], briefs: readonly string[], runs = 
   const refs = path.join(root, "refs")
   for (const brief of briefs) picture(path.join(refs, `${brief}.png`), 250)
   return { root, folder, refs }
+}
+
+const attemptsOf = (folder: string, arm: string, brief: string, builds: readonly number[]) =>
+  readPlan(folder)
+    .slots.filter((slot) => slot.arm === arm && slot.brief === brief && builds.includes(slot.index))
+    .map((slot) => path.join(folder, "runs", slot.id, "1"))
+
+const losePictures = (folder: string, arm: string, brief: string, builds: readonly number[]) => {
+  for (const attempt of attemptsOf(folder, arm, brief, builds)) rmSync(path.join(attempt, "slide.jpg"))
+}
+
+const loseRuns = (folder: string, arm: string, brief: string, builds: readonly number[]) => {
+  for (const attempt of attemptsOf(folder, arm, brief, builds)) rmSync(attempt, { recursive: true })
 }
 
 type Seen = { readonly call: Call; readonly folder: string; readonly a: Buffer; readonly b: Buffer }
@@ -329,6 +342,54 @@ describe("judge", () => {
     const done = await judge(root, standIn(choose), "trial", "--cap", "25")
     expect(done.out).toContain("change beats main on 1 of 3 briefs; better needs at least 2 of 3, so not shown better")
     expect(await show(root, folder)).toContain("change beats main on 1 of 3 briefs")
+  })
+
+  it("gives a build to the other arm when one arm finished with no picture", async () => {
+    const { root, folder } = trialFolder(["main", "change"], ["column", "table", "waterfall"])
+    losePictures(folder, "change", "table", [1, 2])
+    losePictures(folder, "change", "waterfall", [1, 2, 3])
+    losePictures(folder, "main", "waterfall", [1, 2])
+    const seen: Seen[] = []
+    const done = await judge(
+      root,
+      standIn(() => "second", seen),
+      "trial",
+      "--cap",
+      "25",
+    )
+    expect(new Set(seen.map((each) => each.call.pair))).toEqual(
+      new Set(["column-1", "column-2", "column-3", "table-3"]),
+    )
+    expect(done.out).toContain("change beats main on 1 of 3 briefs; better needs at least 2 of 3, so not shown better")
+  })
+
+  it("counts a reference build as lost when ours finished with no picture", async () => {
+    const { root, folder, refs } = trialFolder(["main"], ["column", "table"])
+    losePictures(folder, "main", "table", [2, 3])
+    await judge(
+      root,
+      standIn(() => "second"),
+      "trial",
+      "--refs",
+      refs,
+      "--cap",
+      "25",
+    )
+    expect(await show(root, folder)).toContain("main picked or tied on 1 of 2 briefs against the references")
+  })
+
+  it("leaves a brief out and names it when one of its builds never finished", async () => {
+    const { root, folder } = trialFolder(["main", "change"], ["column", "table"])
+    loseRuns(folder, "change", "table", [1, 2])
+    const done = await judge(
+      root,
+      standIn(() => "second"),
+      "trial",
+      "--cap",
+      "25",
+    )
+    expect(done.out).toContain("change beats main on 1 of 1 briefs")
+    expect(done.out).toContain("(1 not fully built or judged: table)")
   })
 
   it("refuses references for two arms and wants them for one", async () => {
