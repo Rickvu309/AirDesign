@@ -1,55 +1,65 @@
-import { describe, expect, it } from "vitest"
+import { Worker } from "node:worker_threads"
+import { afterAll, describe, expect, it } from "vitest"
 
 import { blockDefinitions } from "./catalog/index.js"
-import { BlockPropertyError, block, formats, style } from "./index.js"
-import { capsOf } from "./testing/caps.js"
-import { BuildBudgetError, buildSteps } from "./tree/index.js"
-import { stepsOf } from "./tree/testing.js"
 
-const { theme } = style("consulting")!
-const { size } = formats[0]!
-const heldMs = 3_000
-const waitedMs = 15_000
+const waitedMs = 20_000
+const loadMs = 180_000
+const workerFile = new URL("./testing/bound-worker.ts", import.meta.url)
 
-const held = (name: string, what: string, build: () => void) => {
-  const started = performance.now()
-  const before = process.threadCpuUsage()
-  build()
-  const { user, system } = process.threadCpuUsage(before)
-  const ms = Math.round((user + system) / 1000)
-  const waited = Math.round(performance.now() - started)
-  expect(ms, `${name} with ${what} held the thread ${String(ms)} ms`).toBeLessThan(heldMs)
-  expect(waited, `${name} with ${what} took ${String(waited)} ms on the clock`).toBeLessThan(waitedMs)
-}
+type Said = { readonly kind: "start"; readonly what: string } | { readonly kind: "done"; readonly faults: string[] }
 
-const refusalOf = (name: string) => (field: string, value: unknown) => {
-  let said: string | undefined
-  const amount = Array.isArray(value)
-    ? `${String(value.length)} items`
-    : `${String(JSON.stringify(value).length)} bytes`
-  held(name, `${field} at ${amount}`, () => {
-    try {
-      block(name, { [field]: value }, { theme, size })
-    } catch (error) {
-      if (!(error instanceof BlockPropertyError)) said = String(error)
-      else if (!(error instanceof BuildBudgetError) && (error.field.startsWith(field) || error.field === "props"))
-        said = error.message
+let worker: Worker | undefined
+
+const builder = () => (worker ??= new Worker(workerFile))
+
+function boundFaults(name: string): Promise<readonly string[]> {
+  const running = builder()
+  return new Promise((resolve, reject) => {
+    let what = "loading the kit"
+    let timer: NodeJS.Timeout | undefined
+    const wait = (ms: number) => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        finish()
+        worker = undefined
+        void running.terminate()
+        resolve([`${name} with ${what} did not finish in ${String(ms)} ms on the clock`])
+      }, ms)
     }
+    const heard = (said: Said) => {
+      if (said.kind === "start") {
+        what = said.what
+        wait(waitedMs)
+        return
+      }
+      finish()
+      resolve(said.faults)
+    }
+    const failed = (error: Error) => {
+      finish()
+      worker = undefined
+      reject(error)
+    }
+    const finish = () => {
+      clearTimeout(timer)
+      running.off("message", heard)
+      running.off("error", failed)
+    }
+    running.on("message", heard)
+    running.on("error", failed)
+    wait(loadMs)
+    running.postMessage(name)
   })
-  return said
 }
 
-describe("every block builds at the caps of its own props inside the build budget", () => {
+afterAll(async () => {
+  await worker?.terminate()
+})
+
+describe("every block builds at the caps of its own props and texts inside the build budget", () => {
   for (const definition of blockDefinitions.values())
-    it(definition.name, { timeout: 120_000 }, () => {
-      for (const { name, props } of capsOf(definition.props, refusalOf(definition.name))) {
-        let counted: ReturnType<typeof stepsOf> | undefined
-        held(definition.name, name, () => {
-          counted = stepsOf(definition.name, () => block(definition.name, props, { theme, size }))
-        })
-        const { work, refused } = counted!
-        if (refused instanceof BuildBudgetError) expect(refused.message.startsWith(`${definition.name}: `)).toBe(true)
-        else expect(work, `${definition.name} with ${name} took ${String(work)} steps`).toBeLessThan(buildSteps * 0.6)
-      }
+    it(definition.name, { timeout: 600_000 }, async () => {
+      expect(await boundFaults(definition.name)).toEqual([])
     })
 })

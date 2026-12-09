@@ -1,6 +1,6 @@
 import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
-import { asPart, keepNumberUnits, partNamesOf, type PartNode, spendBuild } from "../tree/index.js"
+import { asPart, fixedFacts, keepNumberUnits, partNamesOf, type PartNode, spendBuild } from "../tree/index.js"
 import { deckStyle, newDeckTheme } from "../variables/index.js"
 import { formats, variablesOf } from "../variables/index.js"
 import type { Group, Kit } from "./define-part.js"
@@ -62,7 +62,10 @@ export function partKits({
       seriesKeyEntryWidth(text) {
         return keyEntryWidth(this, text)
       },
-      labelSize: (text, style = "caption", width) => estimateLabel(textFromMarkdown(text, style), theme, width ?? null),
+      labelSize: (text, style = "caption", width) => {
+        spendBuild((text.length + fixedFacts.measureCallChars) * fixedFacts.measureCharSteps)
+        return estimateLabel(textFromMarkdown(text, style), theme, width ?? null)
+      },
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),
       space: (reference) => squeeze[reference.slice(1, -1)] ?? reference,

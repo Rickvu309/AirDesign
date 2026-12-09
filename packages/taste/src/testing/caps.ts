@@ -1,6 +1,7 @@
 import { limits } from "@airdesign/doom"
 
 import type { Schema } from "../tree/index.js"
+import { pathWords, setAt, textLeaves } from "../tree/testing.js"
 
 type Field = Schema[string]
 
@@ -8,6 +9,8 @@ type Value = unknown
 type Props = Readonly<Record<string, Value>>
 
 const word = "Quarterly"
+const wordsOf = (count: number) => Array.from({ length: count }, () => word).join(" ")
+const wordOf = (count: number) => "W".repeat(count)
 
 const labelKey = /^(name|label|title|text|id|key|word|words|term)$/i
 
@@ -87,12 +90,10 @@ const isText = (property: Field) =>
   typeof property.default === "string" && property.options === undefined && property.pictures === undefined
 
 export const longestText = (property: Field): Value | undefined =>
-  isText(property)
-    ? longest(accepted(property), (count) => Array.from({ length: count }, () => word).join(" "), limits.valueBytes)
-    : undefined
+  isText(property) ? longest(accepted(property), wordsOf, limits.valueBytes) : undefined
 
 export const longestWord = (property: Field): Value | undefined =>
-  isText(property) ? longest(accepted(property), (count) => "W".repeat(count), limits.valueBytes) : undefined
+  isText(property) ? longest(accepted(property), wordOf, limits.valueBytes) : undefined
 
 export function largestNumber(property: Field): Value | undefined {
   const fallback = property.default as Value
@@ -114,6 +115,30 @@ const finders = [
   ["at its largest", largestNumber],
 ] as const
 
+function nestedTexts(key: string, property: Field): readonly CapsCase[] {
+  const seen = new Set<string>()
+  return textLeaves(property.default, [key])
+    .filter(({ path }) => path.length > 1)
+    .filter(({ path }) => {
+      const shape = pathWords(path.map((step) => (typeof step === "number" ? 0 : step)))
+      if (seen.has(shape)) return false
+      seen.add(shape)
+      return true
+    })
+    .flatMap(({ path }) =>
+      (
+        [
+          ["at its longest", wordsOf],
+          ["as one long word", wordOf],
+        ] as const
+      ).flatMap(([words, make]) => {
+        const at = (count: number) => setAt(property.default, path.slice(1), make(count))
+        const found = longest((value) => property.accepts(value), at, limits.valueBytes)
+        return found === undefined ? [] : [{ name: `${pathWords(path)} ${words}`, props: { [key]: found } }]
+      }),
+    )
+}
+
 export function capsOf(schema: Schema, refusal?: Refusal): readonly CapsCase[] {
   const entries = Object.entries(schema) as [string, Field][]
   const alone = entries.flatMap(([key, property]) =>
@@ -123,5 +148,6 @@ export function capsOf(schema: Schema, refusal?: Refusal): readonly CapsCase[] {
     }),
   )
   const every = Object.assign({}, ...alone.map(({ props }) => props)) as Props
-  return alone.length < 2 ? alone : [...alone, { name: "every prop at its cap", props: every }]
+  const nested = entries.flatMap(([key, property]) => nestedTexts(key, property))
+  return [...(alone.length < 2 ? alone : [...alone, { name: "every prop at its cap", props: every }]), ...nested]
 }

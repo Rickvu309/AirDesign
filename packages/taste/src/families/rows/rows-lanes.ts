@@ -1,11 +1,11 @@
 import type { Box, Geometry, Point } from "@airdesign/doom"
-import { type Child, drawBlock } from "../../tree/index.js"
+import { type Child, drawBlock, spendBuild } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { protocolWord } from "../labels/index.js"
 import type { RowsInput } from "./rows-layout.js"
 import { reorderable } from "./rows-order.js"
-import { longest, longestWords, twoWords } from "../pipelines/index.js"
+import { twoWords } from "../pipelines/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 export type Channel = NonNullable<Line["channels"]>[number]
@@ -86,29 +86,89 @@ function labelOf(words: string, over: string, width: number, kit: Kit, threeLine
   if (kit.labelSize(`${words} [${over}]`).w <= width) return label
   if (kit.labelSize(words).w <= width) return `${words}\n${protocol}`
   const action = words.split(/\s+/u)
-  const widest = (lines: readonly string[]) => ({
-    label: lines.join("\n"),
-    width: Math.max(...lines.map((line) => kit.labelSize(line).w)),
-  })
-  const two = action
-    .map((_, index) => [action.slice(0, index + 1).join(" "), [...action.slice(index + 1), protocol].join(" ")])
-    .map(widest)
-    .sort((a, b) => a.width - b.width)[0]
-  if (!threeLines || two === undefined || two.width <= width) return two?.label ?? label
-  const three = action
-    .map((_, index) => [action.slice(0, index + 1).join(" "), action.slice(index + 1).join(" "), protocol])
-    .filter((lines) => lines.every(Boolean))
-    .map(widest)
-    .sort((a, b) => a.width - b.width)[0]
-  return three !== undefined && three.width < two.width ? three.label : two.label
+  const measured = (line: (at: number) => string) => {
+    const known = new Map<number, number>()
+    return (at: number) => known.get(at) ?? known.set(at, kit.labelSize(line(at)).w).get(at)!
+  }
+  const head = measured((at) => action.slice(0, at + 1).join(" "))
+  const two = narrowest(
+    action.length,
+    head,
+    measured((at) => [...action.slice(at + 1), protocol].join(" ")),
+  )
+  const twoLabel = `${action.slice(0, two.at + 1).join(" ")}\n${[...action.slice(two.at + 1), protocol].join(" ")}`
+  if (!threeLines || two.width <= width || protocol === "" || action.length < 2) return twoLabel
+  const three = narrowest(
+    action.length - 1,
+    head,
+    measured((at) => action.slice(at + 1).join(" ")),
+    kit.labelSize(protocol).w,
+  )
+  return three.width < two.width
+    ? [action.slice(0, three.at + 1).join(" "), action.slice(three.at + 1).join(" "), protocol].join("\n")
+    : twoLabel
+}
+
+function narrowest(count: number, rising: (at: number) => number, falling: (at: number) => number, floor = 0) {
+  let low = 0
+  let high = count
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2)
+    if (rising(middle) >= falling(middle)) high = middle
+    else low = middle + 1
+  }
+  const at = low === count || (low > 0 && falling(low - 1) <= rising(low)) ? low - 1 : low
+  const wider = Math.max(rising(at), falling(at))
+  if (wider > floor) return { at, width: wider }
+  let first = 0
+  let last = at
+  while (first < last) {
+    const middle = Math.floor((first + last) / 2)
+    if (falling(middle) <= floor) last = middle
+    else first = middle + 1
+  }
+  return { at: first, width: floor }
+}
+
+const labelChars = fixedFacts.linkLabelChars
+
+function mostThatFits(least: number, most: number, fits: (count: number) => boolean) {
+  if (most < least || !fits(least)) return least - 1
+  let held = least
+  let over = most + 1
+  while (over - held > 1) {
+    const middle = Math.floor((held + over) / 2)
+    if (fits(middle)) held = middle
+    else over = middle
+  }
+  return held
+}
+
+function longestHeld(says: string, fits: (words: string) => boolean) {
+  const words = says.split(/\s+/u)
+  let room = 0
+  let length = -1
+  while (room < words.length && length + 1 + words[room]!.length <= labelChars) {
+    length += 1 + words[room]!.length
+    room += 1
+  }
+  const count = mostThatFits(2, room, (count) => fits(words.slice(0, count).join(" ")))
+  return count < 2 ? 0 : words.slice(0, count).join(" ").length
 }
 
 function gutterLimit(name: string, says: string, over: string, laneFor: (what: string, how: string) => unknown) {
-  const fits = (what: string, how: string) => laneFor(what, how) !== undefined
-  const saysRoom = longestWords(says, (words) => fits(words, over))
+  const fits = (what: string, how: string) => over.length <= labelChars && laneFor(what, how) !== undefined
+  const saysRoom = longestHeld(says, (words) => fits(words, over))
   if (saysRoom > 0)
     return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer so its label fits a clear gutter, in two words or more`
-  const overRoom = longest((length) => fits(twoWords, over.slice(0, length).trim()), over.length)
+  const overRoom = Math.max(
+    0,
+    mostThatFits(
+      1,
+      Math.min(over.length, labelChars),
+      (length) => laneFor(twoWords, over.slice(0, length).trim()) !== undefined,
+    ),
+  )
   if (overRoom === over.length)
     return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", so its label fits a clear gutter`
   return overRoom > 0
@@ -246,6 +306,7 @@ function findLane({
       const cross = across(axis)
       if (forward === back && Math.abs(a[cross] - b[cross]) < fixedFacts.connectorTolerance) continue
       const segments = segmentsOf([a, { ...a, [axis]: channel.at }, { ...b, [axis]: channel.at }, b])
+      spendBuild(segments.length * (obstacles.length + used.length * 2))
       if (segments.some((segment) => obstacles.some((box) => touches(segment, box)))) continue
       if (
         used.some(({ segments: other, plate }) =>
@@ -254,7 +315,9 @@ function findLane({
       )
         continue
       for (const { label, words } of sized) {
-        const spot = labelSpots(segments, words, padding, step).find(
+        const spots = labelSpots(segments, words, padding, step)
+        spendBuild(spots.length * (boxes.length + used.length * 2))
+        const spot = spots.find(
           ({ plate }) =>
             boxes.every((box) => !overlaps(box, plate)) &&
             used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
@@ -376,8 +439,9 @@ export function rowsLanes(
         kit,
         obstacles: boxes.filter((box) => box !== from && box !== to),
       })
+    const held = says.trim().length <= labelChars && over.trim().length <= labelChars
     const route =
-      laneFor(says.trim(), over.trim()) ??
+      (held ? laneFor(says.trim(), over.trim()) : undefined) ??
       noRoute(start, end, gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor), cardBoxes, refuse)
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
