@@ -36,6 +36,10 @@ export const latestChecks = (rollup) => {
   )
 }
 
+const family = (name) => name.replace(/ ?\d+\/\d+\)$/, ")").replace(/ \(\)$/, "")
+
+const reasonFor = (expected, name) => expected.get(name) ?? expected.get(family(name))
+
 export const readiness = ({ number, state, head, checks, expected }) => {
   if (state === "MERGED") return { exit: 1, line: `NOT READY ${number} ${head}: merged already, nothing to hand in` }
   if (state === "CLOSED") return { exit: 1, line: `NOT READY ${number} ${head}: closed without merging` }
@@ -50,19 +54,25 @@ export const readiness = ({ number, state, head, checks, expected }) => {
     }
   const red = checks.filter((check) => !fine.has(check.conclusion))
   if (red.length === 0) return { exit: 0, line: `READY ${number} ${head}` }
-  const unexpected = red.filter((check) => !expected.has(check.name))
+  const follows = (check) =>
+    check.name === "ci" && reasonFor(expected, "ci") === undefined && red.some((other) => other.name !== "ci")
+  const unexpected = red.filter((check) => reasonFor(expected, check.name) === undefined && !follows(check))
   if (unexpected.length === 0)
     return {
       exit: 0,
       line: `READY-EXCEPT ${number} ${head} ${red.map((check) => check.name).join(", ")}`,
-      notes: red.map((check) => `  expected red ${check.name}: ${expected.get(check.name)}`),
+      notes: red.map((check) =>
+        follows(check)
+          ? "  ci is red because the expected checks are"
+          : `  expected red ${check.name}: ${reasonFor(expected, check.name)}`,
+      ),
     }
   return { exit: 1, line: `NOT READY ${number} ${head}`, red: unexpected }
 }
 
 const placeOf = (failure) =>
   failure.file === undefined
-    ? (failure.step ?? "its log names no failed test or step")
+    ? failure.step
     : `${failure.file}${failure.line === undefined ? "" : `:${failure.line}`}${failure.name === undefined ? "" : ` › ${failure.name}`}`
 
 export const redLines = ({ red, repository, gh }) =>
@@ -72,6 +82,7 @@ export const redLines = ({ red, repository, gh }) =>
     const read = readJobLog({ repository, job: { id: check.job }, gh })
     if (read.log === undefined) return [`  ${check.name}: ${conclusion}. ${read.warning} Open ${check.url}`]
     const [first] = failuresOf([{ name: check.name, log: read.log }])
+    if (first.file === undefined && first.step === undefined) return [`  ${check.name}: ${conclusion}, ${first.error}`]
     return [
       `  ${check.name}: ${conclusion}, open ${placeOf(first)}`,
       ...(first.error === "" ? [] : [`    ${first.error}`]),
