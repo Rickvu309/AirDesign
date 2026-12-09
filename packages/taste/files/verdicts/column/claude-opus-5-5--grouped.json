@@ -1,7 +1,7 @@
 {
   "block": "column",
   "variant": "grouped",
-  "definition": "sha256:2ea03caefd63fb08c2196a601a972928ec6f1abe430c02faa7ca30fd32e0950c",
+  "definition": "sha256:49801031cc84e0e583a5d0ddd7cb44f2af4baff0b4b7f5572e29f6fdf4f81059",
   "checklist": "sha256:527fee366f3d884d2b11259fc50b6a4cb94c218f8f82518462ef44276369fc56",
   "judge": {
     "vendor": "anthropic",
@@ -9,58 +9,53 @@
   },
   "date": "2026-12-09",
   "images": {
-    "clinical": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
-    "consulting": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
-    "editorial": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
-    "midnight": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
-    "neutral": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
-    "technical": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584"
+    "house": "sha256:89cdeab866b5ae1f8e24bac3f6adbdfc1d266a4fbb4df5b7c95548a807b768d9"
   },
   "answers": {
-    "clinical": {
+    "house": {
       "column-time-or-few": {
         "answer": "yes",
-        "evidence": "Categories are the months Jun, Jul, Aug along the baseline, a short time sequence."
+        "evidence": "Clusters are three summer months, Jun, Jul and Aug, each a short time-period label."
       },
       "column-ranked": {
         "answer": "n/a",
-        "evidence": "No non-period columns: each cluster is a month, Jun, Jul and Aug, set in calendar order."
+        "evidence": "No columns that are not time periods: the three clusters are the months Jun, Jul and Aug in calendar order."
       },
       "column-grouped-time": {
         "answer": "yes",
-        "evidence": "The pair is an actual-versus-prior-year scenario (solid blue 1960 vs outlined 1959), the IBCS exception for grouped columns."
+        "evidence": "The two series are an actual-versus-prior-year scenario pair (solid blue 1960, outlined white 1959), the IBCS exception to the lines rule."
       },
       "column-cluster-spacing": {
         "answer": "yes",
-        "evidence": "The white gap between the Jun and Jul clusters is wider than a single column."
+        "evidence": "The white gap between clusters, e.g. from the 1959 Jun outline to the 1960 Jul column, is wider than a single column's width."
       },
       "column-missing": {
         "answer": "n/a",
-        "evidence": "No missing period: Jun, Jul and Aug each have both a filled 1960 and an outlined 1959 column."
+        "evidence": "No missing period: Jun, Jul and Aug each show both a 1960 and a 1959 column."
       },
       "column-focus": {
         "answer": "n/a",
-        "evidence": "No lone column in its own colour: solid blue marks every 1960 column and white outline every 1959 column."
+        "evidence": "No single column in its own colour: blue fill marks the whole 1960 series and outline marks all 1959 columns."
       },
       "column-context": {
         "answer": "n/a",
-        "evidence": "No target or average in the message: the title compares 1960 with 1959 month by month, e.g. Jun 535 vs 472."
+        "evidence": "No target or average matters to the message: the title compares each month with the prior year, shown by the paired outline columns."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'1960 535' tops the blue Jun column and '1959 472' the outlined one, naming each series; months sit below."
+        "evidence": "Month names sit under each cluster, and the Jun cluster tags its columns '1960' and '1959' next to their values, identifying each series."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Series labels 1960 and 1959 match the years in the title 'from 1959 to 1960'."
+        "evidence": "Series tags '1960' and '1959' are the same years named in the title 'from 1959 to 1960'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Month names, year tags and values above the columns are all horizontal."
+        "evidence": "Month names, year tags and values are all set horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: month axis labels are three-letter Jun, Jul, Aug."
+        "evidence": "No very long category name: categories are three-letter months Jun, Jul, Aug."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
@@ -68,35 +63,31 @@
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'Jun', 'Jul', 'Aug' and black year tags on white meet AA."
+        "evidence": "Grey month names and black year tags on white read clearly."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: values like 622 and 548 sit above vertical columns."
+        "evidence": "No horizontal bars: values sit above vertical columns."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Positive values 535, 472, 622, 548, 606, 559 are each placed just above their column tops."
+        "evidence": "Every value is positive and sits above its column top, e.g. 622 over the Jul 1960 column and 548 over its 1959 outline."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: only the two level columns per month, e.g. Jul 622 solid and 548 outlined."
+        "evidence": "No variance marks: each month pairs a solid blue 1960 column with an outlined 1959 column, e.g. 622 beside 548 in Jul."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: six vertical columns in three month clusters."
+        "evidence": "No line chart: grouped columns with every value printed."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: every column rises from the baseline, with heights labelled 472 to 622."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: passenger figures are in thousands, like 535 and 606."
+        "evidence": "No negative values: all six figures lie between 472 and 622."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black value numerals such as 622 sit on white above the columns, high contrast."
+        "evidence": "All value labels are black text on white above the columns."
       },
       "header-present": {
         "answer": "yes",
@@ -104,871 +95,211 @@
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states travel rose every month; each blue 1960 column is taller than its 1959 outline."
+        "evidence": "Title states every summer month rose; each blue 1960 column is taller than its outlined 1959 partner (535>472, 622>548, 606>559)."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Headline has eleven words."
+        "evidence": "Title has 11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Title leads with 'Summer air travel rose', the key finding."
+        "evidence": "Title starts with 'Summer air travel rose', the key information."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (international airline passengers, thousands), coverage (international) and time (June to August 1960)."
+        "evidence": "Subtitle names measure (international airline passengers, thousands), period (June to August 1960) and comparison (actual versus prior year)."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure with unit (passengers, thousands), period (June–August 1960) and scenario (actual versus prior year)."
+        "evidence": "Header gives subject (international airline passengers), unit (thousands), period (June-August 1960) and scenarios (actual versus prior year)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The 'Summer air travel rose' headline is bold near-black on white; grey subtitle is legible."
+        "evidence": "Dark bold title and grey subtitle on white are both clearly readable."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Cites Box, Jenkins and Reinsel's AirPassengers series in R datasets."
+        "evidence": "Source cites 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
       },
       "source-line-below": {
         "answer": "yes",
-        "evidence": "Source line sits directly below the month labels."
+        "evidence": "Source line sits directly beneath the Jun/Jul/Aug axis labels."
       },
       "source-line-left-aligned": {
         "answer": "yes",
-        "evidence": "The 'Source: Box, Jenkins' line starts at the title's left margin."
+        "evidence": "Source is flush with the left edge of the title and baseline."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'Source: Box, Jenkins and Reinsel' text on white is readable."
-      }
-    },
-    "consulting": {
-      "column-time-or-few": {
-        "answer": "yes",
-        "evidence": "The x-axis holds three summer months, time periods with short names."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "No non-period columns: categories are the consecutive months Jun to Aug, kept in time order."
-      },
-      "column-grouped-time": {
-        "answer": "yes",
-        "evidence": "Subtitle frames it as 'actual versus prior year', an IBCS scenario pair drawn as solid and hollow columns."
-      },
-      "column-cluster-spacing": {
-        "answer": "yes",
-        "evidence": "Space separating the Jul and Aug clusters is clearly wider than one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: all three months carry two columns, Jul showing 622 and 548."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No single column in its own colour: the blue fill repeats on the Jun, Jul and Aug 1960 columns."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average matters here: the headline is a year-on-year rise shown by paired columns, Aug 606 vs 559."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The first cluster tags its columns '1960' and '1959', and month names under each pair identify the period."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Year labels repeat the headline's '1959 to 1960' wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label, from '1959 472' to 'Aug', reads left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the grey labels under the clusters read just 'Jun', 'Jul' and 'Aug'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: this is a vertical column chart with month labels under each cluster."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark-grey month names under the baseline read clearly on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the chart is three clusters of vertical columns with labels above."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Outside labels sit above the column tops, e.g. 622 over July's blue column; all positive."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: July shows a 622 actual column and a 548 prior-year outline, with no delta drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: paired solid-blue and outlined columns for each month."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: July's columns read 622 and 548, both rising from the baseline."
+        "evidence": "Medium grey source text on white is legible."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value label longer than three digits: July's figures 622 and 548 are already in thousands."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value '548' in black above the hollow July column is crisp on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold headline about summer air travel tops the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline gives the result, a rise in every month, confirmed by 535>472, 622>548, 606>559."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "'Summer air travel rose in every month from 1959 to 1960' is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject and verb 'Summer air travel rose' come first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'International airline passengers, June to August 1960, actual versus prior year, thousands' sets measure, scope and time."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reader can identify international airline passengers in thousands, June–August 1960, actual vs prior year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heavy dark 'Summer air travel' title on white is clearly above AA."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names the specific AirPassengers series by Box, Jenkins and Reinsel."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Attribution appears immediately beneath the Jun/Jul/Aug axis labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The AirPassengers source begins at the left text margin with the subtitle."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Medium-grey 'AirPassengers series (R datasets)' line on white is legible."
-      }
-    },
-    "editorial": {
-      "column-time-or-few": {
-        "answer": "yes",
-        "evidence": "Clusters are labelled by month (Jun, Jul, Aug), so categories are time periods."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "No non-period columns: the three clusters are months running June to August left to right."
-      },
-      "column-grouped-time": {
-        "answer": "yes",
-        "evidence": "Columns pair 1960 actual with 1959 prior year, the IBCS scenario-pair exception, shown filled vs outlined."
-      },
-      "column-cluster-spacing": {
-        "answer": "yes",
-        "evidence": "Gaps between month clusters are roughly a column wide or more, wider than one column."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: the axis shows Jun, Jul and Aug in a row, and the August slot holds a blue 606 column and an outlined 559 column."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No standalone highlighted column: the blue fill is the 1960 series in all three months."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average in the message: the exhibit shows only 1960 and 1959 monthly columns, Jun 535 and 472."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Series names on the Jun pair plus month names below identify every column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'1960' and '1959' are the same year terms as the headline uses."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All chart text, including '1960 535', is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: month labels Jun, Jul, Aug are three letters each."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars with side labels: vertical columns carry their month names centred beneath."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey month text and black '1960'/'1959' tags on white both pass AA."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: values sit on top of vertical columns, e.g. 606 above August."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Values outside the columns are above the tops, as positive values should be (606, 559)."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: August carries level values 606 and 559 on plain columns."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the exhibit draws grouped columns in blue and white outline."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: August's 606 and 559 columns stand above a single baseline."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: August reads 606 over the blue column and 559 over the outline."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black '606' and '559' above the August pair read easily on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title line above the subtitle identifies the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the main finding, a rise in every summer month, seen in each taller blue column."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven-word headline, under the 15 limit."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Finding leads; the years 'from 1959 to 1960' close the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle covers the measure (airline passengers, thousands), international scope and June–August 1960."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Measure with unit (thousands of passengers), period and actual-vs-prior-year scenario are given."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark 'Summer air travel rose…' headline and grey passenger subtitle on plain white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Attribution names Box, Jenkins and Reinsel and the AirPassengers dataset."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Source sits below the month axis, under the chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "'Source: Box, Jenkins…' is left-aligned with the title block."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey Box–Jenkins source type contrasts adequately with white."
-      }
-    },
-    "midnight": {
-      "column-time-or-few": {
-        "answer": "yes",
-        "evidence": "Only three categories, each a month (Jun/Jul/Aug), suitable for columns."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "No non-period columns: June, July, August are periods in natural order."
-      },
-      "column-grouped-time": {
-        "answer": "yes",
-        "evidence": "Grouped columns compare actual 1960 (blue) with prior-year 1959 (outline), the IBCS scenario-pair exception."
-      },
-      "column-cluster-spacing": {
-        "answer": "yes",
-        "evidence": "Clear whitespace wider than a column separates the June pair from the July pair."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: the June pair 535/472 is followed by July and August pairs."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No column singled out by colour: the royal-blue fill appears on all three 1960 columns (535, 622, 606), each beside a hollow 1959 column."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average that matters: message is the 1960-over-1959 rise, e.g. July 622 vs 548."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'1959' printed above the outlined Jun column and '1960' above the blue one name the series."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Year labels reuse the title's 1959 and 1960."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text throughout the plot is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: 'Jul' is typical of the three-letter month labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: month labels centred under column clusters along a baseline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey 'Jul' and black '1959' tag on the white field are comfortably legible."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: vertical columns with numbers above, June at 535 and 472."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Labels like 535 and 472 sit above the June column tops; there are no negatives."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: June shows two level columns labelled 535 and 472."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: columns rise from a grey baseline in three pairs."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the June columns 535 and 472 rise above the baseline."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the passenger values above the columns, 535 for June 1960 and 472 for June 1959, are in thousands."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black '535' above the June blue column is high contrast on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The chart carries a clear bold title above the columns."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "'Summer air travel rose in every month' matches each 1960 column exceeding 1959."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline word count is 11."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "First words 'Summer air travel rose' carry the key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names international airline passengers, June to August 1960, in thousands."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Measure (passengers, thousands), period (Jun–Aug 1960) and scenario (actual vs prior year) identifiable."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold dark air-travel headline on the white background, high contrast."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Specific dataset: AirPassengers series in R datasets."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Placed directly beneath the chart's month labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The Box, Jenkins and Reinsel source starts flush left under the 'Summer air travel' title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey AirPassengers source text against white is clear enough to read."
-      }
-    },
-    "neutral": {
-      "column-time-or-few": {
-        "answer": "yes",
-        "evidence": "Category axis lists months, so columns represent time periods."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "No non-period columns: clusters are the months Jun, Jul, Aug in sequence."
-      },
-      "column-grouped-time": {
-        "answer": "yes",
-        "evidence": "Two series form an actual (1960, filled) versus prior-year (1959, outlined) IBCS pair, the allowed exception."
-      },
-      "column-cluster-spacing": {
-        "answer": "yes",
-        "evidence": "Inter-cluster gaps are visibly larger than the column width."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: June, July and August each have a solid blue column beside a white outlined one, with labels 472 to 622."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No lone coloured column: blue is the 1960 series colour across all three clusters."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average in the message: the exhibit compares actual to prior-year columns, e.g. 606 vs 559 in Aug."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Direct year tags on the June pair name the series, and month names align with clusters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'1960' echoes the title's end year and '1959' its start year."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text for months, year tags and values."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: every month label fits as a short abbreviation."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: categories are labelled beneath vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey 'Aug' and other month labels are dark enough on white to pass AA."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: values sit above columns, e.g. 559 over the August outline."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Values above the columns are on top, consistent with positive passenger counts."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the columns show passenger levels, and no change bars are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: three pairs of tall columns, a blue 1960 one and a hollow 1959 one, stand on a grey baseline."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six columns stand above the axis, the smallest labelled 472."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the outlined 1959 columns read 472, 548 and 559."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black '559' and '606' over the August columns contrast strongly with white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Identifiable bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline is a finding (travel rose every month), not a topic."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words, within 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Begins with the main claim about summer air travel rising."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle supplies measure (passengers, thousands), international coverage and June–August 1960."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Unit 'thousands', period 'June to August 1960' and scenario 'actual versus prior year' present."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The summer-travel title and the 'International airline passengers' subtitle contrast well with white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Attribution identifies the Box, Jenkins and Reinsel AirPassengers series."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Source is under the chart, after the month axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source line shares the left margin of the 'Summer air travel' title and subtitle."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The grey 'Source: Box, Jenkins and Reinsel' text is legible on white."
-      }
-    },
-    "technical": {
-      "column-time-or-few": {
-        "answer": "yes",
-        "evidence": "Categories are periods: three months from June to August."
-      },
-      "column-ranked": {
-        "answer": "n/a",
-        "evidence": "No non-period columns: the x-axis is the month sequence Jun–Jul–Aug."
-      },
-      "column-grouped-time": {
-        "answer": "yes",
-        "evidence": "An IBCS actual-vs-prior-year pair: filled 1960 next to hollow 1959 each month, the stated exception."
-      },
-      "column-cluster-spacing": {
-        "answer": "yes",
-        "evidence": "Whitespace between clusters exceeds one column's width throughout."
-      },
-      "column-missing": {
-        "answer": "n/a",
-        "evidence": "No missing period: Jun, Jul and Aug clusters all present with two columns each."
-      },
-      "column-focus": {
-        "answer": "n/a",
-        "evidence": "No single column in its own colour: three solid-blue 1960 columns and three outlined 1959 columns."
-      },
-      "column-context": {
-        "answer": "n/a",
-        "evidence": "No target or average needed: the message is month-by-month growth, Jun 535 against 472."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each month name is centred under its pair; year tags on the first pair name the series."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain year labels match the '1959 to 1960' phrase in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label in the plot area is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the three month labels are each three characters."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the categories run along a horizontal baseline under columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey 'Jun' and black '1960' tag reach AA against the white page."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: values are placed above vertical columns, e.g. 622."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Exterior labels sit above each column end, all positive values."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the chart draws a blue actual column and an outlined prior-year column per month, labelled with levels such as 606 and 559."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: six columns in three month groups."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the six columns grow upward from one baseline, the tallest labelled 622."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value label longer than three digits: the blue 1960 columns are labelled 535, 622 and 606."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black '472' above the hollow June column stands out on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is a bold, identifiable headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title's claim is supported by every blue column outranking its outlined partner."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title length: eleven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key information 'Summer air travel rose' is placed first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Measure, coverage and period are all in the passenger subtitle under the title."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Reader can tell measure (passengers, thousands), period (Jun–Aug 1960) and scenario (actual vs PY)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The 1959-to-1960 headline is dark navy-black bold on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source line points to AirPassengers in R datasets, a specific dataset."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Attribution line is right below the month labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left-aligned AirPassengers source line, same x as the headline."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey '(R datasets)' source text on white has adequate contrast."
+        "evidence": "No value labels longer than three digits: each month pairs a solid blue 1960 column and an outlined 1959 column labelled 535/472, 622/548 and 606/559, with the years written only beside the June pair and the subtitle giving thousands."
       }
     }
   },
   "history": [
     {
-      "definition": "sha256:e43b2799dc8bdcd21ada79a798273f9c2e50a69442392ce28059839fb0b67478",
+      "definition": "sha256:0d4a7777f3c1c2aa0d1a66397c5a1dcb86a8579bcebcfecdaedfd824fbf0793b",
       "checklist": "sha256:527fee366f3d884d2b11259fc50b6a4cb94c218f8f82518462ef44276369fc56",
       "images": {
-        "consulting": "sha256:9bdba311c90c9b9950446d64a583c6b1ca92918fe09814f9a00cfe54b4c2addc",
-        "editorial": "sha256:9f14777b4523d9bfad6d3f4a5aa0a737123bc0bf845af16156b33ec0701f1ca9",
-        "midnight": "sha256:8980a2f4ba776c8ef73aa33634cb54b50814a503fe39fe4eaea8708d94f17222",
-        "neutral": "sha256:e2cb0e1cee9b30a111097511116838f2ec58c39d3f3b97651ae72e9f5b82432d",
-        "technical": "sha256:dc6f4a91106f859481abdb1ecb7a32299d364fdb184eae07ac63b19b802df200",
-        "clinical": "sha256:874a2c22ff9231526b22dd876619593960d54c93a26f3ccfd1b5c878bc76ee73"
+        "house": "sha256:6f67078466dd62ea76c7f7a5964837178977e59399e47eb7bdfb5616a0972553"
       },
-      "date": "2026-12-03",
+      "date": "2026-12-09",
       "answers": {
-        "clinical": {
-          "column-missing": {
-            "answer": "n/a",
-            "evidence": "No missing period: dark navy 1960 and outlined 1959 columns for all of Jun, Jul, Aug."
+        "house": {
+          "column-time-or-few": {
+            "answer": "yes",
+            "evidence": "Categories are three months: Jun, Jul, Aug."
           },
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No very long category name: labels Jun, Jul, Aug set in narrow sans."
-          },
-          "value-label-variance": {
-            "answer": "n/a",
-            "evidence": "No variance marks: each month has only a dark navy 1960 column and a black-outlined 1959 column, e.g. Jul 622 beside 548."
-          },
-          "value-label-selective-line": {
-            "answer": "n/a",
-            "evidence": "No line chart: grouped vertical columns with labels over each column."
-          },
-          "value-label-negative-format": {
-            "answer": "n/a",
-            "evidence": "No negative values: every column rises from the baseline; the shortest is the outlined June 1959 column at 472."
-          }
-        },
-        "consulting": {
           "column-ranked": {
             "answer": "n/a",
-            "evidence": "Columns are time periods: Jun, Jul, Aug month groups in calendar order, royal blue 1960 vs outlined 1959."
+            "evidence": "No non-period columns: every cluster is a summer month, Jun, Jul and Aug, each holding a navy 1960 and an outlined 1959 column."
+          },
+          "column-grouped-time": {
+            "answer": "yes",
+            "evidence": "The two series are an IBCS actual-vs-prior-year pair: solid navy 1960 actual beside outlined 1959 prior year."
+          },
+          "column-cluster-spacing": {
+            "answer": "yes",
+            "evidence": "White space between the Jun, Jul and Aug clusters is wider than one column's width."
           },
           "column-missing": {
             "answer": "n/a",
-            "evidence": "No missing period: Jun, Jul and Aug each show both a 1960 and a 1959 column."
+            "evidence": "No missing period: Jun, Jul and Aug each have both 1960 and 1959 columns."
           },
           "column-focus": {
             "answer": "n/a",
-            "evidence": "No single column in its own colour: all three 1960 columns are royal blue, all 1959 columns are white outlines."
+            "evidence": "No single column in its own colour: every month pairs a navy 1960 column with a white outlined 1959 column."
           },
           "column-context": {
             "answer": "n/a",
-            "evidence": "No target or average in the message: the title compares 1960 to 1959 by month, shown as paired columns."
+            "evidence": "No target or average in the message: the comparison is 1960 vs 1959 columns per month."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "First cluster labels '1960 535' and '1959 472' name each series; months sit under clusters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Series names '1960' and '1959' match the title 'from 1959 to 1960'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Month names, series names and values are horizontal."
           },
           "label-long-category": {
             "answer": "n/a",
-            "evidence": "No very long category name: the x-axis carries Jun, Jul and Aug, each centred under a royal blue and outlined column pair."
+            "evidence": "No very long category name: the three clusters are labelled only Jun, Jul and Aug beneath the paired navy and outlined columns."
           },
           "label-bar-category-alignment": {
             "answer": "n/a",
-            "evidence": "No horizontal bars: vertical columns with month labels centred below the baseline."
+            "evidence": "No category labels beside horizontal bars: month names sit centred under vertical column pairs for 1960 and 1959."
           },
-          "value-label-negative-format": {
-            "answer": "n/a",
-            "evidence": "No negative values: all six columns stand above the axis, from the outlined Jun 1959 at 472 to the royal blue Jul at 622."
-          }
-        },
-        "editorial": {
-          "column-ranked": {
-            "answer": "n/a",
-            "evidence": "Columns are periods: months Jun to Aug in calendar order with brown 1960 and outlined 1959 columns."
-          },
-          "column-missing": {
-            "answer": "n/a",
-            "evidence": "No missing period: all three summer months carry two columns, e.g. Jul 622 and 548."
-          },
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No very long category name: three-letter month labels under a thin grey baseline."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: tall vertical columns on a cream page, labels below each pair."
-          },
-          "value-label-selective-line": {
-            "answer": "n/a",
-            "evidence": "No line chart: grouped columns only, value labels above each column."
-          },
-          "value-label-negative-format": {
-            "answer": "n/a",
-            "evidence": "No negative values: brown 1960 columns read 535, 622, 606 and outlined 1959 columns 472, 548, 559, all above the baseline."
-          }
-        },
-        "midnight": {
-          "column-ranked": {
-            "answer": "n/a",
-            "evidence": "Columns are time periods: Jun, Jul, Aug left to right, light periwinkle 1960 beside white-outlined 1959."
-          },
-          "column-missing": {
-            "answer": "n/a",
-            "evidence": "No missing period: three month pairs present, Jun 535/472 through Aug 606/559."
-          },
-          "column-focus": {
-            "answer": "n/a",
-            "evidence": "No single column in its own colour: every 1960 column is the same periwinkle fill on the dark slide."
-          },
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No very long category name: grey three-letter months sit below the light baseline on the navy background, centred under each pair."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: vertical columns rise from a grey baseline on navy."
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Month and series labels are dark on white."
           },
           "value-label-exterior-bar": {
             "answer": "n/a",
-            "evidence": "No horizontal bars: labels sit above vertical column tops, e.g. 606 over the Aug 1960 column."
+            "evidence": "No horizontal bars: values sit over vertical columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All positive values printed above column tops: 535, 472, 622, 548, 606, 559."
           },
           "value-label-variance": {
             "answer": "n/a",
-            "evidence": "No variance marks: Aug pairs a periwinkle 606 column with a white-outlined 559 column, with nothing drawn between them."
+            "evidence": "No variance marks: each month shows only a solid navy 1960 column and a white outlined 1959 column, with no delta bar or +/- label."
           },
           "value-label-selective-line": {
             "answer": "n/a",
-            "evidence": "No line chart: six columns in three pairs, no points or line."
+            "evidence": "Not a line chart: six columns in three month clusters, all six carrying a value label above them."
           },
           "value-label-negative-format": {
             "answer": "n/a",
-            "evidence": "No negative values: on the dark slide the periwinkle Jul column at 622 is tallest and nothing drops below the grey baseline."
+            "evidence": "No negative values: the six columns run from the 1959 June outline at 472 to the 1960 July navy column at 622."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No labels longer than three digits: thousands rounded to e.g. 622."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values are black text on white above columns."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Summer air travel rose in every month from 1959 to 1960'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Navy 1960 column is taller than the 1959 outline in each of Jun, Jul, Aug."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline has 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens 'Summer air travel rose', the key finding first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: international airline passengers, June to August 1960, actual vs prior year, thousands."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Header names measure (international airline passengers, thousands), period (June-August 1960) and scenario (actual versus prior year)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Summer air travel rose in every month from 1959 to 1960' is bold near-black on white; the actual-versus-prior-year subtitle is readable dark grey."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source: 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source line directly below the Jun/Jul/Aug axis labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source starts at the title's left margin."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Below the three month clusters, the AirPassengers source is set in dark grey on white with AA contrast."
           }
-        },
-        "neutral": {
-          "column-ranked": {
-            "answer": "n/a",
-            "evidence": "Columns are periods: navy 1960 and outlined 1959 columns grouped by Jun, Jul, Aug in month order."
-          },
-          "column-missing": {
-            "answer": "n/a",
-            "evidence": "No missing period: each of the three months shows two columns with labels."
-          },
-          "column-context": {
-            "answer": "n/a",
-            "evidence": "No target or average matters: the message is month-by-month growth vs prior year, shown by outlined 1959 columns."
-          },
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No very long category name: Jun, Jul and Aug are printed in grey below a long baseline spanning the white slide."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: vertical navy and white columns on a white slide."
-          },
-          "value-label-exterior-bar": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: values like 559 are printed above the Aug outline column top."
-          },
-          "value-label-negative-format": {
-            "answer": "n/a",
-            "evidence": "No negative values: lowest label is 472 on the June 1959 outline column."
-          }
-        },
-        "technical": {
-          "column-ranked": {
-            "answer": "n/a",
-            "evidence": "Columns are time periods: Jun, Jul, Aug in sequence, dark navy actuals with outlined prior year."
-          },
-          "column-missing": {
-            "answer": "n/a",
-            "evidence": "No missing period: June through August all present with paired columns on the baseline."
-          },
-          "label-long-category": {
-            "answer": "n/a",
-            "evidence": "No very long category name: the month ticks Jun, Jul, Aug sit under a thin rule beneath dark navy and outlined columns."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: vertical columns on a pale blue-white page with centred month labels."
-          },
-          "value-label-exterior-bar": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: 622 sits above the July navy column, not beside a bar end."
-          },
-          "value-label-variance": {
-            "answer": "n/a",
-            "evidence": "No variance marks: June has a navy column labelled 1960 535 next to an outlined column labelled 1959 472, only absolute heights."
-          },
-          "value-label-selective-line": {
-            "answer": "n/a",
-            "evidence": "No line chart: three month groups of filled navy and hollow outlined columns on a pale grey-blue background."
-          },
-          "value-label-negative-format": {
-            "answer": "n/a",
-            "evidence": "No negative values: June labels read 1960 535 and 1959 472, both positive."
+        }
+      }
+    },
+    {
+      "definition": "sha256:49801031cc84e0e583a5d0ddd7cb44f2af4baff0b4b7f5572e29f6fdf4f81059",
+      "checklist": "sha256:527fee366f3d884d2b11259fc50b6a4cb94c218f8f82518462ef44276369fc56",
+      "images": {
+        "house": "sha256:89cdeab866b5ae1f8e24bac3f6adbdfc1d266a4fbb4df5b7c95548a807b768d9"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Passenger counts are expressed in thousands per the subtitle and printed as three digits, e.g. 535 and 559."
           }
         }
       }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:72f6d4d4ab47e22a0d20b0006d80ed1794017b471a6a54119a87c433024b6584",
+      "freshHash": "sha256:89cdeab866b5ae1f8e24bac3f6adbdfc1d266a4fbb4df5b7c95548a807b768d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
 }
