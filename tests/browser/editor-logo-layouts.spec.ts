@@ -3,7 +3,7 @@ import { expect } from "@playwright/test"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
-import { openEditor, serveOriginals } from "./editor-deck"
+import { landProps, openEditor, serveOriginals } from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import { assetOf, pictures, stored } from "./logo-pictures"
 
@@ -30,18 +30,21 @@ for (const [layout, style] of Object.entries(layouts) as [keyof typeof layouts, 
       const blocks = await stack.toolBlocks("airdesign_execute", { deck: opened.deck, script }, opened.cookie)
       return JSON.parse(blocks.find((block) => block.type === "text")?.text ?? "{}") as Record<string, unknown>
     }
-    expect(
-      await execute(
-        `variables({ style: "${style}" }); remove({ targets: get({ target: "${opened.slide}" }).children })`,
-      ),
-    ).toMatchObject({ ok: true })
+    const theme = taste.style(style)!.theme
+    const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+    const saved = doom.readFold(
+      (await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold,
+    )
+    await landProps(stack, opened, doom.deckOf(saved!).id, { theme })
+    expect(await execute(`remove({ targets: get({ target: "${opened.slide}" }).children })`)).toMatchObject({
+      ok: true,
+    })
     const built = await execute(`${logoScripts[layout](opened.slide)}\nlogos`)
     expect(built).toMatchObject({ ok: true })
     const ids = built.result as readonly string[]
     await expect(pictures(page)).toHaveCount(ids.length)
 
     const slide = (await page.locator("[data-slide-box]").first().boundingBox())!
-    const theme = taste.style(style)!.theme
     const boxes = []
     for (const id of ids) {
       const shown = (await page.locator(`[data-slide-box] [data-node="${id}"]`).boundingBox())!

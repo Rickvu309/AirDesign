@@ -10,7 +10,7 @@ import { linkCopy } from "../../apps/web/src/copy/link-copy"
 import { selectionColorsCopy } from "../../apps/web/src/copy/selection-colors-copy"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy"
 import { test } from "./api-stack"
-import { hexes, neutralColorNames } from "./editor-design-art"
+import { hexes, newDeckColorNames } from "./editor-design-art"
 import { accent, clickSlide, landNodes, openEditor, savedNode, selectedIds, spot, type Opened } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -117,7 +117,7 @@ test("with nothing selected the slide panel shows the theme, background and sele
   await background.getByRole("button", { name: fillWords.solid, exact: true }).click()
   await expect.poll(async () => (await saved(stack, opened, opened.slide)).fills?.[0]?.kind).toBe("solid")
   await background.getByRole("button", { name: /^Background color/ }).click()
-  await page.getByRole("button", { name: neutralColorNames.accent3, exact: true }).first().click()
+  await page.getByRole("button", { name: newDeckColorNames.accent3, exact: true }).first().click()
   await page.keyboard.press("Escape")
   await expect
     .poll(async () => (await saved(stack, opened, opened.slide)).fills?.[0]?.color)
@@ -158,7 +158,7 @@ test("a text layer shows the old Text section and each control writes its spans,
   await expect.poll(async () => (await read()).paras[0]?.list).toBe("bullet")
 
   await section(page, fillCopy.section).getByRole("button", { name: /Text/ }).click()
-  await page.getByRole("button", { name: neutralColorNames.accent2, exact: true }).first().click()
+  await page.getByRole("button", { name: newDeckColorNames.accent2, exact: true }).first().click()
   await page.keyboard.press("Escape")
   await expect.poll(async () => (await read()).spans[0]?.color).toEqual({ var: "accent2" })
 
@@ -207,7 +207,7 @@ test("a shape shows fill and border, paints before the server answers, and saves
   const colors = section(page, selectionColorsCopy.section)
   await expect(colors.locator("[data-selection-colors] > div")).toHaveCount(1)
   await colors.locator("[data-selection-colors] > div").first().getByRole("button").first().click()
-  await page.getByRole("button", { name: neutralColorNames.accent4, exact: true }).first().click()
+  await page.getByRole("button", { name: newDeckColorNames.accent4, exact: true }).first().click()
   await page.keyboard.press("Escape")
   await expect.poll(async () => (await read()).strokes[0].color).toEqual({ var: "accent4" })
 

@@ -7,7 +7,7 @@ import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-cont
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
-test("Japanese and Korean typed in Inter use served script faces in the canvas, filmstrip and PDF", async ({
+test("Japanese and Korean typed in a new deck use served script faces in the canvas, filmstrip and PDF", async ({
   page,
   context,
   stack,

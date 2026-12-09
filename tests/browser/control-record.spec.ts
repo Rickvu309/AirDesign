@@ -4,7 +4,7 @@ import { fillCopy, fillWords } from "../../apps/web/src/copy/fill-copy"
 import { test } from "./api-stack"
 import { pickColor, shownColor } from "./design-panel"
 import { spot } from "./editor-deck"
-import { neutralColorNames } from "./editor-design-art"
+import { newDeckColorNames } from "./editor-design-art"
 import { designDoom, pick, saved, section, undoOnStage } from "./editor-design"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -41,13 +41,13 @@ test("a record changes one field of a gradient stop, keeps its other fields and 
   const fill = section(page, fillCopy.section)
   const stop = (at: number) => fill.getByRole("group", { name: designCopy.stop(at), exact: true })
   const color = (at: number) => stop(at).getByRole("group", { name: fillWords.color ?? "", exact: true })
-  await expect(shownColor(color(1))).toHaveText(neutralColorNames.accent1)
-  await pickColor(page, color(2), neutralColorNames.accent2)
+  await expect(shownColor(color(1))).toHaveText(newDeckColorNames.accent1)
+  await pickColor(page, color(2), newDeckColorNames.accent2)
   await expect.poll(stops).toEqual([
     { at: 0, color: { var: "accent1" } },
     { at: 1, color: { var: "accent2" } },
   ])
-  await expect(shownColor(color(1))).toHaveText(neutralColorNames.accent1)
+  await expect(shownColor(color(1))).toHaveText(newDeckColorNames.accent1)
   await expect(stop(2).getByRole("textbox", { name: fillWords.pos ?? "", exact: true })).toHaveValue("100")
   await undoOnStage(page)
   await expect.poll(stops).toEqual([

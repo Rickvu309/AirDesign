@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { pickerSwatches } from "@/design/color-choices"
 import { paletteOf } from "./design-panel/index"
+import { newDeckColorNames } from "./testing/new-deck-color-names"
 import { testTheme } from "@airdesign/doom/testing"
 
 const swatchesOf = (theme: doom.Theme) => pickerSwatches(paletteOf(doom.emptyDoom, theme).templateColors)
@@ -28,18 +29,6 @@ describe("a new deck's colour names", () => {
   it("are the names a new deck's panel shows", () => {
     const theme = newDeckTheme
     const names = Object.fromEntries(swatchesOf(theme).map((swatch) => [swatch.var, swatch.name]))
-    expect(names).toEqual({
-      text: "Dark blue 2",
-      background: "White",
-      text2: "Dark teal",
-      background2: "White 2",
-      accent1: "Blue 2",
-      accent2: "Dark blue",
-      accent3: "Blue",
-      accent4: "Dark teal 2",
-      accent5: "Dark teal 3",
-      accent6: "Dark red",
-      link: "Blue 3",
-    })
+    expect(names).toEqual(newDeckColorNames)
   })
 })

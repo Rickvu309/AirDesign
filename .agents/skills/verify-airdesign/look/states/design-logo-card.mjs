@@ -1,17 +1,13 @@
 import { expect } from "@playwright/test"
 import { slowPaint, slidePoint } from "../doom-deck.mjs"
-import { designing, element } from "../doom-design.mjs"
+import { designing, element, storeRetiredTheme } from "../doom-design.mjs"
 import { logoMarkup } from "./design-logo-pasted.mjs"
 
 async function drive(kit) {
   const { page } = kit
-  await designing(kit)
-  const theme = page.getByRole("combobox", { name: /^Change theme/ })
-  await theme.press("Enter")
-  await page.keyboard.type("Midnight")
-  await expect(page.getByRole("option", { name: "Midnight", exact: true })).toBeFocused(slowPaint)
-  await page.keyboard.press("Enter")
-  await expect(theme.getByText("Midnight", { exact: true })).toBeVisible(slowPaint)
+  const opened = await designing(kit)
+  await storeRetiredTheme(kit, opened, "midnight")
+  await expect(page.locator("[data-theme-row]").getByText("Midnight", { exact: true })).toBeVisible(slowPaint)
   const point = await slidePoint(page, 960, 760)
   await page.evaluate(
     async ([markup, point]) => {

@@ -16,7 +16,7 @@ import {
   spot,
   type Opened,
 } from "./editor-deck"
-import { neutralColorNames } from "./editor-design-art"
+import { newDeckColorNames } from "./editor-design-art"
 import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import { covers } from "./gesture"
 import { drop, figmaCopy, pick, pictureIds, pictures, ratioOf } from "./logo-pictures"
@@ -94,7 +94,7 @@ test("a logo recolored from the design panel paints in a template colour, and it
   const [logo] = await pictureIds(page)
   if (logo === undefined) throw new Error("no logo")
   await expect.poll(async () => (await savedNode(stack, opened, logo))?.type).toBe("shape")
-  await recolorFromPanel(page, neutralColorNames.text2)
+  await recolorFromPanel(page, newDeckColorNames.text2)
   const text2 = rgbOf(doom.deckOf(await savedFold(stack, opened)).theme.colors.text2)
   await expect.poll(() => recolorShown(page, logo)).toBe(text2)
   await expect.poll(() => recolorOf(stack, opened, logo)).toEqual({ var: "text2" })
@@ -241,16 +241,12 @@ for (const name of ["consulting", "midnight"] as const)
         .poll(async () => (await page.locator(`[data-slide-box] [data-node="${id}"]`).boundingBox())?.width ?? 0)
         .toBeGreaterThan(200)
       await selectAt(page, stack, opened, id)
-      await recolorFromPanel(page, neutralColorNames.text)
+      await recolorFromPanel(page, newDeckColorNames.text)
       await expect.poll(() => recolorOf(stack, opened, id)).toEqual({ var: "text" })
     }
     await page.keyboard.press("Escape")
     const theme = style(name)!.theme
-    const chooser = page.getByRole("combobox", { name: /^Change theme/ })
-    await chooser.press("Enter")
-    await page.keyboard.type(style(name)!.name)
-    await expect(page.getByRole("option", { name: style(name)!.name, exact: true })).toBeFocused()
-    await page.keyboard.press("Enter")
+    await landProps(stack, opened, doom.deckOf(await savedFold(stack, opened)).id, { theme })
     await expect.poll(async () => doom.deckOf(await savedFold(stack, opened)).theme).toEqual(theme)
     for (const id of ids) await expect.poll(() => recolorShown(page, id)).toBe(rgbOf(theme.colors.text))
 

@@ -1,4 +1,4 @@
-import { style, styles } from "@airdesign/taste"
+import { newDeckTheme, styles } from "@airdesign/taste"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { UnionControl } from "../design/controls/union"
@@ -13,7 +13,7 @@ import { namedByColor } from "../design/color-names"
 import { changeWrites } from "./design-panel/index"
 import { nodeModel } from "./design-panel/index"
 import { paletteOf } from "./design-panel/index"
-import { neutralColorNames } from "./testing/neutral-color-names"
+import { newDeckColorNames } from "./testing/new-deck-color-names"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 import { placement } from "@airdesign/doom/testing"
 
@@ -215,7 +215,7 @@ describe("colour controls and agent colours", () => {
   })
 
   it.each(colorVars)("shows an agent's %s fill by name and renders its actual colour", (role) => {
-    const theme = style("neutral")!.theme
+    const theme = newDeckTheme
     for (const tint of [undefined, 0.2]) {
       const color = tint === undefined ? { var: role } : { var: role, tint }
       const writes = compileIntent(
@@ -232,7 +232,7 @@ describe("colour controls and agent colours", () => {
         .find(({ trait, field }) => trait === "fills" && field === "paint")!
       const css = doom.resolveColor(color, theme)
       const baseName =
-        Object.entries(neutralColorNames).find(([name]) => name === role)?.[1] ??
+        Object.entries(newDeckColorNames).find(([name]) => name === role)?.[1] ??
         paletteOf(after, theme).templateColors.find((swatch) => swatch.var === role)!.name
       const markup = renderToStaticMarkup(
         createElement(UnionControl, {

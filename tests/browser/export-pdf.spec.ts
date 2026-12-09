@@ -10,7 +10,7 @@ import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test, type Stack } from "./api-stack"
 import { covers } from "./gesture"
-import { landNodes, landOffScreen, openEditor, savedSlides, spot, type Opened } from "./editor-deck"
+import { landNodes, landOffScreen, landProps, openEditor, savedSlides, spot, type Opened } from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints, shareButton } from "./export-pdf-controls"
 import { openScreen } from "./open-screen"
 import { pdfPages } from "./pdf-file"
@@ -149,13 +149,22 @@ test("counts each PDF export whose print dialog closes, including Cancel, and ke
   expect(errors).toEqual([])
 })
 
-test("a library theme repaints every page of a PDF", async ({ page, context, stack }) => {
+test("Use House repaints every page of a PDF made on a retired theme", async ({ page, context, stack }) => {
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  const { style }: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
+    process.cwd(),
+    "@airdesign/taste",
+  )
+  const { designCopy } = await import("../../apps/web/src/copy/design-copy")
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)
   await deckOfSlides(page, stack, opened, 2)
+  const saved = doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)
+  await landProps(stack, opened, doom.deckOf(saved!).id, { theme: style("midnight")!.theme })
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
-  await page.getByRole("combobox", { name: /^Change theme/ }).click()
-  await page.getByRole("option", { name: "Midnight", exact: true }).click()
+  await page.getByRole("button", { name: designCopy.useTheme("House") }).click()
+  await expect(page.locator("[data-theme-row]").getByRole("button")).toHaveCount(0)
 
   await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
@@ -166,7 +175,8 @@ test("a library theme repaints every page of a PDF", async ({ page, context, sta
     const fills = [...content.matchAll(/([\d.]+) ([\d.]+) ([\d.]+) rg\b/g)].map(([, ...color]) =>
       color.map((channel) => Math.round(Number(channel) * 255)),
     )
-    expect(fills).toContainEqual([14, 22, 38])
+    expect(fills).toContainEqual([255, 255, 255])
+    expect(fills).not.toContainEqual([14, 22, 38])
   }
 })
 

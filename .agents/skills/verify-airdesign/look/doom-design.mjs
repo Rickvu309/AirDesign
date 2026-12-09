@@ -157,3 +157,17 @@ export async function panelTop(page) {
 }
 
 export { node }
+
+export async function storeRetiredTheme(kit, opened, id) {
+  const file = new URL(`../../../../packages/taste/files/procedures/choose-style/styles/${id}.json`, import.meta.url)
+  const { colors, fonts, textStyles, effectStyles } = JSON.parse(await readFile(file, "utf8"))
+  const { fold, rev } = await readDoom(kit, opened)
+  const deck = Object.values(fold.nodes).find((each) => each.type === "deck")
+  const edit = {
+    once: `retired-${id}-${String(rev)}`,
+    author: { kind: "person", id: "old-tab" },
+    writes: [{ node: deck.id, prop: "theme", value: { colors, fonts, textStyles, effectStyles } }],
+  }
+  const landed = await kit.post(kit.doomRoutes.edit, { deck: opened.deck, edit }, opened.cookie)
+  expect(landed.json.ok).toBe(true)
+}

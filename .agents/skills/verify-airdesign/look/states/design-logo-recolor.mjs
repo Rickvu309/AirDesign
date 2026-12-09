@@ -6,7 +6,7 @@ import { logoMarkup, selectPicture } from "./design-logo-pasted.mjs"
 
 const load = createRequire(import.meta.url)
 const { picturePanelCopy } = load("../../../../../apps/web/src/copy/picture-panel-copy.ts")
-const { neutralColorNames } = load("../../../../../apps/web/src/editor/testing/neutral-color-names.ts")
+const { newDeckColorNames } = load("../../../../../apps/web/src/editor/testing/new-deck-color-names.ts")
 
 async function drive(kit) {
   const { page } = kit
@@ -21,7 +21,7 @@ async function drive(kit) {
   await selectPicture(page)
   const field = page.getByRole("group", { name: picturePanelCopy.recolor, exact: true })
   await field.getByRole("button", { name: new RegExp(`^${picturePanelCopy.recolor}`) }).click()
-  await page.locator("[data-color-picker]").getByRole("button", { name: neutralColorNames.text2, exact: true }).click()
+  await page.locator("[data-color-picker]").getByRole("button", { name: newDeckColorNames.text2, exact: true }).click()
   await page.keyboard.press("Escape")
   await expect(field.getByRole("button", { name: picturePanelCopy.removeRecolor, exact: true })).toBeVisible()
   await panelTop(page)
