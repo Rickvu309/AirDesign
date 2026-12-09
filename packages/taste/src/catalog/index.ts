@@ -11,7 +11,6 @@ import {
   type TreeNode,
   type Variables,
   boundValue,
-  measureWith,
   numberVariable,
   resolveSlide,
   resolveVariables,
@@ -31,7 +30,6 @@ import { limitOf } from "./block-room.js"
 import { newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
-import { widthThatFits } from "./width-that-fits.js"
 import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
@@ -41,7 +39,7 @@ import type { Laid, Room } from "../families/kit/index.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { nearFit, squeezed } from "../families/kit/index.js"
 import { px } from "./problem-words.js"
-import { faultIn } from "./block-fault.js"
+import { faultIn, fitMeasure, readable } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 import { filled, fillSortOf, keepsType } from "./block-fill.js"
@@ -49,6 +47,7 @@ import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
 import { checkJoins, resolved } from "./template-joins.js"
+import { type Room as Fit, roomOf } from "./room-answer.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
@@ -152,7 +151,7 @@ type Deck = {
 }
 type Definition = (typeof definitions)[number]
 
-const estimate = measureWith({})
+const estimate = fitMeasure
 
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
@@ -227,7 +226,10 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   spendBuild(fold.nodes.size)
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
-  return { ...laid, fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free) }
+  return {
+    ...laid,
+    fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free, definition.labelGap),
+  }
 }
 
 const heightOf = (definition: Definition, room: Room) =>
@@ -288,51 +290,60 @@ function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck,
   })
 }
 
-function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode {
+function fitted(
+  definition: Definition,
+  raw: unknown,
+  room: Room,
+  deck: Deck,
+  advise: boolean,
+  roomy = false,
+): TreeNode {
   const choose = chooser(definition, drawing(definition, raw, deck), deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
   const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const answer = () =>
+    advise
+      ? roomOf(definition.name, definition.props, raw, room, {
+          drawn: (tree.props as Settable).box,
+          limit: limitOf(fillsOf(tree, definition), variables),
+          halvings: Number(variables["sizing.blockFit.halvings"]),
+          draw: (props, fit: Fit, roomy) => fitted(definition, props, fit, deck, false, roomy),
+        })
+      : undefined
   if ((room.w ?? Infinity) < width) {
     const kit = kitFor(definition, { theme: deck.theme, variables })
     const minimum = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), variables)
     if (width > minimum.w)
       throw new BlockPropertyError(
         "box.w",
-        `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
+        `${definition.name}: give a box at least ${px(width)} wide for these items. ${answer() ?? definition.advice ?? "Use fewer items."}`,
       )
   }
   if (laid === undefined) return tree
   definition.fit?.(laid)
   const hugs = (tree.props as Settable).sizing?.h === "hug"
   const fill = () => filledTree(definition, tree, room, deck, hugs ? laid.drawn : undefined)
+  if (roomy && !readable(laid.drawn)) throw new BlockPropertyError("box", "")
   const limit = limitOf(fillsOf(tree, definition), laid.variables)
   if (width > limit.w)
     throw new BlockPropertyError(
       "box",
-      `${definition.name}: this needs ${px(width)} of width and ${limit.name} holds ${px(limit.w)}. ${definition.advice ?? "Use fewer items."}`,
+      `${definition.name}: this needs ${px(width)} of width and ${limit.name} holds ${px(limit.w)}. ${answer() ?? definition.advice ?? "Use fewer items."}`,
     )
   if (laid.fault !== undefined) {
     const tight = advise ? tightened(definition, raw, room, deck, laid.fault) : undefined
     if (tight !== undefined) return tight
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
-    const wider = unlessSpent(
-      () =>
-        widthThatFits(choose, room, at, limit.w, {
-          step: Number(variables["sizing.blockFit.widthStep"]),
-          halvings: Number(variables["sizing.blockFit.halvings"]),
-        }),
-      undefined,
-    )
-    const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
-      ? "Use shorter text or fewer items"
-      : "Use shorter text"
-    const fix = wider === undefined ? `${shorter}.` : `${shorter}, or a box at least ${String(wider)} px wide.`
-    const own = definition.advice === undefined ? "" : ` ${definition.advice}`
     const cheapest =
       advise && definition.family === "architecture-diagrams"
         ? unlessSpent(() => heightNote(laid.fault!, raw, (props) => fitsAs(definition, props, room, deck)), "")
         : ""
+    const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
+      ? "Use shorter text or fewer items"
+      : "Use shorter text"
+    const fix = (cheapest === "" ? answer() : undefined) ?? `${shorter}.`
+    const own = definition.advice === undefined ? "" : ` ${definition.advice}`
     throw new BlockPropertyError(
       "box",
       `${definition.name}: at ${String(at)} px wide ${laid.fault}.${cheapest} ${fix}${own}`,

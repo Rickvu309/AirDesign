@@ -25,6 +25,7 @@ export const column = defineBlock({
   evidence: ["One value for each time period"],
   purpose: "Chart values over time.",
   layout: "plot",
+  labelGap: true,
   minimum: ({ variant }) => ({
     w: variant === "grouped" ? "{sizing.column.minimum.grouped.w}" : "{sizing.column.minimum.w}",
     h: "{sizing.column.minimum.h}",

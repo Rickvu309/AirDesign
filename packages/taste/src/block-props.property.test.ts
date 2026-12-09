@@ -56,16 +56,20 @@ it("advises a width that the block then draws at", () => {
       const w = Math.round(listed.minimum.w + across * Math.max(0, widest - listed.minimum.w))
       const room = listed.minimum.h === undefined ? { w } : { w, h: listed.minimum.h }
       let wider: number | undefined
+      let taller: number | undefined
       try {
         block(name, sampleOf(name), { theme, size, room })
         return
       } catch (error) {
         if (!(error instanceof BlockPropertyError && error.field === "box")) return
-        wider = Number(/at least (\d+) px wide/.exec(error.message)?.[1] ?? Number.NaN)
+        const said = /at least (\d+) px wide(?: and (\d+) px tall)?/.exec(error.message)
+        wider = Number(said?.[1] ?? Number.NaN)
+        taller = said?.[2] === undefined ? undefined : Number(said[2])
       }
       if (Number.isNaN(wider)) return
       advised += 1
-      expect(() => block(name, sampleOf(name), { theme, size, room: { ...room, w: wider } })).not.toThrow()
+      const fit = taller === undefined ? { ...room, w: wider } : { ...room, w: wider, h: taller }
+      expect(() => block(name, sampleOf(name), { theme, size, room: fit })).not.toThrow()
     }),
     { numRuns: 80 },
   )

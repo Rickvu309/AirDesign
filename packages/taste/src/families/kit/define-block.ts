@@ -65,6 +65,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly family?: Family
   readonly purpose: string
   readonly checkLines?: true
+  readonly labelGap?: true
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
   readonly fills?: "slide"

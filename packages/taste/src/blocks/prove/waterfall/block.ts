@@ -57,6 +57,7 @@ export const waterfall = defineBlock({
   guidance:
     "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. To show a subtotal between steps, add it as a step whose value is the running total there and name it in `subtotals`. Keep step names short. When the steps are small next to the totals, the axis breaks so each step reads.",
   layout: "plot",
+  labelGap: true,
   minimum: { w: "{sizing.waterfall.minimum.w}", h: "{sizing.waterfall.minimum.h}" },
   props: {
     title: text("Cash fell to $52M by September on outflows in May and July", titleMeaning),

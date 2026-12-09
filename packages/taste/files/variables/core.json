@@ -170,7 +170,6 @@
   "chart.axis.tickStep.ten": 10,
   "chart.axis.tickIntervals": 4,
   "sizing.peerFocus": 36,
-  "sizing.blockFit.widthStep": 8,
   "sizing.blockFit.halvings": 3,
   "sizing.dot": 16,
   "sizing.bubble.smallest": 8,

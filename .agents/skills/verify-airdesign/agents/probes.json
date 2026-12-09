@@ -103,6 +103,41 @@
       "args": {
         "script": "const s = insert({ kind: \"slide\" })\nconst b = insert({ parent: s, kind: \"block\", block: \"bar\", rows: Array.from({ length: 8 }, (_, at) => [\"Store \" + String(at + 1), at + 1]), focus: \"\" })\nupdate({ target: b, props: { rows: Array.from({ length: 500 }, (_, at) => [\"Store \" + String(at + 1), at + 1]) } })"
       }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = get().slides[0]; const rows = Array.from({ length: 40 }, (_, n) => [`Region ${n + 1}`, (n % 17) + 3]); insert({ kind: \"block\", block: \"bar\", parent: s, rows, focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = get().slides[0]; const rows = Array.from({ length: 40 }, (_, n) => [`Q${n + 1}`, (n % 17) + 3]); insert({ kind: \"block\", block: \"column\", parent: s, rows, focus: \"\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = get().slides[0]; const rows = [Array.from({ length: 8 }, (_, c) => `Col ${c + 1}`), ...Array.from({ length: 30 }, (_, r) => Array.from({ length: 8 }, (_, c) => (c === 0 ? `Row ${r + 1}` : String(r * c))))]; insert({ kind: \"block\", block: \"table\", parent: s, rows })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = get().slides[0]; insert({ kind: \"block\", block: \"stacked-column\", parent: s, box: { x: 120, y: 280, w: 720, h: 620 }, periods: [\"2014\",\"2015\",\"2016\",\"2017\",\"2018\",\"2019\",\"2020\",\"2021\",\"2022\",\"2023\",\"2024\"], parts: [[\"Direct lending\",[36,51,56,49,63,58,66,75,80,80,90]],[\"Syndicated debt\",[64,49,44,51,37,42,34,25,20,20,10]]], focus: \"Direct lending\", suffix: \"%\", variant: \"100%\" })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = get().slides[0]; const periods = Array.from({ length: 90 }, (_, n) => `Week ${n + 1}`); insert({ kind: \"block\", block: \"line\", parent: s, box: { x: 120, y: 280, w: 1200, h: 680 }, periods, series: [[\"Pilot\", periods.map((_, n) => 3 + (n % 5))], [\"Control\", periods.map((_, n) => 2 + (n % 4))]], focus: \"Pilot\", marker: \"\", markerLabel: \"\" })"
+      }
     }
   ],
   "each": [
