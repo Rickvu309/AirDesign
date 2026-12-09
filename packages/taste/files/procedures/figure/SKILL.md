@@ -44,7 +44,8 @@ About one unit per millimetre of the real thing. x and y lie on the floor, z poi
 - `box`: `at` is its lowest corner; `size` is [x, y, z]; `round` rounds its plan corners, `bevel` its top edge. Boxes never turn: build a slope or a spoke from small steps or ticks.
 - `cylinder`: always upright; `at` is the centre of its base.
 - `rod`: lies along `axis` x or y; `at` is the centre of its starting end. A short rod with a large radius is a wheel or pulley.
-- Details lie flat on the top of the solid named by `on`, at height `at[2]`; nothing is drawn on a side. `ticks` along x or y: from `at` for `length`, a mark `every` units, `mark` long toward plus y (or plus x), negative for the other side, every `major`th mark doubled. `ticks` round: `count` marks pointing in from `radius` around `at`. `knurl`: `count` lines round a cylinder or rod. `ring`: a circle. `dots`: `columns` by `rows` from `at`, `gap` between, dot size grows with `gap`, so keep it 1 to 3. `needle`: from `at`, `length` long, `turn` of a full turn from minus y toward plus x.
+- `turned`: a solid spun round `axis` x, y or z from `at`; `profile` is [position, radius] pairs from end to end, and two pairs at one position make a step: a pulley, flange, knob, bell or barrel. `ball`: `at` is its centre. `pipe`: `points` [x, y, z] along its centre line, `radius`, `bend` at least 1.5 times the radius, `collars` only on straight legs. End a pipe on a flat face, never inside a round body.
+- Details lie flat on the top of the box, cylinder or rod named by `on`, at height `at[2]`; nothing is drawn on a side. `ticks` along x or y: from `at` for `length`, a mark `every` units, `mark` long toward plus y (or plus x), negative for the other side, every `major`th mark doubled. `ticks` round: `count` marks pointing in from `radius` around `at`. `knurl`: `count` lines round a cylinder or rod. `ring`: a circle. `dots`: `columns` by `rows` from `at`, `gap` between, dot size grows with `gap`, so keep it 1 to 3. `needle`: from `at`, `length` long, `turn` of a full turn from minus y toward plus x.
 
 Parts that come off together share a `group`. List each group once in `groups` with `apart`, the offset it travels when `pose.apart` is 1, the real way it comes off. Details follow their solid.
 
@@ -62,7 +63,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 
 ## What the block cannot do yet
 
-No round parts but upright cylinders and rods along x or y: no balls, cones, domes, tilted or turned parts. No hollow parts: a tray or tank is a floor and four walls. No pipes, cables or coil springs: a pipe or rope is rods meeting at small boxes and ending on the faces they reach, a spring thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
+Nothing tilts but a pipe's legs: turned parts run along x, y or z, cylinders stand upright, rods lie along x or y. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides with a new `pose`, `turn` or lit part. No cutaways: leave out the wall in front of the mechanism.
 
 ## Place it and check it
 
