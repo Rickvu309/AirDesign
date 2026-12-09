@@ -184,7 +184,12 @@ export const waterfall = defineBlock({
             ]
           }),
           baseline(kit, base),
-          ...changeBracket(kit, change, bars.length - 1, high),
+          ...changeBracket(
+            kit,
+            { block: "waterfall", words: change, from: start[1], to: level, suffix },
+            bars.length - 1,
+            high,
+          ),
         ],
       ),
       kit,

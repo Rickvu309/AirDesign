@@ -1,4 +1,4 @@
-import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../tree/index.js"
+import { BlockPropertyError, choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding } from "../../tree/index.js"
 import { decimalPlaces, fixedFacts } from "../../tree/index.js"
 import type { Ticks } from "../../tree/index.js"
@@ -245,10 +245,65 @@ export function chartFrame(
 }
 
 export const changeMeaning =
-  'the overall change the title claims, printed on a bracket over the chart from the first bar to the last, such as "+7%" or "CAGR 11%"; "" for none'
+  'words for the change the title claims, printed on a bracket over the chart from the first bar to the last with the figure the data give, such as "Growth" or "CAGR"; a figure you write must match the data; "" for none'
 
-export function changeBracket(kit: Kit, change: string, last: number, top: number): readonly Child[] {
-  if (change.trim() === "" || last < 1) return []
+type Change = {
+  readonly block: string
+  readonly words: string
+  readonly from: number
+  readonly to: number
+  readonly intervals?: number
+  readonly suffix: string
+}
+
+const sign = (value: number) => (value < 0 ? minus : "+")
+const percentOf = (value: number) => `${sign(value)}${Math.abs(Math.round(value))}%`
+const rateOf = (value: number) => `${value < 0 ? minus : ""}${Math.abs(Math.round(value))}%`
+const claimedFigure = /([+−-]?)(\d[\d,]*(?:\.\d+)?)\s*(%|pts?|points?|pp)?/iu
+
+function changeText({ block, words, from, to, intervals, suffix }: Change): string {
+  const points = suffix.trim() === "%"
+  const relative = from > 0 ? (to / from - 1) * fixedFacts.percentPerWhole : undefined
+  const yearly =
+    intervals !== undefined && intervals >= 2 && from > 0 && to > 0
+      ? ((to / from) ** (1 / intervals) - 1) * fixedFacts.percentPerWhole
+      : undefined
+  const digits = digitsOf([from, to])
+  const difference = points ? `${signed(to - from, digits, "")} pts` : signed(to - from, digits, suffix)
+  const total = points || relative === undefined ? difference : percentOf(relative)
+  const figures = [total, ...(yearly === undefined ? [] : [`CAGR ${rateOf(yearly)}`])].join(", ")
+  const found = claimedFigure.exec(words)
+  if (found === null) return `${words.trim()} ${/cagr/iu.test(words) && yearly !== undefined ? rateOf(yearly) : total}`
+  const [, given = "", number = "", unit = ""] = found
+  const value = Number(number.replace(/,/gu, "")) * (given === "-" || given === minus ? -1 : 1)
+  const places = number.split(".")[1]?.length ?? 0
+  const near = (target: number | undefined, signedClaim: boolean) =>
+    target !== undefined &&
+    Math.abs((signedClaim ? value : Math.abs(value)) - (signedClaim ? target : Math.abs(target))) <=
+      fixedFacts.decimalBase ** -places / 2 + Number.EPSILON
+  const signedClaim = given !== ""
+  const matches =
+    unit === "%"
+      ? near(relative, signedClaim) || near(yearly, signedClaim)
+      : unit === ""
+        ? near(to - from, signedClaim)
+        : points && near(to - from, signedClaim)
+  if (!matches)
+    throw new BlockPropertyError(
+      "change",
+      `${block}: change says "${words.trim()}" but the data run from ${shown(from, digits, suffix)} to ${shown(to, digits, suffix)}: ${figures}; give one of those, words alone, or ""`,
+    )
+  return words.trim()
+}
+
+export function changeBracket(kit: Kit, change: Change, last: number, top: number): readonly Child[] {
+  if (change.words.trim() === "") return []
+  if (last < 1)
+    throw new BlockPropertyError(
+      "change",
+      `${change.block}: the change bracket needs two columns or more; give "" here`,
+    )
+  const label = changeText(change)
   const gap = kit.number("{part.value-label.gap}")
   const clear = kit.labelSize("Ag").h + gap * 2
   const rise = clear + kit.number("{part.bracket.width}")
@@ -260,7 +315,7 @@ export function changeBracket(kit: Kit, change: string, last: number, top: numbe
     ),
     kit.part(
       "value-label",
-      { name: "Change", text: change, emphasis: "emphasised", side: "none" },
+      { name: "Change", text: label, emphasis: "emphasised", side: "none" },
       {
         plot: { x: last / 2, y: top, align: "bottom-center", offset: { y: -rise - gap } },
         sizing: { w: "hug", h: "hug" },

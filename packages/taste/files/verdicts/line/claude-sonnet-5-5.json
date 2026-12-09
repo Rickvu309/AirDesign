@@ -1,6 +1,6 @@
 {
   "block": "line",
-  "definition": "sha256:162f129b530bd3b5fe1ba30bb7bf05e834c116f86ffd9134c6a40e65ef0740e2",
+  "definition": "sha256:40f2eb90940d2f691869528eb3ac2ab0a9237106e79e19f8bb2078b59c41b133",
   "checklist": "sha256:1aec38c36a38b7361c6c5196c14043253fbcbac31b8829ed1dce90e616427100",
   "judge": {
     "vendor": "anthropic",
@@ -8,117 +8,117 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:346168977b76fc99d76eab5ef3accbaefb0652b5e897bb8ce98ba1704ff102d0"
+    "house": "sha256:27b784489e70405e8343b7abf1768e014fefe8f39258949b7be0cda518fd3a89"
   },
   "answers": {
     "house": {
       "line-enough-points": {
         "answer": "yes",
-        "evidence": "Each line has eight weekly points, W1 to W8."
+        "evidence": "Both the blue pilot line and the grey control line run through eight weekly points, W1 to W8, so each has more than five."
       },
       "line-count": {
         "answer": "yes",
-        "evidence": "Two lines: blue Pilot stores and grey Control stores."
+        "evidence": "Two lines only: the pilot line is in bright blue and the control line is in light grey."
       },
       "line-end-labels": {
         "answer": "yes",
-        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' sit at the right ends of their lines."
+        "evidence": "At the right end of the chart '4.5 Pilot stores' sits by the blue line end and '3.3 Control stores' by the grey line end, with no crowding."
       },
       "line-gaps": {
         "answer": "n/a",
-        "evidence": "No missing values: both lines are continuous across all eight weeks."
+        "evidence": "No missing value: the blue line runs W1 3.1 to W8 4.5 and the grey line W1 3.0 to W8 3.3, each unbroken stroke carrying a value at every one of the eight weeks."
       },
       "line-markers": {
         "answer": "yes",
-        "evidence": "Plain lines with no point markers; eight regular weekly points."
+        "evidence": "Both lines are bare strokes that simply bend at the weekly vertices (sharp rise from W3 to W4 in blue); the eight regular weekly points are left to the line itself."
       },
       "line-dashes": {
         "answer": "n/a",
-        "evidence": "Both lines are solid; the only other stroke is a thin solid 'Pilot starts' marker."
+        "evidence": "No dashed or dotted data lines: both series are solid, and the only other line is a solid thin vertical 'Pilot starts' marker at W4."
       },
       "line-stepped": {
         "answer": "n/a",
-        "evidence": "Weekly conversion rates vary continuously, not as a rate that changes at set moments."
+        "evidence": "The series are weekly conversion rates that vary continuously, not a price cap or rate set at fixed moments, so sloped segments are appropriate."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line is named at its end, and the 'Pilot starts' and '+1.2 pts' labels name the marker and gap."
+        "evidence": "'Pilot stores' and 'Control stores' sit right beside the line ends in the same blue/grey emphasis, and 'Pilot starts' labels the vertical rule at W4."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Pilot stores and Control stores match the title and subtitle."
+        "evidence": "The labels 'Pilot stores' and 'Control stores' match the headline and subtitle wording 'pilot and control stores'; the axis uses plain W1-W8."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis labels W1 to W8, y values, end labels and 'Pilot starts' are horizontal."
+        "evidence": "All text is horizontal: the y-axis numbers 2.5-4.5, W1-W8 along the bottom, the end labels and the 'Pilot starts' label."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No long category name; categories are W1 to W8."
+        "evidence": "No long category names; the categories are short week codes W1 to W8 and two short series names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Line chart with week labels below; no horizontal bars."
+        "evidence": "No horizontal bars; this is a two-line chart with week labels under the x-axis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark end labels and grey axis labels on white pass 4.5:1."
+        "evidence": "Dark near-black and mid-grey label text on a white background; the blue '+1.2 pts' is also strongly contrasting on white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No outside labels on horizontal bars: the image has a blue Pilot line and a grey Control line over weeks W1 to W8 instead."
+        "evidence": "No horizontal bars with outside labels; the chart is two lines with values at the right line ends."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No outside labels on vertical columns: the image shows two lines with end labels 4.5 and 3.3 at the right edge instead."
+        "evidence": "No vertical columns; the data are drawn as two lines, not columns."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "'+1.2 pts' sits outside the lines, right of the vertical bracket between 4.5 and 3.3, signed upward."
+        "answer": "n/a",
+        "evidence": "No IBCS variance bar or column; the only gap marker is a thin blue vertical connector at W8 with the text '+1.2 pts' beside it."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only the final values 4.5 and 3.3 and the +1.2 gap are labelled, not every point."
+        "evidence": "Value labels are reserved for the W8 end values, bold 4.5 and 3.3, which carry the finding; the intermediate weeks are read from the axis."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values appear; the image labels only 4.5, 3.3 and +1.2, and the y-axis runs 2.5 to 4.5 instead."
+        "evidence": "No negative values: all rates are 3.0 to 4.5 and the difference is shown as positive '+1.2 pts'."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "Labels are two digits at most, such as 4.5."
+        "evidence": "No long numbers: the value labels at the right edge are 4.5, 3.3 and +1.2 pts, each only two or three digits at one decimal."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Blue '+1.2 pts' and black end values on white exceed 4.5:1."
+        "evidence": "Bold dark '4.5' and '3.3' and the blue '+1.2 pts' are all clearly readable on the white background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Pilot stores ended week 8 ahead of control by 1.2 percentage points'."
+        "evidence": "Bold title at top left: 'Pilot stores ended week 8 ahead of control by 1.2 percentage points'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The gap between 4.5 and 3.3 at W8 is the 1.2-point lead the headline states."
+        "evidence": "The headline states the finding visible in the chart: the blue line ends at 4.5 versus 3.3, a 1.2 point lead at week 8."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (weekly conversion rate, %), groups (pilot and control stores) and weeks 1 to 8."
+        "evidence": "Subtitle 'Weekly conversion rate in pilot and control stores, weeks 1-8 (%)' names the measure, unit and time period; no geography is applicable to the store pilot."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Title and subtitle name the unit (pilot versus control stores), measure (conversion rate, %) and period (weeks 1 to 8)."
+        "evidence": "Title and subtitle together give the subject (pilot and control stores), measure with unit (conversion rate, %) and period (weeks 1-8)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black 'Pilot stores ended week 8...' headline and grey weekly-conversion subtitle sit on white with strong contrast."
+        "evidence": "Near-black bold title and mid-grey subtitle on a plain white background, both comfortably readable."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names the AirDesign store conversion pilot dataset, flagged illustrative."
+        "evidence": "Bottom-left line reads 'Source: AirDesign, store conversion pilot dataset (illustrative)', naming a particular dataset."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The grey 'AirDesign, store conversion pilot dataset (illustrative)' line is readable on white at about 5:1."
+        "evidence": "The source line is mid-grey text on white; it is lighter than the title but still clearly legible."
       }
     }
   },
@@ -239,6 +239,126 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "Grey source text on white background, about 6:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:162f129b530bd3b5fe1ba30bb7bf05e834c116f86ffd9134c6a40e65ef0740e2",
+      "checklist": "sha256:1aec38c36a38b7361c6c5196c14043253fbcbac31b8829ed1dce90e616427100",
+      "images": {
+        "house": "sha256:346168977b76fc99d76eab5ef3accbaefb0652b5e897bb8ce98ba1704ff102d0"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "line-enough-points": {
+            "answer": "yes",
+            "evidence": "Each line has eight weekly points, W1 to W8."
+          },
+          "line-count": {
+            "answer": "yes",
+            "evidence": "Two lines: blue Pilot stores and grey Control stores."
+          },
+          "line-end-labels": {
+            "answer": "yes",
+            "evidence": "'4.5 Pilot stores' and '3.3 Control stores' sit at the right ends of their lines."
+          },
+          "line-gaps": {
+            "answer": "n/a",
+            "evidence": "No missing values: both lines are continuous across all eight weeks."
+          },
+          "line-markers": {
+            "answer": "yes",
+            "evidence": "Plain lines with no point markers; eight regular weekly points."
+          },
+          "line-dashes": {
+            "answer": "n/a",
+            "evidence": "Both lines are solid; the only other stroke is a thin solid 'Pilot starts' marker."
+          },
+          "line-stepped": {
+            "answer": "n/a",
+            "evidence": "Weekly conversion rates vary continuously, not as a rate that changes at set moments."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each line is named at its end, and the 'Pilot starts' and '+1.2 pts' labels name the marker and gap."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Pilot stores and Control stores match the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Axis labels W1 to W8, y values, end labels and 'Pilot starts' are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category name; categories are W1 to W8."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Line chart with week labels below; no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark end labels and grey axis labels on white pass 4.5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on horizontal bars: the image has a blue Pilot line and a grey Control line over weeks W1 to W8 instead."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No outside labels on vertical columns: the image shows two lines with end labels 4.5 and 3.3 at the right edge instead."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "'+1.2 pts' sits outside the lines, right of the vertical bracket between 4.5 and 3.3, signed upward."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only the final values 4.5 and 3.3 and the +1.2 gap are labelled, not every point."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values appear; the image labels only 4.5, 3.3 and +1.2, and the y-axis runs 2.5 to 4.5 instead."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Labels are two digits at most, such as 4.5."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue '+1.2 pts' and black end values on white exceed 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Pilot stores ended week 8 ahead of control by 1.2 percentage points'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The gap between 4.5 and 3.3 at W8 is the 1.2-point lead the headline states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives the measure (weekly conversion rate, %), groups (pilot and control stores) and weeks 1 to 8."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title and subtitle name the unit (pilot versus control stores), measure (conversion rate, %) and period (weeks 1 to 8)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black 'Pilot stores ended week 8...' headline and grey weekly-conversion subtitle sit on white with strong contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the AirDesign store conversion pilot dataset, flagged illustrative."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The grey 'AirDesign, store conversion pilot dataset (illustrative)' line is readable on white at about 5:1."
           }
         }
       }

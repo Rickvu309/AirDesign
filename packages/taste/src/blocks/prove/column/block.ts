@@ -148,7 +148,19 @@ export const column = defineBlock({
             ]
           }),
           zeroAxis(kit, "horizontal"),
-          ...changeBracket(kit, change, shown.length - 1, scale.max),
+          ...changeBracket(
+            kit,
+            {
+              block: "column",
+              words: change,
+              from: shown.find(([, value]) => value !== null)?.[1] ?? 0,
+              to: shown.findLast(([, value]) => value !== null)?.[1] ?? 0,
+              intervals: shown.length - 1,
+              suffix,
+            },
+            shown.length - 1,
+            scale.max,
+          ),
         ],
       ),
       kit,

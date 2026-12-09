@@ -142,4 +142,18 @@ describe("the line block", () => {
     )
     expect(() => drawn("line", { focus: "Test" })).toThrow(/line: focus must be "" or one of "Pilot stores"/)
   })
+
+  it("marks a zoomed axis with a break at its floor, and keeps zero when the agent asks", () => {
+    const zoomed = drawn("line", pilotSample)
+    expect(zoomed.has("Axis break")).toBe(true)
+    const floor = zoomed.at("Axis line")
+    const mark = zoomed.at("Axis break")
+    expect(middle(mark)).toBeCloseTo(middle(floor))
+    expect(mark.x).toBeLessThan(zoomed.at("Series: Pilot stores").x + zoomed.at("Series: Pilot stores").w / 7)
+    const level = drawn("line", { ...pilotSample, axis: "zero" })
+    expect(level.text("Tick 1").chars).toBe("0")
+    expect(level.has("Zero line")).toBe(true)
+    expect(level.has("Axis break")).toBe(false)
+    expect(drawn("line", { series: [["Orders", [1, 2, 3, 4, 5, 6, 7, 8]]] }).has("Axis break")).toBe(false)
+  })
 })
