@@ -36,7 +36,7 @@ import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
-import { laidOut } from "./laid-out.js"
+import { laidOut, laidSteps } from "./laid-out.js"
 import type { Laid, Room } from "../families/kit/index.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { nearFit, squeezed } from "../families/kit/index.js"
@@ -225,7 +225,7 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
-  spendBuild(fold.nodes.size)
+  spendBuild(laidSteps(fold))
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return {

@@ -65,6 +65,30 @@ describe("an agent's block is built on the server inside one budget", () => {
     },
   )
 
+  it(
+    "inserts a figure of 200 stacked discs, near its 1,500 layer cap, inside the thread's two seconds",
+    { timeout: 120_000 },
+    async () => {
+      const { run, fold } = await agentOn(() => deck([]))
+      const slide = JSON.stringify(doom.slidesOf(fold)[0]!.id)
+      const parts = Array.from({ length: 200 }, (_, at) => ({
+        name: `Disc ${String(at)}`,
+        kind: "cylinder",
+        tone: at === 0 ? "lit" : "structure",
+        at: [0, 0, at * 2],
+        radius: 40,
+        height: 2,
+      }))
+      const before = process.threadCpuUsage()
+      const { ok } = await run(
+        `insert({ kind: "block", block: "figure", parent: ${slide}, parts: ${JSON.stringify(parts)} })`,
+      )
+      const { user, system } = process.threadCpuUsage(before)
+      expect(ok).toBe(true)
+      expect((user + system) / 1000).toBeLessThan(2_000)
+    },
+  )
+
   it("refuses props larger than a block holds before building them", { timeout: 120_000 }, async () => {
     const { run, bar } = await oneSlide()
     await expect(run(bar(4_000))).rejects.toThrow(/bar: these props are [\d,]+ bytes, and a block holds at most 65,535/)

@@ -1,6 +1,7 @@
 import { bytesOf, limits, type Props, readLinkAddress } from "@airdesign/doom"
 
 import { fixedFacts } from "./fixed-facts.js"
+import { longBlank } from "./sent-paths.js"
 import { BlockPropertyError } from "./property-error.js"
 import { refusedValue } from "./refused-value.js"
 
@@ -26,6 +27,7 @@ export function text(fallback: string, meaning = "text"): Property<string> {
     accepts: (value): value is string =>
       typeof value === "string" &&
       !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]|[\ud800-\udfff]/u.test(value) &&
+      !longBlank(value) &&
       bytesOf(value) <= limits.valueBytes,
   }
 }

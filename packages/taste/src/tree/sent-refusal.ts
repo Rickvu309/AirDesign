@@ -27,9 +27,9 @@ function overflowOf(error: PartPropertyError, sent: readonly TextLeaf[]): Overfl
   const whole = long?.text ?? JSON.stringify(error.value) ?? ""
   const over = bytesOf(whole) - limits.valueBytes
   if (over <= 0) return undefined
-  const inside = (text: string) =>
-    (long === undefined ? JSON.stringify(text.trim()).slice(1, -1) : text.trim()).toLowerCase()
-  const folded = whole.toLowerCase()
+  const spaced = (text: string) => text.replace(/\s+/gu, " ").toLowerCase()
+  const inside = (text: string) => spaced(long === undefined ? JSON.stringify(text.trim()).slice(1, -1) : text.trim())
+  const folded = spaced(whole)
   const leaf = sent
     .filter(({ text }) => text.trim().length > 1 && folded.includes(inside(text)))
     .toSorted((left, right) => bytesOf(right.text) - bytesOf(left.text))[0]

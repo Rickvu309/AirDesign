@@ -43,12 +43,16 @@ export function cut(text: string, bytes: number): string {
   return text.slice(0, end)
 }
 
+export const longBlank = (text: string) => text.length > most && /^\s*[\n\t]\s*$/u.test(text)
+
 export const unsafeWords = (text: string) =>
   control.test(text)
     ? "contains a control character. Remove it."
     : lone.test(text)
       ? "contains half of an emoji or symbol, a lone surrogate. Remove it."
-      : undefined
+      : longBlank(text)
+        ? "is only spaces and line breaks. Leave it empty or write words."
+        : undefined
 
 export function leafFault(value: unknown, at: Path, accepts: (value: unknown) => boolean) {
   const leaves = textLeaves(value, at)
