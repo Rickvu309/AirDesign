@@ -4,10 +4,10 @@ import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
 import { hexes } from "./editor-design-art"
-import { accent, landNodes, landProps, openEditor, otherTab, spot } from "./editor-deck"
+import { accent, landNodes, landProps, openEditor, otherTab, spot, type Opened } from "./editor-deck"
 
 const node = (page: Page, id: string) => page.locator(`[data-slide-box] [data-node="${id}"]`)
-const undo = (page: Page) => page.keyboard.press("ControlOrMeta+z")
+const themeRow = (page: Page) => page.locator("[data-theme-row]")
 
 async function designing(
   page: Page,
@@ -19,17 +19,40 @@ async function designing(
   return opened
 }
 
-test("each theme picked by keyboard saves in one undo step and repaints both tabs", async ({
+async function savedDeck(stack: Parameters<typeof openEditor>[2], opened: Opened) {
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const answer = await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)
+  const fold = doom.readFold(answer.json.fold)
+  if (fold === undefined) throw new Error("No saved deck")
+  return doom.deckOf(fold)
+}
+
+async function rgbOf(page: Page, hex: string) {
+  return page.evaluate((color) => {
+    const sample = document.createElement("span")
+    sample.style.backgroundColor = color
+    return sample.style.backgroundColor
+  }, hex)
+}
+
+test("a deck on a retired theme moves to House in one undo step and repaints both tabs", async ({
   page,
   context,
   stack,
 }) => {
   const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
-  const { style, styles }: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
+  const { style, offeredStyles }: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
     process.cwd(),
     "@airdesign/taste",
   )
+  const [house] = offeredStyles
+  const neutral = style("neutral")!
   const opened = await designing(page, context, stack)
+  await expect(themeRow(page).getByText(house!.name, { exact: true })).toBeVisible()
+  await expect(themeRow(page).getByRole("button")).toHaveCount(0)
+
+  const deck = await savedDeck(stack, opened)
+  await landProps(stack, opened, deck.id, { theme: neutral.theme })
   await landNodes(stack, opened, [
     {
       id: "t:2",
@@ -40,66 +63,40 @@ test("each theme picked by keyboard saves in one undo step and repaints both tab
   ])
   const other = await otherTab(context, stack, opened.deck)
   await other.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
+  const useHouse = page.getByRole("button", { name: designCopy.useTheme(house!.name) })
+  await expect(themeRow(page).getByText(neutral.name, { exact: true })).toBeVisible()
+  await expect(useHouse).toBeVisible()
 
-  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
-  const readFold = async () => {
-    const answer = await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)
-    const fold = doom.readFold(answer.json.fold)
-    if (fold === undefined) throw new Error("No saved deck")
-    return fold
-  }
-  const savedTheme = async () => doom.deckOf(await readFold()).theme
-  const picker = page.getByRole("combobox", { name: /^Change theme/ })
-  const neutral = style("neutral")!
-  let current = neutral
-  await expect(picker.getByText(current.name, { exact: true })).toBeVisible()
-  await expect(picker.locator("[data-slot=select-value] > [aria-hidden]")).toHaveText(designCopy.themeSample)
-  await picker.press("Enter")
-  const options = page.getByRole("option")
-  await expect(options).toHaveCount(styles.length)
-  await expect(options.locator(":scope > :first-child > [aria-hidden=true]")).toHaveText(
-    styles.map(() => designCopy.themeSample),
+  const savedTheme = async () => (await savedDeck(stack, opened)).theme
+  await useHouse.focus()
+  await page.keyboard.press("Enter")
+  await expect.poll(savedTheme).toEqual(house!.theme)
+  await expect(themeRow(page).getByText(house!.name, { exact: true })).toBeVisible()
+  await expect(themeRow(other).getByText(house!.name, { exact: true })).toBeVisible()
+  await expect(themeRow(other).getByRole("button")).toHaveCount(0)
+  const rgb = await rgbOf(page, house!.theme.colors.accent1)
+  await expect(node(other, "t:2").locator('[data-paint="solid"]')).toHaveCSS("background-color", rgb)
+  await expect(page.locator('[data-slide-thumb] [data-node="t:2"] [data-paint="solid"]')).toHaveCSS(
+    "background-color",
+    rgb,
   )
-  await expect(page.getByRole("dialog")).toHaveCount(0)
-  await page.keyboard.press("Escape")
-  await expect(picker).toBeFocused()
 
-  for (const entry of [...styles.filter(({ id }) => id !== neutral.id), neutral]) {
-    await picker.press("Enter")
-    await page.keyboard.type(entry.name)
-    await expect(page.getByRole("option", { name: entry.name, exact: true })).toBeFocused()
-    await page.keyboard.press("Enter")
-    await expect(picker.getByText(entry.name, { exact: true })).toBeVisible()
-    await expect.poll(savedTheme).toEqual(entry.theme)
-    await expect(other.getByRole("combobox", { name: designCopy.chooseTheme(entry.name) })).toBeVisible()
-
-    const rgb = await page.evaluate((hex) => {
-      const sample = document.createElement("span")
-      sample.style.backgroundColor = hex
-      return sample.style.backgroundColor
-    }, entry.theme.colors.accent1)
-    await expect(node(other, "t:2").locator('[data-paint="solid"]')).toHaveCSS("background-color", rgb)
-    const thumb = page.locator('[data-slide-thumb] [data-node="t:2"] [data-paint="solid"]')
-    await expect(thumb).toHaveCSS("background-color", rgb)
-
-    await undo(page)
-    await expect.poll(savedTheme).toEqual(current.theme)
-    await page.keyboard.press("ControlOrMeta+Shift+z")
-    await expect.poll(savedTheme).toEqual(entry.theme)
-    current = entry
-  }
+  await page.keyboard.press("ControlOrMeta+z")
+  await expect.poll(savedTheme).toEqual(neutral.theme)
+  await expect(useHouse).toBeVisible()
+  await page.keyboard.press("ControlOrMeta+Shift+z")
+  await expect.poll(savedTheme).toEqual(house!.theme)
 })
 
-test("a custom theme opens with no selection and keeps keyboard navigation", async ({ page, context, stack }) => {
+test("brand colours on House keep the House row and survive a reload", async ({ page, context, stack }) => {
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  const { offeredStyles }: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
+    process.cwd(),
+    "@airdesign/taste",
+  )
+  const [house] = offeredStyles
   const opened = await designing(page, context, stack)
-  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
-  const answer = await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)
-  const fold = doom.readFold(answer.json.fold)
-  const deck = [...(fold?.nodes.values() ?? [])].find((node) => "theme" in node)
-  if (deck === undefined) throw new Error("No saved theme")
-
-  const picker = page.getByRole("combobox", { name: /^Change theme/ })
-  const ink = await picker.evaluate((element) => getComputedStyle(element).color)
+  const deck = await savedDeck(stack, opened)
   await landNodes(stack, opened, [
     {
       id: "t:2",
@@ -109,20 +106,11 @@ test("a custom theme opens with no selection and keeps keyboard navigation", asy
     },
   ])
   await landProps(stack, opened, deck.id, { "theme.colors.accent1": hexes.navy })
-  await expect(picker).toHaveAccessibleName(designCopy.chooseTheme(designCopy.customTheme))
+  await expect(node(page, "t:2").locator('[data-paint="solid"]')).toHaveCSS("background-color", "rgb(31, 78, 121)")
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
   await expect(node(page, "t:2").locator('[data-paint="solid"]')).toHaveCSS("background-color", "rgb(31, 78, 121)")
-  await expect(picker).toHaveAccessibleName(designCopy.chooseTheme(designCopy.customTheme))
-  await expect(picker).toHaveCSS("color", ink)
-  await picker.click()
-  const list = page.getByRole("listbox")
-  await expect(list).toBeVisible()
-  await expect(page.locator('[data-slot="select-content"]')).toHaveCSS("outline-style", "none")
-  await expect(list.getByRole("option", { selected: true })).toHaveCount(0)
-  await page.keyboard.press("ArrowDown")
-  await expect(list.getByRole("option").first()).toBeFocused()
-  await page.keyboard.press("Escape")
-  await expect(picker).toBeFocused()
+  await expect(themeRow(page).getByText(house!.name, { exact: true })).toBeVisible()
+  await expect(themeRow(page).getByRole("button")).toHaveCount(0)
 })

@@ -62,7 +62,7 @@ test("Ctrl+B on a template heading toggles SemiBold and Bold, and the painted wi
       .innerText()
       .then((text) => text.replace(/[^A-Za-z]/g, "").replace(/Weight/g, ""))
 
-  await expect.poll(async () => (await painted()).family).toMatch(/airdesign-face-.*family%3DInter%26/)
+  await expect.poll(async () => (await painted()).family).toMatch(/airdesign-face-.*family%3DIBM%2520Plex%2520Sans%26/)
   await expect.poll(async () => (await painted()).weight).toBe("600")
   await expect.poll(weightName).toBe("SemiBold")
   const before = await painted()

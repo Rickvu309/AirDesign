@@ -3,7 +3,7 @@ import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { forward, test, type Stack } from "./api-stack"
-import { openEditor, type Deck, type Opened } from "./editor-deck"
+import { landProps, openEditor, type Deck, type Opened } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -43,6 +43,19 @@ async function readFold(stack: Stack, opened: Deck): Promise<doom.Doom> {
   return fold
 }
 
+async function taste(): Promise<typeof import("../../packages/taste/src/index.ts")> {
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  return packageBuild(process.cwd(), "@airdesign/taste")
+}
+
+async function onTechnical(stack: Stack, opened: Opened): Promise<void> {
+  const { style } = await taste()
+  const deck = doom.deckOf(await readFold(stack, opened))
+  await landProps(stack, opened, deck.id, { theme: style("technical")!.theme })
+}
+
+const useHouse = (page: Page) => page.getByRole("button", { name: designCopy.useTheme("House") })
+
 async function reopen(page: Page, stack: Stack, opened: Opened): Promise<() => readonly string[]> {
   const fresh = await page
     .context()
@@ -55,7 +68,7 @@ async function reopen(page: Page, stack: Stack, opened: Opened): Promise<() => r
   await tab.goto(`/s/${opened.deck}`)
   await tab.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await tab.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
-  await expect(tab.getByRole("combobox", { name: /^Change theme/ })).toBeEnabled()
+  await expect(tab.locator("[data-theme-row]")).toBeVisible()
   return asked
 }
 
@@ -67,7 +80,7 @@ test("opening a deck asks for one chunk per block kind it holds, and an empty de
   const asked = blockRequests(page)
   const opened = await openEditor(page, context, stack)
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
-  await expect(page.getByRole("combobox", { name: /^Change theme/ })).toBeEnabled()
+  await expect(page.locator("[data-theme-row]")).toBeVisible()
   expect(asked()).toEqual([])
 
   const placed = await place(stack, opened, ["bar", "pie", "agenda"])
@@ -82,12 +95,9 @@ test("a theme switch after an agent places a new kind redraws every block as the
   context,
   stack,
 }) => {
-  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
-  const taste: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
-    process.cwd(),
-    "@airdesign/taste",
-  )
+  const { offeredStyles, placementRules, startRules } = await taste()
   const opened = await openEditor(page, context, stack)
+  await onTechnical(stack, opened)
   await place(stack, opened, ["kanban", "progress-bars", "state-machine"])
   await page.reload()
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
@@ -104,12 +114,12 @@ test("a theme switch after an agent places a new kind redraws every block as the
     "progress-bars",
     "state-machine",
   ])
-  const target = taste.style("technical")!
+  const target = offeredStyles[0]!
   let minted = 0
   const expected = doom.intentWrites(before, [{ op: "variables", theme: target.theme }], {
     mint: () => doom.nodeId(`expected:${String((minted += 1))}`),
-    placement: taste.placementRules,
-    starts: taste.startRules,
+    placement: placementRules,
+    starts: startRules,
   })
   if (doom.isRefusal(expected)) throw new Error(JSON.stringify(expected))
   const inside = (id: doom.NodeId): doom.NodeId | undefined => {
@@ -122,9 +132,7 @@ test("a theme switch after an agent places a new kind redraws every block as the
   const redrawn = new Set(expected.writes.flatMap((write) => inside(write.node) ?? []))
   expect(redrawn.size).toBe(roots.length)
 
-  const picker = page.getByRole("combobox", { name: /^Change theme/ })
-  await picker.press("Enter")
-  await page.keyboard.type(target.name)
+  await useHouse(page).focus()
   await page.keyboard.press("Enter")
   await expect.poll(async () => doom.deckOf(await readFold(stack, opened)).theme).toEqual(target.theme)
 
@@ -142,19 +150,16 @@ test("a theme switch after an agent places a new kind redraws every block as the
   expect(live(after)).toBe(live(expectedFold))
 })
 
-test("a block that fails to load holds the theme switch with one notice, and the picker recovers when the browser is back online", async ({
+test("a block that fails to load holds the move to House with one notice, and the button recovers when the browser is back online", async ({
   page,
   context,
   stack,
 }) => {
-  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
-  const taste: typeof import("../../packages/taste/src/index.ts") = await packageBuild(
-    process.cwd(),
-    "@airdesign/taste",
-  )
+  const [house] = (await taste()).offeredStyles
   const opened = await openEditor(page, context, stack)
+  await onTechnical(stack, opened)
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
-  const picker = page.getByRole("combobox", { name: /^Change theme/ })
+  const picker = useHouse(page)
   await expect(picker).toBeEnabled()
   const blocked = /\/assets\/block-kanban-[\w-]{8}\.js$/
   const refused: string[] = []
@@ -167,15 +172,13 @@ test("a block that fails to load holds the theme switch with one notice, and the
   await expect(picker).toBeEnabled()
   await expect(page.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
 
-  const technical = taste.style("technical")!
   const choose = async () => {
-    await picker.press("Enter")
-    await page.keyboard.type(technical.name)
+    await picker.focus()
     await page.keyboard.press("Enter")
   }
   await choose()
   await expect(page.getByText(designCopy.themeBlocksFailed)).toHaveCount(1)
-  expect(doom.deckOf(await readFold(stack, opened)).theme).not.toEqual(technical.theme)
+  expect(doom.deckOf(await readFold(stack, opened)).theme).not.toEqual(house!.theme)
 
   await context.unroute(blocked)
   const arrived = page.waitForResponse((response) => blocked.test(new URL(response.url()).pathname) && response.ok())
@@ -185,17 +188,18 @@ test("a block that fails to load holds the theme switch with one notice, and the
   await expect(picker).toBeEnabled()
   await expect(page.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
   await choose()
-  await expect.poll(async () => doom.deckOf(await readFold(stack, opened)).theme).toEqual(technical.theme)
+  await expect.poll(async () => doom.deckOf(await readFold(stack, opened)).theme).toEqual(house!.theme)
 })
 
-test("a theme list already open while a new block loads says the blocks are still loading", async ({
+test("Use House waits while a new block loads and says the blocks are still loading", async ({
   page,
   context,
   stack,
 }) => {
   const opened = await openEditor(page, context, stack)
+  await onTechnical(stack, opened)
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
-  const picker = page.getByRole("combobox", { name: /^Change theme/ })
+  const picker = useHouse(page)
   await expect(picker).toBeEnabled()
   const held = /\/assets\/block-kanban-[\w-]{8}\.js$/
   let release = () => {}
@@ -206,13 +210,12 @@ test("a theme list already open while a new block loads says the blocks are stil
     await released
     await route.continue()
   })
-  await picker.press("Enter")
-  const list = page.getByRole("listbox")
-  await expect(list).toBeVisible()
-  await expect(list.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
+  const row = page.locator("[data-theme-row]").locator("..")
+  await expect(row.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
   await place(stack, opened, ["kanban"])
-  await expect(list.getByText(designCopy.themeBlocksPending)).toBeVisible()
+  await expect(row.getByText(designCopy.themeBlocksPending)).toBeVisible()
+  await expect(picker).toBeDisabled()
   release()
-  await expect(list.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
-  await expect(list.getByRole("option").first()).toBeEnabled()
+  await expect(row.getByText(designCopy.themeBlocksPending)).toHaveCount(0)
+  await expect(picker).toBeEnabled()
 })

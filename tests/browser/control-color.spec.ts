@@ -4,7 +4,7 @@ import { fillCopy, fillWords } from "../../apps/web/src/copy/fill-copy"
 import { test } from "./api-stack"
 import { picker, shownColor, typeColor } from "./design-panel"
 import { accent, spot } from "./editor-deck"
-import { hexes, neutralColorNames } from "./editor-design-art"
+import { hexes, newDeckColorNames } from "./editor-design-art"
 import { designDoom, painted, pick, saved, section, undoOnStage } from "./editor-design"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -37,7 +37,7 @@ test("a colour takes a typed hex, a template colour and a tint, paints each at o
   await pick(page, "t:1", 400, 350)
   const field = () =>
     section(page, fillCopy.section).getByRole("group", { name: fillWords["paint.solid"], exact: true })
-  await expect(shownColor(field())).toHaveText(neutralColorNames.accent1)
+  await expect(shownColor(field())).toHaveText(newDeckColorNames.accent1)
 
   await typeColor(page, shownColor(field()), colorCopy.hexName("1f4e79"))
   await expect.poll(color).toBe(hexes.navy)
@@ -45,16 +45,16 @@ test("a colour takes a typed hex, a template colour and a tint, paints each at o
   await expect.poll(filled).toBe(navy)
 
   await shownColor(field()).click()
-  await picker(page).getByRole("button", { name: neutralColorNames.accent3, exact: true }).first().click()
+  await picker(page).getByRole("button", { name: newDeckColorNames.accent3, exact: true }).first().click()
   await page.keyboard.press("Escape")
   await expect.poll(color).toEqual({ var: "accent3" })
-  await expect(shownColor(field())).toHaveText(neutralColorNames.accent3)
+  await expect(shownColor(field())).toHaveText(newDeckColorNames.accent3)
 
   await shownColor(field()).click()
   await picker(page).getByRole("button", { name: colorCopy.add, exact: true }).click()
   await picker(page).getByRole("button", { name: colorCopy.moreTints, exact: true }).click()
   await picker(page)
-    .getByRole("button", { name: colorCopy.lighter(neutralColorNames.accent1, 40), exact: true })
+    .getByRole("button", { name: colorCopy.lighter(newDeckColorNames.accent1, 40), exact: true })
     .click()
   await page.keyboard.press("Escape")
   await expect(picker(page)).toHaveCount(0)
