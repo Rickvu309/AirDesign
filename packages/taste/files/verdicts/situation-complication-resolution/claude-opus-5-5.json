@@ -1,0 +1,49 @@
+{
+  "block": "situation-complication-resolution",
+  "definition": "sha256:7247adf70448b2c3d25a432f3f19fdf1aa19a09775d551f200ad7929fb310afa",
+  "checklist": "sha256:0872006a36722089b9226a74c255e8b34bcf4e9c38bceeaaf85aac3449516941",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:adb5f64b334170c17596aeeeac46bdb75449c1b43584405fb7b25176128bbdb6"
+  },
+  "answers": {
+    "house": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes left to right, linked by arrows: 'Today', 'What has changed', 'What we propose'."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "First box states accepted facts: 40 stores earn 70% of group profit, sales grown about 2% a year since 2021; no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "Second box gives the change: online orders grew 38%, two rivals deliver same day, store visits fell 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "Third box states an action: 'Turn 12 city stores into delivery hubs by the end of 2027, paid for by closing our 5 weakest sites'."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "Resolution has the most words (five lines) and is the only box with a blue border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Plain labels 'Today', 'What has changed', 'What we propose' replace Situation/Complication/Resolution."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "First and second boxes each have two sentences."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy box headings on light grey fill, high contrast."
+      }
+    }
+  }
+}

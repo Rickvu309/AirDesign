@@ -1,0 +1,104 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:1af3b9d675234e76b14420b9c4d845a50b29da9007c53bc3925a4090751787d5",
+  "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f"
+  },
+  "answers": {
+    "house": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each row holds one action with its owner and due date on the same line, e.g. 'Price the first ten store leases · Lea · 12 Feb'."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Actions begin with Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions are listed."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Columns are headed Action, Owner and 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column: the table has only Action, Owner and Due, 2027 columns."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column spans roughly the left 60% of the table, far wider than Owner and Due."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin grey rules separate the four rows; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black actions and dark owner/date text on white cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is a three-column text table."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold action on the left shares a row with its owner and due date, e.g. 'Price the first ten store leases · Lea · 12 Feb', under headers Action / Owner / Due, 2027."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headers 'Action', 'Owner' and 'Due, 2027' are plain terms, and the year in the header covers the short dates '15 Jan' to '26 Feb' below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black actions and dark owner/date text on white, with mid-grey bold headers that stay readable."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1af3b9d675234e76b14420b9c4d845a50b29da9007c53bc3925a4090751787d5",
+      "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+      "images": {
+        "house": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headers sit directly above the column they describe, left-aligned with its cells."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use plain words Action, Owner, 'Due, 2027'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey bold headers on white remain readable above 4.5:1."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:21372120d004c1b37fd4e0f9cc4f6a927f89c966b046d3e55d86933205a76211",
+      "freshHash": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

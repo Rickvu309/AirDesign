@@ -1,0 +1,57 @@
+{
+  "block": "trade-off-scale",
+  "definition": "sha256:f6ba1b1f533b8a1778afede8f0134b27836e67542d513e4c30503abbe3500d85",
+  "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:be49110bffb0ffdf355bdae07346bce26cad65b2178ea8bd9f6a7b6150f93bfb"
+  },
+  "answers": {
+    "house": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "Ends are labelled 'Centralized' and 'Decentralized', opposite ends of one control dimension."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the two ends carry words; the three intermediate grey dots are unlabelled."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "A large blue dot at the second position is the only highlighted point, named by the heading 'Shared dispatch with local exceptions'."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Five evenly spaced dots with no numbers or scale values, so it reads as an ordering only."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Text states both: 'One team sets the schedule. Hubs give up control of routine routes.'"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy heading on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Centralized' sits under the left end dot and 'Decentralized' under the right end dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End labels use plain words; the explanation's 'One team sets the schedule' matches 'Centralized'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a thin line with five dots and two end labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "End labels are bold near-black on white."
+      }
+    }
+  }
+}

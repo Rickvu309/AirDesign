@@ -1,0 +1,57 @@
+{
+  "block": "problem-and-solution",
+  "definition": "sha256:801db34927f4f4d5a5e61f48c037c9996e77c235487bd5bf3ad0aa957ecbaa77",
+  "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4a5f071d385aeba4ecfb1ad499c3b68deb5c05e2e6c831db40eb469e38c51c87"
+  },
+  "answers": {
+    "house": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "'The problem' column sits on the left and 'Our solution' on the right, joined by left-to-right arrows."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Each solution box is level with its problem: 14-minute wait to call-backs, repeat bill questions to bill explainer, re-keying into three systems to one case screen."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both columns of boxes are about the same width, under the short role headings 'The problem' and 'Our solution'."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "Problems carry specifics: '14 minutes at peak hours', '31% of calls', 'three systems'."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only the solution boxes carry a bright blue top rule; the problem boxes are plain light grey."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy headings 'The problem' and 'Our solution' on white, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: two columns of grey text boxes joined by grey arrows, with no chart or annotated data."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: only two column headings over three paired problem and solution text boxes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the boxes are text panels linked by arrows, not a bar chart."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide shows paired text boxes and arrows, no labelled chart."
+      }
+    }
+  }
+}

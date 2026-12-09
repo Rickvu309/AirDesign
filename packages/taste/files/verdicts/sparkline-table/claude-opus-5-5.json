@@ -1,0 +1,105 @@
+{
+  "block": "sparkline-table",
+  "definition": "sha256:4d7aa1457c4733766392b06d0d2333de505dccdd1bc365ef8e8985999ea0a869",
+  "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:72855a6e9646f6ab02b675db9a12a320750820f7021c81c365ecd4351bf14351"
+  },
+  "answers": {
+    "house": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "Each row reads across: measure name, target, Oct 2025 value, change vs Sep 2025 and its sparkline."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six sparklines sit in the 'Trend' column at the same width and height over the same Nov 2024-Oct 2025 span."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "A note says 'Trend lines run from Nov 2024 to Oct 2025, each on its own scale.'"
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "The 'vs Sep 2025' column states signed changes: +0.7 pts, -0.1 min, -0.6 pts, -0.8 pts."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the two missed-target rows carry the amber '!' and blue sparklines; the other four rows have grey lines."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows are set under named groups 'Speed' and 'Quality'."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "The note states the Nov 2024-Oct 2025 span once and the column head gives the latest value date 'Oct 2025'."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "Sparklines sit bare in their rows with no box around each."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Measure names state exactly what is counted, e.g. 'Complaints closed within ten days'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key 'Misses its target' uses the same word as the 'Target' column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a table of measures with sparklines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measure names are near-black on white; grey column heads are dark grey bold above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin rules; the 'Speed' and 'Quality' rows are labelled group headers, not empty spacers."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text such as '≥ 80.0%' and bold '83.4%' is dark on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold Oct 2025 values and the dark grey change figures read above 4.5:1 on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The only key explains the amber '!' status mark; rows are labelled directly, so no series key is used."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the table holds single-line sparklines and a status symbol key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "'! Misses its target' sits as plain text under the table without an enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key repeats the exclamation-mark shape used beside 67.9% and 88.3%, so it matches by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key label is near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign simulation: contact centre service levels, Nov 2024-Oct 2025'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The mid-grey source line on white clears 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "block": "options-table",
+  "definition": "sha256:7e9a89d4a33b9450f371ab8fa875f40fdd53e3b16fdef998d63ab4efda6116f2",
+  "checklist": "sha256:5a6d6f2c8ec1c1bca4d3b353caa7d8a79178bc8764a42ab8784363483a081b5a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2bc2d4c781603a5b08214d144c28c630766fcbd02ec480a46e467b8453374bb2"
+  },
+  "answers": {
+    "house": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "Three option columns (Build in-house, Buy a platform, Partner) with criteria named once at the left of each of five rows."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "Only three options sit side by side, under the limit of five."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "Costs are all $M over five years, launch times all months, and each row's entries use the same unit or wording form."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "Thin grey rules run across the full width between criteria rows, and spacing is even."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "Every one of 15 cells has a value with an icon, e.g. 'None' and 'Held by the partner'; no blanks."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "A blue 'Recommended' tag sits above 'Buy a platform' and the whole column has a pale grey band."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty rows or columns; rows are separated by rules and padding only."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black cell text on white or pale grey band; green, red and amber icons are accompanied by text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold criterion names at left and option names as column heads say what each cell is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Criteria use plain terms like 'Cost over five years' and 'Time to launch'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a text table with icons."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black criteria on white; the grey 'Criterion' header is dark enough for AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The one tag reads 'Recommended', a single word of 11 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Recommended' renders on one line in its blue box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive status word for the Buy a platform option."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Recommended' carries the meaning in text, independent of its blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The 'Recommended' tag appears only once, above Buy a platform; it is not a repeated tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue fill, roughly 5:1 or higher."
+      }
+    }
+  }
+}

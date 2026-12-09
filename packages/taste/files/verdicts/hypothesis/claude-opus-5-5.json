@@ -1,0 +1,115 @@
+{
+  "block": "hypothesis",
+  "definition": "sha256:440b3cf58d5bbad3ec8feafd69136a58bdd296ce1aeec8d1674b47baed86eee3",
+  "checklist": "sha256:0ed402453ada39e90c479e5af68ee9ec232a618f50609f0b088b8aa1ec58b72b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:46dba8b3885655d7bc9d22223cbaecbb61ca06c98fe994b19aa5d6e337aea053"
+  },
+  "answers": {
+    "house": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "All three rows are falsifiable statements, e.g. 'Closing two Lyon stores cuts group sales by less than 2%', none phrased as a question or topic."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The 'Test or result' column gives the evidence for each: basket size in pilot vs matched stores, a 3,000 app-order test in March, and the 3.4% group sales fall."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Proof thresholds are stated: 'at least 10%', 'less than 2%', and 'holds if order volume falls by less than 15%' for the €4.90 test."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each hypothesis tests one claim (basket size, willingness to pay €4.90, sales loss from Lyon closures); none joins two claims with 'and'."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Status column uses a fixed set of three words: Supported, Not yet tested, Rejected, each with a matching plus/equals/minus icon."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each result drives a decision: whether to roll out same-day delivery, set a €4.90 two-hour fee, or close the Lyon stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a three-column text table with hypothesis, result and status tag per row."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin light-grey rules and padding; there are no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text is near-black navy (bold for hypotheses, regular for results) on a white background, high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags read 'Supported', 'Not yet tested' (14 characters) and 'Rejected', all under 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each status tag, including 'Not yet tested', renders on a single line inside its pale grey pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tags use descriptive status wording: 'Supported', 'Rejected' (adjectival participles) and 'Not yet tested'."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The status words themselves carry the meaning; all three tags share the same light grey fill, with only small green/grey/red icons differing."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: each of the three rows carries a different status, green-icon Supported, grey-icon pending and red-icon Rejected, each shown once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy tag text on a very light grey pill fill gives high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Status chips Supported, Not yet tested and Rejected each sit in the Status column on the row of the hypothesis they grade, e.g. 'Rejected' beside the Lyon store closures claim."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Not yet tested' echoes the 'Test or result' column wording ('Test on 3,000 app orders in March'), and Supported/Rejected are plain words matching the results shown (14% rise; 3.4% fall vs under 2%)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Chip text is bold dark navy on pale grey chips next to green plus, grey equals and red minus icons, well above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:440b3cf58d5bbad3ec8feafd69136a58bdd296ce1aeec8d1674b47baed86eee3",
+      "checklist": "sha256:0ed402453ada39e90c479e5af68ee9ec232a618f50609f0b088b8aa1ec58b72b",
+      "images": {
+        "house": "sha256:46dba8b3885655d7bc9d22223cbaecbb61ca06c98fe994b19aa5d6e337aea053"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Grey column labels 'Hypothesis', 'Test or result', 'Status' sit directly above the column each names, above a dark rule."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Column labels use plain words matching the content below; 'Status' heads the Supported/Rejected tags and 'Test or result' heads the evidence text."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Column labels are mid-dark grey bold text on white, clearly readable and well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

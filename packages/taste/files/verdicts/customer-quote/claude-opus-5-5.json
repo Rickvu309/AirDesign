@@ -1,0 +1,61 @@
+{
+  "block": "customer-quote",
+  "definition": "sha256:4536d7cdcf80d132182106ab2f3606d8899bc383e75a5aa14e1c72748f7e54b3",
+  "checklist": "sha256:30089190dda4eccc88d7d1313312802d79181d3c8a704115ec2164d2b8b18197",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:eb5465cf202395e1e4f144976f025c1bba58be1c569cff793ca75fb1b2633afe"
+  },
+  "answers": {
+    "house": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "The quote is attributed to \"Christina Koch\", with the role \"Artemis II mission specialist, NASA\"."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The quote is one sentence over two lines: \"Basically Orion is kind of like our RV, you could say, on these deep space missions.\""
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "An astronaut's own words calling Orion \"our RV\" back up the header \"Astronauts treat Orion as their home on deep space missions\"."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The circle shows an official-style photo of the astronaut in an orange suit against a dark backdrop, not a stock image."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "Koch's photo is cropped to a circle to the left of the quote."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits directly under the quote in smaller type: the name in bold dark text and the role in regular grey."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the block is a portrait, a vertical rule, a quote and its attribution."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: there is only the quote text, the name and the NASA role line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a single quote with a circular portrait."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is the dark bold quote and the grey role line."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Astronauts treat Orion as their home on deep space missions\" is near-black on white."
+      }
+    }
+  }
+}

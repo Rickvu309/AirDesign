@@ -1,0 +1,142 @@
+{
+  "block": "column",
+  "variant": "grouped",
+  "definition": "sha256:0d4a7777f3c1c2aa0d1a66397c5a1dcb86a8579bcebcfecdaedfd824fbf0793b",
+  "checklist": "sha256:527fee366f3d884d2b11259fc50b6a4cb94c218f8f82518462ef44276369fc56",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6f67078466dd62ea76c7f7a5964837178977e59399e47eb7bdfb5616a0972553"
+  },
+  "answers": {
+    "house": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Three categories only, Jun, Jul and Aug, with short names."
+      },
+      "column-ranked": {
+        "answer": "n/a",
+        "evidence": "The clusters are months in calendar order, not ranked non-period items."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Two series over time appear as grouped columns, but they are the actual 1960 versus prior-year 1959 scenario pair, the stated exception."
+      },
+      "column-cluster-spacing": {
+        "answer": "yes",
+        "evidence": "Gap between clusters (about 200 px between Jun and Jul) is wider than a single column (about 174 px)."
+      },
+      "column-missing": {
+        "answer": "n/a",
+        "evidence": "No missing period; Jun, Jul and Aug all have both columns."
+      },
+      "column-focus": {
+        "answer": "n/a",
+        "evidence": "No single column has its own colour; solid navy always means 1960 and white outlined means 1959."
+      },
+      "column-context": {
+        "answer": "n/a",
+        "evidence": "No target or average is needed for the message; the comparison is actual versus prior year."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Jun cluster carries direct labels '1960 535' and '1959 472', and month names sit under each cluster."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'1960' and '1959' match the title's 'from 1959 to 1960' and the subtitle's 'actual versus prior year'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month names and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three cluster labels Jun, Jul and Aug are short and sit centred under each pair of columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; vertical columns with month names centred under clusters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Month names are grey on white, above 4.5:1; value labels are near-black."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the six columns are vertical, solid navy for 1960 and white outlined for 1959, with values above."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "535, 472, 622, 548, 606, 559 are all just above their positive column tops."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; both series show passenger levels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is three clusters of two vertical columns, 1960 against 1959, and nothing is drawn as a line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all six labels are positive passenger counts, from 472 in June 1959 to 622 in July 1960."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: every label is a three-digit figure in thousands, such as 535, 548 and 606."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black counts such as 535, 548 and 559 sit above the navy and outlined columns on white, about 17:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Summer air travel rose in every month from 1959 to 1960'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "In each cluster the solid 1960 column is taller than the outlined 1959 one (535>472, 622>548, 606>559)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with the key point 'Summer air travel rose in every month'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'International airline passengers, June to August 1960, actual versus prior year, thousands' gives measure, period, comparison and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the subject, thousands as the unit, June to August 1960 and the actual-versus-prior-year scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Summer air travel rose in every month from 1959 to 1960' on white is about 17:1; the grey actual-versus-prior-year subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' names the dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits directly under the month labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin like the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey AirPassengers source line below the Jun, Jul, Aug labels is about 6:1 on white."
+      }
+    }
+  }
+}

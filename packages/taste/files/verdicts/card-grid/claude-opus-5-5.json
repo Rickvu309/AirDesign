@@ -1,0 +1,49 @@
+{
+  "block": "card-grid",
+  "definition": "sha256:6380d7d26f377447d3032ddb5a495e56861ba7c4df41bd2ee2f96b9216d73e3e",
+  "checklist": "sha256:ba5959252c754b239f510dd7cf86e47d3424d9df66d945e9f40b5e4d9815b7be",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d964e39687009d7f251d467f23fba635fc114cf057becb2aa173352424ae3e06"
+  },
+  "answers": {
+    "house": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four cards in one row share the same width and height, with matching grey text areas."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Every card has a photo on top, a bold title, then a one- or two-line description, all styled alike."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card covers one machine with a single line on its job, e.g. 'Reach stacker – Stacks the box up to five high in the yard.'"
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Photos show the named machines: quay cranes, a yellow straddle carrier, a blue reach stacker and a yellow Terberg yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photos are cropped to the same landscape frame and drawn at one size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are machine noun phrases and each line is a verb-led sentence of about two lines: Lifts, Carries, Stacks, Pulls."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Cards run ship-to-shore crane → straddle carrier → reach stacker → yard tractor, following the title's 'from the ship to the gate'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Four machines carry each box from the ship to the gate' on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "block": "histogram",
+  "definition": "sha256:02187321da9ba480cff0430f717f93a4155b030bc7f1f97b108f2dd0b8dac1e1",
+  "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3add5219d96de52ea59b8f8858bcddca69c9f2828445bb5dc6f2916aa6252815"
+  },
+  "answers": {
+    "house": {
+      "histogram-equal-bins": {
+        "answer": "yes",
+        "evidence": "Nine bins each two weeks wide (0-2, 2-4 ... 14-16) with the same column width, and the last is an open '16+' bin named as such."
+      },
+      "histogram-small-gaps": {
+        "answer": "yes",
+        "evidence": "Gaps between columns (about 22 px) are far narrower than the columns (about 164 px), so the outline reads as one shape."
+      },
+      "histogram-bin-labels": {
+        "answer": "yes",
+        "evidence": "Tick marks at the bin edges 0, 2, 4 ... 14 and 16+ with the axis title 'Weeks from first notice to payment' naming measure and unit once."
+      },
+      "histogram-zero": {
+        "answer": "yes",
+        "evidence": "All columns rise from a common baseline and each prints its share (9%, 24%, 21% ... 4%) above it, so heights are honest."
+      },
+      "histogram-one-distribution": {
+        "answer": "yes",
+        "evidence": "A single distribution of claim payment times, with no second group or stacking."
+      },
+      "histogram-focus": {
+        "answer": "yes",
+        "evidence": "Only the three bins from 12 weeks onward (6%, 4%, 4%) are bright blue, all other columns are one grey."
+      },
+      "histogram-distribution-message": {
+        "answer": "yes",
+        "evidence": "The message is the shape and tail of payment times: most claims pay within 10 weeks, with 14% in the 12+ week tail."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percent labels are near-black on white above each column, with tail labels in bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis numbers mark bin edges and the title 'Weeks from first notice to payment' says what they measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Weeks' and 'payment' match the title's '12 weeks or more to pay'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis numbers, axis title and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category names; the bins are labelled by numeric edges like 0, 2, 4 and 16+."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; vertical columns with numeric edge labels beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey axis numbers and axis title are dark enough on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title '14% of claims take 12 weeks or more to pay'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three blue tail bins (6%, 4%, 4%) sum to 14%, matching the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of home insurance claims paid in FY26, %' gives measure, scope, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title '14% of claims take 12 weeks or more to pay' on white is about 17:1; the grey home insurance subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, home insurance claim payment times, FY26 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey claim payment source line under the 'Weeks from first notice to payment' axis title is about 6:1 on white."
+      }
+    }
+  }
+}

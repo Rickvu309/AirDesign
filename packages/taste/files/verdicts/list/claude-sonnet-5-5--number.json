@@ -1,0 +1,70 @@
+{
+  "block": "list",
+  "variant": "number",
+  "definition": "sha256:86b8225fc3c8006d04bf2404785f4584b7d686c4baaf34747527bbdaf8fbf86e",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:545c9012900d5b3762050e6c937d5c376ca90e9f91f4e922aaa9807422dab2a0"
+  },
+  "answers": {
+    "house": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items, 1 to 5."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level, no nested items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Lines run about 28 to 33 characters, e.g. 'Slow postal returns · 35%' vs 'Hard-to-find loyalty points · 21%'."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Starts are Unclear, Slow, Different, Hard-to-find and Late."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each line is a complaint with a percentage; no causal reasoning."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each is a modifier plus noun phrase followed by a middle dot and a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are ranked by share, 42% down to 14%, and the numerals 1. to 5. show that order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list: the five complaints are ranked by share from 42% down to 14% with numerals 1. to 5."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' above a thin rule."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items; entries carry numerals such as '3.' and no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: each line starts with a plain numeral such as '4.' before 'Hard-to-find loyalty points'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Ranked lines such as '1. Unclear delivery dates · 42%' are regular dark navy on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' is bold near-black on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "block": "principles",
+  "definition": "sha256:6f25d6862451dd6ef72194720d288bd05500df9832689c6d76ffd61584faef57",
+  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7305d7d1ffbac7aa6b6f314e8a0276939f4783c1979bacd9e0d28192c780585b"
+  },
+  "answers": {
+    "house": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four numbered principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one idea, e.g. 'Pay bonuses on profit, not sales'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names run 4 to 5 words in bold on the left, set apart from the regular body text on the right, beside a numbered navy circle."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation says why or how, e.g. 'Sales targets pushed managers to discount, which cost us 2 points of margin'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each takes a side someone could dispute, such as 'Put delivery ahead of floor space'."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names are imperatives: Close, Put, Let, Pay."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black names and white numerals on navy discs, with dark body text on white."
+      }
+    }
+  }
+}

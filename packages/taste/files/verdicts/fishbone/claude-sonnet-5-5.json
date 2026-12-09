@@ -1,0 +1,93 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:e10764b2fe8ed4f0477fb10749e54496012cac7d2bed5fbf2de0b0f16d2450c0",
+  "checklist": "sha256:21ff42e88c1f050a4ecc1b67e58203c5761ab6c6b0c2e61b646203be41a7e051",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1ba577757c6b453ea0052e8b146e3126f5ba7d72bb797958fccd903ddd11addb"
+  },
+  "answers": {
+    "house": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The spine ends in an arrow into one blue-tinted head box: 'Why did 18% of online orders ship late in Q3?'."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head states '18% of online orders ship late in Q3', a rate and a period."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers are named grey headers each tied to the spine by a slanted bone."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause appears once, as a bullet under its single category (e.g. 'Full rural routes' only under Carriers)."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Four categories, inside the 3 to 6 range."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "A note under the head reads 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine runs straight left to right to the head and all four bones slant toward the head, upper ones down and lower ones up."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are all short noun phrases (Too few night-shift pickers, Missed collection slots, Full rural routes)."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the eight causes under People, Process, Systems and Carriers are unranked round-bulleted lines, not numbered items."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every cause list uses round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a bold category header such as People or Process."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items like 'Label printer outages' and 'Full rural routes' end cleanly on a noun with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: every cause line starts with a small round bullet dot, not an icon."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Cause lines such as 'Next-day wait after 6 pm' are near-black text on the white slide, far above 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headers on light grey boxes and on the pale blue head."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Category names sit in boxes at the end of their bones, each above its own list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Head wording 'ship late' fits causes such as 'Missed collection slots' and 'Next-day wait after 6 pm'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture is one horizontal spine with four slanted bones whose category names sit in grey header boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on light grey and slate note on white."
+      }
+    }
+  }
+}

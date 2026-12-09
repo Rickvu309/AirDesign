@@ -1,0 +1,87 @@
+{
+  "block": "formula-breakdown",
+  "definition": "sha256:09089d8a9d8ea548dab72907e44491eff72efe3577133665481ed0ad244ae302",
+  "checklist": "sha256:0fd1bd07ab44e0d9a980f6553152eb8e055b8e94c128f539503e3f5f4f049946",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:dffabc6e826a7ff7c5107f4ad04de742fca76cdb1cfc79ccb8590987c39be95d"
+  },
+  "answers": {
+    "house": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p and c are each defined in the 'where' list with name and unit, including USD, permits and USD per permit."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "'R = n × p − c' is one line with R as the result and the multiplication and subtraction kept in order."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' is written on the equation line itself."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Definitions repeat the same italic symbols R, n, p and c, each matching one term."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "R, n, p, c are italic, USD and words are upright, and the product uses × rather than x."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Only three inputs (n, p, c) feed one result R."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Fee revenue is what remains after refunds' is near-black on white and 'Monthly permit reconciliation' in grey is about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each definition name (Permits paid, Fee per permit) sits beside its own symbol."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'Fee revenue' and 'refunds' match 'Net fee revenue' and 'Refunds issued' in the list."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture is one equation line 'R = n × p − c' with a two-column list of symbol definitions below."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD is used, a standard currency code; symbols are defined in the list."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black names and slate unit lines on white."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "Beside R = n × p − c the image shows '(amounts in USD)' and, under the variable list, 'Use one fee rate and include only refunds for the same permits.', so the conditions limiting the formula are visible."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:09089d8a9d8ea548dab72907e44491eff72efe3577133665481ed0ad244ae302",
+      "checklist": "sha256:0fd1bd07ab44e0d9a980f6553152eb8e055b8e94c128f539503e3f5f4f049946",
+      "images": {
+        "house": "sha256:dffabc6e826a7ff7c5107f4ad04de742fca76cdb1cfc79ccb8590987c39be95d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "formula-breakdown-assumptions": {
+            "answer": "yes",
+            "evidence": "Note below reads 'Use one fee rate and include only refunds for the same permits.'"
+          }
+        }
+      }
+    }
+  ]
+}

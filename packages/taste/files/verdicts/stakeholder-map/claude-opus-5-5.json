@@ -1,0 +1,49 @@
+{
+  "block": "stakeholder-map",
+  "definition": "sha256:41533d1c6196ba5e78e23bb9b4cb48e7a00a7d330ee092457f1cc1b34d891e0e",
+  "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:52bc964659fc6934db79382fa561d171ea5a958fc454db560f5208ff586d36c8"
+  },
+  "answers": {
+    "house": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The title names the decision: 'Opening a distribution hub in Leeds'."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Every card states a stance in words, for example 'Against' (Residents' association), 'Neutral' (Planning committee) and 'Unknown' (Union branch, Highways team)."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Each card gives an influence level in words: high for the Planning committee, Council leader and Board; medium for most others; low for Local businesses."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "The nine stakeholders sit in three named columns: Community, Council and Company."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "All six arrows carry labels: Objections, Jobs case and Access from Community to Council; Travel needs, Road funding and Traffic plan from Company to Council."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "No fill, border or line style carries meaning: all nine cards share one light grey fill and every link is the same thin grey arrow. Stance is in words."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bold near-black on white, and the group heads Community, Council and Company are bold slate grey on white, well above 3:1 at that size."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The card names are bold near-black and the stance lines dark grey, all on very light grey fills."
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "block": "sensitivity-table",
+  "definition": "sha256:d1a538a4d78bfb5524930011ee353e1111d4801554f762f6a3bd2d439bd76b5e",
+  "checklist": "sha256:cacb27a6a10cc4d9baee9bf897ffce1e44242c965d5892e25e2bcda09d3a70d6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b4fd556d58c6d111e5ed3e515bfd0c006be1f0e4ba56785c0c54ebbe50f4f9d3"
+  },
+  "answers": {
+    "house": {
+      "sensitivity-table-assumptions": {
+        "answer": "yes",
+        "evidence": "'Discount rate, %' runs down the rows (7.0-9.0) and 'Perpetuity growth rate, %' across the columns (1.0-3.0)."
+      },
+      "sensitivity-table-outcome": {
+        "answer": "yes",
+        "evidence": "All 25 cells hold a value, e.g. 8.5% discount and 2.0% growth gives 36.18."
+      },
+      "sensitivity-table-order": {
+        "answer": "yes",
+        "evidence": "Discount rates rise 7.0 to 9.0 down the rows and growth rates rise 1.0 to 3.0 across, in 0.5 steps."
+      },
+      "sensitivity-table-units": {
+        "answer": "yes",
+        "evidence": "Both assumption headers carry '%', and the subtitle gives the result as 'Equity value per share, US$'."
+      },
+      "sensitivity-table-highlight": {
+        "answer": "yes",
+        "evidence": "The base case 39.20 is outlined in blue and bold, explained by the note 'Base case outlined'; the number remains readable."
+      },
+      "sensitivity-table-focus": {
+        "answer": "yes",
+        "evidence": "Every cell is the same result, equity value per share, under one pair of assumptions."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by thin grey rules with padding; there are no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell values are near-black on white, well above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values such as 57.54 and the bold 39.20 are dark on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title is near-black; column heads (1.0-3.0) and 'Discount rate, %' are dark grey bold, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis headers 'Discount rate, %' and 'Perpetuity growth rate, %' identify the row and column assumptions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row header 'Discount rate' uses the same term as the headline's '8.5% discount rate'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a 5 x 5 numeric grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black row labels (7.0-9.0) and dark grey column labels sit on white with strong contrast."
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "block": "class-diagram",
+  "definition": "sha256:5e064b9cb87a8662e21dd0983d87ae707edf0ec017e99b8d41d6f6871f64dd2f",
+  "checklist": "sha256:64080586f132d4dc43a9919ba5fcc41cf8841f7e5c789628a4a3ccfeacc3c28e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:56a6ea51729b7a45593afc1b81c2c4345202b8cc18713eaded916646902747b7"
+  },
+  "answers": {
+    "house": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Only four types (PaymentSession, Attempt, PaymentMethod, CardPayment), each with one attribute and one operation, explain the ownership in the title."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Each class box has name header, attribute row (e.g. -total: Money), then operation row (+start(): Attempt)."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "Operations show visibility, name, parentheses and types: +charge(sum: Money): Receipt, +finish(receipt: Receipt)."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Composition (filled diamond), shared aggregation (hollow diamond) and realisation (dashed hollow triangle) are all drawn."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed line from CardPayment ends in a hollow triangle at the «interface» PaymentMethod."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Filled diamond sits at PaymentSession (whole) over Attempt; hollow diamond sits at PaymentSession on the PaymentMethod link."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the three connector markers and explains box rows, «interface» and the + / - visibility marks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each member sits in its own class compartment; key glyphs sit beside their names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'Payment sessions own each attempt' matches PaymentSession composing Attempt."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit is four UML class boxes (PaymentSession, PaymentMethod, Attempt, CardPayment) joined by diamond and triangle connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; type names are full words like CardToken and Receipt."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black member text on white boxes; key caption mid-grey on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Payment sessions own each attempt' is bold near-black on white, aligned with the PaymentSession box's left edge."
+      }
+    }
+  }
+}

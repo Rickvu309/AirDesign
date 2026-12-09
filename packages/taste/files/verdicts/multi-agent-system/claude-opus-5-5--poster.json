@@ -1,0 +1,82 @@
+{
+  "block": "multi-agent-system",
+  "variant": "poster",
+  "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+  "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+  },
+  "answers": {
+    "house": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Planning lead (ORCHESTRATOR) spans the top; four dashed lanes Demand, Stock, Supply, Pricing hold specialists with distinct jobs like 'Quotes new suppliers' and 'Checks price margins'."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Each downward request arrow is numbered and the Steps list names the work: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed upward arrows 3, 6, 9 and 12 ('Returns forecast/gaps/quotes/margins') run from each specialist back to Planning lead."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "One full-width 'Task ledger – SHARED MEMORY' bar receives write arrows 2, 5, 8 and 11 from all four agents."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "Only orchestrator, four specialist roles and the ledger are drawn; runtime (Vertex AI, Firestore) is confined to key icons."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Key covers dashed Lane, solid numbered request/write arrow, dashed Returned result arrow, and the Vertex AI agent and Firestore ledger icons."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "yes",
+        "evidence": "Numbers run lane by lane left to right: 1–3 Demand, 4–6 Stock, 7–9 Supply, 10–12 Pricing, each request -> write -> return."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each numbered disc sits beside its own arrow, e.g. 8 on the Supplier scout write arrow, and the Steps list decodes it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step wording reuses agent terms: 'Requests quotes' for Supplier scout 'Quotes new suppliers', 'Writes margins' for 'Checks price margins'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four agent lanes between an orchestrator bar and a ledger bar."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is coined; only the product name 'Vertex AI agent' contains AI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step numerals are white on black discs and step text is dark on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key gives a lane frame, two arrow types, two icons and a 12-item step list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Steps and notation sit in open rows under the ledger bar with no box around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Requests and results differ by solid versus dashed arrows, and step numbers tie each key line to a disc."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text such as 'Returned result' and 'Writes quotes' is dark on white."
+      }
+    }
+  }
+}

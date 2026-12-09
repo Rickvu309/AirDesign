@@ -1,0 +1,89 @@
+{
+  "block": "business-model-canvas",
+  "definition": "sha256:ced93cc0594e2e3eb06105bb7dce3c159ae3c5b51ec83a14f9bc098f26e4873d",
+  "checklist": "sha256:55bd31102fa3c421a8a27af948e0838687ef0c00606eb23d8bfa69f228aa1e07",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:babe2767c7ef0b349ff7f20f5556c0ba57f5309123e9b7d17fe7542f5f2c25a6"
+  },
+  "answers": {
+    "house": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine headed cells appear once: blue-outlined Value Propositions in the centre, Relationships/Channels/Segments right, Partners/Activities/Resources left, Cost Structure and Revenue Streams along the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "'Repairs at work' and 'Less downtime' are value for the named segments Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels lists Direct sales and HR referrals; Customer Relationships separately lists Account manager and Service reminders."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections) and Key Partners (Parts dealers, Bike shops) are distinct."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Revenue Streams (Annual contracts, Parts sales) sits apart from Cost Structure (Wages, Van leases, Spare parts)."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One bike-servicing model; every entry is one or two words; all nine cells are filled, so none needs a to-validate mark."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Employers pay for on-site bike servicing' is bold near-black on white, sitting just above the Key Partners and Key Activities cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold heading sits at the top-left of its own cell above its bullets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employers' in the title matches 'Office employers' in Customer Segments."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a nine-cell canvas grid of bulleted text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on very pale grey cell fills."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items in each cell are short noun phrases, e.g. 'Wages', 'Van leases', 'Spare parts'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each canvas cell holds unranked round-bulleted items, e.g. Cost Structure lists Wages, Van leases and Spare parts with no sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every cell uses round bullets for its entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a bold cell heading such as 'Key Resources'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends on its final word, e.g. 'Repairs at work', 'HR referrals', 'Parts sales', with clean unpunctuated endings."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain round bullet dots throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "List text is dark on pale grey."
+      }
+    }
+  }
+}

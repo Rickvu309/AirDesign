@@ -1,0 +1,45 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+  "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+  },
+  "answers": {
+    "house": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The three browser windows show real app views (a Recents deck list, a slide editor with thumbnails, and a full-screen Altenwerder port slide), with no blank or placeholder screens."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three browser frames are flat, front-on rectangles with no tilt or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three devices are the same kind (desktop browser windows) and are drawn at the same width and height."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each browser window runs from about y=280 to y=627, roughly 345 px tall on the 1920×1080 slide."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Every screen uses the same light browser chrome, with three grey dots and an address bar."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Under each window, left-aligned, is a step label: \"Find the deck\", \"Edit the slides\", \"Present the deck\"."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The steps run left to right in flow order: find, then edit, then present."
+      }
+    }
+  }
+}

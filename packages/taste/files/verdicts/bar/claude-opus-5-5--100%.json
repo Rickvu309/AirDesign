@@ -1,0 +1,146 @@
+{
+  "block": "bar",
+  "variant": "100%",
+  "definition": "sha256:e39c15a5a10f1c4a1cfecbbceead384dbed4960cb5fe281004e98a12b87b865e",
+  "checklist": "sha256:c6592675e6c3c09c579b3372e4e729cf08ac38fc77beecf0dd208cf4b09014df",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:87c8ea92d02015ccca9c707fdbabe4c57f2bae874cc25709be5775cfc76b8655"
+  },
+  "answers": {
+    "house": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Rows keep the natural order First, Second, Third class, then Crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat navy Survived and light-blue Died segments ending cleanly at the 100% edge, no 3D effects."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar singled out: all four rows use the same navy Survived / light-blue Died pairing."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: one 100% stacked bar per row."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped clusters: four single stacked bars separated by white rows."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Survived and Died are distinct shares of each group, e.g. First class 62% + 38% = 100%."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Survived, the component the title is about, starts at the common left baseline in every row."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "All four bars end at the same right edge, each labelled 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names beside each bar; 'Survived' and 'Died' headers sit above the first row's matching segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'First class' and 'Survived' match the title 'Most first-class passengers survived'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row names, segment percentages and the column headers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four grey row names (First class to Crew) are short and sit fully beside the 100% survival bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew share a right edge by the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey row names and black Survived/Died headers on white, above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive '100%' totals are placed just right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is four horizontal 100% bars split navy Survived / light-blue Died, with '100%' outside each right end."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the bars hold only survival and death shares per group (e.g. Third class 25% / 75%), with no delta bars or arrows."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: 100% stacked bars by class."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: shares from 24% to 76%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No labels longer than three digits: the segments show whole-number shares such as Crew 24% and 76%, and totals read 100%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on navy and dark percentages on light blue are both clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Most first-class passengers survived the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says most first-class passengers survived, shown by First class Survived 62%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins 'Most first-class passengers survived', key fact first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (survival, % of each group), coverage (Titanic, class or crew) and period (April 1912)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header names unit (Titanic ticket classes and crew), measure with unit (% of each group) and period April 1912."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Most first-class passengers survived the Titanic sinking' is set bold near-black on white, and its '% of each group' subtitle is dark grey with ample contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line follows directly under the Crew bar, before the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source and rounding note both start at the title's left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Both the source line and the 'Shares are rounded' note beneath the Crew bar are dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

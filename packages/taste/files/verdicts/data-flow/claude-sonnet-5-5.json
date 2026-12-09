@@ -1,0 +1,73 @@
+{
+  "block": "data-flow",
+  "definition": "sha256:a9be16dd1626d7d6f13c0acd005690ddaf62b6860b85d138efc65ad56100f29c",
+  "checklist": "sha256:c94de12f50a98e830242fbf9c38079bfbf1557a2a68a5cf2747f32e922fdc1c2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e206e72f2653909185706d2c5458978369cab8d1c76beed71ce7e430d0402a73"
+  },
+  "answers": {
+    "house": {
+      "data-flow-roles": {
+        "answer": "yes",
+        "evidence": "Customer and Warehouse are plain rectangles, processes 1, 2, 2.1, 2.2 are numbered ovals, and Stock ledger is a label between two parallel lines."
+      },
+      "data-flow-dialect": {
+        "answer": "yes",
+        "evidence": "The Parent diagram and the 'Process 2 expanded' panel both use rectangles, numbered ovals, open-ended parallel-line store and plain arrows."
+      },
+      "data-flow-payloads": {
+        "answer": "yes",
+        "evidence": "Arrows carry nouns (Order form, Line items, Pick list, Held units, Stock hold) and processes are verb phrases (Take order, Fulfil, Hold units, List picks)."
+      },
+      "data-flow-external": {
+        "answer": "yes",
+        "evidence": "Customer and Warehouse are blank rectangles with no inner detail; their only arrows are Order form in and Pick list out of the system."
+      },
+      "data-flow-numbers": {
+        "answer": "yes",
+        "evidence": "The child panel is titled 'Process 2 expanded' and its processes are numbered 2.1 Hold units and 2.2 List picks, carrying the parent's 2."
+      },
+      "data-flow-balance": {
+        "answer": "yes",
+        "evidence": "Parent process 2 takes Line items in and sends Pick list out; the child panel has an open-ended Line items arrow in and an open-ended Pick list arrow out."
+      },
+      "data-flow-level": {
+        "answer": "yes",
+        "evidence": "Only 1 and 2 appear in the parent; 2.1, 2.2 and the Stock ledger store appear only in the expansion, which keeps the child-only store inside that level."
+      },
+      "data-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Text key under the panels covers rectangle, numbered oval, open parallel lines, arrow as named payload, open end as parent interface and tint as diagram level."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each flow name sits beside its own arrow (Order form by the Customer arrow, Stock hold beside the arrow to Stock ledger)."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms repeat consistently: Line items and Pick list read the same in the parent and child panels and in the title's 'pick lists'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is two process diagrams with ovals and rectangles."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; labels are full words like Take order, Stock ledger and Warehouse."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate flow labels on the light grey panel tint are well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and bold panel headers sit on white and light grey with strong contrast."
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "block": "share-box",
+  "definition": "sha256:faef4abe7d23ab8ecbbb7f09d101ad74f5951a16b3c87b4e1685e7048c50a5dc",
+  "checklist": "sha256:0244f4aac7b2b7296c5bd9bbdb1ed8b03851d27c609ae86386a8a8fb3b816b43",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6260b629bbe53fa987d188813294015acdba03be5be20d535f73c30945335672"
+  },
+  "answers": {
+    "house": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "$5M is a part of the $20M addressable market, so the 25% is a share of one total."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The full grey track is labelled 'Addressable market: $20M', and the blue fill covers a quarter of it, matching 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share (ours, blue) is singled out against the rest of the market in grey, with no further breakdown."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is a straight horizontal bar; no ring, pie or gauge."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The title 'We serve a quarter of the $20M addressable market' and the right label 'Addressable market: $20M' name the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "'Our share: 25%, $5M' is printed in bold directly beneath the filled blue part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Saturated blue fill against a very light grey track, well above 3:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'We serve a quarter of the $20M addressable market'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue fill is one quarter of the track, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no subtitle; only the headline sits above the bar."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white, far above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark '25%, $5M' and grey '$20M' text on white, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Our share: 25%, $5M' sits under the filled part and 'Addressable market: $20M' under the track's right end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Addressable market' is the same term in the title and in the right-hand label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels and the title are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Labels are short phrases like 'Our share'; no long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "One bar with labels beneath it, not category labels beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold label and grey right-hand label on white, both above 4.5:1."
+      }
+    }
+  }
+}

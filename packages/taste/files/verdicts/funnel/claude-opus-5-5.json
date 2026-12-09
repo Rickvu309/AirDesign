@@ -1,0 +1,69 @@
+{
+  "block": "funnel",
+  "definition": "sha256:a324872646e8cc692e178759b23740107623c1c7e7e983c0d8ff2163fec7675a",
+  "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:efe7ba1401bbaf24913578699e4f55c7b31a544a9d6bc54244f64d824fdb1c63"
+  },
+  "answers": {
+    "house": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "Stages run widest first, Leads 12,400 > Qualified leads 3,720 > Proposals sent 890 > Deals won 214, each a subset of the one above."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "Every tier carries its own white count: 12,400, 3,720, 890, 214."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "Beside each gap the right column gives count and reason: '−8,680 No fit with the target segment', '−2,830 No budget this year', '−676 No agreement on price or timing'."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "All four tiers share one saturated blue fill with no colour difference, so nothing needs keying; stage names are labelled at left."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Tiers narrow in even steps (Deals won is still about a third of the top width despite being under 2% of Leads), so size is read from the printed counts."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "Four stages: Leads, Qualified leads, Proposals sent, Deals won."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "All four tiers have the same height, about 165 px each, separated by equal white gaps."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "The narrowest tier shows '214' in the same bold white size as '12,400', and its name 'Deals won' matches the other left labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stage name at left has a leader line running into its tier, e.g. 'Proposals sent' to the 890 tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stage names use everyday sales words (Leads, Qualified leads, Proposals sent, Deals won) and loss notes use plain phrases like 'No budget this year'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart: stage labels point by leader lines into trapezoid funnel tiers, not beside bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Stage names are near-black on white; loss notes are mid-grey on white at body size and readable."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white counts on the strong blue tiers give roughly 5.5:1 or better."
+      }
+    }
+  }
+}

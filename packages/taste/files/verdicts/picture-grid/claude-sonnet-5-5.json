@@ -1,0 +1,45 @@
+{
+  "block": "picture-grid",
+  "definition": "sha256:cb882ee1007edb827ee41590f6d4125c98810dc3bb9ea85ceabca343b75ee64c",
+  "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c5eeffd56ddaf0e093324339ea145cb94c98bf3cc8597810b4e8f808f936b3cd"
+  },
+  "answers": {
+    "house": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "Four photos each measure about 408 by 302 px, in one row with matching tops and bottoms."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "All four are plain rectangular colour photos with the same crop and no borders, filters or frames."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Each tile shows one of the four port machines the header names: crane, straddle carrier, reach stacker, yard tractor."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "Left to right the machines run crane, carrier, stacker, tractor, which is ship-to-gate order."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Every photo has a bold noun-phrase caption directly beneath it, left-aligned at the same height."
+      },
+      "picture-grid-name-people": {
+        "answer": "n/a",
+        "evidence": "No people in the tiles: the four photos show a crane, a straddle carrier, a reach stacker and a yard tractor."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline 'Four machines move a box from ship to gate' is near-black on white."
+      }
+    }
+  }
+}

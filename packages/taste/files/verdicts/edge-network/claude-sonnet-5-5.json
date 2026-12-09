@@ -1,0 +1,81 @@
+{
+  "block": "edge-network",
+  "definition": "sha256:c5011b197bf9460b7db0429ef3582b868cf222b53a68c4a5a5ad4e0daf11361f",
+  "checklist": "sha256:4968b0744ccf7446248a05fffa617d9a49d92e0bd4df4a99ef82f4e720edac1b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d383d74fa8f2da386ed1477c1a61e2d1e392a0d0317d362286450b688813fb8c"
+  },
+  "answers": {
+    "house": {
+      "edge-network-map-with-route": {
+        "answer": "yes",
+        "evidence": "Dashed and solid route lines are drawn over a grey Europe basemap between Lisbon, Madrid, Warsaw, Berlin, Frankfurt and Dublin."
+      },
+      "edge-network-typed-endpoints": {
+        "answer": "yes",
+        "evidence": "Viewers are blue pins (Lisbon, Warsaw), points of presence are open circles (Madrid, Berlin) and the origin is a blue diamond (Dublin)."
+      },
+      "edge-network-serving-path": {
+        "answer": "yes",
+        "evidence": "Solid arrows go from each viewer to a point of presence, then dashed cache-miss lines run to the Frankfurt cache and on to the Dublin origin."
+      },
+      "edge-network-path-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads show direction, and the key separates solid 'Viewer request' from dashed 'Cache-miss fetch'."
+      },
+      "edge-network-role-key": {
+        "answer": "yes",
+        "evidence": "Key lists Viewer, Point of presence, Regional edge cache, Origin, Viewer request and Cache-miss fetch; city labels in place do not name roles."
+      },
+      "edge-network-regional-cache": {
+        "answer": "yes",
+        "evidence": "Madrid and Berlin dashed routes both end at the black Frankfurt square, which then links on to the Dublin origin."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit in white boxes next to their markers (Warsaw under its pin, Frankfurt under the square, Dublin above the diamond)."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subtitle's 'CloudFront' and 'Amazon S3 in Dublin' match key entries 'Point of presence (CloudFront)' and 'Origin (Amazon S3)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture is a grey Europe map with pin, ring, square and diamond markers and solid blue or dashed grey route lines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS and S3 appear, both standard; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black city names on white label boxes; HTTPS in dark grey on white boxes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the key to the right of the map lists four point markers (pin, ring, square, diamond) and two line types, not segments of a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key stacks to the right of the map with no frame around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by shape (pin, ring, square, diamond) and by solid versus dashed line, each with text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Entries such as 'Point of presence (CloudFront)' and 'Cache-miss fetch' are black on the white area right of the grey map."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and slate subtitle on white."
+      }
+    }
+  }
+}

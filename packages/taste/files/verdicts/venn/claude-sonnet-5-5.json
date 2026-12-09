@@ -1,0 +1,57 @@
+{
+  "block": "venn",
+  "definition": "sha256:ca5b5b1bfd8e5f663dd8f27111800c83f72999c4a1b45b0a66d93c8df311a37d",
+  "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:653a07c24b0a8aec170ec1952c9fbfe478ef7e109958294f4b0f8eb8624fc8e4"
+  },
+  "answers": {
+    "house": {
+      "venn-two-or-three-sets": {
+        "answer": "yes",
+        "evidence": "Two overlapping circles are drawn."
+      },
+      "venn-every-zone-real": {
+        "answer": "yes",
+        "evidence": "The three zones, online only, both and in-store only, all exist; the overlap holds the '41% buy both' share."
+      },
+      "venn-sets-named": {
+        "answer": "yes",
+        "evidence": "The left circle is labelled 'Buy online' and the right circle 'Buy in store' inside each."
+      },
+      "venn-overlap-is-the-point": {
+        "answer": "yes",
+        "evidence": "The lens-shaped overlap is darker and carries the large bold text '41% buy both'."
+      },
+      "venn-equal-circles": {
+        "answer": "yes",
+        "evidence": "Both circles have the same diameter of about 575 px."
+      },
+      "venn-fill-explained": {
+        "answer": "yes",
+        "evidence": "Overlap is a deeper blue than the two outer zones, and its meaning is written in the zone as '41% buy both', while outer zones are named by set labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the zone it names: 'Buy online' left, '41% buy both' in the overlap, 'Buy in store' right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Buy online', 'Buy in store' and 'buy both' use one consistent plain verb."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the exhibit is two pale blue circles whose names 'Buy online' and 'Buy in store' sit inside them, plus a '41% buy both' overlap."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text on very pale blue fills is far above 4.5:1."
+      }
+    }
+  }
+}

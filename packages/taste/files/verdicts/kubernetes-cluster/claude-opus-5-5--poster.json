@@ -1,0 +1,94 @@
+{
+  "block": "kubernetes-cluster",
+  "variant": "poster",
+  "definition": "sha256:2c60087e6c026d93161f74ee5312f8771bc2c57fdefe2d80d0a90cc8c8c64547",
+  "checklist": "sha256:759c7b9c08bca567c9462810c504d4a6d7aa1837a553d4eb196c5ffd65eba5a4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:388f34e4e68152e2587abb57d70f88f2031dc200257b5cde42abe015c03b4e7b"
+  },
+  "answers": {
+    "house": {
+      "kubernetes-cluster-control-plane": {
+        "answer": "yes",
+        "evidence": "A dashed 'Control plane' strip at the top of the EKS cluster holds API server, Scheduler, Controllers and etcd store, above the two shaded node groups."
+      },
+      "kubernetes-cluster-namespace": {
+        "answer": "yes",
+        "evidence": "Dotted 'shop namespace' and 'payments namespace' rows group each Service with its Pods, while pale-blue columns 'General-purpose node group' and 'Memory-optimised node group' cut across them for placement."
+      },
+      "kubernetes-cluster-placement": {
+        "answer": "yes",
+        "evidence": "checkout Pods and payments Pods sit in the General-purpose column; cart Pods and ledger Pods sit in the Memory-optimised column."
+      },
+      "kubernetes-cluster-replica-scope": {
+        "answer": "yes",
+        "evidence": "Every workload card states 'Desired: N' – checkout 3, payments 2, cart 3, ledger 3."
+      },
+      "kubernetes-cluster-selects": {
+        "answer": "yes",
+        "evidence": "Service payments 'selector app=payments' has a blue 'selects' arrow to payments Pods labelled 'app=payments'; checkout does the same with app=checkout."
+      },
+      "kubernetes-cluster-focus": {
+        "answer": "yes",
+        "evidence": "Thick blue lines trace payments Service -> payments Pods -> SQL -> ledger Pods on the memory-optimised group, matching the title."
+      },
+      "kubernetes-cluster-key": {
+        "answer": "yes",
+        "evidence": "The thick blue line style is not self-explanatory and the top-right key defines it as 'Thick line: the followed path'; frames and grey arrows are labelled in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'selects', 'Redis' and 'SQL' each sit on their own arrow; node-group names head their shaded columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'payments Pods', 'ledger' and 'memory-optimised nodes' match the cards and the 'Memory-optimised node group' heading."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a cluster diagram of namespace rows crossed by node-group columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "EKS is spelled out as 'Amazon Elastic Kubernetes Service (EKS)'; SQL and Redis are standard names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Card text like 'Desired: 2 app=payments' is near-black on white cards sitting on pale blue, well over 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name: checkout, checkout Pods, cart Pods, payments, payments Pods, ledger Pods, and the four control-plane parts."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black names on light grey or white cards, e.g. 'etcd store', 'cart Pods'."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Every object and arrow is labelled directly; the key holds a single entry only for the thick blue path style that no label names."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the only key entry is a thick blue arrow for the followed path."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The one-line key sits loose in the cluster frame's top-right corner with no box of its own."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's arrow is drawn thick as well as blue, matching the thicker SQL and selects lines versus the thin grey Redis line."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Thick line: the followed path' is dark text on white."
+      }
+    }
+  }
+}

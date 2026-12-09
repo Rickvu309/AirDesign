@@ -1,0 +1,69 @@
+{
+  "block": "stat-strip",
+  "definition": "sha256:f04c065cca4f90f7d3f10bb80afe659e16e03b3ed66eaa08437bb50367ee0864",
+  "checklist": "sha256:594b76b0bca3c09b53104ebde4605c2b85fce04fd61abbe51794cd048e74f823",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6c25f229e68e8d7bde1cdd342ebeb9c60cd9ac9fb38a7efa237c48ce0268b5a0"
+  },
+  "answers": {
+    "house": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "The strip holds three figures: $96M, 1.9M and 4.6."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "All three numerals share one large navy size, with identical label and grey source-note styles under matching grey rules."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "$96M carries its currency, 1.9M is 'Loyalty members', and 4.6 is an 'Average delivery rating out of 5'."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its own figure, e.g. 'Online sales in FY26' under $96M, with wide gaps between columns."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons: each column is a grey rule, a large numeral, a label and a source note."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons appear; the figures are identified by text labels such as 'Loyalty members in the Nordics'."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "Each figure has its own source note: Finance close pack Q4 2026, CRM extract December 2026, Delivery survey Nov 2026 (n=1,240)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name what each figure counts and its scope, e.g. 'Loyalty members in the Nordics'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording such as 'Online sales' and 'delivery rating' matches the sources' 'Delivery survey' terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a row of three figure tiles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are near-black on white, well above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each source names a specific dataset, such as 'Delivery survey, Nov 2026 (n=1,240)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source notes on white are dark enough to exceed 4.5:1."
+      }
+    }
+  }
+}

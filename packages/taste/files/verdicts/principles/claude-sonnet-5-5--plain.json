@@ -1,0 +1,46 @@
+{
+  "block": "principles",
+  "variant": "plain",
+  "definition": "sha256:343c9c5298f20b9f9f2d360fc789412abbaabec8c0db95bf9bc6c80a9f8bcc2c",
+  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:941218db0dd78156b3e8307cebd1ce99d4fe84e7fd4bce82b8bb76ff731275da"
+  },
+  "answers": {
+    "house": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles in two columns, name left and explanation right."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "'Let managers set their own rotas' is a single idea; the other three names are single ideas too."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are 5 to 6 words, bold on one line, and visibly heavier than the regular explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give the rationale, e.g. 'Online orders grow 38% a year while store sales stay flat'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Positions are arguable, e.g. 'Close a store before opening one'."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Names all begin with an imperative verb: Close, Put, Let, Pay."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black names on white, no numbered discs on this variant."
+      }
+    }
+  }
+}

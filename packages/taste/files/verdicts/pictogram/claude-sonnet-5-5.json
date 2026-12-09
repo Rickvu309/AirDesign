@@ -1,0 +1,85 @@
+{
+  "block": "pictogram",
+  "definition": "sha256:a5b7a45d15cf5260d371fbd10b4301c253c79404dde060ce3db01ec93b236242",
+  "checklist": "sha256:652485f7e9eaf6757f569a79386ad7e16f9fe21d61c663aeef488465287da894",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d714823f3f7bae8af1962c1bb763796bd033ee9690eaee0da3d4a171c72ce4c2"
+  },
+  "answers": {
+    "house": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "Text beside each array says '23 in 100 Missed follow-up / 77 Attended follow-up' and '12 in 100 ... 88', and the footnote says 'Each mark represents one of the 100 patients'."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Every circle in both 10-by-10 grids has the same size and each stands for one patient."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "All circles are fully drawn, either solid blue or hollow; none is cut or half-filled."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Both the affected (solid blue) and the remaining (outlined) icons are drawn, so each grid shows all 100 patients."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Riverside Clinic and Hilltop Clinic both use a 100-patient grid and the same 'in 100' phrase, so the two risks are directly comparable."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Solid blue icons fill from the top left in order: two full rows and three more at Riverside (23), a full row and two more at Hilltop (12)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark '23 in 100' and '12 in 100' and normal dark text on white, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Riverside Clinic' and 'Hilltop Clinic' head each array, with 'Missed follow-up' and 'Attended follow-up' naming the two outcomes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Missed follow-up' echoes the headline's 'missed follow-up' and the subtitle's 'follow-up attendance'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the two array titles 'Riverside Clinic' and 'Hilltop Clinic' are two words each, with nothing shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two 10-by-10 grids of circles sit side by side, with the clinic names printed under each grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for labels and a grey note, all above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Riverside patients missed follow-up nearly twice as often'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title matches the grids: 23 filled icons at Riverside against 12 at Hilltop, nearly double."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Follow-up attendance, East Wharf clinics, spring 2025, per 100 patients' gives measure, place, period and denominator."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black 'Riverside patients missed follow-up' title and the lighter grey per-100-patients subtitle both read sharply on the white slide."
+      }
+    }
+  }
+}

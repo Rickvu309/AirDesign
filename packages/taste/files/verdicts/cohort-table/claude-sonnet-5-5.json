@@ -1,0 +1,65 @@
+{
+  "block": "cohort-table",
+  "definition": "sha256:bf907cae0a0375e25f1dcb71b687936506cd3a07acd8cc791cd37df46349dd93",
+  "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0c98242e47d0ba23c80dc445706393f414d876e0af59a3370613b7e2bc4ec2c3"
+  },
+  "answers": {
+    "house": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "Rows are 'First paid' months 2025-01 to 2025-06, so a subscriber enters the cohort at the first payment, one distinct row per cohort."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "Columns M1 to M8 are months since first payment, with the note 'M1 = first month after first payment'."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of paying subscribers still active' and the key 'Subscribers still active' name unit and metric."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "A Count column prints cohort sizes: 428, 451, 469, 512, 536, 584."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "Unreached months are left blank, leaving a triangle of cells, and the key says 'Blank = future'."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "One 0% to 100% five-step blue key covers the table; the same 77% looks the same in 2025-04 M2 and 2025-06 M3."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels like 2025-01, column heads M1 to M8 and the Count heading name every row and column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Subscribers still active' in the key matches the title and subtitle wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; it is a table with left-aligned month labels and cell shading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels and column headings are near-black or dark grey on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages sit on bright or dark blue cells and dark percentages on the lighter periwinkle cells, all readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and grey subtitle on white, above 4.5:1."
+      }
+    }
+  }
+}

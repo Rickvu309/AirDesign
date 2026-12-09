@@ -1,0 +1,103 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:2d1487df01fc5216c168731a71f1e5becf5b3bdbb1f373e8bcf40d4bfc54f4cb",
+  "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c507a4cb1d61feb13d5e03a29e1ef9038912b3b0585d9b44915f5e99e8f7fcc7"
+  },
+  "answers": {
+    "house": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Rows run Introduce the feedback model, Model a feedback conversation, Practice in pairs, Submit an exit ticket, Recap the model, from introduction to conclusion."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Every row has a Duration value: 5 min, 5 min, 25 min, 5 min, 5 min."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows name what people do, e.g. 'Practice a feedback conversation in pairs' and 'Model a feedback conversation', not just topics."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do to show understanding."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "Only activity durations (5 min, 25 min) are shown, with no clock or elapsed times alongside."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Duration values are near-black on white; the bold 25 min row is even darker."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold headline, grey subtitle 'Feedback workshop · Toronto · 2026' and grey column headers on white are all above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by hairlines; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black activity names and durations on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: durations are printed as text (5 min, 25 min) in a right-hand column."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "The five activities (5 + 5 + 25 + 5 + 5 min) add up exactly to the '45 min total' shown beneath the table, so nothing overruns."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Header 'Learning activity' labels the left column of task names and 'Duration' the right column of minutes; the bold row 'Practice a feedback conversation in pairs · 25 min' matches the headline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'More than half the workshop is paired practice' matches the bold row 'in pairs' (25 of 45 min); subtitle 'Feedback workshop' matches 'feedback model' and 'feedback conversation' rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row text on white, slate-grey column headers and subtitle on white above 4.5:1, bold navy total."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d1487df01fc5216c168731a71f1e5becf5b3bdbb1f373e8bcf40d4bfc54f4cb",
+      "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
+      "images": {
+        "house": "sha256:c507a4cb1d61feb13d5e03a29e1ef9038912b3b0585d9b44915f5e99e8f7fcc7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length or end time is stated; only a summed '45 min total' under the Duration column."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit is a two-column table with headers Learning activity and Duration."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows five activity rows from 'Introduce the feedback model' to 'Recap the model and name a next step'."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; table text covered by cell contrast."
+          }
+        }
+      }
+    }
+  ]
+}

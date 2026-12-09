@@ -1,0 +1,62 @@
+{
+  "block": "kpi",
+  "variant": "emphasised",
+  "definition": "sha256:139e19784ba396d69f55ab6fc17a1f28e06a40d102b0807f0ccd674aa9b14577",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:aab188ca55d8b0b1de991977bcefae2995f340ba1d35ccabfa293f00e5765838"
+  },
+  "answers": {
+    "house": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Beneath the blue 41% the grey text '+6 pts vs 35% target, +12 pts vs FY25' states both comparisons with plus signs for direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The percent sign is part of the bright blue figure '41%'."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Single figure only: one emphasised blue 41% tile, no second figure whose style could differ."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is both the largest text and the only coloured (vivid blue) element, so it dominates the black label and grey comparison."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The black label 'Gross margin in the Nordics' is set immediately under the blue numeral, the only number in the block."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The emphasis is done with blue type on the numeral, not with a gauge or status light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Just the one blue figure is shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label states the measure (gross margin) and scope (the Nordics) for the blue 41%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording 'Gross margin in the Nordics' with the comparison phrased as '+6 pts vs 35% target'; terms agree."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is one blue numeral tile with text lines beneath a thin rule."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black label on white is very high contrast, and the grey comparison text is dark enough to clear 4.5:1; the large blue numeral clears 3:1."
+      }
+    }
+  }
+}

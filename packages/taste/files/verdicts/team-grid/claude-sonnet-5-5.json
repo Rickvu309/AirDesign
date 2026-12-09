@@ -1,0 +1,65 @@
+{
+  "block": "team-grid",
+  "definition": "sha256:c313ffafaf3e1aa4d741f44b1baa227efe8de1c84180ac72dddfd82e921de544",
+  "checklist": "sha256:4466bf79e8df1b334afb17895b6e651b70e67c7abfeed9a3732324eb09d261c5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:44ebfb03c6cff2b729d1ae41a275da67d3981df9f26fe2a02a5f644def5260b0"
+  },
+  "answers": {
+    "house": {
+      "team-grid-real-portraits": {
+        "answer": "yes",
+        "evidence": "All four are real studio portraits of the astronauts in orange suits, with no silhouettes or empty frames."
+      },
+      "team-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four are circles of the same size, in colour, against the same dark background."
+      },
+      "team-grid-person-circle": {
+        "answer": "yes",
+        "evidence": "Every person is in a circle and no square or logo shapes are used."
+      },
+      "team-grid-named": {
+        "answer": "yes",
+        "evidence": "Each has a bold name with the role just below, in the same order for all four."
+      },
+      "team-grid-why-them": {
+        "answer": "yes",
+        "evidence": "A third line says what each did, such as 'Pilot of SpaceX Crew-1, 168 days in space' and 'Longest single flight by a woman, 328 days'."
+      },
+      "team-grid-lead-first": {
+        "answer": "yes",
+        "evidence": "The grid begins with Reid Wiseman, Commander, then Pilot Victor Glover and the two mission specialists."
+      },
+      "team-grid-name-over-role": {
+        "answer": "yes",
+        "evidence": "Names are larger and bold, while the roles are smaller regular text."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Four astronauts flew Artemis II around the Moon' is bold dark navy on white, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the slide is four portraits with names and role lines."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the grid shows four circular portraits with a name, role and one descriptor each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is four centred portrait columns."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is names, roles and grey descriptors under the portraits."
+      }
+    }
+  }
+}

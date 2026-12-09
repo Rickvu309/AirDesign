@@ -1,0 +1,115 @@
+{
+  "block": "hypothesis",
+  "definition": "sha256:440b3cf58d5bbad3ec8feafd69136a58bdd296ce1aeec8d1674b47baed86eee3",
+  "checklist": "sha256:0ed402453ada39e90c479e5af68ee9ec232a618f50609f0b088b8aa1ec58b72b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:46dba8b3885655d7bc9d22223cbaecbb61ca06c98fe994b19aa5d6e337aea053"
+  },
+  "answers": {
+    "house": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Three bold claims, e.g. 'Same-day delivery raises basket size by at least 10% in our city stores', each of which could prove false."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Middle 'Test or result' column gives the pilot result, a March test on 3,000 app orders, and the post-closure sales figure."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds are stated: 'at least 10%' beaten by 14%, 'holds if order volume falls by less than 15%', 'less than 2%' vs the 3.4% fall."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each row tests one claim (basket size, the €4.90 price, Lyon closures), none is two claims joined by 'and'."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Status column uses only Supported, Not yet tested and Rejected, with a small icon beside each."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each answer drives a decision: roll out same-day delivery, set the delivery fee, or whether to close the two Lyon stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the slide is a table of three text rows."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin grey rules and padding; there are no empty spacer rows or columns between the three data rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold and regular text on white, and grey-slate headers on white, all comfortably above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags read 'Supported', 'Not yet tested' and 'Rejected', at most 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each of the three status tags sits on a single line in its pale grey pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Status wording is descriptive: 'Supported', 'Not yet tested', 'Rejected'."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the words; the pale grey fill is the same for all tags and only the small icon varies (green plus, grey bar, red minus)."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: Supported, Not yet tested and Rejected each appear once, all in the same pale grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on a very light grey pill, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column heads Hypothesis, Test or result and Status head their columns, and each status chip (Supported, Not yet tested, Rejected) with its icon sits on the same row as the hypothesis it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Status words 'Supported', 'Not yet tested' and 'Rejected' are plain, and the test column agrees, for example 'Basket size rose 14%' beside Supported and 'Group sales fell 3.4%' beside Rejected."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold hypotheses, dark result text and dark chip labels on pale grey chips are high-contrast; grey column heads on white are around 6:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:440b3cf58d5bbad3ec8feafd69136a58bdd296ce1aeec8d1674b47baed86eee3",
+      "checklist": "sha256:0ed402453ada39e90c479e5af68ee9ec232a618f50609f0b088b8aa1ec58b72b",
+      "images": {
+        "house": "sha256:46dba8b3885655d7bc9d22223cbaecbb61ca06c98fe994b19aa5d6e337aea053"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; this is a three-column table with Hypothesis, Test or result and Status column headers only."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the table has plain text cells under three column headers."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide is a table, with Hypothesis, Test or result and Status headers over text cells rather than chart labels."
+          }
+        }
+      }
+    }
+  ]
+}

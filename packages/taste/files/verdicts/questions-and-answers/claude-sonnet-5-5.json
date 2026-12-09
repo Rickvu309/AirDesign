@@ -1,0 +1,65 @@
+{
+  "block": "questions-and-answers",
+  "definition": "sha256:71a53277f33ac82ef874e3fe3616df12c484e88942101a0ade1f45b3d1c588e3",
+  "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:cf14afc564973a9c30eb8d3dbd0fe3ac830002762c8093cb7dcaccb383338c9a"
+  },
+  "answers": {
+    "house": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Questions are what staff would ask, e.g. 'Will anyone lose their role?' and 'Who pays to relocate?'."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Answers open with the answer: 'No.', 'Billing moves in March', 'We cover up to €8,000 per person'."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold in a left column, answers regular weight in a right column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer sits level with its question on the same row, in the same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "All four concern the Porto move named in the title 'All 140 agents keep their roles as support moves to Porto'."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Every answer is one line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain sentences like 'They should drop from six hours to two', with no sales language."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide is two text columns of bold questions and plain answers, with no chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: no chart or diagram, only Q and A rows such as 'When do we move?' beside 'Billing moves in March'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows four rows of bold question text in a left column, each beside a plain answer sentence."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide shows a bold title and four question and answer pairs, which are body text rather than chart labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and questions on white."
+      }
+    }
+  }
+}

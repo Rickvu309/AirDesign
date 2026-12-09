@@ -1,0 +1,45 @@
+{
+  "block": "hero-picture",
+  "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
+  "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3cc42ddcf5e7dea7b19f10adf7e6713ce893672f21d024d8d9a9d620b99f106e"
+  },
+  "answers": {
+    "house": {
+      "hero-picture-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is dark navy on a solid light grey panel, so the photo does not sit behind any letter, and the contrast is above 12:1."
+      },
+      "hero-picture-relevant": {
+        "answer": "yes",
+        "evidence": "A real photo of a container ship and gantry cranes at night in a port, matching 'Hamburg terminal visit' and 'Altenwerder works through the night'."
+      },
+      "hero-picture-resolution": {
+        "answer": "yes",
+        "evidence": "The cranes, containers and ship lettering look sharp across the full 1920 px width, with no visible pixelation."
+      },
+      "hero-picture-glance": {
+        "answer": "yes",
+        "evidence": "The headline is set very large in one block and reads in a second or two."
+      },
+      "hero-picture-two-lines": {
+        "answer": "yes",
+        "evidence": "It breaks into two lines, 'Altenwerder works / through the night'."
+      },
+      "hero-picture-one-idea": {
+        "answer": "yes",
+        "evidence": "Only the small kicker 'HAMBURG TERMINAL VISIT' and the headline appear over the photo, with no list or chart."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The blue kicker is about 5:1 on the light panel and the navy headline is far higher."
+      }
+    }
+  }
+}

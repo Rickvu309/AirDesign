@@ -1,0 +1,125 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:ac02cd4549a3164339fd6d51775507a17036e76c009d24f468d6e308c4fa5f46",
+  "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:79d72452067bce03aedf46443e8f12a05821850dd2eeaef2bec94e6f4270ac5f"
+  },
+  "answers": {
+    "house": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Each benchmark is a short thin black vertical tick crossing its own grey bar (50.0 on Women, 2.6 on First Nations staff, 19.0 on the language row), much slimmer than the bar."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "The tick sits on the same horizontal row as its bar for all three items, e.g. the 2.6 tick cuts through the 3.6 bar, so actual and benchmark read together."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The top tick is labelled 'Benchmark 50.0' and the title says 'three staff representation benchmarks were met', so the marker is named."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All three bars start at the grey vertical axis line on the left, which is the zero baseline; none is truncated."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "The one miss (3.8 vs 19.0) is blue but also reads without colour: the bar stops far short of its tick, the value is bold, and the title says only two of three benchmarks were met."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded poor/satisfactory/good bands: the plot area is plain white behind three bars with black ticks."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows run Women, First Nations staff, First language other than English, which is descending gap to benchmark (+4.5, +1.0, -15.2) rather than random."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names (Women, First Nations staff, First language other than English) sit left of each bar and the tick labels say 'Benchmark 50.0', 2.6 and 19.0 at the ticks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The tick label 'Benchmark' uses the same word as the title 'staff representation benchmarks', and the values use plain numbers in %."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; the longest, 'First language other than English', wraps onto two short lines and is still complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The three category labels are right-aligned and end at the same x just left of the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on a white background, well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values 54.5, 3.6 and 3.8 are printed to the right of their bar ends, outside the bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns; the chart has three horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; only actual bars with benchmark ticks are shown."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit draws three horizontal grey and blue bars, each crossed by one black benchmark tick."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values on this chart: all three bars (Women, First Nations staff, First language other than English) run right from zero and are labelled 54.5, 3.6 and 3.8."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the widest is '54.5' beside the Women bar, so no scaling is needed."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark navy on white, and the bold 3.8 is the same dark colour."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Two of three staff representation benchmarks were met' sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding: women (54.5 vs 50.0) and First Nations (3.6 vs 2.6) meet benchmarks while the language row (3.8 vs 19.0) does not."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Central West Catchment Management Authority, share of staff, 2011 (%)' gives the body covered, the measure, the year and the unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle identify the reporting unit (Central West Catchment Management Authority), the measure with unit (share of staff, %) and the period (2011)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black bold and the subtitle is mid grey on white, both above the required ratio."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source reads 'Central West Catchment Management Authority, 2010-11 Annual Report, p. 25', naming a specific publication and page."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white at roughly 5:1, legible and above 4.5:1."
+      }
+    }
+  }
+}

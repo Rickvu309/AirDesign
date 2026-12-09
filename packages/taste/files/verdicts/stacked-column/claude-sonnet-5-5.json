@@ -1,0 +1,146 @@
+{
+  "block": "stacked-column",
+  "variant": "absolute",
+  "definition": "sha256:3d029ea3ad2d5403e22b9a355b395b875136af5d8eaa730878b4afa76325c10c",
+  "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0b40c6b1080e7ca3de4541a6c22afeb6b044e5d6e2d90d790d942af49535b03f"
+  },
+  "answers": {
+    "house": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Each segment is one quarter of the year's gas use (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec), and the four add to the annual total, e.g. 0.93+0.44+0.21+0.68 = 2.27."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five columns are compared, 1982 to 1986."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Four segments per column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The blue Jan–Mar segment, the one the title is about, sits on the baseline, and the order Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec is the same in every column."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "Totals vary and each is printed above its column: 2.27, 2.35, 2.43, 2.69, 2.91."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Part names Oct–Dec, Jul–Sep, Apr–Jun and Jan–Mar are written to the right of the last column, level with its segments, with no separate key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments; all values are positive from 0.21 to 1.16."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "Not a 100% chart; the columns have varying heights from 2.27 to 2.91."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the five stacked columns stand upright, with their totals 2.27 to 2.91 printed above them."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The column totals sit above the tops of the columns, and all values are positive."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: each segment is a plain quarterly amount such as 0.93 or 1.16 billion therms, not a difference between two values."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is five stacked columns for 1982 to 1986, with Jan–Mar in blue at the base of each."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every quarterly segment is positive, from 0.21 up to 1.16."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels over three digits; they are 0.21 to 2.91 in billion therms."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values on saturated blue and dark values on the grey segments and above the columns, all clear of 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Years sit under each column and the quarter names are beside the last column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 'Jan–Mar' label matches the title's 'January to March' and the subtitle's 'by quarter'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the labels are years (1982–1986) and quarter ranges like 'Jan–Mar', all very short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the year labels sit beneath five upright columns and the quarter names to the right of the last column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark part names, grey year labels and bold black 'Jan–Mar' on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'January to March was the peak quarter every year'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue Jan–Mar segment is the largest in every column (0.93 to 1.16)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with its key subject, 'January to March', and the finding follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'UK gas consumption by quarter, 1982–1986, billion therms' gives measure, geography, period and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give the subject (UK gas consumption), unit (billion therms) and period (1982–1986)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'January to March was the peak quarter every year' headline and the grey UK-gas subtitle both stay crisp on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Durbin and Koopman (2001), UKgas series (R datasets)' names the series."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits directly under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text under the year labels starts at the same left margin as the headline above."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey 'Durbin and Koopman (2001)' source line is about 6:1 on white."
+      }
+    }
+  }
+}

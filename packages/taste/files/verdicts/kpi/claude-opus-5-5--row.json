@@ -1,0 +1,62 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:fd19b8eb2aace89aee7e7ca41ffbb594129553d2425ecf073dff294d4ced4468",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4364e2068bfc2195fa5c54bab02d664d775367305c211d8006fea7e1418ae0e7"
+  },
+  "answers": {
+    "house": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each tile has a signed comparison against plan: '+6 pts vs plan', '+$2M vs plan', '−3 pts vs plan'."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Units are on every number: 41%, $18M and 92%."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All three tiles use the same large dark-navy numeral, same black label size and same grey comparison line under matching grey rules."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "In each of the three tiles the numeral (41%, $18M, 92%) is the largest text, well above its label."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each label ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') sits directly under its own number, with wide gaps between the three columns."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Margin, revenue and renewal are all plain numerals; no gauges or traffic lights."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The row holds three figures, within the four maximum."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label names its measure and region, e.g. 'Nordics quarterly revenue' for $18M."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as 'renewal rate' and 'gross margin' are used, and every comparison uses the same word 'plan'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three numeral tiles side by side, each under a grey rule."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white and mid-dark grey comparison lines ('vs plan') on white both read at well over 4.5:1."
+      }
+    }
+  }
+}

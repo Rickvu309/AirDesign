@@ -1,0 +1,93 @@
+{
+  "block": "slope",
+  "definition": "sha256:063750872f4a2ee68c0d2b25694db6e6d7009dfe14fec29ad771575033f7d985",
+  "checklist": "sha256:5711d81d8a63bfc32c25e8b871fa2f9429fa65755bba8ba69423eebf95723df8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:07e85539f46dd8d5e06b2e3fd598d6f7e314b3ea321cd6ddfaa46bf43c21dc64"
+  },
+  "answers": {
+    "house": {
+      "slope-two-values": {
+        "answer": "yes",
+        "evidence": "Each of the five lines joins just two points, 2023 and 2025, with no points between."
+      },
+      "slope-named-lines": {
+        "answer": "yes",
+        "evidence": "Every line is named at its right end: App, Branch, Website, Chat, Phone; no key."
+      },
+      "slope-values-at-ends": {
+        "answer": "yes",
+        "evidence": "Values are printed at both ends of each line (78% to 74% for Branch, 62% to 81% for App), and also for the grey lines."
+      },
+      "slope-focus": {
+        "answer": "yes",
+        "evidence": "With five lines, only App and Branch, the ones the title names, are blue; Website, Chat and Phone are light grey."
+      },
+      "slope-direction-not-colour-alone": {
+        "answer": "n/a",
+        "evidence": "Colour marks focus, not direction: App rises and Branch falls but both are the same blue."
+      },
+      "slope-same-unit": {
+        "answer": "yes",
+        "evidence": "Both ends are percent of customers satisfied on one shared vertical scale, 48% to 81%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values for the blue lines and mid-grey values for the others, on white, about 6:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "End labels like '81% App' and '74% Branch' name the line and value, and '2023' and '2025' head the columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'App' and 'Branch' match the title's 'App satisfaction' and 'branch satisfaction'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, values and year headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five channel names (App, Branch, Website, Chat, Phone) are single words printed beside the 2025 values."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five lines join a 2023 column to a 2025 column, with names only at the right-hand ends."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and mid-grey labels on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'App satisfaction overtook branch satisfaction'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "App goes from 62% to 81% and crosses the Branch line, which falls from 78% to 74%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of customers satisfied by channel, 2023 and 2025, %' gives measure, split, years and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'App satisfaction overtook branch satisfaction' headline and the grey customers-satisfied subtitle both read well on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, channel satisfaction survey (illustrative)' names the survey."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey survey line under the lowest 48% point reads around 6:1 against white."
+      }
+    }
+  }
+}

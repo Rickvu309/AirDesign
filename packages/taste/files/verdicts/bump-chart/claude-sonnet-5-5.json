@@ -1,0 +1,93 @@
+{
+  "block": "bump-chart",
+  "definition": "sha256:57a40219c3bb616d510706a45803c8eb790f6a7e861d3fcfa7e95d14e5c969fd",
+  "checklist": "sha256:cc2ac0cfc44b7937b03caee3fa804917bae18f354f3e23bf20acdc557afd905a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c67f1c98cbc82f4f663b9fa627ea3655e1406544b97b1695e97338487d90f03a"
+  },
+  "answers": {
+    "house": {
+      "bump-rank-claim": {
+        "answer": "yes",
+        "evidence": "Title 'The app rose from fourth to first for customer contacts' is a claim about rank movement across five years, 2021 to 2025."
+      },
+      "bump-rank-rows": {
+        "answer": "yes",
+        "evidence": "Seven evenly spaced rows numbered 1 at the top to 7 at the bottom; position is rank, with no value scale."
+      },
+      "bump-names-both-ends": {
+        "answer": "yes",
+        "evidence": "Channel names with ranks sit at the left in 2021 order (Phone, Website, Branch, App...) and at the right in 2025 order (App, Website, Phone...); no legend."
+      },
+      "bump-focus": {
+        "answer": "yes",
+        "evidence": "Only the App line and dots are bright blue, as the title names; the other six lines are one light grey."
+      },
+      "bump-many-items": {
+        "answer": "yes",
+        "evidence": "Seven channels are shown with just one in colour and the rest in a single grey, not seven different hues."
+      },
+      "bump-lines-clear-of-text": {
+        "answer": "yes",
+        "evidence": "Lines begin and end at the dots, which sit clear of the rank numbers and names at both ends; no line crosses text."
+      },
+      "bump-entries-exits": {
+        "answer": "n/a",
+        "evidence": "All seven channels are ranked in every year from 2021 to 2025; none enters or leaves the list."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each channel name is on the same row as its first and last dot, so Phone, Website, Branch, App, Email, Chat and Post are clearly tied to their lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Channel names such as App and Website match the title's 'app' and the subtitle's 'each channel'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Names, ranks and year headings are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the seven channel names Phone, Website, Branch, App, Email, Chat and Post are single words shown in full at both ends."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the names flank a line chart, left names right-aligned to the ranks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Names and ranks are dark grey on white, with App in near-black."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'The app rose from fourth to first for customer contacts'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue App line climbs from rank 4 in 2021 to rank 1 in 2024 and 2025, as stated."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Rank of each channel by number of first contacts, 2021 to 2025' gives measure and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'The app rose from fourth to first for customer contacts' on white is about 17:1; the grey rank subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, first customer contacts by channel, 2021-2025 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line below the seven rank rows is about 6:1 on white."
+      }
+    }
+  }
+}

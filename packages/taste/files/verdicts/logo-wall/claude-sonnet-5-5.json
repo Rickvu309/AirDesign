@@ -1,0 +1,67 @@
+{
+  "block": "logo-wall",
+  "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+  "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+  },
+  "answers": {
+    "house": {
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Logos sit centred in equal slots on rows of five, five and three, with even column and row spacing and the last row centred."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "The widest rows hold five logos."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "All thirteen logos are dark or saturated on white and readable, including Fontsource, terrazzo and JSON Schema."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "Every logo is shown in its own brand colours or dark wordmark on white, and none is boxed or recoloured differently."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header reads 'AirDesign is built with these thirteen tools and standards', saying what the logos are."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "Each logo looks whole, with its icon and wordmark in natural proportion and nothing cropped or stretched."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'AirDesign is built with these thirteen tools and standards' is bold dark navy on a white slide with high contrast."
+      },
+      "logo-wall-equal-weight": {
+        "answer": "no",
+        "evidence": "Weights vary: the solid blue TS square and the bold VITE/VITEST wordmarks and pnpm block look heavy, while the thin React, Lucide, JSON Schema and small fast-check marks look light."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "logo-wall-equal-weight": {
+            "answer": "no",
+            "evidence": "The solid blue TS tile and the pnpm block are much heavier than the thin React, Lucide and fast-check wordmarks, so the weights are uneven."
+          }
+        }
+      }
+    }
+  ]
+}

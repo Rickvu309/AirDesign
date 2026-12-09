@@ -1,0 +1,196 @@
+{
+  "block": "migration-flow",
+  "variant": "poster",
+  "definition": "sha256:51debacb5dc532284834d1ba422fb26b6b35d0fa718c994914f566b77a06daa8",
+  "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:862f4bda6b4f865c4b33e7cec026c4910dd527f661eaf64ba49f002aa23ed59a"
+  },
+  "answers": {
+    "house": {
+      "migration-flow-source-tool-target": {
+        "answer": "yes",
+        "evidence": "Columns On premises, Migration tool, Cloud target with two rows: Netapp file share to Apache Airflow to S3, and Oracle to AWS DMS to Aurora."
+      },
+      "migration-flow-workload-inventories": {
+        "answer": "yes",
+        "evidence": "Cards name invoice files 18 terabytes, orders 2.1 terabytes, invoices bucket, orders replica and orders primary."
+      },
+      "migration-flow-replication-mode": {
+        "answer": "yes",
+        "evidence": "Airflow card says 'Nightly incremental copy' and AWS DMS says 'Full load, then sync'."
+      },
+      "migration-flow-cutover-meaning": {
+        "answer": "yes",
+        "evidence": "Step 5 arrow runs from orders replica to orders primary, listed as 'Cutover: repoint app'."
+      },
+      "migration-flow-live-destination": {
+        "answer": "yes",
+        "evidence": "orders primary is a stronger blue shaded card at the bottom of Cloud target in the After cutover row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered circles 1-5 sit on specific arrows and map to Steps such as '2 Reads redo logs'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps like 'Writes invoice files' and 'Applies changes' echo card text such as 'Holds invoice copies'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the image shows two rows of grey cards joined by numbered arrows across three dashed columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'DMS' is spelled out on its card as Database Migration Service (DMS); 'S3' and 'AWS' are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark circles and dark text on white are high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is Role, Shaded and Move entries plus a step list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps are laid out free under the diagram with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatch shapes (dashed box, bordered blue box, arrow) match marks, and step numbers appear on the arrows."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for all key and step entries."
+      },
+      "migration-flow-workload-focus": {
+        "answer": "yes",
+        "evidence": "The title is about invoice files moving first so only the orders database waits. The diagram shows two workloads at the same level: the NetApp invoice files go through Apache Airflow to the S3 bucket, and the Oracle orders database goes through AWS DMS to Aurora. Both tools are migration-tool cards and both inventories are data stores, so the levels are comparable."
+      },
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Key has a dashed Role box, a blue shaded box (live after cutover) and a Move arrow marked 'numbered in Steps'. A Steps list defines the black numbered circles 1 to 5, matching the badges on the arrows. Service icons inside the cards are labelled by the card names and are not repeated."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3b9c9e19b7671831629cb3136adcb29cce4103ede4b68c00d87e7af5232067cf",
+      "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+      "images": {
+        "house": "sha256:6b6e540c43ffadd47871c7262c18f1f23c1b5b1bea7cecb6fbaee834aef89cbf"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key has Role frame and numbered Move arrow, with a Steps list from 1 to 5."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3b9c9e19b7671831629cb3136adcb29cce4103ede4b68c00d87e7af5232067cf",
+      "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+      "images": {
+        "house": "sha256:6b6e540c43ffadd47871c7262c18f1f23c1b5b1bea7cecb6fbaee834aef89cbf"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Columns On premises, Migration tool, Cloud target, with two workload rows crossing them."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Sources 'invoice files · NetApp file share 18 terabytes' and 'orders · Oracle 19c 2.1 terabytes'; targets 'invoices bucket · Amazon S3' and orders replica."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Airflow reads 'Nightly incremental copy' and AWS DMS 'Full load, then sync'."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 'Cutover: repoint app' links the orders replica to orders primary."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "The orders primary card is blue-filled with a blue outline, below the replica in the After cutover row."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Title says invoice files move first so only the orders database waits; both workloads use matched database/file cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered circles sit on each arrow, and step 5 sits on the bend into orders primary."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps names like 'Reads redo logs' match the Oracle source and DMS card wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: columns of cards with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is spelled in the card as DATABASE MIGRATION SERVICE (DMS)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on near-black circles; Steps text dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key is a Role sample and an arrow sample plus a Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key at the bottom right has no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashed rectangle and arrow samples differ in shape and have text names."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels 'Role' and 'Move, numbered in Steps' plus the five Steps lines are dark navy on white."
+          },
+          "migration-flow-notation-key": {
+            "answer": "no",
+            "evidence": "The key explains the dashed Role box, the numbered Move arrow and Steps 1-5, but the heavy blue-filled 'orders primary' card with its blue border is not explained, and the dashed role boxes are already titled in place."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:51debacb5dc532284834d1ba422fb26b6b35d0fa718c994914f566b77a06daa8",
+      "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+      "images": {
+        "house": "sha256:862f4bda6b4f865c4b33e7cec026c4910dd527f661eaf64ba49f002aa23ed59a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Both rows are same-level source/tool/target cards that support the title about invoices moving first and orders waiting."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows Role dashed box, Shaded live, and numbered Move arrow with a Steps 1-5 list."
+          }
+        }
+      }
+    }
+  ]
+}

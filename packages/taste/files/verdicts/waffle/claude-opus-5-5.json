@@ -1,0 +1,93 @@
+{
+  "block": "waffle",
+  "definition": "sha256:f7e8ea33eed7ff86b4000719840751681ece5e3a82e53eaa2ec18e9eb5a93058",
+  "checklist": "sha256:0af3c80aba4d42d8fd65a0b76b4fac9159b27f2b251d922d052436ee29d5f135",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ecf61724d92db844b8e3f8dc3f5f71c967abdfd3301631aa396b60ee286fbe64"
+  },
+  "answers": {
+    "house": {
+      "waf-one-share": {
+        "answer": "yes",
+        "evidence": "Three whole-number shares of homes: 72%, 58% and 31%."
+      },
+      "waf-hundred-cells": {
+        "answer": "yes",
+        "evidence": "Each grid is 10 by 10 equal square cells."
+      },
+      "waf-whole-cells": {
+        "answer": "yes",
+        "evidence": "Every cell is solid blue or white with a grey outline; none is partly filled."
+      },
+      "waf-fill-order": {
+        "answer": "yes",
+        "evidence": "Blue fills row by row from top-left: Cities 7 rows + 2, Towns 5 rows + 8, Rural 3 rows + 1."
+      },
+      "waf-few-categories": {
+        "answer": "yes",
+        "evidence": "Each waffle has two categories: blue 'can get' and white remainder."
+      },
+      "waf-same-grid": {
+        "answer": "yes",
+        "evidence": "All three waffles share the same 10×10 grid, cell size and blue/white scheme."
+      },
+      "waf-share-written": {
+        "answer": "yes",
+        "evidence": "Large 72%, 58% and 31% figures sit under each grid with the area name."
+      },
+      "waf-key-figure": {
+        "answer": "yes",
+        "evidence": "The rural 31% named in the title is emphasised with blue number and bold 'Rural areas'; the other two give comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "72% and 58% are near-black and 31% is saturated blue, all on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each number and area name sits directly under its own grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Rural areas' and the subtitle's 'type of area' match the title's rural homes framing."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Percentages and area names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the three captions under the grids are one or two words, 'Cities', 'Towns' and bold 'Rural areas'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: labels sit beneath square waffle grids."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Area names are dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'Fewer than a third of rural homes can get full-fibre broadband'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the rural grid's 31%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (% of homes that can get full-fibre), coverage (UK) and period (2026)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey large subtitle on white."
+      }
+    }
+  }
+}

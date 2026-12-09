@@ -1,0 +1,93 @@
+{
+  "block": "streaming-pipeline",
+  "definition": "sha256:db3c88c18751bc9041b43879ad53ca3dd1afb06d49176aaf9a04386afece87a1",
+  "checklist": "sha256:c71a2475c162b8d17066098ec0802aa1fdf9e27aa5bfde871c7d9cbdf86ffefb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9f629ca1ad3ebb4f18cb7b87a21eec4bf532038e0ca990b224edb72f7cf5ceda"
+  },
+  "answers": {
+    "house": {
+      "streaming-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Title 'Each sessionizer member owns one clickstream partition' names the clickstream topic and its consumers."
+      },
+      "streaming-pipeline-keyed-lanes": {
+        "answer": "yes",
+        "evidence": "The 'clickstream' stage says 'Topic keyed by session_id' and holds two stacked partition lanes, clickstream-0 and clickstream-1."
+      },
+      "streaming-pipeline-group-mapping": {
+        "answer": "yes",
+        "evidence": "Arrows labelled 'Owned clicks Kafka' map clickstream-0 to sessionizer-1 and clickstream-1 to sessionizer-2 inside the sessionizer group."
+      },
+      "streaming-pipeline-retention": {
+        "answer": "yes",
+        "evidence": "'Retention: 7 days' is printed in the clickstream topic stage next to the partitions."
+      },
+      "streaming-pipeline-window": {
+        "answer": "yes",
+        "evidence": "The sessionizer stage states 'Window: 5-minute event time by session_id', giving the key and the event-time basis."
+      },
+      "streaming-pipeline-checkpoint": {
+        "answer": "n/a",
+        "evidence": "No checkpoint is drawn: the picture shows only producer, topic partitions and consumer members."
+      },
+      "streaming-pipeline-processing-policy": {
+        "answer": "yes",
+        "evidence": "The sessionizer stage carries the 5-minute event-time window policy on the path from the topic."
+      },
+      "streaming-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows a dashed Stage box and a 'Records protocol' arrow, matching the dashed stages and arrows; nothing else needs explaining."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card is named in bold: Click tracker, clickstream-0, clickstream-1, sessionizer-1, sessionizer-2."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Orange-iconed producer and member cards and purple-iconed partition cards all carry black bold names like 'sessionizer-1' over pale grey fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Page clicks Kafka' sits on the line from Click tracker to the topic and 'Owned clicks Kafka' sits on each partition-to-member arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the title's words clickstream, partition and sessionizer, plus plain terms like Page clicks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: boxes inside three dashed stages joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the field name session_id and product names such as Kafka appear; no abbreviation is invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on white between the stages is clearly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key has a Stage swatch and one arrow sample."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two-item key sits below the stages with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key uses a dashed outline swatch and an arrow, the same shapes as the stages and links drawn."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Stage' and 'Records protocol' is dark on white."
+      }
+    }
+  }
+}

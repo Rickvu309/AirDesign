@@ -1,0 +1,117 @@
+{
+  "block": "bubble",
+  "definition": "sha256:b10f26bed415a3bbaa0405aac4d76cc8c1260e926f2930096ac32703a8fa3e3c",
+  "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2e24cc37c10ff75ac73f6098325728878942888bb774c3866c11bc133f8cb6da"
+  },
+  "answers": {
+    "house": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "Cloud (420) is only slightly wider than Devices (380), and tiny Training/Marketplace bubbles scale consistently with area, not diameter."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "Title says 'Cloud leads in revenue', and revenue is the size measure; labels print Cloud 420 and Devices 380."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "Note 'Bubble area shows revenue, $M; the largest, Cloud, is 420' gives measure, unit and a reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No overlapping bubbles: all ten product-line bubbles sit apart with white space between them."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "Every bubble is named beside it; the two blue focus bubbles carry 'Devices 380' and 'Cloud 420'."
+      },
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no fourth measure: blue only highlights Cloud and Devices named in the title, others grey."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "Size is revenue in $M, all positive values such as 420 and 380."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "'Cloud 420' and 'Devices 380' are black text on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No series legend; each product line is named directly beside its bubble."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a scatter of bubbles with a one-line size note instead of a stacked key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The size note sits as plain text top right with no border box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The size note names Cloud in text, matching the 'Cloud 420' label beside the large blue bubble."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Size note is dark grey text on white, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits right above or below its own bubble, e.g. 'Licences' under the top-left bubble."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Cloud' and 'Devices' labels match the words in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All bubble names and axis titles are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: each grey or blue bubble carries a one-word product name such as 'Marketplace', 'Consulting' or 'Cloud 420'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: bubbles on a growth-by-margin scatter."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey bubble names and black focus labels on white background, readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cloud leads in revenue and outgrows Devices'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cloud is the largest bubble at ~14% growth vs Devices at ~2%, as the title states."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measures (revenue growth, margin, revenue), units (product lines) and period FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Cloud leads in revenue and outgrows Devices' is bold near-black on white; the 'Product lines by revenue growth' subtitle is a darker grey than the gridless plot, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign, product-line revenue and margins dataset, FY25 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The product-line dataset source sits below the 'Revenue growth, % a year' axis title in the same readable dark grey on white."
+      }
+    }
+  }
+}

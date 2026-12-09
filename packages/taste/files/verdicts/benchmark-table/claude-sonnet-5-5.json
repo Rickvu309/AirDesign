@@ -1,0 +1,77 @@
+{
+  "block": "benchmark-table",
+  "definition": "sha256:a1e5c5f87d9d11370aadbaafca00f579907b7b3e6f7429ffb4e927dc40fd5e5a",
+  "checklist": "sha256:2cf5ea89ea08c4b1195149627e2aeacf075491e08b15c8da2df27e6fc5685d7f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3f6cf1f0feb2ccadb23c919457af81f8f1a92d46e3f7adb7bbc442b8d4ba6698"
+  },
+  "answers": {
+    "house": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "Each of the two measures (GP visits, cost per visit) has one thin dark vertical line, at 4.6 and at 34, crossing all seven bars."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "Column sub-headers read 'England average 4.6' and 'England average 34', each with a small tick marker, naming the standard and its value."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "Both reference lines start at the header rule and run down past the London row (to about y=868), so every bar is crossed by the line."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "All bars start at one left edge (x=758 and x=1341); lengths are proportional (5.4 is 443px, 4.6 is 377px; 36 is 420px, 34 is 396px), none clipped."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Each region's two bars sit level with its name at left and its printed values (e.g. North West 5.1 / 35) in the same thin-ruled row."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "Rows run from North East 5.4 down to London 3.9, descending by GP visits per person, which is what the title is about."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Only North East (the title subject) has bright blue bars and bold name; the other six regions are all one grey."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "The England average is drawn as vertical lines through the bars, not as its own row; the table has only the seven region rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels are region names and column heads 'GP visits per person, 2025' and 'Cost per visit, £' say what each bar column measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'GP visits per person' matches the column header wording, and 'England average' is used identically in both sub-headers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region names are near-black on white; the grey column heads and values are a mid-dark grey on white, comfortably above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white, and slate-grey column headers on white, both well above AA."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin hairlines and padding only; no empty spacer rows or columns appear between regions."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Region names are dark navy/black on white; value figures are mid-grey on white and still read clearly above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like 5.4, 4.9 and 36 sit left of the bars in grey on white background, not on the bars, with adequate contrast."
+      }
+    }
+  }
+}

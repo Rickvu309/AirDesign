@@ -1,0 +1,115 @@
+{
+  "block": "now-next-later",
+  "definition": "sha256:7b2a294648d0ba0a2a1f553b4352671c903a3b0c344c43bdd00176f65283a2ea",
+  "checklist": "sha256:82f606582092f11a3706cdf3c512c8ee1c489e0f1681089cfeccdffa2b3d161f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:edfff72dfb6d736c79ebbd4042003478e2ab9254fba7870597147369e2d7f9fb"
+  },
+  "answers": {
+    "house": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Three columns are headed Now, Next, Later from left to right, with no dates."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items are outcomes, e.g. '40 Benelux stores opened', 'Online orders doubled in Benelux', 'Germany opened at Nordic margins'."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each item has a team tag beneath it: Stores, Commercial, People, Commercial, Digital, Stores."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates appear on any of the six items."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Now holds three items, Next two and Later one broad item, 'Germany opened at Nordic margins'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Items are numbered 1 to 6 in priority order running down Now, then Next, then Later."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "All three columns are the same width, with identical light-grey heading bands."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items are all noun phrase plus past participle, e.g. 'Staff covered every peak shift', 'German online sales started'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are ranked and numbered 1. to 6. continuously across the columns."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Items are ranked with numbers 1–6, not an unordered bullet list."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under its column heading Now, Next or Later."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "Items are numbered rather than bulleted, and none ends in punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: items start with numerals 1. to 6. and carry grey team tags such as 'Stores' and 'Digital'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black item text on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are single words: Stores, Commercial, People, Digital."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every team tag fits on one line in its grey box."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "Tags are team names (Stores, Commercial, People, Digital), not status tags."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Team names are readable as text and all tags share the same grey fill, so no meaning is carried by colour."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text on light grey tag fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "'Stores' appears twice (item 1 in Now and item 6 in Later) and 'Commercial' twice (items 2 and 4); both repeats use the same light grey chip fill with dark bold text as the single 'People' and 'Digital' tags."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7b2a294648d0ba0a2a1f553b4352671c903a3b0c344c43bdd00176f65283a2ea",
+      "checklist": "sha256:82f606582092f11a3706cdf3c512c8ee1c489e0f1681089cfeccdffa2b3d161f",
+      "images": {
+        "house": "sha256:edfff72dfb6d736c79ebbd4042003478e2ab9254fba7870597147369e2d7f9fb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Repeated tags 'Stores' (Now and Later) and 'Commercial' (Now and Next) have the same light grey fill as the rest."
+          }
+        }
+      }
+    }
+  ]
+}

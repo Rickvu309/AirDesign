@@ -1,0 +1,104 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:1af3b9d675234e76b14420b9c4d845a50b29da9007c53bc3925a4090751787d5",
+  "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f"
+  },
+  "answers": {
+    "house": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each row holds one action with owner and date on the same line, e.g. 'Price the first ten store leases · Lea · 12 Feb'."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Actions start with Sign, Size, Price, Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four actions in the table."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Columns are headed Action, Owner and 'Due, 2027'."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Rows run in date order 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column; the table has only Action, Owner and Due columns."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "Action column spans about x=120–810, much wider than Owner (810–1060) and Due (1060–1280)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows separated by hairlines only; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black actions and dark owner and date text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: owners and due dates are plain text in columns beside bold action names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers Action, Owner and 'Due, 2027' sit over each column; the bold action names at left line up with names (Jonas, Ana, Lea) and dates like 15 Jan in the same row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column heads 'Action', 'Owner', 'Due, 2027' are plain words, and cell dates are shown as day plus month without repeating the year; actions are phrased as verbs ('Sign the two Benelux staffing agencies')."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold actions and regular owner/date text on white; the slate-grey header labels on white are above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1af3b9d675234e76b14420b9c4d845a50b29da9007c53bc3925a4090751787d5",
+      "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+      "images": {
+        "house": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit is a three-column table headed Action, Owner and Due, 2027."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows four action rows such as 'Price the first ten store leases · Lea · 12 Feb'."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No label elements on a graphic: only table text, with bold near-black actions and dark owner and date cells."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:21372120d004c1b37fd4e0f9cc4f6a927f89c966b046d3e55d86933205a76211",
+      "freshHash": "sha256:85605eb2ee91d63272dd6d4217ff710454a309b6a4d9c1024da9d95ced8fad5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

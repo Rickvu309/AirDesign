@@ -1,0 +1,82 @@
+{
+  "block": "iot-edge",
+  "variant": "poster",
+  "definition": "sha256:485209ffa44c3c756bff21a963b4045549c32459b9066e77903a590e3ee67ef2",
+  "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:93f767292c1289f2f16bcaac3c787399837c996cb6aec252ca029e5016f1a741"
+  },
+  "answers": {
+    "house": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration, Temperature and Pressure sensor groups feed Line 3 gateway via steps 1, 2 and 3."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Four dashed stages run left to right: Devices, Plant edge, Cloud ingestion, Cloud destinations, keeping the gateway apart from AWS IoT Core."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The Line 3 gateway card (Greengrass) states '24-hour reading buffer' and sits before step 4, the MQTT upload to AWS IoT Core."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Steps 1–3 read 'Sends ... over Modbus' and step 4 reads 'Uploads batches over MQTT (publish and subscribe)'."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "All seven steps follow sensor readings through the gateway and IoT Core to Timestream, Redshift and Spike alarm; no management traffic is drawn."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains heavy outline (edge gateway), Part fill, dashed Stage and the arrow as a numbered link step, plus a Steps list for each number."
+      },
+      "iot-edge-step-order": {
+        "answer": "yes",
+        "evidence": "Numbers run 1–3 from the sensors to the gateway, 4 to AWS IoT Core, then 5–7 to the three cloud destinations."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each numbered disc sits on its own arrow, and the Steps list beneath gives the meaning of each number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's '24 hours of readings' and 'AWS IoT Core routes them' match the card text '24-hour reading buffer' and 'Routes readings'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four dashed stage frames with cards and numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is glossed '(publish and subscribe)' in step 4; Greengrass, Lambda and Redshift are product names rather than new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals sit on near-black discs and card text is dark on light grey or light blue, all high contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key shows four notation swatches and a numbered step list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key and Steps list sit directly on the white slide below the frames, without an enclosing border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries are matched by shape and number: heavy-outline box, plain box, dashed box, arrow, and numerals 1–7 repeated on the arrows."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Step text like 'Loads shift totals' is dark on white, above 4.5:1."
+      }
+    }
+  }
+}

@@ -144,6 +144,7 @@ const spec: StageBlock = {
   cardStyle: (part) => (topic(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
+    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: fans each event out to every subscription" },
     { part: "arrow", words: linkKey("Hand-off: events", "delivery") },
   ],
   posterKey: [

@@ -1,0 +1,53 @@
+{
+  "block": "process-flow",
+  "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
+  "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:dc47c344c23b67eb8113a08b70e05c20d2d712fc7d3db66fec4be5db66f7cefb"
+  },
+  "answers": {
+    "house": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "An order must be taken before it is picked, handed to a carrier and delivered; arrows enforce the sequence."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All four boxes sit in one row with arrows pointing left to right."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Verb-led short names 'Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver' each fit on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "Pick and pack has a blue outline and tint with 'Current' in blue; 'Done' step is light blue tinted; the 'Upcoming' grey boxes remain readable dark text."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "Only one link style: three identical thin grey arrows between the four boxes, so no key is needed."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four boxes share one row at the same height and each arrow touches the next box."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Each grey description, such as 'Two carriers, one daily pickup', sits directly beneath its own box and within that box's width."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black step names on pale blue or light grey fills give high contrast."
+      }
+    }
+  }
+}

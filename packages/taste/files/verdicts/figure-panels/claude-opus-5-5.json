@@ -1,0 +1,45 @@
+{
+  "block": "figure-panels",
+  "definition": "sha256:826c289dee3a1d533778f0419a6d9d0bc097e48c51690b1fa1504df66e14d816",
+  "checklist": "sha256:94455a2e4a042f58c651933982780c1049419ad5283ac8590ad9c6268667baea",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9f16178d5a6d4439a11f4e23b03c4c8e91bc297077d732065e4e54d8e32202f5"
+  },
+  "answers": {
+    "house": {
+      "figure-panels-one-figure": {
+        "answer": "yes",
+        "evidence": "Both South Florida maps sit side by side under the single title \"South Florida's east coast was hotter\", with one shared caption and source."
+      },
+      "figure-panels-mapping": {
+        "answer": "yes",
+        "evidence": "Each map has a dark circle letter (A, B) above it, and the caption describes each under its letter: \"A Average land surface temperature (°C).\" and \"B Tree canopy coverage (% of land area).\""
+      },
+      "figure-panels-letter-order": {
+        "answer": "yes",
+        "evidence": "A is the left (top-left) temperature map and B is the canopy map to its right, so the letters run left to right."
+      },
+      "figure-panels-figure-message": {
+        "answer": "yes",
+        "evidence": "The caption states the message on its own: \"In 2023, higher surface temperatures followed the east coast. Tree cover was sparse in parts of that strip.\""
+      },
+      "figure-panels-shared-key": {
+        "answer": "yes",
+        "evidence": "Each panel has its own swatch key (<32 °C to >45 °C; 0% to >24%), and the caption spells out °C and % of land area; no abbreviation is left undefined."
+      },
+      "figure-panels-structure": {
+        "answer": "yes",
+        "evidence": "The two panels form one row that reads left to right, with clear white space between the temperature key and panel B."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title \"South Florida's east coast was hotter\" is near-black on white."
+      }
+    }
+  }
+}

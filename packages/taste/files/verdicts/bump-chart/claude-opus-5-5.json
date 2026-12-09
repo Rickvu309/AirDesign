@@ -1,0 +1,93 @@
+{
+  "block": "bump-chart",
+  "definition": "sha256:57a40219c3bb616d510706a45803c8eb790f6a7e861d3fcfa7e95d14e5c969fd",
+  "checklist": "sha256:cc2ac0cfc44b7937b03caee3fa804917bae18f354f3e23bf20acdc557afd905a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c67f1c98cbc82f4f663b9fa627ea3655e1406544b97b1695e97338487d90f03a"
+  },
+  "answers": {
+    "house": {
+      "bump-rank-claim": {
+        "answer": "yes",
+        "evidence": "Title 'The app rose from fourth to first' is a rank claim across five years 2021-2025."
+      },
+      "bump-rank-rows": {
+        "answer": "yes",
+        "evidence": "Seven evenly spaced rows numbered 1 to 7, rank 1 on top, no value scale."
+      },
+      "bump-names-both-ends": {
+        "answer": "yes",
+        "evidence": "Names at left in 2021 order (Phone 1 ... Post 7) and right in 2025 order (1 App ... 7 Post); no legend."
+      },
+      "bump-focus": {
+        "answer": "yes",
+        "evidence": "Only App, named in the title, is bright blue; the other six lines are one light grey."
+      },
+      "bump-many-items": {
+        "answer": "yes",
+        "evidence": "Seven channels, but only App gets colour; all others share one grey rather than separate hues."
+      },
+      "bump-lines-clear-of-text": {
+        "answer": "yes",
+        "evidence": "Lines start and end at dots in the 2021 and 2025 columns, leaving a gap before the rank numbers and names."
+      },
+      "bump-entries-exits": {
+        "answer": "n/a",
+        "evidence": "No item enters or leaves: the same seven channels appear in every year from 2021 to 2025."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name and rank number sits level with its line's end dot, e.g. 'App 4' at the blue line's start."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'App' end labels match 'The app' in the title; subtitle says 'channel'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Channel names, rank numbers and year headers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: channel names are short words like Chat, Post, Website."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rank lines between yearly dots."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey channel names and black 'App' on white background, readable above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'The app rose from fourth to first for customer contacts'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Blue App line goes from rank 4 in 2021 to rank 1 in 2024-2025, as the title states."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (rank by number of first contacts) and period 2021 to 2025."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The 'app rose from fourth to first' headline is bold near-black over white, and the rank subtitle is dark grey, both easily above AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign, first customer contacts by channel, 2021-2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text under the chart on white, above 4.5:1."
+      }
+    }
+  }
+}

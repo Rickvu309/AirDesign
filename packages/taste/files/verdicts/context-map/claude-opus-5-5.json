@@ -1,0 +1,89 @@
+{
+  "block": "context-map",
+  "definition": "sha256:aa6e6931e28dd127a2290655ee1154a253bb825400d648e9150dce6e7cb4f259",
+  "checklist": "sha256:9b11b941b971daf84c81d27c56668c4a23ce36aaa50c83c4d821ad7334383136",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e1f4f30137c04f5e7ff943cc12bef3c8340d5b4fdb0537293695f63eccbcfd39"
+  },
+  "answers": {
+    "house": {
+      "context-map-context-boundaries": {
+        "answer": "yes",
+        "evidence": "Six contexts (Pricing, Policy, Claims, Customer, Billing, Payments) are equal grey boxes each with name and one-line purpose."
+      },
+      "context-map-typed-pattern": {
+        "answer": "yes",
+        "evidence": "Every link is labelled: Partnership, Shared Kernel, Customer-Supplier or Upstream-Downstream with ACL/CF/OHS/PL tags."
+      },
+      "context-map-directional-roles": {
+        "answer": "yes",
+        "evidence": "Asymmetric links carry bold U and D at each end, e.g. Policy U → Claims D ACL."
+      },
+      "context-map-symmetric": {
+        "answer": "yes",
+        "evidence": "Pricing–Policy 'Partnership' and Policy–Billing 'Shared Kernel' lines carry no U or D marks."
+      },
+      "context-map-pattern-side": {
+        "answer": "yes",
+        "evidence": "ACL sits on the D end beside Claims (from Policy) and beside Billing (from Payments)."
+      },
+      "context-map-pattern-key": {
+        "answer": "yes",
+        "evidence": "Key explains the plain line, U/D, OHS, PL, ACL and CF; pattern names on links are not repeated."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each context box has a bold name like 'Claims'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Pattern names sit on their link and U/D tags at the matching line ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'anticorruption layer' matches the key's 'Anticorruption layer (ACL)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: six grey bounded-context boxes in two rows are joined by lines labelled Partnership, Shared Kernel, Customer-Supplier and Upstream-Downstream."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "DDD, U, D, OHS, PL, ACL and CF are each spelled out in the subtitle or key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pattern labels like 'Upstream-Downstream' and the bold U/D marks with 'ACL', 'OHS, PL' are black on white along the connecting lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title, grey large subtitle on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the exhibit is a context map of six insurer contexts, and its key defines a relationship line plus U, D, OHS, PL, ACL and CF."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key text sits in open columns beneath the map."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries match by the line sample and by the abbreviation text used on the links."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key columns 'Open host service (OHS)', 'Anticorruption layer (ACL)', 'Conformist (CF)' are dark text on white under the Billing and Payments boxes."
+      }
+    }
+  }
+}

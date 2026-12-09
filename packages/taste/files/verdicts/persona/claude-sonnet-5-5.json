@@ -1,0 +1,109 @@
+{
+  "block": "persona",
+  "definition": "sha256:72705877a38b2ff34fc9d73e5fd1965e0410b9cedbb1aa03b74126e5e52fac72",
+  "checklist": "sha256:bcbf9b994e7f889cacab3ed26f734b90340eb447fab2daf16f595a648e39d041",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c050e485b82a880d72eb63724bb3ceac7bab35f3d4b9fd30918a5275cb31aa0e"
+  },
+  "answers": {
+    "house": {
+      "persona-01": {
+        "answer": "yes",
+        "evidence": "One persona card: Mara Ortiz, 'Warehouse dispatcher', with a circular portrait photo."
+      },
+      "persona-02": {
+        "answer": "yes",
+        "evidence": "It says 'Mara uses the dock scheduler on every shift as part of her job', so she uses it because the job requires it."
+      },
+      "persona-03": {
+        "answer": "yes",
+        "evidence": "Goals such as 'Send drivers a new bay before arrival' and frustrations such as 'Relaying the same change to two teams' are specific to this role."
+      },
+      "persona-04": {
+        "answer": "yes",
+        "evidence": "The card holds only role, usage context, goals and frustrations, with no hobbies, age or family detail."
+      },
+      "persona-05": {
+        "answer": "yes",
+        "evidence": "A small grey line above the name reads 'Illustrative persona'."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags; 'Illustrative persona' is plain grey text above the name, not a filled tag."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags on the card; the only labelling is plain text lines."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; the card has a name, a role line and two bullet lists."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags are present; the card is on one flat light-grey fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the card has no tags at all, only a grey 'Illustrative persona' line, a name and two bullet lists."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the card shows a grey 'Illustrative persona' text line and bold list headings instead of filled pills."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The name 'Mara Ortiz' and the bold role line are near-black on a pale grey card."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart or diagram labels; the card has bold list headings Goals and Frustrations."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels; it is a text persona card with a portrait."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows one grey persona card with a circular portrait and two bullet lists."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the card holds Mara Ortiz's name, a role line, a paragraph and the Goals and Frustrations lists."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Goals both start with a verb ('See which bays are free', 'Send drivers a new bay...'), and frustrations both start with an -ing form ('Finding...', 'Relaying...')."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: Goals and Frustrations are round-bullet lists whose items could swap places, such as 'See which bays are free' and 'Send drivers a new bay before arrival'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both lists use round bullet dots, and order does not matter."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold headings 'Goals' and 'Frustrations' introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet stops on its last word ('free', 'arrival', 'radio', 'teams') and the line ends there."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The bullets are plain dots, not icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is near-black on the pale grey card, well above 4.5:1."
+      }
+    }
+  }
+}

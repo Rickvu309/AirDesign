@@ -1,0 +1,89 @@
+{
+  "block": "multi-agent-system",
+  "definition": "sha256:42c11b49b9a177b0ad1a04742bb6b52bebb4db37536772ec2bd4468f5bf72596",
+  "checklist": "sha256:8e2197b833d27ec845f23cc3f32a252ca9b4c196ae4265636ffd4673465f04e7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bdf6a4c2da068a1a3f1efe925c2e9aa3c1e03c7d43f64ae8d1c8adfe96f2f83c"
+  },
+  "answers": {
+    "house": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "ORCHESTRATOR 'Planning lead' spans the top; separate dashed lanes 'Demand' (Demand analyst, Builds the sales forecast) and 'Stock' (Stock planner, Finds stock gaps) sit below."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Downward solid arrows read 'Sales forecast request task' and 'Stock gap request task'."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed upward arrows labelled 'Sales forecast result' and 'Stock gaps result' run from each specialist back to Planning lead."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "A single 'SHARED MEMORY Task ledger' bar receives 'Sales forecast write' and 'Stock gaps write' from both agents."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The view stays at agent roles and handoffs for restocking; Vertex AI and Firestore appear only as key icons, with no tool internals."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Key defines the dashed Lane, solid 'Work or data' arrow, dashed 'Result' arrow and the Vertex AI agent and Firestore task ledger icons."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: handoffs are labelled only with words such as 'request task' and 'result'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each agent and store has a bold name: Planning lead, Demand analyst, Stock planner, Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text like 'Finds stock gaps' is near-black on light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly on its arrow, e.g. 'Stock gaps write' above the arrow into Task ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Arrow labels reuse the agents' wording: 'Sales forecast' matches 'Builds the sales forecast' and 'Stock gaps' matches 'Finds stock gaps'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: an orchestrator bar, two agent lanes and a shared-memory bar joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is invented; the only one, AI, is part of the product name 'Vertex AI agent'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow labels are dark text on white with the kind word in bold."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key shows a lane frame, two arrow styles and two icons."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits in two loose rows beneath the Task ledger bar, with no enclosing border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Work and Result arrows differ by solid versus dashed stroke, and the lane by a dashed box shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Result, kind in bold' is dark on white."
+      }
+    }
+  }
+}

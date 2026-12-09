@@ -1,0 +1,89 @@
+{
+  "block": "error-bar-chart",
+  "definition": "sha256:5c6faeaeaffd9cb5039ba158d41d6a14ef28b58c4007b8997a93d4150fdcb110",
+  "checklist": "sha256:05ce90155138fda0b9f9d363fe07cf815e8a7b5221a5d8052ffbd50447f82458",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ff0e4874d60a5cf675e94077857356ea90194b31255b326b57b71dd78362daa7"
+  },
+  "answers": {
+    "house": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Note: 'Whiskers show 95% confidence intervals.'"
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Note states 'Independent samples, n = 80 per estimate.'"
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All six whiskers are the same kind, 95% CIs, per the single note."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Each blue mean dot sits on its own capped whisker above its plant name; no intervals overlap sideways."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval (about 70-80) sits clearly above Findlay's (about 57-67); the samples are independent."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Plant names Lima to Toledo are centred under their estimates."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Toledo' tick matches the title 'Toledo had the highest mean test score'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Plant names and score ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: single-word plant names like Findlay."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dots with vertical whiskers over plant names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are full plant names; the note spells out '95% confidence intervals' and uses only the standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Plant names are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Toledo had the highest mean test score'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo's mean (~75) is the highest dot on the chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: mean final test score by training cohort, Ohio plants, 2025, points."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Toledo had the highest mean test score' is bold near-black on white; the Ohio plants subtitle is dark grey, readable at AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign, Ohio plant training cohort score summaries, 2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Ohio cohort-score source under the 95% CI note is dark grey on white with contrast over 4.5:1."
+      }
+    }
+  }
+}

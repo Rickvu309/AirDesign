@@ -1,0 +1,57 @@
+{
+  "block": "kubernetes-cluster",
+  "definition": "sha256:639346164df573c2bf395a298f575a60ff72a9f8563ce9e702060e0427f53cb1",
+  "checklist": "sha256:0f9e19d063be88017b007d888022309a2c0f9f3829ad594b3a9d91c810653f2c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:08fb3d0a75f79d9f5781d83156df3d1fd267901016d5b5cb0785debfb481dc2b"
+  },
+  "answers": {
+    "house": {
+      "kubernetes-cluster-control-plane": {
+        "answer": "yes",
+        "evidence": "A dashed 'Control plane' box holds API server, Scheduler, Controllers and etcd store, set above the General and Memory node pools."
+      },
+      "kubernetes-cluster-namespace": {
+        "answer": "yes",
+        "evidence": "A dashed 'payments namespace' spans the Service, Deployment and StatefulSet, while separate overlapping 'General nodes' and 'Memory nodes' frames show placement."
+      },
+      "kubernetes-cluster-placement": {
+        "answer": "yes",
+        "evidence": "payments Pods sit inside the General nodes frame and ledger Pods inside the Memory nodes frame."
+      },
+      "kubernetes-cluster-replica-scope": {
+        "answer": "yes",
+        "evidence": "Both workloads state '3 desired replicas', naming what is counted."
+      },
+      "kubernetes-cluster-selects": {
+        "answer": "yes",
+        "evidence": "Service 'payments selector app=payments' has a 'selects' arrow to Deployment payments Pods labelled 'app=payments', all in the payments namespace."
+      },
+      "kubernetes-cluster-focus": {
+        "answer": "yes",
+        "evidence": "The single path Service payments -> payments Pods -> (SQL) -> ledger Pods is shown with the four control-plane roles and two node pools."
+      },
+      "kubernetes-cluster-key": {
+        "answer": "n/a",
+        "evidence": "No unlabelled mark: every dashed frame is titled (EKS cluster shop-prod, Control plane, payments namespace, General nodes, Memory nodes) and both arrows say 'selects' or 'SQL'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All cards are named: API server, Scheduler, Controllers, etcd store, payments, payments Pods, ledger Pods."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as '3 desired replicas app=ledger' is near-black on light grey."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Only the ledger's Pods run on the memory nodes' is bold near-black on white; frame headings are mid-dark grey on white."
+      }
+    }
+  }
+}

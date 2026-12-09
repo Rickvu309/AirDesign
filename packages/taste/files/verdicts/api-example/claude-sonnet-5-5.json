@@ -1,0 +1,69 @@
+{
+  "block": "api-example",
+  "definition": "sha256:14da944a56bfa4284ff4e823cee27a91e026ee75f38c7d4601142e6607147889",
+  "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d5d6ab33a58685e1f448cd2090700d319dd61347c3bbf81f8bec6f1423a09d30"
+  },
+  "answers": {
+    "house": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "The request panel is headed 'Request POST /v1/shipping-quotes', a single operation with method and path."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "Request body gives concrete values: \"weightGrams\": 750 and \"service\": \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "Response is JSON like the request and echoes weightGrams 750 and service standard, with priceCents 650 matching the $6.50 headline."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Side notes explain 'Optional. Use standard or express. Defaults to standard.' beside service and 'Counts business days' beside deliveryDays."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response panel is headed 'Response 200 OK'."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "Only a successful 200 OK response is shown; no error response appears."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "Request panel sits on the left and response panel on the right in matching grey boxes under one headline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headline 'A 750 g parcel costs $6.50 to ship' on white, and dark panel headings on light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel titles 'Request POST …' and 'Response 200 OK' name their code blocks, and grey notes sit on the same line as their fields."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use plain words like 'Optional' and 'Counts business days', matching the field names used in the code."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows a Request panel and a Response panel of JSON code on grey."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard terms appear (POST, 200 OK, JSON field names like weightGrams); no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black code and panel titles on light grey; grey side notes are still around 5.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "block": "recommendation",
+  "definition": "sha256:5dc2925eaac4409d92985cf23fbd75b9294a1c50f5f769481180b45f393003cd",
+  "checklist": "sha256:359222d69010b88918f77e90207ccd28a1f7d750e9fe81823fccd586256ec2e2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e8c9e85f8550864c5f9acbe2e10422c5664e2610578983e5ff3acae3f1b95449"
+  },
+  "answers": {
+    "house": {
+      "recommendation-one-sentence": {
+        "answer": "yes",
+        "evidence": "One bold imperative sentence: 'Consolidate our three regional warehouses into one Midlands hub by mid-2027'."
+      },
+      "recommendation-rationale-heading": {
+        "answer": "yes",
+        "evidence": "Three short bulleted reasons sit under the bold heading 'Rationale'."
+      },
+      "recommendation-glance": {
+        "answer": "yes",
+        "evidence": "The recommendation is a two-line, 15-word action with a clear verb, place and date."
+      },
+      "recommendation-set-apart-once": {
+        "answer": "yes",
+        "evidence": "Only the recommendation is boxed, with a grey 'Recommendation' header band and thin border; the rationale bullets are plain on white."
+      },
+      "recommendation-reasons-support": {
+        "answer": "yes",
+        "evidence": "All reasons back consolidation: $4.2M yearly saving, 27-month payback, next-day delivery kept for 96%."
+      },
+      "recommendation-reasons-count": {
+        "answer": "yes",
+        "evidence": "Three reasons, each nine words or fewer."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy 'Recommendation' on light grey band and 'Rationale' on white, both high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three reasons start with a present-tense verb: Saves, Pays back, Keeps."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the three reasons are unranked and shown with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked rationale items use round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Rationale' introduces the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each rationale bullet stops on its last figure or noun: 'logistics costs', '27 months', '96% of customers'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the rationale uses identical plain bullet dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The three rationale bullets ('Saves $4.2M...', 'Pays back...', 'Keeps next-day...') are dark navy on white beside the boxed recommendation, well above 4.5:1."
+      }
+    }
+  }
+}

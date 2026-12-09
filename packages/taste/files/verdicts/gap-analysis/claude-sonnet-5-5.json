@@ -1,0 +1,81 @@
+{
+  "block": "gap-analysis",
+  "definition": "sha256:cb49de1c5841850de6bfd234448d95527d248ccfba7eff3b9fc5e289669bee8f",
+  "checklist": "sha256:39fbefef889d0ea90c9f86ee99adb04248903917c490ae77562fccd98fea56e1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:922140c25c252ceb43bbcd94819b6c0379e800fa951261cea050247f6182e056"
+  },
+  "answers": {
+    "house": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Each depot (Harbor, North, Central, East) shows a blue Current bar above a grey Target 25 min bar; East's current is flagged 'x' beside its target."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Between each pair a coloured line spans current to target with a label: 'Shortfall · 14 min', 'Ahead · 4 min', 'Met · 0 min'."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "All bars start at the zero axis line and use the shared 0–40 scale (39 min is about 807px, 25 min about 517px)."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "The Harbor shortfall gap is red and North's ahead gap is dark green though lower is better, with 'Lower is better' stated."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East shows 'Current x' and 'Not comparable' with no current bar and no gap line; the note says 'x = not available'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names at left and 'Current 39 min' / 'Target 25 min' on each bar name what every bar is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subtitle's 'dispatch wait' matches title's 'wait time' and bar labels Current/Target, gap words Shortfall/Ahead/Met."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Depot names, bar labels and axis numbers are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category names are short single words (Harbor, North, Central, East)."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four depot labels are right-aligned to one edge at x about 198, next to the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Depot names and bar labels are near-black on white; grey note and axis numerals are mid-dark grey, above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values such as 'Current 39 min' and bold 'Shortfall · 14 min' sit on white beside the bars; the East 'Current x' is lighter grey but still legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Harbor needs to cut wait time by 14 minutes' above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states Harbor's 14-minute shortfall, which matches the red gap line in the chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Median dispatch wait (min) by depot, April 2026 · Illustrative' names measure, unit, grouping and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey subtitle on white, both clear."
+      }
+    }
+  }
+}

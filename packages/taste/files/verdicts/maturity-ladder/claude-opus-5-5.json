@@ -1,0 +1,89 @@
+{
+  "block": "maturity-ladder",
+  "definition": "sha256:7727ab1a8295d94ca692aea0ad57355bfbf6eaeedb555166e0ef015d90f0f028",
+  "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:837252a02cdd09bcdcd49c1059d5c3d79cf8e35fe3227bac989b49fe65984f82"
+  },
+  "answers": {
+    "house": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four boxes climb as a staircase from bottom-left (1 Ad hoc) to top-right (4 Automated), each step higher than the last."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Levels are numbered in discs 1–4 with names Ad hoc, Repeatable, Defined, Automated, lowest first."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each step states a condition, e.g. 'Each team keeps its own spreadsheets' and 'Every report uses the same definitions'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' notes sit above steps 1–3, e.g. 'name an owner for each data set' and 'automate the data quality checks'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "The ladder has four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 carries a 'Current' tag and a blue outline; level 3 carries the word 'Target'."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four boxes are the same width and height with equal rises; only Repeatable gets a blue outline as the current focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 'To move up' note sits directly above the step it applies to, left-aligned with that box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is consistent across steps: 'data sets' in level 2 echoes 'data set' in the level-1 move-up note, and 'definitions' in level 3 echoes 'one definition per measure'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a four-step staircase of boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'To move up:' notes are bold dark grey plus regular grey on white, readable above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Level names such as 'Automated' are large bold near-black on light grey."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are single words: 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' each render on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags use descriptive status words, 'Current' and 'Target', for where the subject is and where it aims."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words 'Current' and 'Target' state the status in text, independent of the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Current' appears once on level 2 and 'Target' once on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "'Current' is white bold on solid blue and 'Target' is bold blue on light grey, both above 4.5:1."
+      }
+    }
+  }
+}

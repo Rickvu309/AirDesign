@@ -1,0 +1,62 @@
+{
+  "block": "org-chart",
+  "variant": "comparison",
+  "definition": "sha256:f0a848a0f22177557cab8188e1c745f466ffc7e4147740420e299685d12dad47",
+  "checklist": "sha256:672ec0ac6cbc069d8cfedbd2310d3e8696f083b61a6291f51b410bee7b19f55a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e31cf5f682976a48744eb2e142898c59964d4e9926ecaea9a91b5186a7bfddc6"
+  },
+  "answers": {
+    "house": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "Each panel has one Finance box at its top: Current structure and Proposed structure."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "Current has Finance, Planning, then Budget and Forecast on three ranks; Proposed has Finance over Budget and Forecast on one rank."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "Every box has one solid connector to its parent in both panels."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant or planned posts: every box is a plain filled grey unit box."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "All boxes carry only a bold unit name (Finance, Planning, Budget, Forecast) and no person names."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No advisory or staff posts: every unit is a line box under Finance or Planning."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "Title 'Halden Foods finance function, proposed for January 2027' with source 'finance restructure proposal, November 2026'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and panel headings are bold near-black on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold unit names on light grey boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Halden Foods finance restructure proposal, November 2026' names the specific document."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source line on white above 4.5:1."
+      }
+    }
+  }
+}

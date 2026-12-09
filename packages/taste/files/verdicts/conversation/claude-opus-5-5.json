@@ -1,0 +1,91 @@
+{
+  "block": "conversation",
+  "definition": "sha256:315a6e8006b30e8a02216efd13d483f1e5d9f9d8665c93ee51f311e5a6e143fe",
+  "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:a20274dc3f23edaca0a20d79a624cb40b60f8a937365022ca9d8e5acb9e829cd"
+  },
+  "answers": {
+    "house": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each of the three turns opens with a bold speaker role: \"Commander\", \"Capsule communicator\", \"Commander\"."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The turns run top to bottom in spoken order: the first report, Houston's \"Say again, please.\", then the repeated \"Houston, we've had a problem.\""
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the final Commander turn, the repeat the header refers to, has a blue rule across its top; the other two bubbles are plain grey."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The described action \"((Then reports a main B bus undervolt))\" is in double parentheses, in smaller grey type below the spoken words."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The source line names the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, p. 160, which marks this as an actual excerpt."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The two-line bold header \"Apollo 13 had to report its problem twice\" is near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line gives the document, date, page and timestamp: \"Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35\"."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey regular text on white; it is clearly darker than a light tint and reads at about 5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is three stacked dialogue bubbles, with the middle one offset right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A bold speaker label ('Commander', 'Capsule communicator', 'Commander') heads each of the three grey speech boxes, with the Houston reply indented right, so each line is clearly tied to its speaker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Speaker labels are spelled out as 'Commander' and 'Capsule communicator' rather than transcript codes like CDR or CC, and the quoted text's 'This is Houston' is the ground side those labels name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Speaker names are dark navy bold on the light grey bubbles and quotes are dark text; the smallest text, the grey aside '((Then reports a main B bus undervolt))', is a medium-dark grey that remains legible on the pale fill."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:315a6e8006b30e8a02216efd13d483f1e5d9f9d8665c93ee51f311e5a6e143fe",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:a20274dc3f23edaca0a20d79a624cb40b60f8a937365022ca9d8e5acb9e829cd"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each speaker label sits at the top of its own grey bubble, so it is clear which turn each one names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels spell out the plain roles \"Commander\" and \"Capsule communicator\" instead of transcript codes such as CDR or CC."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold speaker labels are near-black on a very light grey bubble fill, giving high contrast."
+          }
+        }
+      }
+    }
+  ]
+}

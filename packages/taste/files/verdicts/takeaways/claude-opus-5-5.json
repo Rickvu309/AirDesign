@@ -1,0 +1,77 @@
+{
+  "block": "takeaways",
+  "definition": "sha256:c8420ce0a4f1b348f8df674bdbdba707ab7e46fb66891c745ceb0bc5d6146992",
+  "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7f1a046b3b94d764c8bedebce16af3318505dc499a5e67d0d0d1fc01486b7091"
+  },
+  "answers": {
+    "house": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each bold lead is a conclusion, e.g. 'Demand in Benelux can carry 40 stores', 'The stores pay back in 26 months, inside the 36-month limit'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four takeaways, matching 'Four findings' in the title."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead 'The stores pay back in 26 months, inside the 36-month limit' is 11 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Points follow a logical case order: demand, then costs, then competition, then payback."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each lead is bold dark navy with a regular-weight grey support line beneath, e.g. 'Rents run 18% higher, but staff cost 9% less'."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four points stacked in one column, separated by thin grey rules."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' label and no dark box below the last point; slide ends after the payback point."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy title 'Four findings support opening 40 stores in Benelux' on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four leads are declarative sentences of subject plus present-tense verb (can carry, land, sell, pay back)."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the four findings are not ranked and are marked with small round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked findings use round bullet dots beside each bold lead."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Title 'Four findings support opening 40 stores in Benelux' introduces the points."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Leads and support lines end without semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each point has the same small bullet dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy leads on white are high contrast; support lines are mid-dark grey on white and legible."
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "block": "rag-pipeline",
+  "variant": "poster",
+  "definition": "sha256:f70c2895e6fa01f728c0b0bb3485b2c550c1201847496bfd68677c3ac5720740",
+  "checklist": "sha256:6dff32b59af021c8d1cae436778e842ba3176d5a449da30a3ba787129892487e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1864fd731fc5880ce869b640f1234e52379b058593a5d8d89de5ec2477aead5a"
+  },
+  "answers": {
+    "house": {
+      "rag-pipeline-indexing-path": {
+        "answer": "yes",
+        "evidence": "Index row runs Policies (CORPUS · AMAZON S3) → step 1 → Extractor (TEXTRACT) → step 2 → Indexer (BEDROCK) → step 3 → Policy index (AURORA)."
+      },
+      "rag-pipeline-shared-store": {
+        "answer": "yes",
+        "evidence": "The Policy index card has a thick blue fill; step 3 from the Indexer writes into it and step 6 from the Retriever and step 7 returning to the Retriever read from it."
+      },
+      "rag-pipeline-grounded-generation": {
+        "answer": "yes",
+        "evidence": "Step 7 'Returns top chunks' reaches the Retriever, step 8 'Sends the prompt' goes to the Generator (CLAUDE), step 9 to Final check, step 10 'Returns the answer'."
+      },
+      "rag-pipeline-title": {
+        "answer": "yes",
+        "evidence": "Title 'Every checked answer is built from chunks of indexed policies' states the answer use case for both lanes."
+      },
+      "rag-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the blue Shared store, grey Part, dashed Stage and a numbered link arrow, and a ten-item Steps list decodes each number."
+      },
+      "rag-pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Five stages Sources to Answer; Input check and Final check guardrails add two cards but sit on the question path, so the focus stays on indexing and answering."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered black circles sit on each arrow, and the Steps list below matches each number to a verb phrase like '4 Sends a question'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step texts such as 'Stores vectors' and 'Returns top chunks' use the same words as the cards, e.g. Policy vectors and chunks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a numbered box-and-arrow poster with a steps list."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only product names such as TEXTRACT, GUARDRAIL and BEDROCK appear, with no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals in black circles and dark step text on white are highly legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a row of swatches plus a separate ten-item steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row and Steps list lie directly on white with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries use distinct shapes (blue-outlined box, grey box, dashed box, arrow) and the numbered circles pair with the numbered steps in the list."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key and step text are near-black on white."
+      }
+    }
+  }
+}

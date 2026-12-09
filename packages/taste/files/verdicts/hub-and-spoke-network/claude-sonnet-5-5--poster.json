@@ -1,0 +1,62 @@
+{
+  "block": "hub-and-spoke-network",
+  "variant": "poster",
+  "definition": "sha256:2b0986ddb14c1f6b49a9297b84252791dd36edb3030cc1e3582a55e26b8f708b",
+  "checklist": "sha256:405ed63141d28a13da6475084a92693579fa01c5cf3b13abe666a1237ae26d46",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:543fd5579d5206fd7327e3256e1a249f7df1201f5ba2d9bc4b5f42cc2e11a2e5"
+  },
+  "answers": {
+    "house": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Six VNets (Web, Ops, Dev, Shop, Data, Find) link to Hub 10.0.0.0/16, and the key states the unlabelled grey line is VNet peering."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "Bold subtitle 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall' names destination and firewall next hop."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "Blue arrows go Web app → Azure Firewall → Shop API, tied to the title about Web reaching Shop."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "Thick blue route stands apart from thin grey peering lines, and the Azure Firewall card 'Checks traffic' is the hub component the blue line passes through."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the route is drawn as two thick blue arrows, Web app to Azure Firewall and Azure Firewall to Shop API, and neither they nor the grey peering lines carry step numbers."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "Key row covers dashed frame (VNet), unlabelled line (VNet peering) and thick line (the route); the 'Flow logs' arrow is labelled in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Flow logs' sits beside the short arrow from Azure Firewall down to the Azure Monitor card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Azure Firewall', 'Flow logs' and 'VNet' are used the same way in the title, cards and key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: six dashed VNet frames holding grey cards, joined by grey and blue elbow connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VNet is defined in the key as virtual network (VNet); no other short forms are invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black 'Flow logs' text on white; key labels are dark on white."
+      }
+    }
+  }
+}

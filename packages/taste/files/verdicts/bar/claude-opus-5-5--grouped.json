@@ -1,0 +1,146 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:0055a0a4b9e8db52e2444af77b4e79521254e5b6eb75c7be2c60f23732019675",
+  "checklist": "sha256:4c15f8997062a5fa21090431b4bbab41c6de6bdcdee811adf61e18db6436ce6c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:125b56b3f20883a6427c7f94f0fe5723f39f626dec8e8d77331b74d9761ba1b6"
+  },
+  "answers": {
+    "house": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run by rape rate from largest to smallest: Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Plain flat navy and light-periwinkle horizontal bars with clear right ends, no 3D or shadow."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar singled out: colour only separates the two series, navy Rape and light blue Murder, in every state."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder bars for each state sit together in one cluster, matching the rape-vs-murder title comparison."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "White gap between clusters (e.g. Nevada to California) is slightly taller than one bar's thickness."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: two separate side-by-side bars per state."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: grouped navy/light-blue pairs from a shared axis."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stack: bars show rates from 9.0 to 46.0."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and printed just right of each bar end, e.g. 46.0, 12.2."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: four state clusters of horizontal navy (rape) and periwinkle (murder) bars, each value printed past its right end."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: bars show absolute rates per 100,000."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: grouped horizontal bars for four states."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight rates are positive, the shortest being California's periwinkle murder bar at 9.0 and the longest Nevada's navy rape bar at 46.0."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: each bar carries a one-decimal rate like 40.6, 31.9 or 13.0, three digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are black on white next to the bar ends."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names centred on their cluster; series names 'Rape' and 'Murder' printed at the first cluster's bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Bar labels 'Rape' and 'Murder' match the title's 'Rape arrest rates' and 'murder arrest rates'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "State names, series names and values are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four grey state labels are short, the longest being 'North Carolina' beside its bottom pair of navy and periwinkle bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Nevada, California, Florida and North Carolina are right-aligned to one edge left of the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names are medium-dark grey on white, and series names black on white; both readable above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states rape exceeded murder in all four states, which each navy-longer-than-light pair shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with 'Rape arrest rates exceeded murder arrest rates', the key comparison first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (murder and rape arrests per 100,000 residents), geography (four US states) and year 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Units (four US states), measure with unit (arrests per 100,000 residents) and period (1973) are all in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The rape-versus-murder title is heavy near-black type on white; the 'Murder and rape arrests in four US states' subtitle is mid-dark grey, comfortably readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites 'R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source sits directly below the North Carolina cluster."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is left-aligned with the title and the 'North Carolina' label."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source line is dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

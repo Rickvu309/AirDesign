@@ -1,0 +1,83 @@
+{
+  "block": "agenda",
+  "definition": "sha256:70054ec773a830dafe5497d3a5020a1ef0173f2df3e468323e12a8427ea188c4",
+  "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6a82ce2c3033a5844a6bc691b3d04c278b0479d9fc7701660af0825700acb1cc"
+  },
+  "answers": {
+    "house": {
+      "agenda-deck-order": {
+        "answer": "yes",
+        "evidence": "Four numbered items run 1 Nordic pilot results, 2 Benelux launch and store plan, 3 Germany entry decision, 4 Germany hiring plan, a logical order with names matching topics."
+      },
+      "agenda-item-count": {
+        "answer": "yes",
+        "evidence": "Four items, within 2 to 7, no sub-topics."
+      },
+      "agenda-topic-names": {
+        "answer": "yes",
+        "evidence": "Each item is a short topic name on one line, e.g. 'Germany entry decision', with no sentences or sub-bullets."
+      },
+      "agenda-current-marked": {
+        "answer": "yes",
+        "evidence": "Item 3 has a blue filled number badge and blue title while items 1, 2 and 4 are muted grey, all four kept in place."
+      },
+      "agenda-meeting-fields": {
+        "answer": "yes",
+        "evidence": "Each item has a sub-line with time, lead and purpose, e.g. '30 min · Lea · Decision'."
+      },
+      "agenda-not-a-summary": {
+        "answer": "yes",
+        "evidence": "Only topic names and meeting details are listed; no findings or messages."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the agenda is four numbered grey circles with topic text and a blue current item."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered circles 1–4 sit left of each item title, and the grey meta line under each title (e.g. '30 min · Lea · Decision') labels duration, presenter and type for that item."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Meta lines use plain words 'min', a first name, and Information/Decision/Discussion; item titles like 'Germany entry decision' match the 'Decision' tag on that row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey title and meta text on white is a dark slate (well over 4.5:1), the bright blue highlighted item 'Germany entry decision' on white is about 5:1+, and the white '3' on the solid blue circle is strong."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:70054ec773a830dafe5497d3a5020a1ef0173f2df3e468323e12a8427ea188c4",
+      "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+      "images": {
+        "house": "sha256:6a82ce2c3033a5844a6bc691b3d04c278b0479d9fc7701660af0825700acb1cc"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the slide shows four numbered agenda items such as '3 Germany entry decision' with time, lead and purpose lines."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows a plain numbered list of four agenda topics with item 3 highlighted in blue."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate chart labels; the list text is grey or blue on white."
+          }
+        }
+      }
+    }
+  ]
+}

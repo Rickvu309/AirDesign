@@ -1,0 +1,69 @@
+{
+  "block": "concept-map",
+  "definition": "sha256:bef18a5f18177fa579e65ad69024180671ba9f3af2cd3faf8c07a714b86892ab",
+  "checklist": "sha256:a3ec6ecdf19134749825ec1503391eea1e61d14fdeb1c2d104166ccbdb813202",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b75ada3ae1ca9186d6ffbafcf11756cde57d4df0c3551e60249988a5b6af778c"
+  },
+  "answers": {
+    "house": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Focus question 'How does a town lower flood risk?' tops the map; three branches are things that reduce Flood risk."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Every line carries words: 'is reduced by', 'uses', 'absorb', 'include', 'protect', 'prompt', 'slow flow to'."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "General Flood risk at the top leads to Flood storage, then Wetlands, then Storm runoff."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "Cross-link 'Wetlands — slow flow to → Flood barriers' joins two branches with a specific relation."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "'e.g. car parks' is grey unboxed text under Storm runoff."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "Boxes hold one or two words, e.g. 'Evacuation', 'Critical sites'."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts in one view."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark text on pale grey and pale blue boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Linking words sit mid-line between the two concepts they join."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'flood risk' in the question matches the root 'Flood risk' box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: a top-down concept map from the Flood risk box through three 'is reduced by' branches to nine grey concept boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark linking text on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The question 'How does a town lower flood risk?' is large dark text centred on white above the pale blue Flood risk box."
+      }
+    }
+  }
+}

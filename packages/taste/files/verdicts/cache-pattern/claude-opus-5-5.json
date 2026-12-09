@@ -1,0 +1,85 @@
+{
+  "block": "cache-pattern",
+  "definition": "sha256:3da23fda519214487972617824ab5ec16cda3f000b9ffc902f46670aade9550c",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:43a48260e7ca3e18c104e8fe3c5ed9e08cae065d6a5729d7dc83f174f00d1bc4"
+  },
+  "answers": {
+    "house": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "Subtitle names 'Cache-aside'; cards show WEB APP Catalogue, CACHE Redis and STORE PostgreSQL Product store."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "Solid 'Hit: returns cached product' goes Redis→Catalogue; dashed 'Miss: reads product row' goes to PostgreSQL and 'Fill: caches row for 5 minutes' goes Catalogue→Redis."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "yes",
+        "evidence": "Catalogue reads the store and fills Redis; writes go 'Write 1: updates product row' then 'Write 2: evicts product key'."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "Not read-through: the policy is cache-aside, with the app doing the miss fetch."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "Not write-behind: the app writes PostgreSQL first, then evicts Redis."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "Key explains the solid arrow (Cache hit) and dashed arrow (On a miss or update), the only two line styles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each route label sits on its line, e.g. 'Write 1: updates product row' on the bottom loop to PostgreSQL."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'hit' and 'PostgreSQL' in the title match the 'Hit:' label and the PostgreSQL store card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: three cards with labelled routes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; labels use full words like 'product key'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Route labels are dark on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names Catalogue, Redis and Product store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as 'WEB APP APP SERVICE', 'Keeps product data' and 'Holds product data' is near-black on the three light grey cards of the cache-aside layout."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key shows two line styles for routes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits loose at the bottom-left with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid vs dashed line pattern distinguishes the two entries."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Cache hit' and 'On a miss or update' are dark grey text on white at the bottom-left, below the Write 1 loop."
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "block": "stage-gate",
+  "definition": "sha256:c555eab13f409a42b5c7070374ded42eff139f4dc6ac0e379d1ee9cf724f8e2d",
+  "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8dc8ec6d951c2dc8778d8f604f83736cd09352f42c594405c318e1bc3ebb05fc"
+  },
+  "answers": {
+    "house": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Diamonds sit between Plan and Design, Design and Build, and Build and Operate: three gates for four stages."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Chevrons Plan, Design, Build, Operate run left to right with Gate 1, 2, 3 numbered in sequence."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each gate has a 'Go when…' line, such as 'Go when the best bid fits the approved budget'."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Gates are diamonds, distinct from the chevron stages, each named for a decision: Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gates 2 and 3 are headed 'Go / no-go', and the go condition is spelled out for each."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages are shown."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is solid blue with 'Now', Plan is tinted with 'Done', and Gate 1 reads 'Passed' with a filled diamond; the other diamonds are hollow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each gate heading sits directly above its own diamond, and Done, Now, Later labels sit under their own chevrons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Gate names reuse stage and budget words in plain terms like 'approved budget' and 'business case'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: chevrons and diamonds in a single row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Design' on strong blue and dark text on pale chevrons are legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Gate headings are bold near-black on white, and the 'Gate 1 · Passed' line is mid-grey above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item starts with a verb: Define, Screen, Estimate, Survey, Complete, Fix, Tender, Lay, Train, Run, Settle, Publish."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items under each stage are numbered 1, 2, 3 in work order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The lists are not unordered: each of the four stages carries three lines numbered 1., 2., 3. in work order, such as '1. Tender the main contract', with no bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by a status lead-in (Done, Now, Later, Later) under its stage chevron."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items are used: the twelve entries under the chevrons are numbered lines such as '3. Fix the budget within 10%', so there are no bullets to end with commas."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: only numerals precede each line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey list text on white background is above 4.5:1."
+      }
+    }
+  }
+}

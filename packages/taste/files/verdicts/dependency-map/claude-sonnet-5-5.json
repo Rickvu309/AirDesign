@@ -1,0 +1,65 @@
+{
+  "block": "dependency-map",
+  "definition": "sha256:65e27f54a3a4176f1c3d061c40dc65accc495b9fe2132ea49a177e9b3c5b526c",
+  "checklist": "sha256:bfe870e6f6b7aa74feed0b13e8273b6bde67bd5cb485f44ee975c5e5b3a951b7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f087ea78600b9ae20a81db4f922b14367bc27a28d5c19f830fa02891e99575d7"
+  },
+  "answers": {
+    "house": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrows start at the dependent: Booking portal to Booking service, Booking service to Identity service and Availability index, as the caption says."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store are joined by one line with arrowheads at both ends, showing the two-way dependence."
+      },
+      "dependency-map-boundaries": {
+        "answer": "n/a",
+        "evidence": "No layer or boundary frames; five plain boxes are laid out in rows."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Availability index is reached from Booking service and also directly by a separate elbow arrow from Booking portal on the right."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Booking portal is the blue-tinted root named in the title, and the caption 'Arrow points to what an item depends on' states direction."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five item nodes and six arrowheads, well within twelve nodes and sixteen links; no omitted group."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on light grey and pale blue boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white; grey caption on white is about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each box carries its own name (Booking service, Identity service, Availability index, Key store)."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Booking portal' matches the root box text exactly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture shows five rectangular item boxes (Booking portal, Booking service, Identity service, Availability index, Key store) linked by grey arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on light fills and slate caption on white."
+      }
+    }
+  }
+}

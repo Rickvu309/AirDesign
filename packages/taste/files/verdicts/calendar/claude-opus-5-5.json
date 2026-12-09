@@ -1,0 +1,91 @@
+{
+  "block": "calendar",
+  "definition": "sha256:d6ab12b4749ae9bce0872da938ac59b31111d37c1d473424eb5586621d49b759",
+  "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f80e84a4159ad8f91133c5405a4e9601319eac436ea85e8cdb6268eda2f44d9d"
+  },
+  "answers": {
+    "house": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Weekday headers run Mon, Tue, Wed, Thu, Fri, Sat, Sun, a Monday-first order in sequence."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'September 2027' under the title names the month and year."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September falls under Wed (correct for 2027) and dates run on to 30 under Thu; out-of-month cells are left white and empty."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events are written inside their day cells, e.g. 'Donor tour · 10 am' in 15 and 'Opening day' in 22."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive is flagged with ↔ on 11, 12 and on Mon 13 after the week wraps, and the range '11–13 Sep · Book drive' is written once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "The month fits in five week rows and no day holds more than one short entry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a month grid with text events in day cells."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Day cells are separated by thin white gutters; no empty spacer rows or columns are inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black date numbers on pale grey cell fill read with strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Events sit inside their date cells: 'Donor tour · 10 am' under 15, 'Shelf setup' under 19, blue 'Opening day' under 22; the ↔ marks on 11–13 are tied to 'Book drive' by the footnote '11–13 Sep · Book drive'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title 'Library opens on 22 September' matches the 22nd's cell label 'Opening day', and the footnote names the 'Book drive' with the same words as the cell on the 11th."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black day numbers and dark event text on pale grey cells, and the bold blue 'Opening day' on pale grey, all read clearly; the grey 'Book drive' text is still dark enough."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d6ab12b4749ae9bce0872da938ac59b31111d37c1d473424eb5586621d49b759",
+      "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
+      "images": {
+        "house": "sha256:f80e84a4159ad8f91133c5405a4e9601319eac436ea85e8cdb6268eda2f44d9d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each event label sits under the date number of its own cell, e.g. 'Story hour' in the 29 cell."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Opening day' in the 22 cell uses the same plain wording as the title 'Library opens on 22 September'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Event labels are dark grey or blue on the very light grey cells, and the footnote is grey on white, all clearly readable."
+          }
+        }
+      }
+    }
+  ]
+}

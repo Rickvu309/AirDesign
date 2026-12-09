@@ -1,0 +1,103 @@
+{
+  "block": "goals-and-measures",
+  "definition": "sha256:c150f4cfcc4ce1176fd43ad98c49bc8645ac87757f5f17840397a3539c5c7570",
+  "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ec39692a45fd93262da0ea278e13dc64ed918b3d5b8f8423fd77c7ee768a328d"
+  },
+  "answers": {
+    "house": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Each of the three goals has one or two measures, each with a Baseline (e.g. 38%, 4.2) and a Target 2027 value (80%, 2.0)."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The target column header reads 'Target 2027'."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Status is written as 'On track', 'At risk', 'Behind' with distinct plus, exclamation and minus icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Each blue progress bar has its value printed to the right of the grey track, e.g. 55%, 41%, 22%."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews) and measures carry units, e.g. 'Average delivery time, days', 'Cost to serve, % of sales'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals with two, one and two measures respectively."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The table pairs each goal with its measures, baselines, 2027 targets and progress, rather than showing headline numbers alone."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title '3 of 5 measures need attention' is bold near-black on white; column headers are dark slate grey."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Goal groups are separated by thin grey rules; no blank spacer rows or columns are inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Measure names and figures are near-black on white cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside the bars: progress tracks sit in their own table column, with measure names in a separate left-aligned Measure column two columns away."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like 38%, 80% and 35% are near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each measure row carries its own baseline, target, progress bar with a percentage like '55%' and an icon-plus-word status such as 'At risk' at the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title '3 of 5 measures need attention' uses the same word 'Measure' as the column header and matches the two 'At risk' plus one 'Behind' status labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black row text and percentages on white, and status words in dark text beside green, amber and red icons, all read clearly."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c150f4cfcc4ce1176fd43ad98c49bc8645ac87757f5f17840397a3539c5c7570",
+      "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
+      "images": {
+        "house": "sha256:ec39692a45fd93262da0ea278e13dc64ed918b3d5b8f8423fd77c7ee768a328d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each percentage sits immediately right of its own progress track on the same row, and status labels sit beside their icons."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use plain words 'Baseline', 'Progress to target', 'Status', consistent with the title's 'measures'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Status words such as 'At risk' and progress values such as '64%' are dark text on white."
+          }
+        }
+      }
+    }
+  ]
+}

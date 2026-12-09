@@ -1,0 +1,113 @@
+{
+  "block": "diverging-bar",
+  "definition": "sha256:c0368ce6902629be38613a79e6d43c1cf36ef7fd4c22a00c722ced10d954de40",
+  "checklist": "sha256:4454847f7f342b0fc985ee476f818204e22d6d31ad607c5fa8c4d8948bdda826",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:30ba415da6b0a46eec970bbd454c9634d7af488cd4a953b53dd771f313650633"
+  },
+  "answers": {
+    "house": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "One agree scale: dark red Disagree left of the centre line, grey Neither straddling it, blue Agree to the right."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "With one answer per side, each side is a single solid hue (dark red disagree, blue agree), with grey neutral between."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "'Neither' is kept as a grey segment centred on the middle line in every row (22-36%)."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "A thin vertical middle line runs through the grey Neither segments, under headers Disagree / Neither / Agree."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "Three answer groups: Disagree, Neither, Agree."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "Rows keep fixed age order 16-29, 30-49, 50-69, 70 and over, with bold 'All adults' total set apart at top by a rule."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "Column headers read Disagree, Neither, Agree left to right, matching segment order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age bands label each row; answer headers sit over their segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Agree'/'Disagree' match the subtitle 'Agreement that children will have a better future'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, headers and percentages are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: rows are age bands like '16-29' and '70 and over' plus a bold 'All adults' total, each beside its red-grey-blue bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All adults, 16-29, 30-49, 50-69 and 70 and over are right-aligned to one edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels and answer headers are near-black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark red and on blue, dark on light grey; all clearly readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Adults under 50 were more pessimistic about children's future'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Disagree is 65% and 64% for 16-29 and 30-49 vs 57% and 52% for older groups."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts 'Adults under 50 were more pessimistic', key group and finding first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (agreement), geography (Great Britain) and period (7 January-1 February 2026)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Adults under 50 were more pessimistic about children's future' is bold near-black on white; the Great Britain subtitle is legible dark grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'Office for National Statistics, Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits directly under the '70 and over' row."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source and rounding note align with the title's left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The ONS Opinions and Lifestyle Survey source and rounding note are dark grey on white, comfortably over 4.5:1."
+      }
+    }
+  }
+}

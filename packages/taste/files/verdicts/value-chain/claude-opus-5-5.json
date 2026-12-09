@@ -1,0 +1,107 @@
+{
+  "block": "value-chain",
+  "definition": "sha256:dd3e735038d09ea3ab6db6ee3315e0977014a1fc6ddb70aeceb353875bb704dc",
+  "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1225b3f6821ea2cda250aa064df63b0f9abcc83dbb428ace91dc47ccf2fda81a"
+  },
+  "answers": {
+    "house": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "The chevrons run left to right from 1 Growing through 2 Exporting and 3 Roasting to 4 Retailing, where cafés and shops serve households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "There are four stages: Growing, Exporting, Roasting and Retailing."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "All four chevrons sit on one row at the same height, each point nesting into the next one's notch."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each share and its bullets sit left-aligned under their own chevron, for example '24% of the price' with the two roasting bullets under Roasting."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "A full-width grey band above the chain reads 'Across every stage: fair-trade certification and bean tracing', kept out of the stage row."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage carries a bold share of the price: 10%, 6%, 24% and 60%."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four stage names are '-ing' nouns (Growing, Exporting, Roasting, Retailing) for steps in one coffee chain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percentage heading sits directly beneath its own chevron, so '60% of the price' clearly belongs to Retailing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Every value label uses the same plain phrase, 'of the price', and the bullets reuse the stage verbs ('grow', 'roast', 'sell')."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the four stages are chevron arrows with names such as '2 Exporting' printed inside, and price shares are headings below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The stage names are black on periwinkle, and 'Retailing' is white on royal blue. The price shares are bold black on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is an actor plus a present-tense verb, for example 'Traders sell via brokers', 'Specialists roast single origins' and 'Shops sell bags to households'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked alternatives under each stage, such as smallholders versus estates, use round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet pair is introduced by its stage chevron and a bold lead-in line such as '6% of the price'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet finishes on its last word: 'Estates grow on larger farms', 'Commercial roasters blend at scale' and 'Shops sell bags to households' all end at the noun."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on list items: every bullet is a plain black dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is dark near-black on white."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The four sequential chevrons are numbered 1 Growing, 2 Exporting, 3 Roasting, 4 Retailing, left to right."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:dd3e735038d09ea3ab6db6ee3315e0977014a1fc6ddb70aeceb353875bb704dc",
+      "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+      "images": {
+        "house": "sha256:1225b3f6821ea2cda250aa064df63b0f9abcc83dbb428ace91dc47ccf2fda81a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The sequential stages are numbered 1 to 4 inside the chevrons, before Growing, Exporting, Roasting and Retailing."
+          }
+        }
+      }
+    }
+  ]
+}

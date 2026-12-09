@@ -1,0 +1,89 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:7106131dde6d9fd724ce03a5b321420cab9c7f887a51a807d12a4bbfa2bf9725",
+  "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8c9a8b2973ee8fde7d1078e7a8c47d3637f22a59114a5bdabf5c03b5bcc460a4"
+  },
+  "answers": {
+    "house": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Each pale track is labelled 'Share of target' and stands for the target; blue fill starts at the left, e.g. 72% of a 90% target fills about 80% of its track and 14% of 60% fills about 23%."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each goal name is right-aligned immediately to the left of its own bar, with larger gaps between rows."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Right column 'Actual' gives bold 14%, 68%, 41%, 72% with grey '60% target by 2030', '100% target by 2028' etc. beneath."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All four tracks have the same length and each fill is a share of its own target."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "All progress is drawn as straight horizontal bars; no ring, dial or gauge."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "All fills are the same blue, so no colour status is used; progress is stated in text through the actual and target figures."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each row names the goal (e.g. 'Own operations on renewable power') and gives its deadline in text ('90% target by 2027')."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels such as 'Suppliers audited on labour standards' name what each bar measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names and the headline use the same words, 'renewable power' and 'materials'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The longest label, 'Sustainable materials in net merchandise value', fits on one line and no label is very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four goal labels are right-aligned and end at the same x position just left of the tracks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row labels on white; grey column headings and target text are around 6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Renewable power is close to target; materials are far behind'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The bars show renewable power at 72% of a 90% target, near full, and materials at 14% of 60%, far behind."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Progress against the group's published targets, group-wide, end of FY26' gives measure, scope and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black 'Renewable power is close to target' headline and the grey FY26 subtitle both keep strong contrast on the white slide."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black actual values and grey target text on white, above 4.5:1."
+      }
+    }
+  }
+}

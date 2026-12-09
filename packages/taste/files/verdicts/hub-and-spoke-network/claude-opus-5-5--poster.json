@@ -1,0 +1,62 @@
+{
+  "block": "hub-and-spoke-network",
+  "variant": "poster",
+  "definition": "sha256:2b0986ddb14c1f6b49a9297b84252791dd36edb3030cc1e3582a55e26b8f708b",
+  "checklist": "sha256:405ed63141d28a13da6475084a92693579fa01c5cf3b13abe666a1237ae26d46",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:543fd5579d5206fd7327e3256e1a249f7df1201f5ba2d9bc4b5f42cc2e11a2e5"
+  },
+  "answers": {
+    "house": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Five spoke VNets (Web, Ops, Dev, Shop, Data, Find) connect to Hub 10.0.0.0/16 by grey lines that the key defines as 'Unlabelled line: VNet peering'."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "Bold subtitle 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall' names the Shop prefix and the firewall next hop."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "Thick blue arrows go from Web app (Web VNet) to Azure Firewall 'Checks traffic' in the Hub, then on to Shop API in Shop 10.2.0.0/16."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "The selected route is a thick blue line, while the Ops, Dev, Data and Find peerings are thin grey elbows; the blue line terminates on the Azure Firewall card as the forwarder."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the Web-to-Shop path is marked only by two thick blue arrows."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "Key defines the dashed frame (VNet), the unlabelled grey line (VNet peering) and the thick blue line (the route); the only other line, 'Flow logs', is labelled in place."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each VNet's name and prefix heads its dashed frame (e.g. 'Find 10.6.0.0/16') and the 'Flow logs' label sits beside its short down arrow to Azure Monitor."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle's Web, 10.2.0.0/16 and Azure Firewall are spelled exactly as on the frames and the firewall card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three columns of VNet frames joined by peering lines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VNet is spelled out in the key as 'virtual network (VNet)'; SQL and CIDR prefixes are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Frame headings like 'Dev 10.5.0.0/16' are bold near-black on white and card text is dark on light grey."
+      }
+    }
+  }
+}

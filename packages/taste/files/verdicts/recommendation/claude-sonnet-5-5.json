@@ -1,0 +1,73 @@
+{
+  "block": "recommendation",
+  "definition": "sha256:5dc2925eaac4409d92985cf23fbd75b9294a1c50f5f769481180b45f393003cd",
+  "checklist": "sha256:359222d69010b88918f77e90207ccd28a1f7d750e9fe81823fccd586256ec2e2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e8c9e85f8550864c5f9acbe2e10422c5664e2610578983e5ff3acae3f1b95449"
+  },
+  "answers": {
+    "house": {
+      "recommendation-one-sentence": {
+        "answer": "yes",
+        "evidence": "One bold imperative: 'Consolidate our three regional warehouses into one Midlands hub by mid-2027'."
+      },
+      "recommendation-rationale-heading": {
+        "answer": "yes",
+        "evidence": "Three short bullet reasons sit under the bold heading 'Rationale'."
+      },
+      "recommendation-glance": {
+        "answer": "yes",
+        "evidence": "A single two-line bold sentence in the box, readable at once."
+      },
+      "recommendation-set-apart-once": {
+        "answer": "yes",
+        "evidence": "Only the recommendation is in a bordered box with a grey header band; the Rationale bullets are plain on white."
+      },
+      "recommendation-reasons-support": {
+        "answer": "yes",
+        "evidence": "Savings of $4.2M, a 27-month payback and 96% next-day delivery all back the consolidation."
+      },
+      "recommendation-reasons-count": {
+        "answer": "yes",
+        "evidence": "Three reasons, each under ten words."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black 'Recommendation' on a pale grey band and 'Rationale' on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each starts with a present-tense verb: Saves, Pays back, Keeps."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the three reasons under Rationale use round bullets, e.g. 'Pays back the $9.5M move in 27 months'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The three reasons use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Rationale' introduces the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Lines end on 'costs', 'months' and 'customers' with no semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: the Saves, Pays back and Keeps lines all use the same small dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Rationale bullets such as 'Keeps next-day delivery for 96% of customers' are dark navy regular text on white."
+      }
+    }
+  }
+}

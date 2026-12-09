@@ -1,0 +1,49 @@
+{
+  "block": "pipeline",
+  "definition": "sha256:ad41772f856849da1214cf8eb3f44a7f08d60642ae4215f6b5bd1dfcc1146f83",
+  "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:43d88eeae77c8d8d2a1e39dd4efdc5d792a1a8cef1d0f1eed5608a21be639c60"
+  },
+  "answers": {
+    "house": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "The left card reads 'Source / Claims portal', claims go through 'Sort claims' and two review steps to 'Post decisions', and the right card reads 'Destination / Claims ledger'."
+      },
+      "pipeline-parallel": {
+        "answer": "n/a",
+        "evidence": "No lanes for regions or copies: the split after 'Sort claims' sends two different workloads, routine claims and flagged claims, down separate routes."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "The upper branch is labelled 'Routine claims / Check receipts' and the lower one 'Flagged claims / Review exceptions'. Both elbow arrows converge on 'Post decisions'."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Grey arrowheads all point right: portal to sort, sort splits up and down, both branches rejoin at Post decisions, then the ledger. This is the real handoff order."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Each card is a single step (Sort claims, Check receipts or Review exceptions, Post decisions), and each route has five cards from portal to ledger, within the six-stage limit."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The emphasised card, Check receipts, has a bright blue border and a lavender fill, and its in-card note 'Match receipts to policy' says what happens there."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title 'One ledger records routine and flagged claims' is large, bold, near-black navy on a plain white slide, which is far above 3:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as 'Sort claims' and 'Claims ledger' is near-black on very light grey fills, and the focus card's dark text sits on pale lavender, so contrast stays well above 4.5:1."
+      }
+    }
+  }
+}

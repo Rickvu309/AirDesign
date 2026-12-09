@@ -1,0 +1,105 @@
+{
+  "block": "treemap",
+  "definition": "sha256:e7baf6812bad584af88bbddd022033995d95bd090021d0eff43f049b03d629f2",
+  "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2e9bcfecfefeb07b1efaf979033536dcf14057e9a2e5c643178ab299ef17d639"
+  },
+  "answers": {
+    "house": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Seven state boxes form the whole named in the title and subtitle (seven largest states), all positive, and the note says 'Total 1,475'."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The point is Alaska's dominant share (566 of 1,475, 38%); the big blue Alaska box dwarfs the others, so rough shares are enough."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Top row runs Alaska 566, Texas 262, California 156 and the bottom row Montana 146, New Mexico 121, Arizona 113, Nevada 110, falling from top left to bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "No box is more than about 3.3 times as long as wide; Alaska is roughly 960x305 and Montana about 493x150."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "All seven boxes carry name and value at their top left (e.g. 'Nevada 110'); none is too small, so no Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Only one level of seven state boxes, with no groups, so the two-level limit is met."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Colour does one job: Alaska is bright blue as the box the title names, while the six others share a muted light grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The parts are US states with no inherent order, so the packed layout scrambles nothing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each box names its state in bold with the value beneath, and the subtitle gives the unit."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "State names and 'land area' wording in the title and subtitle match the box content."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All box labels are horizontal at top left."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; the longest is 'New Mexico'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels beside them; the chart is a treemap with labels inside boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on saturated blue for Alaska and near-black text on pale grey for the other boxes."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values 566 in white on blue and 262, 156 etc. in near-black on light grey are both high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the finding visible in the chart: Alaska 566 of 1,475 is 38%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Land area of the seven largest US states, thousands of square miles' names measure, coverage and unit; no period is given or needed."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline about Alaska's 38% share and grey subtitle on land area read clearly against the white background above the treemap."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A source line sits at the bottom left under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source reads 'U.S. Department of Commerce, Statistical Abstract of the United States (state.x77 in R)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source and total-note text on white, about 5:1."
+      }
+    }
+  }
+}

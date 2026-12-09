@@ -1,0 +1,105 @@
+{
+  "block": "butterfly",
+  "definition": "sha256:1556c1903b6977a1c563d6426a8a6769ed749d9a2c64325adfb91466a0ae7fe4",
+  "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:350686d4d176369b54582bf4e331303b85e7cfffbc59bf4d42c7fb027f773bf8"
+  },
+  "answers": {
+    "house": {
+      "bfly-two-groups": {
+        "answer": "yes",
+        "evidence": "Exactly two halves, headed 'Female' (left, bright blue) and 'Male' (right, navy), over one list of four classes."
+      },
+      "bfly-one-scale": {
+        "answer": "yes",
+        "evidence": "Bar lengths are proportional on both sides: Female 42% and Male 50% bars scale at the same pixels per point."
+      },
+      "bfly-shared-zero": {
+        "answer": "yes",
+        "evidence": "Halves meet at one thin centre line; class names sit at the far left outer edge, not in a gap."
+      },
+      "bfly-order": {
+        "answer": "yes",
+        "evidence": "Categories follow natural order First, Second, Third class, then Crew."
+      },
+      "bfly-even-bands": {
+        "answer": "n/a",
+        "evidence": "Categories are not numeric bands: they are ticket classes and crew status."
+      },
+      "bfly-shares-for-unequal-groups": {
+        "answer": "yes",
+        "evidence": "Bars show share of each sex (percentages such as 31%, 50%), per the subtitle 'share of each sex'."
+      },
+      "bfly-amounts-not-rates": {
+        "answer": "yes",
+        "evidence": "Values are shares that make up each sex's total (female 31+23+42+5), not rates."
+      },
+      "bfly-single-bars": {
+        "answer": "yes",
+        "evidence": "One plain bar per class per half; only two colours, bright blue for Female and navy for Male."
+      },
+      "bfly-shape-not-gap": {
+        "answer": "yes",
+        "evidence": "Title contrasts the overall distribution: females spread across classes, males clustered in crew and third class."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Class names on each row and Female/Male headers over each half identify every bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Female'/'Male' and 'Crew', 'Third class' match the title's 'Females', 'males', 'crew and third class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Class names, half headers and percentages are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the butterfly rows are labelled with short class names, 'First class' through 'Crew', left of the blue Female bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew are right-aligned to a common edge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Class names and headers are near-black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percentages are black on white just outside each bar end."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Females were spread across passenger classes, while males clustered in crew and third class'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Male bars peak at Crew 50% and Third 29%, female bars spread 31/23/42%, matching the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives coverage (people aboard the Titanic), period (April 1912) and measure (share of each sex)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The long two-clause title about females and males is bold near-black on white; the 'share of each sex' subtitle is dark grey and clearly legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Under the Crew row, the Board of Trade source and the 'may not sum to 100%' note are dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

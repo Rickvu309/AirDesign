@@ -1,0 +1,85 @@
+{
+  "block": "spectrum",
+  "definition": "sha256:6b62be168b279da8d77e6ac75845d7fa173002710691b4688e2c119407aa3441",
+  "checklist": "sha256:05c487ca20f87ec38d1a0297d54942e458e478a1e083dc53549816c4fd07d696",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57cf0b02a78c74f6dd81d83bbd19573a5875b7d41672033b1c7865da4471622c"
+  },
+  "answers": {
+    "house": {
+      "spectrum-poles-named": {
+        "answer": "yes",
+        "evidence": "'Manual' is written above the left end of the track and 'Automated' above the right end."
+      },
+      "spectrum-true-opposites": {
+        "answer": "yes",
+        "evidence": "Manual and Automated are opposite ends of one quality, the degree of claims automation."
+      },
+      "spectrum-anchored-positions": {
+        "answer": "yes",
+        "evidence": "Five dots sit on one grey track in order, each with its label directly beneath."
+      },
+      "spectrum-even-spacing": {
+        "answer": "yes",
+        "evidence": "Dots are equally spaced at about 339px intervals (x = 282, 621, 960, 1299, 1638)."
+      },
+      "spectrum-shade-one-hue": {
+        "answer": "yes",
+        "evidence": "The track is one flat grey with no hue change; only the focal dot is blue."
+      },
+      "spectrum-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Position along the line, the end words and named stages carry meaning, and the current stage also carries a 'Current' tag."
+      },
+      "spectrum-one-focus": {
+        "answer": "yes",
+        "evidence": "Only 'Rule-based triage' has a blue dot, blue title and 'Current' tag; the other four dots are dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each dot has a bold stage name and a one-line description beneath it, e.g. 'Digital forms / Customers file online'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End words Manual and Automated echo the stage names 'Manual handling' and 'Full automation'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a single track with dots and centred captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white, and the blue focal title is about 5.5:1 on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The one tag reads 'Current', seven characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on one line in its blue box under the third label."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status word for where the process stands today."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' states the status in text, not just by blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The 'Current' tag appears once, under Rule-based triage; no repeated status tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue fill, above 4.5:1."
+      }
+    }
+  }
+}

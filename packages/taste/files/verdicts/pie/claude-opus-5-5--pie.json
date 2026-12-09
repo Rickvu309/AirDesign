@@ -1,0 +1,94 @@
+{
+  "block": "pie",
+  "variant": "pie",
+  "definition": "sha256:c52cf0e9d3981f73c9060f980d18148d0ba346de22726c63fa075b37847a8d5f",
+  "checklist": "sha256:2266e4dabc0641e0784a750206423138e943280b70f750c578c90e3916648ea2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6681512ad3ff13fcaf2ae1dbf7038a6ad31c68f612ef5a2acbd54b628628d0e1"
+  },
+  "answers": {
+    "house": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Two slices, 67.7% Died and 32.3% Survived, make up 100% of all 2,201 people aboard."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Only two slices: Died and Survived."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The blue Died slice at 67.7% is about twice the grey Survived slice at 32.3%."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "The larger blue Died slice begins at 12 o'clock and runs clockwise, followed by the grey Survived slice."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names sit beside each slice with leader lines, '67.7% Died' at right and '32.3% Survived' at left; no key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Both slices carry bold percentages, 67.7% and 32.3%."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle states the whole: 'Survival outcomes for all 2,201 people aboard the Titanic, April 1912'."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One full pie is shown, no second breakdown."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black percentages sit on white outside the pie, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'About two in three people aboard the Titanic died'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "67.7% Died is about two in three, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with the key proportion 'About two in three people'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (survival outcomes), coverage (all 2,201 aboard the Titanic) and time (April 1912)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black and subtitle grey on white, both above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source sits directly under the pie."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is flush left with the title at the slide margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Board of Trade source line below the two-slice pie is set in a medium slate grey on plain white, roughly 5:1 or better, so it passes AA for its small size."
+      }
+    }
+  }
+}

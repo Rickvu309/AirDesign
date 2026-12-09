@@ -1,0 +1,41 @@
+{
+  "block": "annotated-picture",
+  "definition": "sha256:ace48ea6f6fae28107a7da2f44d6d1283b37f60fec6bdd37a2c978bacefcb605",
+  "checklist": "sha256:9ed320bb19c9252b4e4294780f1f5d19d0d41c1476531dcc3f495c3f5ce39b74",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f7054f2e7eff0b8d46140e9a20f150f299e16e3e65ee1cfdbae341303b8a6747"
+  },
+  "answers": {
+    "house": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Callouts are short noun phrases: 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "Numbered markers 1–3 on the photo are explained in the matching numbered list beside it."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The title and credit 'Three Forks · NASA/JPL-Caltech/MSSS' sit to the right of the photo; only numbered dots are on the image."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 ends on the mast camera head, leader 2 at the middle wheel, and leader 3 at the small tube on the ground at lower left."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The photo is cropped to the rover and nearby ground, and the dark number dots sit beside, not on, the camera, wheel and tube."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black heading 'Perseverance is beside the Atsah sample tube' on white."
+      }
+    }
+  }
+}

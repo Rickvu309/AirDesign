@@ -1,0 +1,93 @@
+{
+  "block": "multi-region-failover",
+  "definition": "sha256:c97954f7ef7ac3051ef698dba95539cb4a06ebe7ca9bf7128ec0e9226a5fd2f5",
+  "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:197572b6ffe47c9b7bba1047c8e0e1531c60d984841ac3ccadc22d94a9449dd6"
+  },
+  "answers": {
+    "house": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "Dashed regions read 'East US 2 – Active until 3 failed probes' and 'West US 2 – Passive standby'."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "A separate arrow 'Copies writes delayed' runs from Azure SQL East to Azure SQL West, apart from the HTTPS traffic lines."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "East US 2 is marked 'Active until 3 failed probes', naming the region and the probe-failure condition that switches traffic."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Grey 'Shop traffic HTTPS' runs from Front Door to Shop East; blue 'On failover HTTPS' runs to Shop West and on via blue SQL to Azure SQL West; key names 'Normal route' and 'Failover route'."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "Subtitle states 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s'."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "Only Front Door, two Shop Kubernetes endpoints and two Azure SQL databases are drawn, all at the same service level."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "Key explains the grey arrow (normal route or link, with bold protocol or delay), the blue failover route and the dashed Region frame."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Shop traffic HTTPS', 'On failover HTTPS' and 'Copies writes delayed' each sit on their own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'East US 2' and 'West US 2' match the region frame names, and 'Shop traffic' matches the Shop East/West endpoints."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two region frames under a load balancer."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO are spelled out in the subtitle; SQL and HTTPS are standard protocol names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-route labels are dark on white; blue 'On failover HTTPS' is a saturated blue on white above 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five cards are named: Front Door, Shop East, Shop West, Azure SQL East, Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text is near-black on light grey, e.g. 'DATABASE Azure SQL West'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black on white; region headings 'East US 2' and 'West US 2' are dark grey bold on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists two route arrows and a region frame."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key entries sit in a free row beneath the regions, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The failover arrow is drawn thicker than the normal arrow, and Region is a dashed box shape, each with text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Failover route' and 'Region' is dark on white."
+      }
+    }
+  }
+}

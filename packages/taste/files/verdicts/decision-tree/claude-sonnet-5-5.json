@@ -1,0 +1,49 @@
+{
+  "block": "decision-tree",
+  "definition": "sha256:91b85e7901697a3735528ca448f58a664ec2d0159f9c26640a93e18c1fb2a4de",
+  "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f32f9173175bc062234a830b12e2dcd3248a2becffc3dd76435161fb4816ec25"
+  },
+  "answers": {
+    "house": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Single root 'Will it hold customer data?' at left; every branch descends from it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Every connector forks outward to the right and none rejoin or loop back; each leaf has one parent."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each branch is tagged Yes or No (e.g. Yes to 'Vendor has ISO 27001?', No to 'On the approved list?')."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All grey split nodes are yes/no questions such as 'Over €50k a year?' and 'Approved tool fits?'."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All twelve right-edge leaves are named outcomes (Board approval, Legal review, Refusal, Self-install, Manager approval and so on); no path stops at a question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "All outcomes share one pale blue tint and one rectangular shape; they do not differ from each other, only from the grey question boxes."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree grows left to right with each question rank in its own column (root, ISO/approved list, EU/ISO-90-days/over €10k, €50k/tool fits) and outcomes lined up at the far right."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text on light grey questions and pale blue outcomes."
+      }
+    }
+  }
+}

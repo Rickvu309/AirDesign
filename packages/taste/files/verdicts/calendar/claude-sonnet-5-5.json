@@ -1,0 +1,91 @@
+{
+  "block": "calendar",
+  "definition": "sha256:d6ab12b4749ae9bce0872da938ac59b31111d37c1d473424eb5586621d49b759",
+  "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f80e84a4159ad8f91133c5405a4e9601319eac436ea85e8cdb6268eda2f44d9d"
+  },
+  "answers": {
+    "house": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Headers run Mon, Tue, Wed, Thu, Fri, Sat, Sun, an explicit Monday-start week in calendar order."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle under the 'Library opens on 22 September' headline reads 'September 2027'."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "1 September sits under Wed with blank white cells for Mon and Tue before it; 22 falls under Wed and 30 under Thu, and the empty cells after 30 are unshaded."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events sit inside their day cells: Donor tour · 10 am on 15, Shelf setup on 19, blue Opening day on 22, Story hour on 29."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive is flagged with ↔ on 11, 12 and 13, wrapping from Sunday into the next Monday row, with '11–13 Sep · Book drive' written once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Month fits in five week rows and each day holds at most one short event."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the multi-day event is shown by ↔ markers per day."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Day cells are separated by thin white gaps; no empty spacer rows or columns are inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black dates and event text on pale grey cells; grey Book drive text and blue Opening day text stay above about 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Events sit in their date cells (Donor tour · 10 am on 15, Shelf setup on 19, Story hour on 29, bold blue 'Opening day' on 22); the Book drive spans 11–13 with ↔ markers and a footnote '11–13 Sep · Book drive'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'Library opens on 22 September' matches the 'Opening day' label in the 22 cell, and the footnote 'Book drive' matches the in-cell 'Book drive' label on 11 Sep."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy date numbers and dark event text on pale grey cells; blue bold 'Opening day' on light grey is about 5:1; weekday headers are dark slate on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d6ab12b4749ae9bce0872da938ac59b31111d37c1d473424eb5586621d49b759",
+      "checklist": "sha256:e27b7c8e3655a6f131ef26cd4c68e239ca849ba3d4f205082be1b64beacf8f1e",
+      "images": {
+        "house": "sha256:f80e84a4159ad8f91133c5405a4e9601319eac436ea85e8cdb6268eda2f44d9d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; a calendar grid whose only text is dates and event names inside cells."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate labels on marks; just event text in day cells."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; cell text covered by the cell contrast rule."
+          }
+        }
+      }
+    }
+  ]
+}

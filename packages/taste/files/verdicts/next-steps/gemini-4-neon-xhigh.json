@@ -1,0 +1,37 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:4676fdd75a9a8a69be48f84959eeafb7ea44ac3c4ce0e93bde94310e6d782de5",
+  "checklist": "sha256:a9bb17ff72503c5b0420a521195ebe86bf033d64c3376f29bd0cc8dd9c648ea0",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87"
+  },
+  "answers": {
+    "house": {
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list: the five launch steps ('Five steps set up the Benelux launch by March') are chronologically ordered from 15 Jan 2027 to 12 Mar 2027 using dark numbered circles 1 to 5, with only a single indented grey bulleted detail note under step 2."
+      }
+    }
+  },
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:1199696b7f02fb4420881bcb225e3f27ed502559786996129981d8cbe51c2508",
+      "freshHash": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  },
+  "decisions": {
+    "list-item-unordered": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

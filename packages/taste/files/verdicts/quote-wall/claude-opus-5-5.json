@@ -1,0 +1,73 @@
+{
+  "block": "quote-wall",
+  "definition": "sha256:6656a4a702d429766c3dcbad3762a76562b20a578456b798bf162be17c62586d",
+  "checklist": "sha256:53f003c494c3a0db18f2f3fee41fd7afef1f9ce022901af4986fa6c2d37cf6d7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1f247c8355711fb477572412b36d05e59bf1c2c3b536631f12590d644f0eeda1"
+  },
+  "answers": {
+    "house": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four crew quotes are about relying on and learning from each other (\"you need your team\", \"If you work well as a team\"), supporting \"Training taught the Artemis II crew to work as a team\"."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name and grey role under its quote, in the same place: Reid Wiseman / Commander, Christina Koch / Mission specialist, and so on."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The quotes read as natural speech excerpts tied to named podcast episodes, e.g. \"I think every debrief, we learn something.\", with no sign of rewording."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one sentence of two lines at most, e.g. \"I've taken so much from Christina, Victor, and Jeremy.\""
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "The four quotes use identical light grey cards with a dark left rule and the same quote size, in a 2×2 grid."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "The curly quotation marks are inline at text size, with no large decorative quote glyph on any card."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "All four cards have a small circular portrait of the speaker at top left, so no card has a gap."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Training taught the Artemis II crew to work as a team\" is near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: each card holds a portrait, a quote and a name/role attribution."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the cards hold only quotes with names and roles such as \"Pilot\"."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a 2×2 grid of quote cards."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is quotes and attributions on light grey cards."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line names the publication and episodes: \"NASA, Houston We Have a Podcast, episodes 283 and 417\"."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey text on white below the cards, readable at its size."
+      }
+    }
+  }
+}

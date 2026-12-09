@@ -1,0 +1,89 @@
+{
+  "block": "error-bar-chart",
+  "definition": "sha256:5c6faeaeaffd9cb5039ba158d41d6a14ef28b58c4007b8997a93d4150fdcb110",
+  "checklist": "sha256:05ce90155138fda0b9f9d363fe07cf815e8a7b5221a5d8052ffbd50447f82458",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ff0e4874d60a5cf675e94077857356ea90194b31255b326b57b71dd78362daa7"
+  },
+  "answers": {
+    "house": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Note below the chart says 'Whiskers show 95% confidence intervals'."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "The note continues 'Independent samples, n = 80 per estimate'."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All six whiskers are the same 95% confidence interval type, with no exceptions stated or drawn."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Each whisker passes through its own blue dot, centred over its own city name, and no whiskers overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval (about 70 to 80) is clearly above the next-highest, Findlay (about 57 to 67), and the cohorts are independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lima, Dayton, Akron, Canton, Findlay and Toledo sit centred under their own points."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "City names match the subtitle's 'training cohort, Ohio plants' and the title's 'Toledo'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "City names and axis numbers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; names are single city words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; vertical whisker markers with names centred underneath."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation is 'n = 80', the standard sample-size symbol, explained in the note; none is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "City names are near-black on white; grey axis numbers are dark enough on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Toledo had the highest mean test score'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo's dot at about 75 is the highest of the six."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Mean final test score by training cohort, Ohio plants, 2025, points' gives measure, place, year and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Toledo had the highest mean test score' on white is about 17:1; the grey Ohio plants subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, Ohio plant training cohort score summaries, 2025 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey cohort source line sits under the 95% whisker note, both about 6:1 on white."
+      }
+    }
+  }
+}

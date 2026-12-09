@@ -1,0 +1,85 @@
+{
+  "block": "spectrum",
+  "definition": "sha256:6b62be168b279da8d77e6ac75845d7fa173002710691b4688e2c119407aa3441",
+  "checklist": "sha256:05c487ca20f87ec38d1a0297d54942e458e478a1e083dc53549816c4fd07d696",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57cf0b02a78c74f6dd81d83bbd19573a5875b7d41672033b1c7865da4471622c"
+  },
+  "answers": {
+    "house": {
+      "spectrum-poles-named": {
+        "answer": "yes",
+        "evidence": "Bold 'Manual' sits above the left end of the track and 'Automated' above the right end."
+      },
+      "spectrum-true-opposites": {
+        "answer": "yes",
+        "evidence": "The ends, Manual and Automated, are opposite ends of one quality: how automated claims handling is."
+      },
+      "spectrum-anchored-positions": {
+        "answer": "yes",
+        "evidence": "Each of five stages has a dot on the grey track with its name directly beneath, from Manual handling to Full automation."
+      },
+      "spectrum-even-spacing": {
+        "answer": "yes",
+        "evidence": "The five dots are spaced at equal intervals along the track."
+      },
+      "spectrum-shade-one-hue": {
+        "answer": "yes",
+        "evidence": "The track is one flat mid-grey from end to end, with no hue switch such as red to green."
+      },
+      "spectrum-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Positions read from dot placement and stage names; ends are named in words; the current stage also has a 'Current' tag."
+      },
+      "spectrum-one-focus": {
+        "answer": "yes",
+        "evidence": "Only Rule-based triage is highlighted (blue dot, blue name, 'Current' tag); the other four have black dots and black names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stage name and description sits centred directly under its own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain stage descriptions like 'Staff key in every claim' and 'Claims settle unaided'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a single track with five dots and centred labels below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black stage names on white; the blue 'Rule-based triage' label is a strong saturated blue on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag reads 'Current', one word of 7 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' renders on a single line in its blue box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective describing the stage's status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' states the meaning without relying on the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the blue 'Current' tag appears only under the Rule-based triage stage at the centre of the track."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white text on a saturated blue fill."
+      }
+    }
+  }
+}

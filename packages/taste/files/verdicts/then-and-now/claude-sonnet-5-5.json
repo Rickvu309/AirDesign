@@ -1,0 +1,97 @@
+{
+  "block": "then-and-now",
+  "definition": "sha256:02c600995da35c1bbf1d706d593ec3ff5198a72f190d1a3558fa72cd60d543d1",
+  "checklist": "sha256:378b797f9c960bdbffd7e4a19d19faf1f5419c79a2c8a40b65ed9f88c66cb0a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:35806a8bb03369ffa9f40ecbf2b7e72a99622113b8d01b4bd64afc121a72e229"
+  },
+  "answers": {
+    "house": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three cards are generations of one product line, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Earliest Sensor 1 (2015) is at left, Sensor 2 (2019) in the middle and Sensor 3 (2024) at right."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last card, Sensor 3, carries the 'Current' tag; no planned or forecast generation follows."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name and a 'Launched 2015 / 2019 / 2024' line beneath."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All cards list wear days, calibration, reader or app, and warm-up in that order, e.g. '7 days of wear' becomes '10 days of wear'."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows join the cards and Sensor 2 and 3 have a 'What changed' line: 'Finger pricks ended' and 'Days of wear rose by half'."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black card titles on pale grey and grey launch lines that remain above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Card names and the 'What changed' lead-ins make clear what each line refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain terms (wear, calibration, warm-up) recur across cards, and 'Days of wear' echoes '15 days of wear'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the exhibit is three text cards joined by arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale grey cards; grey sub-labels are slate and above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads 'Current', seven characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on one line beside 'Sensor 3'."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status word for the latest generation."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' states the status in text, not through its blue fill only."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "The 'Current' tag appears once, on Sensor 3; no status tag repeats."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Current' tag beside Sensor 3 is white bold lettering on a bright blue rectangle, readable at about 5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cards are separated by plain gutters containing arrows; there are no empty spacer columns or rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black body text on pale grey card fill."
+      }
+    }
+  }
+}

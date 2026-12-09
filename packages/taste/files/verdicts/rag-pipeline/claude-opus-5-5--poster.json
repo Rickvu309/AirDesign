@@ -1,0 +1,78 @@
+{
+  "block": "rag-pipeline",
+  "variant": "poster",
+  "definition": "sha256:f70c2895e6fa01f728c0b0bb3485b2c550c1201847496bfd68677c3ac5720740",
+  "checklist": "sha256:6dff32b59af021c8d1cae436778e842ba3176d5a449da30a3ba787129892487e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1864fd731fc5880ce869b640f1234e52379b058593a5d8d89de5ec2477aead5a"
+  },
+  "answers": {
+    "house": {
+      "rag-pipeline-indexing-path": {
+        "answer": "yes",
+        "evidence": "In the Index row, steps 1–3 carry 'Policies' (corpus, Amazon S3) through the Textract 'Extractor' and the Bedrock 'Indexer' into the Aurora 'Policy index'."
+      },
+      "rag-pipeline-shared-store": {
+        "answer": "yes",
+        "evidence": "Step 3 'Stores vectors' enters the highlighted Policy index from the Indexer. Step 6 'Sends a query vector' reaches it from the Retriever, and step 7 'Returns top chunks' comes back."
+      },
+      "rag-pipeline-grounded-generation": {
+        "answer": "yes",
+        "evidence": "Step 7 returns top chunks to the Retriever ('Builds prompt'). Step 8 'Sends the prompt' goes to the Claude Generator, step 9 passes the answer to Final check, and step 10 returns it to the Chat app."
+      },
+      "rag-pipeline-title": {
+        "answer": "yes",
+        "evidence": "The title 'Every checked answer is built from chunks of indexed policies' names the policy question-answering use case that the two rows serve."
+      },
+      "rag-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "The key explains the blue 'Shared store' outline, the grey 'Part' card, the dashed 'Stage' frame and the arrow 'Link step, numbered as in Steps'. The numbered circles are spelled out in the Steps list."
+      },
+      "rag-pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The five columns (Sources, Extraction, Indexing, Grounding, Answer) hold only the cards for indexing and for the checked answer that the title promises."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each black numbered disc sits on one arrow. For example, '3' is on the Indexer-to-index arrow and '8' on the Retriever-to-Generator arrow, so each Steps entry maps to one link."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Steps wording reuses the diagram's terms: 'Sends files' for Policy files, 'Stores vectors' for Policy vectors and 'Returns top chunks' for the title's 'chunks'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the slide is a five-stage grid of service cards with numbered connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cards use product names (Textract, Bedrock, Lambda, Aurora, Amplify, S3), and the steps are plain sentences. No new abbreviation appears."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white numerals are on black discs. The card text is near-black on light grey, and the Policy index card has dark text on medium periwinkle, all well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stacked chart: the key explains notation swatches and the Steps list numbers the ten links."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The notation swatches and the two-row Steps list sit directly on white below the diagram, with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Steps list matches by number, discs 1–10, and the notation key matches by outline shape: thick blue border, dashed frame and arrow."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The Steps text, such as 'Sends a query vector', is dark grey on white, and the black numbered discs have white numerals."
+      }
+    }
+  }
+}

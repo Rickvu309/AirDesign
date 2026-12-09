@@ -1,0 +1,49 @@
+{
+  "block": "goal-tree",
+  "definition": "sha256:fe3537be4b6e6be0ce2761571a5d3dfd11c5a6b6c926f5527463da8d80692391",
+  "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:13102e94ca3f8b6f2cd7e1c0dd545341c515a83bfac07779e49f7ef2dbd4f1db"
+  },
+  "answers": {
+    "house": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root 'Cut operating costs by 2027' gives 'target €48M, now €60M', stating how much and by when."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Every sub-goal carries a target and current value, e.g. 'Target 35 GWh/yr, now 40 GWh/yr'."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Goals begin Reduce, Lower and Cut, each a change in a measure."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "'+' joins energy €7M, logistics €16M and overhead €25M to the €48M root, and '×' joins 35 GWh and €0.20 to the €7M energy cost."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree runs left to right in three columns with each level aligned."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' appears under the tree."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Progress is in words ('target €16M, now €20M'); nodes use no colour status coding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey and pale blue nodes."
+      }
+    }
+  }
+}

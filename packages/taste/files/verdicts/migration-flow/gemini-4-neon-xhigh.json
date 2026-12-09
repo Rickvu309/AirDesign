@@ -1,0 +1,28 @@
+{
+  "block": "migration-flow",
+  "definition": "sha256:e5145b9ebb2e728c0f6e2b2736abf6f1fdac65cbadc439ad1a55102401b21f6f",
+  "checklist": "sha256:0d3d90e95149ac35262df052ce14b8cf46f97540205fbdb9b6c93f899d13ada7",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:99ec3875cf5e26571ad95a7cb52d35bde05591d7b74a102fb7e25838a930b181"
+  },
+  "answers": {
+    "house": {
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom-left key defines the dashed grey Role border (On premises, Migration tool, Cloud target), the blue-shaded solid-blue-bordered card (orders primary, live after cutover), and the solid dark-grey arrow with bold transport labels (LogMiner, stream, endpoint); card icons (building, DMS, Aurora) sit inside cards naming Oracle 19c, AWS DMS, and Aurora PostgreSQL and are not repeated."
+      }
+    }
+  },
+  "decisions": {
+    "migration-flow-notation-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "block": "scenario-comparison",
+  "definition": "sha256:be0f5ff16e49571196d92b3b62b3b5be30316b2369f3391d9c72fcc1e2977f5b",
+  "checklist": "sha256:0946d74edb8b34e13ab2ec441cea33360a1537fe51f32460e4f45a4a909318c0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:72790496e5a64d50c9134ac74937b5f966f379ee8daefb98a418b880681227cc"
+  },
+  "answers": {
+    "house": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside are three outcomes of one 2028 operating-profit forecast under different volume, price and steel assumptions, not options to pick between."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three case cards are shown, within two to four."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Cards are titled Downside, Base case and Upside in bold."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an 'Assumes' heading with three bullets, such as 'Volume falls 3% a year' under Downside."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "All three cards report operating profit 2028 in $m, then volume, prices and steel in the same order."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same width, pale grey fill and type sizes; none is enlarged or accented, even Base case at 50%."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card has a likelihood line in the same format: '25% likely', '50% likely', '25% likely'."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run left to right Downside ($31m), Base case ($48m), Upside ($62m), with the middle case between."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white and dark headings on pale grey cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each figure is captioned 'Operating profit, 2028' and sits under its case name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'operating profit' matches the caption 'Operating profit, 2028' on each card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the exhibit is three text cards with large figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy figures and grey captions on pale grey cards, all above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Assumption bullets are subject-verb clauses: 'Volume falls 3% a year', 'Prices stay flat', 'Steel costs rise 5% a year'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each case card holds three dot-bulleted assumptions like 'Prices stay flat', not a ranked sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The three assumptions per card use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet list is introduced by the grey 'Assumes' heading."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Assumption bullets stop on their last word, e.g. 'Steel costs rise 2% a year' and 'Steel costs stay flat'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Items use plain bullet dots, not icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on pale grey card fill."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags: the three grey cards (Downside, Base case, Upside) carry only plain grey text lines such as '25% likely' with no pill or chip."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: each card shows a title, a plain '50% likely' text line, a large $ figure and bullet assumptions, no chip shapes."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: the only qualifiers are plain probability lines ('25% likely', '50% likely', '25% likely') on light grey cards, not status chips."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: cards are all the same light grey fill, and scenario names Downside/Base case/Upside are plain bold headings."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the two '25% likely' lines are plain grey text with no fill, and all three cards share one light grey background."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the nearest equivalent '25% likely' text is mid-grey on light grey card, but no tag exists to judge; headings are near-black."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:be0f5ff16e49571196d92b3b62b3b5be30316b2369f3391d9c72fcc1e2977f5b",
+      "checklist": "sha256:0946d74edb8b34e13ab2ec441cea33360a1537fe51f32460e4f45a4a909318c0",
+      "images": {
+        "house": "sha256:72790496e5a64d50c9134ac74937b5f966f379ee8daefb98a418b880681227cc"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Likelihood tags such as '25% likely' are two words, about 10 characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each '25% likely' or '50% likely' label sits on a single line under the case name."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'likely' is a descriptive adjective qualifying the probability figure."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The percentage and the word 'likely' carry the meaning in text, without relying on any fill colour."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "The '25% likely' label appears on Downside and Upside in the same grey text on the same card fill."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The grey bold likelihood text is a darker slate on pale grey, around 5:1."
+          }
+        }
+      }
+    }
+  ]
+}

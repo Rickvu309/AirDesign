@@ -1,0 +1,123 @@
+{
+  "block": "risk-register",
+  "definition": "sha256:113949801a84be553c2e582d0cd17db7c2ba1518bd949572b865433f99bec5ec",
+  "checklist": "sha256:9b44054651af4e02c9839096331382c12695fba0dec6622b64fdd3647eed48c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:75877fe9b0980cdb89592bedd7f83c4e46268e4b984f02c7d35d33ae4e8ff897"
+  },
+  "answers": {
+    "house": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Risks are written as event plus consequence, e.g. 'Supplier misses dates, so two stores open late' and 'The app fails at launch, so orders are lost'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Rating column gives High, Medium, Medium, Low as words in tags, readable without colour."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each row names one team owner: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses are concrete actions, e.g. 'Order shelving from a second supplier' and 'Test the app in two stores for a month first'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns run Risk, Rating, Owner, Response from left to right, so the risk and its assessment come before its treatment."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Rows go High, Medium, Medium, Low, highest rating first."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks, below the limit of 8."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table pairs each risk with an owner and a response; there is no likelihood-by-impact grid."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by hairlines and padding; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black risk, owner and response text on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: ratings are small word tags (blue High, grey Medium and Low) in one column."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are single words: High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each rating tag sits on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are descriptive level adjectives."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words High, Medium and Low state the level without relying on fill (blue for High, grey for the others)."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both 'Medium' tags use the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on blue 'High', dark bold on light grey 'Medium', and mid-grey bold on light grey 'Low', each above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Columns Risk, Rating, Owner, Response head each field; each rating chip (High, Medium, Medium, Low) sits on the same row as its risk and its owner such as Operations or Finance."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rating words High, Medium and Low are plain terms, and owners reuse department names (Operations, People, Technology, Finance); risks are written as 'X, so Y' sentences in everyday language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold 'High' on a solid blue chip is strong; dark 'Medium' on light grey chips and the grey 'Low' on pale grey chip are a dark slate above 4.5:1; body text near-black on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:113949801a84be553c2e582d0cd17db7c2ba1518bd949572b865433f99bec5ec",
+      "checklist": "sha256:9b44054651af4e02c9839096331382c12695fba0dec6622b64fdd3647eed48c8",
+      "images": {
+        "house": "sha256:75877fe9b0980cdb89592bedd7f83c4e46268e4b984f02c7d35d33ae4e8ff897"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit is a four-column table headed Risk, Rating, Owner and Response."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows four risk rows with High, Medium, Medium and Low rating tags."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No chart labels on marks: the slide shows only table text, with near-black risks, owners and responses on white."
+          }
+        }
+      }
+    }
+  ]
+}

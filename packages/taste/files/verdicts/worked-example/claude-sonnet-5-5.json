@@ -1,0 +1,61 @@
+{
+  "block": "worked-example",
+  "definition": "sha256:b208b43c7eb130b521d1feb13726a2dd68f77431a4aaf1a0ad9fdcab65251e8c",
+  "checklist": "sha256:2db5d570d069e80009ab812b18529556565495428567202dd3cca4d85d8ff133",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:978dff28c93fbb7af92ae0d27c79b80f6ba7fb91b2b63a150715e76e41100891"
+  },
+  "answers": {
+    "house": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "Heading 'Solve for y by keeping both sides equal' and the equation 5(y + 2) = 3(y + 2) + 8 appear above the steps."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five lines go from 5y + 10 = 3y + 6 + 8 through 2y = 4 to the highlighted 'y = 2', followed by a check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "A grey note in a right column sits on each row, e.g. 'Subtract 3y from both sides' beside 2y + 10 = 14."
+      },
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step is shown: every line is a valid transformation ending in y = 2, and the check confirms 20 = 20."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One equation is solved by a single method, doing the same operation to both sides, with no alternative method shown."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "Circled numerals 1 to 5 run down the rows in one unbroken sequence, with the last (5) in a blue disc beside y = 2."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each operation note is on the same row as the equation it transforms."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use plain words such as 'Expand both sides' and 'Divide both sides by 2', echoing the heading's 'both sides'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: stacked equation lines with notes at the right."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-dark grey notes on white are above 4.5:1; equations are near-black."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black heading on white."
+      }
+    }
+  }
+}

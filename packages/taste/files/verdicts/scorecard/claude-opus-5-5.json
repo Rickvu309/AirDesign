@@ -1,0 +1,97 @@
+{
+  "block": "scorecard",
+  "definition": "sha256:4ffa999bc346a92d841b79f0489a5fbbb80d858f1b7d397c908e9af9e8e59216",
+  "checklist": "sha256:cf8f4491f9734e3b59464978cca56aacce7ab724071f1ab0b1b6645801cb6b46",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b8b1cb0f4600b5b4c086f58dcf3855c077d0b1026ee304221bd8c35380665d0e"
+  },
+  "answers": {
+    "house": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "Every cell has a circle, except Store format trial's Strategic fit, which explicitly reads 'Not assessed'."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Ratings are read by fill level: full, three-quarter, half, quarter and empty circles, all in one blue."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "Value, Ease of delivery and Strategic fit all use the same five-step filled-circle scale from the single key."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'Initiatives ranked by value'; Value runs very high (top three), high, high, moderate, moderate."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "No shaded rows or cells: rows are plain white separated by thin rules."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "Key above the table: Very high, High, Moderate, Low, Very low, each beside its circle fill."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "Circles in each column are the same size and centred under their heading, e.g. all Value marks stack on one axis."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "Not more than ten items: seven initiatives from Dynamic pricing to Store format trial."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings sit above their circle columns and initiative names lead each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Header 'Strategic fit' and row 'Dynamic pricing' reuse the title's exact terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: ratings are Harvey-ball circles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Initiative names are black on white; column headers bold slate grey on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed because the fill-level circles carry no words in the cells."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key explains five circle fill levels."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a free line of circles and words below the subtitle, without a border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries match marks by fill amount (full to empty), not by colour, since all are the same blue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words like 'Moderate' are dark grey on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy title on white and a mid-grey subtitle at large size."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by hairline rules; no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Row text is black on white; 'Not assessed' is mid-dark grey on white and legible."
+      }
+    }
+  }
+}

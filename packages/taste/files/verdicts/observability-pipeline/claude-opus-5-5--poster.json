@@ -1,0 +1,100 @@
+{
+  "block": "observability-pipeline",
+  "variant": "poster",
+  "definition": "sha256:8464f273aea829f5f11ca171206c032838b50d5220039fcec3e69828de072a9a",
+  "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8cb441424db05cd58952d0eb6e91fc968f4e406934e7042db950e7e64b3b0b9d"
+  },
+  "answers": {
+    "house": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Title 'Checkout latency pages on-call while logs and traces show where it starts' names the checkout workload and the latency question."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Rows labelled Logs, Metrics, Traces run from Web pods, Checkout and Payments via steps 1–3 to Log agent, Scraper and Trace agent."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Each signal has its own OpenTelemetry collector (Parses log lines, 15-second pulls, Samples 10%) writing via steps 4–6 to CloudWatch, Prometheus and X-Ray backends."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "DASHBOARD 'Trace view' (Grafana) reads X-Ray via step 10 'Shows slow traces' and Prometheus via step 9 'Overlays latency'."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Five stage columns Source, Collect, Store, Read, Respond hold only service-level cards, ending at oncall-pages for the checkout response."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key defines the dashed Stage frame and the arrow as 'Signal hand-off, numbered as in Steps', with an 11-item Steps list for the numbers."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered discs sit on each hand-off arrow, including 9 on the elbow from Prometheus down to Trace view."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title terms 'pages on-call', 'logs' and 'traces' recur in 'Pages on-call', 'Writes logs' and 'Shows slow traces'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five stage columns with signal rows and numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are coined; cards use product names like OpenTelemetry, CloudWatch, EventBridge."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step numerals are white on black discs and card text is dark on light grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a Stage frame, a hand-off arrow and a numbered Steps list."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Steps and key entries sit in open rows under the diagram with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbers 1–11 in the Steps list match discs on the arrows, and Stage vs hand-off differ by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Step text such as 'Sends firing alert' is dark on white."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "Metrics row runs Prometheus backend → step 8 → Grafana 'ALERT RULE Over 0.8 seconds' → step 11 'Sends firing alert' → oncall-pages EventBridge destination in a separate Respond column."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8464f273aea829f5f11ca171206c032838b50d5220039fcec3e69828de072a9a",
+      "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
+      "images": {
+        "house": "sha256:8cb441424db05cd58952d0eb6e91fc968f4e406934e7042db950e7e64b3b0b9d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "observability-pipeline-alert-branch": {
+            "answer": "no",
+            "evidence": "The alert branch evaluates Prometheus (step 8) and sends to oncall-pages (step 11), but the rule card is named only 'Grafana' with condition 'Over 0.8 seconds' – the rule itself has no name."
+          }
+        }
+      }
+    }
+  ]
+}

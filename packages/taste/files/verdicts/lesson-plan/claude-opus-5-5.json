@@ -1,0 +1,103 @@
+{
+  "block": "lesson-plan",
+  "definition": "sha256:2d1487df01fc5216c168731a71f1e5becf5b3bdbb1f373e8bcf40d4bfc54f4cb",
+  "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c507a4cb1d61feb13d5e03a29e1ef9038912b3b0585d9b44915f5e99e8f7fcc7"
+  },
+  "answers": {
+    "house": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Rows run 'Introduce the feedback model', model, practise in pairs, exit ticket, then 'Recap the model and name a next step'."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each row's Duration column gives a time: 5, 5, 25, 5 and 5 min."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows name what is done, e.g. 'Practice a feedback conversation in pairs', 'Submit an exit ticket with feedback for a new case'."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "The exit ticket row has learners give feedback for a new case to show understanding."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times: only activity lengths like '5 min' and a '45 min total' appear."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Durations like '25 min' are near-black on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey subtitle 'Feedback workshop · Toronto · 2026' sit on white with clear contrast."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin grey rules with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Activity text is near-black on white cells."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the plan is a two-column text table of activities and minutes."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "The five durations 5 + 5 + 25 + 5 + 5 min add up exactly to the stated '45 min total' at the foot of the Duration column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each activity row carries its own right-aligned duration, and the bold row 'Practice a feedback conversation in pairs · 25 min' is the one the title refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title 'More than half the workshop is paired practice' matches the bold row 'Practice … in pairs' and the subtitle 'Feedback workshop'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black activity text and durations on white; the grey column headers 'Learning activity' and 'Duration' are bold and readable."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d1487df01fc5216c168731a71f1e5becf5b3bdbb1f373e8bcf40d4bfc54f4cb",
+      "checklist": "sha256:824f7040635542d0299cb0ef34f750cb3d5c0a87d7f2d9d100e9993c209f7b73",
+      "images": {
+        "house": "sha256:c507a4cb1d61feb13d5e03a29e1ef9038912b3b0585d9b44915f5e99e8f7fcc7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The stated '45 min total' equals 5 + 5 + 25 + 5 + 5 minutes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Learning activity' heads the left text column and 'Duration' heads the right-aligned minutes column directly below it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels 'Duration' and '45 min total' use plain terms consistent with the title's 'workshop'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold slate-grey column labels on white read above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

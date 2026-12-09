@@ -1,0 +1,123 @@
+{
+  "block": "small-multiples",
+  "definition": "sha256:e1aa7d7a00894d601b3dde8ae96b1f8c2515c14d8fd6675d578814c1e22202e0",
+  "checklist": "sha256:21ec8f3fffda1248a09c59383c23c04adcfa93664d022676e57dbc8e256bc613",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0e5346c4dd9581a5e02b52faab88fa947f6f58ef7f3b44ad47035d87b2e9a529"
+  },
+  "answers": {
+    "house": {
+      "sm-same-chart": {
+        "answer": "yes",
+        "evidence": "All six panels are equal-size line charts of online share of orders, differing only in which region is blue."
+      },
+      "sm-one-scale": {
+        "answer": "yes",
+        "evidence": "Every panel uses the same 0%-60% gridlines and the same 2016-2025 span."
+      },
+      "sm-panel-limit": {
+        "answer": "yes",
+        "evidence": "Six panels in a 3 x 2 grid."
+      },
+      "sm-order": {
+        "answer": "yes",
+        "evidence": "Panels run by 2025 level from London (highest, ~52%) through South East, Midlands, Wales, Scotland to North (lowest, ~30%)."
+      },
+      "sm-panel-names": {
+        "answer": "yes",
+        "evidence": "Each panel has its region name as a bold title, e.g. 'Midlands', 'Scotland'."
+      },
+      "sm-same-encoding": {
+        "answer": "yes",
+        "evidence": "In every panel blue means the named region and grey the other five regions."
+      },
+      "sm-context": {
+        "answer": "yes",
+        "evidence": "Each panel draws the other five regions in grey behind its blue line, so the 'North still last' comparison is visible everywhere."
+      },
+      "sm-simple-panels": {
+        "answer": "yes",
+        "evidence": "Each panel is a simple line chart."
+      },
+      "sm-shape-not-exact": {
+        "answer": "yes",
+        "evidence": "The title claims each region's rising trend ('gained share in every region') and a persistent position, not an exact cross-region value at one date."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Panel titles name the region drawn in blue in each panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Panel title 'North' matches the headline's 'the North'; 'Online orders' in title matches 'Orders placed online'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Panel titles, percentage ticks and years are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The six panel titles are short UK region names (London, South East, Midlands, Wales, Scotland, North), each on one line above its panel, so no category name is very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars to align labels against: the block is a 3 x 2 grid of line panels, each with one blue region line over five grey ones."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black panel titles and mid-grey tick labels on white exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Online orders gained share in every region, with the North still last'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every blue line rises from 2016 to 2025 and North's blue line is the lowest of the bundle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders placed online, % of all orders, by UK region, 2016 to 2025' gives measure, geography and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey subtitle on white are above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, UK retail orders by region and channel, 2016-2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white exceeds 4.5:1."
+      },
+      "sm-label-once": {
+        "answer": "yes",
+        "evidence": "In the 3×2 grid of region panels, the 0%–60% value ticks appear only on the left panel of each row (London, Wales), the 2016/2025 year ticks only under the bottom row, the unit '% of all orders' is stated once in the subtitle, and no legend is repeated per panel."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e1aa7d7a00894d601b3dde8ae96b1f8c2515c14d8fd6675d578814c1e22202e0",
+      "checklist": "sha256:21ec8f3fffda1248a09c59383c23c04adcfa93664d022676e57dbc8e256bc613",
+      "images": {
+        "house": "sha256:0e5346c4dd9581a5e02b52faab88fa947f6f58ef7f3b44ad47035d87b2e9a529"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "sm-label-once": {
+            "answer": "yes",
+            "evidence": "The 0%-60% labels appear only on the left panel of each row, and 2016/2025 only under the bottom row."
+          }
+        }
+      }
+    }
+  ]
+}

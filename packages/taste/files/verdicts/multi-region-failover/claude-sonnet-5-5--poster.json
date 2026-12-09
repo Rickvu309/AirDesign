@@ -1,0 +1,94 @@
+{
+  "block": "multi-region-failover",
+  "variant": "poster",
+  "definition": "sha256:38576fd976f0dce9e56e81b5569317c6279b4824decca760be6f6bd00d119cbc",
+  "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:90ad06ab0d85a9d17b012a123816816a28a318d1553d0563d92fd1ada5e2b3f9"
+  },
+  "answers": {
+    "house": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "East US 2 'Active until 3 failed probes' with Shop East 'Serves shoppers'; West US 2 'Passive standby' with Shop West 'Takes over'."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "Orders East 'Takes writes' links to Orders West 'Holds a copy' with 'Copies writes delayed'."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "Title names East US 2 failing and the East frame says 'Active until 3 failed probes'; West link says 'Promotes the copy'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Grey 'Shop traffic HTTPS' to Shop East, blue 'Sends shop traffic west HTTPS' to Shop West, both in the key."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "Subtitle gives RTO 5 min and RPO 5 s."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "Front Door, Kubernetes, SQL and backup storage cards share one card format, though the nightly backup cards add side detail."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "Key: Normal route or link, Failover route, dashed Region."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'nightly' sits on each database-to-backup arrow and 'Promotes the copy SQL' on the blue arrow into Orders West."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Copies', 'Promotes the copy' and 'Holds a copy' use consistent wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: stacked cards in two region frames."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO are expanded in the subtitle; no new short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue 'Promotes the copy SQL' on white and dark link labels pass 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names: Front Door, Shop East, Orders East, Backups East and their West twins."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names on the pale grey Front Door, Shop, Orders and Backups tiles in both regions."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and subtitle dark on white; frame headings mid-grey on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: three samples in a row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "No enclosing box around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Thin grey arrow, thick blue arrow and dashed frame samples with text names."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bottom key labels for the normal route, blue Failover route and Region frame are dark navy on white."
+      }
+    }
+  }
+}

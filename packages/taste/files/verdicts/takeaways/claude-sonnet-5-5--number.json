@@ -1,0 +1,105 @@
+{
+  "block": "takeaways",
+  "variant": "number",
+  "definition": "sha256:d3aa2c60d0bd7fed550ecc679a5205579abc6abadf9a3e582fda1ba611d4cea2",
+  "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e40383af575b8ec7596653892a8f1bb49e3d0c062a34c3c7dfb2a647ee85da3a"
+  },
+  "answers": {
+    "house": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead states a result, e.g. 'Antwerp pays back in 20 months'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points numbered 1 to 4."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Leads are 5 words, such as 'Brussels pays back in 28 months'."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Title says 'fastest first' and paybacks go 20, 24, 28, 32 months."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold lead then a regular grey line below, e.g. 'Pilot stores beat their sales forecast by 12%'."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One column, one point per row, divided by thin rules."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' label or dark box."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white; navy discs carry white numerals."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Four leads share the form '[City] pays back in [N] months'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Navy numbered discs 1 to 4 show the fastest-first ranking."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list: the four markets are ranked fastest first with navy numbered discs 1 to 4."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The title 'Four Benelux markets beat the payback target, fastest first' introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: each lead such as 'Utrecht pays back in 32 months' follows a navy numbered disc."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black leads and grey support on white; white numerals on navy."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: each takeaway has a numbered navy disc, 1 to 4, all the same style, marking the fastest-first order of Antwerp, Rotterdam, Brussels and Utrecht."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d3aa2c60d0bd7fed550ecc679a5205579abc6abadf9a3e582fda1ba611d4cea2",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "house": "sha256:e40383af575b8ec7596653892a8f1bb49e3d0c062a34c3c7dfb2a647ee85da3a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Every number sits in the same navy circle; only the numeral changes, which conveys rank."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:9cb803bb93f15bc1afc77f16f1e40d102fca433e162d45e56523678abbedaa02",
+      "freshHash": "sha256:e40383af575b8ec7596653892a8f1bb49e3d0c062a34c3c7dfb2a647ee85da3a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

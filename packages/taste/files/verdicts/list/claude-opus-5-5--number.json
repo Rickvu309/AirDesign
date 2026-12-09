@@ -1,0 +1,70 @@
+{
+  "block": "list",
+  "variant": "number",
+  "definition": "sha256:86b8225fc3c8006d04bf2404785f4584b7d686c4baaf34747527bbdaf8fbf86e",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:545c9012900d5b3762050e6c937d5c376ca90e9f91f4e922aaa9807422dab2a0"
+  },
+  "answers": {
+    "house": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered complaints, 1 to 5."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level numbered list with no nested items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns' (3 words) and longest 'Different prices in the app' / 'Late replies from live chat' (5 words), under twice the shortest."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Items start Unclear, Slow, Different, Hard-to-find, Late, all different words with no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items are short complaint labels with a percentage; no causal reasoning."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are adjective + noun phrases followed by '· NN%', e.g. 'Slow postal returns · 35%'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked by share, the items are numbered 1-5 in descending order 42%, 35%, 28%, 21%, 14%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: the complaints are ranked by share of interviews and use numerals 1. to 5., not bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list above a grey rule."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: entries are numbered 1. to 5. and each ends with a percentage."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: entries use plain numerals followed by a period."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Regular dark navy list text on white, high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy heading on white, high contrast."
+      }
+    }
+  }
+}

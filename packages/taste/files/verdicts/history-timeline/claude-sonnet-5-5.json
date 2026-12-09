@@ -1,0 +1,83 @@
+{
+  "block": "history-timeline",
+  "definition": "sha256:964e5e8ccc61b21396b0faa0d9130ed75e7ec214faec2a097559cc9081f2b5ec",
+  "checklist": "sha256:31e039efaa6eb797ca3235aca44bace9baf8835552483001276007fe62984c93",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ac77570911c530b776f795e81dec336f627805243a0a0e868fb48c7e2edf3557"
+  },
+  "answers": {
+    "house": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events run 2012 to 2026 and the line ends at the final dot labelled 'Today'."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Dots sit left to right at 2012, 2015, 2018, 2020, 2023, 2026."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each event has its year beside it (2012, 2015, 2018, 2020, 2023) and the last reads 'Today'."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Events state results, e.g. 'Online orders launch: Online share reaches 6%' and 'Swedish stores open: Store count reaches 40'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Dot spacing is proportional: about 350 px for each 3-year gap and 240 px for the 2-year gap 2018 to 2020."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The last dot at the line's end is labelled 'Today' in place of a year, marking where the history arrives."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are identical dark dots, so no key is needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each year and event text is centred on its own dot, alternating above and below the line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is consistent, such as 'Online share reaches' used for the 2015 and 2020 events."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture is six dark dots (2012 to Today) on one thin horizontal line with event text alternating above and below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold event names and slate detail text on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Event titles and years are near-black bold on white, and the grey descriptions (e.g. 'Yearly sales reach $4M', 'Online share reaches 6%') are a dark slate grey on white, comfortably above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:964e5e8ccc61b21396b0faa0d9130ed75e7ec214faec2a097559cc9081f2b5ec",
+      "checklist": "sha256:31e039efaa6eb797ca3235aca44bace9baf8835552483001276007fe62984c93",
+      "images": {
+        "house": "sha256:ac77570911c530b776f795e81dec336f627805243a0a0e868fb48c7e2edf3557"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black event headings and years on white."
+          }
+        }
+      }
+    }
+  ]
+}

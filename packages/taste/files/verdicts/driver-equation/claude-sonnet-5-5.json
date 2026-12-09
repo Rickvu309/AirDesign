@@ -1,0 +1,69 @@
+{
+  "block": "driver-equation",
+  "definition": "sha256:1a88df5e78e2ad6d0b11c14a60680e11a193740d42ccd932fe3ff6d4c4854955",
+  "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57806de7bdcf07301276401f848b56ef291e3126e06c3e7275d2a3b61532bfe4"
+  },
+  "answers": {
+    "house": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign between Spend and Revenue, leading from Stores × Visits × Spend to Revenue."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "Two × signs join the three input cards; no arrows or chevrons."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "× and = marks sit at the vertical middle of the card row, in the gaps between cards."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue is the rightmost card, after the = sign on the same line."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name over a grey value line of the same size; Visits has an extra blue outline but the same parts."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Cards name Stores, Visits and Spend beside values 120, 40K a store each year and $20 a visit."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "Inputs 120 × 40K × $20 equal $96M exactly, so no rounding gap to note."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 stores × 40,000 visits × $20 = $96,000,000, matching the shown $96M."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits at the top of its own card with the value directly beneath."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Words Stores, Visits, Spend, Revenue are used identically in names and the value lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; four cards in a row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and slate values on light grey cards; the blue Revenue title on light grey is about 5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text is black or slate on pale grey, and the operators are dark grey on white."
+      }
+    }
+  }
+}

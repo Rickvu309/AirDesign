@@ -1,0 +1,28 @@
+{
+  "block": "conversation",
+  "definition": "sha256:315a6e8006b30e8a02216efd13d483f1e5d9f9d8665c93ee51f311e5a6e143fe",
+  "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:a20274dc3f23edaca0a20d79a624cb40b60f8a937365022ca9d8e5acb9e829cd"
+  },
+  "answers": {
+    "house": {
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The middle speech box is labeled with NASA role terminology ('Capsule communicator') while the dialogue inside that box ('This is Houston. Say again, please.') and the next box ('Houston, we've had a problem.') both call the same speaker 'Houston', and the first and third boxes are labeled 'Commander' where the headline refers to 'Apollo 13'."
+      }
+    }
+  },
+  "decisions": {
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

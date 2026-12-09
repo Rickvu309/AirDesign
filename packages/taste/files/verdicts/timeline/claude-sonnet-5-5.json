@@ -1,0 +1,65 @@
+{
+  "block": "timeline",
+  "definition": "sha256:a2574bbe7ea62c4eeee0df47d82ef8d2f4553f38570cafa89c59c3b177f66d0a",
+  "checklist": "sha256:bf3dd248988cc4edb266b020cb9f2e3abe3632ea65b7f2c183cc4e456a677ca2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:54fdaf4141fcffd0a1a052a6e408c783ad8e725642df3e2cdbf5ce23cbd4ad70"
+  },
+  "answers": {
+    "house": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "All six events sit on one straight horizontal line with no break or second line."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Events run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "Each event has its quarter printed directly under its marker, e.g. 'Q3 2027' above 'Open in Benelux'."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Each text block starts at the left edge of its own dot with equal 280px spacing, so no label could belong to a neighbouring marker."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "Only one sequence is shown, on one axis, so nothing is merged."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Events such as 'Review the pilot' and 'Decide on Germany' are single dated dots, with no duration bars."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "All six markers are identical dark dots, so no key is needed and none is shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold event name and grey detail sits directly beneath its own dot, e.g. 'Decide on Germany · Board vote in December'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names use plain action wording like 'Open in Benelux' and details like '40 stores, $14M'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; dots on a thin line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold event names and mid-grey detail text on white, above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Quarter headers such as 'Q1 2027' are bold mid-grey on white, above 4.5:1."
+      }
+    }
+  }
+}

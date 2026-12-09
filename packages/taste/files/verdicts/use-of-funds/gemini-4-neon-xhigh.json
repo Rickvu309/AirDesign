@@ -1,0 +1,28 @@
+{
+  "block": "use-of-funds",
+  "definition": "sha256:9ff11267c43da5fa02ff2ad4f91a1f0674a374426a7593f5b18bc70a92cf5586",
+  "checklist": "sha256:d9dbd101929f23f7eddd33b11eb51c468d394d7993f3bc52dcb66fe3ff1b8be5",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:61c40a01549a4ceabc94ed52dc44e556a86e9b91c07812d7f9d388c9af914bfd"
+  },
+  "answers": {
+    "house": {
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a four-segment donut chart (royal blue, dark slate blue, grey, and teal arcs numbered 1 to 4 clockwise around 'USD 1,200,000 / Seed raise') paired with a four-row dark-numbered breakdown table and total row on the right."
+      }
+    }
+  },
+  "decisions": {
+    "legend-stack-order": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

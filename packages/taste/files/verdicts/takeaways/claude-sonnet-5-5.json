@@ -1,0 +1,77 @@
+{
+  "block": "takeaways",
+  "definition": "sha256:c8420ce0a4f1b348f8df674bdbdba707ab7e46fb66891c745ceb0bc5d6146992",
+  "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7f1a046b3b94d764c8bedebce16af3318505dc499a5e67d0d0d1fc01486b7091"
+  },
+  "answers": {
+    "house": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead is a conclusion, e.g. 'Demand in Benelux can carry 40 stores'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead is about 12 words ('The stores pay back in 26 months, inside the 36-month limit')."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Order runs demand, costs, competition, payback, a sensible sequence of findings."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold lead lines with regular grey support lines beneath, e.g. 'Rents run 18% higher, but staff cost 9% less'."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four rows stacked in a single column separated by thin rules."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' label or dark box under the points."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Four findings support opening 40 stores in Benelux' on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each lead is a full declarative sentence with a subject and verb."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the four findings carry round bullets and no numerals, e.g. before 'Net store costs land within 2 points'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Findings carry round bullets with no numerals."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The title above the first rule introduces the four findings."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Leads end without commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: each finding is marked by the same small dot beside its bold lead."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black leads on white and mid-grey support text at about 5.5:1."
+      }
+    }
+  }
+}

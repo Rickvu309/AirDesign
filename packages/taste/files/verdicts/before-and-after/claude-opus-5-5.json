@@ -1,0 +1,69 @@
+{
+  "block": "before-and-after",
+  "definition": "sha256:80458a29d3cfa95d8592f06a9307eae57b194ea08871a0485647e198046f9c03",
+  "checklist": "sha256:6e7c8d9762f3c71c67d3c3211b75f17b6fb9b20df23670d8937648c47edba45b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:82b74de3eba9d2ae8f46ce9ec9efd7fa6b788c094bf586e4f39f816b222f45e8"
+  },
+  "answers": {
+    "house": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Both columns describe the same field service operation: 'Field service today' and 'Field service, target 2028'."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "The current state, 'Field service today', is on the left, and the later state is on the right with its date, 'target 2028'."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both sides use identical light grey cells, the same regular dark text and the same column width. Neither side is highlighted."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "The two states sit in separate headed columns, with a gutter between them holding a grey arrow on every row."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Both sides cover the same four aspects in the same order: Dispatch, First visits, Van stock and Jobs a day."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each aspect is its own row with before and after on one line, for example '61% of jobs close on the first visit' → '85% …'."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "A right-hand 'Change' column states each shift: 'Same day', '+24 pts', '−18% of stock' and '+1.5 jobs'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold row labels at the left (Dispatch, First visits, Van stock, Jobs a day) align with their cell pairs."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row labels reuse the cell wording: 'First visits' for 'close on the first visit' and 'Jobs a day' for 'runs 4.1 jobs a day'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the grey rectangles are table cells holding sentences, not data bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row labels are bold black on white, and the column heads are dark on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The rows are separated by small white gaps between cells. No empty spacer row or column is inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The cell text is dark near-black on light grey fills, well above 4.5:1."
+      }
+    }
+  }
+}

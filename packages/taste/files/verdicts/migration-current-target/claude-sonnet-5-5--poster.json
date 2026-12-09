@@ -1,0 +1,66 @@
+{
+  "block": "migration-current-target",
+  "variant": "poster",
+  "definition": "sha256:dd007cb9323ff67d13d2d59d42b3522a3605f98d2fc289dddfac7432e67882ca",
+  "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3d070cf318837755c77f9662f3152f3c9acafed8d4d25632ff9348ecce90db5c"
+  },
+  "answers": {
+    "house": {
+      "migration-current-target-one-workload": {
+        "answer": "yes",
+        "evidence": "Both frames show the same shop system as five cards each (storefront, export or events, orders, reports, monitoring) at one level of detail."
+      },
+      "migration-current-target-paired-zones": {
+        "answer": "yes",
+        "evidence": "Frames titled 'Current' and 'Target' stack vertically, with five zone headings Web, Services, Data, Reports, Operations over matching columns."
+      },
+      "migration-current-target-part-identity": {
+        "answer": "yes",
+        "evidence": "IDs 1, 3, 4 and 5 appear in both frames despite service changes (Prometheus to Azure Monitor under ID 5); ID 2 is only current and ID 6 only target."
+      },
+      "migration-current-target-delta-meaning": {
+        "answer": "yes",
+        "evidence": "Each card closes with an ID and a word: Replaced, Removed, Kept or Added."
+      },
+      "migration-current-target-added-and-removed": {
+        "answer": "yes",
+        "evidence": "Export job (ID 2 · Removed) sits only in Current's Services column and Events (ID 6 · Added) only in Target's."
+      },
+      "migration-current-target-delta-readable": {
+        "answer": "yes",
+        "evidence": "Marks are words on uniformly pale grey cards, so no colour is needed to read them."
+      },
+      "migration-current-target-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lines define the dashed frame as state, ID as one part in both states, and Kept, Replaced, Added and Removed; icons are labelled by their cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cards give service type, product and bold role name (Storefront, Orders, Monitoring), so each label identifies its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role names Storefront, Orders, Reports, Monitoring repeat in both frames and match the title's 'web, report and monitoring tiers'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; only cards inside dotted frames."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation is 'ID', defined in the key; other names are full product names like JasperReports, Prometheus, Power BI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cards and black zone headings on white."
+      }
+    }
+  }
+}

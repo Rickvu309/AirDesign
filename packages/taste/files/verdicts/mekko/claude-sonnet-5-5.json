@@ -1,0 +1,121 @@
+{
+  "block": "mekko",
+  "definition": "sha256:5a5f1d3bf5dde2f0f35922da4f056b2ca15b18b3dc30dec3e382e6eac62e6240",
+  "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1699115fe32e026ea13acf3f031004cdb6e8d111c53c05e482113eac079504bd"
+  },
+  "answers": {
+    "house": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Column widths follow passengers per class, with totals printed under each name (First class 325, Second class 285, Third class 706) and a 'Share of the total' axis at 0%, 25%, 46%, 100%."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All three columns run the full 0–100% height, split into dark navy Survived and light blue Died (62/38, 41/59, 25/75)."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Widths are shares of all 1,316 people and heights are shares within the class, so each tile's area is a count of people."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Survived (dark navy) sits on top and Died (light blue) at the bottom in all three columns, and the names appear directly in the first column."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Only two recurring components, Survived and Died."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Three columns and two parts make one simple size-and-share picture, with no extra split."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column names 'First class', 'Second class', 'Third class' with counts, and 'Survived 62%' and 'Died 38%' in the first column, identify what each tile is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Survived' and 'Died' match the subtitle's 'survival outcome', and the class names match the headline's 'First-class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, including the axis ticks and class names, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Names are short ('First class', 'Survived', 'Died'); none is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the three tall tiles are labelled underneath with 'First class 325', 'Second class 285' and 'Third class 706'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and dark text on light blue tiles; both pairs are well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the labels sit inside the stacked tiles."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "Value labels (62%, 41%, 25%...) are inside the segments, not outside column ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; the tiles show shares of each class, not a change."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "This is a marimekko of tiles, not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; all shares are between 25% and 75%."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are at most three digits (325, 285, 706, 62%)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on dark navy and dark percentages on pale blue, both clearly above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'First-class passengers were most likely to survive the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states what the chart shows: first class has the largest dark Survived share, 62% against 41% and 25%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Titanic passengers by ticket class and survival outcome, people' names the measure, the groups and the unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle name the subject (Titanic passengers), the split (ticket class, survival outcome) and the unit (people)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy near-black first-class headline and the paler grey 'Titanic passengers by ticket class' subtitle both stand clear of the white page."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' names the inquiry and the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line under the class labels reads comfortably, near 6:1 against the white slide."
+      }
+    }
+  }
+}

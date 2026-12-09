@@ -1,0 +1,96 @@
+{
+  "block": "architecture",
+  "variant": "zoned",
+  "definition": "sha256:68a13242c862048e8b77b017e7323d368fdeca1fd80591ae62477332234cd8fe",
+  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d14031a3f86e30ac8e3ce18a432a813aaf7993854da65f2aa9984365abe02087"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The key explains the arrow ('Call or data flow: what [how]'), the blue 'Highlighted path' and the dashed 'Where parts run (cloud, network or subnet)' border."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The single line 'Gets ID [TLS]' has one arrowhead, pointing from Front end to Orders API."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The line label 'Gets ID [TLS]' states the intent, reads in the arrow direction and is more than one word."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The line between the two containers names TLS in brackets."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Both boxes are containers (Front end React web app, Orders API Go) at the same grain."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The three dashed zones are named Order network, Public subnet and Private subnet."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "There is one line only, a thin grey solid stroke with a single filled arrowhead."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Front end sits inside the Public subnet boundary and Orders API inside the Private subnet, both nested in the Order network boundary."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Both nodes have bold names, Front end and Orders API, plus icons."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Front end and Orders API cards use dark bold names and bracketed React and Go lines on light grey inside blue outlines."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key shows an arrow, a highlighted box and a dashed box."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a bare row beneath the diagram with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries match by shape: arrow line, blue outline and dashed outline, the same as in the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key lines including 'Where parts run (cloud, network or subnet)' are dark text on white below the Order network frame."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A key is shown under the two-box diagram, including 'Where parts run (cloud, network or subnet)', although the dashed zones are already titled Order network, Public subnet and Private subnet and the single arrow is labelled 'Gets ID [TLS]'."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:68a13242c862048e8b77b017e7323d368fdeca1fd80591ae62477332234cd8fe",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "house": "sha256:d14031a3f86e30ac8e3ce18a432a813aaf7993854da65f2aa9984365abe02087"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A three-entry key is drawn although zones are named in place and the arrow is labelled; only the blue highlight needs it."
+          }
+        }
+      }
+    }
+  ]
+}

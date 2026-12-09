@@ -1,0 +1,119 @@
+{
+  "block": "decisions-needed",
+  "definition": "sha256:b1b6544c63bc2e4e177ddef643b24d98884b42d865960065d8d16d0c2c237a2d",
+  "checklist": "sha256:088206a8e59e36238b8975671955bff197845c6583c9cb64d34764df75924af2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:988c26b0a21ff8dc8420a8a30e4a57e4b0f290eb93f6754e59e11d7fe9a9fb29"
+  },
+  "answers": {
+    "house": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision is an explicit ask: 'Fund the Benelux launch', 'Set the margin that opens Germany', 'Choose the Benelux delivery model'."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Each decision lists three options, with a blue 'Recommended' tag on $14M for 40 stores, 6% store margin and Own hub near Antwerp."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "All three rows are decisions with options; no status updates or noting items appear."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "The 'Decides' column names Board, Board and 'Jonas, COO'."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "The 'Needed by' column gives 26 Feb 2027, 26 Feb 2027 and 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision names its subject (Benelux launch, Germany margin, Benelux delivery model) without referring to other slides."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by thin grey rules with padding; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text and blue recommended options on white cells read clearly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is a four-column decision table."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag reads 'Recommended', a single 11-character word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All three 'Recommended' tags sit on one line within their blue boxes."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording for the option."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Recommended' states the meaning without relying on the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The 'Recommended' tag appears three times, each with the same royal blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white 'Recommended' on saturated blue is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each blue 'Recommended' tag sits on the same line as the option it marks, e.g. beside '$14M for 40 stores', '6% store margin' and 'Own hub near Antwerp'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column headers 'Decision', 'Options', 'Decides', 'Needed by' and the tag 'Recommended' are plain words matching the row content."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold 'Recommended' text on saturated blue tags, blue option text on white and black body text on white all read with good contrast."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b1b6544c63bc2e4e177ddef643b24d98884b42d865960065d8d16d0c2c237a2d",
+      "checklist": "sha256:088206a8e59e36238b8975671955bff197845c6583c9cb64d34764df75924af2",
+      "images": {
+        "house": "sha256:988c26b0a21ff8dc8420a8a30e4a57e4b0f290eb93f6754e59e11d7fe9a9fb29"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headers Decision, Options, Decides, Needed by sit above their columns, and each Recommended tag sits on its option's line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use plain terms like 'Decides' and 'Needed by' rather than codes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey bold column headers on white are readable above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

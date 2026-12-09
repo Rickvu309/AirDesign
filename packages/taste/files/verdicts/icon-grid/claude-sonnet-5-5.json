@@ -1,0 +1,45 @@
+{
+  "block": "icon-grid",
+  "definition": "sha256:1feade61531c2ae57c9f6a205dc720ee6c7b0eb8d27c2665e078dbc0c15b4a7e",
+  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4577de8e1dbbee0f1474b09c9bf27db44438ed9bec4b35b209c1580088c91c48"
+  },
+  "answers": {
+    "house": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Each of the six icons has a bold label under it, such as 'Book a gate slot' and 'Get delay alerts', plus a grey description."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "All six are the same thin dark outline style, at the same size, inside the same pale grey circles."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "A calendar with a clock for slot, an hourglass for queue, a box with a check for release, a document with a check for papers, a map pin for bay and a bell for alerts; none repeats."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "All labels are imperative verb phrases of three or four words: Book, See, Check, File, Find, Get."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "Six columns of equal width on one row, each with icon, bold label and a three-line description in the same positions."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels run from three to four words, and each description is a single sentence."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline is near-black on white, and the grey descriptions are dark enough for 4.5:1."
+      }
+    }
+  }
+}

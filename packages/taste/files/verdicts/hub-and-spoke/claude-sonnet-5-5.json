@@ -1,0 +1,100 @@
+{
+  "block": "hub-and-spoke",
+  "definition": "sha256:c75117ce7f9f2b5935365a8c74bdd635d3c507739edaa4bfa44fd79e245d612f",
+  "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc"
+  },
+  "answers": {
+    "house": {
+      "hub-one-hub": {
+        "answer": "yes",
+        "evidence": "One large blue-tinted circle 'Customer data platform' (about 480 px across) with a line to each of the six boxes, which are about 254 by 136."
+      },
+      "hub-names-the-subject": {
+        "answer": "yes",
+        "evidence": "The hub reads 'Customer data platform · One record for every customer', the shared resource, not one of the departments."
+      },
+      "hub-no-sequence": {
+        "answer": "yes",
+        "evidence": "The six boxes carry no numbers, letters or arrows; links are plain lines."
+      },
+      "hub-equal-items": {
+        "answer": "yes",
+        "evidence": "Marketing, Sales, Service, Finance, Stores and Logistics are identical grey rectangles with the same size and type; none is singled out."
+      },
+      "hub-item-count": {
+        "answer": "yes",
+        "evidence": "Six items, three on each side of the circle, within the 3 to 8 range."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "No arrowheads: the six links are plain thin grey lines into the circle."
+      },
+      "hub-parallel-names": {
+        "answer": "yes",
+        "evidence": "All six names are single-word department nouns: Marketing, Sales, Service, Finance, Stores, Logistics."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey boxes and on the pale blue hub, well above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a circle with six boxes and spokes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each spoke box carries a bold name (Marketing, Sales, Service, Finance, Stores, Logistics) and is joined by a line to the central 'Customer data platform' circle, whose label sits inside it, so each label clearly names its own box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain words (Marketing, Finance, Logistics, 'One record for every customer') and the descriptions beneath, such as 'Bills one account each', use the same everyday terms with no jargon or conflicting names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold names and dark description text sit on light grey boxes, and the hub title is near-black on pale blue fill, all well above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c75117ce7f9f2b5935365a8c74bdd635d3c507739edaa4bfa44fd79e245d612f",
+      "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
+      "images": {
+        "house": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No separate labels: the links carry no text and names sit inside the six boxes and the hub circle."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate labels beyond the box names; the lines between the circle and boxes are unlabelled."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No standalone labels: the six grey boxes and the blue-tinted circle hold their own names, and the six thin grey spokes carry no text."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:aff38b8566364f9e3ce10ae76fb1e21fe6d8e3d8f3687943b40fe91224833b70",
+      "freshHash": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    }
+  }
+}

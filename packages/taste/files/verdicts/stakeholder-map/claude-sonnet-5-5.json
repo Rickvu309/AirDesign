@@ -1,0 +1,49 @@
+{
+  "block": "stakeholder-map",
+  "definition": "sha256:41533d1c6196ba5e78e23bb9b4cb48e7a00a7d330ee092457f1cc1b34d891e0e",
+  "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:52bc964659fc6934db79382fa561d171ea5a958fc454db560f5208ff586d36c8"
+  },
+  "answers": {
+    "house": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "Title 'Opening a distribution hub in Leeds' names the decision."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Each of the nine cards states a stance in words, e.g. 'Against, medium influence', 'Neutral, high influence', 'Unknown, medium influence'."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Every card also states influence level: low, medium or high."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "Three columns are headed Community, Council and Company with three stakeholders each."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "Every arrow has a word on it: Objections, Jobs case, Access, Travel needs, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "n/a",
+        "evidence": "No meaning in fill, border or line style: all cards are the same grey and all arrows the same thin style; stance is written in words."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and mid-grey group headings on white are legible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light grey cards has high contrast."
+      }
+    }
+  }
+}

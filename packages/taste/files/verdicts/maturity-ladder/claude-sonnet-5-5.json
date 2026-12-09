@@ -1,0 +1,89 @@
+{
+  "block": "maturity-ladder",
+  "definition": "sha256:7727ab1a8295d94ca692aea0ad57355bfbf6eaeedb555166e0ef015d90f0f028",
+  "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:837252a02cdd09bcdcd49c1059d5c3d79cf8e35fe3227bac989b49fe65984f82"
+  },
+  "answers": {
+    "house": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four steps climb from left (Ad hoc) up to the right (Automated), each higher than the one before."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Black circles 1 to 4 beside Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each card states a true condition, e.g. 'Each team keeps its own spreadsheets' and 'Checks flag bad data within a day'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Lines above levels 1 to 3 begin 'To move up:' such as 'agree one definition per measure'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels, between 3 and 6."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Repeatable carries a filled 'Current' tag and blue outline; Defined carries the word 'Target'."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four cards are about 408 by 198 px; only Repeatable differs by its blue outline as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Current' tag sits inside the Repeatable card and 'Target' inside Defined."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Current', 'Target' and 'To move up:' are used consistently on each card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four equal grey cards stepping upward from left to right, with 'Current' and 'Target' tags inside."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Current' on blue and blue 'Target' on light grey both pass 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Level names in bold near-black on light grey."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are the single words 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both tags render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective for status and 'Target' marks the goal level in descriptive wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words Current and Target carry the meaning without fill colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: Current appears once (blue fill) and Target once (blue text, no fill)."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue for Current, blue on pale grey for Target, both above 4.5:1."
+      }
+    }
+  }
+}

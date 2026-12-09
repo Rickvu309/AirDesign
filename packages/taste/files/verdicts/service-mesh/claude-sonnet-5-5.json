@@ -1,0 +1,103 @@
+{
+  "block": "service-mesh",
+  "definition": "sha256:995bf6586ac0e1258ff2ef48caf3d33d66fa0741db1c6f62c5e012565962612b",
+  "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e5e74ca6e7e2feacbda7284db5ddfd557e23294bce1e9e6828ec4e9261190102"
+  },
+  "answers": {
+    "house": {
+      "service-mesh-sidecar-pair": {
+        "answer": "yes",
+        "evidence": "Checkout service (Go) sits with a Checkout sidecar (Envoy) in the Checkout pod, and Payments service (Java) with a Payments sidecar in the Payments pod."
+      },
+      "service-mesh-proxy-to-proxy": {
+        "answer": "yes",
+        "evidence": "The thick blue 'mTLS' arrow runs straight down from the Checkout sidecar to the Payments sidecar, while 'localhost' arrows join each workload to its own proxy."
+      },
+      "service-mesh-policy-path": {
+        "answer": "yes",
+        "evidence": "Dotted grey 'xDS' lines run from the Istiod controller in the Control plane column to both sidecars, separate from the thick blue call route."
+      },
+      "service-mesh-mtls-on-hop": {
+        "answer": "yes",
+        "evidence": "The mTLS label sits on the proxy-to-proxy vertical arrow, and both sidecar cards also read 'Enforces mTLS'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards are named Checkout service, Checkout sidecar, Payments service, Payments sidecar and Istiod."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy names such as 'Checkout sidecar' and 'Istiod' with lighter Envoy and Istio type lines sit on pale grey cards, a strong dark-on-light pairing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Edge labels 'localhost', 'mTLS' and 'xDS' sit directly on the lines they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subtitle and edge labels use the same terms: mTLS, xDS, sidecar proxies, and column headings Workloads, Sidecar proxies, Control plane."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: boxes in two dashed pods with a control-plane card at the right."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)' before they are used in labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on white over the connectors is clearly legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Checkout reaches Payments only through the two sidecar proxies' on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key has three independent entries (dotted line, thick arrow, bordered box)."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs in a single line below the pods with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key samples differ by line pattern and weight (dotted, thick arrow, bordered box) matching the marks, not colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Dotted: configuration', 'Thick: traced call' and 'Part on the call' are near-black words beside their samples at the foot of the slide."
+      },
+      "service-mesh-key": {
+        "answer": "yes",
+        "evidence": "The key covers the three marks used: dotted line for configuration (the xDS links), thick blue arrow for the traced call, and blue-bordered box for a part on the call; pods and planes are titled in place and icons sit in named cards, so nothing is repeated."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:995bf6586ac0e1258ff2ef48caf3d33d66fa0741db1c6f62c5e012565962612b",
+      "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+      "images": {
+        "house": "sha256:e5e74ca6e7e2feacbda7284db5ddfd557e23294bce1e9e6828ec4e9261190102"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "service-mesh-key": {
+            "answer": "yes",
+            "evidence": "Key lists 'Dotted: configuration', 'Thick: traced call' and a blue-bordered 'Part on the call' swatch, covering each line style and border used."
+          }
+        }
+      }
+    }
+  ]
+}

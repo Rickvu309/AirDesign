@@ -1,0 +1,93 @@
+{
+  "block": "area",
+  "definition": "sha256:9f3309003350fd31a6bae67e2aaf09f9c8a4b2e46c9234de83c92e7791acbdfa",
+  "checklist": "sha256:46622e0660946c4f0e7bda48d968e46798eda6fc2b7019d5e650cfd248087b63",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:74c07d5b769801728521989a75413a54150183fa666ccff6a5baa85caa243cca"
+  },
+  "answers": {
+    "house": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Horizontal axis runs 2016 to 2025 in evenly spaced yearly ticks, a continuous time scale rather than named categories."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Each of the three series has ten yearly points (2016-2025), well over five."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "Value axis starts at 0 with ticks 0, 5, 10, 15 and no break; the blue Online area is filled from the 0 baseline."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone are stacked channel counts in millions of orders; the top edge reaches about 14.6 million, the total, in 2025."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Only three stacked layers (Online, Stores, Phone), under the four-series limit, with no Other group needed."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Blue Online, the series the headline is about, sits directly on the zero baseline with Stores then Phone stacked above in one fixed order."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and Online are written at the right end of their areas, Online in bold; there is no separate key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-end label sits level with its own band, so Phone, Stores and Online clearly name the grey and blue layers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels Online, Stores, Phone are plain channel words matching the subtitle 'Orders by channel' and the headline's 'Online'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Series names and the year and value tick labels are all horizontal text; none is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the series names are one word (Online, Stores, Phone) and the categories are four-digit years."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a filled area chart whose category labels are years under the x axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Series names are near-black on white; the grey year and value tick labels are dark enough on white for 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title 'Online reached 45% of orders in 2025' sits at the top left above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says Online reached 45% of orders in 2025; the chart shows Online at about 6.6 of 14.6 million, roughly 45%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders by channel, 2016-2025, millions' states the measure (orders by channel), the unit (millions) and the period 2016-2025."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black bold on white and the subtitle is mid-dark grey on white, both comfortably above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Reads 'Source: AirDesign, retail order volumes by channel, 2016-2025 (illustrative)', naming the dataset and period."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source line is dark grey text on a white background, above 4.5:1."
+      }
+    }
+  }
+}

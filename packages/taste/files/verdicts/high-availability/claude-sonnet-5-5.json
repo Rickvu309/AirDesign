@@ -1,0 +1,69 @@
+{
+  "block": "high-availability",
+  "definition": "sha256:e4a31fd5ff4a1c357a2d815dd0db1d55bb1e88bde7d6e81d8e8a0340a4624ba5",
+  "checklist": "sha256:15c31bbc29059d8941df321d0613268d4990daa90d6b5b9b2e1e098ab3016655",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5441116df406808095a44e51aaafd76b3821467ee4bfd54440c21d1517c1d895"
+  },
+  "answers": {
+    "house": {
+      "high-availability-one-region": {
+        "answer": "yes",
+        "evidence": "Frame 'AWS Region eu-west-1 (Ireland) · normally both zones serve traffic' holds zones eu-west-1a and eu-west-1b."
+      },
+      "high-availability-mirrored-roles": {
+        "answer": "yes",
+        "evidence": "EC2 1a pairs with EC2 1b and the database in each zone (Old primary, New primary) mirrors the other."
+      },
+      "high-availability-shared-group": {
+        "answer": "yes",
+        "evidence": "The 'Auto Scaling group' dashed frame spans both zones' web servers, and Checkout ALB sits at region level with arrows into each zone."
+      },
+      "high-availability-health-and-route": {
+        "answer": "yes",
+        "evidence": "Zone 'eu-west-1a · lost' is named, 'If alive HTTP' links gate routing, and blue-outlined EC2 1b and New primary show the surviving route."
+      },
+      "high-availability-scoped-path": {
+        "answer": "yes",
+        "evidence": "Only the load balancer, web servers and databases appear; data roles (Old primary, New primary) are noted only where they affect the surviving route."
+      },
+      "high-availability-key": {
+        "answer": "yes",
+        "evidence": "Key explains 'Link: when protocol', 'Surviving route' blue outline and dashed 'Region, zone or group'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Cards read Checkout ALB, EC2 1a, EC2 1b, Old primary and New primary."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "WEB SERVER, DATABASE and LOAD BALANCER type lines plus the bold names EC2 1a and Checkout ALB are black on pale grey cards."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white; slate frame headers on white are about 6:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the key under the region frame shows a grey link arrow, a blue-outlined card and a dashed frame, not chart segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items form an open row below the region frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Arrow, blue-outlined card and dashed frame differ in form and each has text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Link: when protocol', 'Surviving route' and 'Region, zone or group' are black text on the white slide below the dashed region frame."
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "block": "fan-chart",
+  "definition": "sha256:8237a055ce74f3c8d0040d87f5c58993229e14e60384024a86fbd6e47cbe0d1d",
+  "checklist": "sha256:c43813ed11b1dad9c2ee7937d6561d36cf4f84ef9e266548cf6562f9eb7e5d2c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d4daa3652bd9254176f30955146c0ad462c013649f3f8eb555dfc1e7dcabe587"
+  },
+  "answers": {
+    "house": {
+      "fan-chart-origin": {
+        "answer": "yes",
+        "evidence": "A vertical rule at 23 Q4 headed 'Forecast from 24 Q1' separates the blue history line from the fan."
+      },
+      "fan-chart-bands": {
+        "answer": "yes",
+        "evidence": "Darkest blue 30% band hugs the black median, with paler 60% and palest 90% bands nested symmetrically above and below."
+      },
+      "fan-chart-coverage": {
+        "answer": "yes",
+        "evidence": "Bands labelled 90%, 60% and 30%; note says 'Outcomes can fall outside the 90% prediction band'."
+      },
+      "fan-chart-asymmetry": {
+        "answer": "n/a",
+        "evidence": "No asymmetric risks shown: the fan spreads about equally above and below the median, e.g. roughly +2.5 and -2.5 points at 24 Q3."
+      },
+      "fan-chart-central": {
+        "answer": "yes",
+        "evidence": "Note states 'Centre line shows the median'; it is drawn as a black line inside the 30% band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'90% band', '60% band', '30% band' sit level with their band edges at the right end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Band labels match the note's '90% prediction band'; ticks name the quarters used in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Band labels, quarter ticks and the forecast header are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: quarter ticks like '23 Q4'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a line with shaded forecast bands."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Band labels and the 'Forecast from 24 Q1' header are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'The Bank of England projected 0.5% UK growth in Q3 2024'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The black median line ends at about 0.5 at 24 Q3, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: UK real GDP growth from a year earlier, Q3 2022 to Q3 2024 (%)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The Bank of England 0.5% projection title is bold near-black on white; the UK real GDP subtitle is dark grey and passes AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites 'ONS, series IHYR (Nov 2026 vintage). Bank of England, May 2024 Monetary Policy Report, fan chart data'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The ONS/Bank of England source line under the median note is dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

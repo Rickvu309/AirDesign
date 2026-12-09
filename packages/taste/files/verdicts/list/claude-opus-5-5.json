@@ -1,0 +1,70 @@
+{
+  "block": "list",
+  "variant": "bullet",
+  "definition": "sha256:f6cf0906ff8c4027147a42290f97b02fd3763be5bd01710128b1f3237e8660fc",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4bcd23f381c31c6a3425b77436fe1b5e6fe5c61974bb9125de50b9a158234cc5"
+  },
+  "answers": {
+    "house": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five bulleted frictions, matching 'five frictions' in the heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level of bullets with no sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Items run 6 words ('Delivery dates stay vague until checkout') to 10 words ('Returns by post take longer than returns in a store'), under twice the shortest."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Items start Delivery, Returns, App, Loyalty, Live, all different with no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each item states a separate friction; none builds a cause-and-effect chain needing a diagram."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is a bold noun subject followed by a present-tense verb phrase, e.g. 'App prices differ from...'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the five frictions carry no ranking or counts and are marked with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked frictions use round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Customers named five frictions in 42 interviews' with a grey rule introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions; e.g. last item ends '...to save an order'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain round bullets with a bold lead phrase on each."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bold and regular dark navy item text on white, high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large bold dark navy heading on white, high contrast."
+      }
+    }
+  }
+}

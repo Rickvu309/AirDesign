@@ -1,0 +1,69 @@
+{
+  "block": "stat-strip",
+  "definition": "sha256:f04c065cca4f90f7d3f10bb80afe659e16e03b3ed66eaa08437bb50367ee0864",
+  "checklist": "sha256:594b76b0bca3c09b53104ebde4605c2b85fce04fd61abbe51794cd048e74f823",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6c25f229e68e8d7bde1cdd342ebeb9c60cd9ac9fb38a7efa237c48ce0268b5a0"
+  },
+  "answers": {
+    "house": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "The strip holds three figures: $96M, 1.9M and 4.6."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "All three use the same large navy numerals, the same label size and the same grey source line under a matching thin rule, so none outranks the others."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "$96M carries its currency and M, the label 'Loyalty members in the Nordics' says 1.9M counts members, and 'out of 5' sits in the label for 4.6."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its own figure, and wide gaps separate the three columns."
+      },
+      "strip-icons-one-set": {
+        "answer": "n/a",
+        "evidence": "No icons are shown; each tile is just a number, a label and a source line."
+      },
+      "strip-icons-labelled": {
+        "answer": "n/a",
+        "evidence": "No icons appear; the three tiles use text only."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "Each figure has its own source note: 'Finance close pack, Q4 2026', 'CRM extract, December 2026' and 'Delivery survey, Nov 2026 (n=1,240)'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' say what each number is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms (online sales, loyalty members, delivery rating) and each source line uses the matching dataset name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three large figures ($96M, 1.9M, 4.6) stand side by side, each over its label and source line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and grey source lines on white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Each tile's source names a particular dataset, for example 'Source: CRM extract, December 2026'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white, about 6:1."
+      }
+    }
+  }
+}

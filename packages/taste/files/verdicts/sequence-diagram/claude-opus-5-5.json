@@ -1,0 +1,107 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:62eabdc4c2ac7208ddea4f76c1e243fad913d6415d32d7ff66e6dee44ff5ee69",
+  "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3cbecb1876233fb668bcaa5b32a2c4c0eeb6451d4bd0da298edc831fb1a62e73"
+  },
+  "answers": {
+    "house": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service each have a grey head box at the top with a single dashed lifeline running down beneath it, above all their messages."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The four messages stack top to bottom (Pay permit fee, Charge card, Payment cleared, Email receipt), evenly spaced and with no duration implied by gaps."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Every message is a horizontal line from one dashed lifeline to another. For example, 'Charge card' runs from the Portal lifeline to the Card service lifeline."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "'Pay permit fee' and 'Charge card' end in filled arrowheads (synchronous). 'Email receipt' has an open arrowhead (asynchronous). The 'Payment cleared' reply is dashed with an open head."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames are drawn: the interaction is four plain messages among three lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Online permit payment' and the title name one interaction, shown with three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message name sits centred just above its own arrow, for example 'Payment cleared' over the dashed return line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The message labels echo the title: 'Payment cleared' matches 'payment clears', and 'Email receipt' matches 'emails the receipt'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the slide is a sequence diagram with message arrows between lifelines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every label is plain words, such as 'Card service' and 'Pay permit fee'. There are no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The message labels are dark grey on white, comfortably above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'The portal emails the receipt once payment clears' is on white, and the grey subtitle is still clearly legible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The participant names Resident, Portal and Card service are bold black on light grey head boxes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stacked chart: the key lists three arrow notations for the messages."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The arrow key sits as a single unframed line under the lifelines."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key entries differ by arrowhead shape (filled versus open) and by dash pattern for the reply, not by colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Synchronous call', 'Asynchronous message' and 'Reply' are dark text on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Messages are labelled in place ('Pay permit fee', 'Charge card'), and the key covers only what labels cannot: filled-head synchronous call, open-head asynchronous message and dashed reply."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:62eabdc4c2ac7208ddea4f76c1e243fad913d6415d32d7ff66e6dee44ff5ee69",
+      "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+      "images": {
+        "house": "sha256:3cbecb1876233fb668bcaa5b32a2c4c0eeb6451d4bd0da298edc831fb1a62e73"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key explains only the arrow kinds (synchronous, asynchronous, reply), which the message labels cannot convey. The participants and messages are labelled directly."
+          }
+        }
+      }
+    }
+  ]
+}

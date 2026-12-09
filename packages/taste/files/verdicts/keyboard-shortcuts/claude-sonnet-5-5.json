@@ -1,0 +1,77 @@
+{
+  "block": "keyboard-shortcuts",
+  "definition": "sha256:bdb845b9f91c1f9c2c7ecda538424352ef851fb660974bf8772fbfa482d3c8ce",
+  "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:313494209e2d90988b66e529283348b0fc50a649a3eb3032baf9929b160e2a5a"
+  },
+  "answers": {
+    "house": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups with three shortcuts each (Edit, Move and select, Format, Formulas)."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Short task headings: Edit, Move and select, Format, Formulas."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Rows say 'Fill down', 'Select the column', 'Cycle reference types', clear without the heading."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, V; Ctrl, Shift, !; modifiers always lead in Ctrl then Alt then Shift order, main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keycaps read Ctrl, Alt, Shift, F2, F4, F9, End, Spacebar and Page down with capitals."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Adjacent keycaps mean together; the one sequence row writes 'then' in grey between Alt+H, A and C."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Windows keys appear (Ctrl, Alt, Shift); no Command or Option."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row has action at left and its keycaps on the same line, flush to one right edge in each column of groups."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key names on white keycaps with dark outlines."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character keycaps (D, V, 1, !, =, H, A, C) are about 47 px wide by 47 px tall."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Group headings are bold near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each action name sits on the same line as its own keycaps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Actions use app terms like 'Open Format Cells' and 'Open Paste Special', matching the dialog names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rows of text with keycaps."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Action text is near-black on white."
+      }
+    }
+  }
+}

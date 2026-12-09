@@ -1,0 +1,115 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:4048b24ad214b51f7b1f0dd8ae63ef5e03f7d0db004cb11a25ef696a90fcdaad",
+  "checklist": "sha256:7ac223159310dde85c24b49cd5102a8a5155a5a18a2787cb21d2c60708d41b7e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ae08a185e7dc8eb7168bbc272cc62a2451a5a56d35e4fb658170f4afc8327058"
+  },
+  "answers": {
+    "house": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three side-by-side panels headed Days 1–30, Days 31–60 and Days 61–90 run in order with no gap or overlap in days."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Each panel header names one verb focus: Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every item begins with an imperative verb, e.g. 'Meet all store managers', 'Set team priorities', 'Train the store crews'."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each panel ends with a 'Result' line: 'Cost and delivery baseline agreed', 'Priorities and pilot agreed', 'Two-day delivery live in three stores'."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Each window lists exactly four actions."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Title frames it as the new operations lead's plan to bring two-day delivery to three stores by day 90 – a leader's first 90 days."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and panel headers on white and very light grey bands are high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All twelve items are verb + object phrases such as 'Review store costs', 'Agree the pilot budget', 'Track times weekly'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential Deliver steps (train crews, launch, track, report) are numbered 1–4."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The Learn and Decide windows, whose items need no fixed order, use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under its panel header such as 'Days 31–60: Decide', and the slide title introduces all three."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullet items like 'Map the order flow' and 'Name the store leads' end with no comma, semicolon or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: items are led by plain round bullets in two windows and numerals 1–4 in the third."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "List text is dark grey-black on white panel bodies, clearly above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is three text panels with bullet and numbered lists."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each column header 'Days 1–30: Learn', 'Days 31–60: Decide', 'Days 61–90: Deliver' sits in the grey band directly above its own action list, and each grey 'Result' label sits under a rule above its bold outcome line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'two-day delivery to three stores by day 90' reuses the same words as the day 61–90 result 'Two-day delivery live in three stores' and the step 'Launch two-day delivery'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headers and bullets sit on white or very light grey bands; the mid-grey 'Result' captions are bold and dark enough to read clearly against the white card body."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4048b24ad214b51f7b1f0dd8ae63ef5e03f7d0db004cb11a25ef696a90fcdaad",
+      "checklist": "sha256:7ac223159310dde85c24b49cd5102a8a5155a5a18a2787cb21d2c60708d41b7e",
+      "images": {
+        "house": "sha256:ae08a185e7dc8eb7168bbc272cc62a2451a5a56d35e4fb658170f4afc8327058"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each small 'Result' label sits immediately above the bold result line it introduces within its own panel."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label 'Result' is a plain word and the result lines repeat plain terms from the title like 'two-day delivery' and 'three stores'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The grey 'Result' labels are a mid-dark slate on white and remain readable at well over 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

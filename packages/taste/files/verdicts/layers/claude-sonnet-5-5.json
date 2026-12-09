@@ -1,0 +1,108 @@
+{
+  "block": "layers",
+  "definition": "sha256:96ba4f11e1fa0f63130d48c2d89746bda9f9523e111b1425aa75ecc57a8efbe4",
+  "checklist": "sha256:f40318b48934a3dd351cda475a527cf9b3d2de7579997e11c766660b4adb1427",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3ec8c3cbe73f8d6f5bc90555c9f4f3ee11a488a81c7841f6ae68224f3f5b38e6"
+  },
+  "answers": {
+    "house": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Four stacked bands separated by thin white gaps, with no arrows or links crossing any band."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data, Infrastructure each appear once."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "One vertical stack, top to bottom Channels, Products, Data, Infrastructure, each name at left."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Channels band holds Mobile app, Web banking, Branch tablets; Data holds Customer record, Ledger, Risk models."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Each band shows three equal white tiles at one level, with no inner diagrams."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Captions like 'Serves every channel the same products' and 'Runs and secures the data and products above'."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "Items are white tiles inside each band; no subdivision is drawn as its own band."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure (cloud hosting, identity, monitoring) is the bottom band."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "All four names are left-aligned bold at about 30 px, larger than the tile text."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black tile text on white; grey captions on light grey are above 4.5:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category bars: four full-width grey bands each holding three white tiles, which is a layered stack and not a bar chart."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Large bold layer names (Channels, Products, Data, Infrastructure) sit at the left of each grey band, and each band holds its own white item tiles and a one-line description, so each label plainly names its layer."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Layer names are plain words and the descriptions reuse them, e.g. 'Serves every channel the same products' under Products and 'Runs and secures the data and products above' under Infrastructure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold layer names and item labels sit on white tiles or light grey bands; the mid-grey descriptions such as 'Serves customers wherever they bank' are dark enough on the light grey band to clear 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:96ba4f11e1fa0f63130d48c2d89746bda9f9523e111b1425aa75ecc57a8efbe4",
+      "checklist": "sha256:f40318b48934a3dd351cda475a527cf9b3d2de7579997e11c766660b4adb1427",
+      "images": {
+        "house": "sha256:3ec8c3cbe73f8d6f5bc90555c9f4f3ee11a488a81c7841f6ae68224f3f5b38e6"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No separate labels: band names and tile names are the only text, plus one caption per band."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels beyond names: the four band names at left and one grey caption per band are the only text, with no callouts on the white tiles."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label text; band and tile text are covered by node-contrast."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:ad55af49ddaec6b2e8219d1e358bbdda6df178b7c05691c7bddcf5f13b9f16ac",
+      "freshHash": "sha256:3ec8c3cbe73f8d6f5bc90555c9f4f3ee11a488a81c7841f6ae68224f3f5b38e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "block": "terminal-output",
+  "definition": "sha256:b144fad4269ff92576718ffcaefb964e327f3db2e1e80ebf7b5b81e51ec1ce06",
+  "checklist": "sha256:3759ee7ce368410db78be5f0138c311437c21de67369e1f7554c34b360e397a3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:273de24b6e4933c094081b7291a36f56475311f118bd8e74cf47a721e75fc8d2"
+  },
+  "answers": {
+    "house": {
+      "terminal-output-input-output": {
+        "answer": "yes",
+        "evidence": "The df command is in its own grey strip, and the output sits in a second panel after the line 'The output is similar to the following:'."
+      },
+      "terminal-output-prompt": {
+        "answer": "n/a",
+        "evidence": "The one typed command is in its own panel apart from the output, and it still starts with '$' with no path."
+      },
+      "terminal-output-order": {
+        "answer": "yes",
+        "evidence": "The order runs command, the 'Replace FILESYSTEM_TYPE...' explanation, the output intro, the output panel, then 'Check Use% on the row mounted at /.'"
+      },
+      "terminal-output-selective": {
+        "answer": "yes",
+        "evidence": "The output highlights the '/dev/sda1 90% /' row, which is the value the reader has to check."
+      },
+      "terminal-output-omission": {
+        "answer": "yes",
+        "evidence": "A line holding just '...' sits under the header row, written as three periods."
+      },
+      "terminal-output-continuations": {
+        "answer": "n/a",
+        "evidence": "The df command fits on a single line, so no backslash continuation is needed."
+      },
+      "terminal-output-placeholders": {
+        "answer": "yes",
+        "evidence": "FILESYSTEM_TYPE is in capitals in the command and the next line, 'Replace FILESYSTEM_TYPE with the filesystem type to hide, such as squashfs.', explains it."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline 'The root filesystem is 90% full' is near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the only headings are the output's own column names Filesystem, Use% and Mounted on."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the slide is a terminal command and its output."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the slide shows monospaced terminal text."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is a monospaced command, a df table and prose lines on white and light grey."
+      }
+    }
+  }
+}

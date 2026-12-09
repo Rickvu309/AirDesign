@@ -1,0 +1,45 @@
+{
+  "block": "principles",
+  "definition": "sha256:6f25d6862451dd6ef72194720d288bd05500df9832689c6d76ffd61584faef57",
+  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7305d7d1ffbac7aa6b6f314e8a0276939f4783c1979bacd9e0d28192c780585b"
+  },
+  "answers": {
+    "house": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four numbered principles, within the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each principle holds one idea, e.g. 'Pay bonuses on profit, not sales' contrasts but does not join two claims with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are six words or fewer ('Close a store before opening one') in bold, set apart from regular-weight explanations in a right column."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation gives practice or reason, e.g. 2019 overspend on six sites, online orders growing 38%, 2 points of margin lost."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each choice is arguable, e.g. putting delivery ahead of floor space or letting managers set rotas instead of head office."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names are imperatives: Close, Put, Let, Pay."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy names beside navy-filled number circles with white numerals, on white, high contrast."
+      }
+    }
+  }
+}

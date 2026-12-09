@@ -1,0 +1,61 @@
+{
+  "block": "org-chart",
+  "definition": "sha256:0cb5f6082f1af6bfa934ef286bf7cc7a92405c9a0025952a137cd0e553669249",
+  "checklist": "sha256:da9768eb47702c2685249afd57e1f0eab81bddac765392b5144ca4e29576b1e1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:31a503742ea9cf4da332a23de1ff3ba516f087090102f1cd42076446ccb8f472"
+  },
+  "answers": {
+    "house": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "One top box 'Finance · Elena Marsh' that the Treasury, Tax and Planning branches report up to."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "Treasury, Tax and Planning share one rank; Cash, Risk, Budget and Forecast share the bottom rank."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "Each box joins its parent by one solid connector, e.g. Cash and Risk under Treasury."
+      },
+      "org-vacant-marked": {
+        "answer": "yes",
+        "evidence": "Forecast has a dashed outline and says 'Vacant'."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "Every box is bold unit name over a person name (Cash/Tom Becker), with Forecast showing Vacant."
+      },
+      "org-staff-to-the-side": {
+        "answer": "yes",
+        "evidence": "'Finance office · Daniel Osei' sits beside Finance with a short horizontal line, not on the tier below."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "Title 'Halden Foods finance function, from 1 January 2027' and source 'approved by the Halden Foods board, 12 November 2026'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Finance structure approved by the Halden Foods board, 12 November 2026' names the approved structure and date."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white, about 6:1."
+      }
+    }
+  }
+}

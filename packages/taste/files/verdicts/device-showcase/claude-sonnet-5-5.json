@@ -1,0 +1,45 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:0e09e0677bb1ecd6afa750466b4d73c14b9b86961c39c4b1307d364cd5d7ea8e",
+  "checklist": "sha256:71037e0f1c95869d9982260b170f884ad14c75c38b977a93246fb7265b6ba0ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e6401e98ef5e497c12eba45380e1b887eb42923abfbba4bb1ef823afd816fb33"
+  },
+  "answers": {
+    "house": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The three browser frames show real product screens: a Recents deck list, a slide editor with thumbnails and an agent panel, and a full-screen Hamburg slide."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three browser windows are flat rectangles, with no tilt, rotation or 3D."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three frames are the same kind of device and drawn at about the same width of roughly 485 px and height of about 345 px."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each frame runs from about y=280 to y=627, around 347 px tall, above the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three share the same browser chrome: three dots and a rounded address bar."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each screen has a label below it at the same left-aligned position: 'Find the deck', 'Edit the slides', 'Present the deck'."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right the screens go find, edit, present, which is the order of the flow."
+      }
+    }
+  }
+}

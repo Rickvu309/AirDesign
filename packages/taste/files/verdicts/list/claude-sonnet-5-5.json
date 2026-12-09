@@ -1,0 +1,70 @@
+{
+  "block": "list",
+  "variant": "bullet",
+  "definition": "sha256:f6cf0906ff8c4027147a42290f97b02fd3763be5bd01710128b1f3237e8660fc",
+  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4bcd23f381c31c6a3425b77436fe1b5e6fe5c61974bb9125de50b9a158234cc5"
+  },
+  "answers": {
+    "house": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five bulleted items, from Delivery dates to Live chat answers."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level only; no nested sub-bullets."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Items run about 43 to 51 characters, e.g. 'Loyalty points are hard to find at checkout' vs 'Returns by post take longer than returns in a store'."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Starts are Delivery, Returns, App, Loyalty and Live, all different."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each item is a short standalone finding, with no because or therefore chain."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each is a bold noun phrase followed by a plain predicate, e.g. 'App prices differ from the prices on the shelf'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the five frictions use round bullets, e.g. 'Delivery dates stay vague until checkout'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Frictions have no priority and use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Customers named five frictions in 42 interviews' sits above a thin rule."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions; lines end on 'checkout', 'store', 'shelf', 'order'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons; each item has the same small dot bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is dark navy with bold lead words such as 'Delivery dates' on white, far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heading 'Customers named five frictions in 42 interviews' is bold near-black on white."
+      }
+    }
+  }
+}

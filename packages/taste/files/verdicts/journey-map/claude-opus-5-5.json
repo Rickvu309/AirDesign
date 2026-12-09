@@ -1,0 +1,65 @@
+{
+  "block": "journey-map",
+  "definition": "sha256:8cc9146663f304cedfbcacd7e8e907e291f3a95056e305402b4bd6f8e771daa6",
+  "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9846e04b6962c3e933821636fefbc4bdb503e39b4904e6d57bf95c9dfded6cc0"
+  },
+  "answers": {
+    "house": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Under the title, the subtitle 'Small-business owner applying for a grant' names the actor and scenario above the stage headings."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Columns run Find grants -> Qualify -> Get files -> Apply online -> See award, a chronological grant journey."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Actions ('Finds tax records') and thoughts ('Which files do they mean?') are the owner's own, each placed in the Get files column where they occur."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The feeling line drops to its lowest dot under Get files, and the Why row there reads 'Low point · File list is unclear'."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve row puts 'Add a sales example' under Qualify (Threshold is unclear) and 'Name the files' under Get files (File list is unclear)."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Under Apply online the feeling line stops and grey text says 'Not yet researched'; See award has an unconnected dot, so nothing is drawn through the gap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels Actions, Thoughts, Feeling, Why, Improve sit at the left of their own ruled rows, and Better/Worse mark the top and bottom of the feeling scale."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'file list' is the same term used in the Why cell 'File list is unclear'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a table-style journey map with a dot-and-line feeling row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels are bold dark grey on white and the grey 'Better', 'Worse', 'Not yet researched' text is still dark enough for 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated only by hairline rules and padding; there is no empty spacer row or column between lanes."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text like 'Checks last year's sales' is near-black on white, high contrast."
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "block": "cache-pattern",
+  "definition": "sha256:3da23fda519214487972617824ab5ec16cda3f000b9ffc902f46670aade9550c",
+  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:43a48260e7ca3e18c104e8fe3c5ed9e08cae065d6a5729d7dc83f174f00d1bc4"
+  },
+  "answers": {
+    "house": {
+      "cache-pattern-policy": {
+        "answer": "yes",
+        "evidence": "The title's second line names 'Cache-aside' and three role cards are visible: Catalogue web app, Redis cache and Product store (PostgreSQL)."
+      },
+      "cache-pattern-read-branches": {
+        "answer": "yes",
+        "evidence": "'Hit: returns cached product' runs from Redis to Catalogue; the miss goes via 'Miss: reads product row' from Catalogue to the Product store, then 'Fill: caches row for 5 minutes' from Catalogue into Redis."
+      },
+      "cache-pattern-cache-aside-owner": {
+        "answer": "yes",
+        "evidence": "The application owns both the miss read and the fill, and on writes 'Write 1: updates product row' hits the store before 'Write 2: evicts product key' invalidates the cache."
+      },
+      "cache-pattern-read-through-owner": {
+        "answer": "n/a",
+        "evidence": "The policy is cache-aside, not read-through; here the Catalogue app, not Redis, fetches on a miss."
+      },
+      "cache-pattern-write-behind-order": {
+        "answer": "n/a",
+        "evidence": "The policy is cache-aside, not write-behind; writes go to the store first and the cache entry is evicted."
+      },
+      "cache-pattern-route-key": {
+        "answer": "yes",
+        "evidence": "The key explains the two line styles, solid 'Cache hit' and dashed 'On a miss or update'; service icons are labelled by their cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow carries a label naming what moves, such as 'Fill: caches row for 5 minutes'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'catalogue hit' and 'PostgreSQL' match the Catalogue and Product store cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; this is a three-card diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established names appear (Redis, PostgreSQL, App Service); no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow labels like 'Miss: reads product row' and 'Write 1: updates product row' are dark text on white, interrupting the dashed lines."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Catalogue, Redis, Product store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Catalogue, Redis and Product store cards show dark text with bold names on light grey boxes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key shows two line samples, solid and dashed."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a bare row at the bottom left with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid versus dashed line shapes distinguish the key entries, so colour is not needed."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Cache hit' and 'On a miss or update' sit as dark text on white at the bottom left."
+      }
+    }
+  }
+}

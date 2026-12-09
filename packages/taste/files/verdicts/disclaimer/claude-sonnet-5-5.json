@@ -1,0 +1,61 @@
+{
+  "block": "disclaimer",
+  "definition": "sha256:0f6ca7c45b19fa3f40eca1fb7b420e861cbe9b1ca5e1055b1fccf1b086f5df6a",
+  "checklist": "sha256:a5a16598c7edc2815f299b321ff5cc29d2b488be6212bf774979fc980465870f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:6e5d02a8d2e6ebc92c0c97c9abe5a034331777e16aebb62ff2d8a4b82af67a42"
+  },
+  "answers": {
+    "house": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "It calls the 2027 openings and capacity estimates 'forward-looking statements' and lists factors: permits delayed, automation vendors missing milestones, trained staff unavailable."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "The bold heading 'Forward-looking statements' tells the reader the kind of notice."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The first notice limits scope to the presentation's 2027 warehouse openings and capacity estimates, and the second covers operating-cost estimates for the proposed warehouses and what they exclude."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "It points to 'the Risk Factors appendix to this presentation' for additional factors."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Two notices each have their own bold heading under a blue rule: 'Forward-looking statements' and 'Scope of operating-cost estimates'."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "The text is body size, about 26 px, in near-black on white, not shrunk or tinted."
+      },
+      "disclaimer-proximity": {
+        "answer": "n/a",
+        "evidence": "The slide has no claim or chart beside the notices; it holds only two stacked notices."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the slide is two headed paragraphs."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide holds two notices, each a bold heading over a short paragraph."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is two stacked notices divided by blue rules."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is two bold notice headings and their paragraphs on white."
+      }
+    }
+  }
+}

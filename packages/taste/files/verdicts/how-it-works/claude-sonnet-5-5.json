@@ -1,0 +1,65 @@
+{
+  "block": "how-it-works",
+  "definition": "sha256:5855d528e5a4b01ab757b3396bddc3bbece4542ce9cf6ea7f9b22f9fec52c516",
+  "checklist": "sha256:24716b0fb0b2eeeec70c15dcee20358f4326fd90ae62ce4420e80ff200193269",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:725584ed05335b8ea95c168b1521891b315b4200eb8ff10a4d411f37ef2339ac"
+  },
+  "answers": {
+    "house": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four numbered steps are shown."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Four steps, within the maximum of five."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "Badges 1, 2, 3, 4 run left to right with no gap along a connecting line, and the steps are really sequential."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "Labels are short imperative phrases on one line each: Pay by card, Earn cashback, Watch it add up, Get paid monthly."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Four columns of equal width (about 423 px apart) with labels on the same baseline."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Each step holds one action with a single supporting line."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "Steps carry numbered dark circles, not icons."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "Only the number badges, their connecting line and the step text are present; no decoration."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label and grey line sit directly below their own numbered badge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Earn cashback' and '2% back on every purchase' use the same plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture shows four numbered dark circles on a thin connecting line, each over a bold label and grey description."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold labels and slate descriptions on white."
+      }
+    }
+  }
+}

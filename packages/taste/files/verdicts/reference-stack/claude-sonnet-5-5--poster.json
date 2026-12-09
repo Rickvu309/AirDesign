@@ -1,0 +1,90 @@
+{
+  "block": "reference-stack",
+  "variant": "poster",
+  "definition": "sha256:fa42c766232801c5c27fc5dcd3224d413921fae611a05e75a9c536e3f6e3fd27",
+  "checklist": "sha256:4acac4c801e9227289ec55d860c8c5e0834dd2a285736ed5f1e6efec59086abe",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:832a8e87de45280fc31fb7de437435d899b7e5c28be09f39c310186f1cfe523b"
+  },
+  "answers": {
+    "house": {
+      "reference-stack-band-levels": {
+        "answer": "yes",
+        "evidence": "Eight bands from Channels to Infrastructure, each at the same grain, each with three white chips such as Web portal, Mobile app and Email."
+      },
+      "reference-stack-two-concerns": {
+        "answer": "yes",
+        "evidence": "Security, Governance and Operations appear as three separately named blue-outlined rails on the right."
+      },
+      "reference-stack-full-height": {
+        "answer": "yes",
+        "evidence": "The three rails are equal height and stretch from the Channels band at top to the Infrastructure band at bottom."
+      },
+      "reference-stack-levels-and-concerns": {
+        "answer": "yes",
+        "evidence": "Grey bands carrying white chips are visually separate from the tall pale-blue rails with a blue border."
+      },
+      "reference-stack-read-direction": {
+        "answer": "yes",
+        "evidence": "Order runs from Channels at the top through Processes, Services, Integration, Information, Applications and Data platform down to Infrastructure."
+      },
+      "reference-stack-key": {
+        "answer": "yes",
+        "evidence": "Key reads 'Band: one level, top to bottom' and 'Rail: every level, left to right', covering both styles used."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Security, governance and operations span all eight levels of the insurance platform' is dark bold text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each band name such as 'Integration' is at the start of its own strip and chips like 'Event bus' sit inside it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rails use the title's words Security, Governance, Operations, and bands use ordinary terms such as Claims and Billing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart: eight grey layer strips with chips, labels left-aligned inside the strips."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations: names such as Web portal, Backups and Data platform are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark text on white chips and pale blue rails is clearly legible."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All 24 chips show a name, from Web portal to Backups."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy chip text on white backgrounds, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Key has only two entries (grey Band, blue Rail), not categories matching stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs along the bottom of the slide with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches are a plain grey block and a blue-outlined block, matching band and rail shapes, plus text of direction."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The two poster key lines, one for the grey band swatch and one for the blue rail swatch, read as dark grey type on the white background below the eight bands."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "block": "team-grid",
+  "definition": "sha256:c313ffafaf3e1aa4d741f44b1baa227efe8de1c84180ac72dddfd82e921de544",
+  "checklist": "sha256:4466bf79e8df1b334afb17895b6e651b70e67c7abfeed9a3732324eb09d261c5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:44ebfb03c6cff2b729d1ae41a275da67d3981df9f26fe2a02a5f644def5260b0"
+  },
+  "answers": {
+    "house": {
+      "team-grid-real-portraits": {
+        "answer": "yes",
+        "evidence": "All four are official-style portraits of the named astronauts in flight suits against a dark backdrop, not stock or silhouettes."
+      },
+      "team-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The four photos are the same-size full-colour circles in one row."
+      },
+      "team-grid-person-circle": {
+        "answer": "yes",
+        "evidence": "Every person is shown in a circle; no square or logo shapes appear."
+      },
+      "team-grid-named": {
+        "answer": "yes",
+        "evidence": "Each column gives the name, then the role directly beneath, centred: e.g. \"Victor Glover\" / \"Pilot\"."
+      },
+      "team-grid-why-them": {
+        "answer": "yes",
+        "evidence": "Each has a line on what suits them, e.g. \"Former chief of NASA's Astronaut Office\" and \"Pilot of SpaceX Crew-1, 168 days in space\"."
+      },
+      "team-grid-lead-first": {
+        "answer": "yes",
+        "evidence": "The grid starts with Commander Reid Wiseman, then the Pilot, then the two Mission specialists, following crew rank."
+      },
+      "team-grid-name-over-role": {
+        "answer": "yes",
+        "evidence": "Names are bold and larger than the regular-weight role lines beneath them."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Four astronauts flew Artemis II around the Moon\" is near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the grid holds four portraits, each with a name, a role and a one-line credential."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text under each round photo is a name, role and credential."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a row of four circular portraits."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is the bold names, dark roles and grey credential lines on white."
+      }
+    }
+  }
+}

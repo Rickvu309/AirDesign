@@ -1,0 +1,87 @@
+{
+  "block": "case-card",
+  "definition": "sha256:99d7f770fb76ec831ef97150c0eb347d820e31020d297a3006d2a615d540074f",
+  "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c24584ea9da428523702ef487e81a923460801f5ef922dc9471e67ae6a0ac56b"
+  },
+  "answers": {
+    "house": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card runs client heading, then what was done, then the large result figure with its label."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "The −38% and +24% figures are the largest text on the cards, with short bold labels 'truck time per visit…' and 'boxes per crane hour…'."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "Labels state the comparison and period: 'six months on the year before' and 'same berths before and after' with 'over four months' in the note."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients are described by sector, region and size: 'A North Sea container terminal, 2.1M boxes a year' and 'A Baltic freight port, 900 ship calls a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "The Baltic card's note says 'Pilot result on three of nine berths over four months', and the North Sea note cites gate logs over 41,000 visits."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two grey cards are the same size (about 820×380px) with heading, text, figure, label and note in the same places."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headline 'Two ports move trucks and boxes faster after our work' on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; two text cards with big numbers."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No labels or callouts pointing at parts of an exhibit: two grey cards each hold a bold heading, a description, a big blue -38% / +24% figure and a caption, all plain running text."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No separate labels to compare with exhibit text: the North Sea terminal and Baltic port cards just carry headings and sentences, no tags or annotations."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No label elements in this slide; it shows card headings, body copy and large blue stat figures on light grey panels rather than labels attached to an exhibit."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:99d7f770fb76ec831ef97150c0eb347d820e31020d297a3006d2a615d540074f",
+      "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
+      "images": {
+        "house": "sha256:c24584ea9da428523702ef487e81a923460801f5ef922dc9471e67ae6a0ac56b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: each of the two cards holds a client line, a description, one large blue figure and a note."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labelled graphic: the slide shows grey text cards for a North Sea terminal (−38%) and a Baltic port (+24%)."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; card text is dark on light grey and the big blue figures are large text."
+          }
+        }
+      }
+    }
+  ]
+}

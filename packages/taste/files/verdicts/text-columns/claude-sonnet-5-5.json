@@ -1,0 +1,53 @@
+{
+  "block": "text-columns",
+  "definition": "sha256:15f7897a55a1213cc33f18282971613d007edfe829201de23018767e4c609ea9",
+  "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:01d6e4c83ad9ef107d3efc447dbea259133d69c1a5ec040e5e95bb3a660d4f98"
+  },
+  "answers": {
+    "house": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "Headings are short statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "Three columns of equal width start at x of about 120, 684 and 1248, with bold headings on one baseline and body text starting at the same height."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "Logical flow from online growth to delivery costs to stores closing the sale."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Headings are bold and the body text is regular weight."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "All three headings are statements with no question marks."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "Columns run four, five and four lines."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Each column covers a different topic and does not compare attributes across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons; each column has a bold heading and paragraph."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on white."
+      }
+    }
+  }
+}

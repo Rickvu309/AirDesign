@@ -1,0 +1,57 @@
+{
+  "block": "cause-and-effect",
+  "definition": "sha256:04ecbd7474f0ff3d1358da15f64f1365f13adddbaf25bbde004b6e1826899b54",
+  "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:639836cadcb8b35522eca949e7e143bb47224f0ba743a55f8f1a47569070a2aa"
+  },
+  "answers": {
+    "house": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "All five causes feed one bracket and a single arrow into 'Late deliveries rose from 4% to 11% in Q3 2026'."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The effect is a blue-outlined, pale-blue-filled box set right; causes are borderless grey panels."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "Effect gives numbers and a period: 4% to 11% in Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "Lines run rightward from each cause into one bracket and one arrowhead pointing to the effect; nothing returns."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "Background causes 'Driver turnover rose' (top) and 'Storms closed roads' (bottom) are in lighter grey text; the three main causes are dark."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "Each cause names its evidence: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "No assumed cause: all five panels are solid and cite a data source."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Not more than five causes: exactly five panels are listed."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "Causes are events (turnover rose, carriers left, scanners failing); effect is a measured rise, not a lack."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Main cause text is near-black on pale grey; the muted grey background-cause text is still readable on its light panel."
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "block": "migration-flow",
+  "variant": "poster",
+  "definition": "sha256:51debacb5dc532284834d1ba422fb26b6b35d0fa718c994914f566b77a06daa8",
+  "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:862f4bda6b4f865c4b33e7cec026c4910dd527f661eaf64ba49f002aa23ed59a"
+  },
+  "answers": {
+    "house": {
+      "migration-flow-notation-key": {
+        "answer": "yes",
+        "evidence": "Footer pairs a right-hand notation key for the dashed Role frames, blue-filled blue-bordered orders primary card, and solid dark-grey arrows ('Move, numbered in Steps') with a Steps legend decoding all five black circular step badges (1 Reads changed files through 5 Cutover: repoint app), omitting the in-card icons already named by NetApp, Oracle 19c, Apache Airflow, AWS DMS, Amazon S3, and Aurora PostgreSQL."
+      }
+    }
+  },
+  "decisions": {
+    "migration-flow-notation-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

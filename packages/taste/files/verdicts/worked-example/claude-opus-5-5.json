@@ -1,0 +1,61 @@
+{
+  "block": "worked-example",
+  "definition": "sha256:b208b43c7eb130b521d1feb13726a2dd68f77431a4aaf1a0ad9fdcab65251e8c",
+  "checklist": "sha256:2db5d570d069e80009ab812b18529556565495428567202dd3cca4d85d8ff133",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:978dff28c93fbb7af92ae0d27c79b80f6ba7fb91b2b63a150715e76e41100891"
+  },
+  "answers": {
+    "house": {
+      "worked-example-problem": {
+        "answer": "yes",
+        "evidence": "The title 'Solve for y by keeping both sides equal' and the starting equation 5(y + 2) = 3(y + 2) + 8 sit above step 1."
+      },
+      "worked-example-progression": {
+        "answer": "yes",
+        "evidence": "Five lines carry the equation from 5y + 10 = 3y + 6 + 8 through 2y + 10 = 14 and 2y = 4 to a bold result, y = 2, followed by a check line."
+      },
+      "worked-example-reasoning": {
+        "answer": "yes",
+        "evidence": "Each grey note sits on the same row as its line. For example, 'Subtract 3y from both sides' is beside 2y + 10 = 14, and 'Divide both sides by 2' is beside y = 2."
+      },
+      "worked-example-validity": {
+        "answer": "n/a",
+        "evidence": "No wrong step is presented: every line is correct, and the closing check confirms 5(2 + 2) = 20 and 3(2 + 2) + 8 = 20."
+      },
+      "worked-example-focus": {
+        "answer": "yes",
+        "evidence": "One equation is solved with the single balance method named in the title. No alternative method appears."
+      },
+      "worked-example-numbers": {
+        "answer": "yes",
+        "evidence": "The steps are numbered in one unbroken run, 1 to 5, and the final step 5 (y = 2) is highlighted in a blue disc."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each operation note aligns horizontally with the equation it produced, in a separate right-hand column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The notes repeat the title's phrase 'both sides' ('Expand both sides', 'Subtract 10 from both sides'), matching 'keeping both sides equal'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the slide is a numbered list of equations with notes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The equations are near-black on white. The notes are mid-grey on white at a readable contrast, and '5' is white on a blue disc."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Solve for y by keeping both sides equal' is on white."
+      }
+    }
+  }
+}

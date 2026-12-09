@@ -1,0 +1,104 @@
+{
+  "block": "resource-plan",
+  "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+  "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+  },
+  "answers": {
+    "house": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Columns are four monthly periods: Apr ’27, May ’27, Jun ’27, Jul ’27."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "The corner header 'Resource · staff hours' states one measure and every row (surveys, installation, training, total, capacity) uses staff hours."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and Jun ’27 demand 216 is flagged with a blue ↑ as over capacity."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Total demand row sums components in the same hours: 64, 136 and 216 match the rows above."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Training shows a real 0 in Apr, while unknown Jul training is a dash explained by the note '— = not yet known', and the Jul total is withheld."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods and three resource categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: hours are printed digits such as 48, 72 and 112 in right-aligned month columns."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows divided by hairlines and heavier rules; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numbers on white and blue ↑ 216 at about 5.9:1; grey footnote is still readable."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All hour values are near-black on white, and the blue 216 passes 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month columns (Apr ’27 to Jul ’27) head each number column, rows are named Site surveys, Installation, Training, Total demand, Capacity, and the footnote explains '—' and '↑'; the blue ↑ 216 is Jun total demand."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'June needs 24 more staff hours' matches 216 demand vs 192 capacity in Jun ’27; the header says 'staff hours' and the footnote 'over capacity' matches the ↑ marker."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numbers and row labels on white, blue bold '↑ 216' on white about 5:1, slate header text and grey footnote on white above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit is a table with row names (Site surveys, Installation, Training) and month headers Apr ’27 to Jul ’27."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows staff-hour figures with a footnote '— = not yet known … ↑ = over capacity'."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; table text covered by cell rules."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:ea31fdf93907eb354f20ea498387ed72fe33333a657d8c1a4cbed9c2614d2ff0",
+      "freshHash": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

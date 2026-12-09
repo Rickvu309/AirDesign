@@ -1,0 +1,93 @@
+{
+  "block": "two-by-two",
+  "definition": "sha256:5454aff8c60cfea07805bc8a7f1c956f31b1c8fe9b9a50155625fb498405bcea",
+  "checklist": "sha256:b6df94dc823361a091e818ce07d49c9869afadf53828d166524a469d0338d973",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5fdea13ee713788a13137538a3ae3f01b5d89c39576a6e322b5890a3516d0b21"
+  },
+  "answers": {
+    "house": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "Items are sorted on exactly two criteria: 'Market growth' on the vertical axis and 'Our share today' on the horizontal axis."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "n/a",
+        "evidence": "Only two criteria are used, so no extra criteria need splitting out."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right quadrant, high growth and high share, is 'Invest' with Nordics and Benelux, outlined in blue."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "n/a",
+        "evidence": "Only one matrix appears on this slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Each axis is named and has an arrowhead, upward for market growth and rightward for our share today, showing the higher end."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "All four quadrants are the same size, about 356 by 247px, with equal gutters."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "n/a",
+        "evidence": "No empty quadrant: all four cells are filled, Partner (Poland), Exit (Baltics), Harvest (Germany) and Invest (Nordics, Benelux)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quadrant has an action name and the regions placed in it; axes are named."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'Invest in the Nordics and Benelux' matches the Invest quadrant contents."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the exhibit is a four-quadrant grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold quadrant names and slate-grey region names on pale grey cells."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate-grey axis titles on white."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: the slide has a single two-by-two grid with market growth and our share today as axes."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: both axes are plain arrows titled Market growth and Our share today, with no tick values."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the horizontal arrow is 'Our share today' and the vertical arrow is 'Market growth'."
+      },
+      "axis-horizontal": {
+        "answer": "n/a",
+        "evidence": "No tick labels: the axes show only two titles, 'Market growth' above the vertical arrow and 'Our share today' under the horizontal one."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Axis titles are bold slate grey on white, above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Quadrants are divided by plain gutters and no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and dark grey region names on pale grey quadrants."
+      }
+    }
+  }
+}

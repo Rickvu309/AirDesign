@@ -1,0 +1,91 @@
+{
+  "block": "callout-box",
+  "definition": "sha256:7780259233772b07f19784837628fe8a34d685cdaf2d2662930eea43ed521073",
+  "checklist": "sha256:4f5f21dc2e3f3aba359dfb2a7bcc68f2f3c26ef6420706b84105ec3f7785be9e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7601826c10bbbdb8d0bbe10d753fc3d4c0949e41d7426a3780cb1ba38f137e6a"
+  },
+  "answers": {
+    "house": {
+      "cb-one": {
+        "answer": "yes",
+        "evidence": "A single grey box headed 'Caveat' sits under the chart, and no other callout is on the slide."
+      },
+      "cb-kind-first": {
+        "answer": "yes",
+        "evidence": "The box opens with the bold word 'Caveat'."
+      },
+      "cb-short": {
+        "answer": "yes",
+        "evidence": "The note is two short sentences, 'Q4 26 is an estimate...' and 'Every quarter leaves out the Lyon store...'."
+      },
+      "cb-beside-content": {
+        "answer": "yes",
+        "evidence": "The box sits directly below the quarterly revenue bar chart, whose Q4 26 bar it qualifies."
+      },
+      "cb-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The bold word 'Caveat' and the text state the purpose, and the fill is a neutral light grey."
+      },
+      "cb-icon-with-words": {
+        "answer": "n/a",
+        "evidence": "The box has no icon; it is a light grey panel with a bold word and one text line."
+      },
+      "cb-warning": {
+        "answer": "n/a",
+        "evidence": "The note is a data caveat about an estimate and a store exclusion, not a warning of a serious consequence."
+      },
+      "cb-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on a very light grey #f2f3f5 fill is above 15:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The bars are vertical columns with labels beneath, not horizontal bars with labels beside them."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold 'Caveat' label heads the grey box under the bar chart, and its text names Q4 26, the blue highlighted bar, plus the Lyon store exclusion, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The box says 'Q4 26', exactly as the x-axis tick label under the blue bar is written, and 'estimate' fits the chart title's 'on track to reach'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold 'Caveat' and body text sit on a pale grey (#f2f3f4-like) panel, far above 4.5:1; chart value labels and axis labels are dark on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7780259233772b07f19784837628fe8a34d685cdaf2d2662930eea43ed521073",
+      "checklist": "sha256:4f5f21dc2e3f3aba359dfb2a7bcc68f2f3c26ef6420706b84105ec3f7785be9e",
+      "images": {
+        "house": "sha256:7601826c10bbbdb8d0bbe10d753fc3d4c0949e41d7426a3780cb1ba38f137e6a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The axis labels Q1 25 to Q4 26 and the value labels such as 38 and 59 sit directly under or above the bar each one names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same 'Q4 26' quarter naming as the subtitle 'Q1 25-Q4 26' and the caveat."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Quarter labels in grey and values in near-black sit on white and read clearly above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "block": "kpi",
+  "variant": "muted",
+  "definition": "sha256:78d42c99ae4d9e83afcbc18991a41541187b991d9d686ae4b48802af16e8d44c",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bede91ef803d4306582ad45177f9d34fa8804c09a85c71fef6af759e916a05df"
+  },
+  "answers": {
+    "house": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' sits under the label, two signed comparisons with direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41% shows its % sign in slate grey, and the label 'Gross margin in the Nordics' names the measure."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Just one figure (a slate-grey 41%) is on the slide, so there is no second figure to match."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Although 41% is toned down to a slate grey, it is still by far the largest text, much bigger than the dark label and delta line, so it is still read first."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The label is directly under the grey 41% with a small gap; no other figure competes."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Figure is plain grey text; no gauge, ring or status light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Gross margin in the Nordics' identifies the measure and region behind the muted 41%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Gross margin', 'target' and 'FY25' are plain terms used once each, with no conflicting wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; only one muted-grey number with text beneath it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey 41% (about #526070) on white is roughly 7:1 and large; the label is near black and the delta grey, all above 4.5:1."
+      }
+    }
+  }
+}

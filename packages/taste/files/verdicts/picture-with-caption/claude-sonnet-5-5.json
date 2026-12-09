@@ -1,0 +1,49 @@
+{
+  "block": "picture-with-caption",
+  "definition": "sha256:4bc5fc56cf366d88f4cc091985baf3ec8e440a0499f4778c9d2fb4cdcda37880",
+  "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bd0dac2d678e9eca11d1f33fcebc014785a687f664b94babb2e5fec53d1d2d0d"
+  },
+  "answers": {
+    "house": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The photo shows the container ship CMA CGM Tosca under floodlit cranes at dusk, as the header and caption say."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "'The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.' is a full sentence."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption sits below the photo on white, with no text over the image."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The ship hull lettering and crane structure are reasonably crisp at the drawn 1344 px width, with only mild grain."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "A second caption line gives 'Photo: Alf van Beem, Wikimedia Commons, CC0.'"
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption takes two lines."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The headline and caption are live type; the only text inside the photo is the ship's own hull lettering."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline 'The CMA CGM Tosca at dusk' is near-black on white."
+      }
+    }
+  }
+}

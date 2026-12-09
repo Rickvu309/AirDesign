@@ -1,0 +1,89 @@
+{
+  "block": "kpi-dashboard",
+  "definition": "sha256:9f050a8d0f6b5f80dd7e08636e77614619405c486fc476e545de2b77e27fff04",
+  "checklist": "sha256:693b0f792a2f09faee22ae02a068b50d04d65ac37bf558b8ae587cc75ada0651",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:92559c54cc39264e51a03f1351097fc7fe6e0427616a9349ff6307e8bdff59f0"
+  },
+  "answers": {
+    "house": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "All six tiles put the bold name at top, the big number below, a signed 'vs target' line, then a blue sparkline with end dot and grey target line; every trend is the same line type."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Six light-grey tiles in two rows of three with equal gutters; left, right, top and bottom edges align across rows and columns."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Every tile carries exactly one comparison, a 'vs target' delta (e.g. '−2.9 pts vs target', '+64 vs target', '+3.6 pts vs target')."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The bold figures (87.1%, 214, 8.5 days, 99.2%...) are large text, while the sparklines are thin small lines at the tile bottom."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the first two tiles (87.1%, 214) get an amber '!' mark and red delta text; the other four tiles stay neutral grey with no status colour."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The status is an amber circled '!' symbol, explained by the key line at the bottom 'Misses its target', so it reads without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "Top-left tile 'Repairs fixed on first visit' is a flagged miss, the next flagged tile sits beside it, and the on-target tiles fill the lower row."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "A single footnote states 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024, each on its own scale, with the target in grey.'"
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles, within the twelve-tile limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tile names such as 'Repairs open past their due date' and 'Calls answered within two minutes' say exactly what each figure counts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording ('Repairs fixed on the first visit', 'Tenants satisfied with their repair') with the same 'vs target' phrase on all tiles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the six tiles each hold a bold name, a figure, a delta line and a blue sparkline, with no category labels beside any bar."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black tile names and figures, grey and red delta text on a pale grey tile (about #f3f4f6) all clear 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No series key for the sparklines, each tile is named directly; the only key is one line explaining the amber '!' status mark, which cannot be labelled in place."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the tiles hold single blue sparklines."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key 'Misses its target' is plain text with the icon below the tiles, with no surrounding box or border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key pairs the '!' symbol shape with the words 'Misses its target', and the same '!' sits in the flagged tiles, so matching does not depend on amber alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for the key, amber-brown icon on white around 5:1, and the grey note text above 4.5:1."
+      }
+    }
+  }
+}

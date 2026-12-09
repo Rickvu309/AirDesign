@@ -1,0 +1,95 @@
+{
+  "block": "architecture",
+  "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The key row explains the arrow ('Call or data flow: what [how]'), the blue 'Highlighted path' outline and the dashed 'Layer' border, which are all the styles used."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each of the four lines has one arrowhead pointing down from caller to dependency, e.g. Orders API to Ledger; no two-way exchange is drawn."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Every line has a specific intent label reading with the arrow, such as 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]'."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Each line between running containers names its protocol in brackets: [HTTPS] on the client lines and [SQL] on the database lines."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "All five boxes are containers of the same grain (Web shop, Mobile app, Orders API, Orders DB, Ledger), each with a technology tag."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The three dashed bands are named Clients, Services and Data."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "All lines are the same thin grey solid stroke with one filled arrowhead and a bracketed label."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Web shop and Mobile app sit inside the Clients dashed band, Orders API inside Services, and Orders DB and Ledger inside Data."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box has a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger show bold names and bracketed tech lines in near-black on light grey boxes, including the blue-outlined ones."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key shows an arrow, a blue outlined box and a dashed box."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is an open row under the diagram with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries are matched by shape and stroke: an arrow line, a blue-outlined box and a dashed box, mirroring the marks."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key phrases 'Call or data flow', 'Highlighted path' and 'Layer' are dark text on white under the bottom Data band."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A key row sits under the diagram (arrow = call or data flow, blue box = highlighted path, dashed box = layer), yet layers are already named in place (Clients, Services, Data) and every arrow carries its own 'Places orders [HTTPS]' label, so most of the key repeats direct labels."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A key is drawn although the layers are already named in place (Clients, Services, Data) and each arrow carries its own label; only the blue highlight entry needs explaining."
+          }
+        }
+      }
+    }
+  ]
+}

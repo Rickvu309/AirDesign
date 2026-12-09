@@ -1,0 +1,61 @@
+{
+  "block": "press-mentions",
+  "definition": "sha256:3d5b95b69315abf8e3b1417c1726b08a3e8a121e7a3137c29dd3e165c301b117",
+  "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d4baf89d1ced77ec0111c847ca5324ff0b9a9ee93bbc1da73269195b1ebbdc29"
+  },
+  "answers": {
+    "house": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of the seven rows starts with a bold outlet name (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News) at the left of its row."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is in quotation marks and reads like a headline, such as 'Splashdown! Artemis 2 astronauts return to Earth after historic NASA mission to the moon'."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "All seven headlines are about Artemis II, matching the title 'Seven outlets covered the Artemis II moon mission'."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "The outlets are all set as bold text of one size, with no logos, so none looks bigger."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each entry is one headline of about two lines."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "Two columns share the same layout of a bold name left and the quoted line right, with aligned rows."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Seven outlets covered the Artemis II moon mission' is bold dark navy on white, well over 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold outlet name sits on the same row as the headline it published, so it is clear which quote it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The names are outlet names, and the headline calls them 'outlets', the same plain term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the slide is two columns of name and quote pairs."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black outlet names sit on white."
+      }
+    }
+  }
+}

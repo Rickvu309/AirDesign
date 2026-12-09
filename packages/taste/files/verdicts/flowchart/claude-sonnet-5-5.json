@@ -1,0 +1,57 @@
+{
+  "block": "flowchart",
+  "definition": "sha256:f71dbbaf0259d96f5075044024a46d214642136f63af8ae88f9d25193aba3a34",
+  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3e5f54606478bfbb843280ac13ea8509ef907124105d6e5953afd010e14d4202"
+  },
+  "answers": {
+    "house": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The 'Receipts in order?' diamond has two exits, Yes to Pay the claim and No down to the fix step."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond text 'Receipts in order?' is a yes/no question."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Both exits are labelled, 'Yes' on the right and 'No' below, covering every answer."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Oval 'Claim filed' begins the flow and oval 'Claim paid' ends it; the loop passes back to a step, not to a loose end."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The main flow reads left to right, and the fix loop is drawn as one return link back to Check the receipts."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Steps are rectangles, the one decision a diamond, and start and end ovals."
+      },
+      "flowchart-link-key": {
+        "answer": "n/a",
+        "evidence": "All links are one grey solid arrow style; no differing colours or heads."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links run through gaps; the return link goes left then up into the Check box, and 'No' and 'Yes' labels sit on their own links without overlap."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, Check the receipts, the diamond, Pay the claim and Claim paid share one horizontal line; the fix step branches below."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on light grey rectangles, diamond and ovals."
+      }
+    }
+  }
+}

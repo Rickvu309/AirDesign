@@ -1,0 +1,69 @@
+{
+  "block": "phases",
+  "definition": "sha256:17aa37907808ed90a8470ea2f333452e0b6cada903a74fc07087f9188e256a64",
+  "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:78d712d74e82253c5774d4942d49eca25edfd29efbc2eb691ec98797f30bee8e"
+  },
+  "answers": {
+    "house": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "Three chevrons point right in sequence: Pilot in the Nordics → Open in Benelux → Enter Germany, with no loop."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "Three phases are shown."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "Names are short verb + noun phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "Each numbered list of three activities sits directly under its own chevron and within its width."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "'Open in Benelux' is solid bright blue with 'Now'; the first is pale blue marked 'Done'; 'Enter Germany' is pale grey with dark readable text marked 'Later'."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "Each phase has its period under the chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All activities are verb-led phrases, e.g. 'Read margin and visits monthly', 'Hire 120 roles in two hubs'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each phase's activities are numbered 1–3 in the order they occur."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered: every activity list is numbered 1. 2. 3., with no bulleted lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list follows its chevron name and a status line such as 'Now · Q3 2027'."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: activities are numbered lines like '3. Open the first 30 stores'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: activities are led only by numerals."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Activity text is near-black on white; chevron labels are dark on pale fills and white on the bright blue one."
+      }
+    }
+  }
+}

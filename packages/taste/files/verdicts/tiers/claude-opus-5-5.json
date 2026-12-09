@@ -1,0 +1,121 @@
+{
+  "block": "tiers",
+  "definition": "sha256:396494696112da76ad4665e100c6122817ebe84f4df81942edea0aa7bce75ed5",
+  "checklist": "sha256:e212d62cf33fe953fd62e49d7a5130a39ee1c6c34f369f68798ce674d71b15f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:536c818c1177d188ededc151794f997e5b0110d4f890e99f0b4eeec08597732c"
+  },
+  "answers": {
+    "house": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "Starter, Team, Enterprise are plans of one product; Team says 'Everything in Starter, plus' and Enterprise 'Everything in Team, plus'."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three tiers side by side."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "Prices rise left to right: $0, $8, $16."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "Every price carries 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "Higher tiers list only additions under 'Everything in Starter, plus' (Timeline view...) and 'Everything in Team, plus' (Single sign-on...)."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "One line under each name: 'Small teams trying it out', 'Growing teams that work across projects', 'Companies with security and audit needs'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "$0, $8 and $16 share one baseline across the three cards."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the 'Recommended' tag and a blue outline."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Recommended' is one word, 11 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tag renders on a single line above 'Team'."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Recommended' carries the meaning, not the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Recommended' appears only on the Team card."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on solid blue."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Tier names 'Starter', 'Team', 'Enterprise' are bold black on light grey; there is no slide title."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Recommended' tag sits inside the Team card directly above its name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Lead-ins say 'Everything in Starter, plus', reusing the tier names exactly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block shows three grey pricing cards with large dollar figures and bulleted features."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey price-unit captions and descriptions on light grey are mid-dark and readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All features are noun phrases: 'Boards and lists', 'Guest access', 'Phone support around the clock'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: each card's three features, e.g. Timeline view and Guest access, are parallel points with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Features carry round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Lists are introduced by 'Includes', 'Everything in Starter, plus', 'Everything in Team, plus'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items end cleanly, e.g. 'Audit log', 'Email support on working days'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain black dots in all three cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Feature text is black on light grey cards."
+      }
+    }
+  }
+}
