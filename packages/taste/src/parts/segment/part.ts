@@ -28,7 +28,7 @@ export const segment = definePart({
       lightest: "{part.segment.shade.lightest}",
     },
     gap: { weight: "{part.segment.gap}", color: "background" },
-    tinted: "{part.segment.tint}",
+    tinted: "{opacity.650}",
     ramps: fillSettings("segment"),
   },
   build: ({ name, emphasis, shade, ramp, fill, on, orientation, tint }, { lit, rest, shades, gap, ramps, tinted }) => ({
