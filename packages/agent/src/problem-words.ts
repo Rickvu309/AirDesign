@@ -23,6 +23,19 @@ function named(fold: doom.Doom, id: doom.NodeId): string {
   return label ? `${label} (${id})` : id
 }
 
+function slideNamed(fold: doom.Doom, slide: doom.NodeId): string {
+  const at = doom.slidesOf(fold).findIndex(({ id }) => id === slide)
+  return at < 0 ? slide : `slide ${String(at + 1)} (${slide})`
+}
+
+function onSlide(fold: doom.Doom, id: doom.NodeId): string {
+  const slide = doom.slideOf(fold, id)
+  return slide === undefined || slide === id ? named(fold, id) : `${named(fold, id)} on ${slideNamed(fold, slide)}`
+}
+
+const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
+const moved = (by: number) => `${by > 0 ? "down" : "up"} ${String(Math.abs(by))} px`
+
 const ruleGap = 16
 
 const holder = (fold: doom.Doom, id: doom.NodeId) => doom.parentOf(fold.nodes.get(id))?.id
@@ -140,15 +153,15 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "low-resolution":
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`
     case "placeholder":
-      return `${named(fold, node)}: "${problem.words}" is placeholder text, which no one can send; write the real words or remove it.`
+      return `${onSlide(fold, node)}: "${problem.words}" is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
-      return `${node}: its content ends at y ${String(problem.from)} and leaves ${String(problem.to - problem.from)} px empty down to y ${String(problem.to)}; grow the exhibit into that space or add what the title needs.`
+      return `${slideNamed(fold, node)}: its content stops at y ${String(problem.from)} and leaves ${String(problem.to - problem.from)} px empty down to y ${String(problem.to)}; grow the exhibit down to y ${String(problem.to)}, or add the support the title needs.`
     case "squeezed-chart":
-      return `${named(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
+      return `${onSlide(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
     case "body-gap":
-      return `${node}: the body starts ${String(problem.gap)} px under the title here and ${String(problem.usual)} px under it on ${problem.on}; move the body up so every slide keeps one gap.`
+      return `${slideNamed(fold, node)}: the body starts ${String(problem.gap)} px under the title here, and ${String(problem.usual)} px under it on ${String(problem.shared)} of the ${String(problem.of)} slides whose title runs ${counted(problem.lines, "line")}; move the body ${moved(problem.usual - problem.gap)} so it starts where theirs does.`
     case "source-moves":
-      return `${named(fold, node)}: it sits at y ${String(problem.y)} here and at y ${String(problem.usual)} on ${problem.on}; move it to y ${String(problem.usual)} so it stays put from slide to slide.`
+      return `${onSlide(fold, node)}: its last line sits at y ${String(problem.y)} here and at y ${String(problem.usual)} on ${slideNamed(fold, problem.on)}; move it ${moved(problem.usual - problem.y)} so the source stays put from slide to slide.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
   }

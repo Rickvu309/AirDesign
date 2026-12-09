@@ -2,12 +2,19 @@ import { type Doom, type NodeId, descendantsOf, propOf } from "@airdesign/doom"
 
 export type PlaceholderProblem = { readonly node: NodeId; readonly code: "placeholder"; readonly words: string }
 
+const unfinished = String.raw`to be (?:confirmed|added|decided|determined|updated|provided|completed|written|filled in|defined|agreed|announced|sourced|replaced|checked|verified)|insert\b|placeholder|TBD|TBC|fill in|your\b[^\]\n]*\bhere`
+const unit = String.raw`[KMB]n?|bn`
+
 const placeholders = [
-  /\[[^\]\n]*\b(?:to be|insert|placeholder|TBD|TBC|confirm\w*|fill in)\b[^\]\n]*\]/iu,
-  /\b(?:sources?|notes?):\s*\[[^\]\n]*\p{L}{2}[^\]\n]*\]/iu,
-  /\b(?:TBD|TBC)\b/u,
-  /\blorem ipsum\b/iu,
-  /(?<![\p{L}\p{N}])(?:[$€£]\s?X{2,}|X{2,}(?:[.,]X+)?\s?%|X+[.,]X+)(?![\p{L}\p{N}])/u,
+  new RegExp(String.raw`\[(?!\s*["'\x60])[^\]\n]*\b(?:${unfinished})\b[^\]\n]*\]`, "iu"),
+  /(?<!(?:\/\/|#|--|\/\*)[^\n]*)\bTODO\b/u,
+  /^\s*to-?do\s*:/imu,
+  /\blorem\b/iu,
+  /^\s*(?:sources?|notes?)\s*:\s*(?:\.{2,}|…|TBD|TBC|X+)\s*\.?\s*$/imu,
+  new RegExp(
+    String.raw`(?<![\p{L}\p{N}])(?:[$€£]\s?(?:[Xx]+[.,][Xx]+|X{2,}|X(?=\s?(?:${unit})\b))(?:\s?(?:${unit}))?|[Xx]+[.,][Xx]+\s?%|[Xx]{2,}\s?%)(?![\p{L}\p{N}])`,
+    "u",
+  ),
 ]
 
 export function placeholderProblems(doom: Doom, slides: readonly NodeId[]): readonly PlaceholderProblem[] {
