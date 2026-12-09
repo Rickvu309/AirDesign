@@ -68,9 +68,10 @@ async function startBlindHop(
 
 function poster(origin: string): Stack["post"] {
   return async (path, body, cookie) => {
+    const { formatHeaders } = await import("../../packages/catalog/src/index.ts")
     const response = await fetch(`${origin}${path}`, {
       method: "POST",
-      headers: { "content-type": "application/json", ...(cookie === undefined ? {} : { cookie }) },
+      headers: { "content-type": "application/json", ...formatHeaders, ...(cookie === undefined ? {} : { cookie }) },
       body: JSON.stringify(body),
     })
     const text = await response.text()

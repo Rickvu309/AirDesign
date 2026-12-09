@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto"
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { formatHeaders } from "../../packages/catalog/src/deck-format.ts"
 
 const hexCommit = /^[0-9a-f]{7,64}$/
 const requestTimeoutMs = 15_000
@@ -82,7 +83,7 @@ function settledCommit({ git, now }) {
 function jsonPost(cookie, body) {
   return {
     method: "POST",
-    headers: { "content-type": "application/json", ...(cookie === undefined ? {} : { cookie }) },
+    headers: { "content-type": "application/json", ...formatHeaders, ...(cookie === undefined ? {} : { cookie }) },
     body: JSON.stringify(body),
   }
 }

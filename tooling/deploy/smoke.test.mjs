@@ -4,6 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { deckIdFor, smoke, studio } from "./smoke.mjs"
 import { same } from "../shared/same.mjs"
+import { deckFormat } from "../../packages/catalog/src/deck-format.ts"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const token = "secret-token-for-the-fake"
@@ -31,7 +32,7 @@ function fakeGit({ listed = settled, listStatus = 0, known = [], afterFetch = []
 }
 
 function fakeApi(behaviour) {
-  const state = { revision: 1, name: "Untitled", writes: 0, sessions: 0, versionCalls: 0, decks: [] }
+  const state = { revision: 1, name: "Untitled", writes: 0, sessions: 0, versionCalls: 0, decks: [], formats: [] }
   const server = createServer((req, res) => {
     const chunks = []
     req.on("data", (chunk) => chunks.push(chunk))
@@ -54,6 +55,7 @@ function fakeApi(behaviour) {
       }
       if (req.headers.cookie !== cookieValue) return send(401, { ok: false, refusal: "session" })
       state.decks.push(body.deck)
+      state.formats.push(req.headers["x-airdesign-format"])
       if (body.deck !== deckIdFor(token) || behaviour.refuseOpen) return send(200, { ok: false, refusal: "owner" })
       if (req.method === "POST" && (req.url === "/doom/create" || req.url === "/doom/open")) {
         if (behaviour.refuseRead && state.revision > 1) return send(200, { ok: false, refusal: "owner" })
@@ -102,6 +104,12 @@ same(
   good.git.calls.some((args) => args[0] === "merge-base"),
   false,
 )
+
+same("the good path names the current deck format on each of its three deck requests", good.state.formats, [
+  String(deckFormat),
+  String(deckFormat),
+  String(deckFormat),
+])
 
 const graceSeconds = Math.floor((clock - 20 * 60_000) / 1000)
 same(

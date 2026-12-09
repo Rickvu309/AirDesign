@@ -9,13 +9,29 @@ export function readDeckFormat(source = fs.readFileSync(formatFile, "utf8")) {
   return Number(found[1])
 }
 
+export const usage = `pnpm older-clients [--hours N] [--below F]
+
+Prints a HogQL query that lists the clients which asked for a deck in the last N hours (default 72, from 1 to 2160) with no deck format or one below F (default: the current deckFormat). A writer of format N passes --below N.
+
+Pick a window that starts after the new stamp went live and lasts at least 24 hours. A tab still on older code counts once an hour; a tab that reloaded stops counting. No rows means no tab, chat deck view, present or guest page is on older code.
+`
+
 export function parseArgs(argv) {
-  const at = argv.indexOf("--hours")
-  if (at === -1) return { hours: 72 }
-  const hours = Number(argv[at + 1])
-  if (!Number.isInteger(hours) || hours < 1 || hours > 24 * 90)
-    throw new Error("--hours takes a whole number from 1 to 2160")
-  return { hours }
+  const known = new Set(["--hours", "--below", "--help"])
+  const stray = argv.find((word) => word.startsWith("--") && !known.has(word))
+  if (stray !== undefined) throw new Error(`${stray} is not an option. Run pnpm older-clients --help`)
+  if (argv.includes("--help")) return { help: true }
+  const whole = (flag, low, high, fallback) => {
+    const at = argv.indexOf(flag)
+    if (at === -1) return fallback
+    const value = Number(argv[at + 1])
+    if (!Number.isInteger(value) || value < low || value > high)
+      throw new Error(`${flag} takes a whole number from ${String(low)} to ${String(high)}`)
+    return value
+  }
+  const hours = whole("--hours", 1, 24 * 90, 72)
+  const below = whole("--below", 1, 1_000_000, undefined)
+  return below === undefined ? { hours } : { hours, below }
 }
 
 export function olderClientsQuery({ hours, format }) {
@@ -47,7 +63,8 @@ export function report({ hours, format }) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    process.stdout.write(report({ ...parseArgs(process.argv.slice(2)), format: readDeckFormat() }))
+    const { help, hours, below } = parseArgs(process.argv.slice(2))
+    process.stdout.write(help === true ? usage : report({ hours, format: below ?? readDeckFormat() }))
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`)
     process.exit(1)

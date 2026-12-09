@@ -17,8 +17,11 @@ async function signedOut(browser: Browser, stack: Stack, baseURL: string | undef
 }
 
 async function ownerOf(visitor: Page, deck: string): Promise<string | null> {
-  const { guestFoldPath } = await catalog()
-  const answer = await visitor.evaluate(async (path) => (await fetch(path)).json(), guestFoldPath(deck))
+  const { guestFoldPath, formatHeaders } = await catalog()
+  const answer = await visitor.evaluate(async ({ path, headers }) => (await fetch(path, { headers })).json(), {
+    path: guestFoldPath(deck),
+    headers: formatHeaders,
+  })
   return (answer as { owner: string | null }).owner
 }
 
