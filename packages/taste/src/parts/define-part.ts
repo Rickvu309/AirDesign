@@ -1,6 +1,13 @@
 import type { TextStyleName } from "@airdesign/doom"
 
-import { type emphasis, type Schema, type Values, readProps } from "../tree/index.js"
+import {
+  BlockPropertyError,
+  type emphasis,
+  PartPropertyError,
+  type Schema,
+  type Values,
+  readProps,
+} from "../tree/index.js"
 import {
   checkLayout,
   type Child,
@@ -67,13 +74,23 @@ type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly build: (props: Values<S>, settings: Settings, kit: Kit, content: readonly Child[]) => LayoutFrame | PartNode
 }
 
+function partProps<S extends PartSchema>(name: string, schema: S, raw: unknown): Values<S> {
+  try {
+    return readProps(name, schema, raw, false)
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    const given = typeof raw === "object" && raw !== null ? (raw as Readonly<Record<string, unknown>>) : {}
+    throw new PartPropertyError(error, given[error.field.split(/[.[]/u)[0]!])
+  }
+}
+
 export function definePart<const S extends PartSchema, const Settings>(
   definition: Simple<S, Settings> | Compound<S, Settings>,
 ) {
   return {
     ...definition,
     build(raw: unknown, kit: Kit, content: readonly Child[] = [], owner?: string) {
-      const props = readProps(definition.name, definition.props, raw)
+      const props = partProps(definition.name, definition.props, raw)
       if (definition.tier === "simple")
         return definition.build(props, definition.settings, content, { number: kit.number }, owner)
       const tree = definition.build(props, definition.settings, kit, content)

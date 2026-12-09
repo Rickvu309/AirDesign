@@ -19,19 +19,24 @@ describe("an agent's block is built on the server inside one budget", () => {
     expect((await run(bar(8))).ok).toBe(true)
   })
 
-  it("refuses a block whose build passes the budget, naming the block", { timeout: 120_000 }, async () => {
-    const { run, bar } = await oneSlide()
-    await expect(run(bar(500))).rejects.toThrow(
-      "bar: drawing this took more than 6,000,000 steps, the most one block may take.",
-    )
-  })
+  it(
+    "refuses a block whose build passes the budget, naming its list and how many items fit",
+    { timeout: 120_000 },
+    async () => {
+      const { run, bar } = await oneSlide()
+      await expect(run(bar(500))).rejects.toThrow(
+        "field rows. bar: rows has 500 items, more than one bar can draw here; 26 fit. Split rows across blocks of 26 or fewer.",
+      )
+      expect((await run(bar(26))).ok).toBe(true)
+    },
+  )
 
   it("refuses new props for a drawn block when their build passes the budget", { timeout: 120_000 }, async () => {
     const { run, bar } = await oneSlide()
     const { result } = await run(bar(8))
     const target = JSON.stringify(result)
     await expect(run(`update({ target: ${target}, props: { rows: ${JSON.stringify(rows(500))} } })`)).rejects.toThrow(
-      "bar: drawing this took more than 6,000,000 steps",
+      "bar: rows has 500 items, more than one bar can draw here; 26 fit.",
     )
   })
 

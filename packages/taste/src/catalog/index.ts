@@ -48,6 +48,7 @@ import { keepTableSlots } from "./table-rebuild.js"
 import { filled, fillSortOf, keepsType } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
+import { sentWords } from "./sent-words.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
@@ -429,7 +430,13 @@ export function filledKit(
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
   givenProps(definition.name, raw)
-  return withinBudget(definition.name, () => fittedAdvised(definition, raw, room, deck))
+  return sentWords(
+    definition.name,
+    raw,
+    definition.props,
+    () => withinBudget(definition.name, () => fittedAdvised(definition, raw, room, deck)),
+    (props) => fitted(definition, props, room, deck, false),
+  )
 }
 
 export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> =>
@@ -470,9 +477,16 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const definition = definitionOf(origin.block)
   const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
   givenProps(definition.name, given)
-  return withinBudget(definition.name, () => {
-    const base = drawnAt(origin, deck, room).tree
-    const next = fittedAdvised(definition, given, room, deck)
-    return keepTableSlots({ ...origin, block: definition.name }, base, next)
-  })
+  return sentWords(
+    definition.name,
+    raw,
+    definition.props,
+    () =>
+      withinBudget(definition.name, () => {
+        const base = drawnAt(origin, deck, room).tree
+        const next = fittedAdvised(definition, given, room, deck)
+        return keepTableSlots({ ...origin, block: definition.name }, base, next)
+      }),
+    (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),
+  )
 }

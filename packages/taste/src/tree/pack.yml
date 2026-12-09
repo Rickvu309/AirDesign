@@ -3,15 +3,14 @@ enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 115
-max_lines: 1229
+max_public_names: 116
+max_lines: 1483
 layout: ["*.ts"]
 door:
   index.ts:
     block-props.ts:
       [
         AreaPoint,
-        BlockPropertyError,
         Emphasis,
         Entry,
         Finding,
@@ -85,7 +84,8 @@ door:
         rowFrame,
       ]
     bpmn-kinds.ts: [eventOf, processKinds]
-    build-budget.ts: [BuildBudgetError, buildSteps, givenProps, spendBuild, stepsLeft, unlessSpent, withinBudget]
+    build-budget.ts:
+      [BuildBudgetError, buildSteps, givenProps, spendBuild, stepsLeft, stepsOf, unlessSpent, withinBudget]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
     decimal-places.ts: [decimalPlaces]
     fixed-facts.ts: [fixedFacts]
@@ -99,6 +99,9 @@ door:
     number-units.ts: [joinNumberUnits]
     part-node.ts: [PartNode, asPart, keepNumberUnits, partNamesOf]
     ramps.ts: [Ramp, RampFill, RampStep, fillSettings, isStrong, rampFill, rampFills, rampSteps, ramps]
+    property-error.ts: [BlockPropertyError, PartPropertyError]
+    sent-paths.ts: [clipped]
+    sent-refusal.ts: [sentRefusal]
   testing.ts:
     block-tree.ts: [isPart]
     build-budget.ts: [stepsOf]

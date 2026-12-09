@@ -32,7 +32,8 @@ const refusalOf = (name: string) => (field: string, value: unknown) => {
       block(name, { [field]: value }, { theme, size })
     } catch (error) {
       if (!(error instanceof BlockPropertyError)) said = String(error)
-      else if (error.field.startsWith(field) || error.field === "props") said = error.message
+      else if (!(error instanceof BuildBudgetError) && (error.field.startsWith(field) || error.field === "props"))
+        said = error.message
     }
   })
   return said
@@ -47,7 +48,7 @@ describe("every block builds at the caps of its own props inside the build budge
           counted = stepsOf(definition.name, () => block(definition.name, props, { theme, size }))
         })
         const { work, refused } = counted!
-        if (refused instanceof BuildBudgetError) expect(refused.message).toContain(`${definition.name}: drawing this`)
+        if (refused instanceof BuildBudgetError) expect(refused.message.startsWith(`${definition.name}: `)).toBe(true)
         else expect(work, `${definition.name} with ${name} took ${String(work)} steps`).toBeLessThan(buildSteps * 0.6)
       }
     })
