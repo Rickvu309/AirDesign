@@ -466,12 +466,24 @@
     font-size: var(--type-body);
     line-height: 1.6;
     white-space: pre-wrap;
+    overflow-x: auto;
   }
 
   .legal-text .install-line {
     display: block;
     padding-left: 2ch;
     text-indent: -2ch;
+  }
+
+  @media (max-width: 359px) {
+    .legal-text .install-lines {
+      padding-inline: var(--space-8);
+    }
+
+    .legal-text .install-line {
+      padding-left: 1ch;
+      text-indent: -1ch;
+    }
   }
 
   .legal-text .legal-table {
