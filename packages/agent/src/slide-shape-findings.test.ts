@@ -53,7 +53,7 @@ const t = insert({ kind: "slide" })
 ${title("t", "Costs fell")}
 ${body}`
 
-const shapeCodes = new Set(["placeholder", "squeezed-chart", "body-gap", "source-moves"])
+const shapeCodes = new Set(["placeholder", "empty-band", "squeezed-chart", "body-gap", "source-moves"])
 const shapeFound = async (script: string) => (await found(script)).findings.filter(({ code }) => shapeCodes.has(code))
 const deck = (...bodies: readonly string[]) =>
   bodies.map((body, at) => (at === 0 ? body : `{ const s = insert({ kind: "slide" })\n${body} }`)).join("\n")
@@ -66,6 +66,16 @@ const cases: readonly (readonly [string, string, string])[] = [
     "placeholder",
     `insert({ parent: s, kind: "text", text: "Source: [Data source to be confirmed]", box: { x: 160, y: 900, w: 1400, h: 40 } })`,
     `insert({ parent: s, kind: "text", text: "Payments [Software System] calls Ledger [can retry]", box: { x: 160, y: 900, w: 1400, h: 40 } })`,
+  ],
+  [
+    "empty-band",
+    `${title("s", "Revenue grew")}\n${fill("s", 280, 200)}`,
+    `${title("s", "Revenue grew")}\n${fill("s", 280, 640)}`,
+  ],
+  [
+    "empty-band",
+    `${title("s", "We ask for $14M")}\ninsert({ kind: "block", block: "the-ask", parent: s, box: { x: 120, y: 280, w: 1680, h: 340 } })\n${source("s", 990)}`,
+    `${title("s", "We ask for $14M")}\ninsert({ kind: "block", block: "the-ask", parent: s, box: { x: 120, y: 280, w: 1680, h: 600 } })\n${source("s", 990)}`,
   ],
   [
     "squeezed-chart",
@@ -91,6 +101,34 @@ describe("findings names what a designer sees on a slide or across slides, with 
 })
 
 const honest: readonly (readonly [string, string])[] = [
+  [
+    "content centred in the body",
+    `${title("s", "What customers told us")}\n${fill("s", 480, 200)}\n${source("s", 990)}`,
+  ],
+  [
+    "a divider: a title and one line under it",
+    `${title("s", "Where the margin went")}\n${words("s", "Discounting, freight and mix", 220)}`,
+  ],
+  [
+    "text beside a picture that runs the height",
+    `insert({ parent: s, kind: "shape", fill: "accent2", box: { x: 1000, y: 0, w: 920, h: 1080 } })\ninsert({ parent: s, kind: "text", textStyle: "title", text: "Our stores", box: { x: 120, y: 80, w: 800, h: 70 } })\n${words("s", "Forty stores opened in 2026.\\nHalf are in the north.\\nAll of them are open late.", 280, 160, 120, 800)}`,
+  ],
+  [
+    "an agenda placed with no box",
+    `${title("s", "Agenda")}\ninsert({ kind: "block", block: "agenda", parent: s })\n${source("s", 990)}`,
+  ],
+  [
+    "a short list placed with no box",
+    `${title("s", "What we found")}\ninsert({ kind: "block", block: "takeaways", parent: s })\n${source("s", 990)}`,
+  ],
+  [
+    "the ask given the whole body",
+    `${title("s", "We ask for $14M")}\ninsert({ kind: "block", block: "the-ask", parent: s, box: { x: 120, y: 280, w: 1680, h: 680 } })\n${source("s", 990)}`,
+  ],
+  [
+    "a callout that keeps its height on purpose",
+    `${title("s", "One caveat")}\ninsert({ kind: "block", block: "callout-box", parent: s })\n${source("s", 990)}`,
+  ],
   [
     "a subtitle on one slide of three",
     deck(

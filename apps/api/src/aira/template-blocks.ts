@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, placementRules, rebuildOf, startRules } from "@airdesign/taste"
+import { blockOf, placementRules, rebuildOf, roomOfLayer, startRules } from "@airdesign/taste"
 
 const rebuilder: doom.Author = { kind: "person", id: "airdesign" }
 
@@ -82,8 +82,7 @@ export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
       view = detached(node)
       continue
     }
-    const box = doom.propOf(node, "box")
-    const room = box === undefined ? {} : { w: box.w, h: box.h }
+    const room = roomOfLayer(node)
     const rebuilt = view
     for (const props of [jittered(sample, draw, undefined), sample]) {
       try {

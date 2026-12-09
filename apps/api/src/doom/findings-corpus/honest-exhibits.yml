@@ -33,13 +33,13 @@
   script: |
     const s = slide()
     title(s, "Options compared")
-    block(s, "options-table")
+    block(s, "options-table", {}, { w: v["layout.region.body.w"], h: v["layout.region.body.h"] })
     source(s)
 - name: an agenda under its title
   script: |
     const s = slide()
     title(s, "Agenda")
-    block(s, "agenda")
+    block(s, "agenda", {}, { w: v["layout.region.body.w"], h: v["layout.region.body.h"] })
 - name: next steps with a source
   script: |
     const s = slide()
@@ -50,5 +50,5 @@
   script: |
     const s = slide()
     title(s, "Three steps to recover margin")
-    block(s, "phases")
+    block(s, "phases", {}, { w: v["layout.region.body.w"], h: v["layout.region.body.h"] })
     source(s)

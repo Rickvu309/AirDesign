@@ -1,5 +1,6 @@
 - name: a magenta fill outside the theme
   finds:
+    - empty-band
     - off-palette
   script: |
     const s = slide()

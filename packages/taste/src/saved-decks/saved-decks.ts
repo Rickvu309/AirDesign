@@ -2,7 +2,16 @@ import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { gunzipSync } from "node:zlib"
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, block, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
+import {
+  BlockPropertyError,
+  block,
+  placementRules,
+  rebuildOf,
+  roomOfLayer,
+  startRules,
+  styles,
+  variablesOf,
+} from "../index.js"
 
 const folder = path.join(import.meta.dirname, "fixtures")
 export const measure = doom.measureWith({})
@@ -60,8 +69,8 @@ export function restyled(fold: doom.Doom, theme: doom.Theme): doom.Doom {
 
 export function rebuilt(fold: doom.Doom, root: doom.Node, change: object): doom.Doom | string {
   const { theme, size, values } = doom.deckOf(fold)
-  const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, change, { theme, size, values, room: { w, h } })
+  const room = roomOfLayer(root)
+  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, change, { theme, size, values, room })
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
     mint,
     placement: placementRules,

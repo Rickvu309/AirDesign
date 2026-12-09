@@ -90,6 +90,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ]),
     ...each("layout.map", ["outlineBleed", "outlineDecimals", "maxSimplification", "detailExtentKilometres"]),
     "layout.code.tabColumns",
+    "layout.fill.most",
+    "layout.fill.zoom",
     ...each("layout.quality", [
       "minContrast",
       "largeTextMinContrast",
@@ -101,6 +103,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "lineWidth",
       "markWidth",
       "underReach",
+      "emptyBand",
       "squeezedChart",
       "titleGapSlack",
       "sourceSlack",

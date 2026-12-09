@@ -1,5 +1,6 @@
 - name: a point colour as pale as the background
   finds:
+    - empty-band
     - brand-contrast
   script: |
     const s = slide()
@@ -9,6 +10,7 @@
     source(s)
 - name: a point colour that is the loss colour
   finds:
+    - empty-band
     - brand-hue
   script: |
     const s = slide()

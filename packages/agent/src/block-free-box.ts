@@ -39,10 +39,8 @@ export function blockFreeBox(
       note: `${name} needs a free area at least ${String(least.w)} px wide${least.h === undefined ? "" : ` and ${String(least.h)} px tall`}, and this slide has ${area === undefined ? "none" : `${String(area.w)} by ${String(area.h)} px`}. Make room or give a box.`,
     })
   const wide = (box?.w ?? 0) > area.w
-  const grows = sizing?.h === "hug"
-  const tall = !grows && (box?.h ?? 0) > area.h
   return {
-    box: { x: area.x, y: area.y, ...(wide ? { w: area.w } : {}), ...(tall ? { h: area.h } : {}) },
-    ...(grows ? { free: area.h } : {}),
+    box: { x: area.x, y: area.y, ...(wide ? { w: area.w } : {}), h: area.h },
+    ...(sizing?.h === "hug" ? { free: area.h } : {}),
   }
 }

@@ -1,0 +1,38 @@
+{
+  "byLayout": {
+    "sequence": "grow",
+    "grid": "grow",
+    "graph": "centre",
+    "plot": "centre"
+  },
+  "grow": ["progress-bars"],
+  "centre": [
+    "calendar-heat-map",
+    "code-block",
+    "composition-bar",
+    "contact",
+    "customer-quote",
+    "disclaimer",
+    "document-excerpt",
+    "driver-equation",
+    "head-to-head",
+    "history-timeline",
+    "icon-grid",
+    "milestones",
+    "peer-strip",
+    "profile",
+    "progress-tracker",
+    "question",
+    "recommendation",
+    "spectrum",
+    "stat-strip",
+    "statement",
+    "terminal-output",
+    "text-columns",
+    "the-ask",
+    "timeline",
+    "trade-off-scale"
+  ],
+  "keep": ["callout-box", "definition", "kpi", "persona"],
+  "keepType": ["api-example", "code-block", "terminal-output"]
+}

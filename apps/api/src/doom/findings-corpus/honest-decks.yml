@@ -127,17 +127,17 @@
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 20")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 21")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 22")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 23")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
