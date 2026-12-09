@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import {
   type BrandProblem,
+  type FigureProblem,
   type IconProblem,
   type LineProblem,
   type PlaceholderProblem,
@@ -18,6 +19,7 @@ export type Finding =
   | doom.PictureProblem
   | doom.ThemeProblem
   | BrandProblem
+  | FigureProblem
   | IconProblem
   | LineProblem
   | PlaceholderProblem
@@ -106,6 +108,7 @@ function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overfl
 
 export function problemNote(fold: doom.Doom, problem: Finding): string {
   const { node } = problem
+  if ("says" in problem) return `${onSlide(fold, node)}: ${problem.says}`
   switch (problem.code) {
     case "block-edits-dropped":
       return "The block update removed layers with hand edits. Tell the person and offer to undo the update."

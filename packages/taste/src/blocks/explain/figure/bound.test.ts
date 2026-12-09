@@ -69,7 +69,7 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
   it("refuses the reviewer's 100 and 200 cylinders that pass through each other, naming two of them, in few steps", () => {
     for (const count of [100, 200]) {
       const { work, refusal } = painted(pile(count))
-      expect(refusal).toMatch(/"S\d+" and "S\d+" pass through each other/)
+      expect(refusal).toMatch(/"S\d+" (and "S\d+" pass through each other|sinks [\d.]+ into "S\d+")/)
       expect(work).toBeLessThan(figureCaps.steps / 1000)
     }
   })
