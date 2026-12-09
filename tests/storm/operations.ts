@@ -50,6 +50,8 @@ export const operations = [
   "agent place block",
   "agent call data then look",
   "agent call look then data",
+  "agent place saved block",
+  "agent save block",
 ] as const
 
 export type Operation = (typeof operations)[number]

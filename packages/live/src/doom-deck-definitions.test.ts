@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { applyDefining, foldToJson, placement, sharedFoldJson, starts, testTheme } from "@airdesign/doom/testing"
+import { foldToJson, placement, sharedFoldJson, starts, testTheme } from "@airdesign/doom/testing"
 import { afterEach, beforeEach, expect, it } from "vitest"
 import { installIndexedDb } from "./browser-fixtures.js"
 import { deleteDatabase } from "./device.js"
@@ -49,7 +49,7 @@ beforeEach(installIndexedDb)
 afterEach(deleteDatabase)
 
 it("opens a deck that carries a definition in two tabs, and a block drawn from it redraws offline and converges", async () => {
-  const { cut, mine, theirs } = await tabs(carrying, applyDefining)
+  const { cut, mine, theirs } = await tabs(carrying, doom.applyEdit)
   expect(doom.propOf(doom.deckNode(theirs.view()), "definitions")).toEqual({ "deck/card@1": card })
   expect(mine.push(written(mine.view(), { op: "paste", piece: block("Q3"), parent: slide }, mine.mint)).ok).toBe(true)
   expect(await mine.sync()).toEqual({ ok: true })
@@ -70,20 +70,22 @@ it("opens a deck that carries a definition in two tabs, and a block drawn from i
   expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
 })
 
-it("refuses a definition write in the tab and on the server", async () => {
-  const { mine, remote } = await tabs(carrying, applyDefining)
+it("lands a definition one tab saves, and the other tab follows it", async () => {
+  const { mine, theirs } = await tabs(carrying, doom.applyEdit)
   const other = { ...card, v: 2 }
   const write = { node: deckNode, prop: "definitions.deck/card@2" as never, value: other }
-  expect(mine.push([write]).ok).toBe(false)
-  const answer = await remote.edit({
-    deck: mine.deck,
-    edit: { once: "define", author: { kind: "person", id: "a" }, writes: [write] },
+  expect(mine.push([write]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  expect(doom.propOf(doom.deckNode(theirs.view()), "definitions")).toEqual({
+    "deck/card@1": card,
+    "deck/card@2": other,
   })
-  expect(answer).toMatchObject({ ok: false, refused: "shape", prop: "definitions.deck/card@2" })
+  expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
 })
 
 it("keeps a deck's definitions on the device and reopens them exactly", async () => {
-  const { mine } = await tabs(carrying, applyDefining)
+  const { mine } = await tabs(carrying, doom.applyEdit)
   const storage = deviceStorage("definitions")
   await storage.write({ fold: mine.view(), queue: [] })
   const read = await deviceStorage("definitions").read()

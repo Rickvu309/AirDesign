@@ -1,15 +1,33 @@
 import * as doom from "@airdesign/doom"
 import { block } from "@airdesign/taste"
 
+import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
+import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, roots, type OperationContext } from "../operation.js"
 
+async function insertDeckBlock(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+  const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
+  const given = pasteBox(rawBox)
+  if ("fields" in given) at.refuse(given)
+  const props = await deckPicturesAndIcons(at, String(name), asked)
+  const drawn = deckPlace(at.view, String(name), props)
+  if ("note" in drawn) return at.refuse(refused("field", { field: "block", note: drawn.note }))
+  const unknownIcon = blockIconRefusal(drawn.next, asked, [])
+  if (unknownIcon !== undefined) at.refuse(unknownIcon)
+  const into = at.node(parent, "parent")
+  const placed = given.box === undefined ? blockFreeBox(at.view, into.id, String(name), drawn.next) : { box: given.box }
+  if ("fields" in placed) at.refuse(placed)
+  return roots(at, await at.step({ op: "paste", parent: into.id, piece: drawn.next, box: placed.box }))
+}
+
 async function insertBlock(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
   const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
+  if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
   const props = await blockPictures(at, name, asked)
   const given = pasteBox(rawBox)
   if ("fields" in given) at.refuse(given)

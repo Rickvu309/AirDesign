@@ -4,6 +4,7 @@ import { childrenOf, deckNode, descendantsOf, parentOf } from "../model/index.js
 import type { NodeId } from "../model/index.js"
 import type { Paint } from "../model/index.js"
 import type { PropName } from "../model/index.js"
+import { type DeckDefinitions, definitionWriteKey } from "../model/index.js"
 
 const cloneAuthor: Author = { kind: "person", id: "airdesign" }
 const unwritten = new Set(["id", "rev", "type", "parent"])
@@ -13,7 +14,10 @@ function ownWrites(node: Node): Write[] {
   const slot = parentOf(node)
   if (slot != null) writes.push({ node: node.id, prop: "parent", value: slot })
   for (const [key, value] of Object.entries(node))
-    if (!unwritten.has(key)) writes.push({ node: node.id, prop: key as PropName, value })
+    if (key === "definitions")
+      for (const [entry, held] of Object.entries(value as DeckDefinitions))
+        writes.push({ node: node.id, prop: definitionWriteKey(entry), value: held })
+    else if (!unwritten.has(key)) writes.push({ node: node.id, prop: key as PropName, value })
   return writes
 }
 

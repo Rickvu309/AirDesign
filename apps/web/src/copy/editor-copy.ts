@@ -69,5 +69,7 @@ export const refusalCopy = {
 export const blockCopy = {
   block: (name: string) => `Block: ${name}`,
   detached: (name: string) => `Detached the ${name.toLowerCase()} block from its data.`,
+  unlinked: (name: string) =>
+    `Brought back the ${name.toLowerCase()} without its saved design, which is no longer in this deck.`,
   undo: "Undo",
 } as const

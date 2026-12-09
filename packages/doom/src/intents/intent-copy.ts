@@ -1,7 +1,7 @@
 import type { Intent } from "./intent-read.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import { duplicateWrites, pasteWrites } from "../history/index.js"
-import { childrenOf, deckNode, propOf } from "../model/index.js"
+import { childrenOf, deckNode, definitionWriteKey, propOf } from "../model/index.js"
 import { type Grown, type TreeNode, doomFromTree } from "../history/index.js"
 import type { Write } from "../model/index.js"
 import type { Bound } from "../model/index.js"
@@ -46,6 +46,13 @@ export function compilePaste(draft: Draft, intent: Extract<Intent, { op: "paste"
     return kept.length === 0 ? [] : [{ ...write, value: Object.fromEntries(kept) }]
   }
   draft.writes.push(...copies.writes.flatMap(placed))
+}
+
+export function compileDefine(draft: Draft, intent: Extract<Intent, { op: "define" }>): void {
+  const deck = deckNode(draft.doom) ?? stop("missing")
+  for (const [entry, value] of Object.entries(intent.entries))
+    draft.writes.push({ node: deck.id, prop: definitionWriteKey(entry), value })
+  for (const each of intent.follow ?? []) compileRebuild(draft, { op: "rebuild", ...each })
 }
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {

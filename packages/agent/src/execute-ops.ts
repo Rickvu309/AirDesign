@@ -271,12 +271,19 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     step: async (intent) => {
       if (!(stepped as readonly string[]).includes(intent.op))
         throw new Error(
-          `${verb} sent a ${intent.op} intent to step, which takes only ${stepped.join(" and ")}: send it through edit`,
+          `${verb} sent a ${intent.op} intent to step, which takes only ${stepped.slice(0, -1).join(", ")} and ${stepped.at(-1)!}: send it through edit`,
         )
       return step(plan, op, verb, intent)
     },
     refuse: (answer) => stop(plan, op, verb, answer),
     detached: (node) => detachedNote(plan.detached, node),
+    guarded: (node) => {
+      const held = plan.view.runs.get(plan.run)?.guarded
+      return (
+        held !== undefined &&
+        [node, ...doom.descendantsOf(plan.view, node).map(({ id }) => id)].some((id) => held.has(id))
+      )
+    },
     screenshot: (slide) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
     },

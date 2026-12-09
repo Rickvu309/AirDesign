@@ -56,6 +56,17 @@ function deck(): doom.Doom {
     { node: node("b:1"), prop: "type", value: "frame" },
     { node: node("b:1"), prop: "parent", value: { id: startIds.slide, at: later(first) } },
     { node: node("b:1"), prop: "origin", value: { block: "kpi", props: { value: secret } } },
+    {
+      node: startIds.deck,
+      prop: "definitions.deck/card@1" as never,
+      value: {
+        definition: "deck/card",
+        kind: "block",
+        v: 1,
+        props: { t: { type: "text", default: secret } },
+        root: {},
+      },
+    },
     { node: node("h:1"), prop: "type", value: "shape" },
     { node: node("h:1"), prop: "parent", value: { id: startIds.slide, at: first } },
     { node: node("h:1"), prop: "hidden", value: true },
@@ -71,7 +82,7 @@ function deck(): doom.Doom {
   ])
 }
 
-it("keeps the shown slides and what paints them, nothing a presenter alone sees or a block was made from", () => {
+it("keeps the shown slides and what paints them, nothing a presenter alone sees, a block was made from or a deck saved", () => {
   const source = deck()
   const shown = presentFold(source)!
   expect(doom.slidesOf(shown).map((slide) => slide.id)).toEqual([startIds.slide, "k:3"])
@@ -82,6 +93,7 @@ it("keeps the shown slides and what paints them, nothing a presenter alone sees 
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain(notes.chars)
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain(secret)
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"origin"')
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"definitions"')
   expect(shown.revs.size).toBe(0)
   expect(shown.onces.size).toBe(0)
   expect(shown.runs.size).toBe(0)

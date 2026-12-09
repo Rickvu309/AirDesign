@@ -2,7 +2,7 @@ import { compileInsertLayer } from "./intent-add.js"
 import { compileGroup, compileMove, compileRemove, compileUngroup } from "./intent-arrange.js"
 import { compileSet } from "./intent-set.js"
 import { compileInsertSlide } from "./intent-slide.js"
-import { compileCopy, compilePaste, compileVariables } from "./intent-copy.js"
+import { compileCopy, compileDefine, compilePaste, compileVariables } from "./intent-copy.js"
 import { compileReorder } from "./intent-reorder.js"
 import { compileReplace } from "./intent-replace.js"
 import { compileRebuild } from "./intent-rebuild.js"
@@ -30,6 +30,8 @@ export function nameOf(intent: Intent): string {
     case "ungroup":
     case "rebuild":
       return `${intent.op} ${intent.target}`
+    case "define":
+      return `define ${Object.keys(intent.entries).join(" ")}`
     case "copy":
     case "move":
     case "reorder":
@@ -57,6 +59,8 @@ function compileOne(draft: Draft, intent: Intent, starts: StartRules): void {
       return compilePaste(draft, intent)
     case "rebuild":
       return compileRebuild(draft, intent)
+    case "define":
+      return compileDefine(draft, intent)
     case "move":
       return compileMove(draft, intent)
     case "reorder":

@@ -1,0 +1,35 @@
+{
+  "check": "checks-doom.md#deck-define",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/definition-rules.ts",
+      "names": ["definitionWriteRefusal", "definitionsRefusal", "namingMissing", "pinnedSince"],
+      "digest": "51aa40345089",
+      "blob": "f9332c359bd622977aeab96f0803b235197e860a"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["settleDefinitions"],
+      "digest": "f7823b83faef",
+      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+    },
+    {
+      "file": "packages/doom/src/history/invert-run.ts",
+      "names": ["invertRun"],
+      "digest": "0888b501e7d9",
+      "blob": "73b0d1a3249073f456ba872f54be14cfa5fd70e8"
+    },
+    {
+      "file": "packages/agent/src/deck-define.ts",
+      "names": ["removable", "versionsOf"],
+      "digest": "3bc71f986e81",
+      "blob": "01622d746d4a48671ca9fc4646378b302d36086d"
+    },
+    {
+      "file": "packages/doom/src/intents/intent-copy.ts",
+      "names": ["compileDefine"],
+      "digest": "7d2da326c3ac",
+      "blob": "97c1068840619f2fca9cf0f89e77e8093ed52082"
+    }
+  ]
+}

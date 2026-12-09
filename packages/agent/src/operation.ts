@@ -16,6 +16,7 @@ export type OperationContext = {
   readonly step: (intent: Stepped) => Promise<readonly doom.NodeId[]>
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
+  readonly guarded: (node: doom.NodeId) => boolean
   readonly screenshot: (slide: doom.NodeId) => void
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
@@ -26,7 +27,7 @@ export type OperationContext = {
   readonly retired: (note: string) => void
 }
 
-export const stepped = ["paste", "rebuild"] as const
+export const stepped = ["paste", "rebuild", "define"] as const
 export type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
 export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink">

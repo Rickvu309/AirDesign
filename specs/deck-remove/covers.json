@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#deck-remove",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/definition-rules.ts",
+      "names": ["namesDefinition", "namingMissing"],
+      "digest": "c039ee191d77",
+      "blob": "f9332c359bd622977aeab96f0803b235197e860a"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["settleDefinitions"],
+      "digest": "f7823b83faef",
+      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+    },
+    {
+      "file": "packages/agent/src/deck-define.ts",
+      "names": ["removable", "usesOf", "versionsOf"],
+      "digest": "d785b93c503e",
+      "blob": "01622d746d4a48671ca9fc4646378b302d36086d"
+    }
+  ]
+}

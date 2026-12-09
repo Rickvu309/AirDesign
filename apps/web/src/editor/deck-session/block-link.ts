@@ -12,7 +12,7 @@ function blocksAbove(view: doom.Doom, id: doom.NodeId): readonly doom.NodeId[] {
 
 export function blockName(view: doom.Doom, root: doom.NodeId): string {
   const block = doom.propOf(view.nodes.get(root), "origin")?.block ?? ""
-  const words = block.replaceAll("-", " ")
+  const words = block.replace(/^deck\//, "").replaceAll("-", " ")
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
@@ -36,5 +36,16 @@ export function detachedBlocks(
   return [...roots].filter((root) => {
     const now = after.nodes.get(root)
     return doom.isLive(now) && doom.propOf(now, "origin") === undefined
+  })
+}
+
+export function unlinkedBlocks(before: doom.Doom, after: doom.Doom): readonly string[] {
+  return [...after.nodes.values()].flatMap((node) => {
+    if (doom.propOf(node, "origin") !== undefined || !doom.onDeck(after.nodes, node.id)) return []
+    const was = before.nodes.get(node.id)
+    const back = doom.propOf(was, "origin") !== undefined && !doom.onDeck(before.nodes, node.id)
+    const wrote = before.revs.get(node.id)?.get("origin") !== after.revs.get(node.id)?.get("origin")
+    if (!back && !(wrote && doom.propOf(was, "origin") === undefined)) return []
+    return [back ? blockName(before, node.id) : (doom.propOf(node, "name") ?? "block")]
   })
 }

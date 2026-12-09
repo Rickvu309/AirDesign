@@ -6,7 +6,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, editDoom, openDoom, removeDeletedLayers } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -74,7 +74,7 @@ it("opens a deck that carries definitions, one of them refused by Doom's reader,
   expect(doom.childrenOf(fold, startIds.slide).length).toBeGreaterThan(0)
 })
 
-it("lands a block that names a definition the deck holds, and refuses one it does not hold", async () => {
+it("lands a block that names a definition the deck holds, and one naming a definition it lacks as plain layers", async () => {
   const deck = await deckHolding(held)
   const node = doom.nodeId("t:900")
   const landed = await editDoom(
@@ -90,39 +90,38 @@ it("lands a block that names a definition the deck holds, and refuses one it doe
     { deck, edit: { once: "missing", author: person, writes: placing(doom.nodeId("t:901"), 3) } },
     email,
   )
-  expect(missing).toMatchObject({ ok: false, refused: "missing", prop: "origin" })
+  expect(missing).toMatchObject({ ok: true })
+  expect((await opened(deck)).nodes.get(doom.nodeId("t:901"))).not.toHaveProperty("origin")
 })
 
-it("refuses every definition write, so nothing in the product adds one", async () => {
+it("stores a definition Doom's reader accepts exactly as sent, and refuses one it refuses, storing nothing", async () => {
   const deck = await deckHolding(held)
-  const refused = await editDoom(
-    pool,
-    {
-      deck,
-      edit: {
-        once: "define",
-        author: person,
-        writes: [{ node: startIds.deck, prop: "definitions.deck/card@3", value: card(3) }],
+  const stored = async () =>
+    (await admin.query("select id, node from deck.doom_node where deck = $1 order by id", [deck])).rows
+  const define = (v: number, root?: unknown) =>
+    editDoom(
+      pool,
+      {
+        deck,
+        edit: {
+          once: `define${String(v)}`,
+          author: person,
+          writes: [{ node: startIds.deck, prop: `definitions.deck/card@${String(v)}`, value: card(v, root) }],
+        },
       },
-    },
-    email,
-  )
-  expect(refused).toMatchObject({ ok: false, refused: "shape", prop: "definitions.deck/card@3" })
-  const fresh = `defs${randomBytes(6).toString("hex")}` as never
-  await createDoom(pool, { deck: fresh }, email)
-  const plain = await editDoom(
-    pool,
-    {
-      deck: fresh,
-      edit: {
-        once: "define",
-        author: person,
-        writes: [{ node: startIds.deck, prop: "definitions.deck/card@1", value: card(1) }],
-      },
-    },
-    email,
-  )
-  expect(plain).toMatchObject({ ok: false, refused: "shape" })
+      email,
+    )
+  const before = await stored()
+  expect(await define(4, { type: "circle", name: "Card" })).toMatchObject({
+    ok: false,
+    refused: "shape",
+    prop: "definitions.deck/card@4",
+    field: expect.stringContaining("deck/card@4 is refused"),
+  })
+  expect(await stored()).toEqual(before)
+  expect(await define(3)).toMatchObject({ ok: true })
+  const deckRow = (await stored()).find((row) => row.id === startIds.deck)
+  expect(deckRow.node.definitions["deck/card@3"]).toEqual(card(3))
 })
 
 it("refuses a version on a block of ours and leaves the stored deck as it was", async () => {
@@ -138,4 +137,33 @@ it("refuses a version on a block of ours and leaves the stored deck as it was", 
   const refused = await editDoom(pool, { deck, edit: { once: "versioned", author: person, writes } }, email)
   expect(refused).toMatchObject({ ok: false, refused: "shape", node, prop: "origin" })
   expect(await stored()).toEqual(before)
+})
+
+const named = (fold: doom.Doom) =>
+  [...fold.nodes.values()].flatMap((node) => {
+    const origin = doom.propOf(node, "origin")
+    return origin?.block === "deck/card" ? [{ v: origin.v ?? 1, shown: doom.onDeck(fold.nodes, node.id) }] : []
+  })
+
+it("keeps a deleted block's layers for undo until the removal job takes them, and holds no version for them", async () => {
+  const deck = await deckHolding({ "deck/card@1": card(1) })
+  const node = doom.nodeId("t:930")
+  const edit = (once: string, writes: readonly doom.Write[]) =>
+    editDoom(pool, { deck, edit: { once, author: person, writes } }, email)
+  expect(await edit("place", placing(node, 1))).toMatchObject({ ok: true })
+  expect(await edit("delete", [{ node, prop: "parent", value: null }])).toMatchObject({ ok: true })
+  expect(named(await opened(deck))).toEqual([{ v: 1, shown: false }])
+  expect(await edit("free", [{ node: startIds.deck, prop: "definitions.deck/card@1", value: null }])).toMatchObject({
+    ok: true,
+  })
+  const freed = await opened(deck)
+  expect(doom.propOf(doom.deckNode(freed), "definitions")).toBeUndefined()
+  expect(named(freed)).toEqual([{ v: 1, shown: false }])
+  await admin.query("update deck.doom_edit set landed = now() - make_interval(days => 8) where deck = $1", [deck])
+  let removed = 0
+  for (let each = await removeDeletedLayers(pool); each > 0; each = await removeDeletedLayers(pool)) removed += each
+  expect(removed).toBeGreaterThan(0)
+  const gone = await opened(deck)
+  expect(gone.nodes.has(node)).toBe(false)
+  expect(named(gone)).toEqual([])
 })

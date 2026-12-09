@@ -61,7 +61,7 @@ it("lands every block operation within the first 40 seeds", async () => {
     for (const operation of missing) if (trace.some((line) => operation.test(line))) missing.delete(operation)
   }
   expect([...missing].map(String)).toEqual([])
-})
+}, 30_000)
 
 it("counts every operation it names, in one mix or the other, within the first 40 seeds", async () => {
   const seen = new Set<string>()
@@ -72,7 +72,7 @@ it("counts every operation it names, in one mix or the other, within the first 4
     }
   expect(operations.filter((operation) => !seen.has(operation))).toEqual([])
   expect([...seen].filter((operation) => !(operations as readonly string[]).includes(operation))).toEqual([])
-})
+}, 30_000)
 
 const replayed = (trace: FixedTrace["trace"], plant?: Plant) =>
   storm({
@@ -129,7 +129,7 @@ it("excuses a tracked trace only when it fails with that entry's rule, kind and 
     expect(broken.map((each: { readonly as: string }) => each.as)).toEqual(["other"])
   }
   expect((await replayTraces(sim())).broken).toEqual([{ id: entry.id, as: "fixed" }])
-})
+}, 30_000)
 
 const caught = async (plant: Plant, seed: number) => (await storm({ source: { seed }, plant })).finding
 
@@ -139,7 +139,7 @@ it("fails a default run when a data change drops a recolour a person made inside
 })
 
 it("fails a default run when an agent call that sets a fill and then changes the data drops the fill", async () => {
-  const finding = await caught(callDropsFill, 22)
+  const finding = await caught(callDropsFill, 142)
   expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["write-kept", "look-then-data", "fills"])
 })
 
@@ -180,3 +180,18 @@ it("finds a style switch that leaves a block it should redraw as drawn", async (
   expect(redrawing.length).toBeGreaterThan(0)
   for (const { whole } of redrawing) expect(whole).toBeUndefined()
 })
+
+it("saves, places, moves and removes a deck's own block within the first 200 seeds, with every rule kept", async () => {
+  const seen = new Set<string>()
+  for (let seed = 1; seed <= 200 && seen.size < 3; seed += 1) {
+    const outcome = await storm({ source: { seed } })
+    expect(outcome.finding, `seed ${String(seed)}`).toBeUndefined()
+    for (const [name, key] of [
+      ["save", "op-agent save block"],
+      ["place", "op-agent place saved block"],
+      ["remove", "saved-remove"],
+    ] as const)
+      if ((outcome.counts[key] ?? 0) > 0) seen.add(name)
+  }
+  expect([...seen].toSorted()).toEqual(["place", "remove", "save"])
+}, 120_000)

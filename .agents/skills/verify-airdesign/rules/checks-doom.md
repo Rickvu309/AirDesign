@@ -28,6 +28,14 @@ A deck's own values change only through a write of their own cell, and once ever
 
 An agent's run undo on the server puts back what the server held before the run's edits, then, under the same write lock, heals the layers that came back to the deck's look before anyone else writes: a style switch passed over them while they were deleted. A hand-set field stays as set and unbound, and the deck's own values win over the style. Leaves out the pieces the heal is cut into, each landing on the revision it was computed from (`packages/agent/src/undo-run-style.test.ts`), the block redo, which writes the look into the redo itself (`apps/api/src/undo-run-style.test.ts`), and a tab, which heals on its own (deck-values).
 
+## deck-define
+
+Two agents save one block's definition at once, a tab places a block from the newest version it sees, offline, and one save is undone as an edit or as its whole run. Two saves never share a version: the one compiled against a moved origin or an entry holding another value is refused as stale, and a version number an undo or a later save removed is never picked again. A save drops every older version no block names after its redraws, and its undo puts them back. Every block is drawn from the version its origin names. A place never goes missing: it links to the version it saw, or lands as plain layers when an undo removed that version first. Undo restores every block and the map exactly, or keeps a version a block placed since still names. The replay also sends a refused save's entry alone, so an entry that holds another value is refused by its own guard. A save is one Doom change for every block it redraws within its budget, so one undo takes every block back.
+
+## deck-remove
+
+An agent removes a saved block once no layer on the deck uses it, while a person deletes its last layer, may undo the delete, and the layer is later removed for good; a tab places a copy offline and the name is saved again. Only a layer on the deck holds a version, because a tab does not hold deleted layers and a version a deleted layer held kept the server and the tabs apart. A removal frees every version no layer on the deck names, unless a block placed meanwhile names one, and its undo puts them back exactly. A delete undone after its version went brings the block back with its layers and no link to redraw. A place of a version since removed lands as plain layers. A later save picks a version number never used before. Two agents removing at once both land, and undoing both brings the block back: a removal of a version already gone changes nothing and takes no revision.
+
 ## Structure on Doom
 
 No model: `apps/web/src/editor/children-keep-place.property.test.ts` holds that wrap, ungroup, move, undo and redo leave every layer where it showed. Leaves out auto layout and a drag into or out of a group.
