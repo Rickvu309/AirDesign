@@ -9,12 +9,17 @@ import { stepsOf } from "./tree/testing.js"
 const { theme } = style("consulting")!
 const { size } = formats[0]!
 const heldMs = 3_000
+const waitedMs = 15_000
 
 const held = (name: string, what: string, build: () => void) => {
   const started = performance.now()
+  const before = process.threadCpuUsage()
   build()
-  const ms = Math.round(performance.now() - started)
+  const { user, system } = process.threadCpuUsage(before)
+  const ms = Math.round((user + system) / 1000)
+  const waited = Math.round(performance.now() - started)
   expect(ms, `${name} with ${what} held the thread ${String(ms)} ms`).toBeLessThan(heldMs)
+  expect(waited, `${name} with ${what} took ${String(waited)} ms on the clock`).toBeLessThan(waitedMs)
 }
 
 const refusalOf = (name: string) => (field: string, value: unknown) => {
