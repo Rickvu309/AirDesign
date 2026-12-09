@@ -4,26 +4,26 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "63371c67f0b1",
-      "blob": "b70a8193589bfc034dd3016eb0079e74ebfa6e5e"
+      "digest": "d0ba387897e2",
+      "blob": "7dfc68c07317ce2e346ea72ff30675c4f1833201"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
       "names": ["catchDoom", "foldCaught"],
       "digest": "067a4545ad8e",
-      "blob": "3a0da52d9d267ad2ba173b11f5408b53f66f72b9"
+      "blob": "5e0dd7e65f2e4d4cd82d0adf3344632b457c5e82"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["landed", "queueEditOn", "releasedBases", "releaseBases"],
       "digest": "c98db5807a37",
-      "blob": "3fc636ad1fa9a5872cde0a7cd2878648028d6475"
+      "blob": "169032ffb510332056250c6b62330ca1653add27"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["pressedOn", "catchingUpResolves", "onStanding"],
-      "digest": "a191ae1d0d6f",
-      "blob": "44110ff40bd3d97977050164f5aab879788ae483"
+      "digest": "67b361e8f3c2",
+      "blob": "7882a61e72ab77e5dad8d0385e98e7e0f81c4410"
     },
     {
       "file": "packages/doom/src/history/undo.ts",

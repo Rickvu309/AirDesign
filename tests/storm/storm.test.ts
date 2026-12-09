@@ -106,14 +106,14 @@ it.each(fixedTraces.map((entry) => [entry.id, entry] as const))(
   },
 )
 
-const seedFour = async (): Promise<FixedTrace> => {
-  const run = await storm({ source: { seed: 4 } })
+const seedTwentyEight = async (): Promise<FixedTrace> => {
+  const run = await storm({ source: { seed: 28 } })
   const trace = { mix: "blocks" as const, steps: run.steps, actors: [...actors], draws: run.draws }
-  return { id: "seed-4", says: "A default run.", rule: "undo-restores", trace }
+  return { id: "seed-28", says: "A default run.", rule: "undo-restores", trace }
 }
 
 it("excuses a tracked trace only when it fails with that entry's rule, kind and field at that entry's step", async () => {
-  const fixed = await seedFour()
+  const fixed = await seedTwentyEight()
   const planted = (await replayed(fixed.trace, undoKeepsOneLayer)).finding!
   const entry: TrackedFault = {
     id: fixed.id,
@@ -162,7 +162,7 @@ it("fails a default run when a duplicate takes a layer out of the block it copie
 })
 
 it("fails a default run on an undo that misses a field", async () => {
-  const finding = (await replayed((await seedFour()).trace, undoKeepsOneLayer)).finding
+  const finding = (await replayed((await seedTwentyEight()).trace, undoKeepsOneLayer)).finding
   expect([finding?.rule, finding?.kind, finding?.field]).toEqual(["undo-restores", undefined, "name"])
 })
 

@@ -1,0 +1,29 @@
+{
+  "check": "checks-undo-offline.md#run-undo-rework",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["connected"],
+      "digest": "d0ba387897e2",
+      "blob": "7dfc68c07317ce2e346ea72ff30675c4f1833201"
+    },
+    {
+      "file": "packages/live/src/run-undo-rework.ts",
+      "names": ["runUndoReworker"],
+      "digest": "b8de8e1d21ec",
+      "blob": "005882befd183562f7b826a205ead6e5b2c646aa"
+    },
+    {
+      "file": "packages/live/src/turn-replay.ts",
+      "names": ["onStanding"],
+      "digest": "908905bf190f",
+      "blob": "7882a61e72ab77e5dad8d0385e98e7e0f81c4410"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["landEdit"],
+      "digest": "22a896ae8b5a",
+      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+    }
+  ]
+}
