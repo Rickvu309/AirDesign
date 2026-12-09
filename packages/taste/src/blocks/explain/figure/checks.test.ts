@@ -4,7 +4,7 @@ import { BlockPropertyError } from "../../../tree/index.js"
 import { figureProblems, paintFigure, readScene } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
-import { logPile, pairs, scales, woven } from "./testing/loose.js"
+import { lattice, logPile, pairs, scales, woven } from "./testing/loose.js"
 import { column } from "./testing/worst.js"
 import { machines } from "./testing/machines.js"
 import { faulty, refused, restingFrames } from "./testing/faulty.js"
@@ -42,6 +42,19 @@ const honest: Readonly<Record<string, Scene>> = {
   frame: frameScene,
   thinPlates: { groups: [{ name: "g", apart: [0, 0, 10] }], parts: Array.from({ length: 30 }, (_, at) => plate(at)) },
   restingFrames,
+  boardUnderPosts: {
+    parts: [
+      { name: "Board", kind: "box", tone: "base", at: [-100, -60, 0], size: [200, 120, 8] },
+      ...Array.from({ length: 9 }, (_, at) => ({
+        name: `Post ${String(at + 1)}`,
+        kind: "cylinder",
+        tone: at === 0 ? "lit" : "structure",
+        at: [at * 20 - 80, 0, 8],
+        radius: 3,
+        height: 10,
+      })),
+    ],
+  },
 }
 
 const found = (raw: unknown) => figureProblems(readScene(raw), sized)
@@ -87,6 +100,7 @@ function followed(scene: Scene, says: string): Scene {
   const host = scene.parts.find(({ name }) => name === detail)!
   if (says.includes("Set the z of its at to"))
     return patch({ at: [...(host.at as number[]).slice(0, 2), number(/Set the z of its at to ([\d.-]+)/)] })
+  if (says.includes("Set its mark to")) return patch({ mark: number(/Set its mark to ([\d.-]+)/) })
   if (says.includes("Shorten its length to")) return patch({ length: number(/Shorten its length to ([\d.]+)/) })
   if (says.includes("Make its radius at most")) return patch({ radius: number(/Make its radius at most ([\d.]+)/) })
   if (says.includes("Make its length at most")) return patch({ length: number(/Make its length at most ([\d.]+)/) })
@@ -153,6 +167,7 @@ describe("figure checks, every pair of solids and the bound", () => {
   for (const [name, scene] of Object.entries({
     "200 floating logs": logPile(200),
     "200 stacked discs": column(200),
+    "200 crossed strips, each sunk in 100 others when put together": lattice(100),
     "2,400 ticks": scales(200),
     "the 157-part tray": trayScene,
     "the 49-part vise": viseScene,

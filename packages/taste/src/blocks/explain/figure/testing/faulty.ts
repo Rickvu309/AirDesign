@@ -109,6 +109,11 @@ export const faulty: readonly Faulty[] = [
     scene: changed(stage, "Travel scale", { length: 230 }),
   },
   {
+    name: "long ticks past the side of the base",
+    finds: ["figure-detail-off"],
+    scene: changed(stage, "Travel scale", { mark: 9 }),
+  },
+  {
     name: "needle 2 above the face",
     finds: ["figure-detail-off"],
     scene: changed(thermostat, "Needle", { at: [0, 0, 27] }),
@@ -174,12 +179,12 @@ export const refused: readonly Refused[] = [
   },
   {
     name: "bucket sunk 0.5 into the base",
-    says: `"Bucket" sinks 0.5 into "Base". Move "Bucket" up by 0.5 (add 0.5 to the z of its at), with the detail "Bucket rim" on it`,
+    says: `"Bucket" sinks 0.5 into "Base". Move "Bucket" up by 0.5 (add 0.5 to the z of its at in the figure's parts), with the detail "Bucket rim" on it`,
     scene: moved(leverPump, ["Bucket"], [0, 0, -0.5]),
   },
   {
     name: "drawer sunk 0.4 into the shelf",
-    says: `"Drawer 3" sinks 0.4 into "Shelf 2". Move "Drawer 3" up by 0.4 (add 0.4 to the z of its at), so they only touch`,
+    says: `"Drawer 3" sinks 0.4 into "Shelf 2". Move "Drawer 3" up by 0.4 (add 0.4 to the z of its at in the figure's parts), so they only touch`,
     scene: moved(cabinet, ["Drawer 3", "Drawer 3 post 1", "Drawer 3 post 2", "Drawer 3 pull"], [0, 0, -0.4]),
   },
 ]

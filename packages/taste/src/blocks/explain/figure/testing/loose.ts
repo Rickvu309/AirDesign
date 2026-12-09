@@ -108,3 +108,22 @@ export const scales = (count: number) => ({
     })),
   ],
 })
+
+export const lattice = (count: number) => ({
+  pose: { apart: 1 },
+  groups: [
+    { name: "Under", apart: [0, 0, 0] },
+    { name: "Over", apart: [0, 0, 10] },
+  ],
+  parts: Array.from({ length: count * 2 }, (_, at) => {
+    const [over, place] = [at >= count, at % count]
+    return {
+      name: `${over ? "Over" : "Under"} ${String(place + 1)}`,
+      kind: "box",
+      tone: at === 0 ? "lit" : "structure",
+      group: over ? "Over" : "Under",
+      at: over ? [place * 10, 0, 0] : [0, place * 10, 0],
+      size: over ? [5, count * 10, 1] : [count * 10, 5, 1],
+    }
+  }),
+})

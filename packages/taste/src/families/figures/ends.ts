@@ -53,7 +53,18 @@ function edgeFix(detail: Plain, shapes: readonly Shape[], region: Region, host: 
   if (signed(centre, region) > 0) return only
   if (detail.kind === "ticks" && detail.axis !== "round") {
     const first = shapes.findIndex((shape) => !inside(shape, region, sizes.touch))
-    return first <= 0 ? only : `Shorten its length to ${amount((first - 1) * detail.every, sizes, "down")}, or ${move}`
+    if (first > 0) return `Shorten its length to ${amount((first - 1) * detail.every, sizes, "down")}, or ${move}`
+    const sign = Math.sign(detail.mark)
+    const fits = (mark: number) =>
+      shapesOf({ ...detail, mark: sign * mark }, sized).every((shape) => inside(shape, region, sizes.touch))
+    let [low, high] = [0, Math.abs(detail.mark)]
+    for (let step = 0; step < f.searchSteps; step += 1) {
+      const middle = (low + high) / 2
+      if (fits(middle)) low = middle
+      else high = middle
+    }
+    const most = Number(amount(low, sizes, "down"))
+    return most > 0 && fits(most) ? `Set its mark to ${String(sign * most)}, or ${move}` : only
   }
   if (detail.kind === "ticks" || detail.kind === "ring")
     return `Make its radius at most ${amount(-signed(centre, region), sizes, "down")}, or ${move}`

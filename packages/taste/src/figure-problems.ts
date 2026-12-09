@@ -15,27 +15,24 @@ export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"
 const sceneKeys = ["camera", "pose", "groups", "parts"] as const
 
 export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
+  const figures = slides.flatMap((slide) =>
+    descendantsOf(doom, slide).filter(
+      (node) => propOf(node, "origin")?.block === "figure" && propOf(node, "hidden") !== true,
+    ),
+  )
   const props = definitionNamed("figure")?.props as Readonly<Record<string, { readonly default: unknown }>> | undefined
-  if (props === undefined) return []
+  if (figures.length === 0 || props === undefined) return []
   const { theme, size, values } = deckOf(doom)
   const sizes = variablesOf(theme, size, values)
   const sized = { tail: Number(sizes[markSizes.tail]), dot: Number(sizes[markSizes.dot]) }
-  return slides.flatMap((slide) =>
-    descendantsOf(doom, slide).flatMap((node) => {
-      const origin = propOf(node, "origin")
-      if (origin?.block !== "figure" || propOf(node, "hidden") === true) return []
-      const given = origin.props as Readonly<Record<string, unknown>>
-      const raw = Object.fromEntries(sceneKeys.map((key) => [key, given[key] ?? props[key]!.default]))
-      try {
-        return checked(readScene(raw), sized).map(({ code, says }) => ({
-          node: node.id,
-          code,
-          says,
-        }))
-      } catch (error) {
-        if (error instanceof BlockPropertyError) return []
-        throw error
-      }
-    }),
-  )
+  return figures.flatMap((node) => {
+    const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
+    const raw = Object.fromEntries(sceneKeys.map((key) => [key, given[key] ?? props[key]!.default]))
+    try {
+      return checked(readScene(raw), sized).map(({ code, says }) => ({ node: node.id, code, says }))
+    } catch (error) {
+      if (error instanceof BlockPropertyError) return []
+      throw error
+    }
+  })
 }
