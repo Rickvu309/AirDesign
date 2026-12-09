@@ -1,6 +1,6 @@
 {
   "block": "positioning-map",
-  "definition": "sha256:0674717c1032c97834d351e2befc71e8e7d60e41815a155b378d15a7f3e7b061",
+  "definition": "sha256:85eaa488c6afbadad3514f94af707216f8ac21169a4596c312169ded205acefd",
   "checklist": "sha256:3e222e2eb19bfa717ce0c23ae39c091470a97fbe4672a54713b4856a214a5eaa",
   "judge": {
     "vendor": "anthropic",
@@ -8,78 +8,160 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:2ecb0b1e6af7eb75fd65398b455bf1f397f3c35be1517fa71e4390b65da22ae0"
+    "house": "sha256:d9480d82100635ae7f186c9f294a6ed7f9947a4ca5c25463132d91c1f5e41fa3"
   },
   "answers": {
     "house": {
       "positioning-map-01": {
         "answer": "yes",
-        "evidence": "Axes are EPA range (miles) and 240 V charge time (hours), two attributes EV SUV buyers weigh."
+        "evidence": "Axes are EPA range (miles) and 240 V charge time (hours), two attributes SUV buyers weigh when choosing an electric model."
       },
       "positioning-map-02": {
         "answer": "yes",
-        "evidence": "Each numbered dot sits at its range and charge time, e.g. dot 1 at about 7 h and 303 mi, readable on both gridded axes."
+        "evidence": "Each numbered dot sits at its x and y values against gridded axes; dot 1 is at about 7 hours and 303 miles, matching the headline."
       },
       "positioning-map-03": {
         "answer": "yes",
-        "evidence": "Cadillac Lyriq (blue dot 1) is plotted among five other 2025 U.S. electric SUVs such as Tesla Model Y and Nissan Ariya."
+        "evidence": "The blue Cadillac Lyriq dot sits among five dark-navy rival 2025 U.S. electric SUVs (Mini, Chevrolet, Toyota, Tesla, Nissan) on the same plot."
       },
       "positioning-map-04": {
         "answer": "yes",
-        "evidence": "Source line: 'U.S. EPA and DOE, 2025 Fuel Economy Guide data', i.e. measured product attributes."
+        "evidence": "Footer reads 'Source: U.S. EPA and DOE, 2025 Fuel Economy Guide data', i.e. measured product attributes."
       },
       "positioning-map-05": {
         "answer": "n/a",
-        "evidence": "No players share a position: the six numbered dots are all separate, e.g. 3 and 5 both near 300 mi but at 9.5 h and 12 h."
+        "evidence": "No players share a position: the six numbered dots are all separated, the closest being 3 and 5 at different charge times near 300 miles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbers inside each dot match the 'Offerings' list, e.g. 4 = Toyota bZ4X."
+        "evidence": "Numbers inside each dot match the Offerings key on the right, e.g. 4 = Toyota bZ4X, and axis titles sit beside their axes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis titles 'EPA range (miles)' and '240 V charge time (hours)' use the title's terms range and charge."
+        "evidence": "Headline says 'range' and '7-hour charge'; axes say 'EPA range (miles)' and '240 V charge time (hours)', and key entry 1 is 'Cadillac Lyriq' as in the headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis titles, tick numbers and offering names are all horizontal; the y-axis title sits above the axis rather than rotated."
+        "evidence": "All text is horizontal: the y-axis title 'EPA range (miles)' sits above the axis rather than rotated, and tick numbers read left to right."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category names: the longest is 'Chevrolet Equinox EV', shown in full in the list."
+        "evidence": "No very long category names: the longest key entry is 'Chevrolet Equinox EV', a short model name printed in full."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a scatter of numbered dots with a side list."
+        "evidence": "No horizontal bars: the exhibit is a scatter of six numbered circles with a numbered key."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White numerals on navy and blue dots, and black offering names on white, are all high contrast."
+        "evidence": "White numerals on navy and royal-blue circles and near-black key text on white are high contrast; axis labels are mid-grey on white at roughly 5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Lyriq pairs 303 miles of range with a 7-hour charge'."
+        "evidence": "Bold title 'Lyriq pairs 303 miles of range with a 7-hour charge' sits above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 303 miles and 7-hour charge match blue dot 1's plotted position."
+        "evidence": "The headline states the finding the dot shows: Lyriq at 303 miles with about a 7-hour charge, left of rivals with similar range."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Range (mi) vs. 240 V charge time (h) · 2025 U.S. electric SUVs' gives measures, geography and year."
+        "evidence": "Subtitle 'Range (mi) vs. 240 V charge time (h) for 2025 U.S. electric SUVs' gives the measures, U.S. coverage and 2025 period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy bold title on white; grey subtitle is large and readable."
+        "evidence": "Title is bold near-black on white; subtitle is medium grey on white, still above 4.5:1."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "It names the specific dataset: the 2025 Fuel Economy Guide data from U.S. EPA and DOE."
+        "evidence": "Source names the specific publication: U.S. EPA and DOE 2025 Fuel Economy Guide data."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source line is dark grey on white at body size, clearly legible."
+        "evidence": "Source line is dark grey regular text on white below the x-axis title, readable at above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0674717c1032c97834d351e2befc71e8e7d60e41815a155b378d15a7f3e7b061",
+      "checklist": "sha256:3e222e2eb19bfa717ce0c23ae39c091470a97fbe4672a54713b4856a214a5eaa",
+      "images": {
+        "house": "sha256:2ecb0b1e6af7eb75fd65398b455bf1f397f3c35be1517fa71e4390b65da22ae0"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "positioning-map-01": {
+            "answer": "yes",
+            "evidence": "Axes are EPA range (miles) and 240 V charge time (hours), two attributes EV SUV buyers weigh."
+          },
+          "positioning-map-02": {
+            "answer": "yes",
+            "evidence": "Each numbered dot sits at its range and charge time, e.g. dot 1 at about 7 h and 303 mi, readable on both gridded axes."
+          },
+          "positioning-map-03": {
+            "answer": "yes",
+            "evidence": "Cadillac Lyriq (blue dot 1) is plotted among five other 2025 U.S. electric SUVs such as Tesla Model Y and Nissan Ariya."
+          },
+          "positioning-map-04": {
+            "answer": "yes",
+            "evidence": "Source line: 'U.S. EPA and DOE, 2025 Fuel Economy Guide data', i.e. measured product attributes."
+          },
+          "positioning-map-05": {
+            "answer": "n/a",
+            "evidence": "No players share a position: the six numbered dots are all separate, e.g. 3 and 5 both near 300 mi but at 9.5 h and 12 h."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbers inside each dot match the 'Offerings' list, e.g. 4 = Toyota bZ4X."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis titles 'EPA range (miles)' and '240 V charge time (hours)' use the title's terms range and charge."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Axis titles, tick numbers and offering names are all horizontal; the y-axis title sits above the axis rather than rotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category names: the longest is 'Chevrolet Equinox EV', shown in full in the list."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a scatter of numbered dots with a side list."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on navy and blue dots, and black offering names on white, are all high contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Lyriq pairs 303 miles of range with a 7-hour charge'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's 303 miles and 7-hour charge match blue dot 1's plotted position."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Range (mi) vs. 240 V charge time (h) · 2025 U.S. electric SUVs' gives measures, geography and year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy bold title on white; grey subtitle is large and readable."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "It names the specific dataset: the 2025 Fuel Economy Guide data from U.S. EPA and DOE."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source line is dark grey on white at body size, clearly legible."
+          }
+        }
+      }
+    }
+  ]
 }

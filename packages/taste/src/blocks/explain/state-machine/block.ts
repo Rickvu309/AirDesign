@@ -172,7 +172,7 @@ export const stateMachine = defineBlock({
   },
   props: {
     heading: filled("Stripe card refunds start after capture"),
-    object: filled("Stripe card payment · manual capture and a pending refund"),
+    object: filled("Stripe card payment with manual capture and a pending refund"),
     states: items(
       ["id", "name"],
       [

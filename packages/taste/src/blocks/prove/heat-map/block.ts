@@ -229,7 +229,7 @@ export const heatMap = defineBlock({
                       "value-label",
                       {
                         name: `Value: ${key}`,
-                        text: total === null || total === undefined ? "—" : printed(total),
+                        text: total === null || total === undefined ? "n/a" : printed(total),
                         side: "none",
                         size: look.total,
                         emphasis: faded(name) ? "muted" : "emphasised",

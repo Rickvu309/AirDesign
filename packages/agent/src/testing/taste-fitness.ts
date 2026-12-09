@@ -124,7 +124,7 @@ async function drawn(look: Look, { draw }: Drawing, size: doom.Props["size"]) {
 function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
   for (const look of sourceLooks)
     for (const drawing of drawings)
-      describe(`${drawing.name} · ${look.label}`, { concurrent: false }, () => {
+      describe(`${drawing.name}, ${look.label}`, { concurrent: false }, () => {
         let placed: Awaited<ReturnType<typeof drawn>> | undefined
         beforeAll(async () => {
           placed = await drawn(look, drawing, wide)

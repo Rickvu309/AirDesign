@@ -1,6 +1,6 @@
 {
   "block": "maturity-assessment",
-  "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+  "definition": "sha256:31f54ce1caadabb19ee7946d90ec6092d2234431b6f24adca4081b2370ec7305",
   "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
   "judge": {
     "vendor": "anthropic",
@@ -8,46 +8,96 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+    "house": "sha256:9a4bde20a0a3747e1ddbc486baedbe6dfaab1aa7e076671cbd3438fea6928792"
   },
   "answers": {
     "house": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each area row carries a grey 'Current' tag and a blue 'Target' tag in level columns, e.g. Release checks: Current at 1, Target at 4."
+        "evidence": "Each area row holds a grey 'Current' chip and a blue 'Target' chip in its level columns, e.g. Release checks Current at 1 Ad hoc, Target at 4 Monitored."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One ladder heads all rows once, left to right: 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive."
+        "evidence": "One header row names the ladder once, 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive, shared by all seven rows."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Tags carry the words 'Current' and 'Target'; Service ownership, where they coincide, shows a 'Both' tag explained in the footnote."
+        "evidence": "Chips carry the words 'Current' and 'Target', and Service ownership shows a single 'Both' chip, defined in the note as current and target."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Levels appear only as tag positions in named columns; there are no bars, gap lengths or level differences computed as numbers."
+        "evidence": "Levels are shown only as chip positions in named columns; there are no bars, lengths or numeric gap values implying measured distances."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Header names 'Platform operations maturity model' and footnote gives 'Q3 2026 assessment · Q1 2027 targets'."
+        "evidence": "Header names 'Platform operations maturity model' and the note gives 'Q3 2026 assessment and Q1 2027 targets'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each tag sits in its area's row under its level column, so 'Target' in the Recovery drills row clearly means level 4 for that area."
+        "evidence": "Area names start each row and level names head each column, so every chip's row and level is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row label 'Release checks' repeats the title's term 'Release checks'; tags use plain words Current, Target, Both."
+        "evidence": "Chip words 'Current' and 'Target' match the note's 'assessment' and 'targets' and its definition 'Both = current and target'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: positions are shown by word tags in a level grid."
+        "evidence": "No horizontal bars: rows place word chips in five level columns."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White 'Target' text on saturated blue and dark grey 'Current' text on a pale grey tag both read clearly; area names are black on white."
+        "evidence": "Row labels are bold black on white; white 'Target' text on strong blue and bold grey 'Current' on pale grey remain legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+      "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+      "images": {
+        "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Each area row carries a grey 'Current' tag and a blue 'Target' tag in level columns, e.g. Release checks: Current at 1, Target at 4."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "One ladder heads all rows once, left to right: 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Tags carry the words 'Current' and 'Target'; Service ownership, where they coincide, shows a 'Both' tag explained in the footnote."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Levels appear only as tag positions in named columns; there are no bars, gap lengths or level differences computed as numbers."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "Header names 'Platform operations maturity model' and footnote gives 'Q3 2026 assessment · Q1 2027 targets'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each tag sits in its area's row under its level column, so 'Target' in the Recovery drills row clearly means level 4 for that area."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Row label 'Release checks' repeats the title's term 'Release checks'; tags use plain words Current, Target, Both."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: positions are shown by word tags in a level grid."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White 'Target' text on saturated blue and dark grey 'Current' text on a pale grey tag both read clearly; area names are black on white."
+          }
+        }
+      }
+    }
+  ]
 }

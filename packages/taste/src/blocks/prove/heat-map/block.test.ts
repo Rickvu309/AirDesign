@@ -213,7 +213,7 @@ describe("the heat map block", () => {
       note: "York, week 2: scanners down, no count",
     }
     const map = drawn(missing)
-    expect(map.text("Cell: Week 2 / York").chars).toBe("—")
+    expect(map.text("Cell: Week 2 / York").chars).toBe("n/a")
     expect(map.fill("Cell: Week 2 / York")).toMatchObject({ color: { var: "background" } })
     expect(map.text("Note").chars.replace(/\u00a0/gu, " ")).toBe("York, week 2: scanners down, no count")
     expect(map.problems()).toEqual([])

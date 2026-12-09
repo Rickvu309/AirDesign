@@ -19,7 +19,7 @@ const said: Readonly<Record<string, Answer>> = {
   "✗": "lacks",
   "": "unknown",
   "?": "unknown",
-  "—": "unknown",
+  "\u2014": "unknown",
 }
 
 const status: Readonly<Record<Answer, (typeof states)[number]>> = {

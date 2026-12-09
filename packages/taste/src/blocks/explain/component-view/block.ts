@@ -3,7 +3,14 @@ import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
-import { fittingKey, keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import {
+  fittingKey,
+  keyLines,
+  keySeparator,
+  protocolKey,
+  rowsView,
+  wholeEntries,
+} from "../../../families/rows/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
@@ -112,10 +119,10 @@ const responsibility = ({ does, provides, requires }: Component) =>
     .join("\n")
 
 const keyTexts = [
-  ["**Key**", "Dashed frame: container", "Tinted card: component", "Plain card: outside the container", "Arrow: call"],
-  ["**Key**", "Dashed frame: container", "Tinted card: component", "Plain card: outside", "Arrow: call"],
-  ["**Key**", "Dashed frame: container", "Tinted: component", "Plain: outside", "Arrow: call"],
-].map(wholeEntries)
+  ["Dashed frame: container", "Tinted card: component", "Plain card: outside the container", "Arrow: call"],
+  ["Dashed frame: container", "Tinted card: component", "Plain card: outside", "Arrow: call"],
+  ["Dashed frame: container", "Tinted: component", "Plain: outside", "Arrow: call"],
+].map((entries) => `**Key:** ${wholeEntries(entries)}`)
 
 function drawing(input: ComponentInput, finding: string, regionWidth: number, kit: Kit) {
   const { container, inside, dense } = scope(input, kit)
@@ -131,7 +138,7 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
           name: container,
           icon: icons ? opened.icon : "",
           does: opened.does?.trim() ?? "",
-          kind: `Container · ${opened.technology.trim()}`,
+          kind: `Container, ${opened.technology.trim()}`,
         },
       ],
       links: input.links,
@@ -147,12 +154,12 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
     },
     kit,
   )
-  const heading = `${container} component diagram · ${finding.trim()}`
+  const heading = `${container} component diagram: ${finding.trim()}`
   const protocols = protocolKey(input.links, true)
   const gap = kit.number("{gap.related}")
   const laidOut = (width: number) => {
     const room = Math.max(width, regionWidth)
-    const key = keyLines(fittingKey(keyTexts, room, kit), wholeEntries(protocols.split(" · ").filter(Boolean)))
+    const key = keyLines(fittingKey(keyTexts, room, kit), wholeEntries(protocols.split(keySeparator).filter(Boolean)))
     const height = Math.ceil(
       graph.height +
         2 * gap +

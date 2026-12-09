@@ -55,7 +55,7 @@ const meaning: Readonly<Record<Status, string>> = {
 
 export function statusOf(raw: string, field: string): readonly Status[] {
   const words = raw
-    .split(/,|\band\b|·|\+/i)
+    .split(/,|\band\b|\u00b7|\+/i)
     .map((word) => word.trim().toLowerCase())
     .filter((word) => word !== "")
   const marks = words.map(
@@ -121,7 +121,7 @@ export function pairingOf(
         zone: panel,
         type: part.type,
         technology: part.technology,
-        does: `ID ${id} · ${markText(marks)}`,
+        does: `ID ${id}: ${markText(marks)}`,
         ...(part.icon?.trim() ? { icon: part.icon } : {}),
       })
     }

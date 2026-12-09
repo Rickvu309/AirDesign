@@ -110,7 +110,7 @@ describe("the table blocks", () => {
       ],
     })
     expect(two.problems).toEqual([])
-    expect(text(two.cells[1]![1]!).chars).toBe("—")
+    expect(text(two.cells[1]![1]!).chars).toBe("n/a")
     const long = "Northern and Central European enterprise accounts"
     const wrapped = drawn("table", {
       rows: [

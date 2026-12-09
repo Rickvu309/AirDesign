@@ -155,12 +155,6 @@
   "data change: architecture, saved 2026-12-04-a47bd72236, wide, at links.3.says": [
     "other words changed: lost [\"Part on the path the title follows\"], gained [\"Highlighted path\"]"
   ],
-  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.name": [
-    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: New words shows Donor tour 10 am, expected \"New words\""
-  ],
-  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.time": [
-    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: Donor tour shows Donor tour 10 am, expected \"New words\""
-  ],
   "data change: calendar-heat-map, saved 2026-12-04-a47bd72236, standard, at source": [
     "other words changed: lost [\"Mon\",\"Fri\",\"Mon\",\"Fri\"], gained [\"Sun\",\"Sat\",\"Sun\",\"Sat\"]"
   ],
@@ -354,7 +348,6 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: critical-path, saved 2026-12-04-a47bd72236, standard, at calendar": [
-    "old words kept: Critical path/Schedule notes/Schedule basis shows From start · Working days (Mon–Fri), expected \"New words\"",
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-04-a47bd72236, standard, at finish": [
@@ -386,7 +379,6 @@
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-04-a47bd72236, wide, at calendar": [
-    "old words kept: Critical path/Schedule notes/Schedule basis shows From start · Working days (Mon–Fri), expected \"New words\"",
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-04-a47bd72236, wide, at finish": [
@@ -418,7 +410,6 @@
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-07-ce84cfeece, standard, at calendar": [
-    "old words kept: Critical path/Schedule notes/Schedule basis shows From start · Working days (Mon–Fri), expected \"New words\"",
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-07-ce84cfeece, standard, at finish": [
@@ -450,7 +441,6 @@
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-07-ce84cfeece, wide, at calendar": [
-    "old words kept: Critical path/Schedule notes/Schedule basis shows From start · Working days (Mon–Fri), expected \"New words\"",
     "other words changed: lost [\"Critical path\"], gained []"
   ],
   "data change: critical-path, saved 2026-12-07-ce84cfeece, wide, at finish": [
@@ -510,52 +500,52 @@
     "other words changed: lost [\"Northwind\"], gained []"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.0.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.2.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.3.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.4.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.5.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at rows.6.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at subtitle": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, standard, at title": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.0.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.2.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.3.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.4.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.5.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at rows.6.0": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at subtitle": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: dot-plot, saved 2026-11-30-427ca49077, wide, at title": [
-    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21 · 24%\",\"FY25 · 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
+    "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
     "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
@@ -1728,54 +1718,6 @@
   "data change: radar, saved 2026-12-04-a47bd72236, wide, at title": [
     "other words changed: lost [], gained [\"50\",\"100\"]"
   ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, standard, at phases.0.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row pilot/Phase key range pilot shows Phase 1 · Mar 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, standard, at phases.1.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row central/Phase key range central shows Phase 2 · Jun 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, standard, at phases.2.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row north/Phase key range north shows Phase 3 · Sep 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, standard, at phases.3.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row west/Phase key range west shows Phase 4 · Dec 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, wide, at phases.0.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row pilot/Phase key range pilot shows Phase 1 · Mar 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, wide, at phases.1.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row central/Phase key range central shows Phase 2 · Jun 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, wide, at phases.2.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row north/Phase key range north shows Phase 3 · Sep 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-04-a47bd72236, wide, at phases.3.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row west/Phase key range west shows Phase 4 · Dec 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, standard, at phases.0.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row pilot/Phase key range pilot shows Phase 1 · Mar 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, standard, at phases.1.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row central/Phase key range central shows Phase 2 · Jun 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, standard, at phases.2.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row north/Phase key range north shows Phase 3 · Sep 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, standard, at phases.3.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row west/Phase key range west shows Phase 4 · Dec 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, wide, at phases.0.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row pilot/Phase key range pilot shows Phase 1 · Mar 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, wide, at phases.1.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row central/Phase key range central shows Phase 2 · Jun 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, wide, at phases.2.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row north/Phase key range north shows Phase 3 · Sep 2027, expected \"New words\""
-  ],
-  "data change: rollout-map, saved 2026-12-07-ce84cfeece, wide, at phases.3.date": [
-    "old words kept: Rollout map/Map and key/Launch key/Phase key/Phase key row west/Phase key range west shows Phase 4 · Dec 2027, expected \"New words\""
-  ],
   "data change: stat-strip, saved 2026-11-30-427ca49077, standard, at figures.0.figure": [
     "other words changed: lost [\"Finance close pack, Q4 2026\",\"CRM extract, December 2026\",\"Customer survey, November 2026 (n=1,240)\"], gained [\"Source: Finance close pack, Q4 2026\",\"Source: CRM extract, December 2026\",\"Source: Customer survey, November 2026 (..."
   ],
@@ -1919,9 +1861,11 @@
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, standard, at measure": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\"",
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, standard, at subtitle": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\"",
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, standard, at title": [
@@ -1940,9 +1884,11 @@
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, wide, at measure": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\"",
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, wide, at subtitle": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\"",
     "other words changed: lost [], gained [\"+2\",\"+3\",\"+4\"]"
   ],
   "data change: test-result, saved 2026-12-04-a47bd72236, wide, at title": [
@@ -2087,28 +2033,28 @@
     "other words changed: lost [], gained [\"\",\"1\",\"\",\"2\",\"\",\"3\",\"\",\"4\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, standard, at measure": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, standard, at source": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, standard, at subtitle": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, standard, at title": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, wide, at measure": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, wide, at source": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, wide, at subtitle": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: value-map, saved 2026-12-04-a47bd72236, wide, at title": [
-    "other words changed: lost [], gained [\"Highest · 36.4% South East (England)\"]"
+    "other words changed: lost [], gained [\"Highest: 36.4% South East (England)\"]"
   ],
   "data change: venn, saved 2026-11-30-427ca49077, standard, at zones.0.says": [
     "fill changed: Venn/Sets/Set: Buy online was [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.2}], now [{\"color\":{\"var\":\"accent1\"},\"kind\":\"solid\",\"opacity\":0.1}]",
@@ -2287,5 +2233,236 @@
   "style switch: test-result, saved 2026-12-04-a47bd72236, wide": [
     "switch made worse: Test result/Outcome/Precision box.w is 768, before 384, the new style draws 549.1612903225807",
     "switch made worse: Test result/Outcome/Precision/Effect plot box.w is 768, before 384, the new style draws 549.1612903225807"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at title": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at subtitle": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at period": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.0.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.1.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.2.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.3.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.4.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, standard, at risks.5.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at title": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at subtitle": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at period": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.0.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.1.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.2.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.3.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.4.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-04-a47bd72236, wide, at risks.5.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at period": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.0.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.1.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.2.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.3.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.4.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, standard, at risks.5.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at period": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.0.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.1.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.2.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.3.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.4.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: risk-matrix, saved 2026-12-07-ce84cfeece, wide, at risks.5.0": [
+    "other words changed: lost [\"Monitor <8\",\"Review 8–14\",\"Act ≥15\"], gained [\"Monitor <8, Review 8–14, Act ≥15\"]"
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, wide, at views.0.plane": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, wide, at views.0.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, wide, at views.1.plane": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, wide, at views.1.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-04-a47bd72236, standard, at period": [
+    "old words kept: Maturity assessment/Assessment/Assessment period shows Q3 2026 assessment · Q1 2027 targets · Both = current and target, expected \"New words\""
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at scenario": [
+    "old words kept: Numbered topology/Scenario/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\""
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at tokens.0.verification": [
+    "old words kept: Numbered topology/Scenario/Token key/Credential 1 shows JWT access token · Cognito → Orders API · JWKS, expected \"New words\""
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at consumers.0.owner": [
+    "old words kept: Data mesh/Mesh/Marketing domain/Marketing domain parts/Marketing domain holds/Marketing analytics/Marketing analytics words shows CONSUMER REDSHIFT Marketing analytics Owner: Marketing team, expected \"New words\""
+  ],
+  "data change: data-partitioning, saved 2026-12-07-ce84cfeece, wide, at key": [
+    "old words kept: Data partitioning/Heading/Partition key and strategy shows Partition key customerId · Strategy Hash, expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, wide, at views.0.plane": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, wide, at views.0.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, wide, at views.1.plane": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, wide, at views.1.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-07-ce84cfeece, standard, at period": [
+    "old words kept: Maturity assessment/Assessment/Assessment period shows Q3 2026 assessment · Q1 2027 targets · Both = current and target, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-04-a47bd72236, wide, at method": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-04-a47bd72236, wide, at change": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-04-a47bd72236, wide, at period": [
+    "old words kept: Maturity assessment/Assessment/Assessment period shows Q3 2026 assessment · Q1 2027 targets · Both = current and target, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-04-a47bd72236, standard, at method": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-04-a47bd72236, standard, at change": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, standard, at views.0.plane": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, standard, at views.0.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, standard, at views.1.plane": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-04-a47bd72236, standard, at views.1.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: maturity-assessment, saved 2026-12-07-ce84cfeece, wide, at period": [
+    "old words kept: Maturity assessment/Assessment/Assessment period shows Q3 2026 assessment · Q1 2027 targets · Both = current and target, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-07-ce84cfeece, standard, at method": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-07-ce84cfeece, standard, at change": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: test-result, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\""
+  ],
+  "data change: test-result, saved 2026-12-07-ce84cfeece, standard, at measure": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-07-ce84cfeece, wide, at method": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: control-chart, saved 2026-12-07-ce84cfeece, wide, at change": [
+    "old words kept: Control chart/Note shows Individuals chart with 3 sigma limits · Large dots = outside limits · New check-in desk opened in W8, expected \"New words\""
+  ],
+  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.name": [
+    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: New words shows Donor tour 10 am, expected \"New words\""
+  ],
+  "data change: calendar, saved 2026-12-04-a47bd72236, wide, at events.1.time": [
+    "old words kept: Calendar/Dates/Day slot: 2027-09-15/2027-09-15: Donor tour shows Donor tour 10 am, expected \"New words\""
+  ],
+  "data change: test-result, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\""
+  ],
+  "data change: test-result, saved 2026-12-07-ce84cfeece, wide, at measure": [
+    "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\""
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at scenario": [
+    "old words kept: Numbered topology/Scenario/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\""
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at tokens.0.verification": [
+    "old words kept: Numbered topology/Scenario/Token key/Credential 1 shows JWT access token · Cognito → Orders API · JWKS, expected \"New words\""
+  ],
+  "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at key": [
+    "old words kept: Data partitioning/Heading/Partition key and strategy shows Partition key customerId · Strategy Hash, expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, standard, at views.0.plane": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, standard, at views.0.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: f3750dcf19d5fa16ba5b1a902f4a064cddf2d45557a06683325c7759e2a6 shows a Left oblique · Three-dimensional bone rendering., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, standard, at views.1.plane": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
+  ],
+  "data change: medical-image-panel, saved 2026-12-07-ce84cfeece, standard, at views.1.sequence": [
+    "old words kept: Medical image panel/Caption/Caption: e696653937288d70883f3c8fea1e884e3113d3c2a5debbb4e780417f802e shows b Axial · 1 mm slice thickness, bone window., expected \"New words\""
   ]
 }

@@ -1,6 +1,6 @@
 {
   "block": "cohort-table",
-  "definition": "sha256:bf907cae0a0375e25f1dcb71b687936506cd3a07acd8cc791cd37df46349dd93",
+  "definition": "sha256:f42d07cce7f705c9d04f9a971f47a1fee73e57a0b88a82a9f95211e1465c3dcc",
   "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
   "judge": {
     "vendor": "anthropic",
@@ -8,58 +8,120 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:0c98242e47d0ba23c80dc445706393f414d876e0af59a3370613b7e2bc4ec2c3"
+    "house": "sha256:4477fe4c582414e0827af542a347da4d7ca4bfd19b278b92f73dfe299e176768"
   },
   "answers": {
     "house": {
       "cohort-table-start": {
         "answer": "yes",
-        "evidence": "Column 'First paid' defines entry by first payment month; cohorts 2025-01 to 2025-06 each get their own row."
+        "evidence": "The 'First paid' column defines entry by first payment month, with one row each for 2025-01 to 2025-06."
       },
       "cohort-table-age": {
         "answer": "yes",
-        "evidence": "Columns M1-M8 count months since each cohort's first payment, per note 'M1 = first month after first payment'."
+        "evidence": "Columns M1 to M8 count months since each cohort's first payment, as the note 'M1 = first month after first payment' says."
       },
       "cohort-table-metric": {
         "answer": "yes",
-        "evidence": "Subtitle 'Share of paying subscribers still active' and key 'Subscribers still active' name unit and metric."
+        "evidence": "The subtitle names 'Share of paying subscribers still active' and the key heading reads 'Subscribers still active'."
       },
       "cohort-table-denom": {
         "answer": "yes",
-        "evidence": "'Count' column prints each cohort's starting size, 428 to 584."
+        "evidence": "A 'Count' column prints each cohort's starting size, from 428 for 2025-01 to 584 for 2025-06."
       },
       "cohort-table-future": {
         "answer": "yes",
-        "evidence": "Unreached months are blank white cells forming a triangle; note says 'Blank = future'."
+        "evidence": "Unreached months are left as white blanks, forming a stepped triangle from eight cells in 2025-01 to three in 2025-06, and the note says 'blank = future'."
       },
       "cohort-table-shared-ramp": {
         "answer": "yes",
-        "evidence": "One 0-100% five-step key; e.g. 77% is the same bright blue in the 2025-04 M2 and 2025-06 M3 cells."
+        "evidence": "One 0–100% blue ramp colours every cell: e.g. 77% is the same bright blue in 2025-04 M2 and 2025-06 M3, and 48% the same pale blue in two rows."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels 2025-01...2025-06 and column heads M1-M8 locate every cell."
+        "evidence": "Each percentage sits in the cell at its cohort row and M column, e.g. 62% at 2025-01 M3 matching the title's '62%'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key 'Subscribers still active' matches the title's 'Subscribers still active at month 3'."
+        "evidence": "The key's 'Subscribers still active' matches the title wording 'Subscribers still active at month 3'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a coloured retention table of percentages."
+        "evidence": "No horizontal bars: rows are cohort months in a coloured percentage grid."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Row labels, counts and bold headers are near-black on white."
+        "evidence": "White figures sit on navy and bright blue cells and dark figures on the paler blue cells, each with strong contrast."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White percentages on navy and bright blue cells, and dark text on the lighter mid-blue cells, all read clearly."
+        "evidence": "Cell values switch from white on dark blues (e.g. 86%) to dark text on the lighter blue (e.g. 52%) to keep contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The month-3 retention title ('rose from 62% to 77%') is bold near-black on white above the table; its subtitle is dark grey and passes AA."
+        "evidence": "Bold black title and mid-grey subtitle on white, with dark grey column heads."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bf907cae0a0375e25f1dcb71b687936506cd3a07acd8cc791cd37df46349dd93",
+      "checklist": "sha256:f06fca2f189330572955e62ecb6e32f578fdc7ab971aab2a1dc2f472747506b0",
+      "images": {
+        "house": "sha256:0c98242e47d0ba23c80dc445706393f414d876e0af59a3370613b7e2bc4ec2c3"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cohort-table-start": {
+            "answer": "yes",
+            "evidence": "Column 'First paid' defines entry by first payment month; cohorts 2025-01 to 2025-06 each get their own row."
+          },
+          "cohort-table-age": {
+            "answer": "yes",
+            "evidence": "Columns M1-M8 count months since each cohort's first payment, per note 'M1 = first month after first payment'."
+          },
+          "cohort-table-metric": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Share of paying subscribers still active' and key 'Subscribers still active' name unit and metric."
+          },
+          "cohort-table-denom": {
+            "answer": "yes",
+            "evidence": "'Count' column prints each cohort's starting size, 428 to 584."
+          },
+          "cohort-table-future": {
+            "answer": "yes",
+            "evidence": "Unreached months are blank white cells forming a triangle; note says 'Blank = future'."
+          },
+          "cohort-table-shared-ramp": {
+            "answer": "yes",
+            "evidence": "One 0-100% five-step key; e.g. 77% is the same bright blue in the 2025-04 M2 and 2025-06 M3 cells."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row labels 2025-01...2025-06 and column heads M1-M8 locate every cell."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key 'Subscribers still active' matches the title's 'Subscribers still active at month 3'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a coloured retention table of percentages."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Row labels, counts and bold headers are near-black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White percentages on navy and bright blue cells, and dark text on the lighter mid-blue cells, all read clearly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The month-3 retention title ('rose from 62% to 77%') is bold near-black on white above the table; its subtitle is dark grey and passes AA."
+          }
+        }
+      }
+    }
+  ]
 }

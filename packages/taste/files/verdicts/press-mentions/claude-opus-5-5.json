@@ -1,6 +1,6 @@
 {
   "block": "press-mentions",
-  "definition": "sha256:3d5b95b69315abf8e3b1417c1726b08a3e8a121e7a3137c29dd3e165c301b117",
+  "definition": "sha256:592b29662ae352e0604173b15fec4900ed806e866c8cf50c0786853053ea954c",
   "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d4baf89d1ced77ec0111c847ca5324ff0b9a9ee93bbc1da73269195b1ebbdc29"
+    "house": "sha256:60fd1e491778190a165f3628c62d622ba5ed899db2665ea25c65197d20a4b75c"
   },
   "answers": {
     "house": {
       "press-mentions-attributed": {
         "answer": "yes",
-        "evidence": "Every headline has its outlet's name in bold to its left (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News)."
+        "evidence": "Each of the seven quotes has a bold outlet name in the column to its left: NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News."
       },
       "press-mentions-exact": {
         "answer": "yes",
-        "evidence": "Every line is set in quotation marks as the outlet's headline, e.g. \"Splashdown! Artemis 2 astronauts return to Earth after historic NASA mission to the moon\"."
+        "evidence": "Every line is a headline in curly quotation marks, e.g. “Splashdown! Artemis 2 astronauts return to Earth after historic NASA mission to the moon”."
       },
       "press-mentions-on-point": {
         "answer": "yes",
-        "evidence": "All seven headlines are about the Artemis II mission (the flyby, the distance record, the splashdown), supporting \"Seven outlets covered the Artemis II moon mission\"."
+        "evidence": "The header says seven outlets covered Artemis II, and every quote is about the mission: flyby, distance record, eclipse, splashdown, Hansen's seat."
       },
       "press-mentions-equal-marks": {
         "answer": "yes",
-        "evidence": "All outlet names are set in the same bold dark type at one size; none is a larger logo."
+        "evidence": "All outlet names are the same bold dark-navy text size; Scientific American only wraps onto two lines, not enlarged."
       },
       "press-mentions-brief": {
         "answer": "yes",
-        "evidence": "Each line is a single headline of two lines at most, e.g. \"Artemis II breaks Apollo 13 record for farthest human travel from Earth\"."
+        "evidence": "Each item is one headline wrapping to at most two lines, such as “Artemis II breaks Apollo 13 record for farthest human travel from Earth”."
       },
       "press-mentions-one-style": {
         "answer": "yes",
-        "evidence": "The seven items share one layout (bold outlet name, then a regular quoted headline) on a two-column grid with aligned rows."
+        "evidence": "Two columns of identical rows: bold name left, regular quoted headline right, with names and quotes each sharing a left edge and even row spacing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold header \"Seven outlets covered the Artemis II moon mission\" is near-black on white."
+        "evidence": "Headline 'Seven outlets covered the Artemis II moon mission' is bold near-black on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold outlet label sits on the same row, directly left of the one headline it attributes, e.g. \"CBC News\" beside the loops-around-the-moon headline."
+        "evidence": "Each bold outlet name is vertically centred on the same row as its quote, so 'CTV News' clearly owns the Hansen headline."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels use each outlet's own plain name (\"NPR\", \"Space.com\", \"CTV News\"), matching the header's description of them as outlets."
+        "evidence": "The headline counts 'Seven outlets' and exactly seven outlet names label the quotes, matching the term."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the labels sit beside quoted headlines in a two-column text grid."
+        "evidence": "No horizontal bars: the slide is a two-column text grid of outlet names and quoted headlines."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The outlet labels are bold near-black text on white."
+        "evidence": "Outlet names are bold dark navy on white and quotes are near-black on white, both well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:3d5b95b69315abf8e3b1417c1726b08a3e8a121e7a3137c29dd3e165c301b117",
+      "checklist": "sha256:196f4b7266154ebf15c5a6e3a4c7df48ada09ee055e0d0b8da35738bdf648755",
+      "images": {
+        "house": "sha256:d4baf89d1ced77ec0111c847ca5324ff0b9a9ee93bbc1da73269195b1ebbdc29"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "press-mentions-attributed": {
+            "answer": "yes",
+            "evidence": "Every headline has its outlet's name in bold to its left (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News)."
+          },
+          "press-mentions-exact": {
+            "answer": "yes",
+            "evidence": "Every line is set in quotation marks as the outlet's headline, e.g. \"Splashdown! Artemis 2 astronauts return to Earth after historic NASA mission to the moon\"."
+          },
+          "press-mentions-on-point": {
+            "answer": "yes",
+            "evidence": "All seven headlines are about the Artemis II mission (the flyby, the distance record, the splashdown), supporting \"Seven outlets covered the Artemis II moon mission\"."
+          },
+          "press-mentions-equal-marks": {
+            "answer": "yes",
+            "evidence": "All outlet names are set in the same bold dark type at one size; none is a larger logo."
+          },
+          "press-mentions-brief": {
+            "answer": "yes",
+            "evidence": "Each line is a single headline of two lines at most, e.g. \"Artemis II breaks Apollo 13 record for farthest human travel from Earth\"."
+          },
+          "press-mentions-one-style": {
+            "answer": "yes",
+            "evidence": "The seven items share one layout (bold outlet name, then a regular quoted headline) on a two-column grid with aligned rows."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold header \"Seven outlets covered the Artemis II moon mission\" is near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold outlet label sits on the same row, directly left of the one headline it attributes, e.g. \"CBC News\" beside the loops-around-the-moon headline."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use each outlet's own plain name (\"NPR\", \"Space.com\", \"CTV News\"), matching the header's description of them as outlets."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the labels sit beside quoted headlines in a two-column text grid."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The outlet labels are bold near-black text on white."
+          }
+        }
+      }
+    }
+  ]
 }

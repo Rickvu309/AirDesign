@@ -102,8 +102,8 @@ describe("migration-current-target at poster size", () => {
   it("draws a part's own name and its ID and change mark on both panels", () => {
     const lines = textsNamed(laid(sample), /label$/).map((text) => text.replaceAll("\n", " "))
     expect(lines.filter((line) => line.includes("Storefront"))).toHaveLength(2)
-    expect(lines.some((line) => line.endsWith("ID 1 · Replaced"))).toBe(true)
-    expect(lines.some((line) => line.endsWith("ID 6 · Added"))).toBe(true)
+    expect(lines.some((line) => line.endsWith("ID 1: Replaced"))).toBe(true)
+    expect(lines.some((line) => line.endsWith("ID 6: Added"))).toBe(true)
   })
 
   it("keys the frame, the ID and each change mark the diagram uses", () => {

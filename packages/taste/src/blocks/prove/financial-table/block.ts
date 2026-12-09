@@ -128,7 +128,7 @@ export const financialTable = defineBlock({
     const headers = keysOf(periods, undefined, ["Units"])
     const numeric = new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
     const amount = (value: number | null) => {
-      if (value === null) return "—"
+      if (value === null) return "n/a"
       const shown = numeric.format(Math.abs(value))
       if (Number(shown.replaceAll(",", "")) !== Math.abs(value))
         throw new BlockPropertyError(
@@ -209,7 +209,7 @@ export const financialTable = defineBlock({
           ? [
               kit.part("label", {
                 name: "Unavailable amounts",
-                text: "— = unavailable. A subtotal with no reported value is shown as unavailable.",
+                text: "n/a = not available. A subtotal with no reported value shows n/a.",
                 size: "caption",
                 emphasis: "muted",
               }),

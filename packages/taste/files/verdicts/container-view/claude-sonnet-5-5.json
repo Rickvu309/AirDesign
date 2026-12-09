@@ -1,6 +1,6 @@
 {
   "block": "container-view",
-  "definition": "sha256:304b652ddb97ba475a823674a1ffe699efe5d532cd04a5077e45a3891bbd1154",
+  "definition": "sha256:88ed3af9120c3cdf9826ba40773bbdae4131989a8538cbccaeb9d1e5ef9510d5",
   "checklist": "sha256:66dc4dcccb24de89b742c6eee8b776008ac911f6a77b9ad7b1fcec05a77d58d3",
   "judge": {
     "vendor": "anthropic",
@@ -8,45 +8,45 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d70d2bed43f320aa93dc63210ac1f90c99cbf488677143ade0c098cb2c308f6c"
+    "house": "sha256:c3ed838966840a2f5b27142adcb73864229fdf7f32f3a00300b8d3aa55ed4eaa"
   },
   "answers": {
     "house": {
       "container-view-one-system": {
         "answer": "yes",
-        "evidence": "A dashed frame named 'Trailwatch' encloses Ranger app, Closure service, Closure store and Alert worker."
+        "evidence": "One dashed frame named 'Trailwatch' encloses four containers: Ranger app, Closure service, Closure store and Alert worker."
       },
       "container-view-container-level": {
         "answer": "yes",
-        "evidence": "The enclosed parts are running things (WEB APP, SERVICE, DATABASE, WORKER) with no internal structure drawn."
+        "evidence": "The enclosed cards are a web app, a service, a worker and a database, each an opaque box with no inner parts."
       },
       "container-view-external-context": {
         "answer": "yes",
-        "evidence": "Ranger and Dispatcher persons and the Identity service and Email relay software systems sit outside the frame, each joined to a container."
+        "evidence": "Ranger and Dispatcher (PERSON) and Identity service and Email relay (SOFTWARE SYSTEM) sit outside the dashed frame, tied by arrows to Ranger app, Closure service and Alert worker."
       },
       "container-view-technology": {
         "answer": "yes",
-        "evidence": "The four enclosed cards state REACT, GO, MYSQL and GO in their type lines."
+        "evidence": "Each container card names its technology in its type line: WEB APP, REACT; SERVICE, GO; DATABASE, MYSQL; WORKER, GO."
       },
       "container-view-protocol": {
         "answer": "yes",
-        "evidence": "Container links name protocols: 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
+        "evidence": "Links between containers carry bold protocols: 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
       },
       "container-view-no-layers": {
         "answer": "yes",
-        "evidence": "Containers are placed in two rows with no layer bands, only the single system frame."
+        "evidence": "Cards sit in two rows and columns with no horizontal layer bands or tier headings."
       },
       "container-view-scope-title": {
         "answer": "yes",
-        "evidence": "Title 'Trailwatch container diagram · One worker saves every closure' names the type and the system."
+        "evidence": "The title 'Trailwatch container diagram: One worker saves every closure' names the diagram type and the system."
       },
       "container-view-type-and-role": {
         "answer": "yes",
-        "evidence": "Each card opens with its type (PERSON, WEB APP, SERVICE, DATABASE, WORKER, SOFTWARE SYSTEM) and a role line like 'Routes crews'."
+        "evidence": "Each card states its C4 type (PERSON, WEB APP, SERVICE, WORKER, DATABASE, SOFTWARE SYSTEM) and a role line such as 'Routes crews'."
       },
       "container-view-key": {
         "answer": "yes",
-        "evidence": "The key explains the dashed frame, tinted card, plain card, arrow, bold protocol word and the HTTPS, HTTP, SQL, OpenID Connect and SMTP terms."
+        "evidence": "The key explains the dashed frame as system, tinted card as container, plain card as outside, the arrow as call and bold as protocol, plus HTTPS, HTTP, SQL, OpenID Connect and SMTP."
       },
       "node-name": {
         "answer": "yes",
@@ -54,56 +54,162 @@
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Each card's first line names its type, e.g. 'SOFTWARE SYSTEM' or 'WORKER · GO'."
+        "evidence": "Each card's top line gives the type in capitals, e.g. 'PERSON', 'SOFTWARE SYSTEM' and 'DATABASE, MYSQL'."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Each card has a short duty line such as 'Accepts closures' or 'Holds closures'."
+        "evidence": "Each card has a short role line: 'Patrols park', 'Accepts closures', 'Holds closures', 'Sends alerts'."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Containers state technology in the type line: REACT, GO, MYSQL, GO."
+        "evidence": "All four containers show their technology (React, Go, MySQL, Go) in text, with matching logos."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The key explains the dashed frame as the system and tinted versus plain cards as inside versus outside."
+        "evidence": "The dashed frame, tinted card and plain card are each explained in the key."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "All four containers share one pale blue tint and all outside people and systems share pale grey."
+        "evidence": "All four containers share the pale blue tint; the people and external systems all use pale grey."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale blue and pale grey cards."
+        "evidence": "Dark text on pale blue and pale grey cards is far above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each arrow has a verb phrase with bold protocol, e.g. 'Checks logins OpenID Connect'."
+        "evidence": "Each arrow caption names the action and protocol, e.g. 'Checks logins OpenID Connect' beside the link to Identity service."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title 'saves every closure' matches 'Saves closures' labels and the Closure store."
+        "evidence": "'Logs closures' on the link matches the Ranger app role line 'Logs closures', and 'Sends alerts' matches Email relay's role."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; this is a C4 container diagram."
+        "evidence": "The bar condition is absent: the Trailwatch view shows two person cards, four tinted container cards and two external system cards joined by captioned arrows such as 'Saves closures SQL'."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "HTTPS, HTTP, SQL, SMTP and OpenID Connect are standard and spelled out in the key."
+        "evidence": "The key spells out HTTPS, HTTP, SQL, OpenID Connect and SMTP; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels like 'Logs closures HTTPS' and 'Sends alerts SMTP' are dark on white, and the two key lines below are also dark."
+        "evidence": "Arrow captions are dark text with bold protocol words on white."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The title names 'container diagram' and the system 'Trailwatch'."
+        "evidence": "'Trailwatch container diagram' names the diagram type and the system in scope."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark title 'Trailwatch container diagram · One worker saves every closure' reads clearly at the top of the white slide."
+        "evidence": "The bold near-black title sits on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:304b652ddb97ba475a823674a1ffe699efe5d532cd04a5077e45a3891bbd1154",
+      "checklist": "sha256:66dc4dcccb24de89b742c6eee8b776008ac911f6a77b9ad7b1fcec05a77d58d3",
+      "images": {
+        "house": "sha256:d70d2bed43f320aa93dc63210ac1f90c99cbf488677143ade0c098cb2c308f6c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "container-view-one-system": {
+            "answer": "yes",
+            "evidence": "A dashed frame named 'Trailwatch' encloses Ranger app, Closure service, Closure store and Alert worker."
+          },
+          "container-view-container-level": {
+            "answer": "yes",
+            "evidence": "The enclosed parts are running things (WEB APP, SERVICE, DATABASE, WORKER) with no internal structure drawn."
+          },
+          "container-view-external-context": {
+            "answer": "yes",
+            "evidence": "Ranger and Dispatcher persons and the Identity service and Email relay software systems sit outside the frame, each joined to a container."
+          },
+          "container-view-technology": {
+            "answer": "yes",
+            "evidence": "The four enclosed cards state REACT, GO, MYSQL and GO in their type lines."
+          },
+          "container-view-protocol": {
+            "answer": "yes",
+            "evidence": "Container links name protocols: 'Posts closures HTTPS', 'Runs job HTTP' and 'Saves closures SQL'."
+          },
+          "container-view-no-layers": {
+            "answer": "yes",
+            "evidence": "Containers are placed in two rows with no layer bands, only the single system frame."
+          },
+          "container-view-scope-title": {
+            "answer": "yes",
+            "evidence": "Title 'Trailwatch container diagram · One worker saves every closure' names the type and the system."
+          },
+          "container-view-type-and-role": {
+            "answer": "yes",
+            "evidence": "Each card opens with its type (PERSON, WEB APP, SERVICE, DATABASE, WORKER, SOFTWARE SYSTEM) and a role line like 'Routes crews'."
+          },
+          "container-view-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed frame, tinted card, plain card, arrow, bold protocol word and the HTTPS, HTTP, SQL, OpenID Connect and SMTP terms."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Ranger, Dispatcher, Ranger app, Closure service, Closure store, Alert worker, Identity service, Email relay."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each card's first line names its type, e.g. 'SOFTWARE SYSTEM' or 'WORKER · GO'."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each card has a short duty line such as 'Accepts closures' or 'Holds closures'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Containers state technology in the type line: REACT, GO, MYSQL, GO."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed frame as the system and tinted versus plain cards as inside versus outside."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All four containers share one pale blue tint and all outside people and systems share pale grey."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale blue and pale grey cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each arrow has a verb phrase with bold protocol, e.g. 'Checks logins OpenID Connect'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'saves every closure' matches 'Saves closures' labels and the Closure store."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; this is a C4 container diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "HTTPS, HTTP, SQL, SMTP and OpenID Connect are standard and spelled out in the key."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels like 'Logs closures HTTPS' and 'Sends alerts SMTP' are dark on white, and the two key lines below are also dark."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title names 'container diagram' and the system 'Trailwatch'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark title 'Trailwatch container diagram · One worker saves every closure' reads clearly at the top of the white slide."
+          }
+        }
+      }
+    }
+  ]
 }

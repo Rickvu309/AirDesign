@@ -21,16 +21,19 @@ function nameSaysProduct(name: string, technology: string) {
     .some((word) => own.has(word.toLowerCase()))
 }
 
-export type KindRoom = { readonly kit: Kit; readonly width: number }
+export type KindRoom = { readonly kit: Kit; readonly width: number; readonly slack?: number }
 
 export function labelledWords(part: Kind, room?: KindRoom) {
   const technology = part.technology.trim()
   const told = technology === "" || nameSaysProduct(part.name, technology)
   const kind = part.type.trim().toUpperCase()
   const product = told ? "" : technology.toUpperCase()
-  const together = [kind, product].filter(Boolean).join(" · ")
+  const together = [kind, product].filter(Boolean).join(", ")
   const apart =
-    kind !== "" && product !== "" && room !== undefined && room.kit.labelSize(together, "caption").w > room.width
+    kind !== "" &&
+    product !== "" &&
+    room !== undefined &&
+    room.kit.labelSize(together, "caption").w + (room.slack ?? room.kit.labelSize("n", "caption").w) > room.width
   return { context: apart ? `${kind}\n${product}` : together, type: "", technology: "", does: part.does.trim() }
 }
 

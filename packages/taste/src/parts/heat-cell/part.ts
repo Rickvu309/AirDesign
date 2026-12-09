@@ -28,7 +28,7 @@ export const heatCell = definePart({
     ink: { var: "text" },
     focus: { color: { var: "text" }, weight: "{part.heat-cell.focus}" },
     missing: {
-      text: "—",
+      text: "n/a",
       fill: { var: "background" },
       color: "{part.heat-cell.edge}",
       weight: "{part.heat-cell.edge.weight}",

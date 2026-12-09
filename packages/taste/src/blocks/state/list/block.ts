@@ -11,7 +11,7 @@ import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
 
 const counts = itemCounts({ fewest: 2, most: 7 })
 
-const subPoint = /^\s*[-*•]\s+/u
+const subPoint = /^\s*[-*\u2022]\s+/u
 
 function itemLines(items: readonly string[], marker: ListMarker): string {
   return items

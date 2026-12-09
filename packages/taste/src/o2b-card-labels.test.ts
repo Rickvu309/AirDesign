@@ -29,8 +29,8 @@ describe("data-mesh in the labelled card style", () => {
       })
 
   it("puts a kind label above each source name, name in bold", () => {
-    const card = drawn(sampleOf("data-mesh"), "consulting").find(({ chars }) => chars.startsWith("SOURCE · AURORA"))!
-    expect(card.chars).toBe("SOURCE · AURORA\nOrder log")
+    const card = drawn(sampleOf("data-mesh"), "consulting").find(({ chars }) => chars.startsWith("SOURCE, AURORA"))!
+    expect(card.chars).toBe("SOURCE, AURORA\nOrder log")
     expect(card.spans.map(({ bold }) => bold === true)).toEqual([false, true])
   })
 

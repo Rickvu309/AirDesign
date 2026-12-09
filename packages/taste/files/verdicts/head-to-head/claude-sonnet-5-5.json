@@ -1,6 +1,6 @@
 {
   "block": "head-to-head",
-  "definition": "sha256:0529f26b4c2eff51bbc7acfc7d241a9cf8fb334e482638e04e850c7cbcf2e67e",
+  "definition": "sha256:d197243685bacadfb4617a9cd23560ff50f9832c0624af0fc9252b81d7ede587",
   "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ecf35c9221ab0a4857f0b2518175e938d4e7877c54e1880fb56ff317636e9c93"
+    "house": "sha256:e0d2b820d5534e47a9ee31af041af7d3bb79bec3941e9b0c23ce55a8a3ba6575"
   },
   "answers": {
     "house": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "Left bars end at the centre edge x=725 and extend left, right bars start at x=1195 and extend right; equal values (claims 6 and 6) draw equal length (445px)."
+        "evidence": "Cedar bars grow leftward from the centre gap and Moorland bars grow rightward; 97 and 91 on the percentage row draw about 432 and 405 px at one scale."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "Exactly two rivals, Cedar Parcel on the left in bright blue and Moorland Freight on the right in dark navy."
+        "evidence": "Exactly two rivals, Cedar Parcel on the left in bright blue and Moorland Freight on the right in navy, bars pointing away from each other."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Column heads 'Cedar Parcel' and 'Moorland Freight' sit above the left and right bars, and each side keeps its colour in all four rows."
+        "evidence": "Headings 'Cedar Parcel' over the left column and 'Moorland Freight' over the right column stay fixed for all four rows."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "Row labels carry units ('%', 'days', 'per 1,000 parcels'), and a note says 'Percentage rows share a scale. Compare other bars within their row.'"
+        "evidence": "Units sit in each measure name ('%', 'Transit days', 'per 1,000 parcels') and the note says percentage rows share a scale and others compare within their row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "Labels state direction: 'On-time deliveries (%, higher)', 'Transit days (lower)', 'Renewals (%, higher)', 'Claims per 1,000 parcels (lower)'."
+        "evidence": "Every measure states direction in brackets: '(%, higher)' for on-time deliveries and renewals, '(lower)' for transit days and claims."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "Measure names are in the middle band, and values 97, 2.1, 91, 3.4 sit just beyond the outer end of each bar."
+        "evidence": "Bold measure names sit in the central band; values 97, 2.1, 92, 6 sit left of Cedar bars' outer ends and 91, 3.4, 81, 6 right of Moorland's."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title 'Cedar delivers faster and has a higher renewal rate' is near-black bold, the subtitle 'UK parcel delivery, claims and contract renewals · Q2 2026' is slate grey, and the rival names Cedar Parcel and Moorland Freight are bold black, all on white."
+        "evidence": "Near-black title and column headings with grey subtitle on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Centred measure names and rival headings make clear what each bar and value refers to."
+        "evidence": "Centred measure names sit between the bar pairs, so each names the row both bars belong to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'delivers faster' and 'renewal rate' map to 'Transit days' and 'Renewals' labels in plain words."
+        "evidence": "'Renewals' and 'On-time deliveries' echo the title's 'renewal rate' and 'delivers faster'; subtitle terms match."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black measure labels in the central band on white."
+        "evidence": "Bold near-black measure names on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value figures are dark text on white outside the bars, not on the fills."
+        "evidence": "Dark value numbers like 97 and 3.4 on white, outside the bars."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0529f26b4c2eff51bbc7acfc7d241a9cf8fb334e482638e04e850c7cbcf2e67e",
+      "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
+      "images": {
+        "house": "sha256:ecf35c9221ab0a4857f0b2518175e938d4e7877c54e1880fb56ff317636e9c93"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Left bars end at the centre edge x=725 and extend left, right bars start at x=1195 and extend right; equal values (claims 6 and 6) draw equal length (445px)."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Exactly two rivals, Cedar Parcel on the left in bright blue and Moorland Freight on the right in dark navy."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Column heads 'Cedar Parcel' and 'Moorland Freight' sit above the left and right bars, and each side keeps its colour in all four rows."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Row labels carry units ('%', 'days', 'per 1,000 parcels'), and a note says 'Percentage rows share a scale. Compare other bars within their row.'"
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Labels state direction: 'On-time deliveries (%, higher)', 'Transit days (lower)', 'Renewals (%, higher)', 'Claims per 1,000 parcels (lower)'."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names are in the middle band, and values 97, 2.1, 91, 3.4 sit just beyond the outer end of each bar."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Cedar delivers faster and has a higher renewal rate' is near-black bold, the subtitle 'UK parcel delivery, claims and contract renewals · Q2 2026' is slate grey, and the rival names Cedar Parcel and Moorland Freight are bold black, all on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Centred measure names and rival headings make clear what each bar and value refers to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'delivers faster' and 'renewal rate' map to 'Transit days' and 'Renewals' labels in plain words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black measure labels in the central band on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value figures are dark text on white outside the bars, not on the fills."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -47,8 +47,8 @@ export function linearFeedback(
         .join(""),
       description: [
         `Email: ${report.email}`,
-        `Deck: ${report.deck ?? "—"}`,
-        `Page: ${report.page ?? "—"}`,
+        `Deck: ${report.deck ?? "none"}`,
+        `Page: ${report.page ?? "none"}`,
         `Commit: ${report.app_commit}`,
         `From: ${report.sender}`,
         "",

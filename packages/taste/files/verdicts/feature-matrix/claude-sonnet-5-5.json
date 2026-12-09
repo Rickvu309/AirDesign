@@ -1,6 +1,6 @@
 {
   "block": "feature-matrix",
-  "definition": "sha256:751c4107fc0801212d9c79dde83d4f167e327f557407689cc5be1ebcb39f354b",
+  "definition": "sha256:1b364952a8b5bb40d17423be5a789521c291334257a1d906af3a01c736b2bc4a",
   "checklist": "sha256:db204c69634de2ea0690a05b740d959be638fabe875f2d5293c0f2cd3822edc4",
   "judge": {
     "vendor": "anthropic",
@@ -8,33 +8,33 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:cf53645dde44a80c6d1f939321eba5adc6ece2c8f2d3ef672536bbce51e0fa0a"
+    "house": "sha256:7d4f55a1e66377e47a4ad72b9c36f72bf76b7850016f9f9d184b2f754acccedd"
   },
   "answers": {
     "house": {
       "fm-products-as-columns": {
         "answer": "yes",
-        "evidence": "Five product columns headed Ledger, Atlas, Beacon, Corvus, Meridian; eight feature names sit once at the left of each row."
+        "evidence": "Columns are headed Ledger, Atlas, Beacon, Corvus, Meridian, and each feature (Offline editing to Public API) is named once at the left of its row."
       },
       "fm-column-limit": {
         "answer": "yes",
-        "evidence": "Only five product columns, under the limit of eight."
+        "evidence": "Only five product columns are shown, under the limit of eight."
       },
       "fm-every-cell-answered": {
         "answer": "yes",
-        "evidence": "All 40 cells carry a mark; the single unknown (Corvus, Data residency in the EU) shows a dash that the key labels 'Not known'."
+        "evidence": "All 40 cells carry a filled, half or empty circle; Corvus on Data residency shows a '?' for not known, so the states are told apart."
       },
       "fm-mark-key": {
         "answer": "yes",
-        "evidence": "One key line above the table: filled circle Has, half circle Partly, outline circle Lacks, dash Not known."
+        "evidence": "One key row above the table gives Has (filled circle), Partly (half circle), Lacks (empty ring) and ? Not known."
       },
       "fm-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Has, Partly and Lacks differ by shape (full, half-filled, hollow circle) and are named in the key; all are the same blue."
+        "evidence": "All marks are the same blue; filled, half-filled and hollow circle shapes distinguish them, plus a '?' glyph."
       },
       "fm-rows-traceable": {
         "answer": "yes",
-        "evidence": "Thin grey hairlines separate every feature row across the full width, so eyes can follow Public API across to Meridian."
+        "evidence": "Thin grey horizontal rules separate each of the eight rows across the full width."
       },
       "fm-feature-groups": {
         "answer": "n/a",
@@ -42,52 +42,142 @@
       },
       "fm-one-focus-column": {
         "answer": "yes",
-        "evidence": "Only the Ledger column has a pale grey band running from header to the last row; the other four columns are plain white."
+        "evidence": "Only the Ledger column has a pale grey band behind it; the other four columns are plain white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Product names in bold above each column and plain feature names at left make each mark's subject clear."
+        "evidence": "Bold column headers name each product and left-aligned row labels name each feature."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Feature labels like 'Single sign-on' and 'Live co-editing' use plain words, and the key words Has/Partly/Lacks are reused consistently."
+        "evidence": "Key words Has, Partly, Lacks, Not known are plain terms and feature names use everyday wording like 'Single sign-on'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the matrix cells hold blue circle marks for Ledger, Atlas, Beacon, Corvus and Meridian."
+        "evidence": "No horizontal bars: the slide is a circle-mark table with row labels left-aligned."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black feature names and bold product names on white or pale grey; the grey 'Feature' header is darker than 4.5:1."
+        "evidence": "Near-black feature and product names on white; Ledger header on light grey still high contrast."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Marks are symbols that cannot be labelled in place across 40 cells, so a single compact key line is justified and no other legend exists."
+        "evidence": "The key is needed because circles cannot be named in each cell; it is one compact row rather than repeated labels."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stack; the key explains table circle marks."
+        "evidence": "No stack: the key is a single row of four mark types, not stacked segments."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a plain row of symbol-and-word items above the table with no enclosing box."
+        "evidence": "Key row sits on the white page with no border or fill panel around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Each key entry shows the actual shape used in the cells plus its word, so matching relies on shape and text."
+        "evidence": "Key entries are shapes (filled, half, ring, question mark) each followed by a word, matching the table marks by form."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words in slate grey on white, readable at about 5:1 or better."
+        "evidence": "Mid-grey key words on white are legible at roughly 5:1 or better."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows separated by hairlines and padding; no blank spacer rows or columns between products."
+        "evidence": "Rows are separated only by thin rules and padding; no empty spacer rows or columns exist."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Blue marks on white and on the pale grey Ledger band stand out strongly, and feature text is near-black."
+        "evidence": "Saturated blue marks on white or pale grey, and dark text in the label column."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:751c4107fc0801212d9c79dde83d4f167e327f557407689cc5be1ebcb39f354b",
+      "checklist": "sha256:db204c69634de2ea0690a05b740d959be638fabe875f2d5293c0f2cd3822edc4",
+      "images": {
+        "house": "sha256:cf53645dde44a80c6d1f939321eba5adc6ece2c8f2d3ef672536bbce51e0fa0a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "fm-products-as-columns": {
+            "answer": "yes",
+            "evidence": "Five product columns headed Ledger, Atlas, Beacon, Corvus, Meridian; eight feature names sit once at the left of each row."
+          },
+          "fm-column-limit": {
+            "answer": "yes",
+            "evidence": "Only five product columns, under the limit of eight."
+          },
+          "fm-every-cell-answered": {
+            "answer": "yes",
+            "evidence": "All 40 cells carry a mark; the single unknown (Corvus, Data residency in the EU) shows a dash that the key labels 'Not known'."
+          },
+          "fm-mark-key": {
+            "answer": "yes",
+            "evidence": "One key line above the table: filled circle Has, half circle Partly, outline circle Lacks, dash Not known."
+          },
+          "fm-marks-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Has, Partly and Lacks differ by shape (full, half-filled, hollow circle) and are named in the key; all are the same blue."
+          },
+          "fm-rows-traceable": {
+            "answer": "yes",
+            "evidence": "Thin grey hairlines separate every feature row across the full width, so eyes can follow Public API across to Meridian."
+          },
+          "fm-feature-groups": {
+            "answer": "n/a",
+            "evidence": "Only eight features are listed (Offline editing to Public API), not more than ten, so no grouping headings are needed."
+          },
+          "fm-one-focus-column": {
+            "answer": "yes",
+            "evidence": "Only the Ledger column has a pale grey band running from header to the last row; the other four columns are plain white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Product names in bold above each column and plain feature names at left make each mark's subject clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Feature labels like 'Single sign-on' and 'Live co-editing' use plain words, and the key words Has/Partly/Lacks are reused consistently."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the matrix cells hold blue circle marks for Ledger, Atlas, Beacon, Corvus and Meridian."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black feature names and bold product names on white or pale grey; the grey 'Feature' header is darker than 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Marks are symbols that cannot be labelled in place across 40 cells, so a single compact key line is justified and no other legend exists."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack; the key explains table circle marks."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a plain row of symbol-and-word items above the table with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each key entry shows the actual shape used in the cells plus its word, so matching relies on shape and text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words in slate grey on white, readable at about 5:1 or better."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows separated by hairlines and padding; no blank spacer rows or columns between products."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Blue marks on white and on the pale grey Ledger band stand out strongly, and feature text is near-black."
+          }
+        }
+      }
+    }
+  ]
 }

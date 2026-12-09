@@ -115,7 +115,7 @@ export const airaCopy = {
   continueBuilding: "Continue building",
   notifyWhenDone: "Notify me when done",
   finished: "Aira finished",
-  finishedTab: (title: string) => `Aira finished · ${title}`,
+  finishedTab: (title: string) => `Aira finished: ${title}`,
   targetSlide: (number: number) => `Slide ${String(number)}`,
   targetSlides: (count: number) => `${String(count)} slides`,
   targetLayers: (count: number, slide: number) =>
@@ -136,8 +136,8 @@ export const airaCopy = {
   rowLeftReason: (reason: string) => (reason === "not finished" ? "Not finished" : reason),
   plan: "Plan",
   planTitle: (total: number) =>
-    englishPlural.select(total) === "one" ? "Plan · 1 slide" : `Plan · ${englishNumber.format(total)} slides`,
-  planBrief: (audience: string, style: string) => `${audience} · ${style}`,
+    englishPlural.select(total) === "one" ? "Plan: 1 slide" : `Plan: ${englishNumber.format(total)} slides`,
+  planBrief: (audience: string, style: string) => `${audience}, ${style}`,
   showAllRows: (total: number) => `Show all ${String(total)}`,
   showFewerRows: "Show fewer",
   buildingSlides: (current: number, total: number) => `Building ${String(current)} of ${String(total)}`,

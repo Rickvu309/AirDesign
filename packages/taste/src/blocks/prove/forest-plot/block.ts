@@ -137,11 +137,11 @@ const study: Property<Study> = {
 const studiesProperty = list(
   study,
   [
-    ["Aspen · 2021", [0.74, 0.55, 0.99, 18.548]],
-    ["Cedar · 2022", [0.88, 0.65, 1.19, 17.523]],
-    ["Maple · 2023", [0.79, 0.64, 0.98, 35.297]],
-    ["Birch · 2024", [1.05, 0.78, 1.41, 18.282]],
-    ["Spruce · 2025", [0.83, 0.56, 1.23, 10.351]],
+    ["Aspen 2021", [0.74, 0.55, 0.99, 18.548]],
+    ["Cedar 2022", [0.88, 0.65, 1.19, 17.523]],
+    ["Maple 2023", [0.79, 0.64, 0.98, 35.297]],
+    ["Birch 2024", [1.05, 0.78, 1.41, 18.282]],
+    ["Spruce 2025", [0.83, 0.56, 1.23, 10.351]],
   ],
   rules.most,
   `${String(rules.minimumRows)} or more study rows, each ${study.type}. Allow up to ${String(rules.most)} displayed rows including a pooled result. Count names over ${String(rules.oneLineChars)} characters as two rows and use at most four such names. Four long names fit in at most five total rows, counting a pooled result if present. Include at least one estimable study. Give positive ratios and weights and distinct positive bounds that contain the estimate. Set pooled to null for studies alone. ${advice}`,
@@ -152,7 +152,8 @@ const samplePooled: Interval = [
   number(0.955761451, "the sample upper bound").default,
 ]
 const sampleMethod = "random-effects, inverse-variance"
-const sampleKey = JSON.stringify(studiesProperty.default)
+const measured = (studies: readonly Study[]) => JSON.stringify(studies.map(([, values]) => values))
+const sampleKey = measured(studiesProperty.default)
 const summary: Property<Interval | null | "sample"> = {
   type: "[pooled estimate, lower bound, upper bound], null, or sample for the built-in studies",
   default: "sample",
@@ -160,7 +161,7 @@ const summary: Property<Interval | null | "sample"> = {
 }
 
 function pooledOf(studies: readonly Study[], pooled: Interval | null | "sample") {
-  return pooled === "sample" ? (JSON.stringify(studies) === sampleKey ? samplePooled : null) : pooled
+  return pooled === "sample" ? (measured(studies) === sampleKey ? samplePooled : null) : pooled
 }
 
 const checkInterval = ([estimate, lower, upper]: Interval, field: string) => {

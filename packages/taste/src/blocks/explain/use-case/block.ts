@@ -399,8 +399,8 @@ export const useCase = defineBlock({
       props: { box: box(0, 0, width, height), sizing: fixed, layout: { mode: "none" } },
       children: [...actors, subjectLayer, ...links],
     }
-    const guide = "**Key** · Subject rectangle · Actor figure · Goal ellipse · Solid association"
-    const dashed = "Open dashed arrow  ·  «include» required  ·  «extend» optional"
+    const guide = "**Key:** Subject rectangle; Actor figure; Goal ellipse; Solid association"
+    const dashed = "Open dashed arrow: «include» required, «extend» optional"
     const conditions = hasCondition ? "\nFolded note with dashed stem marks an extension condition" : ""
     return columnFrame(
       "Use-case diagram",

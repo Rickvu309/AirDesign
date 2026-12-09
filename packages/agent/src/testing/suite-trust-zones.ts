@@ -26,7 +26,7 @@ export const trustZonesScenario: Scenario = {
   landed: (end) => {
     const all = texts(end, "trust-zones")
     return (
-      all.some((text) => /Data\s+·\s+restricted/.test(text)) &&
+      all.some((text) => /Data\s+\(restricted\)/.test(text)) &&
       all.some((text) => /denied in both directions/.test(text))
     )
   },

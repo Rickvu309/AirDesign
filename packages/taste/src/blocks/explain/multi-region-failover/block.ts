@@ -232,7 +232,7 @@ export const multiRegionFailover = defineBlock({
       },
       kit,
     )
-    const objectives = `Recovery time objective (RTO) ${rto.trim()} · Recovery point objective (RPO) ${rpo.trim()}`
+    const objectives = `Recovery time objective (RTO) ${rto.trim()}; recovery point objective (RPO) ${rpo.trim()}`
     return {
       type: "frame",
       name: "Multi-region failover",

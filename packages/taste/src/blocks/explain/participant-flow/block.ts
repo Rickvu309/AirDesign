@@ -32,7 +32,7 @@ function reasonsOf(given: string, n: number, label: string) {
 function withReasons(label: string, n: number, given: string, context: string): readonly string[] {
   const reasons = reasonsOf(given, n, context)
   const [only] = reasons
-  if (reasons.length === 1 && only !== undefined) return [`${counted(label, n)} · ${only.reason}`]
+  if (reasons.length === 1 && only !== undefined) return [`${counted(label, n)}: ${only.reason}`]
   return [counted(label, n), ...reasons.map(({ n, reason }) => counted(reason, n))]
 }
 
@@ -52,7 +52,7 @@ export const participantFlow = defineBlock({
   variants: [],
   props: {
     heading: filled("104 of 108 randomised participants were analysed"),
-    caption: text("Illustrative trial · Text reminders vs usual care · Participant counts through week 12"),
+    caption: text("Illustrative trial: text reminders vs usual care, with participant counts to week 12"),
     assessed: text("128", 'a whole count or "not recorded"'),
     exclusions: items(
       ["reason", "count"],
@@ -193,10 +193,10 @@ export const participantFlow = defineBlock({
         card(
           allocation,
           [
-            `**${name}** · ${counted("Allocated", allocated)}`,
+            `**${name}:** ${counted("Allocated", allocated)}`,
             counted("Received", received),
             ...withReasons("Did not receive", allocated - received, arm.notReceived, `who did not receive ${name}`),
-            stopped === undefined ? treatment : `${treatment} · ${String(stopped)} stopped early`,
+            stopped === undefined ? treatment : `${treatment}, ${String(stopped)} stopped early`,
           ],
           rows.allocation,
           col,

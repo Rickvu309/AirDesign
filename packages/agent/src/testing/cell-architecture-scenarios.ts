@@ -33,7 +33,7 @@ const cellArchitecture: Scenario = {
   theme: "consulting",
   script: (slide) => cellScript(slide, cells),
   landed: (end) =>
-    ["failed: database down", "Names A–M", "Route 53"].every((words) =>
+    ["failed (database down", "Names A–M", "Route 53"].every((words) =>
       looksOf(end).some(({ text }) => text.includes(words)),
     ),
   wrong: (slide) => cellScript(slide, { ...cells, failed: "" }),

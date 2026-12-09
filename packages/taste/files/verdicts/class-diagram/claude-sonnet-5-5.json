@@ -1,6 +1,6 @@
 {
   "block": "class-diagram",
-  "definition": "sha256:5e064b9cb87a8662e21dd0983d87ae707edf0ec017e99b8d41d6f6871f64dd2f",
+  "definition": "sha256:e6eceb6e3802ef608ba041fccf1a1e219017a3b8676a1a61e6829985fe7656ca",
   "checklist": "sha256:64080586f132d4dc43a9919ba5fcc41cf8841f7e5c789628a4a3ccfeacc3c28e",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:56a6ea51729b7a45593afc1b81c2c4345202b8cc18713eaded916646902747b7"
+    "house": "sha256:47aa98f806f1fceada513e052fc328a4e3c59fcf64b0c0e7de6b25dc700bd557"
   },
   "answers": {
     "house": {
       "class-diagram-scope": {
         "answer": "yes",
-        "evidence": "Four classes only (PaymentSession, PaymentMethod, Attempt, CardPayment), each with one or two members that explain how sessions own attempts."
+        "evidence": "Only four classifiers appear, PaymentSession, PaymentMethod, Attempt and CardPayment, each with one or two members that support the title 'Payment sessions own each attempt'."
       },
       "class-diagram-compartments": {
         "answer": "yes",
-        "evidence": "PaymentSession, Attempt and CardPayment show a name header, then an attributes row, then an operations row below; PaymentMethod has only name and operations."
+        "evidence": "Every box has a bold name header, then an attribute compartment such as '-total: Money', then an operations compartment such as '+start(): Attempt' below it."
       },
       "class-diagram-operation-syntax": {
         "answer": "yes",
-        "evidence": "Signatures read '+start(): Attempt', '+charge(sum: Money): Receipt' and '+finish(receipt: Receipt)' with visibility, parentheses, typed parameters and return types."
+        "evidence": "Operations read '+start(): Attempt', '+charge(sum: Money): Receipt' and '+finish(receipt: Receipt)', each with visibility, name, parentheses, typed parameter and return type where defined."
       },
       "class-diagram-typed-relationship": {
         "answer": "yes",
-        "evidence": "Composition, shared aggregation and realisation are all drawn."
+        "evidence": "The drawing has a filled-diamond composition, a hollow-diamond shared aggregation and a dashed hollow-triangle realisation."
       },
       "class-diagram-triangle": {
         "answer": "yes",
-        "evidence": "A dashed line from CardPayment ends in a hollow triangle at the «interface» PaymentMethod, the realised specification."
+        "evidence": "CardPayment connects to the «interface» PaymentMethod by a dashed line ending in a hollow triangle at PaymentMethod, the realised specification."
       },
       "class-diagram-diamond": {
         "answer": "yes",
-        "evidence": "A filled diamond sits at the PaymentSession end of the line to Attempt, and a hollow diamond at the PaymentSession end of the line to PaymentMethod."
+        "evidence": "A filled diamond sits on PaymentSession's bottom edge toward Attempt for composition, and a hollow diamond sits at PaymentSession's right edge toward PaymentMethod for shared aggregation."
       },
       "class-diagram-notation-key": {
         "answer": "yes",
-        "evidence": "The key names Shared aggregation, Composition and Realisation with sample lines, and a note explains box rows, «interface», + public and - private."
+        "evidence": "The key shows Shared aggregation, Composition and Realisation with their line samples and a note explaining box rows, «interface», + public and - private."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every box carries its own class name in bold at the top."
+        "evidence": "Each member sits inside its own class box, so '-state: Status' is clearly Attempt's attribute."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Payment sessions' and 'attempt' match PaymentSession and Attempt."
+        "evidence": "Class and member names are consistent between boxes, e.g. charge(sum: Money): Receipt appears in both PaymentMethod and CardPayment, and Receipt matches finish(receipt: Receipt)."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; the exhibit is a four-box class diagram."
+        "evidence": "No horizontal bars; the exhibit is a four-class UML diagram."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations; names are whole words like PaymentSession."
+        "evidence": "Names are full words (PaymentSession, CardToken, Receipt); no abbreviations are coined."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; the grey note below the key is about 5:1."
+        "evidence": "Near-black text on white boxes, and the grey note line is still above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark title 'Payment sessions own each attempt' is crisp on the white background above the four class boxes."
+        "evidence": "Bold near-black title 'Payment sessions own each attempt' on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5e064b9cb87a8662e21dd0983d87ae707edf0ec017e99b8d41d6f6871f64dd2f",
+      "checklist": "sha256:64080586f132d4dc43a9919ba5fcc41cf8841f7e5c789628a4a3ccfeacc3c28e",
+      "images": {
+        "house": "sha256:56a6ea51729b7a45593afc1b81c2c4345202b8cc18713eaded916646902747b7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "class-diagram-scope": {
+            "answer": "yes",
+            "evidence": "Four classes only (PaymentSession, PaymentMethod, Attempt, CardPayment), each with one or two members that explain how sessions own attempts."
+          },
+          "class-diagram-compartments": {
+            "answer": "yes",
+            "evidence": "PaymentSession, Attempt and CardPayment show a name header, then an attributes row, then an operations row below; PaymentMethod has only name and operations."
+          },
+          "class-diagram-operation-syntax": {
+            "answer": "yes",
+            "evidence": "Signatures read '+start(): Attempt', '+charge(sum: Money): Receipt' and '+finish(receipt: Receipt)' with visibility, parentheses, typed parameters and return types."
+          },
+          "class-diagram-typed-relationship": {
+            "answer": "yes",
+            "evidence": "Composition, shared aggregation and realisation are all drawn."
+          },
+          "class-diagram-triangle": {
+            "answer": "yes",
+            "evidence": "A dashed line from CardPayment ends in a hollow triangle at the «interface» PaymentMethod, the realised specification."
+          },
+          "class-diagram-diamond": {
+            "answer": "yes",
+            "evidence": "A filled diamond sits at the PaymentSession end of the line to Attempt, and a hollow diamond at the PaymentSession end of the line to PaymentMethod."
+          },
+          "class-diagram-notation-key": {
+            "answer": "yes",
+            "evidence": "The key names Shared aggregation, Composition and Realisation with sample lines, and a note explains box rows, «interface», + public and - private."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every box carries its own class name in bold at the top."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Payment sessions' and 'attempt' match PaymentSession and Attempt."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; the exhibit is a four-box class diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; names are whole words like PaymentSession."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; the grey note below the key is about 5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark title 'Payment sessions own each attempt' is crisp on the white background above the four class boxes."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "block": "test-result",
-  "definition": "sha256:d11a93a7337b8039a3b6984219b5a459d818fe471a92c6f3702324a075437adb",
+  "definition": "sha256:4183a2f8f744af83c1dc46fa00f96c980fd8d72dced1735107f9896420b44e13",
   "checklist": "sha256:eb70d4982e6435eefcf1f0844398f10b7b94d494cf5800489b2123f6a9b7857c",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:658287bd536d6746e5b544873f0269d07e88023edd824d6990a54335826e5737"
+    "house": "sha256:3bc3d164ed11db7e283d94ebbf426f60c3eedd0984909eb00443324a28f927a7"
   },
   "answers": {
     "house": {
       "test-result-01": {
         "answer": "yes",
-        "evidence": "One primary outcome, checkout completion rate, is named in the subtitle and no other metric is cited in the conclusion."
+        "evidence": "One outcome, Checkout completion rate, is named in the subtitle; the conclusion cites no other metric."
       },
       "test-result-02": {
         "answer": "yes",
-        "evidence": "Subtitle gives '4–17 May 2026' and a note says 'Ended at the planned sample size'."
+        "evidence": "Subtitle gives '4-17 May 2026' and the note says 'Ended at the planned sample size'."
       },
       "test-result-03": {
         "answer": "n/a",
-        "evidence": "No invalid-test or sample ratio mismatch flag; the slide reports a normal completed test."
+        "evidence": "No invalid-test flag; the slide shows a plain result with +2.6 percentage points."
       },
       "test-result-04": {
         "answer": "yes",
-        "evidence": "Cards are labelled 'Control' with Two-step checkout and 'Treatment' with One-step checkout, showing the change under test."
+        "evidence": "Cards labelled Control (Two-step checkout) and Treatment (One-step checkout) show the change."
       },
       "test-result-05": {
         "answer": "yes",
-        "evidence": "Shows 61.2% and 63.8%, a difference of '+2.6 percentage points', and a 95% confidence interval of +1.2 to +4.0 on a range plot."
+        "evidence": "Control 61.2%, Treatment 63.8%, difference '+2.6 percentage points' with a 95% confidence interval from +1.2 to +4.0."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Version cards, 'Treatment vs control' and the '95% confidence interval' label each say what the figure is."
+        "evidence": "Labels Control, Treatment, 'Treatment vs control' and '95% confidence interval' sit by their numbers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'completion' matches the subtitle 'Checkout completion rate' and versions are named Control and Treatment throughout."
+        "evidence": "'Checkout completion', 'one-step checkout' and 'confidence interval' used consistently."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; there are two value cards and an interval plot."
+        "evidence": "No horizontal bars: the exhibit is two grey Control and Treatment cards plus a single confidence-interval whisker on a +1 to +4 scale."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on pale grey cards and grey labels on white at about 5:1."
+        "evidence": "Mid-grey labels on pale grey cards and white, above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline 'One-step checkout lifted completion' is bold near-black, and the subtitle with US mobile store and dates is mid-grey, both on white."
+        "evidence": "'One-step checkout lifted completion' is near-black bold on white; the dates subtitle is mid-grey, above 4.5:1."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Large 61.2% and 63.8% in near-black on pale grey; '+2.6 percentage points' in dark green on white."
+        "evidence": "Large near-black 61.2% and 63.8% on light grey; dark green +2.6 on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d11a93a7337b8039a3b6984219b5a459d818fe471a92c6f3702324a075437adb",
+      "checklist": "sha256:eb70d4982e6435eefcf1f0844398f10b7b94d494cf5800489b2123f6a9b7857c",
+      "images": {
+        "house": "sha256:658287bd536d6746e5b544873f0269d07e88023edd824d6990a54335826e5737"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "test-result-01": {
+            "answer": "yes",
+            "evidence": "One primary outcome, checkout completion rate, is named in the subtitle and no other metric is cited in the conclusion."
+          },
+          "test-result-02": {
+            "answer": "yes",
+            "evidence": "Subtitle gives '4–17 May 2026' and a note says 'Ended at the planned sample size'."
+          },
+          "test-result-03": {
+            "answer": "n/a",
+            "evidence": "No invalid-test or sample ratio mismatch flag; the slide reports a normal completed test."
+          },
+          "test-result-04": {
+            "answer": "yes",
+            "evidence": "Cards are labelled 'Control' with Two-step checkout and 'Treatment' with One-step checkout, showing the change under test."
+          },
+          "test-result-05": {
+            "answer": "yes",
+            "evidence": "Shows 61.2% and 63.8%, a difference of '+2.6 percentage points', and a 95% confidence interval of +1.2 to +4.0 on a range plot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Version cards, 'Treatment vs control' and the '95% confidence interval' label each say what the figure is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'completion' matches the subtitle 'Checkout completion rate' and versions are named Control and Treatment throughout."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; there are two value cards and an interval plot."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey cards and grey labels on white at about 5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline 'One-step checkout lifted completion' is bold near-black, and the subtitle with US mobile store and dates is mid-grey, both on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Large 61.2% and 63.8% in near-black on pale grey; '+2.6 percentage points' in dark green on white."
+          }
+        }
+      }
+    }
+  ]
 }

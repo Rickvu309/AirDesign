@@ -92,7 +92,7 @@ export const headToHead = defineBlock({
   minimum: { w: "{sizing.headToHead.minimum.w}", h: "{sizing.headToHead.minimum.h}" },
   props: {
     title: text("Cedar delivers faster and has a higher renewal rate", titleMeaning),
-    subtitle: text("UK parcel delivery, claims and contract renewals · Q2 2026", subtitleMeaning),
+    subtitle: text("UK parcel delivery, claims and contract renewals in Q2 2026", subtitleMeaning),
     rivals: names(
       ["Cedar Parcel", "Moorland Freight"],
       { min: 1, max: gridMost.columns },

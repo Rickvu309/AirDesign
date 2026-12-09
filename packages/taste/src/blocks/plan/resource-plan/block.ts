@@ -17,7 +17,7 @@ import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/
 
 const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })
 const advice = "Split the plan along dates, or roll up categories with the same unit."
-const missing = "—"
+const missing = "TBD"
 const over = "↑"
 const sum = (values: readonly (number | null)[]): number | null =>
   values.some((value) => value === null) ? null : values.reduce<number>((total, value) => total + (value ?? 0), 0)
@@ -160,7 +160,7 @@ export const resourcePlan = defineBlock({
         ...(title.trim() === "" ? [] : [kit.part("label", { name: "Title", text: `**${title}**`, size: "regular" })]),
         ...ruledRows(kit, {
           header: [
-            kit.part("cell", { name: "Unit", text: `Resource · ${unit}`, role: "head" }),
+            kit.part("cell", { name: "Unit", text: `Resource (${unit})`, role: "head" }),
             ...periods.map((period, col) =>
               kit.part("cell", { name: `Period: ${dates[col]}`, text: period, role: "head", align: "end" }),
             ),

@@ -1,6 +1,6 @@
 {
   "block": "medical-image-panel",
-  "definition": "sha256:bd3fa2d4dc404be8b095b16eb0e5ec9c8bb24e819e025b34a9d1ee369edc9231",
+  "definition": "sha256:e96fbeae5db2313ce35050790aa2b88cfcbc5b676507e3a100d05f24eefdddba",
   "checklist": "sha256:86b1b756dfb956a8e42578038419b30b67b330299121be5a42eaee6acc22b4da",
   "judge": {
     "vendor": "anthropic",
@@ -8,42 +8,88 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:7f190063b7e2a3c9cd6034ab2790fa7e56e6e946ab4486f4e84dcf8b0501261b"
+    "house": "sha256:d6b8b17681bd51a15b08537947c9369917f37692ad86df34c9a0bb71ff6b4d02"
   },
   "answers": {
     "house": {
       "medical-image-panel-finding": {
         "answer": "yes",
-        "evidence": "The caption says the lower left orbital rim and both upper ear canal edges define the Frankfurt plane, and that the arrows point to the red landmarks."
+        "evidence": "Caption says the lower left orbital rim and both upper ear canal edges define the Frankfurt plane and that arrows point to the red landmarks, matching the title."
       },
       "medical-image-panel-views": {
         "answer": "yes",
-        "evidence": "It states 'All views · Computed tomography', 'a Left oblique · Three-dimensional bone rendering' and 'b Axial · 1 mm slice thickness, bone window'."
+        "evidence": "Caption gives 'All views: Computed tomography', 'a Left oblique. Three-dimensional bone rendering', 'b Axial. 1 mm slice thickness, bone window'; no contrast phase applies."
       },
       "medical-image-panel-caption-map": {
         "answer": "yes",
-        "evidence": "Dark circles carry a and b above the images, and the caption lines start with bold a and b."
+        "evidence": "Dark circles 'a' and 'b' sit above the two images and caption lines start with bold a and b."
       },
       "medical-image-panel-marks": {
         "answer": "yes",
-        "evidence": "White arrows with dark outlines point at red dots on both images, and the caption says 'Arrows point to the red landmarks'."
+        "evidence": "White arrows with dark outlines point at small red dots on both images and stay visible on the skull and the black CT background; caption says arrows point to the red landmarks."
       },
       "medical-image-panel-scale": {
         "answer": "yes",
-        "evidence": "Panel b has a white bar labelled '30 mm' at top left, and the note says 'Scale shown for b'."
+        "evidence": "Panel b has a white bar labelled '30 mm' at top left, and the caption says 'Scale shown for b'; panel a is a 3D rendering."
       },
       "medical-image-panel-laterality": {
         "answer": "yes",
-        "evidence": "An 'L' badge sits on image a and an 'R' badge on image b, and the caption says 'Left oblique'."
+        "evidence": "Corner side markers L on image a and R on image b, and the caption names 'Left oblique'."
       },
       "medical-image-panel-identifiers": {
         "answer": "yes",
-        "evidence": "The skull rendering and the axial slice carry no names, dates, institution or vendor logos."
+        "evidence": "Neither image shows a patient name, institution or vendor logo; only L, R, the scale and arrows appear."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold headline 'Three landmarks define the Frankfurt plane' is near-black on white."
+        "evidence": "The title 'Three landmarks define the Frankfurt plane' is bold near-black above the images on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bd3fa2d4dc404be8b095b16eb0e5ec9c8bb24e819e025b34a9d1ee369edc9231",
+      "checklist": "sha256:86b1b756dfb956a8e42578038419b30b67b330299121be5a42eaee6acc22b4da",
+      "images": {
+        "house": "sha256:7f190063b7e2a3c9cd6034ab2790fa7e56e6e946ab4486f4e84dcf8b0501261b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "medical-image-panel-finding": {
+            "answer": "yes",
+            "evidence": "The caption says the lower left orbital rim and both upper ear canal edges define the Frankfurt plane, and that the arrows point to the red landmarks."
+          },
+          "medical-image-panel-views": {
+            "answer": "yes",
+            "evidence": "It states 'All views · Computed tomography', 'a Left oblique · Three-dimensional bone rendering' and 'b Axial · 1 mm slice thickness, bone window'."
+          },
+          "medical-image-panel-caption-map": {
+            "answer": "yes",
+            "evidence": "Dark circles carry a and b above the images, and the caption lines start with bold a and b."
+          },
+          "medical-image-panel-marks": {
+            "answer": "yes",
+            "evidence": "White arrows with dark outlines point at red dots on both images, and the caption says 'Arrows point to the red landmarks'."
+          },
+          "medical-image-panel-scale": {
+            "answer": "yes",
+            "evidence": "Panel b has a white bar labelled '30 mm' at top left, and the note says 'Scale shown for b'."
+          },
+          "medical-image-panel-laterality": {
+            "answer": "yes",
+            "evidence": "An 'L' badge sits on image a and an 'R' badge on image b, and the caption says 'Left oblique'."
+          },
+          "medical-image-panel-identifiers": {
+            "answer": "yes",
+            "evidence": "The skull rendering and the axial slice carry no names, dates, institution or vendor logos."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold headline 'Three landmarks define the Frankfurt plane' is near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }

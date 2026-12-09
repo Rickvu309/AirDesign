@@ -17,7 +17,7 @@ const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>
 
 const unconfirmed = "To be confirmed"
-const betweenSlots = " · "
+const betweenSlots = ", "
 const grouping = "Group the topics into three to five sections and list the sub-topics on each section divider."
 const topicLine = filled("")
 const detailText = text("")

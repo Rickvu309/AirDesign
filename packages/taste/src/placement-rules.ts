@@ -1,12 +1,14 @@
 import { colorVariable, numberVariable, type PlacementRules } from "@airdesign/doom"
 
 import core from "../files/variables/core.json" with { type: "json" }
+import { olderDrawing } from "./older-drawing.js"
 import { restyledBlocks } from "./restyled-blocks.js"
 import { variablesOf } from "./variables/index.js"
 
 export const placementRules: PlacementRules = {
   variables: variablesOf,
   restyle: restyledBlocks,
+  olderDrawing,
   defaults: (theme, size, values) => {
     const variables = variablesOf(theme, size, values)
     const number = (name: string) => numberVariable(variables, name)

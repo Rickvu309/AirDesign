@@ -112,7 +112,7 @@ export function tenancyOf(elements: readonly Resource[]): Tenancy {
     if (shares.every((owners) => owners.length > 1)) return "pooled"
     return shares.every((owners) => owners.length === 1) ? "siloed" : "bridged"
   }
-  const headingOf = (tier: string) => (whole(tier) ? `${tier} · pooled` : `${tier} · ${statusOf(tier)}`)
+  const headingOf = (tier: string) => (whole(tier) ? `${tier} (pooled)` : `${tier} (${statusOf(tier)})`)
   const heading = new Map([[first, first], ...tiers.map((tier) => [tier, headingOf(tier)] as const)])
   const parts = elements.map(({ name, layer, type, technology, icon = "", does = "" }): ZonePart => {
     const owners = ownersOf.get(name.trim()) ?? []
@@ -208,7 +208,7 @@ export const tenancyModel = defineBlock({
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         child,
         keyOf(
-          parts.some(({ layer }) => layer.endsWith("· bridged")),
+          parts.some(({ layer }) => layer.endsWith("(bridged)")),
           kit,
         ),
       ],

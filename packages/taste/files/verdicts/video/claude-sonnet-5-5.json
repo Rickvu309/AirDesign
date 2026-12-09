@@ -1,6 +1,6 @@
 {
   "block": "video",
-  "definition": "sha256:8e290fe4dfae765949d9479a75d3b3bd6059bcbfc56684684d6fb350825edb15",
+  "definition": "sha256:20228ab7e42152bc10b19153e0b0b0cfb15d0f9b5d9f93dcc85162005c57fe55",
   "checklist": "sha256:79aeeceb664dd6045167ea1d255901b2d7631b6a5e1b8229def4e860f159f151",
   "judge": {
     "vendor": "anthropic",
@@ -8,34 +8,72 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ed8a708344c8778b6df9789e00ec3fad92ec386622cdbd1d164b6ed53ac2a1a5"
+    "house": "sha256:f1f583209db41b745082e945bee72b39ce6c7e943fddd999a77c9a04a9bbdcb6"
   },
   "answers": {
     "house": {
       "video-titled": {
         "answer": "yes",
-        "evidence": "Live text below the frame reads 'NASA's recap of the Artemis II launch, from the crew walkout to liftoff, with English captions · 2:06'."
+        "evidence": "Live caption under the frame: 'NASA's recap of the Artemis II launch, from the crew walkout to liftoff, with English captions (2:06)'."
       },
       "video-holds-without-playing": {
         "answer": "yes",
-        "evidence": "The caption gives the subject and the 2:06 length, and the poster frame shows the four crew in orange suits."
+        "evidence": "Caption, a poster of four crew in orange suits and the 2:06 length are all visible."
       },
       "video-poster-is-evidence": {
         "answer": "yes",
-        "evidence": "The poster is a real frame of the four astronauts walking out in orange suits, not black or a title card."
+        "evidence": "Poster shows the four Artemis II astronauts walking out in orange flight suits, not a blank or title card."
       },
       "video-one-play-mark": {
         "answer": "yes",
-        "evidence": "A single dark round play button sits at the frame centre, between the two middle astronauts' torsos and clear of every face."
+        "evidence": "One dark circular play button at frame centre between astronauts 2 and 3, clear of faces."
       },
       "video-own-aspect": {
         "answer": "yes",
-        "evidence": "The frame is about 1440 by 810 px, which is 16:9, and the people look undistorted."
+        "evidence": "Frame is about 1440 by 810 pixels, 16:9, with natural proportions."
       },
       "video-captioned": {
         "answer": "yes",
-        "evidence": "The caption says 'with English captions'."
+        "evidence": "Caption states 'with English captions'."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e290fe4dfae765949d9479a75d3b3bd6059bcbfc56684684d6fb350825edb15",
+      "checklist": "sha256:79aeeceb664dd6045167ea1d255901b2d7631b6a5e1b8229def4e860f159f151",
+      "images": {
+        "house": "sha256:ed8a708344c8778b6df9789e00ec3fad92ec386622cdbd1d164b6ed53ac2a1a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "video-titled": {
+            "answer": "yes",
+            "evidence": "Live text below the frame reads 'NASA's recap of the Artemis II launch, from the crew walkout to liftoff, with English captions · 2:06'."
+          },
+          "video-holds-without-playing": {
+            "answer": "yes",
+            "evidence": "The caption gives the subject and the 2:06 length, and the poster frame shows the four crew in orange suits."
+          },
+          "video-poster-is-evidence": {
+            "answer": "yes",
+            "evidence": "The poster is a real frame of the four astronauts walking out in orange suits, not black or a title card."
+          },
+          "video-one-play-mark": {
+            "answer": "yes",
+            "evidence": "A single dark round play button sits at the frame centre, between the two middle astronauts' torsos and clear of every face."
+          },
+          "video-own-aspect": {
+            "answer": "yes",
+            "evidence": "The frame is about 1440 by 810 px, which is 16:9, and the people look undistorted."
+          },
+          "video-captioned": {
+            "answer": "yes",
+            "evidence": "The caption says 'with English captions'."
+          }
+        }
+      }
+    }
+  ]
 }

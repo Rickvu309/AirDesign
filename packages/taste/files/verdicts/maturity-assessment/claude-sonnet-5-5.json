@@ -1,6 +1,6 @@
 {
   "block": "maturity-assessment",
-  "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+  "definition": "sha256:31f54ce1caadabb19ee7946d90ec6092d2234431b6f24adca4081b2370ec7305",
   "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
   "judge": {
     "vendor": "anthropic",
@@ -8,46 +8,96 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+    "house": "sha256:9a4bde20a0a3747e1ddbc486baedbe6dfaab1aa7e076671cbd3438fea6928792"
   },
   "answers": {
     "house": {
       "maturity-assessment-01": {
         "answer": "yes",
-        "evidence": "Each of seven rows carries a grey Current tag and a blue Target tag on the same row (e.g. Release checks Current at 1, Target at 4)."
+        "evidence": "Each row, such as Release checks, has a grey Current tag and a blue Target tag on the same line, so the gap reads across."
       },
       "maturity-assessment-02": {
         "answer": "yes",
-        "evidence": "One five-step ladder 1 Ad hoc to 5 Adaptive is named once in the header and every row places tags in those columns."
+        "evidence": "One ladder heads all rows: 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive, named once in order."
       },
       "maturity-assessment-03": {
         "answer": "yes",
-        "evidence": "Words and fills distinguish them: grey 'Current', blue 'Target', and a single blue 'Both' tag for Service ownership where they coincide."
+        "evidence": "Tags use the words Current, Target and Both, with grey fill for Current and blue for Target; Service ownership shows 'Both' where they coincide."
       },
       "maturity-assessment-04": {
         "answer": "yes",
-        "evidence": "Levels are placed as labelled tags in columns with no bar lengths or numeric gap figures, so ordinal steps are not shown as measured quantities."
+        "evidence": "Levels are shown as tags in named columns with no bars, scores or gap numbers, so no measured difference is implied."
       },
       "maturity-assessment-05": {
         "answer": "yes",
-        "evidence": "Header names the 'Platform operations maturity model' and the footnote reads 'Q3 2026 assessment · Q1 2027 targets'."
+        "evidence": "Corner label says 'Platform operations maturity model' and the note gives 'Q3 2026 assessment and Q1 2027 targets'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold area names at left and level names above columns make each tag's area and level clear."
+        "evidence": "Bold row names such as Access reviews and Capacity planning, and level headings 1 to 5, name what each tag locates."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Tags use the words Current and Target, matching the footnote's 'current and target'."
+        "evidence": "Title 'farthest to go' and note 'current and target' match the tag words Current and Target."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; positions are shown as tags in ladder columns."
+        "evidence": "No horizontal bars: tags placed in columns of a table with left-aligned row names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White bold text on saturated blue Target tags, dark grey on light grey Current tags, and black row names on white."
+        "evidence": "Near-black row names on white, white text on strong blue tags, and dark grey on pale grey Current tags."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+      "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+      "images": {
+        "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "maturity-assessment-01": {
+            "answer": "yes",
+            "evidence": "Each of seven rows carries a grey Current tag and a blue Target tag on the same row (e.g. Release checks Current at 1, Target at 4)."
+          },
+          "maturity-assessment-02": {
+            "answer": "yes",
+            "evidence": "One five-step ladder 1 Ad hoc to 5 Adaptive is named once in the header and every row places tags in those columns."
+          },
+          "maturity-assessment-03": {
+            "answer": "yes",
+            "evidence": "Words and fills distinguish them: grey 'Current', blue 'Target', and a single blue 'Both' tag for Service ownership where they coincide."
+          },
+          "maturity-assessment-04": {
+            "answer": "yes",
+            "evidence": "Levels are placed as labelled tags in columns with no bar lengths or numeric gap figures, so ordinal steps are not shown as measured quantities."
+          },
+          "maturity-assessment-05": {
+            "answer": "yes",
+            "evidence": "Header names the 'Platform operations maturity model' and the footnote reads 'Q3 2026 assessment · Q1 2027 targets'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold area names at left and level names above columns make each tag's area and level clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Tags use the words Current and Target, matching the footnote's 'current and target'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; positions are shown as tags in ladder columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold text on saturated blue Target tags, dark grey on light grey Current tags, and black row names on white."
+          }
+        }
+      }
+    }
+  ]
 }

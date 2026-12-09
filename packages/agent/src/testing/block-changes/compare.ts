@@ -14,7 +14,7 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
   "gap-analysis": { better: "higher" },
   "head-to-head": { focus: "Renewals (%, higher)" },
   "maturity-assessment": {
-    period: "Q4 2026 assessment · Q1 2027 targets",
+    period: "Q4 2026 assessment and Q1 2027 targets",
   },
   "peer-strip": {
     benchmark: 94,
@@ -39,5 +39,5 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
     ],
     focus: "Do now",
   },
-  "vendor-shortlist": { subtitle: "UK payroll pilot · June 2026 · Accuracy and recovery" },
+  "vendor-shortlist": { subtitle: "UK payroll pilot, June 2026: accuracy and recovery" },
 }

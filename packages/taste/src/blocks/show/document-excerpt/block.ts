@@ -63,7 +63,7 @@ export const documentExcerpt = defineBlock({
     picture: picture(),
     aspect: aspect(1020 / 1722),
     title: text("Article I establishes Congress and sets eligibility"),
-    locator: filled("U.S. Constitution · Senate Manual p. 569"),
+    locator: filled("U.S. Constitution, Senate Manual p. 569"),
     passages: list(
       passage,
       [

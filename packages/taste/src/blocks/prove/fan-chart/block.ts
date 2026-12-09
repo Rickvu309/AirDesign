@@ -288,7 +288,10 @@ export const fanChart = defineBlock({
       { title, subtitle, source },
       plot,
       kit,
-      [centreNote, "Outcomes can fall outside the 90% prediction band", note].filter((line) => line !== "").join(" · "),
+      [centreNote, "Outcomes can fall outside the 90% prediction band", note]
+        .filter((line) => line !== "")
+        .map((line) => line.replace(/\.$/u, ""))
+        .join(". "),
       key,
     )
   },

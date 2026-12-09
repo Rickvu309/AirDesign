@@ -319,7 +319,7 @@ export const causalLoop = defineBlock({
         ),
         kit.part("label", {
           name: "Feedback key",
-          text: "**R** reinforcing loop · **B** balancing loop\n**+** same direction · **−** opposite direction",
+          text: "**R** reinforcing loop, **B** balancing loop\n**+** same direction, **−** opposite direction",
           size: "caption",
           align: "center",
           emphasis: "muted",

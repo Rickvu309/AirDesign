@@ -115,11 +115,11 @@ export function wordRoom(kit: Kit, parts: readonly MeshElement[], sizes: Sizes) 
       const side = iconSide(kit, props)
       const words = labelledCaption(kindOf(props))
         .split("\n")
-        .flatMap((line) => {
+        .flatMap((line, at) => {
           const bold = line.startsWith("**")
           return line
             .replaceAll("**", "")
-            .split(" ")
+            .split(at === 0 ? /,? /u : " ")
             .map((word) => (bold ? `**${word}**` : word))
         })
       const widest = Math.max(...words.map((word) => kit.labelSize(word, "caption").w))
@@ -132,7 +132,7 @@ export function heightOf(props: Readonly<Record<string, string>>, width: number,
   if (plain(props))
     return Math.ceil(kit.labelSize(props.text!, "caption", width - 2 * sizes.textInset).h + 2 * sizes.textInset)
   const side = iconSide(kit, props)
-  const room = cardRoom(kit, width, side.icon + side.gap, sizes.textInset)
+  const room = { ...cardRoom(kit, width, side.icon + side.gap, sizes.textInset), slack: 0 }
   return Math.ceil(besideHeight(labelledCaption(kindOf(props), room), width, { inset: sizes.textInset, ...side }, kit))
 }
 
@@ -158,7 +158,10 @@ function cardNode(
     ? { text: props.text!, type: "", technology: "", does: "" }
     : {
         text: props.text!,
-        ...labelledWords(kindOf(props), cardRoom(kit, w, side.icon + side.gap, kit.number("{part.node.inset.detail}"))),
+        ...labelledWords(kindOf(props), {
+          ...cardRoom(kit, w, side.icon + side.gap, kit.number("{part.node.inset.detail}")),
+          slack: 0,
+        }),
       }
   const node = fixedText(
     kit.part(

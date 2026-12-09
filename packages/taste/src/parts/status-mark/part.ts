@@ -65,7 +65,7 @@ export const statusMark = definePart({
       faded: "{part.status-mark.rating.faded}",
     },
     ratingValues: { positive: ratingLevels, caution: ratingLevels / 2, negative: 0 },
-    unknown: { text: "—", look: { style: "label", hug: true } },
+    unknown: { text: "?", look: { style: "label", hug: true } },
     length: "{part.status-mark.length}",
     weight: "{part.status-mark.weight}",
     arm: "{part.status-mark.arm}",

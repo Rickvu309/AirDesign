@@ -161,7 +161,7 @@ export const serviceMesh = defineBlock({
       min: limits.path,
       max: limits.path,
     }),
-    security: text("Mutual Transport Layer Security (mTLS) between proxies · xDS (discovery service) config"),
+    security: text("Mutual Transport Layer Security (mTLS) between proxies, with xDS (discovery service) config"),
   },
   variants: [],
   spacing: { "gap.group": "{space.100}", "gap.related": "{space.050}" },

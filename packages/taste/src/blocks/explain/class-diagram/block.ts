@@ -196,7 +196,7 @@ function key(kit: Kit, kinds: readonly Relation[], aliases: string, visibility: 
       { sizing: fill, gap: "{space.250}", padding: flat, align: "center-left", wrap: true },
       entries,
     ),
-    kit.part("label", { name: "Classifier key", text: visibility.join(" · "), size: "caption", emphasis: "muted" }),
+    kit.part("label", { name: "Classifier key", text: visibility.join("; "), size: "caption", emphasis: "muted" }),
     ...(aliases.trim() === ""
       ? []
       : [kit.part("label", { name: "Type aliases", text: aliases.trim(), size: "caption" })]),

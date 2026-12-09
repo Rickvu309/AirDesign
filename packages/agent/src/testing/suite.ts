@@ -574,7 +574,7 @@ function boardAttempt(withChart: boolean): Attempt {
       [
         { op: "update", target: `${one}`, text: "Q3 board update" },
         title(two, "Results at a glance"),
-        { op: "insert", kind: "text", parent: two, name: "Results", text: "Revenue $4.2M · Margin 31%" },
+        { op: "insert", kind: "text", parent: two, name: "Results", text: "Revenue $4.2M, margin 31%" },
         { op: "insert", kind: "shape", parent: two, name: "Decision", text: "Approve the budget" },
         title(three, "Revenue ran ahead of plan"),
         ...(withChart ? chart(three) : []),

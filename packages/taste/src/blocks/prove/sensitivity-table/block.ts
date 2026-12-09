@@ -40,7 +40,10 @@ export const sensitivityTable = defineBlock({
   }),
   props: {
     title: text("Northwind’s base case is $39.20 a share, falling to $36.18 at an 8.5% discount rate", titleMeaning),
-    subtitle: filled("Equity value per share, US$ · Northwind Tools · 2025 year-end valuation", subtitleMeaning),
+    subtitle: filled(
+      "Equity value per share (US$) for Northwind Tools at the 2025 year-end valuation",
+      subtitleMeaning,
+    ),
     rowAssumption: filled("Discount rate, %", "the assumption down the rows, including its unit"),
     columnAssumption: filled("Perpetuity growth rate, %", "the assumption across the columns, including its unit"),
     rowValues: list(assumption, [7, 7.5, 8, 8.5, 9], rules.most, axisMeaning),

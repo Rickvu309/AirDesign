@@ -173,6 +173,8 @@ if (stampable([], false)) throw new Error("a check that stopped early must not s
 if (!namesIn("source").includes("doom-never-knows")) throw new Error("the source part must run doom-never-knows")
 if (!stepsWhen(true).includes("doom-never-knows")) throw new Error("ci must run doom-never-knows")
 if (warns("doom-never-knows")) throw new Error("doom-never-knows blocks from the start")
+if (!everyStep.includes("banned-marks") || warns("banned-marks"))
+  throw new Error("banned-marks blocks: the owner bans the marks, and a warning is only a request")
 
 const warningSteps = [
   "conflict-markers",

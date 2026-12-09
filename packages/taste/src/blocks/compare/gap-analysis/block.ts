@@ -36,7 +36,7 @@ export const gapAnalysis = defineBlock({
   }),
   props: {
     title: text("Harbor needs to cut wait time by 14 minutes", titleMeaning),
-    subtitle: text("Median dispatch wait (min) by depot, April 2026 · Illustrative", subtitleMeaning),
+    subtitle: text("Median dispatch wait (min) by depot, April 2026 (illustrative)", subtitleMeaning),
     rows: {
       ...targetRows([
         ["Harbor", 39, 25],
@@ -136,10 +136,10 @@ export const gapAnalysis = defineBlock({
             name: `Gap: ${key}`,
             text:
               gap === null
-                ? "Not comparable"
+                ? "Not available"
                 : gap === 0
-                  ? `Met · ${printed(0)}`
-                  : `${ahead ? "Ahead" : "Shortfall"} · ${printed(Math.abs(gap))}`,
+                  ? "Met"
+                  : `${ahead ? "Ahead by" : "Shortfall of"} ${printed(Math.abs(gap))}`,
             emphasis: gap === null ? "muted" : "default",
             weight: gap === null ? "regular" : "bold",
             side: "right",
@@ -157,7 +157,7 @@ export const gapAnalysis = defineBlock({
       columnFrame("Gap exhibit", { sizing: { w: "fill", h: "fill" }, gap: "{space.050}" }, [
         kit.part("label", {
           name: "Direction and missing key",
-          text: `${better === "lower" ? "Lower" : "Higher"} is better${values.includes(null) ? " · x = not available" : ""}`,
+          text: `${better === "lower" ? "Lower" : "Higher"} is better${values.includes(null) ? "; x = not available" : ""}`,
           size: "caption",
           emphasis: "muted",
           fit: "hug",

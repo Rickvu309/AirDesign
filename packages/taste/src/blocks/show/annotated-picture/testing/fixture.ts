@@ -11,7 +11,7 @@ export const annotatedPicture = {
       { text: "Middle wheel", x: 1160 / 1440, y: 907.5 / 1354 },
       { text: "Atsah sample tube", x: 279 / 1440, y: 1259.5 / 1354 },
     ],
-    caption: "Three Forks · NASA/JPL-Caltech/MSSS",
+    caption: "Three Forks (NASA/JPL-Caltech/MSSS)",
   },
   parts: ["picture-mask", "callout", "leader-line", "marker-number"],
 } satisfies Fixture

@@ -129,7 +129,7 @@ describe("component-view signature", () => {
       ...sample,
       zones: [{ ...sample.zones[0]!, does: "Reads and writes statements" }],
     }))()
-    expect(JSON.stringify(drawing)).toContain('"chars":"CONTAINER · SPRING BOOT\\nReads and writes statements"')
+    expect(JSON.stringify(drawing)).toContain('"chars":"CONTAINER, SPRING BOOT\\nReads and writes statements"')
   })
 
   it("sends a whole system with no opened container to container-view", () => {
@@ -270,7 +270,7 @@ describe("component-view key", () => {
       for (const room of [undefined, { w: wider, h: size.h }]) {
         const { chars, starts } = keyOf(props, size, theme, room)
         for (const start of starts.slice(1))
-          expect(chars.slice(Math.max(0, start - 2), start), chars).toMatch(/^(· |.\n)$/u)
+          expect(chars.slice(Math.max(0, start - 2), start), chars).toMatch(/^(; |.\n)$/u)
       }
     }
   })

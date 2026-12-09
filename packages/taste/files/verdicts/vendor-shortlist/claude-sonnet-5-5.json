@@ -1,6 +1,6 @@
 {
   "block": "vendor-shortlist",
-  "definition": "sha256:2fa205432257eeab6df27d4158479632ae5136aa2133805b5b2ff5d334f8d174",
+  "definition": "sha256:a4d77bd6706788f4193143e96e8ca2025ee3fc1715ece5d719c739cbba3519a1",
   "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
   "judge": {
     "vendor": "anthropic",
@@ -8,105 +8,105 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:1c533e8790d03ff4ceb639e5cd6ebe92676a6bf8a6e2603f8969745deeb9ae9c"
+    "house": "sha256:0a39781f1f0627b1e7cf9850222fcea15f59d58817a712185bc6049f78fdff43"
   },
   "answers": {
     "house": {
       "vendor-shortlist-01": {
         "answer": "yes",
-        "evidence": "The subtitle names the shared criteria 'Accuracy and recovery', and both cards cite accuracy (500 or 498 matches) and recovery (18 or 51 minutes)."
+        "evidence": "Both cards use Strengths and Concerns on accuracy and recovery, per the subtitle."
       },
       "vendor-shortlist-02": {
         "answer": "yes",
-        "evidence": "Each score sits directly above its card's Strengths and Concerns, e.g. '4 / 4' above Fenwick's findings."
+        "evidence": "Score under each name, e.g. Fenwick '4 / 4', sits directly above its supporting bullets."
       },
       "vendor-shortlist-03": {
         "answer": "yes",
-        "evidence": "Cards end with 'Preferred for pilot' and 'Reserve finalist', stating the stage of selection."
+        "evidence": "Closing lines read 'Preferred for pilot' and 'Reserve finalist', with title saying the panel recommends Fenwick for the pilot."
       },
       "vendor-shortlist-04": {
         "answer": "yes",
-        "evidence": "Both cards have Strengths then Concerns, each with two bullets, in identical slots."
+        "evidence": "Each card has a Strengths block then a Concerns block, two bullets each, in identical positions."
       },
       "vendor-shortlist-05": {
         "answer": "yes",
-        "evidence": "Scores 4 / 4 and 2 / 4 use one scale, named in the subtitle as '0–4 overall'."
+        "evidence": "Scores 4 / 4 and 2 / 4 use one scale; subtitle says 'scored 0-4 overall'."
       },
       "vendor-shortlist-06": {
         "answer": "yes",
-        "evidence": "Preferred Fenwick Payroll is first, on the left, and reserve Marsh Payroll second."
+        "evidence": "Fenwick, 4/4 and preferred, is on the left; Marsh, 2/4 reserve, is on the right."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black vendor names on pale grey cards and the title on white."
+        "evidence": "'The panel recommends Fenwick for the payroll pilot' is near-black bold on white; the 0-4 scoring subtitle is grey, above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Vendor names head each card, and score and section headings identify what each item is."
+        "evidence": "Vendor names head each card; Strengths and Concerns headings sit above their bullets."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title 'recommends Fenwick' matches the 'Preferred for pilot' label; 'recovery' recurs in the subtitle and bullets."
+        "evidence": "'Recovery' and 'payslips' are used consistently with the subtitle."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; the exhibit is two vendor cards."
+        "evidence": "No horizontal bars: the exhibit is two grey text cards, Fenwick Payroll and Marsh Payroll, with score dots and bullet lists."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale grey cards; grey subtitle is dark enough on white."
+        "evidence": "Near-black bold headings on light grey cards."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets are noun phrases such as '500 matches in 500 payslips', 'One recovery region', 'Manual backup verification'."
+        "evidence": "Bullets are short noun phrases such as '500 matches in 500 payslips', 'Recovery in 18 minutes'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered list: Strengths and Concerns hold dot bullets such as 'Two recovery regions', not a ranked sequence."
+        "evidence": "No ordered list: the Strengths and Concerns bullets on each card are unranked, e.g. '500 matches in 500 payslips' and 'One recovery region'."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Findings under Strengths and Concerns use round bullets."
+        "evidence": "Items use small round bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list is introduced by a Strengths or Concerns heading."
+        "evidence": "Bold headings 'Strengths' and 'Concerns' introduce each list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullets stop on their last word, e.g. 'Recovery in 51 minutes' and 'Manual backup verification'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The plus and exclamation icons sit on the Strengths and Concerns headings, while the list items themselves use plain dots."
+        "evidence": "Each bullet, such as 'Recovery in 51 minutes' or 'Manual backup verification', ends bare with no semicolon, comma or conjunction."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bullet text on pale grey cards."
+        "evidence": "Near-black bullet text on light grey."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "Each status label appears once, with different wording on each card, so no status tag repeats."
+        "evidence": "No repeated status tag; each card shows a different status line."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Icons are used meaningfully: a green plus-circle marks each Strengths heading and an amber exclamation-circle marks each Concerns heading, identical in both cards; the score dot changes from fully filled (4 / 4 Fenwick) to half filled (2 / 4 Marsh) to match the score."
       },
       "tag-short": {
-        "answer": "yes",
-        "evidence": "Status labels 'Preferred for pilot' (19 characters, three words) and 'Reserve finalist' (16 characters, two words) at the foot of each card."
+        "answer": "n/a",
+        "evidence": "No tags: the cards carry only a plain bold text line at the bottom ('Preferred for pilot', 'Reserve finalist') on the grey card fill, with no pill, chip or fill of its own."
       },
       "tag-one-line": {
-        "answer": "yes",
-        "evidence": "'Preferred for pilot' and 'Reserve finalist' each sit on a single line at the bottom of their cards with no wrapping."
+        "answer": "n/a",
+        "evidence": "No tags: 'Preferred for pilot' and 'Reserve finalist' are unboxed bold footer text on the grey card, not chips; the cards also show 4 / 4 and 2 / 4 scores with icons."
       },
       "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Preferred for pilot' and 'Reserve finalist' use descriptive status wording (preferred, reserve) rather than bare labels or numbers."
+        "answer": "n/a",
+        "evidence": "No status tags: the verdict lines 'Preferred for pilot' and 'Reserve finalist' are plain bold text under the Concerns lists, with no coloured badge or chip around them."
       },
       "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning is carried entirely by the bold text 'Preferred for pilot' versus 'Reserve finalist'; neither has a colour fill that the meaning depends on."
+        "answer": "n/a",
+        "evidence": "No tags: the only status wording is the bold footer text on each grey card, with no tag fill colour to depend on; the strengths and concerns are separated by headings and icons."
       },
       "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black navy status text on the light grey card background, a very high contrast well above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No tags: the footer verdict text is dark bold type directly on the light grey card background, with no tag or chip element drawn around it."
       }
     }
   },
@@ -139,6 +139,150 @@
           "tag-contrast": {
             "answer": "yes",
             "evidence": "Bold near-black status text on pale grey card fill."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2fa205432257eeab6df27d4158479632ae5136aa2133805b5b2ff5d334f8d174",
+      "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
+      "images": {
+        "house": "sha256:1c533e8790d03ff4ceb639e5cd6ebe92676a6bf8a6e2603f8969745deeb9ae9c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "vendor-shortlist-01": {
+            "answer": "yes",
+            "evidence": "The subtitle names the shared criteria 'Accuracy and recovery', and both cards cite accuracy (500 or 498 matches) and recovery (18 or 51 minutes)."
+          },
+          "vendor-shortlist-02": {
+            "answer": "yes",
+            "evidence": "Each score sits directly above its card's Strengths and Concerns, e.g. '4 / 4' above Fenwick's findings."
+          },
+          "vendor-shortlist-03": {
+            "answer": "yes",
+            "evidence": "Cards end with 'Preferred for pilot' and 'Reserve finalist', stating the stage of selection."
+          },
+          "vendor-shortlist-04": {
+            "answer": "yes",
+            "evidence": "Both cards have Strengths then Concerns, each with two bullets, in identical slots."
+          },
+          "vendor-shortlist-05": {
+            "answer": "yes",
+            "evidence": "Scores 4 / 4 and 2 / 4 use one scale, named in the subtitle as '0–4 overall'."
+          },
+          "vendor-shortlist-06": {
+            "answer": "yes",
+            "evidence": "Preferred Fenwick Payroll is first, on the left, and reserve Marsh Payroll second."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black vendor names on pale grey cards and the title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Vendor names head each card, and score and section headings identify what each item is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'recommends Fenwick' matches the 'Preferred for pilot' label; 'recovery' recurs in the subtitle and bullets."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; the exhibit is two vendor cards."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale grey cards; grey subtitle is dark enough on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Bullets are noun phrases such as '500 matches in 500 payslips', 'One recovery region', 'Manual backup verification'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: Strengths and Concerns hold dot bullets such as 'Two recovery regions', not a ranked sequence."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Findings under Strengths and Concerns use round bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list is introduced by a Strengths or Concerns heading."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets stop on their last word, e.g. 'Recovery in 51 minutes' and 'Manual backup verification'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The plus and exclamation icons sit on the Strengths and Concerns headings, while the list items themselves use plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bullet text on pale grey cards."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each status label appears once, with different wording on each card, so no status tag repeats."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Status labels 'Preferred for pilot' (19 characters, three words) and 'Reserve finalist' (16 characters, two words) at the foot of each card."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "'Preferred for pilot' and 'Reserve finalist' each sit on a single line at the bottom of their cards with no wrapping."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Preferred for pilot' and 'Reserve finalist' use descriptive status wording (preferred, reserve) rather than bare labels or numbers."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Meaning is carried entirely by the bold text 'Preferred for pilot' versus 'Reserve finalist'; neither has a colour fill that the meaning depends on."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black navy status text on the light grey card background, a very high contrast well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a4d77bd6706788f4193143e96e8ca2025ee3fc1715ece5d719c739cbba3519a1",
+      "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
+      "images": {
+        "house": "sha256:0a39781f1f0627b1e7cf9850222fcea15f59d58817a712185bc6049f78fdff43"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "List items have plain round bullets; icons appear only on the Strengths and Concerns headings."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tag pills; 'Preferred for pilot' and 'Reserve finalist' are plain bold text lines at the foot of each card."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags drawn; status text lines are untagged bold text."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tag chips; only bold status text at card bottoms."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags with fills; status words are plain text on grey cards."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags; status lines are plain dark text on light grey cards."
           }
         }
       }

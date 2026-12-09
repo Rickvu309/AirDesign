@@ -1,104 +1,84 @@
 {
   "block": "risk-matrix",
-  "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
-  "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+  "definition": "sha256:a432676f80c15bd332d4e9e12f9eb2ec36f15b1bcf9c3e1d5243d7b7b1029c68",
+  "checklist": "sha256:37ed3d719d53acb362b322adede0b4d3310d00aa23735824ccae05e1e18b9658",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
+    "house": "sha256:30168508943576491bc250d29b2c0ef81c632349c33eb490c1c259935100d14b"
   },
   "answers": {
     "house": {
       "risk-matrix-01": {
         "answer": "yes",
-        "evidence": "Each of R1 to R6 sits in one cell, e.g. R1 at likelihood 3 and impact 5, R6 at likelihood 2 and impact 1."
+        "evidence": "R1 sits only at likelihood 3/impact 5, R2 and R3 together at 4/4, R5 at 3/3, R4 at 4/2, R6 at 2/1; each risk code appears in exactly one cell."
       },
       "risk-matrix-02": {
         "answer": "yes",
-        "evidence": "Axis titles read 'Impact (1 lowest, 5 highest)' with 5 at the top and 'Likelihood (1 lowest, 5 highest)' with 1 at left."
+        "evidence": "Header 'Impact (1 lowest, 5 highest)' with rows Minor 1 at the bottom up to Catastrophic 5 at the top; x-axis title 'Likelihood (1 lowest, 5 highest)' with 1 to 5 running left to right."
       },
       "risk-matrix-03": {
         "answer": "yes",
-        "evidence": "A key 'Priority by likelihood × impact' gives Monitor <8, Review 8–14 and Act ≥15 with swatches of three blues."
+        "evidence": "Blue shading forms three zones, keyed in the side note 'Priority by likelihood × impact: Monitor <8, Review 8–14, Act ≥15', with zone names Monitor, Review and Act printed in sample cells."
       },
       "risk-matrix-04": {
         "answer": "yes",
-        "evidence": "Subtitle says 'at least one event in the next 12 months'."
+        "evidence": "Subtitle reads 'Supply risk ratings, at least one event in the next 12 months', stating the period for likelihood."
       },
       "risk-matrix-05": {
         "answer": "yes",
-        "evidence": "R2 and R3 share one cell and are written together as 'R2 · R3' with no overlap."
+        "evidence": "Only R2 and R3 share a cell (4/4); the label 'R2, R3' is a single clean line, and the Risks legend at right names each (Carrier capacity loss, Supplier shortfall) individually."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cell codes R1–R6 map to a 'Risks' list naming each, and rows are labelled Catastrophic 5 to Minor 1."
+        "evidence": "Each cell label R1 to R6 maps to a named risk in the right-hand legend (e.g. R4 Depot congestion), and row labels such as 'Significant 4' sit directly beside their rows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'supply risks' matches list names like 'Supplier shortfall' and the 'Risks' key heading."
+        "evidence": "Cell codes R1–R6 match the legend's R1–R6 entries, and 'Monitor/Review/Act' in cells match the priority note's wording; impact and likelihood terms match the axis titles."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit is a five-by-five grid, not horizontal bars."
+        "evidence": "No horizontal bars: the exhibit is a 5x5 blue heat-grid with row labels Minor 1 to Catastrophic 5 beside cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White R labels on dark navy cells and dark labels on pale and mid blue cells."
+        "evidence": "White R1/Act/R2, R3 text on dark navy cells and dark navy text on pale and mid blue cells (R5, R4, Review, R6) is clearly legible, well above 4.5:1."
       },
       "axis-same-scale": {
         "answer": "n/a",
-        "evidence": "No comparable panels: the slide has one five-by-five likelihood and impact grid with a side key."
-      },
-      "axis-time-direction": {
-        "answer": "n/a",
-        "evidence": "No time axis: the horizontal axis is likelihood score 1 to 5 and the vertical axis is impact score 1 to 5."
-      },
-      "axis-horizontal": {
-        "answer": "yes",
-        "evidence": "Likelihood numbers and impact row labels (Catastrophic 5 and so on) are all horizontal."
-      },
-      "axis-contrast": {
-        "answer": "yes",
-        "evidence": "Axis numbers, row labels and bold axis titles are near-black on white."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Cells are separated by thin white gutters, with no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy for R1 and R2·R3, dark text on mid and pale blue for R4, R5, R6."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Cells are too small for full risk names so a Risks list is needed, and the priority shades need a three-entry key; no extra legend."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a key: the grid is made of coloured cells, and the key lists six risks and three priority shades."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Both keys sit on the white background beside the grid without enclosing boxes."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Risks are matched by printed codes R1–R6, and priority swatches go light, mid, dark with their words and thresholds."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is near-black on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Title 'Three grocery supply risks need action' is bold near-black and the subtitle on a 12-month window is mid-grey, both on a white background."
+        "evidence": "Single matrix only, no comparable panels; one 5x5 grid with a legend column at right."
       },
       "axis-round-ticks": {
         "answer": "yes",
-        "evidence": "Likelihood axis along the bottom is labelled 1, 2, 3, 4, 5 at even spacing under five equal columns; impact rows run 1 to 5 in steps of one."
+        "evidence": "Likelihood ticks are 1, 2, 3, 4, 5 and impact rows are numbered 1 to 5, regular steps of one."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: x-axis is likelihood score 1 to 5, y-axis is impact score; the period is only given in the subtitle."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Likelihood tick labels 1–5 under the grid and row labels like 'Moderate 3' are all set horizontally, none rotated."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy tick numbers and axis titles on a white background, high contrast well over 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cells are separated by thin white gaps; the grid has 5 rows and 5 columns with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the darkest navy cells (R1, R2, R3, Act) and dark text on lighter blue cells (R5, R4, Review, Monitor, R6) both read clearly."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy headers 'Impact (1 lowest, 5 highest)', 'Likelihood (1 lowest, 5 highest)' and 'Risks' on white have strong contrast."
       }
     }
   },
@@ -115,6 +95,322 @@
           "axis-round-ticks": {
             "answer": "yes",
             "evidence": "Likelihood ticks run 1, 2, 3, 4, 5 and impact rows 1 to 5, regular steps of one."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "risk-matrix-01": {
+            "answer": "yes",
+            "evidence": "Each of R1 to R6 sits in one cell, e.g. R1 at likelihood 3 and impact 5, R6 at likelihood 2 and impact 1."
+          },
+          "risk-matrix-02": {
+            "answer": "yes",
+            "evidence": "Axis titles read 'Impact (1 lowest, 5 highest)' with 5 at the top and 'Likelihood (1 lowest, 5 highest)' with 1 at left."
+          },
+          "risk-matrix-03": {
+            "answer": "yes",
+            "evidence": "A key 'Priority by likelihood × impact' gives Monitor <8, Review 8–14 and Act ≥15 with swatches of three blues."
+          },
+          "risk-matrix-04": {
+            "answer": "yes",
+            "evidence": "Subtitle says 'at least one event in the next 12 months'."
+          },
+          "risk-matrix-05": {
+            "answer": "yes",
+            "evidence": "R2 and R3 share one cell and are written together as 'R2 · R3' with no overlap."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cell codes R1–R6 map to a 'Risks' list naming each, and rows are labelled Catastrophic 5 to Minor 1."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'supply risks' matches list names like 'Supplier shortfall' and the 'Risks' key heading."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a five-by-five grid, not horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White R labels on dark navy cells and dark labels on pale and mid blue cells."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: the slide has one five-by-five likelihood and impact grid with a side key."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the horizontal axis is likelihood score 1 to 5 and the vertical axis is impact score 1 to 5."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "Likelihood numbers and impact row labels (Catastrophic 5 and so on) are all horizontal."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Axis numbers, row labels and bold axis titles are near-black on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Cells are separated by thin white gutters, with no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy for R1 and R2·R3, dark text on mid and pale blue for R4, R5, R6."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Cells are too small for full risk names so a Risks list is needed, and the priority shades need a three-entry key; no extra legend."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a key: the grid is made of coloured cells, and the key lists six risks and three priority shades."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Both keys sit on the white background beside the grid without enclosing boxes."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Risks are matched by printed codes R1–R6, and priority swatches go light, mid, dark with their words and thresholds."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is near-black on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Three grocery supply risks need action' is bold near-black and the subtitle on a 12-month window is mid-grey, both on a white background."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Likelihood axis along the bottom is labelled 1, 2, 3, 4, 5 at even spacing under five equal columns; impact rows run 1 to 5 in steps of one."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cb348beb984903f59c47ac446896deb997a87fdb4e58c40f9004eb51bd513757",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:1f46427eae2cc0b97c89e8eefcd78f12ebe37f6c4359b44755dbd561a98b7525"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-second-cue": {
+            "answer": "no",
+            "evidence": "The three priority zones are told apart only by light, mid and dark blue fill; no pattern, text or shape appears in the cells beyond colour."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cb348beb984903f59c47ac446896deb997a87fdb4e58c40f9004eb51bd513757",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:1f46427eae2cc0b97c89e8eefcd78f12ebe37f6c4359b44755dbd561a98b7525"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "risk-matrix-01": {
+            "answer": "yes",
+            "evidence": "R1 at likelihood 3/impact 5, R2 and R3 at 4/4, R4 at 4/2, R5 at 3/3, R6 at 2/1; each ID appears in one cell only."
+          },
+          "risk-matrix-02": {
+            "answer": "yes",
+            "evidence": "Axis titles 'Impact (1 lowest, 5 highest)' and 'Likelihood (1 lowest, 5 highest)' with 1 at left and 5 at right, Minor 1 at bottom and Catastrophic 5 at top."
+          },
+          "risk-matrix-03": {
+            "answer": "yes",
+            "evidence": "'Priority by likelihood x impact' key: Monitor <8 light blue, Review 8-14 mid blue, Act >=15 dark blue."
+          },
+          "risk-matrix-04": {
+            "answer": "yes",
+            "evidence": "Subtitle: 'at least one event in the next 12 months'."
+          },
+          "risk-matrix-05": {
+            "answer": "yes",
+            "evidence": "R2 and R3 share the 4/4 cell, written as 'R2, R3' on one line, and the Risks list at right names each (Carrier capacity loss, Supplier shortfall)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cell IDs R1-R6 match the Risks list; row labels like 'Significant 4' and column numbers name the scores."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Likelihood and Impact words match the subtitle's rating language and the headline's 'risks'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A heat-map grid, no horizontal bars; row labels are right-aligned beside the grid rows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White R-labels on dark blue and dark R-labels on mid-blue cells; both are legible, above 4.5:1."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "No comparable panels: a single 5x5 blue heat-map matrix with one Risks key beside it."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Likelihood ticks run 1 to 5 in steps of 1, impact levels 1 to 5 likewise."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: the horizontal axis is likelihood scores 1-5 and the vertical is impact levels Minor 1 to Catastrophic 5."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "Column numbers 1-5 and row labels such as 'Catastrophic 5' are all horizontal."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black tick labels and bold axis titles on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The 5x5 grid has thin white gutters between coloured cells but no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell fills are pale to dark blue with labels in contrasting dark or white text."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Risk IDs are directly in cells; the only key is the priority-zone key, which is needed because the zones are colour-coded."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the priority key lists three zone swatches Monitor, Review, Act."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Risks list and priority key sit loose at right without a frame."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on white; swatches are distinct blues."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline and mid-grey subtitle on white."
+          },
+          "legend-second-cue": {
+            "answer": "no",
+            "evidence": "The Risks list R1-R6 matches the in-cell R labels by direct text, but the Priority key (light, mid and dark blue swatches for Monitor <8, Review 8-14, Act >=15) is matched to the cells by shade alone: the cells carry no pattern, shape or score text, so the reader must work out the priority from axis position."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2fcb56e32dc4c8e588d0985912bf318afc37ba597feac196556e61ef12123f8b",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:284ac76e134b016b7aff8ff5e7c8722711983de5e406ff59dc24c5ae832539d2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "risk-matrix-01": {
+            "answer": "yes",
+            "evidence": "R1 sits only in likelihood 3 x impact 5, R4 only in 4 x 2, R6 only in 2 x 1; each risk code appears in a single cell."
+          },
+          "risk-matrix-02": {
+            "answer": "yes",
+            "evidence": "Left axis title reads 'Impact (1 lowest, 5 highest)' with Minor 1 at bottom to Catastrophic 5 at top; bottom title reads 'Likelihood (1 lowest, 5 highest)' with 1 to 5 left to right."
+          },
+          "risk-matrix-03": {
+            "answer": "yes",
+            "evidence": "Key 'Priority by likelihood x impact' has swatches: pale blue Monitor <8, mid blue Review 8-14, dark navy Act >=15, matching the cell shading."
+          },
+          "risk-matrix-04": {
+            "answer": "yes",
+            "evidence": "Subtitle states 'at least one event in the next 12 months', giving the likelihood period."
+          },
+          "risk-matrix-05": {
+            "answer": "yes",
+            "evidence": "Only the 4 x 4 cell is shared, labelled 'R2, R3' in one line that fits the cell; the Risks list names each separately, no overlapping text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cell labels R1-R6 are decoded by the Risks list (R1 Cold-store outage ... R6 Weather closure); axis rows and columns carry names and numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Cell codes R1-R6 match the identical codes in the Risks list, and Act/Review/Monitor match the priority key words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a 5x5 shaded grid with row labels Catastrophic 5 to Minor 1 beside cells."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy cells (R1, R2/R3, Act) and dark navy text on pale or mid blue cells (R5, R4, Review, Monitor) are all clearly legible."
+          },
+          "axis-same-scale": {
+            "answer": "n/a",
+            "evidence": "Single matrix, no comparable panels; one 5x5 grid with a risk list and key beside it."
+          },
+          "axis-round-ticks": {
+            "answer": "yes",
+            "evidence": "Likelihood ticks 1,2,3,4,5 and impact ticks 1-5 step by one at even spacing."
+          },
+          "axis-time-direction": {
+            "answer": "n/a",
+            "evidence": "No time axis: x is likelihood score 1-5 and y is impact 1-5; the 12 months appears only in the subtitle."
+          },
+          "axis-horizontal": {
+            "answer": "yes",
+            "evidence": "Likelihood numbers 1-5 under the grid and impact row labels such as 'Significant 4' are all horizontal."
+          },
+          "axis-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the white background for row labels, column numbers and bold axis titles; high contrast."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Cells are separated by thin white gutters; there are no empty spacer rows or columns in the 5x5 grid."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy for R1, R2/R3 and Act; dark navy on light and mid blue for Monitor, R6, R5, R4 and Review, all above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate Risks list (R1-R6 names) sits beside the grid, though larger cells could name risks directly; the priority key is also repeated as in-cell Act/Review/Monitor words."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the exhibit is a heat-grid and the key lists Monitor, Review, Act as separate swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Risks list and priority swatches sit directly on the white background with no border or panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Beyond blue lightness, each key entry has a text word and threshold (Monitor <8, Review 8-14, Act >=15), and cells carry the words Monitor, Review, Act."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy key text on white; the swatches are adjacent to text and the text itself is high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title on white and a grey subtitle that is darker mid-grey, both readable on white."
           }
         }
       }

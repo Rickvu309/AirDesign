@@ -1,7 +1,7 @@
 {
   "block": "dynamic-view",
   "variant": "poster",
-  "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+  "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
   "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
   "judge": {
     "vendor": "anthropic",
@@ -9,49 +9,49 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+    "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
   },
   "answers": {
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "Caption 'Open the web app · Serverless web application dynamic view (containers)' names one scenario and the system it runs through."
+        "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system the view runs through."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Black numbered badges 1–6 sit on the arrows between the seven cards; each participant (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) appears exactly once and none is idle."
+        "evidence": "Badges 1-6 sit on the arrows between boxes (e.g. 5 on the API Gateway-to-Lambda link); Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB each appear once, with no inactive context drawn."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Participants are one PERSON (Client) and service-level containers such as Amazon CloudFront and AWS Lambda; nothing is broken down into components or code."
+        "evidence": "Participants are a PERSON (Client) plus service-level containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); no component or code-level elements are drawn inside them."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Numbers follow the request: 1 Client to Cognito sign in, 2 Client to CloudFront, 3 CloudFront to S3, 4 CloudFront to API Gateway, 5 to Lambda, 6 Lambda to DynamoDB."
+        "evidence": "Numbers run in execution order: 1 sign in to Cognito, 2 request app from CloudFront, 3 fetch files from S3, 4 forward to API Gateway, 5 invoke Lambda, 6 read/write DynamoDB; no link is reused."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each badge sits on its own arrow and the list repeats the number, e.g. badge 3 on the elbow from CloudFront up to S3 matches '3 Fetch static files · HTTPS'."
+        "evidence": "Each name and role sits directly under its own icon inside its grey box, e.g. 'AWS Lambda / Runs app logic' under the orange lambda tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step wording matches the cards: '2 Request the app' to CloudFront 'Serves the app', '4 Forward API calls' to API Gateway 'Routes API calls'."
+        "evidence": "Box roles match the step list wording: Cognito 'Signs users in' with step 1 'Sign in', API Gateway 'Routes API calls' with step 4 'Forward API calls', DynamoDB 'Stores app data' with step 6 'Read and write data'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: seven icon cards linked by six numbered arrows form the exhibit."
+        "evidence": "No horizontal bars: the exhibit is a node-and-arrow diagram of seven grey service boxes with centred labels under AWS icons."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only established terms are used: HTTPS, SDK, API, S3; no new shortening is coined."
+        "evidence": "Only standard terms appear (HTTPS, SDK, API, S3 as the product name); no shortened coinage like 'CF' or 'APIGW' is invented to fit the boxes, names are spelled out in full across two lines."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Step text is dark on white and badge numerals are white on near-black circles."
+        "evidence": "Labels are near-black text on very light grey boxes and white ground, and the step numbers are white on dark navy circles, all well above 4.5:1."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "The only link style is the dark arrow with a black numbered disc, and the key lists discs 1–6 with each step ('Sign in · HTTPS' ... 'Read and write data · SDK'); no background links or zone boundaries are drawn to need entries."
+        "evidence": "The only link style is a solid dark grey arrow carrying a black numbered badge (1-6, e.g. Client to Cognito, Lambda to DynamoDB); the subtitle says each numbered link is a step, and the three-column list at the bottom names all six with protocols (HTTPS, Invoke, SDK). No dashed background links or zone boundary boxes are drawn, so the key leaves no style unexplained."
       }
     }
   },
@@ -68,6 +68,194 @@
           "dynamic-view-activity-key": {
             "answer": "no",
             "evidence": "There is no key for link styles: the dark arrows with black badges are only decoded step by step in the numbered list, and no entry says what the arrow style or the missing system boundary means."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Caption 'Open the web app · Serverless web application dynamic view (containers)' names one scenario and the system it runs through."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Black numbered badges 1–6 sit on the arrows between the seven cards; each participant (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) appears exactly once and none is idle."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Participants are one PERSON (Client) and service-level containers such as Amazon CloudFront and AWS Lambda; nothing is broken down into components or code."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Numbers follow the request: 1 Client to Cognito sign in, 2 Client to CloudFront, 3 CloudFront to S3, 4 CloudFront to API Gateway, 5 to Lambda, 6 Lambda to DynamoDB."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each badge sits on its own arrow and the list repeats the number, e.g. badge 3 on the elbow from CloudFront up to S3 matches '3 Fetch static files · HTTPS'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording matches the cards: '2 Request the app' to CloudFront 'Serves the app', '4 Forward API calls' to API Gateway 'Routes API calls'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: seven icon cards linked by six numbered arrows form the exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established terms are used: HTTPS, SDK, API, S3; no new shortening is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Step text is dark on white and badge numerals are white on near-black circles."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The only link style is the dark arrow with a black numbered disc, and the key lists discs 1–6 with each step ('Sign in · HTTPS' ... 'Read and write data · SDK'); no background links or zone boundaries are drawn to need entries."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:83e7038e9607a42647964deb2ae587849db416b77f9b0a500848060ac182d45c",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:9c5b069edf1457af2161d1d245f7948d35d4882f2ec22cd1e4abef9ca2434579"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-activity-key": {
+            "answer": "no",
+            "evidence": "There is no key for line styles at all; only the numbered step list is given, so the arrow style and the absence of any system boundary are never explained."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:83e7038e9607a42647964deb2ae587849db416b77f9b0a500848060ac182d45c",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:9c5b069edf1457af2161d1d245f7948d35d4882f2ec22cd1e4abef9ca2434579"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "The caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered discs 1–6 sit on the arrows between seven cards, and each participant (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) appears once."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "All participants are a person (Client) or service-level containers such as Amazon S3 and AWS Lambda; nothing below container level is drawn."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps follow the request: 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each black numbered disc sits on its own arrow, e.g. disc 6 between AWS Lambda and Amazon DynamoDB, matching '6 Read and write data (SDK)'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording echoes the title and cards, e.g. '1 Sign in' with Cognito's 'Signs users in' and the title's 'Cognito signs users in'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the poster is a dynamic view of AWS service cards with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established terms appear (HTTPS, API, SDK, S3); no new short forms were coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Step and card text is black on white or light grey, with white digits on black discs."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "no",
+            "evidence": "The only key is a list of six step captions, from '1 Sign in (HTTPS)' to '6 Read and write data (SDK)'. No legend entry explains the grey arrow with a black numbered disc as a scenario link. The diagram has no background links or zone frames that would need a key."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c370e2ff61936ee68f51729dcec11af6cafac297fe4256499835f4604089ad80",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:f05ad23abd76c6861ee39c6ea305861810c3d110162dfc47151daf46f508078e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Steps 1–6 are numbered badges on arrows between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each participant is drawn once and no inactive elements appear."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Participants are one person (Client) and containers such as Amazon CloudFront, AWS Lambda and Amazon DynamoDB; nothing below container level is drawn."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Numbers run in execution order: 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data; no relationship is reused."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "Only one link style is drawn, the grey arrow with a navy step badge, and the key explains it as 'Numbered link: one step of the scenario, in order'; there are no background links or zone boundaries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each tile's name and role sit under its icon, e.g. 'AWS Lambda / Runs app logic', and step badges sit on the arrow they number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms Cognito, CloudFront, S3 and API match the tile labels 'Amazon Cognito', 'Amazon CloudFront', 'Amazon S3' and 'Amazon API Gateway'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the figure is an architecture flow of icon tiles joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard established abbreviations appear (S3, API, HTTPS, SDK, AWS); no shortened form is invented to fit, e.g. 'API Gateway' and 'DynamoDB' are given in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Tile labels are dark text on very light grey tiles, step numbers are white on navy circles, and the step list is dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "Only one link style is used, dark grey arrows with navy numbered badges, and the caption explains it ('each numbered link is a step, listed below') with the six-step list beneath; no background topology or zone boundaries are drawn."
           }
         }
       }

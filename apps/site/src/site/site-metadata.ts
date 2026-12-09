@@ -29,44 +29,44 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
   "/": {
     route: "/",
     indexable: true,
-    title: "AirDesign · Free AI deck design with Aira, Claude and Codex",
+    title: "AirDesign: free AI deck design with Aira, Claude and Codex",
     description:
       "Create clear decks fast with Aira, Claude, or Codex over MCP. Free unlimited decks, browser slide editing, and PDF export.",
-    shareTitle: "AirDesign · Free AI deck design",
+    shareTitle: "AirDesign: free AI deck design",
     shareDescription:
       "So clear the CEO puts the phone down. Build decks with Aira, Claude, or Codex and export to PDF for free.",
   },
   "/sign-in": {
     route: "/sign-in",
     indexable: true,
-    title: "Sign in · AirDesign",
+    title: "Sign in to AirDesign",
     description:
       "Sign in or create your free AirDesign account with your email to build decks with Aira, Claude, or Codex.",
-    shareTitle: "Sign in · AirDesign",
+    shareTitle: "Sign in to AirDesign",
     shareDescription: "Sign in or create your free AirDesign account with your email.",
   },
   "/sign-in/check": {
     route: "/sign-in/check",
     indexable: false,
-    title: "Check your email · AirDesign",
+    title: "Check your email to sign in to AirDesign",
     description: "Enter the 6-digit code or open the sign-in link sent to your email.",
   },
   "/sign-in/expired": {
     route: "/sign-in/expired",
     indexable: false,
-    title: "This sign-in link no longer works · AirDesign",
+    title: "This AirDesign sign-in link no longer works",
     description: "Request a new sign-in link to access your AirDesign account.",
   },
   "/privacy": {
     route: "/privacy",
     indexable: true,
-    title: "Privacy Policy · AirDesign",
+    title: "AirDesign Privacy Policy",
     description: "How AirDesign handles your email, decks, uploaded files, and Aira turns.",
   },
   "/terms": {
     route: "/terms",
     indexable: true,
-    title: "Terms of Service · AirDesign",
+    title: "AirDesign Terms of Service",
     description: "Terms of Service for using AirDesign, Aira, and connected MCP agents.",
   },
   "/mcp": {

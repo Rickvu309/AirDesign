@@ -1,7 +1,7 @@
 const shape =
   /^(\()?([-−+])?([$€£¥])?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(%|x|[kmb]n?|pts?|pp)?(?:\s+([a-z]{1,4})\.?)?(\))?$/i
 const year = /^(?:19|20)\d{2}$/
-const blank = /^(?:[-–—]|n\/?a)?$/i
+const blank = /^(?:[-\u2013\u2014]|n\/?a)?$/i
 const total = /^(?:grand\s+)?total\b/iu
 
 function numberValue(text: string): { readonly worded: boolean } | undefined {

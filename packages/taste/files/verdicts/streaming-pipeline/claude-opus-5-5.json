@@ -1,6 +1,6 @@
 {
   "block": "streaming-pipeline",
-  "definition": "sha256:db3c88c18751bc9041b43879ad53ca3dd1afb06d49176aaf9a04386afece87a1",
+  "definition": "sha256:f648df69b35b1007348358005a329889eb2fac71562a720a5a22ea705fb5e57a",
   "checklist": "sha256:c71a2475c162b8d17066098ec0802aa1fdf9e27aa5bfde871c7d9cbdf86ffefb",
   "judge": {
     "vendor": "anthropic",
@@ -8,86 +8,176 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:9f629ca1ad3ebb4f18cb7b87a21eec4bf532038e0ca990b224edb72f7cf5ceda"
+    "house": "sha256:c6e29eb317beec2a4fd3ba280eea40bf720d4f53f579830f917c552288e41abb"
   },
   "answers": {
     "house": {
       "streaming-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "The title 'Each sessionizer member owns one clickstream partition' names the continuous clickstream and its consumer."
+        "evidence": "Title 'Each sessionizer member owns one clickstream partition' names the clickstream topic that the Click tracker feeds continuously."
       },
       "streaming-pipeline-keyed-lanes": {
         "answer": "yes",
-        "evidence": "The clickstream stage states 'Topic keyed by session_id' above two parallel partition cards, clickstream-0 and clickstream-1."
+        "evidence": "The clickstream stage notes 'Topic keyed by session_id' and draws partitions clickstream-0 and clickstream-1 as two stacked parallel cards."
       },
       "streaming-pipeline-group-mapping": {
         "answer": "yes",
-        "evidence": "'Owned clicks' arrows run from clickstream-0 to sessionizer-1 and from clickstream-1 to sessionizer-2 inside the named 'sessionizer' group."
+        "evidence": "'Owned clicks Kafka' arrows run clickstream-0 to sessionizer-1 and clickstream-1 to sessionizer-2, one partition per member."
       },
       "streaming-pipeline-retention": {
         "answer": "yes",
-        "evidence": "'Retention: 7 days' is written inside the clickstream topic stage, directly under the partition key line."
+        "evidence": "'Retention: 7 days' is printed inside the clickstream topic stage, under 'Topic keyed by session_id'."
       },
       "streaming-pipeline-window": {
         "answer": "yes",
-        "evidence": "The sessionizer stage reads 'Window: 5-minute event time by session_id', giving the grouping key and the event-time basis."
+        "evidence": "The sessionizer stage states 'Window: 5-minute event time by session_id', giving both the key and the event-time basis."
       },
       "streaming-pipeline-checkpoint": {
         "answer": "n/a",
-        "evidence": "No checkpoint is shown: the only processing policy is the 5-minute event-time window on the sessionizer."
+        "evidence": "No checkpoint is shown: the sessionizer carries only a window note, and no checkpoint store or offset save appears."
       },
       "streaming-pipeline-processing-policy": {
         "answer": "yes",
-        "evidence": "The sessionizer operator on the continuous path carries its window policy, 'Window: 5-minute event time by session_id'."
+        "evidence": "The sessionizer operator's window policy, 5-minute event time by session_id, sits on the path from the partitions."
       },
       "streaming-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "The key explains the two marks used: the dashed 'Stage' frame and the arrow 'Records protocol' with the protocol in bold. Each icon is named by its card."
+        "evidence": "Key explains the dashed Stage box and the arrow 'Records protocol'; cards have no border and their icons sit beside type text such as 'PARTITION, KAFKA'."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold name: Click tracker, clickstream-0, clickstream-1, sessionizer-1 and sessionizer-2."
+        "evidence": "Each card has a bold name: Click tracker, clickstream-0, clickstream-1, sessionizer-1, sessionizer-2."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "'PARTITION · KAFKA clickstream-0' and 'MEMBER · FARGATE sessionizer-2' are set in dark ink on pale grey cards beside orange and purple icons, easily over 4.5:1."
+        "evidence": "Card text such as 'MEMBER, FARGATE sessionizer-2' is near-black on pale grey."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Page clicks Kafka' sits on the elbow into the topic, and an 'Owned clicks Kafka' label sits on each partition-to-member arrow."
+        "evidence": "Each 'Owned clicks Kafka' label sits on its own arrow between a partition and its member, and topic notes sit inside the clickstream stage."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels reuse the title's terms: 'clickstream' partitions, 'sessionizer' members, and 'clicks' for the records."
+        "evidence": "Title's 'sessionizer member' and 'clickstream partition' match the card types 'MEMBER' and 'PARTITION' and stage names 'clickstream' and 'sessionizer'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars: the slide shows producer, partition and member cards in three dashed stages."
+        "evidence": "No horizontal bars: three dashed stages of Fargate and Kafka cards joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No new abbreviations: Kafka and Fargate are product names, and session_id is the literal key field."
+        "evidence": "No invented abbreviations; labels use full words like 'Retention: 7 days' and product names Kafka and Fargate."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The edge labels are dark text with bold black 'Kafka' on white, and the policy lines are dark on white."
+        "evidence": "Arrow labels and stage notes are near-black on white, and stage names like 'clickstream' are bold mid-grey on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "There is no stacked mark: the key shows only a dashed Stage frame and a Records arrow."
+        "evidence": "No stack: the key holds only a dashed Stage sample and a Records arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The two key entries sit unframed at bottom left under the Producer stage."
+        "evidence": "The two-item key at bottom left sits on bare white without a frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The entries match by shape: a dashed rectangle outline for Stage and an arrow glyph for Records."
+        "evidence": "Entries are matched by form: a dashed rectangle sample for Stage and an arrow sample for Records."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "'Stage' and 'Records protocol' are dark text on white."
+        "evidence": "Key text 'Stage' and 'Records protocol' is dark grey and bold black on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:db3c88c18751bc9041b43879ad53ca3dd1afb06d49176aaf9a04386afece87a1",
+      "checklist": "sha256:c71a2475c162b8d17066098ec0802aa1fdf9e27aa5bfde871c7d9cbdf86ffefb",
+      "images": {
+        "house": "sha256:9f629ca1ad3ebb4f18cb7b87a21eec4bf532038e0ca990b224edb72f7cf5ceda"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "streaming-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "The title 'Each sessionizer member owns one clickstream partition' names the continuous clickstream and its consumer."
+          },
+          "streaming-pipeline-keyed-lanes": {
+            "answer": "yes",
+            "evidence": "The clickstream stage states 'Topic keyed by session_id' above two parallel partition cards, clickstream-0 and clickstream-1."
+          },
+          "streaming-pipeline-group-mapping": {
+            "answer": "yes",
+            "evidence": "'Owned clicks' arrows run from clickstream-0 to sessionizer-1 and from clickstream-1 to sessionizer-2 inside the named 'sessionizer' group."
+          },
+          "streaming-pipeline-retention": {
+            "answer": "yes",
+            "evidence": "'Retention: 7 days' is written inside the clickstream topic stage, directly under the partition key line."
+          },
+          "streaming-pipeline-window": {
+            "answer": "yes",
+            "evidence": "The sessionizer stage reads 'Window: 5-minute event time by session_id', giving the grouping key and the event-time basis."
+          },
+          "streaming-pipeline-checkpoint": {
+            "answer": "n/a",
+            "evidence": "No checkpoint is shown: the only processing policy is the 5-minute event-time window on the sessionizer."
+          },
+          "streaming-pipeline-processing-policy": {
+            "answer": "yes",
+            "evidence": "The sessionizer operator on the continuous path carries its window policy, 'Window: 5-minute event time by session_id'."
+          },
+          "streaming-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the two marks used: the dashed 'Stage' frame and the arrow 'Records protocol' with the protocol in bold. Each icon is named by its card."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Click tracker, clickstream-0, clickstream-1, sessionizer-1 and sessionizer-2."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "'PARTITION · KAFKA clickstream-0' and 'MEMBER · FARGATE sessionizer-2' are set in dark ink on pale grey cards beside orange and purple icons, easily over 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Page clicks Kafka' sits on the elbow into the topic, and an 'Owned clicks Kafka' label sits on each partition-to-member arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels reuse the title's terms: 'clickstream' partitions, 'sessionizer' members, and 'clicks' for the records."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars: the slide shows producer, partition and member cards in three dashed stages."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations: Kafka and Fargate are product names, and session_id is the literal key field."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The edge labels are dark text with bold black 'Kafka' on white, and the policy lines are dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stacked mark: the key shows only a dashed Stage frame and a Records arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The two key entries sit unframed at bottom left under the Producer stage."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The entries match by shape: a dashed rectangle outline for Stage and an arrow glyph for Records."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Stage' and 'Records protocol' are dark text on white."
+          }
+        }
+      }
+    }
+  ]
 }

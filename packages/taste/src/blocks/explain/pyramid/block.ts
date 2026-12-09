@@ -117,10 +117,10 @@ export const pyramid = defineBlock({
     tiers: items(
       ["name", "caption"],
       [
-        { name: "Private clients", caption: "$1M or more invested · 2,100 clients" },
-        { name: "Premier clients", caption: "$100k to $1M invested · 38,000 clients" },
-        { name: "Affluent clients", caption: "$25k to $100k invested · 210,000 clients" },
-        { name: "Everyday clients", caption: "Under $25k invested · 1.4M clients" },
+        { name: "Private clients", caption: "$1M or more invested, 2,100 clients" },
+        { name: "Premier clients", caption: "$100k to $1M invested, 38,000 clients" },
+        { name: "Affluent clients", caption: "$25k to $100k invested, 210,000 clients" },
+        { name: "Everyday clients", caption: "Under $25k invested, 1.4M clients" },
       ],
       { min: 2, max: 8 },
     ),

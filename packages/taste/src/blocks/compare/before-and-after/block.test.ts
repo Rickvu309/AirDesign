@@ -160,7 +160,7 @@ describe("the before and after block", () => {
     const heading = named(header, "Change")!.children[0]!
     expect(textOf(stored(heading))).toBe("Change")
     const amounts = rows.children.map((row) => named(row, `${nameOf(row)!} change`)!.children[0]!)
-    expect(amounts.map((amount) => textOf(stored(amount)))).toEqual(["—", "−34% of cost"])
+    expect(amounts.map((amount) => textOf(stored(amount)))).toEqual(["n/a", "−34% of cost"])
     const alignOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.paras[0]?.align
     expect([heading, ...amounts].map(alignOf)).toEqual(["right", "right", "right"])
     expect(new Set([heading, ...amounts].map(({ box }) => Math.round(box.x + box.w))).size).toBe(1)

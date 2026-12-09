@@ -17,7 +17,7 @@ export const deckViewCopy = {
   selectedLayer: "Selected layer",
   selectedLayerNamed: (name: string) => `Selected layer ${name}`,
   layersSelected: (count: number) => (count === 1 ? "1 layer" : `${String(count)} layers`),
-  sharedWithChat: " · shared with the chat",
+  sharedWithChat: ", shared with the chat",
   clearSelection: "Clear selection",
   turnSideways: "Turn sideways to edit by hand",
   keys: {

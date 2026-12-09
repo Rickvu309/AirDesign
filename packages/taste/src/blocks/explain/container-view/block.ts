@@ -72,13 +72,13 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
 }
 
 function keyText(compact: boolean, width: number, kit: Kit, boldHere: boolean) {
-  const bold = boldHere ? " · Bold word: protocol" : ""
+  const bold = boldHere ? "; Bold word: protocol" : ""
   if (!compact)
-    return `**Key** · Dashed frame: system · Tinted card: container · Plain card: outside system\nArrow: call${bold}`
-  const wide = `**Key** · Dashed frame: system · Tinted card: container · Plain card: outside · → Call${bold}`
+    return `**Key:** Dashed frame: system; Tinted card: container; Plain card: outside system\nArrow: call${bold}`
+  const wide = `**Key:** Dashed frame: system; Tinted card: container; Plain card: outside; → Call${bold}`
   return kit.labelSize(wide, "caption").w <= width
     ? wide
-    : `**Key** · Dashed system · Tinted container · Plain outsider · → Call${boldHere ? " · Bold: protocol" : ""}`
+    : `**Key:** Dashed system; Tinted container; Plain outsider; → Call${boldHere ? "; Bold: protocol" : ""}`
 }
 
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
@@ -112,7 +112,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
     },
     kit,
   )
-  const heading = `${system} container diagram · ${finding.trim()}`
+  const heading = `${system} container diagram: ${finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
   const key = keyLines(keyText(compact, width, kit, true), protocols)
   const gap = kit.number(compactKey ? "{space.0}" : compact ? "{space.100}" : "{gap.related}")
@@ -151,9 +151,9 @@ function posterDrawing(input: ContainerInput, finding: string, system: string, k
     },
     kit,
   )
-  const heading = `${system} container diagram · ${finding.trim()}`
+  const heading = `${system} container diagram: ${finding.trim()}`
   const width = graph.width
-  const key = keyLines(keyText(false, width, kit, false).replace("\n", " · "), protocols)
+  const key = keyLines(keyText(false, width, kit, false).replace("\n", "; "), protocols)
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
     graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,

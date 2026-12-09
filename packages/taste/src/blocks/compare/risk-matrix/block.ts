@@ -22,6 +22,13 @@ const bands = [...rampSteps].reverse()
 const [lightest, , middle, , strongest] = rampSteps
 const zoneSteps = { Monitor: lightest, Review: middle, Act: strongest }
 const zones = ["Monitor", "Review", "Act"] as const
+const zoneWords = { Monitor: "Monitor <8", Review: "Review 8–14", Act: "Act ≥15" }
+const zoneOf = (priority: number) =>
+  priority >= fixedFacts.riskMatrixActScore
+    ? "Act"
+    : priority >= fixedFacts.riskMatrixReviewScore
+      ? "Review"
+      : "Monitor"
 const score = (value: number | null) => value === null || rampSteps.some((band) => band === value)
 
 export const riskMatrix = defineBlock({
@@ -58,7 +65,7 @@ export const riskMatrix = defineBlock({
   variants: [],
   build: ({ title, subtitle, period, zones: method, risks }, kit) => {
     const window = `at least one event in ${period}`
-    const context = [subtitle, window].filter(Boolean).join(" · ")
+    const context = [subtitle, window].filter(Boolean).join(", ")
     const cells = new Map<string, string[]>()
     const key: Child[] = []
     const keys = keysOf(risks.map(([name]) => name))
@@ -89,6 +96,20 @@ export const riskMatrix = defineBlock({
         )
       cells.set(at, there)
     }
+    const named = new Map(
+      zones.map((zone) => {
+        const empty = rampSteps
+          .flatMap((likelihood) =>
+            rampSteps.map((impact) => ({ likelihood, impact, at: `${String(likelihood)} / ${String(impact)}` })),
+          )
+          .filter(({ likelihood, impact, at }) => zoneOf(likelihood * impact) === zone && !cells.has(at))
+          .toSorted(
+            (one, two) => (zone === "Monitor" ? 1 : -1) * (one.likelihood * one.impact - two.likelihood * two.impact),
+          )
+        return [zone, empty[0]?.at] as const
+      }),
+    )
+    const inGrid = method !== "none" && zones.every((zone) => named.get(zone) !== undefined)
     const grid = tableGrid({
       name: "Risk grid",
       sizing: { w: "fill", h: "fill" },
@@ -146,16 +167,16 @@ export const riskMatrix = defineBlock({
           ) satisfies LayoutFrame,
           ...rampSteps.map((likelihood) => {
             const at = `${String(likelihood)} / ${String(impact)}`
-            const priority = likelihood * impact
-            const zone =
-              priority >= fixedFacts.riskMatrixActScore
-                ? "Act"
-                : priority >= fixedFacts.riskMatrixReviewScore
-                  ? "Review"
-                  : "Monitor"
+            const zone = zoneOf(likelihood * impact)
             const ids = cells.get(at) ?? []
             const value =
-              ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" · ")
+              ids.length === 0
+                ? inGrid && named.get(zone) === at
+                  ? zone
+                  : ""
+                : ids.length === rules.perCell
+                  ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}`
+                  : ids.join(", ")
             return kit.part(
               "cell",
               { name: `Risk slot: ${at}`, role: "grid-slot" },
@@ -204,28 +225,51 @@ export const riskMatrix = defineBlock({
           ...key,
           ...(method === "none"
             ? []
-            : [
-                columnFrame("Priority", { sizing: { w: "fill", h: "hug" }, padding: { ...flat, t: "{gap.related}" } }, [
-                  kit.part("label", {
-                    name: "Priority heading",
-                    text: "**Priority by likelihood × impact**",
-                    size: "caption",
-                  }),
-                  kit.part(
-                    "legend",
-                    {
-                      name: "Priority key",
-                      flow: "column",
-                      entries: zones.map((zone) => ({
-                        part: "heat-cell",
-                        words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
-                        props: { fill: rampFill("sequential", zoneSteps[zone]) },
-                      })),
-                    },
-                    { sizing: { w: "fill", h: "hug" } },
-                  ),
-                ]) satisfies LayoutFrame,
-              ]),
+            : inGrid
+              ? [
+                  columnFrame(
+                    "Priority",
+                    { sizing: { w: "fill", h: "hug" }, padding: { ...flat, t: "{gap.related}" } },
+                    [
+                      kit.part("label", {
+                        name: "Priority heading",
+                        text: "**Priority by likelihood × impact**",
+                        size: "caption",
+                      }),
+                      kit.part("label", {
+                        name: "Priority note",
+                        text: zones.map((zone) => zoneWords[zone].replace(" ", "\u00a0")).join(", "),
+                        size: "caption",
+                      }),
+                    ],
+                  ) satisfies LayoutFrame,
+                ]
+              : [
+                  columnFrame(
+                    "Priority",
+                    { sizing: { w: "fill", h: "hug" }, padding: { ...flat, t: "{gap.related}" } },
+                    [
+                      kit.part("label", {
+                        name: "Priority heading",
+                        text: "**Priority by likelihood × impact**",
+                        size: "caption",
+                      }),
+                      kit.part(
+                        "legend",
+                        {
+                          name: "Priority key",
+                          flow: "column",
+                          entries: zones.map((zone) => ({
+                            part: "heat-cell",
+                            words: zoneWords[zone],
+                            props: { fill: rampFill("sequential", zoneSteps[zone]) },
+                          })),
+                        },
+                        { sizing: { w: "fill", h: "hug" } },
+                      ),
+                    ],
+                  ) satisfies LayoutFrame,
+                ]),
         ]),
       ]),
       kit,

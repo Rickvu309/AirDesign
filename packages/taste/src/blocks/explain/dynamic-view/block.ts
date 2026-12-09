@@ -166,7 +166,7 @@ export const dynamicView = defineBlock({
         if (!visited.has(view.trim())) refuse("parts", `place ${name} inside the named ${view} container`)
       }
     }
-    const caption = `**${scenario}** · ${view} dynamic view (${scope}s)`
+    const caption = `**${scenario}:** ${view} dynamic view (${scope}s)`
     if (size === "poster") {
       const told = new Map<string, string>()
       for (const { from, to, does } of steps) {
@@ -185,7 +185,7 @@ export const dynamicView = defineBlock({
         "Dynamic view poster",
         [
           { text: title, size: "heading" },
-          { text: caption, size: "small" },
+          { text: `${caption}; each numbered link is a step, listed below`, size: "small" },
         ],
         zones.length === 0 ? [] : [{ mark: "frame", words: "Dashed frame: system or container" }],
         refuse,

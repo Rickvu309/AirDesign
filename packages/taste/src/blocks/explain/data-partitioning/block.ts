@@ -121,7 +121,7 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
     const first = copies[0]!
     const places = [...new Set(copies.map(({ layer }) => hosts.get(layer)!))]
     const role = `${roleOf(first)}${copies.length === 1 ? "" : ` ×${String(copies.length)}`}`
-    const inline = `**${role}** · ${places.join(", ")}`
+    const inline = `**${role}:** ${places.join(", ")}`
     if (kit.labelSize(inline, "caption").w <= width) return inline
     const stacked = `**${role}**\n${places.join(", ")}`
     const tall = kit.number("{sizing.dataPartitioning.replica.tall}")
@@ -145,7 +145,7 @@ const block = defineBlock({
   }),
   props: {
     title: text("One hash bucket accounts for 34% of writes"),
-    scope: text("Cosmos DB orders · Illustrative peak-hour writes, zones A–C"),
+    scope: text("Cosmos DB orders, illustrative peak-hour writes in zones A–C"),
     key: text("customerId"),
     strategy: choice(["range", "hash"], "hash"),
     bounds: text(""),
@@ -237,7 +237,7 @@ const block = defineBlock({
       load: hotspot?.target === "range" && hotspot.name === label ? hotspot.load : "",
     }))
     const kind = strategy === "range" ? "Range" : "Hash"
-    const keyWords = `**Partition key** ${key}  ·  **Strategy** ${kind}${strategy === "range" ? `\n${bounds}` : ""}`
+    const keyWords = `**Partition key:** ${key}. **Strategy:** ${kind}${strategy === "range" ? `\n${bounds}` : ""}`
     return partitionLayout(
       { title, scope, keyWords, width, axis, groups, marked: hotspot !== undefined },
       {

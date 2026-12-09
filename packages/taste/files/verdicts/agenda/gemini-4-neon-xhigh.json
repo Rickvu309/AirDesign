@@ -1,0 +1,46 @@
+{
+  "block": "agenda",
+  "definition": "sha256:27e4c0cfc96cb2763b15217aa59bf2d2a33a4aa4af14494eb7feaf2648800377",
+  "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5af99f8243d7f0be8376bfc1d3e799bfa9b344b89b3d70d19830d5b715b05d99"
+  },
+  "answers": {
+    "house": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide shows a four-item numbered agenda list (circles 1-4 beside topic titles from 'Nordic pilot results' to 'Germany hiring plan') with no diagram targets, callouts, status tags, or pill badges; row 3 is highlighted only by a royal blue circle and blue title."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels or separate accompanying exhibit text: the slide shows only four numbered agenda rows on a white canvas, each pairing a topic title with a plain comma-separated metadata line ('20 min, Ana, Information' through '15 min, Jonas, Discussion') and no field labels or tag badges."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: instead of labeled chart, diagram, or badge elements, the slide renders a plain four-row numbered agenda on white with dark slate titles and subtitles, pale gray circles for 1, 2, and 4, and a royal blue circle with white numeral 3 beside the blue title 'Germany entry decision'."
+      }
+    }
+  },
+  "decisions": {
+    "label-identifies-target": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    },
+    "label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Two of three judges, from two vendors, found the rule does not apply to this sheet"
+    }
+  }
+}

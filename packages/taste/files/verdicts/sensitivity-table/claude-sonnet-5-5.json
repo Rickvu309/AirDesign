@@ -1,6 +1,6 @@
 {
   "block": "sensitivity-table",
-  "definition": "sha256:d1a538a4d78bfb5524930011ee353e1111d4801554f762f6a3bd2d439bd76b5e",
+  "definition": "sha256:f401b737ad5cdf672d2b19b6b45b844801c3dfe2d311f2b1d2c54218586a5755",
   "checklist": "sha256:cacb27a6a10cc4d9baee9bf897ffce1e44242c965d5892e25e2bcda09d3a70d6",
   "judge": {
     "vendor": "anthropic",
@@ -8,66 +8,136 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:b4fd556d58c6d111e5ed3e515bfd0c006be1f0e4ba56785c0c54ebbe50f4f9d3"
+    "house": "sha256:1072415294da09467a79a2f9a0ba937a8d64670aaed91defe7c2e437b7e9879e"
   },
   "answers": {
     "house": {
       "sensitivity-table-assumptions": {
         "answer": "yes",
-        "evidence": "Discount rate, % runs down the rows (7.0 to 9.0) and Perpetuity growth rate, % runs across the columns (1.0 to 3.0), each with its own heading."
+        "evidence": "Discount rate, % runs down the rows (7.0-9.0) and 'Perpetuity growth rate, %' across the columns (1.0-3.0)."
       },
       "sensitivity-table-outcome": {
         "answer": "yes",
-        "evidence": "All 25 intersections hold a value per share (e.g. 8.0 and 2.0 gives 39.20), with no empty cells."
+        "evidence": "All 25 intersections show a per-share value, e.g. 8.0 and 2.0 gives 39.20; no blanks."
       },
       "sensitivity-table-order": {
         "answer": "yes",
-        "evidence": "Discount rates rise 7.0, 7.5, 8.0, 8.5, 9.0 down the rows and growth rates rise 1.0 to 3.0 across."
+        "evidence": "Rows rise 7.0, 7.5, 8.0, 8.5, 9.0 and columns rise 1.0 to 3.0 in 0.5 steps."
       },
       "sensitivity-table-units": {
         "answer": "yes",
-        "evidence": "Headings say '%' for both assumptions and the subtitle says 'Equity value per share, US$'."
+        "evidence": "Both headings carry '%' and the subtitle states 'Equity value per share (US$)'."
       },
       "sensitivity-table-highlight": {
         "answer": "yes",
-        "evidence": "The base case cell 39.20 has a blue outline and bold text, a note 'Base case outlined' explains it, and the figure is readable without colour."
+        "evidence": "The 39.20 base case has a blue outline and bold, with the note 'Base case outlined'; every value stays printed."
       },
       "sensitivity-table-focus": {
         "answer": "yes",
-        "evidence": "Every cell is the same result, equity value per share, for a pair of discount and growth rates."
+        "evidence": "One result, equity value per share, is crossed by discount rate and growth rate."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by spacing and thin rules, with no empty spacer rows or columns."
+        "evidence": "Hairline row dividers only; no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark numbers on white throughout, above 4.5:1."
+        "evidence": "Dark numerals on white."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Cell values are near-black on white, and the highlighted 39.20 is bold dark with a blue outline."
+        "evidence": "Values are near-black on white; the base-case 39.20 is bold."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Column and row headings are dark or mid-grey on white, above 4.5:1."
+        "evidence": "Headline near-black bold; subtitle and column headings mid-grey on white above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Discount rate, %' and 'Perpetuity growth rate, %' name what the rows and columns are."
+        "evidence": "Row and column headings name which assumption each value sits under."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Discount rate' in the title matches the row heading, and 'base case' matches the note."
+        "evidence": "'Discount rate' and 'Perpetuity growth rate' in the table match the headline wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: the exhibit is a five-by-five grid of values from 30.04 to 57.54, with the 39.20 base case boxed in blue."
+        "evidence": "No horizontal bars: the exhibit is a 5x5 grid of per-share values with discount-rate rows and growth-rate columns."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis heading text is dark on white and the grey 'Discount rate, %' header is about 6:1."
+        "evidence": "Bold dark row labels and grey column headings on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d1a538a4d78bfb5524930011ee353e1111d4801554f762f6a3bd2d439bd76b5e",
+      "checklist": "sha256:cacb27a6a10cc4d9baee9bf897ffce1e44242c965d5892e25e2bcda09d3a70d6",
+      "images": {
+        "house": "sha256:b4fd556d58c6d111e5ed3e515bfd0c006be1f0e4ba56785c0c54ebbe50f4f9d3"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "sensitivity-table-assumptions": {
+            "answer": "yes",
+            "evidence": "Discount rate, % runs down the rows (7.0 to 9.0) and Perpetuity growth rate, % runs across the columns (1.0 to 3.0), each with its own heading."
+          },
+          "sensitivity-table-outcome": {
+            "answer": "yes",
+            "evidence": "All 25 intersections hold a value per share (e.g. 8.0 and 2.0 gives 39.20), with no empty cells."
+          },
+          "sensitivity-table-order": {
+            "answer": "yes",
+            "evidence": "Discount rates rise 7.0, 7.5, 8.0, 8.5, 9.0 down the rows and growth rates rise 1.0 to 3.0 across."
+          },
+          "sensitivity-table-units": {
+            "answer": "yes",
+            "evidence": "Headings say '%' for both assumptions and the subtitle says 'Equity value per share, US$'."
+          },
+          "sensitivity-table-highlight": {
+            "answer": "yes",
+            "evidence": "The base case cell 39.20 has a blue outline and bold text, a note 'Base case outlined' explains it, and the figure is readable without colour."
+          },
+          "sensitivity-table-focus": {
+            "answer": "yes",
+            "evidence": "Every cell is the same result, equity value per share, for a pair of discount and growth rates."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows and columns are separated by spacing and thin rules, with no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numbers on white throughout, above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Cell values are near-black on white, and the highlighted 39.20 is bold dark with a blue outline."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Column and row headings are dark or mid-grey on white, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Discount rate, %' and 'Perpetuity growth rate, %' name what the rows and columns are."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Discount rate' in the title matches the row heading, and 'base case' matches the note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: the exhibit is a five-by-five grid of values from 30.04 to 57.54, with the 39.20 base case boxed in blue."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Axis heading text is dark on white and the grey 'Discount rate, %' header is about 6:1."
+          }
+        }
+      }
+    }
+  ]
 }

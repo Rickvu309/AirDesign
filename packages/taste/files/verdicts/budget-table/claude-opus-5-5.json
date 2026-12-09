@@ -1,6 +1,6 @@
 {
   "block": "budget-table",
-  "definition": "sha256:82f677a5a5c176e1f1b164cf89ec992a75b347db4cd41895e635f743c8788ea6",
+  "definition": "sha256:1a9f34a6c9550c300037e1467aaafc53823cd1ac99681dd708e37c6f723fb2c1",
   "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
   "judge": {
     "vendor": "anthropic",
@@ -8,93 +8,93 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:307d089b8c0016760012ed7c6abd754cd6b5a70b4d0d5dd9dfe4cbcf7a59eba0"
+    "house": "sha256:ae5d15ec91d425a1ee9f8416231d2fbf3d23298b359b2c0d31442ce5de1ee22e"
   },
   "answers": {
     "house": {
       "budget-table-periods-across": {
         "answer": "yes",
-        "evidence": "Columns run 2027, 2028, 2029 left to right, then a Total column, with one cost line per row (Store fit-out, Crew hiring and training, Delivery vans, Software licences)."
+        "evidence": "Columns run 2027, 2028, 2029 left to right then Total, and each of the four rows is one cost line such as 'Delivery vans'."
       },
       "budget-table-grand-total": {
         "answer": "yes",
-        "evidence": "A bold 'Total' row below a heavy rule gives 2.37, 1.02, 0.74e and 4.13e, matching the column sums."
+        "evidence": "A bold 'Total' row under a heavy rule closes the table with 2.37, 1.02, 0.74e and 4.13e."
       },
       "budget-table-group-subtotals": {
         "answer": "n/a",
-        "evidence": "No grouped rows: the four cost lines sit in one flat list that runs straight into the single Total row."
+        "evidence": "No grouped rows: four ungrouped cost lines (Store fit-out to Software licences) feed straight into one Total row."
       },
       "budget-table-unit": {
         "answer": "yes",
-        "evidence": "'$ million' heads the label column once and every cell is a two-decimal million figure such as 1.20 or 0.45."
+        "evidence": "The header cell states '$ million' once and every cell is a plain decimal like 1.20 or 0.45 in that unit."
       },
       "budget-table-estimates": {
         "answer": "yes",
-        "evidence": "Software licences 2029 reads 0.16e and the dependent totals 0.42e, 0.74e and 4.13e carry 'e', explained by the note 'Figures marked e are estimates.'"
+        "evidence": "Estimated cells carry an 'e' (0.16e, 0.42e, 0.74e, 4.13e) and a footnote says 'Figures marked e are estimates.'"
       },
       "budget-table-line-names": {
         "answer": "yes",
-        "evidence": "Row names are noun phrases for what is bought: Store fit-out, Crew hiring and training, Delivery vans, Software licences."
+        "evidence": "Rows are noun phrases for what is bought: 'Store fit-out', 'Crew hiring and training', 'Delivery vans', 'Software licences'."
       },
       "budget-table-not-statement": {
         "answer": "yes",
-        "evidence": "Only cost lines by year with a cost total appear; there is no revenue, margin or profit line."
+        "evidence": "Only cost lines and their total by year appear, with no revenue, margin or profit rows."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The cost-line names in the first column are flush left on one edge, while the year figures are right-aligned."
+        "evidence": "The cost-line names in the first column are left-aligned while the year figures are right-aligned."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by thin grey rules and padding; no blank row or column is inserted anywhere in the table."
+        "evidence": "Rows are separated by thin grey rules and even padding; there are no blank spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Body figures are near-black on white and the grey bold header row ($ million, 2027...) is a mid-dark grey that still clears 4.5:1."
+        "evidence": "Row text and figures are near-black on white; header years are dark grey bold on white."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a plain four-row numeric table with year columns."
+        "evidence": "No horizontal bars: the exhibit is a plain number table of costs by year."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: figures sit in table cells such as 0.60 and 0.20 for Delivery vans."
+        "evidence": "No vertical columns: values are table cells such as 0.60 and 0.20 for Delivery vans."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks: the table lists absolute costs per year and a total, with no delta bars or pins."
+        "evidence": "No variance marks: the table shows only planned costs per year and their totals."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: costs are given only as table figures across 2027 to 2029."
+        "evidence": "No line chart: the exhibit is a five-column cost table."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: every figure is positive, and the empty Store fit-out 2029 cell shows an em dash."
+        "evidence": "No negative values: the lowest figure is a 0 for Store fit-out in 2029."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No value longer than three digits: the largest figures are 4.13e and 2.37, already scaled to $ million."
+        "evidence": "No value longer than three digits: figures are scaled to $ million with two decimals, e.g. 1.21 and 4.13e."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "All numbers, including the bold Total row, are dark navy on white, far above 4.5:1."
+        "evidence": "Figures are black on white, with the bold totals also black."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each row label sits on the same line as its figures and each year header sits directly over its column, so every label's row or column is clear."
+        "evidence": "Each figure sits in the row of its cost line and under its year header, so 0.38 reads as Crew hiring and training in 2028."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The row labels and the footnote use plain wording ('Delivery vans', 'estimates') with no conflicting synonym elsewhere on the slide."
+        "evidence": "Row labels use plain wording such as 'Delivery vans', matching the footnote's plain 'estimates'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: row names label table rows of figures, not bars."
+        "evidence": "No bars: the row labels head a numeric table rather than sitting beside horizontal bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Row labels are near-black on white; the grey footnote 'Figures marked e are estimates.' is still a dark enough grey for 4.5:1."
+        "evidence": "Row labels are black on white; the footnote 'Figures marked e are estimates.' is mid grey on white, still readable."
       }
     }
   },
@@ -219,6 +219,102 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Black row labels and figures on white; the mid-grey header row and grey footnote remain dark enough against the white background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:82f677a5a5c176e1f1b164cf89ec992a75b347db4cd41895e635f743c8788ea6",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "house": "sha256:307d089b8c0016760012ed7c6abd754cd6b5a70b4d0d5dd9dfe4cbcf7a59eba0"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "budget-table-periods-across": {
+            "answer": "yes",
+            "evidence": "Columns run 2027, 2028, 2029 left to right, then a Total column, with one cost line per row (Store fit-out, Crew hiring and training, Delivery vans, Software licences)."
+          },
+          "budget-table-grand-total": {
+            "answer": "yes",
+            "evidence": "A bold 'Total' row below a heavy rule gives 2.37, 1.02, 0.74e and 4.13e, matching the column sums."
+          },
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No grouped rows: the four cost lines sit in one flat list that runs straight into the single Total row."
+          },
+          "budget-table-unit": {
+            "answer": "yes",
+            "evidence": "'$ million' heads the label column once and every cell is a two-decimal million figure such as 1.20 or 0.45."
+          },
+          "budget-table-estimates": {
+            "answer": "yes",
+            "evidence": "Software licences 2029 reads 0.16e and the dependent totals 0.42e, 0.74e and 4.13e carry 'e', explained by the note 'Figures marked e are estimates.'"
+          },
+          "budget-table-line-names": {
+            "answer": "yes",
+            "evidence": "Row names are noun phrases for what is bought: Store fit-out, Crew hiring and training, Delivery vans, Software licences."
+          },
+          "budget-table-not-statement": {
+            "answer": "yes",
+            "evidence": "Only cost lines by year with a cost total appear; there is no revenue, margin or profit line."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "The cost-line names in the first column are flush left on one edge, while the year figures are right-aligned."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated by thin grey rules and padding; no blank row or column is inserted anywhere in the table."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Body figures are near-black on white and the grey bold header row ($ million, 2027...) is a mid-dark grey that still clears 4.5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a plain four-row numeric table with year columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: figures sit in table cells such as 0.60 and 0.20 for Delivery vans."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the table lists absolute costs per year and a total, with no delta bars or pins."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: costs are given only as table figures across 2027 to 2029."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every figure is positive, and the empty Store fit-out 2029 cell shows an em dash."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value longer than three digits: the largest figures are 4.13e and 2.37, already scaled to $ million."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All numbers, including the bold Total row, are dark navy on white, far above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each row label sits on the same line as its figures and each year header sits directly over its column, so every label's row or column is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The row labels and the footnote use plain wording ('Delivery vans', 'estimates') with no conflicting synonym elsewhere on the slide."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: row names label table rows of figures, not bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Row labels are near-black on white; the grey footnote 'Figures marked e are estimates.' is still a dark enough grey for 4.5:1."
           }
         }
       }

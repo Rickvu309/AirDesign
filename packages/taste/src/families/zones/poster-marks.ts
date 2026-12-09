@@ -217,7 +217,7 @@ export function stepsPanel(
       y = first
     }
     const left = column * (columnWidth + gap)
-    const words = step.words ?? `${step.says?.trim()} · ${step.over.trim()}`
+    const words = step.words ?? `${step.says?.trim()}\u00a0(${step.over.trim()})`
     const w = columnWidth - stepGutter
     const h = Math.ceil(kit.labelSize(words, "caption", w).h)
     const at = y

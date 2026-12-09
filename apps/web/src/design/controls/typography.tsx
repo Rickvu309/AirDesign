@@ -68,7 +68,10 @@ export function TypographyControl({ control, onChange }: ControlProps) {
                   <span className="min-w-0 truncate">
                     {choice.label}
                     {choice.detail === undefined ? null : (
-                      <span className="text-muted-foreground">{` · ${choice.detail}`}</span>
+                      <>
+                        {" "}
+                        <span className="text-muted-foreground">{choice.detail}</span>
+                      </>
                     )}
                   </span>
                 </SelectItem>

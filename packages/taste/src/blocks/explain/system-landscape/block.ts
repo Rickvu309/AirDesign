@@ -152,8 +152,8 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
     ...(graph.icons ? ["Icon: main technology"] : []),
     "Arrow: flow",
   ])
-  const key = keyLines(`**Key** · ${marks}`, protocolKey(input.links, true))
-  const heading = `${input.estate.trim()} system landscape · ${input.finding.trim()}`
+  const key = keyLines(`**Key:** ${marks}`, protocolKey(input.links, true))
+  const heading = `${input.estate.trim()} system landscape: ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.systemLandscape.minimum.w}"))
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(

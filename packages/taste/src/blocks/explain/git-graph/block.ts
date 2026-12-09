@@ -188,7 +188,7 @@ const keyWords = (kit: Kit) =>
     "Row: one branch, named where it starts",
     "Line: parent link, parent on the left",
     "^1, ^2: a merge's first and second parent",
-  ].join("  ·  ")
+  ].join("; ")
 
 function keyOf(kit: Kit, width: number, tags: boolean): LayoutFrame {
   const entry = (name: string, sample: Child, words: string): LayoutFrame => ({

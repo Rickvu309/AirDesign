@@ -1,6 +1,6 @@
 {
   "block": "auth-flow",
-  "definition": "sha256:d82b536881713b53348a8f1e69e072dc9d5440ce29ec7816d8a537248507311b",
+  "definition": "sha256:a350c9092a40d4bdf98e3d543f6916a870472ef6f817841b8e590927d81d4426",
   "checklist": "sha256:d3cf7b2ea313d380b31edbea09ed4883ff30b18f6b801c516b74f299706a16c5",
   "judge": {
     "vendor": "anthropic",
@@ -8,90 +8,184 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:d5cbcd970386ef478cbc3735d29bf2ee5d222b0749854e6a099166d34b429d38"
+    "house": "sha256:99fda6a0db5ad5e1c2886385669e3f7ac7b2f57e0f5e822ca81df74d0a7757ab"
   },
   "answers": {
     "house": {
       "auth-flow-trust-boundaries": {
         "answer": "yes",
-        "evidence": "ISSUER Cognito, CLIENT Web shop and RECIPIENT Orders API sit in dashed Identity, Storefront and Orders boundaries; numbered arrows cross between them."
+        "evidence": "Issuer Cognito, client Web shop and recipient Orders API each sit in their own dashed boundary (Identity, Storefront, Orders), and steps 1/2/6, 5 and 3 visibly cross those boundaries."
       },
       "auth-flow-token-actions": {
         "answer": "yes",
-        "evidence": "Steps are titled Issue access token, Issue refresh token, Present, Validate, Refresh, Issue; the key names JWT access token and Refresh token."
+        "evidence": "The step list names each action and token: '1. Issue access token', '2. Issue refresh token', '3. Present access token', '4. Validate access token', '5. Refresh with refresh token', '6. Issue access token'."
       },
       "auth-flow-lifecycle-order": {
         "answer": "yes",
-        "evidence": "Steps 1–3 issue and present, step 4 'Validate access token' is its own badge under Orders API, then 5–6 refresh."
+        "evidence": "Numbers run issue (1, 2), present (3), then a separate badge 4 under Orders API for 'Validate access token – Check issuer and audience', followed by refresh 5 and 6."
       },
       "auth-flow-jwt-verifier": {
         "answer": "yes",
-        "evidence": "Step 4 'Check issuer and audience' at Orders API; key line 'JWT access token · Cognito → Orders API · JWKS' names issuer, audience and keys."
+        "evidence": "Step 4 under Orders API reads 'Check issuer and audience' and the token key names 'JWT access token: Cognito → Orders API, checked with JWKS', naming issuer, audience and verification material."
       },
       "auth-flow-oidc-verifier": {
         "answer": "n/a",
-        "evidence": "No OpenID Connect ID token: only a JWT access token and a refresh token are shown."
+        "evidence": "No OpenID Connect ID token: only a JWT access token and a refresh token are shown in the OAuth 2.0 flow."
       },
       "auth-flow-saml-verifier": {
         "answer": "n/a",
-        "evidence": "No SAML assertion: the flow is OAuth 2.0 with JWT access and refresh tokens."
+        "evidence": "No SAML assertion: the flow carries an OAuth JWT access token from Cognito to the Orders API."
       },
       "auth-flow-refresh-endpoint": {
         "answer": "yes",
-        "evidence": "Badge 5 sits on the arrow from Web shop to Cognito ('Send it to Cognito · HTTPS') and badge 6 returns 'a replacement' access token; the key reads 'Refresh token · Cognito → Cognito', while the only arrow to Orders API is step 3 with the access token."
+        "evidence": "Step 5 arrow goes from Web shop to Cognito only, step 6 returns the replacement access token from Cognito, and the key states 'Refresh token: Cognito → Cognito'; no arrow carries it to Orders API."
       },
       "auth-flow-token-key": {
         "answer": "yes",
-        "evidence": "Key explains the blue numbered route, the badge-under-card check and the dashed trust boundary, plus token issuer → audience."
+        "evidence": "The key explains the blue arrow 'Numbered route', the dashed square 'Trust boundary' and 'Badge under a card means a check at that card', covering every mark drawn."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Cards are named Cognito, Web shop and Orders API."
+        "evidence": "Each card is named in bold: Cognito, Web shop, Orders API, with role captions ISSUER, CLIENT, RECIPIENT."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Role lines ISSUER, CLIENT, RECIPIENT and duties like 'Signs tokens' are black on the light grey card fills inside the Identity, Storefront and Orders boundaries."
+        "evidence": "Black card text on light grey card fill is clearly legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Numbered blue badges sit on the arrows and map to the numbered step list below."
+        "evidence": "Number badges sit on the arrows they describe, e.g. badge 3 on the arrow from Web shop to Orders API, and badge 4 directly under the Orders API card."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'refresh token' and 'Cognito' in the title match step 5 'Send it to Cognito'."
+        "evidence": "The steps reuse the same terms as the key, 'access token' and 'refresh token', and name Cognito and Orders API as in the cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: three cards joined by numbered arrows."
+        "evidence": "No horizontal bars: this is a three-card token-flow diagram with numbered blue arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard terms appear (OAuth, JWT, JWKS, HTTPS); nothing invented to fit."
+        "evidence": "Only established standard terms appear (OAuth 2.0, JWT, JWKS, HTTPS); no ad-hoc short forms were invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Step text is dark on white; badges are white numerals on saturated blue."
+        "evidence": "Step text is black on white and the white digits sit on solid saturated blue discs."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'The shop sends its refresh token only to Cognito' is bold black on white, with the OAuth 2.0 subtitle in dark regular type beneath."
+        "evidence": "Bold black title 'The shop sends its refresh token only to Cognito' and dark subtitle on a white background."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key: the diagram is three token-flow cards with blue numbered arrows, and the key lists a numbered route arrow, a badge note and a dashed trust boundary."
+        "evidence": "No stack: the key covers route arrows, check badges and trust boundaries in a token-flow diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key lines sit openly below the step list with no frame."
+        "evidence": "The key runs as an open line along the bottom with no surrounding frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key uses an arrow glyph, a dashed square swatch and text, matched by shape."
+        "evidence": "Key entries show the actual shapes: a drawn arrow for Numbered route and a dashed square for Trust boundary."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key lines 'JWT access token · Cognito → Orders API · JWKS' and 'Numbered route' are near-black on white; only the arrow sample is blue."
+        "evidence": "Key labels 'Numbered route' and 'Trust boundary' are dark text on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d82b536881713b53348a8f1e69e072dc9d5440ce29ec7816d8a537248507311b",
+      "checklist": "sha256:d3cf7b2ea313d380b31edbea09ed4883ff30b18f6b801c516b74f299706a16c5",
+      "images": {
+        "house": "sha256:d5cbcd970386ef478cbc3735d29bf2ee5d222b0749854e6a099166d34b429d38"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "auth-flow-trust-boundaries": {
+            "answer": "yes",
+            "evidence": "ISSUER Cognito, CLIENT Web shop and RECIPIENT Orders API sit in dashed Identity, Storefront and Orders boundaries; numbered arrows cross between them."
+          },
+          "auth-flow-token-actions": {
+            "answer": "yes",
+            "evidence": "Steps are titled Issue access token, Issue refresh token, Present, Validate, Refresh, Issue; the key names JWT access token and Refresh token."
+          },
+          "auth-flow-lifecycle-order": {
+            "answer": "yes",
+            "evidence": "Steps 1–3 issue and present, step 4 'Validate access token' is its own badge under Orders API, then 5–6 refresh."
+          },
+          "auth-flow-jwt-verifier": {
+            "answer": "yes",
+            "evidence": "Step 4 'Check issuer and audience' at Orders API; key line 'JWT access token · Cognito → Orders API · JWKS' names issuer, audience and keys."
+          },
+          "auth-flow-oidc-verifier": {
+            "answer": "n/a",
+            "evidence": "No OpenID Connect ID token: only a JWT access token and a refresh token are shown."
+          },
+          "auth-flow-saml-verifier": {
+            "answer": "n/a",
+            "evidence": "No SAML assertion: the flow is OAuth 2.0 with JWT access and refresh tokens."
+          },
+          "auth-flow-refresh-endpoint": {
+            "answer": "yes",
+            "evidence": "Badge 5 sits on the arrow from Web shop to Cognito ('Send it to Cognito · HTTPS') and badge 6 returns 'a replacement' access token; the key reads 'Refresh token · Cognito → Cognito', while the only arrow to Orders API is step 3 with the access token."
+          },
+          "auth-flow-token-key": {
+            "answer": "yes",
+            "evidence": "Key explains the blue numbered route, the badge-under-card check and the dashed trust boundary, plus token issuer → audience."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cards are named Cognito, Web shop and Orders API."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Role lines ISSUER, CLIENT, RECIPIENT and duties like 'Signs tokens' are black on the light grey card fills inside the Identity, Storefront and Orders boundaries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered blue badges sit on the arrows and map to the numbered step list below."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'refresh token' and 'Cognito' in the title match step 5 'Send it to Cognito'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: three cards joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard terms appear (OAuth, JWT, JWKS, HTTPS); nothing invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Step text is dark on white; badges are white numerals on saturated blue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'The shop sends its refresh token only to Cognito' is bold black on white, with the OAuth 2.0 subtitle in dark regular type beneath."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the diagram is three token-flow cards with blue numbered arrows, and the key lists a numbered route arrow, a badge note and a dashed trust boundary."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key lines sit openly below the step list with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key uses an arrow glyph, a dashed square swatch and text, matched by shape."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key lines 'JWT access token · Cognito → Orders API · JWKS' and 'Numbered route' are near-black on white; only the arrow sample is blue."
+          }
+        }
+      }
+    }
+  ]
 }

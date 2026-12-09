@@ -223,7 +223,7 @@ export const threatModel = defineBlock({
           "label",
           {
             name: "Words",
-            text: keyBelow ? `**${kind}** · ${says}\n${response}` : `**${kind}**\n${says}\n${response}`,
+            text: keyBelow ? `**${kind}:** ${says}\n${response}` : `**${kind}**\n${says}\n${response}`,
             size: "caption",
           },
           { sizing: { w: "fill", h: "hug" } },
@@ -259,11 +259,11 @@ export const threatModel = defineBlock({
         }
     const kinds = new Set(all.map(({ type }) => type))
     const shapes = [
-      ...(kinds.has("entity") ? ["Rectangle · external entity"] : []),
-      "Oval · numbered process",
-      ...(kinds.has("store") ? ["Parallel lines · data store"] : []),
+      ...(kinds.has("entity") ? ["Rectangle: external entity"] : []),
+      "Oval: numbered process",
+      ...(kinds.has("store") ? ["Parallel lines: data store"] : []),
     ]
-    const marks = ["Arrow · data flow", "Dashed line · trust boundary", "Filled disc · threat number"]
+    const marks = ["Arrow: data flow", "Dashed line: trust boundary", "Filled disc: threat number"]
     const notation = kit.part(
       "label",
       {

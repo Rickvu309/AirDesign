@@ -43,7 +43,7 @@ export function titleSlide(): doom.TreeSlide {
         }),
       ]),
       frame("rule", { box: box(120, 936, 1680, 2), fills: [solid(white, 0.25)] }),
-      copy("meta", "Board of Directors  ·  March 2026", {
+      copy("meta", "Board of Directors, March 2026", {
         style: "caption",
         color: { var: "accent2", tint: 0.72 },
         x: 120,

@@ -1,6 +1,6 @@
 {
   "block": "resource-plan",
-  "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+  "definition": "sha256:8f29f0b292da8971bd97ec3f1daa0175221c38e8b5820d2c467d67799d98ec59",
   "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
   "judge": {
     "vendor": "anthropic",
@@ -8,61 +8,61 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+    "house": "sha256:d4e2fa7a6f6165ca968481967e71777c68e1ae9f30802324cc9c7a0a48340615"
   },
   "answers": {
     "house": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Columns are monthly periods Apr ’27, May ’27, Jun ’27, Jul ’27 with a value per resource per month."
+        "evidence": "Columns are monthly periods Apr ’27, May ’27, Jun ’27 and Jul ’27, each with a planned figure per resource."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The header 'Resource · staff hours' names the single measure used in every row."
+        "evidence": "The stub heading 'Resource (staff hours)' sets one measure for every row, and the title also speaks of staff hours; no second unit appears."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and June's 216 is flagged with a blue ↑ meaning over capacity."
+        "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and June's 216 is blue with an up arrow keyed '↑ = over capacity', 24 hours above 192."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "A bold 'Total demand' row sums the resources in staff hours, e.g. 48 + 16 + 0 = 64 for April."
+        "evidence": "Bold 'Total demand' row sums the three resources in staff hours: 64, 136, 216 (56+112+48), with July shown as TBD."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "Training's July value is '—', explained in the note '— = not yet known', and that month's total is also '—'; April shows a real 0."
+        "evidence": "July training is 'TBD', explained in the note 'TBD = not yet known', while Training in April shows 0 as a real zero before training begins."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "Four periods and three resource categories are shown."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the plan is a numeric table by month."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are split by thin rules and heavier rules around Total demand; no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black figures on white cells, with the blue 216 still strongly contrasting."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values such as 112, bold 136 and blue ↑ 216 read clearly on white."
+        "evidence": "Four monthly periods and three resource categories plus total and capacity rows fit in one table."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names Site surveys, Installation, Training, Total demand and Capacity sit left of their monthly hours under Apr '27–Jul '27, and the blue '↑ 216' in June is explained as over capacity in the footnote."
+        "evidence": "Row stubs (Site surveys, Installation, Training) and month headers frame each figure, so 112 clearly reads as Installation in Jun ’27."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title 'June needs 24 more staff hours' uses the same 'staff hours' unit as the header, matching 216 demand minus 192 capacity in Jun '27."
+        "evidence": "Title 'June needs 24 more staff hours' uses 'staff hours' as in the stub header, and Jun ’27 is the same month."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a numeric table of staff hours by month with ruled total rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black figures on white, bold totals, and a blue '↑ 216' on white all read clearly; the grey footnote is still legible."
+        "evidence": "Row labels are near-black on white; the column header row is bold medium grey on white, still above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin hairlines and heavier rules above Total demand and Capacity, with no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell numbers are dark near-black on white and the blue over-capacity 216 is a saturated blue on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold total values 64 and 136 are black on white and '↑ 216' is bold royal blue on white, readable well above 4.5:1."
       }
     }
   },
@@ -90,15 +90,70 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Columns are monthly periods Apr ’27, May ’27, Jun ’27, Jul ’27 with a value per resource per month."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The header 'Resource · staff hours' names the single measure used in every row."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and June's 216 is flagged with a blue ↑ meaning over capacity."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "A bold 'Total demand' row sums the resources in staff hours, e.g. 48 + 16 + 0 = 64 for April."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "Training's July value is '—', explained in the note '— = not yet known', and that month's total is also '—'; April shows a real 0."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "Four periods and three resource categories are shown."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the plan is a numeric table by month."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are split by thin rules and heavier rules around Total demand; no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black figures on white cells, with the blue 216 still strongly contrasting."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values such as 112, bold 136 and blue ↑ 216 read clearly on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names Site surveys, Installation, Training, Total demand and Capacity sit left of their monthly hours under Apr '27–Jul '27, and the blue '↑ 216' in June is explained as over capacity in the footnote."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title 'June needs 24 more staff hours' uses the same 'staff hours' unit as the header, matching 216 demand minus 192 capacity in Jun '27."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black figures on white, bold totals, and a blue '↑ 216' on white all read clearly; the grey footnote is still legible."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "house": {
-      "judgedHash": "sha256:ea31fdf93907eb354f20ea498387ed72fe33333a657d8c1a4cbed9c2614d2ff0",
-      "freshHash": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    }
-  }
+  ]
 }

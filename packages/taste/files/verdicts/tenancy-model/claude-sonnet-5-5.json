@@ -1,6 +1,6 @@
 {
   "block": "tenancy-model",
-  "definition": "sha256:76fdbb6ab0ffc3b43018d49292c364169aabad9d7867992ab9e24e0436f1aa97",
+  "definition": "sha256:abd5441bb036bd0a17995e9c1f1849e3cb0a33f917abe0bf78aac8632cc930b3",
   "checklist": "sha256:10496b973b7ce36e9206c42e1c021d2207474fd015e4a3734978db55e347d60b",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,144 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e02c3b567d3e4954206fbe4b9e62a73995995e673d8aaad026447a250e6e3043"
+    "house": "sha256:4467b5222e7c61df92ff14dd6298ef6d6cc26ce960bfe507150ef8170b8c8154"
   },
   "answers": {
     "house": {
       "tenancy-model-assignment": {
         "answer": "yes",
-        "evidence": "Acme, Birch and Cobalt each have HTTPS arrows into Shop app; PostgreSQL arrows lead to a 'Acme, Birch' frame with Shared orders and a 'Cobalt only' frame with Cobalt orders."
+        "evidence": "Acme, Birch and Cobalt each connect via HTTPS to Shop app; Acme and Birch go to Shared orders and Cobalt to Cobalt orders."
       },
       "tenancy-model-tier-model": {
         "answer": "yes",
-        "evidence": "Tier headings read 'App tier · pooled' and 'Storage tier · bridged', and a key line defines Bridged as pooled and siloed in one tier."
+        "evidence": "Tiers are titled 'App tier (pooled)' and 'Storage tier (bridged)', and the key says bridged means pooled and siloed in one tier."
       },
       "tenancy-model-silo-owner": {
         "answer": "yes",
-        "evidence": "The Cobalt orders database sits alone in a frame titled 'Cobalt only', naming its single tenant."
+        "evidence": "Cobalt orders sits in a frame titled 'Cobalt only'."
       },
       "tenancy-model-shared-zone": {
         "answer": "yes",
-        "evidence": "The shared Shop app sits in the App tier · pooled frame fed by all three tenants, and Shared orders sits in a frame titled 'Acme, Birch'."
+        "evidence": "Shared orders is inside a frame titled 'Acme, Birch'; the pooled app tier frame covers every tenant per the key."
       },
       "tenancy-model-bridge-mapping": {
         "answer": "yes",
-        "evidence": "The bridged storage tier shows both the shared Aurora database (Acme, Birch) and the tenant-specific Aurora database (Cobalt only)."
-      },
-      "tenancy-model-sharing-key": {
-        "answer": "yes",
-        "evidence": "Key explains the dashed frame as the tenants it serves or every tenant for a tier, and defines Bridged; arrows are labelled in place as HTTPS and PostgreSQL."
+        "evidence": "Storage tier shows both the shared Acme, Birch database and the Cobalt-only database."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node shows a name: tenant cards Acme, Birch, Cobalt; Shop app; Shared orders; Cobalt orders."
+        "evidence": "Cards are named: Acme, Birch, Cobalt, Shop app, Shared orders, Cobalt orders."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on pale grey node cards."
+        "evidence": "Tenant cards ('Standard plan', 'Premium plan') and database cards are near-black on pale grey, far above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title and slate-grey tier headings on white."
+        "evidence": "'Only the premium tenant gets its own database' is near-black bold on the white slide."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked segments; the key explains the dashed frame and the word Bridged."
+        "evidence": "No stack; key has a dashed swatch and a text note."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is two plain text lines below the diagram with a small dashed sample, no enclosing box."
+        "evidence": "Key sits loose below the diagram."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key's dashed sample is the same shape as the frames and its wording matches the frame headings."
+        "evidence": "Key uses a dashed-frame swatch matching the dashed tier frames, with text for Bridged."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white background, high contrast."
+        "evidence": "The two key lines under the diagram ('Dashed frame: ...' and 'Bridged: ...') are dark text on white."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "The only line style is the dashed frame (around the app tier and the two storage groups), and the key explains it ('Dashed frame: the tenants it serves, or every tenant for a tier') and defines the 'Bridged' term. HTTPS and PostgreSQL arrows are labelled on the lines, and the orange and magenta icons sit inside cards that name their service (CONTAINERS, DATABASE, AURORA), so nothing is repeated."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:76fdbb6ab0ffc3b43018d49292c364169aabad9d7867992ab9e24e0436f1aa97",
+      "checklist": "sha256:10496b973b7ce36e9206c42e1c021d2207474fd015e4a3734978db55e347d60b",
+      "images": {
+        "house": "sha256:e02c3b567d3e4954206fbe4b9e62a73995995e673d8aaad026447a250e6e3043"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "tenancy-model-assignment": {
+            "answer": "yes",
+            "evidence": "Acme, Birch and Cobalt each have HTTPS arrows into Shop app; PostgreSQL arrows lead to a 'Acme, Birch' frame with Shared orders and a 'Cobalt only' frame with Cobalt orders."
+          },
+          "tenancy-model-tier-model": {
+            "answer": "yes",
+            "evidence": "Tier headings read 'App tier · pooled' and 'Storage tier · bridged', and a key line defines Bridged as pooled and siloed in one tier."
+          },
+          "tenancy-model-silo-owner": {
+            "answer": "yes",
+            "evidence": "The Cobalt orders database sits alone in a frame titled 'Cobalt only', naming its single tenant."
+          },
+          "tenancy-model-shared-zone": {
+            "answer": "yes",
+            "evidence": "The shared Shop app sits in the App tier · pooled frame fed by all three tenants, and Shared orders sits in a frame titled 'Acme, Birch'."
+          },
+          "tenancy-model-bridge-mapping": {
+            "answer": "yes",
+            "evidence": "The bridged storage tier shows both the shared Aurora database (Acme, Birch) and the tenant-specific Aurora database (Cobalt only)."
+          },
+          "tenancy-model-sharing-key": {
+            "answer": "yes",
+            "evidence": "Key explains the dashed frame as the tenants it serves or every tenant for a tier, and defines Bridged; arrows are labelled in place as HTTPS and PostgreSQL."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node shows a name: tenant cards Acme, Birch, Cobalt; Shop app; Shared orders; Cobalt orders."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale grey node cards."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title and slate-grey tier headings on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments; the key explains the dashed frame and the word Bridged."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is two plain text lines below the diagram with a small dashed sample, no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key's dashed sample is the same shape as the frames and its wording matches the frame headings."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white background, high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:abd5441bb036bd0a17995e9c1f1849e3cb0a33f917abe0bf78aac8632cc930b3",
+      "checklist": "sha256:10496b973b7ce36e9206c42e1c021d2207474fd015e4a3734978db55e347d60b",
+      "images": {
+        "house": "sha256:4467b5222e7c61df92ff14dd6298ef6d6cc26ce960bfe507150ef8170b8c8154"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "tenancy-model-sharing-key": {
+            "answer": "yes",
+            "evidence": "Key explains the dashed frame as the tenants it serves or every tenant for a tier, and 'Bridged' as pooled and siloed in one tier."
+          }
+        }
+      }
+    }
+  ]
 }

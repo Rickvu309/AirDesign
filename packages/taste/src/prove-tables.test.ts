@@ -64,7 +64,7 @@ describe("tables for patterns and exact figures", () => {
       shape: "path",
     })
     expect(layers.find(({ name }) => name === "Low and high")?.chars).toBe(
-      "↓ Low 0 on Jan 1, 2024 · ↑ High 98 on Jul 26, 2025",
+      "↓ Low 0 on Jan 1, 2024; ↑ High 98 on Jul 26, 2025",
     )
   })
 
@@ -98,13 +98,13 @@ describe("tables for patterns and exact figures", () => {
       deck,
     )
     const nodes = JSON.stringify(drawn)
-    expect(nodes).toContain("Rate: 2025-02 · 3")
+    expect(nodes).toContain("Rate: 2025-02, 3")
     expect(nodes).toContain('"chars":"0%"')
     expect(nodes).toContain('"chars":"80%"')
     expect(layersOf("cohort-table", theme, format).find(({ name }) => name === "Subtitle")?.chars).toBe(
       "Share of paying subscribers still active, by first-paid month, January to June 2025",
     )
-    const whole = layersOf("cohort-table", theme, format).find(({ name }) => name === "Rate: 2025-01 · 1")
+    const whole = layersOf("cohort-table", theme, format).find(({ name }) => name === "Rate: 2025-01, 1")
     expect(whole?.chars).toBe("79%")
     const fractional = block(
       "cohort-table",
@@ -113,9 +113,9 @@ describe("tables for patterns and exact figures", () => {
     )
     expect(JSON.stringify(fractional)).toContain('"chars":"80.0%"')
     expect(JSON.stringify(fractional)).toContain('"chars":"70.5%"')
-    expect(nodes).toContain("Missing: 2025-02 · 2")
-    expect(nodes).toContain("— = no reading")
-    expect(nodes).not.toContain("Rate: 2025-04 · 2")
+    expect(nodes).toContain("Missing: 2025-02, 2")
+    expect(nodes).toContain("n/a = no reading")
+    expect(nodes).not.toContain("Rate: 2025-04, 2")
     expect(() => block("cohort-table", { through: "2025-01" }, deck)).toThrow(/elapsed/i)
   })
 
@@ -125,7 +125,7 @@ describe("tables for patterns and exact figures", () => {
     expect(words("Title")).toBe("Subscribers still active at month 3 rose from 62% to 77%")
     expect(words("Retention measure")).toBe("Subscribers still active")
     expect(words("Cohort timing")).toContain("M1 = first month after first payment")
-    expect(words("Cohort timing")).not.toContain("—")
+    expect(words("Cohort timing")).not.toContain("n/a")
     expect(words("Column: 1")).toBe("Count")
   })
 

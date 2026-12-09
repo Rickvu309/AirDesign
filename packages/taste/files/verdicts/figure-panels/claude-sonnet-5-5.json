@@ -1,6 +1,6 @@
 {
   "block": "figure-panels",
-  "definition": "sha256:826c289dee3a1d533778f0419a6d9d0bc097e48c51690b1fa1504df66e14d816",
+  "definition": "sha256:395d8202d8b757f1625b69875063d1e0ccf8776d9df55bc776f4223393bb62aa",
   "checklist": "sha256:94455a2e4a042f58c651933982780c1049419ad5283ac8590ad9c6268667baea",
   "judge": {
     "vendor": "anthropic",
@@ -8,38 +8,80 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:9f16178d5a6d4439a11f4e23b03c4c8e91bc297077d732065e4e54d8e32202f5"
+    "house": "sha256:ba7b1813da7abadcb12274df701a1d57b32852230d9f8acb122e05d788bc79ec"
   },
   "answers": {
     "house": {
       "figure-panels-one-figure": {
         "answer": "yes",
-        "evidence": "Both map panels sit together under the single title 'South Florida's east coast was hotter', with one caption block below."
+        "evidence": "Two map panels A and B sit together under the one title 'South Florida's east coast was hotter' with one caption."
       },
       "figure-panels-mapping": {
         "answer": "yes",
-        "evidence": "Dark circles carry A and B above the panels, and the caption lists 'A Average land surface temperature (°C)' and 'B Tree canopy coverage (% of land area)'."
+        "evidence": "Dark circles A and B sit above the panels, and caption lines begin 'A Average land surface temperature' and 'B Tree canopy coverage'."
       },
       "figure-panels-letter-order": {
         "answer": "yes",
-        "evidence": "A is on the left and B is to its right, in reading order."
+        "evidence": "A is the left panel and B is to its right, reading left to right."
       },
       "figure-panels-figure-message": {
         "answer": "yes",
-        "evidence": "The caption says 'In 2023, higher surface temperatures followed the east coast. Tree cover was sparse in parts of that strip.'"
+        "evidence": "Caption says higher 2023 surface temperatures followed the east coast and tree cover was sparse in parts of that strip."
       },
       "figure-panels-shared-key": {
         "answer": "yes",
-        "evidence": "Each panel has its own colour key, from <32 °C up to >45 °C and from 0% up to >24%, and the units are in the caption."
+        "evidence": "Each map has its own colour key (<32 °C to >45 °C; 0% to >24%), and the caption defines the measures; no obscure abbreviations."
       },
       "figure-panels-structure": {
         "answer": "yes",
-        "evidence": "Two panels sit side by side in one row, with a wide white gap between the A and B columns."
+        "evidence": "Two panels sit side by side in one row with clear white space between them."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'South Florida's east coast was hotter' is set in bold dark navy on white, with very high contrast."
+        "evidence": "Near-black bold title on white background."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:826c289dee3a1d533778f0419a6d9d0bc097e48c51690b1fa1504df66e14d816",
+      "checklist": "sha256:94455a2e4a042f58c651933982780c1049419ad5283ac8590ad9c6268667baea",
+      "images": {
+        "house": "sha256:9f16178d5a6d4439a11f4e23b03c4c8e91bc297077d732065e4e54d8e32202f5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-panels-one-figure": {
+            "answer": "yes",
+            "evidence": "Both map panels sit together under the single title 'South Florida's east coast was hotter', with one caption block below."
+          },
+          "figure-panels-mapping": {
+            "answer": "yes",
+            "evidence": "Dark circles carry A and B above the panels, and the caption lists 'A Average land surface temperature (°C)' and 'B Tree canopy coverage (% of land area)'."
+          },
+          "figure-panels-letter-order": {
+            "answer": "yes",
+            "evidence": "A is on the left and B is to its right, in reading order."
+          },
+          "figure-panels-figure-message": {
+            "answer": "yes",
+            "evidence": "The caption says 'In 2023, higher surface temperatures followed the east coast. Tree cover was sparse in parts of that strip.'"
+          },
+          "figure-panels-shared-key": {
+            "answer": "yes",
+            "evidence": "Each panel has its own colour key, from <32 °C up to >45 °C and from 0% up to >24%, and the units are in the caption."
+          },
+          "figure-panels-structure": {
+            "answer": "yes",
+            "evidence": "Two panels sit side by side in one row, with a wide white gap between the A and B columns."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'South Florida's east coast was hotter' is set in bold dark navy on white, with very high contrast."
+          }
+        }
+      }
+    }
+  ]
 }

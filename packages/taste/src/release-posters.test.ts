@@ -199,6 +199,6 @@ describe("ci-cd-pipeline cards", () => {
   ] as const)("keeps a kind word its stage already names off the %s cards", (_, props) => {
     const shown = kinds(props)
     expect(shown.length).toBeGreaterThan(0)
-    for (const { layer, kind } of shown) expect(layer.toLowerCase().startsWith(kind.split(" · ")[0]!)).toBe(false)
+    for (const { layer, kind } of shown) expect(layer.toLowerCase().startsWith(kind.split(", ")[0]!)).toBe(false)
   })
 })

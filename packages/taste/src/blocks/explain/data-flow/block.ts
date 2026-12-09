@@ -169,12 +169,12 @@ function notation(kit: Kit): LayoutFrame {
     children: [
       kit.part("label", {
         name: "Shape key",
-        text: "Rectangle · external entity    Numbered oval · process    Open parallel lines · store",
+        text: "Rectangle: external entity    Numbered oval: process    Open parallel lines: store",
         size: "caption",
       }),
       kit.part("label", {
         name: "Flow and level key",
-        text: "Arrow · named payload    Open end · parent interface    Tint · diagram level",
+        text: "Arrow: named payload    Open end: parent interface    Tint: diagram level",
         size: "caption",
       }),
     ],
@@ -311,7 +311,7 @@ export const dataFlow = defineBlock({
               },
               children: [
                 panel("Parent panel", "Parent diagram", overview.drawing),
-                panel("Child panel", `Process ${number} expanded · ${focus}`, detail.drawing),
+                panel("Child panel", `Process ${number} expanded: ${focus}`, detail.drawing),
               ],
             },
             notation(kit),

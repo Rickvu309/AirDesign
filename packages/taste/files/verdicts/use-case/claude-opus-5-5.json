@@ -1,6 +1,6 @@
 {
   "block": "use-case",
-  "definition": "sha256:2711ea7b38911832c9cbaab3fb543993c703ca4459e67d97dd4496afb324ff61",
+  "definition": "sha256:e5a6666a3d330eccd7fc97df686ef8ec575e4c8755abed77550f761451bb1295",
   "checklist": "sha256:6a2b4a6adcb6fe4d573d1f1666751c2e87612b95f996699c718ddc69bf0ffeaf",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:9421b0cf0b556137140d72b24f3648f5d15a7418d147736f998a407b5836f973"
+    "house": "sha256:e1bc0f6d38673551fa802b772cccf6765aacea3647ccfd7cc7efaac1812caaef"
   },
   "answers": {
     "house": {
       "use-case-subject": {
         "answer": "yes",
-        "evidence": "All six ellipses sit inside one rectangle named 'Returns portal' at its top left. Shopper and Carrier stand outside on the left and Support agent outside on the right."
+        "evidence": "All six ellipses sit inside one rectangle titled 'Returns portal' at its top left; Shopper, Carrier and Support agent stick figures stand outside it."
       },
       "use-case-actor-goals": {
         "answer": "yes",
-        "evidence": "The actors are roles tied to goals: Shopper to 'Start a return', Carrier to 'Ship a return' and Support agent to 'Refund a return'."
+        "evidence": "Role actors link to outcome goals: Shopper to 'Start a return', Carrier to 'Ship a return', Support agent to 'Refund a return'."
       },
       "use-case-include": {
         "answer": "yes",
-        "evidence": "The dashed «include» arrow runs from the base 'Start a return' with its open head on 'Check eligibility'."
+        "evidence": "The dashed «include» arrow runs from the base 'Start a return' to the included 'Check eligibility', arrowhead at Check eligibility."
       },
       "use-case-extend": {
         "answer": "yes",
-        "evidence": "The «extend» arrows run from 'Book a pickup' to 'Ship a return' and from 'Text a receipt' to 'Refund a return', with the heads on the base cases, which stand on their own."
+        "evidence": "«extend» arrows point from 'Book a pickup' to 'Ship a return' and from 'Text a receipt' to 'Refund a return'; both bases stand alone as actor goals."
       },
       "use-case-both-relations": {
         "answer": "yes",
-        "evidence": "Included behaviour is 'Check eligibility' (via «include»), and extensions are 'Book a pickup' and 'Text a receipt' (via «extend»)."
+        "evidence": "Check eligibility is an included behaviour, and Book a pickup and Text a receipt are extensions, all inside the Returns portal."
       },
       "use-case-level": {
         "answer": "yes",
-        "evidence": "The ellipses are linked only by association, «include» and «extend». No arrows order them into a step sequence."
+        "evidence": "Ellipses are linked only by «include» and «extend» relations, with no numbered or sequential flow between them."
       },
       "use-case-notation-key": {
         "answer": "yes",
-        "evidence": "The key below the diagram explains the subject rectangle, actor figure, goal ellipse, solid association and open dashed arrow, with «include» meaning required and «extend» optional."
+        "evidence": "Key lists Subject rectangle, Actor figure, Goal ellipse, Solid association and Open dashed arrow with «include» required and «extend» optional."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each «include» or «extend» stereotype is set inline on its own dashed arrow, and each actor's name sits under its stick figure."
+        "evidence": "Use-case names sit inside their ellipses, actor names under each figure, and «include»/«extend» labels in the middle of their dashed arrows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'check eligibility', 'pickup' and 'text receipts' match the ellipses 'Check eligibility', 'Book a pickup' and 'Text a receipt'."
+        "evidence": "Title words 'check eligibility', 'pickup', 'text receipts' match the ellipses 'Check eligibility', 'Book a pickup' and 'Text a receipt'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars: the slide is a UML use-case diagram of ellipses and actors."
+        "evidence": "No horizontal bars: a UML use-case diagram with ellipses, a system rectangle and stick-figure actors."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All labels are full words, such as 'Support agent' and 'Refund a return'. No abbreviations appear."
+        "evidence": "No abbreviations: every label is full words such as 'Refund a return' and 'Support agent'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The ellipse and actor labels are dark on white. The key text is medium grey on white and still readable."
+        "evidence": "Ellipse and actor labels are near-black on white; the grey key text is mid-dark grey on white at about 5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold black title 'Returns check eligibility, with pickup and text receipts optional' is on white."
+        "evidence": "Title 'Returns check eligibility, with pickup and text receipts optional' is bold near-black on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2711ea7b38911832c9cbaab3fb543993c703ca4459e67d97dd4496afb324ff61",
+      "checklist": "sha256:6a2b4a6adcb6fe4d573d1f1666751c2e87612b95f996699c718ddc69bf0ffeaf",
+      "images": {
+        "house": "sha256:9421b0cf0b556137140d72b24f3648f5d15a7418d147736f998a407b5836f973"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "use-case-subject": {
+            "answer": "yes",
+            "evidence": "All six ellipses sit inside one rectangle named 'Returns portal' at its top left. Shopper and Carrier stand outside on the left and Support agent outside on the right."
+          },
+          "use-case-actor-goals": {
+            "answer": "yes",
+            "evidence": "The actors are roles tied to goals: Shopper to 'Start a return', Carrier to 'Ship a return' and Support agent to 'Refund a return'."
+          },
+          "use-case-include": {
+            "answer": "yes",
+            "evidence": "The dashed «include» arrow runs from the base 'Start a return' with its open head on 'Check eligibility'."
+          },
+          "use-case-extend": {
+            "answer": "yes",
+            "evidence": "The «extend» arrows run from 'Book a pickup' to 'Ship a return' and from 'Text a receipt' to 'Refund a return', with the heads on the base cases, which stand on their own."
+          },
+          "use-case-both-relations": {
+            "answer": "yes",
+            "evidence": "Included behaviour is 'Check eligibility' (via «include»), and extensions are 'Book a pickup' and 'Text a receipt' (via «extend»)."
+          },
+          "use-case-level": {
+            "answer": "yes",
+            "evidence": "The ellipses are linked only by association, «include» and «extend». No arrows order them into a step sequence."
+          },
+          "use-case-notation-key": {
+            "answer": "yes",
+            "evidence": "The key below the diagram explains the subject rectangle, actor figure, goal ellipse, solid association and open dashed arrow, with «include» meaning required and «extend» optional."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each «include» or «extend» stereotype is set inline on its own dashed arrow, and each actor's name sits under its stick figure."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'check eligibility', 'pickup' and 'text receipts' match the ellipses 'Check eligibility', 'Book a pickup' and 'Text a receipt'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars: the slide is a UML use-case diagram of ellipses and actors."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All labels are full words, such as 'Support agent' and 'Refund a return'. No abbreviations appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The ellipse and actor labels are dark on white. The key text is medium grey on white and still readable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black title 'Returns check eligibility, with pickup and text receipts optional' is on white."
+          }
+        }
+      }
+    }
+  ]
 }

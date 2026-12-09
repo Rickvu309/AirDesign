@@ -53,7 +53,7 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
 })
 
 const standing = (dates: string, dated: boolean, state: string) =>
-  [state, dated ? (dates.trim() === "" ? toBeConfirmed : dates) : ""].filter((each) => each !== "").join(" · ")
+  [state, dated ? (dates.trim() === "" ? toBeConfirmed : dates) : ""].filter((each) => each !== "").join(", ")
 
 const detail = (
   { dates, activities }: { readonly dates: string; readonly activities: string },

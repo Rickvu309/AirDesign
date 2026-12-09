@@ -1,6 +1,6 @@
 {
   "block": "competitor-grid",
-  "definition": "sha256:7e0a76075c5e1e1677d11fa83f2650021623545e39f12e7c28071cbfeee72050",
+  "definition": "sha256:bc7eb56d54b596dc0439cb32cddd9f27c09177f38da3eafa51743e00c9638a53",
   "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
   "judge": {
     "vendor": "anthropic",
@@ -8,86 +8,176 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:99688ad6bfc858429327209346e278f2be30004140418e68bd7be5770d4e0359"
+    "house": "sha256:9e7c43ed4d42accba0a4e40b8f7e726d4b2fbc6c746ce69b8758ebdf4cf84e2f"
   },
   "answers": {
     "house": {
       "cg-competitor-rows": {
         "answer": "yes",
-        "evidence": "Five rows, each named by bold company name at left (Ours, Northwind, Contoso, Fabrikam, Tailspin), with Customers, Pricing, Self-serve, Regions as columns."
+        "evidence": "Each company is one row named in bold at the start (Ours, Northwind, Contoso, Fabrikam, Tailspin) with Customers, Pricing, Self-serve and Regions as columns."
       },
       "cg-own-company-same-terms": {
         "answer": "yes",
-        "evidence": "The 'Ours' row has all four attributes like the rivals and is the only row with a light grey band."
+        "evidence": "The 'Ours' row has values in all four attribute columns and is the only row with a pale grey band."
       },
       "cg-few-attributes": {
         "answer": "yes",
-        "evidence": "Four attribute columns: Customers, Pricing, Self-serve and Regions, within two to six."
+        "evidence": "Four attributes compare the field: Customers, Pricing, Self-serve and Regions."
       },
       "cg-every-answer-shown": {
         "answer": "yes",
-        "evidence": "Every cell is filled; Tailspin's unknown customer count shows a dash which the key defines as 'Not known', distinct from 'No' (empty circle)."
+        "evidence": "Every cell is filled; Tailspin's unknown customer count shows '?', which the key defines as 'Not known', and Contoso's No is an empty circle."
       },
       "cg-order": {
         "answer": "yes",
-        "evidence": "Our row comes first, then rivals by customers descending 48,000, 31,000, 9,500, with the unknown Tailspin last."
+        "evidence": "After the Ours row, rivals run by customer count: Northwind 48,000, Contoso 31,000, Fabrikam 9,500, then Tailspin with an unknown count last."
       },
       "cg-marks-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Self-serve uses a filled circle, half-filled circle, outline circle and a dash, all distinct by shape and listed with words in the key."
+        "evidence": "Self-serve marks differ in shape, a filled circle for Yes, half-filled for Partly and an outline for No, with the key spelling the words out."
       },
       "cg-maps-not-ranks": {
         "answer": "yes",
-        "evidence": "Each competitor carries four attributes (customers, pricing model, self-serve, regions), so the grid maps the field."
+        "evidence": "Each competitor carries four attributes, including regions and self-serve, so it is not a ranking on one figure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Company names at row starts and column headers (Customers, Pricing, Self-serve, Regions) clearly say what each cell describes."
+        "evidence": "Row names in bold and the column headings Customers, Pricing, Self-serve and Regions name each cell's subject."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says 'self-serve' and the column is headed 'Self-serve'; key terms Yes/Partly/No match plain language."
+        "evidence": "The title says 'self-serve' and the column heading and key use 'Self-serve' and 'Yes/Partly/No'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the grid uses text cells and circle marks only."
+        "evidence": "No horizontal bars; the exhibit is a five-row comparison table."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Company names are bold near-black on white or light grey; column headings are slate grey on white, above 4.5:1."
+        "evidence": "Bold near-black company names and dark grey headings on white."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are divided by hairline rules and padding; there are no empty spacer rows or columns."
+        "evidence": "Rows are separated only by thin hairlines with no blank spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Cell text such as '12,000', 'Per seat' and 'EU, US' is dark navy on white or pale grey band."
+        "evidence": "Near-black cell text on white or the pale grey Ours band, and bright blue marks on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Grey column headers on white with a heavy dark rule below; title is near-black bold."
+        "evidence": "The bold near-black title 'We offer self-serve in the EU and US' is on white, and the grey column headings are readable."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The key (Yes, Partly, No, Not known) is needed because the circle symbols cannot be labelled in the cells; it is one compact line above the table."
+        "evidence": "The key is needed because the Self-serve circles carry no words in the cells, and it is a single compact row."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked bars or stacks; the key explains circle marks in a table."
+        "evidence": "No stack; the key is a row of mark samples for Yes, Partly, No and Not known."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a single line of symbol-plus-word entries sitting on the white background with no enclosing box."
+        "evidence": "The key row sits above the table with no enclosing box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries pair each shape (filled, half, outline, dash) with a word, and the cell marks reuse the same shapes."
+        "evidence": "Key entries pair each glyph shape (full, half, empty circle, '?') with a word."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words are slate grey on white at readable size, above 4.5:1."
+        "evidence": "Key words 'Yes', 'Partly', 'No' and 'Not known' are dark grey on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:7e0a76075c5e1e1677d11fa83f2650021623545e39f12e7c28071cbfeee72050",
+      "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
+      "images": {
+        "house": "sha256:99688ad6bfc858429327209346e278f2be30004140418e68bd7be5770d4e0359"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cg-competitor-rows": {
+            "answer": "yes",
+            "evidence": "Five rows, each named by bold company name at left (Ours, Northwind, Contoso, Fabrikam, Tailspin), with Customers, Pricing, Self-serve, Regions as columns."
+          },
+          "cg-own-company-same-terms": {
+            "answer": "yes",
+            "evidence": "The 'Ours' row has all four attributes like the rivals and is the only row with a light grey band."
+          },
+          "cg-few-attributes": {
+            "answer": "yes",
+            "evidence": "Four attribute columns: Customers, Pricing, Self-serve and Regions, within two to six."
+          },
+          "cg-every-answer-shown": {
+            "answer": "yes",
+            "evidence": "Every cell is filled; Tailspin's unknown customer count shows a dash which the key defines as 'Not known', distinct from 'No' (empty circle)."
+          },
+          "cg-order": {
+            "answer": "yes",
+            "evidence": "Our row comes first, then rivals by customers descending 48,000, 31,000, 9,500, with the unknown Tailspin last."
+          },
+          "cg-marks-not-colour-alone": {
+            "answer": "yes",
+            "evidence": "Self-serve uses a filled circle, half-filled circle, outline circle and a dash, all distinct by shape and listed with words in the key."
+          },
+          "cg-maps-not-ranks": {
+            "answer": "yes",
+            "evidence": "Each competitor carries four attributes (customers, pricing model, self-serve, regions), so the grid maps the field."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Company names at row starts and column headers (Customers, Pricing, Self-serve, Regions) clearly say what each cell describes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'self-serve' and the column is headed 'Self-serve'; key terms Yes/Partly/No match plain language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the grid uses text cells and circle marks only."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Company names are bold near-black on white or light grey; column headings are slate grey on white, above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are divided by hairline rules and padding; there are no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell text such as '12,000', 'Per seat' and 'EU, US' is dark navy on white or pale grey band."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Grey column headers on white with a heavy dark rule below; title is near-black bold."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The key (Yes, Partly, No, Not known) is needed because the circle symbols cannot be labelled in the cells; it is one compact line above the table."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars or stacks; the key explains circle marks in a table."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a single line of symbol-plus-word entries sitting on the white background with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries pair each shape (filled, half, outline, dash) with a word, and the cell marks reuse the same shapes."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words are slate grey on white at readable size, above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

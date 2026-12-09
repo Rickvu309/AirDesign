@@ -105,7 +105,7 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       .filter(({ type }) => used.has(type))
       .map(
         ({ type, issuer, audience, verification }) =>
-          `**${tokenNames.get(type)}** · ${issuer} → ${audience}${verification === undefined ? "" : ` · ${verification}`}`,
+          `**${tokenNames.get(type)}**: ${issuer} → ${audience}${verification === undefined ? "" : `, checked with ${verification}`}`,
       ),
   }
 }
@@ -244,7 +244,7 @@ export const authFlow = defineBlock({
         refuse,
         steps: route.steps,
         title,
-        caption: `${scenario} · Token key reads issuer → audience`,
+        caption: `${scenario}. Token key reads issuer → audience`,
         boundary: "Trust boundary",
         tokenKey: route.tokens,
         gap: kit.number(

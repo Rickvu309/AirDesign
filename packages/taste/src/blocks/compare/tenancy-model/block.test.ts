@@ -59,10 +59,10 @@ it("marks each tier pooled, siloed or bridged from the tenants each resource ser
   const { parts, pools } = tenancyOf(elements)
   expect([...new Set(parts.map(({ layer }) => layer))]).toEqual([
     "Tenants",
-    "App tier · pooled",
-    "Storage tier · bridged",
+    "App tier (pooled)",
+    "Storage tier (bridged)",
   ])
-  expect(pools).toEqual(["App tier · pooled", "Acme, Birch", "Cobalt only"])
+  expect(pools).toEqual(["App tier (pooled)", "Acme, Birch", "Cobalt only"])
   const siloed = elements.map((part) =>
     part.name === "Shop app"
       ? part

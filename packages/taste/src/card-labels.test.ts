@@ -137,11 +137,11 @@ describe("labelled kind line", () => {
   const kind = { name: "Web", type: "Container", technology: "React", does: "", icon: "tech/react" }
 
   it("names the technology beside the kind when the part has a product icon", () => {
-    expect(labelledWords(kind).context).toBe("CONTAINER · REACT")
+    expect(labelledWords(kind).context).toBe("CONTAINER, REACT")
     expect(
       labelledWords({ ...kind, name: "Checkout", type: "Web server", technology: "Amazon EC2", icon: "aws/ec2" })
         .context,
-    ).toBe("WEB SERVER · AMAZON EC2")
+    ).toBe("WEB SERVER, AMAZON EC2")
   })
 
   it("does not repeat a product the name already says, or an empty technology", () => {
@@ -184,7 +184,7 @@ describe("labelled architecture posters", () => {
       it(`labels the kind on ${name} poster cards with no brackets in ${style.id}`, () => {
         const drawnWords = words(poster(kit))
         expect(drawnWords.filter((each) => /[[\]]/u.test(each))).toEqual([])
-        expect(drawnWords.some((each) => /^(WEB SERVER|DATASET)( · [^\n]+)?\n/u.test(each))).toBe(true)
+        expect(drawnWords.some((each) => /^(WEB SERVER|DATASET)(, [^\n]+)?\n/u.test(each))).toBe(true)
       })
     }
 })
@@ -355,7 +355,7 @@ describe("a labelled kind line that cannot fit on one line", () => {
         )
         const lines = lineTexts(draw(kit), style.theme)
         expect(lines.some((line) => line.startsWith("GUARDRAIL") || line.startsWith("SERVICE"))).toBe(true)
-        expect(lines.filter((line) => /^·|·$/u.test(line))).toEqual([])
+        expect(lines.filter((line) => /^,/u.test(line))).toEqual([])
       })
 
   it("breaks a kind and technology that do not fit without the separator, and keeps them on one line when they fit", () => {
@@ -366,8 +366,8 @@ describe("a labelled kind line that cannot fit on one line", () => {
     )
     const part = tight[0]!
     expect(labelledWords(part, { kit, width: 120 }).context).toBe("CORPUS\nAMAZON S3")
-    expect(labelledWords(part, { kit, width: 600 }).context).toBe("CORPUS · AMAZON S3")
-    expect(labelledWords(part).context).toBe("CORPUS · AMAZON S3")
+    expect(labelledWords(part, { kit, width: 600 }).context).toBe("CORPUS, AMAZON S3")
+    expect(labelledWords(part).context).toBe("CORPUS, AMAZON S3")
   })
 })
 

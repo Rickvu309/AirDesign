@@ -99,7 +99,7 @@ describe("an architecture diagram sample", () => {
         .default as readonly Record<string, string>[]
     ).map(({ does = "", ...part }) => (does === "" ? part : { ...part, does }))
     const text = sampleText("tenancy-model", { elements })
-    expect(text).toContain("Database · Aurora")
+    expect(text).toContain("Database, Aurora")
     expect(text).not.toContain("DATABASE")
   })
 
@@ -184,7 +184,7 @@ describe("the abbreviation finder", () => {
 
   it("reads a capitalised word in the casing its block writes it", () => {
     const drawn = unshouted(
-      "SERVICE · API GATEWAY\nOrders",
+      "SERVICE, API GATEWAY\nOrders",
       '{"guidance":"Each Service selects Pods; an API gateway fronts it"}',
     )
     expect(abbreviationsIn(drawn)).toEqual(["API"])

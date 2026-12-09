@@ -1,6 +1,6 @@
 {
   "block": "threat-model",
-  "definition": "sha256:a3e1cb0864a34cbca20954b63af8ee4b6accd9754bf6c05673dcdc950f74b114",
+  "definition": "sha256:98f3b5caed878e4777a1c701b8cdf48ffe0939816f667aa191ffaf7a176b857c",
   "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
   "judge": {
     "vendor": "anthropic",
@@ -8,62 +8,128 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e18f59aa4fb3fea3e6daf3230e66002841055c7fc297c306ea6bdafea6a8bfda"
+    "house": "sha256:dea3d0d5c6695967992205243bff0afaa963246d7ab9155b7886174e18e52ff1"
   },
   "answers": {
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "The DFD roles are distinct: rectangles for the external entities Mobile app and Payment provider, numbered ovals for processes 1.0–3.0, parallel lines for the Order records store, and arrows for flows. Public internet and Payments network are labelled."
+        "evidence": "Rectangles Mobile app and Payment provider are external entities, ovals 1.0 Checkout, 2.0 Payments, 3.0 Fulfilment are processes, parallel lines frame the Order records store, and arrows are labelled flows, as the key states."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "A blue dashed line separates Public internet from Payments network. The Checkout request, Charge request and Payment webhook flows visibly cross it."
+        "evidence": "A blue dashed trust boundary separates 'Public internet' from 'Payments network', and the Checkout request, Charge request and Payment webhook arrows visibly cross it."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 is on the Checkout request crossing, pin 2 on the Payment webhook, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store."
+        "evidence": "Each pin sits on an identifiable target: 1 on the Checkout request crossing, 2 on the Payment webhook crossing, 3 on the Checkout process, 4 on Order records."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "The black discs 1–4 in the drawing match the four numbered entries on the right, such as '4 Repudiation' next to the pin on Order records."
+        "evidence": "Black numbered discs 1–4 in the drawing match the four numbered entries in the right-hand threat list."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Each entry names a STRIDE category and the harm, for example 'Spoofing / Forged webhook marks order paid' and 'Denial of service / Bots flood checkout'."
+        "evidence": "Each entry is headed by a STRIDE category (Information disclosure, Spoofing, Denial of service, Repudiation) with a specific failure such as 'Forged webhook marks order paid'."
       },
       "threat-model-response": {
         "answer": "yes",
-        "evidence": "Threats 1–3 list mitigations ('encrypt in transit', 'verify its signature', 'rate limit per device'), and threat 4 states 'Mitigation to be defined'."
+        "evidence": "Threats 1–3 list mitigations (encrypt in transit, verify its signature, rate limit per device) and threat 4 says 'Mitigation to be defined'."
       },
       "threat-model-notation-key": {
         "answer": "yes",
-        "evidence": "The grey key under the drawing explains the rectangle, oval, parallel lines, arrow, dashed line (trust boundary) and filled disc (threat number), which covers every mark used."
+        "evidence": "The key line defines rectangle, oval, parallel lines, arrow, dashed line and filled disc, covering every mark in the drawing."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each flow label sits beside its own arrow, such as 'Charge order' by the vertical arrow and 'Paid order' over the Payments-to-Fulfilment arrow. The zone names sit on each side of the boundary."
+        "evidence": "Flow labels sit beside their arrows, e.g. 'Order row' beside the arrow up into Order records, and zone names sit at the top of each side of the boundary."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Order records' is the exact store label, and the threat text reuses the flow names, such as 'webhook' and 'checkout'."
+        "evidence": "Headline's 'Order records' and 'lacks a mitigation' match the store label 'Order records' and threat 4's 'Mitigation to be defined'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars: this is a data-flow diagram of entities, processes and a store."
+        "evidence": "No horizontal bars: a data-flow diagram of rectangles, ovals and a store with numbered threat pins."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear. Even 'Denial of service' is written out rather than shortened to DoS."
+        "evidence": "No abbreviations are used; process and threat names are spelled out, e.g. 'Denial of service'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The flow labels and threat text are dark on white. The zone names and key text are mid-grey on white and still readable."
+        "evidence": "Flow labels and node names are near-black on white; key and zone names are mid-grey on white at about 5:1; pin numerals are white on black."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold black title 'Only the threat to Order records still lacks a mitigation' is on white."
+        "evidence": "Headline 'Only the threat to Order records still lacks a mitigation' is bold near-black on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:a3e1cb0864a34cbca20954b63af8ee4b6accd9754bf6c05673dcdc950f74b114",
+      "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
+      "images": {
+        "house": "sha256:e18f59aa4fb3fea3e6daf3230e66002841055c7fc297c306ea6bdafea6a8bfda"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "The DFD roles are distinct: rectangles for the external entities Mobile app and Payment provider, numbered ovals for processes 1.0–3.0, parallel lines for the Order records store, and arrows for flows. Public internet and Payments network are labelled."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "A blue dashed line separates Public internet from Payments network. The Checkout request, Charge request and Payment webhook flows visibly cross it."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 is on the Checkout request crossing, pin 2 on the Payment webhook, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "The black discs 1–4 in the drawing match the four numbered entries on the right, such as '4 Repudiation' next to the pin on Order records."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Each entry names a STRIDE category and the harm, for example 'Spoofing / Forged webhook marks order paid' and 'Denial of service / Bots flood checkout'."
+          },
+          "threat-model-response": {
+            "answer": "yes",
+            "evidence": "Threats 1–3 list mitigations ('encrypt in transit', 'verify its signature', 'rate limit per device'), and threat 4 states 'Mitigation to be defined'."
+          },
+          "threat-model-notation-key": {
+            "answer": "yes",
+            "evidence": "The grey key under the drawing explains the rectangle, oval, parallel lines, arrow, dashed line (trust boundary) and filled disc (threat number), which covers every mark used."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each flow label sits beside its own arrow, such as 'Charge order' by the vertical arrow and 'Paid order' over the Payments-to-Fulfilment arrow. The zone names sit on each side of the boundary."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Order records' is the exact store label, and the threat text reuses the flow names, such as 'webhook' and 'checkout'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars: this is a data-flow diagram of entities, processes and a store."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear. Even 'Denial of service' is written out rather than shortened to DoS."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The flow labels and threat text are dark on white. The zone names and key text are mid-grey on white and still readable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black title 'Only the threat to Order records still lacks a mitigation' is on white."
+          }
+        }
+      }
+    }
+  ]
 }

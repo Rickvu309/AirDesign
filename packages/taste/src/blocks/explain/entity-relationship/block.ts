@@ -196,7 +196,7 @@ export const entityRelationship = defineBlock({
           name: "Key",
           size: "caption",
           emphasis: "muted",
-          text: `**Key** · Inner mark (fewest) circle 0, bar 1 · Outer mark (most) bar 1, fork many\nSolid identifying · Dashed non-identifying · PK primary key · FK foreign key · UK unique key${note.trim() ? ` · ${note.trim()}` : ""}`,
+          text: `**Key:** Inner mark (fewest) circle 0, bar 1; Outer mark (most) bar 1, fork many\nSolid identifying; Dashed non-identifying; PK primary key; FK foreign key; UK unique key${note.trim() ? `; ${note.trim()}` : ""}`,
         }),
       ],
     )

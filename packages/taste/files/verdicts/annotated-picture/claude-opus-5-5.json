@@ -1,6 +1,6 @@
 {
   "block": "annotated-picture",
-  "definition": "sha256:ace48ea6f6fae28107a7da2f44d6d1283b37f60fec6bdd37a2c978bacefcb605",
+  "definition": "sha256:8a3abb28f129278bf5f64663acf8840dd4bdd7b006e16282bf6bb65fbaac3926",
   "checklist": "sha256:9ed320bb19c9252b4e4294780f1f5d19d0d41c1476531dcc3f495c3f5ce39b74",
   "judge": {
     "vendor": "anthropic",
@@ -8,34 +8,72 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:f7054f2e7eff0b8d46140e9a20f150f299e16e3e65ee1cfdbae341303b8a6747"
+    "house": "sha256:9076af12bdda95cfcc16cf355e9665f99c0c5568f8da606c41526ca122e1a463"
   },
   "answers": {
     "house": {
       "annotated-picture-01": {
         "answer": "yes",
-        "evidence": "Callouts are short noun phrases: 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
+        "evidence": "The three callouts are short noun phrases: 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
       },
       "annotated-picture-02": {
         "answer": "yes",
-        "evidence": "Numbered markers 1–3 on the photo are explained in the matching numbered list beside it."
+        "evidence": "Numbered navy discs 1-3 on the rover photo are decoded in the list beside it, each disc repeated next to its name."
       },
       "annotated-picture-03": {
         "answer": "yes",
-        "evidence": "The title and credit 'Three Forks · NASA/JPL-Caltech/MSSS' sit to the right of the photo; only numbered dots are on the image."
+        "evidence": "The headline 'Perseverance is beside the Atsah sample tube' and the credit line sit in the white area to the right of the photo, not over it."
       },
       "annotated-picture-04": {
         "answer": "yes",
-        "evidence": "Leader 1 ends on the mast camera head, leader 2 at the middle wheel, and leader 3 at the small tube on the ground at lower left."
+        "evidence": "Leader 1 ends at the mast camera head, leader 2 at the right middle wheel and leader 3 at the thin tube lying on the ground at lower left."
       },
       "annotated-picture-05": {
         "answer": "yes",
-        "evidence": "The photo is cropped to the rover and nearby ground, and the dark number dots sit beside, not on, the camera, wheel and tube."
+        "evidence": "The photo is framed tightly on the rover and the ground beside it, and the small discs sit beside the camera, wheel and tube rather than over them."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black heading 'Perseverance is beside the Atsah sample tube' on white."
+        "evidence": "The bold headline is near-black on white, and the 'Three Forks (NASA/JPL-Caltech/MSSS)' credit is mid grey on white, still readable."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:ace48ea6f6fae28107a7da2f44d6d1283b37f60fec6bdd37a2c978bacefcb605",
+      "checklist": "sha256:9ed320bb19c9252b4e4294780f1f5d19d0d41c1476531dcc3f495c3f5ce39b74",
+      "images": {
+        "house": "sha256:f7054f2e7eff0b8d46140e9a20f150f299e16e3e65ee1cfdbae341303b8a6747"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "annotated-picture-01": {
+            "answer": "yes",
+            "evidence": "Callouts are short noun phrases: 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
+          },
+          "annotated-picture-02": {
+            "answer": "yes",
+            "evidence": "Numbered markers 1–3 on the photo are explained in the matching numbered list beside it."
+          },
+          "annotated-picture-03": {
+            "answer": "yes",
+            "evidence": "The title and credit 'Three Forks · NASA/JPL-Caltech/MSSS' sit to the right of the photo; only numbered dots are on the image."
+          },
+          "annotated-picture-04": {
+            "answer": "yes",
+            "evidence": "Leader 1 ends on the mast camera head, leader 2 at the middle wheel, and leader 3 at the small tube on the ground at lower left."
+          },
+          "annotated-picture-05": {
+            "answer": "yes",
+            "evidence": "The photo is cropped to the rover and nearby ground, and the dark number dots sit beside, not on, the camera, wheel and tube."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black heading 'Perseverance is beside the Atsah sample tube' on white."
+          }
+        }
+      }
+    }
+  ]
 }

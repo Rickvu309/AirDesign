@@ -43,15 +43,15 @@ it("preserves the full name in a date-keyed note and offers a week view for crow
   const date = "2027-09-10"
   const event = { name: "Annual volunteer orientation", short: "Volunteer day", date, time: "10 am" }
   const events = [event, { name: "Story hour", date }, { name: "Book swap", date }]
-  expect(draw({ events: [event] })).toContain("10 Sep · Volunteer day (Annual volunteer orientation)")
+  expect(draw({ events: [event] })).toContain("10 Sep: Volunteer day (Annual volunteer orientation)")
   expect(() => draw({ events })).toThrow(
     expect.objectContaining({ field: "events", message: expect.stringContaining("week view") }),
   )
-  expect(draw({ events, weekOf: date })).toContain("6 September 2027 – 12 September 2027")
+  expect(draw({ events, weekOf: date })).toContain("6 September 2027 to 12 September 2027")
 })
 
 it("keeps every event in the default sample attached to a date", () => {
   const result = draw({})
   expect(result).not.toContain("Date to confirm")
-  expect(result).toContain('"chars":"11–13 Sep · Book drive"')
+  expect(result).toContain('"chars":"11–13 Sep: Book drive"')
 })

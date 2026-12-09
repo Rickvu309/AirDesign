@@ -1,6 +1,6 @@
 {
   "block": "data-partitioning",
-  "definition": "sha256:ff1e62d7186a9630d45657ac5992f43d5ce8e7f4e0126769b4b437b1b04e9bc1",
+  "definition": "sha256:9832b69bdd4044d2f01510a3d80c787483e76efa5032fd47adf981a47e20aae6",
   "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
   "judge": {
     "vendor": "anthropic",
@@ -8,78 +8,160 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:99de3cc2d472fc485699f202cab4f182ccfd34226b5bc5bf6bfb901b48df0d85"
+    "house": "sha256:e2ea5d022c67905ca1243f3ff1511399eeec1545b5189c422ee9d1a29e4ea902"
   },
   "answers": {
     "house": {
       "data-partitioning-key-axis": {
         "answer": "yes",
-        "evidence": "Header states 'Partition key customerId · Strategy Hash' and a strip of ordered buckets 000–019 to 060–079 is bounded by axis ends 000 and 079."
+        "evidence": "The header line says 'Partition key: customerId. Strategy: Hash' and a strip of four indexed hash buckets, 000–019, 020–039, 040–059, 060–079, runs along an axis with end ticks 000 and 079."
       },
       "data-partitioning-assignment": {
         "answer": "yes",
-        "evidence": "Blue elbow arrows send bucket 000–019 to Shard 1, 020–039 and 040–059 both to Shard 2, and 060–079 to Shard 3; zones A–C are separate from the shard boxes."
+        "evidence": "Blue arrows lead from Bucket 000–019 to Shard 1, from 020–039 and 040–059 both to Shard 2 and from 060–079 to Shard 3, while hosts A, B and C appear only as replica names inside shards."
       },
       "data-partitioning-replica-roles": {
         "answer": "yes",
-        "evidence": "Each dashed shard box lists Leader · A/B/C and two Follower lines, e.g. Shard 2: Leader B, Follower A, Follower C."
+        "evidence": "Each shard box lists its copies, e.g. Shard 1 'Leader: A, Follower: B, Follower: C' and Shard 2 'Leader: B, Follower: A, Follower: C'."
       },
       "data-partitioning-hotspot": {
         "answer": "yes",
-        "evidence": "The Bucket 020–039 cell has a heavy blue outline and the text '34% of writes' inside it, so the hotspot is on the bucket itself."
+        "evidence": "The hotspot is marked directly on Bucket 020–039 with a heavy blue outline and the text '34% of writes', matching the headline."
       },
       "data-partitioning-mapping-key": {
         "answer": "yes",
-        "evidence": "Key shows blue arrow 'Key-to-shard assignment', dashed box 'Shard and its replicas' and blue outlined swatch 'Hot spot', separating assignment from replicas."
+        "evidence": "The key lists 'Key-to-shard assignment' as a blue arrow, 'Shard and its replicas' as a dashed box and 'Hot spot' as a blue-outlined swatch, and replica roles are given separately as Leader and Follower text."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bucket names sit inside their cells and Shard 1/2/3 headers sit inside their boxes, so each label names the thing it is in."
+        "evidence": "Bucket ranges are written inside their strip cells, and each shard's title and Leader/Follower lines sit inside its own dashed box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title 'hash bucket', cell names 'Bucket …' and header 'Strategy Hash' use the same wording; 'Hot spot' key entry matches the marked bucket."
+        "evidence": "The headline's 'hash bucket' matches the 'Bucket 020–039' cell and the key's 'Hot spot' marks the same cell."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; buckets are a single horizontal strip of cells."
+        "evidence": "No horizontal bars with category labels; the exhibit is a bucket strip with arrows to three shard boxes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviations; 'Cosmos DB' is a product name and zones are plain letters A–C explained in the subtitle."
+        "evidence": "Labels use plain words and the field name customerId; no abbreviation is invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black bold bucket and shard labels on light grey or white; grey subtitle on white is about 6:1."
+        "evidence": "Bold near-black bucket and shard text on light grey strip cells or white shard boxes."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every bucket cell and shard box carries a visible name (Bucket 000–019 … Shard 3)."
+        "evidence": "The shards are named Shard 1, Shard 2 and Shard 3 and the buckets carry their range names."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black text on pale grey bucket strip and on white shard boxes is high contrast."
+        "evidence": "Dark text on pale grey or white, far above 4.5:1; the grey 000 and 079 tick labels are still readable."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The three-entry key explains arrow, dashed frame and hot-spot outline, which cannot be named in place without clutter."
+        "evidence": "The key is limited to three marks that the diagram cannot name in place, the arrow, the dashed shard boundary and the hot-spot outline."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack; the key swatches are a line, a dashed box and an outlined box, not segment categories."
+        "evidence": "No stack; the key is a single row with an arrow, a dashed box and an outlined swatch."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key entries run in one open row below the shard boxes with no frame around them."
+        "evidence": "The key row sits below the shard boxes with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Swatches differ by form (arrow, dashed rectangle, solid outlined rectangle) and each has a text label."
+        "evidence": "Key entries differ by shape and line style, a solid arrow, a thin dashed rectangle and a heavy solid-outlined rectangle."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark key text on white background."
+        "evidence": "Key text is dark on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:ff1e62d7186a9630d45657ac5992f43d5ce8e7f4e0126769b4b437b1b04e9bc1",
+      "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
+      "images": {
+        "house": "sha256:99de3cc2d472fc485699f202cab4f182ccfd34226b5bc5bf6bfb901b48df0d85"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "Header states 'Partition key customerId · Strategy Hash' and a strip of ordered buckets 000–019 to 060–079 is bounded by axis ends 000 and 079."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Blue elbow arrows send bucket 000–019 to Shard 1, 020–039 and 040–059 both to Shard 2, and 060–079 to Shard 3; zones A–C are separate from the shard boxes."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Each dashed shard box lists Leader · A/B/C and two Follower lines, e.g. Shard 2: Leader B, Follower A, Follower C."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The Bucket 020–039 cell has a heavy blue outline and the text '34% of writes' inside it, so the hotspot is on the bucket itself."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Key shows blue arrow 'Key-to-shard assignment', dashed box 'Shard and its replicas' and blue outlined swatch 'Hot spot', separating assignment from replicas."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bucket names sit inside their cells and Shard 1/2/3 headers sit inside their boxes, so each label names the thing it is in."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'hash bucket', cell names 'Bucket …' and header 'Strategy Hash' use the same wording; 'Hot spot' key entry matches the marked bucket."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; buckets are a single horizontal strip of cells."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; 'Cosmos DB' is a product name and zones are plain letters A–C explained in the subtitle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold bucket and shard labels on light grey or white; grey subtitle on white is about 6:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every bucket cell and shard box carries a visible name (Bucket 000–019 … Shard 3)."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey bucket strip and on white shard boxes is high contrast."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The three-entry key explains arrow, dashed frame and hot-spot outline, which cannot be named in place without clutter."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; the key swatches are a line, a dashed box and an outlined box, not segment categories."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries run in one open row below the shard boxes with no frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatches differ by form (arrow, dashed rectangle, solid outlined rectangle) and each has a text label."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on white background."
+          }
+        }
+      }
+    }
+  ]
 }

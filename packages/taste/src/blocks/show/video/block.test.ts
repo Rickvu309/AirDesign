@@ -53,7 +53,7 @@ describe("the video", () => {
       })
       const caption = layers.get("Caption")!
       expect(caption.box.y).toBeGreaterThanOrEqual(frame.y + frame.h)
-      expect(doom.propOf(caption.node, "text")?.chars).toMatch(/\u00a0·\u00a02:06$/)
+      expect(doom.propOf(caption.node, "text")?.chars).toMatch(/\u00a0\(2:06\)$/)
       expect(doom.propOf(layers.get("Frame")!.node, "link")).toMatch(/^https:\/\/images\.nasa\.gov\//)
     },
   )

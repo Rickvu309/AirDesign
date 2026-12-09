@@ -148,13 +148,13 @@ it.each(styles.map(({ id, theme }) => [id, theme] as const))(
 const serving = {
   parts: [
     { ...service("Checkout entry", "Load balancing"), type: "Load balancer" },
-    service("Web 1a", "Auto Scaling group", "eu-west-1a · lost"),
+    service("Web 1a", "Auto Scaling group", "eu-west-1a (lost)"),
     service("Web 1b", "Auto Scaling group", "eu-west-1b"),
-    service("Old primary", "RDS Multi-AZ", "eu-west-1a · lost"),
+    service("Old primary", "RDS Multi-AZ", "eu-west-1a (lost)"),
     service("New primary", "RDS Multi-AZ", "eu-west-1b"),
   ].map((part) => ({ ...part, technology: "", does: "" })),
   zones: [
-    { name: "eu-west-1a · lost", icon: "" },
+    { name: "eu-west-1a (lost)", icon: "" },
     { name: "eu-west-1b", icon: "" },
     { name: "Auto Scaling group", icon: "" },
   ],

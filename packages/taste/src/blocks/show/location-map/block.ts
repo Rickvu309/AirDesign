@@ -248,7 +248,7 @@ export const locationMap = defineBlock({
   partBindings: { "part.map-pin.width": pinWidth, "part.map-pin.height": pinHeight },
   props: {
     title: text("Four depots span southern Britain", titleMeaning),
-    subtitle: text("Southern Britain, November 2026 · Illustrative sites", subtitleMeaning),
+    subtitle: text("Southern Britain, November 2026, illustrative sites", subtitleMeaning),
     items: {
       ...plotted(
         [

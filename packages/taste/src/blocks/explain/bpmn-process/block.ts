@@ -57,7 +57,6 @@ function notationKey(kit: Kit, process: Process, width: number): Child {
   const kinds = [...process.nodes.values()].map(({ kind }) => kind)
   const marks = kinds.map((kind) => eventOf(kind)?.mark)
   const phrases = [
-    "**Key**",
     "Pool: outer box, shaded name band",
     kit.number("{part.bpmn-symbol.radius}") > 0 ? "Task: rounded box" : "Task: box",
     "Sequence flow: solid, filled tip",
@@ -73,7 +72,7 @@ function notationKey(kit: Kit, process: Process, width: number): Child {
   ]
   return kit.part(
     "label",
-    { name: "Notation key", text: phrases.join("  ·  "), size: "caption", emphasis: "muted" },
+    { name: "Notation key", text: `**Key:** ${phrases.join("; ")}`, size: "caption", emphasis: "muted" },
     { box: box(0, 0, width, 0), sizing: hug },
   )
 }

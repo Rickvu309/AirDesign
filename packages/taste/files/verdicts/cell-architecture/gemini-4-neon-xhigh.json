@@ -1,28 +1,47 @@
 {
   "block": "cell-architecture",
-  "definition": "sha256:f0d5d51ad2014583036604cb1e20d23b9c17f7fc05bbb8b8e050186384de60fa",
+  "definition": "sha256:340241297c42be5bebefd4d6dfa42e5cd95e4681925c25f3a7cb937c1fc5069d",
   "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:3559f353ea9b579a9b7d8c3411d8605f2ecf286b8d72bf762f4dca031dda8848"
-  },
-  "answers": {
-    "house": {
-      "cell-architecture-key": {
-        "answer": "yes",
-        "evidence": "The centered key below the diagram decodes the one unlabelled card highlight—light-blue fill with a solid blue border on Cell 2's Orders API and Orders table cards ('Shaded: part of the failed cell')—while leaving out directly labelled elements: the dashed 'Cell 1' and 'Cell 2 · failed: database down: 50% of orders' containers, the single solid dark-grey arrow style ('Names A–M HTTPS', 'Names N–Z HTTPS', 'SQL'), and the Route 53, AWS Fargate, and Amazon Aurora icons inside cards naming each service."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:f0d5d51ad2014583036604cb1e20d23b9c17f7fc05bbb8b8e050186384de60fa",
+      "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+      "images": {
+        "house": "sha256:3559f353ea9b579a9b7d8c3411d8605f2ecf286b8d72bf762f4dca031dda8848"
+      },
+      "decisions": {
+        "cell-architecture-key": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The centered key below the diagram decodes the one unlabelled card highlight—light-blue fill with a solid blue border on Cell 2's Orders API and Orders table cards ('Shaded: part of the failed cell')—while leaving out directly labelled elements: the dashed 'Cell 1' and 'Cell 2 · failed: database down: 50% of orders' containers, the single solid dark-grey arrow style ('Names A–M HTTPS', 'Names N–Z HTTPS', 'SQL'), and the Route 53, AWS Fargate, and Amazon Aurora icons inside cards naming each service."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "cell-architecture-key",
+          "reasons": [
+            "its words were redrawn without the banned marks; Opus 5.5 and Sonnet 5.5 judged the new drawing"
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "cell-architecture-key": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }

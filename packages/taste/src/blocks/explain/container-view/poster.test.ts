@@ -66,7 +66,7 @@ describe("container-view poster", () => {
       expect(problems).toEqual([])
       expect(crossings).toBe(0)
       for (const line of lines) expect(line.points.length).toBeLessThanOrEqual(4)
-      expect(words.filter((text) => /^[A-Z][A-Z ]*(?:[ \u00a0]· [A-Z. ]+)*\n/u.test(text)).length).toBe(12)
+      expect(words.filter((text) => /^[A-Z][A-Z ]*(?:, [A-Z. ]+)*\n/u.test(text)).length).toBe(12)
       expect(words.filter((text) => /[[\]]/u.test(text))).toEqual([])
     },
   )

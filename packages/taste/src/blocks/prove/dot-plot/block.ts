@@ -156,7 +156,7 @@ export const dotPlot = defineBlock({
                       part: "value-label",
                       from: "centre",
                       side: pair.length === 2 && (i === 0) === ascending ? "left" : "right",
-                      text: `${dots[i]!} · ${shown(x, digits, suffix)}`,
+                      text: `${dots[i]!}: ${shown(x, digits, suffix)}`,
                     },
                   ],
             ),

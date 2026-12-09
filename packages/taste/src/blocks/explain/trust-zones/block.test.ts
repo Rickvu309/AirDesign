@@ -34,7 +34,7 @@ it.each(looks)("draws three zones and two zones at the minimum box and in the fu
 
 it("ranks the zones from left to right and names each rank", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
-  const [internet, dmz, data] = ["Internet · untrusted", "Edge · low trust", "Data · restricted"].map(named)
+  const [internet, dmz, data] = ["Internet (untrusted)", "Edge (low trust)", "Data (restricted)"].map(named)
   expect(internet!.x).toBeLessThan(dmz!.x)
   expect(dmz!.x).toBeLessThan(data!.x)
 })

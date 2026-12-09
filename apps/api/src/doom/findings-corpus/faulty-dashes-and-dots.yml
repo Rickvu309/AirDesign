@@ -1,0 +1,57 @@
+- name: an em dash between two clauses of a title
+  finds:
+    - em-dash
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row \u2014 led by the West")
+    block(s, "column")
+    source(s)
+- name: an unspaced em dash in body text
+  finds:
+    - em-dash
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    text(s, "body", "Three regions\u2014West, North and South\u2014carried the growth", across(v["layout.region.body.y"], 600))
+    source(s)
+- name: a spaced en dash standing in for an em dash
+  finds:
+    - em-dash
+  script: |
+    const s = slide()
+    title(s, "Churn fell \u2013 the new onboarding worked")
+    block(s, "column")
+    source(s)
+- name: a lone dash for a missing value in a caption
+  finds:
+    - em-dash
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column")
+    text(s, "caption", "\u2014", { x: left, y: v["layout.region.body.y"] + 680, w: 200, h: lineH("caption") })
+    source(s)
+- name: a middle dot between two labels in the source line
+  finds:
+    - middle-dot
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    block(s, "column")
+    source(s, "Source: FY26 segment report \u00b7 Finance team")
+- name: middle dots joining a row of labels
+  finds:
+    - middle-dot
+  script: |
+    const s = slide()
+    title(s, "Three markets carry the plan")
+    text(s, "body", "West \u00b7 North \u00b7 South", across(v["layout.region.body.y"], 600))
+    source(s)
+- name: a bullet between two labels on one line
+  finds:
+    - middle-dot
+  script: |
+    const s = slide()
+    title(s, "Three markets carry the plan")
+    text(s, "body", "Gate 1 \u2022 Passed", across(v["layout.region.body.y"], 600))
+    source(s)

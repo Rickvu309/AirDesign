@@ -184,7 +184,8 @@ export const controlChart = defineBlock({
       note,
     ]
       .filter((line) => line !== "")
-      .join(" · ")
+      .map((line) => line.replace(/\.$/u, ""))
+      .join(". ")
     return chartFrame(
       "Control chart",
       "{layout.region.body.w}",

@@ -98,7 +98,7 @@ describe("risk matrix", () => {
       ["R", null, 1],
     ]
     const labels = words("risk-matrix", { risks })
-    expect(labels.get("Cell: 2 / 4")).toBe("R1 · R2")
+    expect(labels.get("Cell: 2 / 4")).toBe("R1, R2")
     expect(labels.get("Risk: R")).toContain("Unassessed")
   })
 
@@ -148,7 +148,7 @@ describe("gap analysis", () => {
     expect(labels.get("Gap: A")).toContain("Ahead")
     expect(labels.get("Gap: B")).toContain("Shortfall")
     expect(labels.get("Current value: C")).toBe("Current x")
-    expect(labels.get("Gap: C")).toBe("Not comparable")
+    expect(labels.get("Gap: C")).toBe("Not available")
     expect(labels.get("Gap: D")).toContain("Met")
   })
 

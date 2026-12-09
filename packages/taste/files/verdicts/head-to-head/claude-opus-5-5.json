@@ -1,6 +1,6 @@
 {
   "block": "head-to-head",
-  "definition": "sha256:0529f26b4c2eff51bbc7acfc7d241a9cf8fb334e482638e04e850c7cbcf2e67e",
+  "definition": "sha256:d197243685bacadfb4617a9cd23560ff50f9832c0624af0fc9252b81d7ede587",
   "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:ecf35c9221ab0a4857f0b2518175e938d4e7877c54e1880fb56ff317636e9c93"
+    "house": "sha256:e0d2b820d5534e47a9ee31af041af7d3bb79bec3941e9b0c23ce55a8a3ba6575"
   },
   "answers": {
     "house": {
       "head-to-head-01": {
         "answer": "yes",
-        "evidence": "Bars grow outward from the central label band; the claims row's 6 vs 6 bars are equal length, and 97 vs 91 differ proportionally."
+        "evidence": "Bars grow outward from the central label band; the Claims row shows 6 versus 6 as equal-length blue and navy bars, and 97 vs 91 scale proportionally."
       },
       "head-to-head-02": {
         "answer": "yes",
-        "evidence": "Exactly two rivals: Cedar Parcel bars point left, Moorland Freight bars point right."
+        "evidence": "Exactly two rivals: Cedar Parcel's bright blue bars extend left and Moorland Freight's navy bars extend right."
       },
       "head-to-head-03": {
         "answer": "yes",
-        "evidence": "Headings 'Cedar Parcel' (left) and 'Moorland Freight' (right) stay fixed above all four rows."
+        "evidence": "Bold headings 'Cedar Parcel' (left) and 'Moorland Freight' (right) fix each side for all four rows."
       },
       "head-to-head-04": {
         "answer": "yes",
-        "evidence": "Units appear in each measure name (%, days, per 1,000 parcels) and the note says 'Compare other bars within their row'."
+        "evidence": "Units appear in each measure name, e.g. '(%, higher)', 'Transit days', 'per 1,000 parcels', and the note says to compare other bars within their row."
       },
       "head-to-head-05": {
         "answer": "yes",
-        "evidence": "Each measure states its better direction, e.g. 'Transit days (lower)', 'Renewals (%, higher)'."
+        "evidence": "Each measure name states the better direction: 'On-time deliveries (%, higher)', 'Transit days (lower)', 'Claims per 1,000 parcels (lower)'."
       },
       "head-to-head-06": {
         "answer": "yes",
-        "evidence": "Measure names sit in the central band and values (97, 91, 2.1, 3.4) sit beyond the outer end of each bar."
+        "evidence": "Measure names sit bold in the centre gap, while values like 97 and 3.4 sit just beyond the outer end of each bar."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy title on white; grey subtitle 'UK parcel delivery... Q2 2026' is large and readable."
+        "evidence": "Bold near-black title 'Cedar delivers faster and has a higher renewal rate' on white is high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each centre label lines up with its row's two bars, and each value is attached to one bar end."
+        "evidence": "Each central measure name lies on the same row as its pair of bars, and values sit at the bar ends they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'On-time deliveries' and 'Renewals' match the subtitle's 'parcel delivery... contract renewals'."
+        "evidence": "Row names 'Renewals' and 'Claims' use the same words as the subtitle's 'claims and contract renewals'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold black centre labels sit on white between the bars."
+        "evidence": "Bold black measure names and column headings on white read clearly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Values like 92 and 81 are black on white outside the bar ends."
+        "evidence": "Value labels such as '2.1' and '81' are black on white, well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0529f26b4c2eff51bbc7acfc7d241a9cf8fb334e482638e04e850c7cbcf2e67e",
+      "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
+      "images": {
+        "house": "sha256:ecf35c9221ab0a4857f0b2518175e938d4e7877c54e1880fb56ff317636e9c93"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Bars grow outward from the central label band; the claims row's 6 vs 6 bars are equal length, and 97 vs 91 differ proportionally."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Exactly two rivals: Cedar Parcel bars point left, Moorland Freight bars point right."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings 'Cedar Parcel' (left) and 'Moorland Freight' (right) stay fixed above all four rows."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Units appear in each measure name (%, days, per 1,000 parcels) and the note says 'Compare other bars within their row'."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Each measure states its better direction, e.g. 'Transit days (lower)', 'Renewals (%, higher)'."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names sit in the central band and values (97, 91, 2.1, 3.4) sit beyond the outer end of each bar."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy title on white; grey subtitle 'UK parcel delivery... Q2 2026' is large and readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each centre label lines up with its row's two bars, and each value is attached to one bar end."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'On-time deliveries' and 'Renewals' match the subtitle's 'parcel delivery... contract renewals'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black centre labels sit on white between the bars."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values like 92 and 81 are black on white outside the bar ends."
+          }
+        }
+      }
+    }
+  ]
 }

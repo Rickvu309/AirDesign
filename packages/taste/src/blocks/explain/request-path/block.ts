@@ -74,7 +74,7 @@ function segmentsOf(path: readonly string[], timings: ReadonlyMap<string, number
   ]
 }
 
-const keyWords = ({ name, ms }: Segment) => joinNumberUnits(`${name} · ${String(ms)} ms`)
+const keyWords = ({ name, ms }: Segment) => joinNumberUnits(`${name}: ${String(ms)} ms`)
 
 function dimensions(elements: readonly ZonePart[], segments: readonly Segment[], kit: Kit) {
   const width: `{${string}}` =
@@ -146,7 +146,7 @@ function budgetStrip(
       "label",
       {
         name: "Budget total",
-        text: `**${plan.name} · ${String(plan.ms)} ms**`,
+        text: `**${plan.name}: ${String(plan.ms)} ms**`,
         size: "subheading",
         align: "center",
       },

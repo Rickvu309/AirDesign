@@ -25,6 +25,7 @@ type Fields = Readonly<Record<string, unknown>>
 type Hand = Props["hand"]
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
+type Merge = { readonly ids: ReadonlyMap<NodeId, NodeId>; readonly older: (saved: string, drawn: string) => boolean }
 
 const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent", "hand"])
 
@@ -126,16 +127,21 @@ function sameFigures(a: string, b: string): boolean {
   })
 }
 
-function mergedText(now: Text, was: Text, wanted: Text): Text {
-  const retyped = !sameFigures(now.chars, was.chars)
+const printedEarlier = (now: Text, was: Text, older: Merge["older"]) =>
+  plain(now.chars) !== plain(was.chars) && older(now.chars, was.chars)
+
+const retyped = (now: Text, was: Text, older: Merge["older"]) =>
+  !sameFigures(now.chars, was.chars) && !printedEarlier(now, was, older)
+
+function mergedText(now: Text, was: Text, wanted: Text, older: Merge["older"]): Text {
   const redrawn = plain(was.chars) !== plain(wanted.chars)
-  const styled = !sameValue([now.chars, now.spans], [was.chars, was.spans])
-  const words = retyped || (styled && !redrawn) ? now : wanted
+  const styled = !printedEarlier(now, was, older) && !sameValue([now.chars, now.spans], [was.chars, was.spans])
+  const words = retyped(now, was, older) || (styled && !redrawn) ? now : wanted
   const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at)))
   return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
 }
 
-function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
+function mergedBound(pair: Pair, root: boolean, merge: Merge): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
   const now = propOf(pair.current, "bound") ?? {}
   const was = propOf(pair.base, "bound") ?? {}
@@ -145,7 +151,7 @@ function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>
     if (keptByHand(prop, false) && marked(pair.marks, field)) return true
     if (keptByHand(prop, false) && pair.fresh) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
-    const merged = { [prop]: mergedValue(prop, pair, root, ids) }
+    const merged = { [prop]: mergedValue(prop, pair, root, merge) }
     return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
   }
   const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
@@ -161,12 +167,12 @@ const marked = (marks: Hand, field: string): boolean => {
   return marks[prop!] === true || marks[`${prop!}.${key ?? ""}`] === true
 }
 
-function guessed(prop: PropName, pair: Pair, wanted: unknown): unknown {
+function guessed(prop: PropName, pair: Pair, wanted: unknown, older: Merge["older"]): unknown {
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
     if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, older)
   }
   const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
   return sameValue(now, was) || redrawn ? wanted : now
@@ -189,12 +195,12 @@ function heldFields(marks: Hand, now: Fields, drawn: Fields): Fields {
   )
 }
 
-function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
-  if (prop === "bound") return mergedBound(pair, root, ids)
-  const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
+function mergedValue(prop: PropName, pair: Pair, root: boolean, merge: Merge): unknown {
+  if (prop === "bound") return mergedBound(pair, root, merge)
+  const wanted = remappedValue(prop, propOf(pair.next, prop), merge.ids)
   if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
-  if (!keptByHand(prop, false)) return guessed(prop, pair, wanted)
-  const drawn = pair.fresh ? wanted : guessed(prop, pair, wanted)
+  if (!keptByHand(prop, false)) return guessed(prop, pair, wanted, merge.older)
+  const drawn = pair.fresh ? wanted : guessed(prop, pair, wanted, merge.older)
   const now = propOf(pair.current, prop)
   if (prop !== "text") return pair.marks[prop] === true ? now : drawn
   if (!Object.keys(pair.marks).some((field) => field.startsWith("text."))) return drawn
@@ -202,14 +208,14 @@ function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap
   return heldText(pair.marks, now as Text, drawn as Text)
 }
 
-function keptMarks(pair: Omit<Pair, "marks">): Hand {
+function keptMarks(pair: Omit<Pair, "marks">, older: Merge["older"]): Hand {
   const marks = handOf(pair.current)
   if (marks["text.spans"] !== true || marks["text.chars"] === true) return marks
   const now = propOf(pair.current, "text")
   const wanted = propOf(pair.next, "text")
-  const drawn = (pair.fresh || pair.base === undefined ? wanted : guessed("text", { ...pair, marks }, wanted)) as
-    | Text
-    | undefined
+  const drawn = (
+    pair.fresh || pair.base === undefined ? wanted : guessed("text", { ...pair, marks }, wanted, older)
+  ) as Text | undefined
   if (now !== undefined && drawn !== undefined && now.chars === drawn.chars) return marks
   return Object.fromEntries(Object.keys(marks).flatMap((field) => (field === "text.spans" ? [] : [[field, true]])))
 }
@@ -241,9 +247,10 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     if (name !== old && onceNext.has(name)) renamedOnce.set(name, renamedOnce.has(name) ? null : was)
   }
   const fresh = drawnFresh(target)
+  const older = draft.placement.olderDrawing ?? (() => false)
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     const made = { current, base: was, next: wanted, fresh }
-    pairs.push({ ...made, marks: keptMarks(made) })
+    pairs.push({ ...made, marks: keptMarks(made, older) })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
@@ -297,10 +304,17 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       if (child !== undefined) findBase(node, child)
     }
   }
+  const merge: Merge = { ids, older }
   const handProps = ["text", "fills", "strokes", "hidden"] satisfies readonly PropName[]
   const guessedLost = (node: Node) => {
     const was = baseByCurrent.get(node.id)
-    return !fresh && handProps.some((prop) => !sameValue(propOf(node, prop), propOf(was, prop)))
+    return !fresh && handProps.some((prop) => editedByHand(node, was, prop))
+  }
+  const editedByHand = (node: Node, was: Node | undefined, prop: (typeof handProps)[number]) => {
+    const now = propOf(node, prop)
+    const then = propOf(was, prop)
+    if (sameValue(now, then)) return false
+    return prop !== "text" || now === undefined || then === undefined || retyped(now as Text, then as Text, merge.older)
   }
   const lostEdits = (node: Node): readonly NodeId[] => {
     if (kept.has(node.id)) return []
@@ -326,7 +340,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const wrote = new Set<string>()
     for (const prop of props) {
       if (unmerged.has(prop)) continue
-      const value = mergedValue(prop as PropName, each, root, ids)
+      const value = mergedValue(prop as PropName, each, root, merge)
       const asserts = prop === "bound" && Object.keys(value ?? {}).some((field) => wrote.has(field.split(".")[0]!))
       if (sameValue(propOf(each.current, prop as PropName), value) && !asserts) continue
       wrote.add(prop)

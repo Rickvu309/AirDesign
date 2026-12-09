@@ -1,6 +1,6 @@
 {
   "block": "entity-relationship",
-  "definition": "sha256:de8f3ea33af6054f3e5b87ea2c6da895527856b2685c9556734ad0991834e1d5",
+  "definition": "sha256:a862a25d1c3189ee020505cdf54d1af27e2585e622a2d36443491e2ce1e94442",
   "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
   "judge": {
     "vendor": "anthropic",
@@ -8,21 +8,21 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:c22397163450c62548f225f87cdba1a43cd5edbc682cac85ef5616aacb5be140"
+    "house": "sha256:e6f4ceb5c59aa882e13fcf451905de63f532b45cfb51aa87db15b6f3b132c768"
   },
   "answers": {
     "house": {
       "entity-relationship-entity-scope": {
         "answer": "yes",
-        "evidence": "Customer, Order and Order line are each one box with a grey name header and their attributes (e.g. order_id, customer_id, placed_on) listed beneath inside the box."
+        "evidence": "Customer, Order and Order line are each one box with the name in a grey header band and attributes listed below, e.g. order_id, customer_id, placed_on."
       },
       "entity-relationship-cardinality": {
         "answer": "yes",
-        "evidence": "Each line end has two marks: 'places' runs from double bar (exactly one) at Customer to circle-plus-fork (zero or many) at Order; 'contains' runs from double bar at Order to bar-plus-fork (one or many) at Order line."
+        "evidence": "Every line end has two marks: 'places' runs from a double bar at Customer to circle-plus-fork at Order, and 'contains' from a double bar at Order to bar-plus-fork at Order line."
       },
       "entity-relationship-identity": {
         "answer": "yes",
-        "evidence": "'places' (Order has its own order_id PK) is dashed and 'contains' (Order line's PK includes order_id) is solid, matching the key 'Solid identifying · Dashed non-identifying'."
+        "evidence": "'places' is dashed (customer_id is only FK in Order) and 'contains' is solid (order_id is PK, FK in Order line), as the key defines."
       },
       "entity-relationship-label": {
         "answer": "yes",
@@ -30,40 +30,106 @@
       },
       "entity-relationship-key-roles": {
         "answer": "yes",
-        "evidence": "Keys are tagged PK, FK or UK, and Order line's order_id shows both roles as 'PK, FK'."
+        "evidence": "Keys are marked PK, FK or UK, and Order line's order_id carries both 'PK, FK'."
       },
       "entity-relationship-subset": {
         "answer": "n/a",
-        "evidence": "No foreign keys are left out: Order lists customer_id FK and Order line lists order_id PK, FK, so the field lists are complete for both relationships."
+        "evidence": "No field list leaves out foreign keys: Order lists customer_id FK and Order line lists order_id PK, FK alongside their other fields."
       },
       "entity-relationship-trace": {
         "answer": "yes",
-        "evidence": "Both relationship lines are short straight horizontals between adjacent boxes; neither crosses another entity."
+        "evidence": "The two lines run straight between adjacent boxes, Customer–Order and Order–Order line, crossing no other entity."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Customers place orders made up of order lines' is bold near-black on white."
+        "evidence": "Bold near-black title 'Customers place orders made up of order lines' on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'places' sits midway on the Customer–Order line and 'contains' on the Order–Order line line; key tags sit right after their field names."
+        "evidence": "'places' and 'contains' sit in the middle of their own connector, and key tags sit right after their field names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Relationship verbs echo the title: 'Customers place orders made up of order lines' versus line labels 'places' and 'contains'."
+        "evidence": "Verbs 'places' and 'contains' match the title 'Customers place orders made up of order lines'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is three entity boxes joined by two crow's-foot lines."
+        "evidence": "No horizontal bars: the exhibit is a three-entity crow's-foot ER diagram."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "PK, FK and UK are defined in the key line 'PK primary key · FK foreign key · UK unique key'."
+        "evidence": "PK, FK and UK are standard and spelled out in the key line 'PK primary key; FK foreign key; UK unique key'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Field names and bold key tags are near-black on white; the grey key text is still legible on white."
+        "evidence": "Field names are black on white, and the key text is mid grey on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:de8f3ea33af6054f3e5b87ea2c6da895527856b2685c9556734ad0991834e1d5",
+      "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
+      "images": {
+        "house": "sha256:c22397163450c62548f225f87cdba1a43cd5edbc682cac85ef5616aacb5be140"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Customer, Order and Order line are each one box with a grey name header and their attributes (e.g. order_id, customer_id, placed_on) listed beneath inside the box."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Each line end has two marks: 'places' runs from double bar (exactly one) at Customer to circle-plus-fork (zero or many) at Order; 'contains' runs from double bar at Order to bar-plus-fork (one or many) at Order line."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "'places' (Order has its own order_id PK) is dashed and 'contains' (Order line's PK includes order_id) is solid, matching the key 'Solid identifying · Dashed non-identifying'."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "Lines carry verbs that read as sentences: 'Customer places Order' and 'Order contains Order line'."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "Keys are tagged PK, FK or UK, and Order line's order_id shows both roles as 'PK, FK'."
+          },
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "No foreign keys are left out: Order lists customer_id FK and Order line lists order_id PK, FK, so the field lists are complete for both relationships."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "Both relationship lines are short straight horizontals between adjacent boxes; neither crosses another entity."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Customers place orders made up of order lines' is bold near-black on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'places' sits midway on the Customer–Order line and 'contains' on the Order–Order line line; key tags sit right after their field names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Relationship verbs echo the title: 'Customers place orders made up of order lines' versus line labels 'places' and 'contains'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is three entity boxes joined by two crow's-foot lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "PK, FK and UK are defined in the key line 'PK primary key · FK foreign key · UK unique key'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Field names and bold key tags are near-black on white; the grey key text is still legible on white."
+          }
+        }
+      }
+    }
+  ]
 }

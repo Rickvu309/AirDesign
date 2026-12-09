@@ -256,7 +256,7 @@ export const medicalImagePanel = defineBlock({
     views: { ...viewProperty, type: `${viewProperty.type}. ${split}` },
     sizeMatters: choice(["no", "yes"], "no"),
     size: text("", "a size from the source to include in the caption"),
-    credit: text("Adapted from Shyu et al. (2015), figure 1 · CC BY 4.0"),
+    credit: text("Adapted from Shyu et al. (2015), figure 1. CC BY 4.0"),
   },
   variants: [],
   advice: split,
@@ -399,7 +399,7 @@ export const medicalImagePanel = defineBlock({
     const sameModality = first !== undefined && entries.every(({ modality }) => modality === first.modality)
     const samePlane = first !== undefined && entries.every(({ plane }) => plane === first.plane)
     const sharedView = [sameModality ? first.modality.trim() : "", samePlane ? first.plane.trim() : ""].filter(Boolean)
-    const sharedDetails = sharedView.length === 0 ? "" : `All views · ${sharedView.join(" · ")}`
+    const sharedDetails = sharedView.length === 0 ? "" : `All views: ${sharedView.join(", ")}`
     const commonMark = first?.mark && entries.every(({ mark }) => mark === first.mark) ? first.mark : ""
     const captionFinding = commonMark === "" ? finding : `${finding} Arrows point to ${commonMark}.`
     const scaleNote =
@@ -409,7 +409,7 @@ export const medicalImagePanel = defineBlock({
       const view = [samePlane ? "" : plane, sameModality ? "" : modality, sequence]
         .map((words) => words.trim())
         .filter(Boolean)
-        .join(" · ")
+        .join(". ")
       const marks = mark === "" || commonMark !== "" ? "" : ` Arrows point to ${mark}.`
       return kit.part("caption", {
         name: `Caption: ${key}`,
