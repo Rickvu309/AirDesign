@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 export class SetupError extends Error {}
@@ -49,6 +49,7 @@ export type Task = {
   readonly stepMinutes: number
   readonly agent: AgentSpec
   readonly arms: Readonly<Record<string, Arm>>
+  readonly briefs?: Readonly<Record<string, string>>
 }
 
 type Raw = Record<string, unknown>
@@ -155,6 +156,38 @@ const parseArms = (value: unknown): Record<string, Arm> => {
   )
 }
 
+export const briefMark = "{brief}"
+
+const readBriefs = (value: unknown, dir: string, prompt: string): Record<string, string> | undefined => {
+  const folder = text(value, "briefs", false)
+  if (folder === undefined) return undefined
+  if (!prompt.includes(briefMark))
+    throw new SetupError(`a task with "briefs" needs ${briefMark} in its prompt, where each brief's text goes`)
+  const at = path.resolve(dir, folder)
+  let names: string[]
+  try {
+    names = readdirSync(at).filter((name) => name.endsWith(".md"))
+  } catch {
+    throw new SetupError(`"briefs" names ${at}, which is not a folder`)
+  }
+  if (names.length === 0) throw new SetupError(`"briefs" names ${at}, which holds no <brief>.md file`)
+  return Object.fromEntries(
+    names.toSorted().map((name) => {
+      const brief = name.slice(0, -3)
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(brief))
+        throw new SetupError(`brief "${name}" may hold only lowercase letters, digits and -`)
+      return [brief, readFileSync(path.join(at, name), "utf8").trim()]
+    }),
+  )
+}
+
+export const promptFor = (task: Task, brief: string | undefined): string => {
+  if (brief === undefined) return task.prompt
+  const words = task.briefs?.[brief]
+  if (words === undefined) throw new SetupError(`no brief "${brief}" in ${task.file}`)
+  return task.prompt.replace(briefMark, words)
+}
+
 export const parseTask = (source: string, file: string): Task => {
   let raw: unknown
   try {
@@ -163,11 +196,12 @@ export const parseTask = (source: string, file: string): Task => {
     throw new SetupError(`${file} is not JSON: ${error instanceof Error ? error.message : String(error)}`)
   }
   if (!isRecord(raw)) throw new SetupError(`${file} must hold one JSON object`)
+  const prompt = text(raw["prompt"], "prompt", true)!
   return {
     name: text(raw["name"], "name", false) ?? path.basename(file).replace(/\.(task\.)?json$/, ""),
     file,
     dir: path.dirname(file),
-    prompt: text(raw["prompt"], "prompt", true)!,
+    prompt,
     ...optional("setup", text(raw["setup"], "setup", false)),
     checks: parseChecks(raw["checks"]),
     ...optional("judge", text(raw["judge"], "judge", false)),
@@ -176,6 +210,7 @@ export const parseTask = (source: string, file: string): Task => {
     stepMinutes: minutesOf(raw["stepMinutes"], "stepMinutes", 10),
     agent: parseAgent(raw["agent"]),
     arms: parseArms(raw["arms"]),
+    ...optional("briefs", readBriefs(raw["briefs"], path.dirname(file), prompt)),
   }
 }
 

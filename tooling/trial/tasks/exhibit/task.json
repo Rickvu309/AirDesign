@@ -1,0 +1,22 @@
+{
+  "name": "exhibit",
+  "prompt": "In AirDesign, make a new deck with exactly one slide: a single exhibit, built the way a top strategy consulting firm would send it to a client. {brief} Finish the run when the slide is done.",
+  "briefs": "briefs",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [{ "name": "one slide and its picture", "run": "node \"$TRIAL_TASK_DIR/picture.ts\"" }],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "agent": {
+    "runner": "claude",
+    "model": "claude-haiku-5-5",
+    "minutes": 10,
+    "tools": ["mcp__airdesign"],
+    "args": ["--max-budget-usd", "1", "--max-turns", "40"],
+    "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}

@@ -7,5 +7,5 @@
     "types": ["node"],
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "tasks/**/*.ts"]
+  "include": ["src/**/*.ts", "tasks/**/*.ts", "../judge/judge-models.d.mts"]
 }

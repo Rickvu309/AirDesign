@@ -183,7 +183,7 @@ export const tally = (plan: Plan, records: readonly RunRecord[], primary?: Prima
   const groups = plan.groups.map((group) => tallyGroup(plan, group.label, group.arm, records))
   const [base, ...others] = groups
   const tried =
-    base === undefined
+    base === undefined || plan.groups.some((group) => group.brief !== undefined)
       ? []
       : others.flatMap((other) => familyFor(primary, base, other).map((metric) => test(records, base, other, metric)))
   const pending = tried.filter((each): each is Pending => "p" in each)

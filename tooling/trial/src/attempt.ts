@@ -5,7 +5,7 @@ import path from "node:path"
 import { exec, newMark, onExit, shell, stopMarked, stopping } from "./exec.ts"
 import type { Place, Runner } from "./runner.ts"
 import { privateFolder } from "./scratch.ts"
-import { SetupError, type Arm, type Task } from "./task.ts"
+import { promptFor, SetupError, type Arm, type Task } from "./task.ts"
 import type { Counts, CutReason, VoidReason } from "./transcript.ts"
 
 export type CheckResult = {
@@ -34,6 +34,7 @@ export type Slot = {
   readonly order: number
   readonly group: string
   readonly arm: string
+  readonly brief?: string
   readonly index: number
 }
 
@@ -159,6 +160,7 @@ export const runAttempt = async (input: AttemptInput): Promise<RunRecord> => {
     TRIAL_INDEX: String(slot.index),
     TRIAL_ATTEMPT: String(attempt),
     TRIAL_HEAD_FILE: path.join(folder, "head"),
+    ...(slot.brief === undefined ? {} : { TRIAL_BRIEF: slot.brief }),
     ...(input.pin === undefined ? {} : { TRIAL_COMMIT: input.pin }),
     ...arm.env,
   }
@@ -218,7 +220,7 @@ const measure = async (
     )
   const startedAt = new Date().toISOString()
   const load = Math.round((loadavg()[0] ?? 0) * 10) / 10
-  const launch = runner.launch(task, place)
+  const launch = runner.launch({ ...task, prompt: promptFor(task, slot.brief) }, place)
   const transcript = path.join(folder, "transcript.jsonl")
   const started = now()
   const ran = await exec({
