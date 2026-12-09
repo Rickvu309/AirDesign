@@ -233,6 +233,7 @@ export {
   definitionWriteKey,
   descendantsOf,
   completedEdit,
+  detachingWrites,
   doomFaces,
   emptyDoom,
   familyOf,
