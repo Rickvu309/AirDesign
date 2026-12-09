@@ -25,6 +25,8 @@ type Word = {
 }
 
 const chromaGate = 0.02
+const darkChromaGate = 0.03
+const darkBelow = 0.75
 const lightnessTie = 1e-4
 
 const words: readonly Word[] = [
@@ -117,7 +119,7 @@ function namingDistance(lab: Lab, entry: Word): number {
 }
 
 function nearest(lab: Lab): Word {
-  const neutral = chroma(lab) < chromaGate
+  const neutral = chroma(lab) < (lab.L < darkBelow ? darkChromaGate : chromaGate)
   const pool = words.filter((entry) => entry.neutral === neutral)
   let best = pool[0] ?? words[0]
   let gap = best === undefined ? Infinity : namingDistance(lab, best)

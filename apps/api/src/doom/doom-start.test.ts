@@ -1,10 +1,13 @@
 import { slideFormats } from "@airdesign/catalog"
-import { formats } from "@airdesign/taste"
+import { formats, newDeckTheme } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 import { compileIntents, starts, testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { startEdit, startIds } from "./doom-start.js"
 import { placement } from "@airdesign/doom/testing"
+
+const lightness = (color: string) =>
+  [1, 3, 5].reduce((sum, at) => sum + Number.parseInt(color.slice(at, at + 2), 16), 0)
 
 const written = (node: doom.NodeId, prop: string) =>
   startEdit().writes.find((write) => write.node === node && write.prop === prop)?.value as never
@@ -21,17 +24,20 @@ describe("a new deck's title slide", () => {
     expect(box.y + box.h).toBe(540)
   })
 
-  it("puts the subtitle placeholder one group gap under the title, lighter than the title", () => {
+  it("puts the subtitle placeholder one group gap under the title, smaller and in a lighter colour than the title", () => {
     const subtitle = written(startIds.subtitle, "text") as doom.Text
     const under = written(startIds.subtitle, "box") as doom.Box
     expect(written(startIds.subtitle, "role")).toBe("subtitle")
     expect(subtitle.chars).toBe(starts.subtitle.chars)
     expect(under.y - (box.y + box.h)).toBe(24)
-    expect(theme.textStyles[subtitle.style].weight).toBeLessThan(theme.textStyles[text.style].weight)
+    expect(theme.textStyles[subtitle.style].size).toBeLessThan(theme.textStyles[text.style].size)
+    expect(text.spans).toEqual([])
+    expect(subtitle.spans).toEqual([{ end: subtitle.chars.length, color: { var: "text2" } }])
+    expect(lightness(theme.colors.text2)).toBeGreaterThan(lightness(theme.colors.text))
   })
 
   it("takes the slide type scale for its text styles, so a person's Text tool and agent edits share it", () => {
-    expect(theme.textStyles).toEqual(testTheme.textStyles)
+    expect(theme.textStyles).toEqual(newDeckTheme.textStyles)
     for (const style of Object.values(theme.textStyles)) expect(style.size).toBeGreaterThanOrEqual(24)
     expect(theme.textStyles.title.size).toBe(56)
   })

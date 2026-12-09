@@ -15,6 +15,7 @@ export const variables = defineOperation({
   run: async (at, { style: requested, variant, colors, ...look }) => {
     const chosen = styleChoice(requested, variant)
     if ("refusal" in chosen) return at.refuse(chosen.refusal)
+    if ("note" in chosen && chosen.note !== undefined) at.retired(chosen.note)
     const { plain, brands } = brandEntries(colors)
     const onlyBrands = brands.length > 0 && Object.keys(plain as object).length === 0
     const asked = { ...look, ...(colors === undefined || onlyBrands ? {} : { colors: plain }) }
@@ -28,7 +29,6 @@ export const variables = defineOperation({
     }
     const { theme, size, values } = doom.deckOf(at.view)
     const named = Object.entries(variablesOf(theme, size, values)).filter(([name]) => !(name in doom.oldVariableNames))
-    const said = "note" in chosen && chosen.note !== undefined ? { note: chosen.note } : {}
-    return { ...said, ...themeValues(theme), ...Object.fromEntries(named) }
+    return { ...themeValues(theme), ...Object.fromEntries(named) }
   },
 })

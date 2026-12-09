@@ -23,6 +23,7 @@ export type OperationContext = {
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
   readonly read: () => void
+  readonly retired: (note: string) => void
 }
 
 export const stepped = ["paste", "rebuild"] as const

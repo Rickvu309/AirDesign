@@ -28,7 +28,7 @@ test("a new doom deck opens at its own address, paints its first slide and keeps
   const dragged = await boxOf(node)
   expect(dragged?.x).toBeGreaterThanOrEqual(214)
   expect(dragged?.x).toBeLessThanOrEqual(226)
-  expect(dragged?.y).toBeGreaterThanOrEqual(536)
+  expect(dragged?.y).toBeGreaterThanOrEqual(538)
   expect(dragged?.y).toBeLessThanOrEqual(547)
   const { x, y } = dragged ?? { x: 0, y: 0 }
 

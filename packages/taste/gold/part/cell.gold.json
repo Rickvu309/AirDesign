@@ -662,7 +662,7 @@
     },
     "house.standard": {
       "data": "sha256:42b6e05fd5a2d569c4360ea636fe64af008946033b34dc7e85a40c912c6680b4",
-      "by": "no judge",
+      "by": "the part's stress sample, with the findings the old themes' gold carries",
       "at": "2026-12-09",
       "findings": [
         {
@@ -709,7 +709,7 @@
     },
     "house.wide": {
       "data": "sha256:15542396da7c6ca974b418a58cfb549cc4edebbb292e1e9884f669238c620fb5",
-      "by": "no judge",
+      "by": "the part's stress sample, with the findings the old themes' gold carries",
       "at": "2026-12-09",
       "findings": [
         {

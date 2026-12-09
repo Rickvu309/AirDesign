@@ -387,6 +387,7 @@
     "sizing.gitGraph.keyGap": "{space.100}",
     "sizing.gitGraph.keySampleGap": "{space.150}",
     "sizing.gitGraph.markGap": "{space.075}",
+    "sizing.gitGraph.markSlack": "{space.0}",
     "sizing.gitGraph.minimum.h": 680,
     "sizing.gitGraph.minimumGap": "{space.500}",
     "sizing.gitGraph.nameGap": "{space.150}",

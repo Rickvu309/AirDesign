@@ -131,6 +131,7 @@
     "sizing.rows.icons": 0,
     "sizing.hybridConnectivity.icons": 0,
     "sizing.stageLayout.icons": 0,
+    "sizing.gitGraph.markSlack": "{space.075}",
     "color.palette.caution": "#a85c00",
     "color.series.7": "#00857c",
     "color.series.8": "#8a6100",

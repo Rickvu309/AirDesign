@@ -64,20 +64,29 @@ async function opened(deck: unknown) {
   return { fold, stale: doom.staleBindings(fold, variablesOf(theme, size, values)) }
 }
 
+async function savedIn(deck: unknown, name: string) {
+  const { fold } = await opened(deck)
+  const writes = [{ node: doom.deckNode(fold)!.id, prop: "theme", value: style(name)!.theme }]
+  const edit = { once: `saved-in-${name}-${String(fold.rev)}`, author: { kind: "person", id: "tab" }, writes }
+  const answer = (await ask(base, "POST", doomRoutes.edit.path, { deck, edit }, cookie)).json as { ok?: unknown }
+  if (answer.ok !== true) throw new Error(JSON.stringify(answer))
+}
+
 it("brings a deleted card back in the new style and bound when the server undoes the agent's run", async () => {
   const { client, call } = await connectAgent()
   try {
-    const { deck } = await call("execute", { script: 'createDeck({ style: "consulting" })' })
+    const { deck } = await call("execute", { script: "createDeck()" })
+    await savedIn(deck, "consulting")
     const made = await call("execute", {
       deck,
       script: `insert({ parent: get().slides[0], kind: "frame", radius: "{radius.card}", box: { x: 0, y: 0, w: 400, h: 300 } })`,
     })
     const id = doom.readNodeId(made.result)!
     const deleted = await call("execute", { deck, script: `remove({ targets: ["${id}"] })` })
-    await call("execute", { deck, script: 'variables({ style: "midnight" })' })
+    await call("execute", { deck, script: 'variables({ style: "house" })' })
     await call("undo_run", { deck, runId: deleted.runId })
     const { fold, stale } = await opened(deck)
-    expect(doom.propOf(fold.nodes.get(id), "radius")).toBe(radiusOf("midnight"))
+    expect(doom.propOf(fold.nodes.get(id), "radius")).toBe(radiusOf("house"))
     expect(doom.propOf(fold.nodes.get(id), "bound")).toEqual({ radius: "radius.card" })
     expect(stale).toEqual([])
   } finally {
@@ -88,14 +97,15 @@ it("brings a deleted card back in the new style and bound when the server undoes
 it("redoes a block an undo took away in the style the deck has now", async () => {
   const { client, call } = await connectAgent()
   try {
-    const { deck } = await call("execute", { script: 'createDeck({ style: "consulting" })' })
+    const { deck } = await call("execute", { script: "createDeck()" })
+    await savedIn(deck, "consulting")
     const slide = doom.readNodeId((await call("execute", { deck, script: 'insert({ kind: "slide" })' })).result)
     const inserted = await call("execute", {
       deck,
       script: `insert({ parent: ${JSON.stringify(slide)}, kind: "block", block: "recommendation" })`,
     })
     await call("undo_run", { deck, runId: inserted.runId })
-    await call("execute", { deck, script: 'variables({ style: "midnight" })' })
+    await call("execute", { deck, script: 'variables({ style: "house" })' })
     await call("undo_run", { deck, runId: inserted.runId, redo: true })
     const { fold, stale } = await opened(deck)
     const block = doom.descendantsOf(fold, slide!).filter((node) => doom.propOf(node, "bound") !== undefined)

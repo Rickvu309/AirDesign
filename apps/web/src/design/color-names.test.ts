@@ -24,6 +24,10 @@ describe("a template colour's name", () => {
     expect(name("0000FF")).toBe(colorNameCopy.blue)
   })
 
+  it.each(["56636F", "5C6670"])("names %s, a grey with a trace of blue, as a grey", (digits) => {
+    expect(name(digits)).toBe(colorNameCopy.darkGrey)
+  })
+
   it.each([
     ["BBE0E3", colorNameCopy.lightTeal],
     ["CADEFA", colorNameCopy.lightBlue],

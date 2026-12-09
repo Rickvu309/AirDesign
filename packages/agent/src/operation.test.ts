@@ -143,6 +143,7 @@ function stoppingDeck(): OperationContext {
     pictures: stop,
     named: stop,
     read: stop,
+    retired: stop,
   }
 }
 
