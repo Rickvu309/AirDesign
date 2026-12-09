@@ -43,13 +43,11 @@ export function runReader(
   deck: DeckId,
   hold: (nodes: readonly string[]) => Promise<boolean>,
   caughtUp: () => Promise<{ readonly ok: boolean }>,
-  watched: { readonly get: (run: string) => WatchedRun | undefined },
-  reach: () => number,
+  watched: { readonly recent: (run: string) => WatchedRun | undefined },
 ) {
   return async (run: string, viewOf: () => doom.Doom) => {
     if (!(await caughtUp()).ok) return undefined
-    const seen = watched.get(run)
-    const recent = seen !== undefined && seen.seen >= reach() ? seen : undefined
+    const recent = watched.recent(run)
     return { started: recent?.started, edits: recent?.edits ?? (await runInLog(remote, deck, viewOf, run, hold)) }
   }
 }

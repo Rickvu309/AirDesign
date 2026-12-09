@@ -1,7 +1,7 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { createDoomDeck } from "./doom-deck-open.js"
+import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
 import { memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 import { placed as box } from "./testing/offline-tabs.js"
@@ -81,5 +81,43 @@ describe("undo reaches back 7 days", () => {
     expect(await deck.undoRun("run-1")).toEqual({ ok: false, reason: "expired" })
     expect(xOf(deck.view())).toBe(30)
     expect(deck.pending()).toEqual([])
+  })
+
+  it("asks the server about a run a reopened tab caught up from its kept copy, whose age it cannot know", async () => {
+    const remote = memoryDoomRemote(start)
+    const storage = memoryStorage()
+    const clock = { time: 0 }
+    const asked: string[] = []
+    const opened = await createDoomDeck(remote, "aged", { client: "first", storage, now: () => clock.time })
+    if (!opened.ok) throw new Error(JSON.stringify(opened))
+    await remote.edit({
+      deck: "aged",
+      edit: {
+        once: "a1",
+        author: { kind: "agent", id: "aira", run: "run-1" },
+        phase: "start",
+        writes: [{ node: title, prop: "box", value: box(30) }],
+      },
+    })
+    clock.time = 8 * day
+    const reopened = await openDoomDeck(
+      {
+        ...remote,
+        run: async ({ run }) => {
+          asked.push(run)
+          return { ok: false, refusal: "expired" }
+        },
+      },
+      "aged",
+      { client: "again", storage, pause: () => Promise.resolve(), now: () => clock.time },
+    )
+    if (!reopened.ok) throw new Error(JSON.stringify(reopened))
+    await reopened.deck.catchUp()
+    expect(xOf(reopened.deck.view())).toBe(30)
+
+    expect(await reopened.deck.undoRun("run-1")).toEqual({ ok: false, reason: "expired" })
+    expect(asked).toEqual(["run-1"])
+    expect(xOf(reopened.deck.view())).toBe(30)
+    expect(reopened.deck.pending()).toEqual([])
   })
 })
