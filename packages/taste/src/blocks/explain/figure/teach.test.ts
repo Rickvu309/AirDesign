@@ -205,6 +205,21 @@ describe("a figure a person studies", () => {
     }
   })
 
+  it("never refuses seven named parts at any angle or step apart", { timeout: 120_000 }, () => {
+    const pins = ["Bench plate", "Fixed jaw", "Moving jaw", "Lead screw", "Handle hub", "Guide rail 1", "Body"].map(
+      (on, at) => ({ on, label: at % 2 === 0 ? on : `${on} holds the work` }),
+    )
+    const refused: string[] = []
+    const draw = (props: Record<string, unknown>) => {
+      const answer = refusal({ pins, ...props })
+      if (answer !== "accepted") refused.push(`${JSON.stringify(props)}: ${answer}`)
+    }
+    for (let azimuth = -180; azimuth < 180; azimuth += 15)
+      for (const elevation of [10, 45, 80]) draw({ camera: { azimuth, elevation } })
+    for (let step = 0; step <= 20; step++) draw({ pose: { apart: step / 20 } })
+    expect(refused).toEqual([])
+  })
+
   it("takes the sample apart at every step between assembled and apart", () => {
     for (const apart of [0.05, 0.2, 0.35]) expect(refusal({ pose: { apart } })).toBe("accepted")
   })
